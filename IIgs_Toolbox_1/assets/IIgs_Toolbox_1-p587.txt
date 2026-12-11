@@ -1,0 +1,43 @@
+Defining your own menus
+The standard type of menu is predefined. However, you may want to define your own
+type of menu-perhaps one with more graphics or a nonlinear text arrangement.
+QuickDraw and the Menu Manager make it possible for you to do this.
+To define your own type of menu, you write a custom menu definition procedure.
+The Menu Manager calls the menu definition procedure to perform basic
+operations, such as drawing the menu.
+
+Warning
+Do not make any Menu Manager calls from within a custom definition procedure.
+
+To create a custom menu record you must allocate a block of memory large enough
+for your menu record. Only the defined part (see the section "Menu Records" in this
+chapter) of the menu record has to follow Menu Manager form; the format of the rest
+of the record is up to you. You can also pass a menu line with no items to the
+NewMenu routine and then resize the allocated block to your needs. Fields in the
+menu record that need to be initialized are
+menu!D                 Menu ID number
+menu Width             Width of menu, or you can wait for the mSize operation
+menuHetght             Height of menu, or you can wait for the mSize operation
+menuProc               Pointer to menu definition procedure
+menuFlag               In addition to other flags, bit 4 must be set
+titleWidth             Width of title
+titleName              Pointer to title text (first byte of text is a length byte) or to any other
+                       desired data
+You may choose any name you wish for the menu definition procedure. The inputs
+and outputs are as follows:
+Stack upon entry to custom routine
+      previous contents
+         wordspace                   Word-Space for result
+        menuMessage                  Word-Operation to perform
+
+ -- theMenuHandle --·                Long-HANDLE to menu
+
+
+ --        rectPtr            --·    Long-POINTER to RECT of rectangle enclosing menu
+
+              xHitPt                 Word-X coordinate of point to check
+              yHitPt                 Word-Y coordinate of point to check
+        menuParam                    Word-Additional parameter for each operation
+        RTI       I RTI              3 bytes-RTL address
+        RTI       1~ SP                                                       Defining your own menus   13-21
+

@@ -1,0 +1,43 @@
+The address of a list control's color table is stored in the ct/Color field of the list
+control record and can be set after the list control is created by the Control Manager
+routine CreateControl. A default color table is used if the ct/Color field of a list
+control's record is NIL (actual colors depend on the color palette used).
+The color table and its default values are shown in Figure 11-7.
+
+Offset       Field
+    $0
+          1/stFrameC/r      Word-Frame color (black)
+     l
+     2
+         1/stNorTec tC/r    Word-Color of text when not highlighted (black)
+     3
+    4
+          llstSelTextClr    Word-Color of text when highlighted (white)
+    5
+    6    lls tNorBac kClr   Word-Color of background when not highlighted (white)
+    7
+    8
+         1/stSe/BackC/r     Word-Color of background when highlighted (black)
+    9
+
+Figure 11-7
+List control color table
+
+Figure 11-8 shows a list using the default color values.
+
+
+   IistFrameCir -
+ IistNorTextCir
+
+  listSe/TextC/r
+1/stNorBackC/r
+ /istSe/BackC/r
+
+Figure 11-8
+Color table and example list
+
+
+
+
+11-10        Chapter 11: List Manager
+

@@ -1,0 +1,36 @@
+$1EOB                Fix2X
+                     Converts a Fixed value to its corresponding Extended value.
+
+Parameters
+
+Stack before call
+    previous contents
+         JtxedValue              Long-FIXED input
+
+
+         extendPtr               Long-POINTER to space for EXTENDED value
+
+                             f-SP
+
+
+Stack after call
+
+- --
+    previous contents
+            - - - --
+                             If- SP
+
+
+Errors               None
+
+C                    extern pascal void Fix2X ( fixedValue , e xtendPtr )
+
+                     Fixed       fixedValue ;
+
+                     ExtendPtr        extendPtr ;
+
+
+
+
+9-12         Integer Math Tool Set routines
+

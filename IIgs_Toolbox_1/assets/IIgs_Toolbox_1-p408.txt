@@ -1,0 +1,44 @@
+$0308              IMShutDown
+                   Shuts down the Integer Math Tool Set when an application quits.
+
+
+                   Important
+                   If your appllcatlon has started up the Integer Math Tool Set, the application
+                   must make this call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void IMShutDown ()
+
+
+
+
+$0408              IMVersion
+                   Returns the version number of the Integer Math Tool Set.
+
+Parameters
+
+Stack before call
+      previous contents
+         wordspace             Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+      previous contents
+         versionlnfo           Word-Version number of the Integer Math Tool Set
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word IMVersion()
+
+
+
+
+9-6         Integer Math Tool Set housekeeping routines
+

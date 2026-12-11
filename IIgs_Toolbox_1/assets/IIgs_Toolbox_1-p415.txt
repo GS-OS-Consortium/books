@@ -1,0 +1,39 @@
+$1708                FixATan2
+                     Takes two like inputs and returns a Fixed arc tangent (in radians) of their coordinates.
+                     The inputs can be Frac, Fixed, or signed Longint, but both must be of the same type.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace        --·    Long-Space for result
+
+
+--        inputl          --·    Long- First input
+
+--        input2          --·    Long- Second input (must be same type as first)
+
+                                ~SP
+
+
+Stack after call
+     previous contents
+       arcTanResult              Long- FIXED arc tangent, in radians, of inputl and input2
+
+                                ~SP
+
+
+Errors               None
+
+C                    extern pasc a l Fixed Fi x ATan2 (inputl , input2 )
+
+                     Longint       inputl;
+
+                     Longint       input2 ;
+
+
+
+
+                                                                 Integer Math Tool Set routines         9- 13
+

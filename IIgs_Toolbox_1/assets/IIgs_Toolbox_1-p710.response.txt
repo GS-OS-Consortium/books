@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 710
+folio: "14-56"
+---
+
+:::{table} Table 14-8 (continued)
+System failure error codes
+| Code | Name | Description
+| $0021 | package9Err | Can't load a package
+| $0022 | package10Err | Can't load a package
+| $0023 | package11Err | Can't load a package
+| $0024 | package12Err | Can't load a package
+| $0025 | outOfMemErr | Out of memory
+| $0026 | segLoader2Err | Segment Loader error
+| $0027 | fMapTrshdErr | File map destroyed
+| $0028 | stkOvrFlwErr | Stack overflow
+| $0030 | psInstDiskErr | Please insert disk (File Manager alert)
+| $0032–53 | | Memory Manager errors
+| $0100 | stupVolMntErr | Can't mount system startup volume
+:::
+
+System failure error codes above $0100 are specific to the tool set reporting the error, with the high-order byte containing the tool set number and the low-order byte returning the error code as defined by that tool set. No tool set will report an error with the low-order byte set to $00.

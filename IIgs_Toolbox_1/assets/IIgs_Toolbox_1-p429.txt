@@ -1,0 +1,35 @@
+$2AOB                Hexlt
+                     Takes an unsigned Integer and returns a 4-byte Integer Math string representing the
+                     value in hexadecimal format.
+                     •!• Note: The difference between this routine and Int2Hex is that Hexit returns its
+                         result on the stack.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+          tntValue              Word-Unsigned INTEGER to be converted
+                              f-SP
+
+
+Stack after call
+    previous contents
+
+         hexResult               Long-4-byte Integer Math string representing value in hex format
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Longword Hexit (intValue)
+
+                     Word      int Value;
+
+
+
+
+                                                               Integer Math Tool Set routines         9-27
+

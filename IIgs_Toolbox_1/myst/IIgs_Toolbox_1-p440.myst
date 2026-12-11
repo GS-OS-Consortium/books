@@ -1,0 +1,41 @@
+---
+title: SDivide
+pdf_page: 440
+folio: "9-38"
+---
+
+::::{routine} $0A0B SDivide
+Divides two Integers and produces a signed Integer quotient and a signed Integer remainder. The sign of the remainder will always be the same as the sign of the dividend.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, dividend, "INTEGER dividend"]
+- [word, divisor, "INTEGER divisor"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, remainder, "INTEGER remainder"]
+- [word, quotient, "INTEGER quotient"]
+- sp
+:::
+:::
+
+:::{errors}
+$0B01 `imBadInptParam` Bad input parameter
+:::
+
+:::{c}
+`extern pascal IntDivRec SDivide(dividend, divisor)`
+
+`Integer       dividend;`
+
+`Integer       divisor;`
+:::
+::::

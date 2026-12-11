@@ -1,0 +1,37 @@
+About keyboard interrupts
+When keyboard interrupts are enabled, the firmware installs a task into the Heartbeat
+Interrupt Task queue and enables VBL interrupts (there is no hardware enable). This
+causes the Heartbeat Interrupt Handler to be installed into the VBL interrupt vector.
+This task checks the status of the keyboard register during each VBL interrupt.
+If a key is pending, the task dispatches to the Keyboard Interrupt Handler via the
+keyboard interrupt vector (as installed by the SetVector routine; see the section
+"SetVector" in this chapter). Since the Heartbeat Interrupt Handler will be installed
+into the VBL interrupt vector, the application cannot install its own VBL interrupt
+handler if keyboard interrupts are to be used.
+If keyboard interrupts are disabled, the keyboard task is removed from the Heartbeat
+Interrupt Task queue, but the VBL interrupt is not disabled. If the application does
+not want the overhead of the background VBL interrupts, the application must also
+disable the VBL interrupts.
+•:• Note: If no other tasks have been installed into the Heartbeat Interrupt Task
+  queue, the additional interrupt overhead is minimal (just that for the Interrupt
+  dispatcher and Heartbeat Interrupt Handler, which only increments the tick
+  count before returning).
+
+
+
+Writing a 1-second interrupt handler
+You can use the vector initialization routines to install a 1-second interrupt handler
+into the 1-second interrupt vector. You then use the IntSource routine to enable the
+1-second interrupt.
+The built-in interrupt handler calls the 1-second interrupt handler in 8-bit native
+mode Cm and x registers set to 1). The 1-second interrupt handler must clear the
+hardware source of the interrupt before executing an RTL to the interrupt manager.
+•:• Note: Your interrupt handler must return to the built-in interrupt handler with
+   the carry flag cleared if the interrupt source was serviced.
+                                                                             (continued)
+
+
+
+
+                                                                  Miscellaneous Tool Set routines   14-27
+

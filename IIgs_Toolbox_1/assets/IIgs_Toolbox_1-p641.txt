@@ -1,0 +1,47 @@
+$240F              SetMltem
+                   Specifies the name for a menu item by pointing to an item line. The menu item with
+                   itemNum has its pointer replaced by newltemLinePtr. All other parameters of the
+                   item, such as ID number, text style, marked status, and keyboard equivalent, remain
+                   the same.
+
+
+                   Important
+                   The string pointed to by newStrPtr must remain In memory at that address.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- newltemLinePtr                  Long-POINTER to an item line
+
+         itemNum               Word-Number of item whose name will be set
+                              ~SP
+
+Stack after call
+
+ previous contents
+--------~SP
+                              I
+Errors              None
+
+C                   extern pascal void SetMitem (ne witemLinePtr ,itemNum )
+
+                    Pointer          newitemLinePtr;
+
+                    Word          itemNum ;
+
+
+
+
+Assembly-language example
+An example of what newltemLtnePtrshould point to is as follows:
+NewLine            de      c'--New Name 1 , il 1 0 1
+
+SetMitem replaces the second dash with the length of the name, and it replaces the
+item's name pointer with a pointer to the length byte, which produces a pointer to a
+Pascal string.
+
+                                                                   Menu Manager routines         13-75
+

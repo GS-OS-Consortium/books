@@ -1,0 +1,25 @@
+$1AOF              GetMTitleStart
+                   Returns the starting position for the leftmost title within the current menu bar.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            ~SP
+
+
+Stack after call
+    previous contents
+          xStart               Word-Starting position of first title in number of pixels from left
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Word GetMTitleStart()
+
+
+
+
+                                                                      Menu Manager routines            13-53
+

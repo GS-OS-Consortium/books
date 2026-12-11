@@ -1,0 +1,63 @@
+Print records are referred to by handles. The structure of a print record is shown in
+Figure 15-7.
+
+Offset
+
+   s;    Fl  Field
+
+                              Wo,d-Ve,.100 oumbe, of p,iofe, d,se,
+
+
+
+         ~                    14 bytes-Printer information subrecord (see Figure 15-8)
+
+   10
+         !   ,Pape r      ! Four Words-RECT defining paper rectangle
+
+   1 7 H .·
+   18
+
+         H     p rStt    ii   18 bytes-Style subrecord (see Figure l 5-9)
+
+   29
+   2A
+
+         '   prtnto PT
+             H           :i 14 bytes-Reserved for internal use
+   37
+   38
+
+
+
+
+   :H
+         :   prXtnfo      :   24 bytes-Reserved for internal use
+
+
+
+
+   ~H                         20 bytes-Job sub,ecmd (see Figo<e 15-10)
+
+
+
+
+   89
+         LJ                   38 bytes-Reserved for future use
+
+
+    A ~ Word-Reserved for internal use
+   8
+
+
+Figure 15-7
+Print record
+
+The prVerston field identifies the version of the printer driver that initialized this
+print record. If you try to use a print record that is invalid for the current version of
+the Print Manager or for the currently installed printer, the Print Manager will
+correct the record by filling it with default values.
+The other fields of the prin~ record are discussed in the following sections.
+
+
+15-10        Chapter 15: Print Manager
+

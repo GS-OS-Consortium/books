@@ -1,0 +1,58 @@
+Installing a task
+The following example increments a location in memory every tenth VBL.
+TasklHdr    Data
+
+            de            h ' 00000000 '              Space for task pointer
+
+TasklCnt    de            i'10'                       Count word preset to 10
+
+            de            h'SAAS'                     Signature word $ASSA
+
+            End
+
+Taskl       Start
+
+            Using TasklHdr
+
+            rep           #$20                         16-bit ' m'
+
+            long a        on
+
+            phk                                        Data bank     program bank
+
+            plb
+
+            lda           #10                          Reset the task count
+
+            sta           TasklCnt
+
+            sep           #$20                         8-bit ' m'
+
+            long a        off
+
+            lda           >TestLoc                     Increment an address
+
+            inc           a
+
+            sta           >TestLoc
+
+            rtl
+
+            End
+
+The count word indicates the number of VBL interrupts that must occur before the
+associated task is executed (10 in the preceding example). The application sets the
+count word before the task is installed, and the count word must then be maintained
+by either the task or the application. For recurring tasks, the task should reset the
+coun~ word. For tasks that are run one time only, the application should reset the
+count word.
+•:• Note: If you want to use just the tick counter feature of the Heartbeat Interrupt
+   Handler without the task execution feature, install a task with a count of 0.
+SetHeartBeat decrements a nonzero count word for each VBL interrupt. If the
+decrement results in a count word of 0, the task is executed. A count word with a value
+of O is not decremented during a VBL interrupt. This effectively makes the task
+inactive until a nonzero value is stored for the count word.
+
+
+                                                                Misce llaneous Tool Set routines   14-49
+

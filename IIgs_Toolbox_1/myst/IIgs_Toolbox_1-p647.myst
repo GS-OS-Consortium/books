@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 647
+folio: "13-81"
+---
+
+::::{routine} $3A0F SetMItemName
+Specifies the name of a menu item by pointing to a Pascal string. The menu item with *itemNum* will use the string pointed to by *strPtr* whenever the menu is drawn. All other parameters of the item, such as ID number, text style, marked status, and keyboard equivalent, remain the same.
+
+:::{important}
+The string pointed to by *strPtr* must remain in memory at that address.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, strPtr, "POINTER to a Pascal-type string (length in first byte)"]
+- [word, itemNum, "Number of item whose name will be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMItemName(strPtr,itemNum)
+
+Pointer       strPtr;
+
+Word       itemNum;
+:::
+::::

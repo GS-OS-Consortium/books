@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 417
+folio: "9-15"
+---
+
+::::{routine} $0F0B FixMul
+Multiplies two Fixed inputs and produces a Fixed result.
+
+:::{important}
+The result is the same as if two 32-bit integers were multiplied, producing a 64-bit product, and only the middle 32 bits were returned.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, multiplicand, "First FIXED input"]
+- [long, multiplier, "Second FIXED input"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, product, "FIXED result"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Fixed FixMul(multiplicand,multiplier)
+
+Fixed       multiplicand;
+
+Fixed       multiplier;
+:::
+::::

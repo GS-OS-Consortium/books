@@ -1,0 +1,32 @@
+$280F              SetMltemBlink
+                   Determines how many times menu items should blink when selected.
+                   When an enabled item is selected by the user, the item blinks briefly to confirm the
+                   choice. Normally, your application should simply allow the user to set the rate of
+                   blinking by using the Control Panel. However, if you're writing a desk accessory, you
+                   might wish to control the duration of the blinking.
+                   SetMitemBlink affects all system and window menu bars.
+
+Parameters
+
+Stack before call
+    previous contents
+          count                 Word-Number of times any item should blink when selected
+                            f- SP
+
+
+Stack after call
+
+ previous contents
+- -- - - - -- f-SP
+                           I
+Errors             None
+
+C                   extern pascal void SetMitemBlink (count )
+
+                    Word       count ;
+
+
+
+
+13-76     Menu Manager routines
+

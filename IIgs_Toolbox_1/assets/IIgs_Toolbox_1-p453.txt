@@ -1,0 +1,47 @@
+The leHiliteHook and leCaretHook fields
+The leHiliteHook and leCaretHook fields are used for text highlighting and for
+drawing the caret. These fields are initialized to $00000000. You can set the contents
+of these fields by calling the LESetHilite and LESetCaret routines.
+If you store the address of a routine in leHiliteHook, that routine is used instead of the
+QuickDraw II routine InvertRect whenever a selection range is to be highlighted or
+unhighlighted. For example, you can write a routine that underlines selection ranges
+instead of highlighting them. The routine will be called with the stack containing a
+pointer to the rectangle enclosing the text being highlighted or unhighlighted. When
+your routine finishes its highlighting procedure, the routine must remove the pointer
+from the stack and return with an RTL.
+If you store the address of a routine in the leCaretHook field, that routine is called
+whenever the caret needs to be drawn or removed. This enables you to change the
+appearance of the caret. The routine will be called with the stack containing a pointer
+to the rectangle that encloses the caret. When your routine finishes its actions on the
+caret, the routine must remove the pointer from the stack and return with an RTL.
+
+
+
+
+Using the LineEdit Tool Set
+This section discusses how the LineEdit Tool Set routines fit into the general flow of an
+application and gives you an idea of which routines you'll need to use under normal
+circumstances. Each routine is described in detail later in this chapter.
+The LlneEdit Tool Set depends upon the presence of the tool sets shown in
+Table 10-2 and requires that at least the indicated version of the tool set be present.
+
+Table 10-2
+LlneEdit Tool Set-other tool sets required
+
+Tool set      Tool set                Minimum version
+number         name                   needed
+
+$01    #01    Tool Locator            1.0
+$02    #02    Memory Manager          1.0
+$04    #04    QuickDraw II            1.1
+$06    #06    Event Manager           1.0
+
+In addition, if you are going to use LEToScrap, LEFromScrap, or LETextBox2, you
+must load and start up additional tool sets. See the descriptions of those routines for
+more information.
+
+
+
+
+                                                                    Using the LlneEdit Tool Set   l 0-9
+

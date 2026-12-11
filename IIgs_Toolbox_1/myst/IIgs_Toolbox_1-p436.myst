@@ -1,0 +1,41 @@
+---
+title: LongDivide
+pdf_page: 436
+folio: "9-34"
+---
+
+::::{routine} $0D0B LongDivide
+Divides two unsigned Longint inputs and produces a Longint unsigned quotient and a Longint unsigned remainder.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for the remainder"]
+- [long, longspace, "Space for the quotient"]
+- [long, dividend, "Unsigned LONGINT dividend"]
+- [long, divisor, "Unsigned LONGINT divisor"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, remainder, "Unsigned LONGINT remainder"]
+- [long, quotient, "Unsigned LONGINT quotient"]
+- sp
+:::
+:::
+
+:::{errors}
+$0B01 | imBadInptParam | Bad input parameter
+:::
+
+:::{c}
+extern pascal LongDivRec LongDivide(dividend, divisor)
+
+Longint     dividend;
+
+Longint     divisor;
+:::
+::::

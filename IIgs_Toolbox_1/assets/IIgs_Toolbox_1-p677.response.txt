@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 677
+folio: "14-23"
+---
+
+::::{routine} $2903 GetIRQEnable
+Returns with the hardware interrupt enable states for the interrupt sources that can be controlled by the Miscellaneous Tool Set. The interrupt sources are given in Figure 14-1.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, hdIntstatus, "Status of hardware interrupts (see Figure 14-1)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetIRQEnable()
+:::
+    (continued)
+::::

@@ -1,0 +1,44 @@
+$1B03              ClearMouse
+                   Sets the X and Y axis to $0000 if minimum clamps are negative, or to the minimum
+                   clamp position if the clamps are positive.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void ClearMo u se ()
+
+
+
+
+$1D03              GetMouseClamp
+                   Returns the current mouse clamp values. The values can be set by a ClampMouse call
+                   (see the section "ClampMouse" in this chapter).
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                Word-Space for result
+       wordspace                Word-Space for result
+       wordspace                Word-Space for result
+       wordspace                Word-Space for result
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+       xMinClamp                Word-Minimum clamp value for the X axis
+       xMaxClamp                Word-Maximum clamp value for the X axis
+       yMinClamp                Word-Minimum clamp value for the Y axis
+       yMaxClamp                Word-Maximum clamp value for the Y axis
+                             f-SP
+
+
+Errors              None
+
+C                   e xtern p a scal Cl ampRec Ge t Mo u seCla mp ()
+
+                                                                  Miscellaneous Tool Set routines     14-31
+

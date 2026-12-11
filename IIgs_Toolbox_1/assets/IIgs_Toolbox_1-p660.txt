@@ -1,0 +1,42 @@
+$0103          MTBootlnit
+               Initializes the Miscellaneous Tool Set; called only by the Tool Locator. The routine
+               performs the following:
+               • Initializes the Heartbeat Task pointer to $00000000
+               • Clears the tick counter
+               • Sets the mouse flag to NOT FOUND
+               • Asks the Memory Manager for a block of memory with a length of one word for use
+                 by the User ID Manager
+
+
+               Warning
+               An application must never make this call.
+
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              Call must not be made by an application.
+
+
+
+
+$0203          MTStartUp
+               Starts up the Miscellaneous Tool Set for use by an application. Your application
+               should make an MTStartUp call before making any other Miscellaneous Tool Set calls.
+               •:• Note: At the time of publication, the MTStartUp call was not an absolute
+                   requirement, because the Tool Locator automatically started up the Miscellaneous
+                   Tool Set at boot time. However, you should make the call anyway to guarantee that
+                   your application remains compatible with all future versions of the system.
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              e xt er n p ascal void MTStartUp ()
+
+
+
+
+14-6     Miscellaneous Tool Set housekeeping routines
+

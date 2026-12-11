@@ -1,0 +1,33 @@
+---
+title: GetMTitleStart
+pdf_page: 619
+folio: "13-53"
+---
+
+::::{routine} $1A0F GetMTitleStart
+Returns the starting position for the leftmost title within the current menu bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, xStart, "Starting position of first title in number of pixels from left"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetMTitleStart()
+:::
+::::

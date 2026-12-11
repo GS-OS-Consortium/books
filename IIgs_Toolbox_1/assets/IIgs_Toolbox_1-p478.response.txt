@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 478
+folio: "10-34"
+---
+
+::::{routine} $1F14 LESetCaret
+Sets the `leCaretHook` field in a specified edit record to point to a custom caret drawing procedure. LineEdit will use that procedure to both draw and erase the caret.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, caretProcPtr, "POINTER to custom caret drawing procedure; NIL for standard"]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void LESetCaret (caretProcPtr, leRecHandle)
+
+    VoidProcPtr    caretProcPtr;
+
+    LERecHndl      leRecHandle;
+:::
+::::

@@ -1,0 +1,38 @@
+---
+title: Custom comparison routine example
+pdf_page: 516
+folio: "11-24"
+---
+
+### Custom comparison routine example
+
+An example of a custom comparison routine follows.
+
+```assembly
+        IN: memberA     pointer to member A
+            memberB     pointer to member B
+
+Compare START
+
+memberA equ     4
+memberB equ     memberA +4
+
+        (Your comparison code would go here. How the routine does the
+         comparison is up to you. For example:)
+
+        if memberA >= memberB
+                sec             Carry set if memberA is greater
+                                than or equal to memberB
+        else
+                clc             Carry clear if memberA is less than memberB
+
+        lda     0,s     Remove input parameters and return
+        sta     8,s
+        lda     2,s
+        sta     10,s
+        pla
+        pla
+        pla
+        pla
+        rtl
+```

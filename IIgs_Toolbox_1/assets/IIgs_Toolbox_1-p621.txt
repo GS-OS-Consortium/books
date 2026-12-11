@@ -1,0 +1,29 @@
+$1 lOF               GetSysBar
+                     Returns the handle of the current system menu bar.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace              Long-Space for result
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+
+         barHandle              Long-HANDLE to current system bar
+
+                             f-SP
+
+Errors               None
+
+C                    extern pascal CtlRecHndl GetSysBar ()
+
+
+
+
+                                                                     Menu Manager routines   13-55
+

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 532
+folio: "12-14"
+---
+
+## Cleaning up memory
+
+When your application quits, it must explicitly dispose of any memory that it acquired; if it doesn't, the memory management system can become clogged.
+
+If, as recommended, you modified the *auxID* field of the master user ID to create a unique user ID, you can simply use the {call}`DisposeAll` routine to dispose of the memory all at once for that specific user ID.
+
+If you used the master user ID to allocate private memory, you must dispose of the private memory on a handle-by-handle basis. In this case, you can't use the {call}`DisposeAll` routine to dispose of your private memory all at once, since that would also mark the application's code space as available for reallocation.
+
+If you asked the User ID Manager for an entirely new ID, you can use the {call}`DisposeAll` routine to dispose of the memory all at once for that specific user ID.
+
+For more information about memory management, see the *Programmer's Introduction to the {iigs}`Apple IIGS`* and the *{iigs}`Apple IIGS` ProDOS 16 Reference*.
+
+## Using the Memory Manager
+
+This section discusses how the Memory Manager routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+The Memory Manager depends upon the presence of the tool set shown in Table 12-3 and requires that at least the indicated version of the tool set be present.
+
+:::{table} Memory Manager-other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+| --- | --- | ---
+| $01     #01 | Tool Locator | 1.0
+:::
+
+The first Memory Manager call that your application must make is {call}`MMStartUp`. Conversely, when you quit your application, you must make the {call}`MMShutDown` call.
+
+Remember that the Memory Manager works closely with ProDOS 16 and the System Loader to provide the needed memory spaces for initally loading your application and its data. Thus, your application's use of the Memory Manager, after you have started it up, will be to ask it for more memory for private purposes.

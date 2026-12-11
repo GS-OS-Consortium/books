@@ -1,0 +1,54 @@
+Your application should use only levels 0-2; level 3 is reserved for the System Loader.
+When some applications exit, the memory is not freed, but all of the application's
+blocks are set to level 3. The old application can thus be restarted without accessing
+the disk if the new application did not need the space. If the Memory Manager purges
+any blocks of an application exited this way, it will purge all of them.
+
+
+User IDs
+When you start up the Memory Manager for use by your application, the operating
+system has already assigned a master user ID for that execution of the application.
+The Memory Manager uses this master user ID to reserve the memory it needs for
+the program's code and static data. The operating system gives the master user ID
+number to the Memory Manager, which in turn passes that ID to the application in the
+MMStartUp call. You must save that ID for use when you shut down the application.
+User IDs are made up of three fields-t)pe, au:x:ID, and mainID-contained in a
+word parameter, as shown in Figure 12-7. The value in the mainID field is assigned
+by the User ID Manager and will always be a nonzero value. You must provide the
+value for the t)pe field, which has fixed assignments as shown in Figure 12-7.
+
+                  115114113112111110191     a 1 1 1 61 51 41 31 211 1 a 1
+                   I   I     I   I
+                  type ]
+Memory Manager = $00
+      Application= $01
+ Control program = $02
+          ProDOS = $03
+         Tool sets = $04 •
+ Desk accessories = $05
+ Runtime libraries = $06
+   System Loader = $07
+        Firmware = $08
+     Tool Locator = $09
+        Setup file = $QA
+       Undefined = SOB
+       Undefined = SOC
+       Undefined = SOD
+       Undefined = SOE
+       Undefined = $OF
+
+                              aux!D
+                 SO-SF Defined by user
+
+                                                  main/D
+                           $01-SFF Assigned by ID Manager
+
+                                                            Reserved
+• Apple controls assignment of IDs in this class. At the time of
+  publication , the only assignments were $4lxx = Miscellaneous Tool Set
+  and $42xx = Scrap Manager.
+Figure 12-7
+User ID fields
+
+12-10      Chapter. 12: Memory Manager
+

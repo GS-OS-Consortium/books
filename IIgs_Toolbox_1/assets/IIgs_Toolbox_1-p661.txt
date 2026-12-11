@@ -1,0 +1,44 @@
+$0303              MTShutDown
+                   Shuts down the Miscellaneous Tool Set when an application quits.
+
+
+                   Important
+                   If your application has started up the Miscellaneous Tool Set, the application
+                   must make this call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void MTShutDown ()
+
+
+
+
+$0403              MTVersion
+                   Returns the version number of the Miscellaneous Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word- Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo            Word-Version number of the Miscellaneous Tool Set
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word MTVersion ()
+
+
+
+
+                                              Miscellaneous Tool Set housekeeping routines            14-7
+

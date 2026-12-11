@@ -1,0 +1,58 @@
+Assigning memory block attributes
+Your application controls the properties of a particular block by specifying values in
+a memory attributes word. This attribute word determines how the blocks are
+allocated and maintained. When a block is allocated, several of the bits in the
+attributes word determine how the block is allocated. These attributes can be set only
+when the block is allocated. However, the attributes that determine whether a block
+can be moved or purged (attrlocked and attrPurge) can be changed by your
+application after a block is created. Figure 12-8 illustrates the memory attributes
+word. In all of the bits except bits 9-8, a value of 1 means that the attribute applies to
+the block; you might think of setting the bit to 1 as applying a restriction to the block.
+
+
+                                                         11s 11411311211111019 I a 17 161 s 141 31 211 1o1
+                                               attrLocked J
+Block temporarily locked down; can 't be moved or purged = l
+                                                               J    I        L_J     J        l      J
+
+
+
+                          Block may be moved or purged = 0
+
+                                                       attrFixed
+                           Block can 't move while in memory = l
+                                            Block may move = 0
+
+                                                    Reserved; set to O -
+
+                                                                            attrPurge -
+                                                                        Purge level 3 =  11
+                                                                        Purge level 2 =  10
+                                                                        Purge level l = 01
+                                                                         Don't purge = 00
+
+                                                                             Reserved; set to O -
+
+                                                                                     attrNoCross -
+                                                                   May not cross bank boundary = l
+                                                                      May cross bank boundary = 0
+
+                                                                                          . attrNoSpec -
+                                                                          May not use special memory = l
+                                                                             May use special memory = 0
+                                                                                                   attrPage-
+                                                                               Block will be page aligned = l
+                                                                         Block might not be page aligned = 0
+
+                                                                                                      attrAddr -
+                                                                         Block must rema in at fixed address = l
+                                                                   Block may be moved to other addresses = 0
+
+                                                                                                           attrBank -
+                                                                                  Block must remain in fixed bank = l
+                                                                                  Block can move to other banks = 0
+Figure 12-8
+Memory attributes flag
+
+12-12      Chapter 12: Memory Manager
+

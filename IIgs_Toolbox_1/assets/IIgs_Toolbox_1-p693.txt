@@ -1,0 +1,45 @@
+$2603               Pack Bytes
+                    Packs bytes into a special format that uses less storage space.
+                    When the call is finished, the pointer to the area to be packed is moved forward to the
+                    next packable byte, and the size of area pointed to by the second input parameter is
+                    reduced by the number of bytes traversed.
+                    The packed data is in the form of 1 byte containing a flag in the first 2 bits and a count
+                    in the remaining 6 bits, followed by 1 or more data bytes, depending on the flags, as
+                    follows:
+                    OOx:xxx:xx : (xxxxxx : 0 ~ 63) = 1 to 64 bytes follow-all different
+                    Olxxxxxx : (xxxxxx : 2, 4, 5, or 6) = 3, 5, 6, or 7 repeats of next byte
+                    lOxxxxxx : (xxxxxx : 0 ~ 63) = 1 to 64 repeats of next 4 bytes
+                    1 lxxxxxx : (xxxxxx : 0 ~ 63) = 1 to 64 repeats of next byte taken as 4 bytes
+                                                      (as in lOxxxxxx case)
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                 Word-Space for result
+
+--     startHandle        --·     Long-POINTER to POINTER to start of area to be packed
+
+
+--        sizePtr         --·     Long-POINTER to Word containing the size of the area
+
+
+--       bufferPtr        --·     Long-POINTER to start of the output buffer area
+
+         bufferSize               Word-Size of the output buffer area
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+       numPackbytes               Word-Number of packed bytes generated
+                                f-SP
+
+Errors               None
+
+
+
+
+                                                                Miscellaneous Tool Set routines          14-39
+

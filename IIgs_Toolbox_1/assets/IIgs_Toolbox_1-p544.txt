@@ -1,0 +1,35 @@
+$1B02                FreeMem
+                     Returns the total number of free bytes in memory, not counting memory that can be
+                     freed by purging. However, because of memory fragmentation, it might not be
+                     possible to allocate a block as large as the size indicated by this routine.
+                     •:• Note: Use the MaxBlock routine to find the size of the largest block that can be
+                       allocated.
+
+Parameters
+
+Stack before call
+
+    previous contents
+
+         longspace               Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+
+         freeSize                Long-Total number of free bytes in memory
+
+                              ~SP
+
+Errors               None
+
+C                    ext ern pascal Longword FreeMem ()
+
+
+
+
+12-26       Memory Manager routines
+

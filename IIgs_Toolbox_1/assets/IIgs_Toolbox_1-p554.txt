@@ -1,0 +1,19 @@
+Errors        $0201      me mEr r             Unable to allocate block
+              $0204      lockE rr             Illegal operation on a locked or immovable block
+              $0207      idErr                Invalid user ID
+
+C             extern pascal Handle NewHandle (blockSize , userID , attributes , locationPtr )
+
+              Longword       block Size;
+
+              Word       user ID;
+
+              Word       attributes ;
+
+              Pointe r      locationPtr ;
+
+
+
+
+12-36    Memory Manager routines
+

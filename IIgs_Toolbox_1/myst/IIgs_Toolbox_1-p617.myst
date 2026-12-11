@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 617
+folio: "13-51"
+---
+
+::::{routine} $340F GetMItemMark
+Returns the current character that is displayed to the left of a specified menu item.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, itemNum, "Number of item whose mark character will be returned"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, mark, "Character marking item; 0 if no mark"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word GetMItemMark (itemNum)
+
+    Word    itemNum;
+```
+:::
+::::

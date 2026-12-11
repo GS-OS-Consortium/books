@@ -1,0 +1,31 @@
+$1DOF              SetMTitleWidth
+                   Sets the width of a title in pixels. The title width defines the area in which the user can
+                   select the menu and the area that is inverted when the title is highlighted.
+
+Parameters
+
+Stack before call
+    prevtous contents
+        newWtdth              Word- Width of title in pixels
+        menuNum               Word-Number of menu whose width will be set
+                            f-SP
+
+
+Stack after call
+
+I   previous contents      If- SP
+
+
+Errors             None
+
+C                  extern p a scal vo i d SetMTitleWidth (newWidth , menuNum )
+
+                   Word       newWidth ;
+
+                   Word       menuNum ;
+
+
+
+
+                                                                        Menu Manager routines           13-85
+

@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 542
+folio: "12-24"
+---
+
+::::{routine} $1002 DisposeHandle
+Discards a specified block and deallocates its handle. The block is purged regardless of locked status and purge level.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE of the block to be discarded"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal void DisposeHandle (theHandle)
+
+Handle        theHandle;
+:::
+::::

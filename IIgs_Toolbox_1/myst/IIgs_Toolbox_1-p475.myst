@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 475
+folio: "10-31"
+---
+
+:::{errors}
+Memory Manager errors | NewHandle called; | any errors returned unchanged
+:::
+
+:::{c}
+```c
+extern pascal LERecHndl LENew (destRectPtr, viewRectPtr, maxTextLen)
+Rect *destRectPtr;
+Rect *viewRectPtr;
+Word maxTextLen;
+```
+:::
+::::

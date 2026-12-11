@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 531
+folio: "12-13"
+---
+
+Table 12-2 provides the attribute information in a different format.
+
+:::{table} Memory block attributes
+| Bit | Constant | Attribute | Description
+| 15 | attrLocked | Locked | If the block is locked, it is immovable and unpurgeable, regardless of the fixed or purge-level attributes. A block can thus be temporarily locked in place while it is being executed or referenced. This attribute can be changed after allocation.
+| 14 | attrFixed | Fixed | If a block is fixed, it cannot be moved when compacting memory. Code blocks should usually be fixed, but data blocks should usually not be fixed.
+| 9–8 | attrPurge | Purge level | This 2-bit number defines the purge priority of a block: 0 means the block cannot be purged, 3 means the block will be the first block purged. This attribute can be changed after allocation. See the section "Purging Memory" in this chapter for more information.
+| 4 | attrNoCross | Bank-boundary limited | Specifies that a block must not cross banks. Code blocks, for example, may never cross banks.
+| 3 | attrNoSpec | Special memory not usable | Specifies that the block may not be allocated in special memory. This is memory that was used in the Apple IIe. It includes banks $00 and $01 and the video screens.
+| 2 | attrPage | Page aligned | Specifies that the block must start on a page; that is, the block must start at a location that is a multiple of $100. For timing reasons, code or data may need to be page aligned; for example, the direct-page space for the managers and tool sets should be page aligned.
+| 1 | attrAddr | Fixed address | Specifies that the block must be at a specified address when allocated. An example is allocating the graphics screen.
+| 0 | attrBank | Fixed bank | Specifies that the block must start in a specified bank. An example is allocating a block to be used as a direct page.
+:::

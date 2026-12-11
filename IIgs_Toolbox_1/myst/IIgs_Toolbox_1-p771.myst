@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 771
+folio: "15-47"
+---
+
+## Print Manager summary
+
+This section briefly summarizes the constants, data structures, and tool set error codes contained in the Print Manager.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} Print Manager constants
+| Name | Value | Description
+| PrAbort | $80 | Abort printing
+:::
+
+:::{record} Print Manager data structures
+- ["$0", word, prVersion, "Version number of the printer driver"]
+- ["2", word, prInfo, "Printer information subrecord"]
+- ["10", word, rPaper, "Paper rectangle"]
+- ["18", word, prStl, "Style subrecord"]
+- ["2A", "14 bytes", prInfoPT, "Reserved for internal use"]
+- ["38", "24 bytes", prXInfo, "Reserved for internal use"]
+- ["50", word, prJob, "Job sub record"]
+- ["64", "38 bytes", printX, "Reserved for internal use"]
+- ["8A", word, iReserved, "Reserved for internal use"]
+:::
+
+:::{record} Printer information subrecord (PrInfoRec)
+- ["$0", word, iDev, "Printer type"]
+- ["2", word, iVRes, "Vertical resolution of printer"]
+- ["4", word, iHRes, "Horizontal resolution of printer"]
+- ["6", word, rPage, "Page rectangle"]
+:::
+
+(continued)

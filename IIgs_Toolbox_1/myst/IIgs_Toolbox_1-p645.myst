@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 645
+folio: "13-79"
+---
+
+::::{routine} $380F SetMItemID
+Specifies the ID number of a menu item.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newItemNum, "New ID number to be assigned to the item"]
+- [word, curItemNum, "Current item whose ID will be changed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SetMItemID (newItemNum , curItemNum )
+
+Word         newItemNum ;
+
+Word         curItemNum ;
+```
+:::
+::::

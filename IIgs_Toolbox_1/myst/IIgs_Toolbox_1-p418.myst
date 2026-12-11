@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 418
+folio: "9-16"
+---
+
+::::{routine} $0E0B FixRatio
+Takes two signed Integers and produces a Fixed number as a ratio of the numerator and denominator.
+
+:::{important}
+FixRatio doesn't check for the divide-by-zero condition, nor does it cause an error to occur when that condition happens. Therefore, your application must prevent that condition from occurring.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, numerator, "INTEGER specifying the input numerator"]
+- [word, denominator, "INTEGER specifying the input denominator"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fixedResult, "FIXED result"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Fixed FixRatio(numerator,denominator)
+    Integer     numerator;
+    Integer     denominator;
+```
+:::
+::::

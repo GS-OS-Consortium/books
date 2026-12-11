@@ -1,0 +1,42 @@
+An example of a I -second interrupt handler that increments a memory location is
+shown here.
+ONEHANDLER     START
+               LONGA    OFF
+               LONGI    OFF
+               PHB                                 Save environment
+               PHA
+               PHK                                 Set data bank to program
+               PLB
+               INC      LOCATION
+               LDA      #%01000000                 Clear 1-second IRQ source
+               TSB      $C032
+
+               PLA                                 Restore environment
+               PLB
+               CLC                                  Indicate IRQ was serviced
+               RTL
+               END
+
+
+
+Writing a quarter-second interrupt handler
+You can use the vector initialization routines to install a quarter-second interrupt
+handler into the quarter-second interrupt vector. You then use the IntSource routine
+to enable the quarter-second interrupt.
+
+
+Important
+Quarter-second Interrupts are reserved for AppleTa lk.
+
+The Interrupt Manager calls the quarter-second interrupt handler in 8 bit native
+mode Cm and x registers set to 1). The quarter-second interrupt handler must clear
+the hardware source of the interrupt before executing an RTI to the interrupt
+manager.
+•:• Note: Your interrupt handler must return to the interrupt manager with the carry
+    flag cleared if the interrupt source was serviced.
+
+
+
+
+14-28       Miscellaneous Tool Set routines
+

@@ -1,0 +1,42 @@
+$0AlC                 Sortlist
+                      Alphabetizes a specified list by rearranging the array of member records.
+                      If comparePtr is NIL, an internal string comparison routine is used that sorts standard
+                      alphabetical strings in ascending ASCII order. If your application needs a routine to
+                      sort members that are not standard strings, use comparePtr to point to that routine.
+                      If SortList is called before the CreateList routine, the list will be drawn correctly when
+                      CreateList is called; no DrawMember call is necessary. If CreateList is called before
+                      SortList, DrawMember must be called to draw the list in its new order.
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+         comparePtr                 Long-POINTER to comparison routine; NIL for standard comparison
+
+
+         listRecPtr                 Long-POINTER to list record
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                              I
+Errors                None
+
+C                     extern pascal void SortList (comparePtr , listRecPtr )
+
+                      VoidProcPtr        comparePtr ;
+
+                      ListRecP tr       listRecPtr ;
+
+                                                                                                      (continued)
+
+
+
+
+                                                                              List Manager routines         11-23
+

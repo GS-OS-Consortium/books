@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 458
+folio: "10-14"
+---
+
+::::{routine} $0314 LEShutDown
+Shuts down the LineEdit Tool Set and discards the LineEdit scrap.
+
+:::{important}
+If your application has started up the LineEdit Tool Set, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$1403 | leNotActiveErr | LineEdit Tool Set not active
+Memory Manager errors | DisposeHandle called; any errors returned unchanged
+:::
+
+:::{c}
+extern pascal void LEShutDown()
+:::
+::::
+
+::::{routine} $0414 LEVersion
+Returns the version number of the LineEdit Tool Set.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the LineEdit Tool Set"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word LEVersion()
+:::
+::::

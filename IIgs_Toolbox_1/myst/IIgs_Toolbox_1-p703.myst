@@ -1,0 +1,59 @@
+---
+title: ""
+pdf_page: 703
+folio: "14-49"
+---
+
+### Installing a task
+
+The following example increments a location in memory every tenth VBL.
+
+```
+Task1Hdr Data
+
+            dc          h'00000000'                 ; Space for task pointer
+
+Task1Cnt    dc          i'10'                       ; Count word preset to 10
+
+            dc          h'5AA5'                     ; Signature word $A55A
+
+            End
+
+Task1       Start
+
+            Using Task1Hdr
+
+            rep         #$20                        ; 16-bit 'm'
+
+            longa       on
+
+            phk                                     ; Data bank = program bank
+
+            plb
+
+            lda         #10                         ; Reset the task count
+
+            sta         Task1Cnt
+
+            sep         #$20                        ; 8-bit 'm'
+
+            longa       off
+
+            lda         >TestLoc                    ; Increment an address
+
+            inc         a
+
+            sta         >TestLoc
+
+            rtl
+
+            End
+```
+
+The count word indicates the number of VBL interrupts that must occur before the associated task is executed (10 in the preceding example). The application sets the count word before the task is installed, and the count word must then be maintained by either the task or the application. For recurring tasks, the task should reset the count word. For tasks that are run one time only, the application should reset the count word.
+
+:::{note} Note
+If you want to use just the tick counter feature of the Heartbeat Interrupt Handler without the task execution feature, install a task with a count of 0.
+:::
+
+SetHeartBeat decrements a nonzero count word for each VBL interrupt. If the decrement results in a count word of 0, the task is executed. A count word with a value of 0 is not decremented during a VBL interrupt. This effectively makes the task inactive until a nonzero value is stored for the count word.

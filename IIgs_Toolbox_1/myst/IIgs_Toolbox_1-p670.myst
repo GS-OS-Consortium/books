@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 670
+folio: "14-16"
+---
+
+::::{routine} $0F03 ReadAsciiTime
+Reads elapsed time since 00:00:00, January 1, 1904, converts the elapsed time to ASCII time output, and places the output at the specified address.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, bufferPtr, "POINTER to start of buffer"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ReadAsciiTime (bufferPtr)
+
+    Pointer     bufferPtr;
+:::
+<span></span>
+::::
+
+### ASCII output time
+
+The output is always 20 characters, with the most significant byte of each character set to 1. The time format is defined by the format set up in the Battery RAM by the Control Panel, as shown in Table 14-4.
+
+:::{table} ASCII time
+| Date format | Time format | ASCII time format | Values
+| 0 | 0 | mm/dd/yy HH:MM:SS AM or PM | *HH* | Hour
+| 1 | 0 | dd/mm/yy HH:MM:SS AM or PM | *MM* | Minute
+| 2 | 0 | yy/mm/dd HH:MM:SS AM or PM | *SS* | Second
+| 0 | 1 | mm/dd/yy HH:MM:SS | *mm* | Month
+| 1 | 1 | dd/mm/yy HH:MM:SS | *dd* | Day
+| 2 | 1 | yy/mm/dd HH:MM:SS | *yy* | Year
+:::

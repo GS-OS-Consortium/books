@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 530
+folio: "12-12"
+---
+
+## Assigning memory block attributes
+
+Your application controls the properties of a particular block by specifying values in a **memory attributes** word. This attribute word determines how the blocks are allocated and maintained. When a block is allocated, several of the bits in the attributes word determine how the block is allocated. These attributes can be set only when the block is allocated. However, the attributes that determine whether a block can be moved or purged (*attrLocked* and *attrPurge*) can be changed by your application after a block is created. Figure 12-8 illustrates the memory attributes word. In all of the bits except bits 9–8, a value of 1 means that the attribute applies to the block; you might think of setting the bit to 1 as applying a restriction to the block.
+
+:::{figure} figures/memory-attributes-flag.png
+:label: fig-memory-attributes-flag
+Memory attributes flag
+:::

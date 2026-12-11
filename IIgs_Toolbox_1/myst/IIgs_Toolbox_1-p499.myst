@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 499
+folio: "11-7"
+---
+
+**listRefCon:** This field is reserved for use by the application.
+
+**listScrollClr:** This field indicates a pointer to the color table of the list's scroll bar, or NIL for the default color table. The color table is shown in Figure 11-5.
+
+:::{record} List Manager scroll bar color table
+:label: fig-11-5
+- ["$0", word, barOutline, "Outline color<br>Bits 15–8 = 0 Bits 7–4 = Outline color for arrow boxes, thumb, page region<br>Bits 3–0 = 0"]
+- ["2", word, barNorArrow, "Color of arrows when not highlighted<br>Bits 15–8 = 0 Bits 7–4 = Background color (only bits 5–4 used in 640 mode)<br>Bits 3–0 = Foreground color (only bits 1–0 used in 640 mode)"]
+- ["4", word, barSelArrow, "Color of arrows when highlighted (selected)<br>Bits 15–8 = 0 Bits 7–4 = Background color (only bits 1–0 used in 640 mode)<br>Bits 3–0 = 0"]
+- ["6", word, barArrowBack, "Color of arrow box interior background<br>Bits 15–8 = 0 Bits 7–4 = Background color<br>Bits 3–0 = 0"]
+- ["8", word, barNorThumb, "Thumb's interior color when not highlighted<br>Bits 15–8 = 0 Bits 7–4 = Background color<br>Bits 3–0 = 0"]
+- ["$A", word, barSelThumb, "Reserved for future use"]
+- ["$C", word, barPageRgn, "Page region's interior color<br>Bits 15–8 = 0 Bit 8 = 1 for dotted pattern, 0 for solid<br>Bits 7–4 = Background of pattern, or color if solid Bits 3–0 = Foreground of pattern"]
+- ["$E", word, barInactive, "Color of scroll bar's interior color when inactive<br>Bits 15–8 = 0 Bits 7–4 = Background color<br>Bits 3–0 = 0"]
+:::
+
+An assembly-language example of a list record follows.
+
+```
+MyListRec   dc    i2'2,120,104,270'   ;listRect                  Rectangle starts 2 pixels down, 120 in.
+
+            dc    i2'4'                ;listSize                  4 members
+
+            dc    i2'10'               ;listView                  10 members would be visible at once;
+                                                                  thus, 6 empty slots, scroll bar inactive
+
+            dc    i2'0'                ;listType                  Multiple-selection OK, Pascal strings
+
+            dc    i2'1'                ;listStart                 First member at top of view
+
+            dc    i4'0'                ;listCtl                   Space for list control's handle
+
+            dc    i4'0'                ;listDraw                  Default draw routine
+
+            dc    i2'10'               ;listMemHeight             Each member 10 pixels tall
+
+            dc    i2'5'                ;listMemSize               Each member record is 5 bytes
+
+            dc    i4'MyList'           ;listPointer               Pointer to my list of member records
+
+            dc    i4'0'                ;listRefCon                Application defined
+
+            dc    i4'0'                ;listScrollClr             Default scroll bar color table
+```

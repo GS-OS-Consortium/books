@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 687
+folio: "14-33"
+---
+
+::::{routine} $1E03 PosMouse
+Positions mouse at specified coordinates.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, xPos, "X axis (horizontal) position of the mouse"]
+- [word, yPos, "Y axis (vertical) position of the mouse"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void PosMouse (xPos,yPos)
+
+Integer       xPos;
+
+Integer       yPos;
+
+
+
+extern pascal void PosMouse (pos)
+
+Point       pos;
+:::
+::::

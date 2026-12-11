@@ -1,0 +1,19 @@
+$1A14        LEToScrap
+             Copies the LineEdit scrap to the desk scrap.
+
+
+             Important
+             The Scrap Manager must have already been loaded a nd started up.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       Scrap Manager errors              PutScrap called; any errors returned unchanged
+
+C            extern pascal void LEToScrap ()
+
+
+
+
+                                                               Line Edit Too l Set routines     l 0-45
+

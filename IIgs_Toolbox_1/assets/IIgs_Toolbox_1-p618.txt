@@ -1,0 +1,30 @@
+$360F              GetMltemStyle
+                   Returns the text style for a specified menu item. The values are shown in Figure 13-12
+                   in the section "SetMitemStyle" in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word- Space for result
+        itemNum               Word-Number of item whose text style will be returned
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+         textStyle            Word- Text style (see Figure 13-12 in the section "SetMiteinStyle")
+                            f-SP
+
+Errors             None
+
+C                  extern pascal TextStyle GetMit e mStyle (itemNum )
+
+                   Word      itemNum ;
+
+
+
+
+13-52     Menu Manager routines
+

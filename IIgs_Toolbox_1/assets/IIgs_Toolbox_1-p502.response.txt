@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 502
+folio: "11-10"
+---
+
+The address of a list control's color table is stored in the *ctlColor* field of the list control record and can be set after the list control is created by the Control Manager routine `CreateControl`. A default color table is used if the *ctlColor* field of a list control's record is NIL (actual colors depend on the color palette used).
+
+The color table and its default values are shown in Figure 11-7.
+
+:::{record} List control color table
+:label: fig-11-7
+- ["$0", word, listFrameClr, "Frame color (black)"]
+- ["2", word, listNorTextClr, "Color of text when not highlighted (black)"]
+- ["4", word, listSelTextClr, "Color of text when highlighted (white)"]
+- ["6", word, listNorBackClr, "Color of background when not highlighted (white)"]
+- ["8", word, listSelBackClr, "Color of background when highlighted (black)"]
+:::
+
+Figure 11-8 shows a list using the default color values.
+
+:::{figure} figures/fig-11-8.png
+:label: fig-11-8
+Color table and example list
+:::

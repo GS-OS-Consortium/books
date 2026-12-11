@@ -1,0 +1,35 @@
+$2203              StotuslD
+                   Indicates whether a specified user ID is active.
+                   The call must specify the type and main!D of the desired user ID. The fields are
+                   illustrated in Figure 14-3 (see the section "GetNewID" in this chapter). If the user ID is
+                   active, no error will be returned.
+
+
+                   Important
+                   The aux/D Is Ignored during this call.
+
+
+Parameters
+
+Stack before call
+    previous contents
+          idTag                  Word-The type and main!D fields of the desired user ID
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- -- -- -- - f- SP
+                            I
+Errors             $030B        idTagNtAvlErr               No ID tag available
+
+C                  e x ter n p a sc al void Stat u s ID( i d Ta g )
+
+                   Word         idT ag;
+
+
+
+
+14-60     Miscellaneous Tool Set routines
+

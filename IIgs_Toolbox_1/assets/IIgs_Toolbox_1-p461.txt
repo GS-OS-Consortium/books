@@ -1,0 +1,57 @@
+                                       "'                                        ~        , .. '      '
+                             '   t~ - a                            '
+
+                    ..                  .--.                                 '               -
+•             '          •         '           .-    •   •     -       •L   t ~ ,    ..                                             >
+
+
+
+
+$0D14               LEClick
+                    Controls the placement and highlighting of the selection range as determined by
+                    mouse events. Call LEClick whenever a mouse-down event occurs in the view
+                    rectangle of the edit record specified by leRecHandle and the window associated with
+                    that edit record is active. The eventPtr parameter should be a pointer to the mouse-
+                    down event record.
+                    LEClick unhighlights the old selection range unless the selection range is being
+                    extended. If the mouse moves, meaning that a drag is occurring, LEClick expands or
+                    shortens the selection range accordingly. In the case of a double click, the word
+                    under the cursor (plus any following spaces) becomes the selection range; dragging
+                    expands or shortens the selection a word at a time. In the case of a triple click, the
+                    entire line becomes the selection range. LEClick keeps control until the mouse button
+                    is released.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         eventPtr                                   Long-POINTER to mouse-down event record
+
+
+      leRecHandle                                   Long-HANDLE to edit record
+
+                                            f-SP
+
+
+Stack after call
+
+
+- --
+    previous contents
+          - --           - - f- SP
+                                       I
+Errors              Memory Manager errors                                                          Returned unchanged
+                     QuickDraw II errors                                                           Returned unchanged
+
+C                    exter n pascal v oid LECl i ck (e ventPtr ,l eRecHand le )
+
+                     Even tRecordPtr                               eventPtr ;
+
+                     LERe cHndl                              leRecHandle ;
+
+
+
+
+                                                                                                                LlneEdlt Tool Set routines   10-17
+

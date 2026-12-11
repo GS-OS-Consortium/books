@@ -1,0 +1,50 @@
+Default message
+The default system failure message displays a sliding Apple below a message as
+follows:
+F ATA L SY STEM ERROR-> XXXX
+
+
+
+- - - - - - - - - - - -- - -            •
+If a system failure call is made with a user-defined message, the message is displayed
+starting at the upper-left corner of the screen. (The text may be moved down by
+embedding carriage return characters in the text.) The user-defined message may
+contain 1 to 254 characters.
+( USER - DEFINED MESSAGE )   ( XXXX )
+
+
+
+- - - - - -- - - - -- ·
+If strPtr is set to 0, the default system failure message and the error code passed as the
+tool input are displayed. If strPtr is set to point to an ASCII string, the ASCII string
+will be displayed with the error code. The first byte of the ASCII string should contain
+a count equal to the number of characters to be displayed. The ASCII string should
+have the most significant byte turned off.
+
+Table 14-8
+System failure error codes
+Code         Name                       Description
+
+$0001        pdosUnClmdintErr           Unclaimed interrupt (ProDOS 16)
+$0004        divByZeroErr               Division by 0
+$000A        pdosVCBErr                 Volume control block unusable (ProDOS 16)
+$000B        pdosFCBErr                 File control block unusable (ProDOS 16)
+$000C        pdosB1k0Err                Block zero allocated illegally (ProDOS 16)
+$000D        pdosintShdwErr             Interrupt with I/0 shadowing off (ProDOS 16)
+$0015        segLoaderlErr              Segment Loader error
+$0017        sPackageOErr               Can't load a package
+$0018        packagelErr                Can't load a package
+$0019        package2Err                Can't load a package
+$001A        package3Err                Can't load a package
+$001B        package4Err                Can't load a package
+$001C        packageSErr                Can't load a package
+$001D        package6Err                Can't load a package
+$001E        package7Err                Can't load a package
+$0020        package8Err                Can't load a package
+                                                                                (c ontinued)
+
+
+
+
+                                                               Miscella neous Tool Set routines   14-55
+

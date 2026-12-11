@@ -1,0 +1,44 @@
+$260B               lnt2Dec
+                    Takes a signed or unsigned Integer and produces an Integer Math string representing
+                    the value in decimal format. The string must consist of digits and blanks. If the string
+                    does not fill up the space, pad the string at the left with blanks or zeros.
+                    The ASCII characters in the string have the high-order bit clear. If wordValue is
+                    signed and negative, the string will contain an ASCII minus sign to the left of the most
+                    significant digit.
+
+Parameters
+
+Stack before call
+
+     prevfous contents
+         wordValue                 Word-INTEGER to be converted
+
+--         strPtr          --·     Long-POINTER to space for Integer Math string
+
+          strlength                Word-Length of Integer Math string
+         stgnedFlag                Word-BOOLEAN; TRUE if wordValue is signed, FALSE if unsigned
+                                 f-SP
+
+
+Stack after call
+
+     prevtous contents
+- - - - - - - - f- SP
+                              I
+Errors              $0B04         imStrOverflow       Length of string is too short to represent the value
+
+C                   extern pascal void Int2Dec(wordValue,strPtr,strLength,signedFlag)
+
+                    Integer          wordValue;
+
+                    Pointer          strPtr;
+
+                    Word          strLength;
+
+                    Boolean          signedFlag;
+
+
+
+
+                                                                Integer Math Tool Set routines          9-29
+

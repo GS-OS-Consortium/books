@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 688
+folio: "14-34"
+---
+
+::::{routine} $1703 ReadMouse
+Returns mouse position, status, and mode.
+
+:::{note} Note
+The value of *mouseStatus* is the same as the low-order byte of *intStatus* as defined in Figure 14-2 (see the section "ServeMouse" in this chapter); the value of *mouseMode* is the same as that shown in Table 14-7 (see the section "SetMouse" in this chapter).
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, xPosition, "X position of the mouse"]
+- [word, yPosition, "Y position of the mouse"]
+- [word, [status, mode], "Mouse status | Mouse mode"]
+- sp
+:::
+:::
+
+:::{errors}
+$0309 | unCnctdDevErr | Dispatch attempted to unconnected device
+:::
+
+:::{c}
+extern pascal MouseRec ReadMouse ()
+:::
+::::

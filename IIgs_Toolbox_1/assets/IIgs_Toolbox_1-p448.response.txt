@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 448
+folio: "10-4"
+---
+
+:::{table} Table 10-1 (continued)
+LineEdit Tool Set routines and their functions
+| Routine | Description
+| --- | ---
+| Scrap handling routines |
+| {call}`LEFromScrap` | Copies the desk scrap to the LineEdit scrap
+| {call}`LEToScrap` | Copies the LineEdit scrap to the desk scrap
+| {call}`LEScrapHandle` | Returns a handle to the LineEdit scrap
+| {call}`LEGetScrapLen` | Returns the size of the LineEdit scrap in bytes
+| {call}`LESetScrapLen` | Sets the size of the LineEdit scrap to a specified number of bytes
+| Miscellaneous routines |
+| {call}`LESetHilite` | Sets the leHiliteHook field of a specified edit record to a specified address
+| {call}`LESetCaret` | Sets the leCaretHook field of a specified edit record to a specified address
+:::
+
+## Edit records
+
+To edit a line of text on the screen, LineEdit needs to know where and how to display the text, where to store the text, and other information related to editing. This display, storage, and editing information is contained in an **edit record** that defines the complete editing environment.
+
+You prepare to edit text by specifying a destination rectangle in which to draw the text and a view rectangle in which the text will be visible. LineEdit incorporates the rectangles and the drawing environment of the current GrafPort into an edit record and returns a handle to the record. Most LineEdit routines require you to pass this handle as a parameter.
+
+In addition to the two rectangles and a description of the drawing environment, the edit record also contains
+
+* A handle to the text to be edited
+* A pointer to the GrafPort in which the text is displayed
+* The current selection range, which determines which characters will be affected by the next editing operation
+* The justification style of the text
+
+You usually don't need to know the exact structure of an edit record, because you should always use the LineEdit routines to change any of the fields. However, in case your application needs to directly read some values from an edit record, the record's structure at the time of publication is illustrated in Figure 10-1.
+
+:::{note} Note
+The record may grow longer in the future.
+:::

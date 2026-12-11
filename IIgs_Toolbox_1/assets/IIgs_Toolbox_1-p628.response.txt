@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 628
+folio: "13-62"
+---
+
+### Keyboard equivalents and the {call}`MenuKey` routine
+
+For the returned key, bit 8 should be set. The application can then easily determine whether the Apple key was held down when the character key was pressed. When the *Event Manager* returns a key-down message, you can clear the low-order byte of the event modifier flag and then OR it with the event message (where the key is). Then {call}`MenuKey` will check the flag for you.
+
+Any lowercase key is changed to uppercase before being used. {call}`MenuKey` also makes some other changes to accommodate the way the key is packed into the item's record.

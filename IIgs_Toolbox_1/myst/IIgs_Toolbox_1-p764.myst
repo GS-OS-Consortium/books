@@ -1,0 +1,39 @@
+---
+title: PrPicFile
+pdf_page: 764
+folio: "15-40"
+---
+
+::::{routine} $1213 PrPicFile
+Prints a spooled document. If spool printing is being used, your application should normally call PrPicFile after it calls the PrCloseDoc routine.
+
+The print record should be the printer record already used for this job. The spool file name and version number are taken from the job subrecord of this print record.
+
+After printing is successfully completed, the Print Manager deletes the spool file from the disk.
+
+You'll normally pass NIL for the *printGrafPortPtr*. The Print Manager will then allocate the memory blocks it needs from the Memory Manager.
+
+:::{important}
+Be sure not to pass a pointer to the same GrafPort you received from PrOpenDoc. If that port was allocated by the PrOpenDoc routine itself (that is, if the printGrafPortPtr to PrOpenDoc was NIL), then the PrCloseDoc routine will have disposed of the port, making your pointer to it invalid. If you provided your own memory for PrOpenDoc, you can use the same memory again for PrPicFile.
+:::
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, printRecordHandle, "HANDLE to print record"]
+- [long, printGrafPortPtr, "POINTER to printing GrafPort; NIL for default allocation"]
+- [long, statusRecPtr, "POINTER to printer status record (see Figure 15-13)"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1302 | portNotOn | Specified port not selected in Control Panel
+Memory Manager errors | | Returned unchanged
+:::
+::::

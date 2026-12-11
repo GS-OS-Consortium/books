@@ -1,0 +1,25 @@
+C                 e xtern pascal GrafPortPtr PrOpenDoc (pri ntRecordHandle , printGrafPortPtr )
+
+                  PrRecHndl        printRecordHandle ;
+
+                  GrafPortPtr        printGrafPortPtr ;
+
+
+
+
+More about PrOpenDoc parameters
+The print record with the printRecordHandle will be used for this printing operation;
+you should already have validated this print record.
+Depending on the setting of the b]DocLoop field in the job subrecord, the GrafPort
+to be used for printing will be set up for draft or spool printing. For spool printing,
+the spool file name, volume reference number, and version number are taken from
+the job subrecord.
+The printGrajPortPtr parameter is normally NIL. If the application passes a pointer
+to its own Grafport, the Print Manager will use it; otherwise, the routine allocates a
+new GrafFort and returns a pointer to that GrafPort.
+
+
+
+
+                                                                        Print Manager routines    15-37
+

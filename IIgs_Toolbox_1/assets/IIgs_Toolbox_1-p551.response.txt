@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 551
+folio: "12-33"
+---
+
+::::{routine} $2302 HUnlockAll
+Unlocks all of the blocks for a specified user ID. Unlocked blocks can be moved or purged during memory compaction.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "User ID of the blocks to be unlocked"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0207 | idErr | Invalid user ID
+:::
+
+:::{c}
+extern pascal void HUnlockAll(userID)
+
+Word userID;
+:::
+::::

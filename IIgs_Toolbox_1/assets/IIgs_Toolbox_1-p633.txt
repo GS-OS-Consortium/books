@@ -1,0 +1,41 @@
+$2DOF                NewMenu
+                     Allocates space for a menu list and its items. A menu string that describes menu titles,
+                     items, and special flags must be passed to the routine. See the section "Menu Lists:
+                     Menu Lines and Item Lines" in this chapter for the format needed.
+                     The menu pointed to by menUStringPtr can then be inserted in the default system
+                     menu bar by an InsertMenu call.
+                     Call DisposeMenu to deallocate the menu list when you are finished. To set the colors
+                     of the menu bar, see the section "SetBarColor" in this chapter.
+
+Parameters
+
+Stack before call
+
+    previous contents
+
+         longspace               Long-Space for result
+
+-- menUStringPtr                 Long-POINTER to an array of menu lines and item lines
+
+
+
+
+Stack after call
+
+    previous contents
+
+      menuHandle                 Long-HANDLE to menu ; 0 if error
+
+                                f-SP
+
+Errors               None
+
+C                    extern pascal CtlRecHndl NewMenu (menuStringPtr )
+
+                     Poin ter      menuStringPtr ;
+
+
+
+
+                                                                        Menu Manager routi nes         13-67
+

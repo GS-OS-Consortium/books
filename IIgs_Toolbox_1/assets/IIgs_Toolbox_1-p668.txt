@@ -1,0 +1,32 @@
+$0D03              ReadTimeHex
+                   Returns current time in hexadecimal format.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+       wordspace              Word-Space for result
+       wordspace              Word-Space for result
+       wordspace              Word-Space for result
+                           ~SP
+
+
+Stack after call
+
+    previous contents
+    weekDay I null             Byte-Day of week Cl-7, with 1 = Sunday ... ) I Byte-Filling word
+     month I day               Byte-Month (0-11, with O = January ... ) I Byte-Date (0-30)
+    curYear I hour             Byte-Current year minus 1900 I Byte-Hour (0-23)
+     minute I second         Byte-Minute (0- 59) I Byte-Second (0-59)
+                            ~SP
+
+Errors             None
+
+C                  exter n pascal TimeRec Re adTi me Hex ()
+
+
+
+
+14-14     Miscellaneous Tool Set routines
+

@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 625
+folio: "13-59"
+---
+
+::::{routine} $230F MenuGlobal
+Specifies a mask that determines how the Menu Manager performs tasks. If *menuGlobalMask* has bit 15 set to 1, the mask will be ANDed with the global flag. If *menuGlobalMask* has bit 15 set to 0, the mask will be ORed with the global flag. *MenuGlobal* also returns the current state of the global flag in *menuGlobalFlag*.
+
+:::{important}
+At the time of publication, all bits except 15 and 0 are reserved for future use.
+:::
+
+The *MenuGlobal* routine can use bit 0 to turn menu help on or off and return the current state of menu help. This feature allows users find out how inactive items can be made active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuGlobalMask, "Global mask (see Table 13-6)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuGlobalFlag, "Current state of menu global flag (see Table 13-7)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word MenuGlobal (menuGlobalMask)
+
+Word      menuGlobalMask;
+:::
+::::
+
+(continued)

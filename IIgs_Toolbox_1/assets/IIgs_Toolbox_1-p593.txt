@@ -1,0 +1,33 @@
+The mDrawMltem operation
+The mDrawMitem command is a request to draw an item in its highlighted or
+unhighlighted state. If menuParam is positive, it is the item number and should be
+drawn unhighlighted. If menuParam is negative, it should be drawn highlighted.
+Bits 14 to O of menuParam are the same as the item number returned by the
+mChoose operation of your definition procedure.
+
+Stack upon entry
+      previous contents
+         wordspace              Word-Space for result
+        menuMessage             Word-mDrawMitem
+
+-- theMenuHandle --·            Long-HANDLE to menu
+
+
+ --        rectPtr        --·   Long-POINTER to RECT of rectangle enclosing menu
+
+          xHttPt                Word-Undefined
+          yHitPt                Word-Undefined
+        menuParam               Word-Item number; high bit set to highlight, clear for unhighlighted
+       Rn      I RTL            3 bytes-RTL address
+       RTL     If- SP
+Stack before Rn
+      previous contents
+         menuResult             Word-Undefined
+        Rn     I RTL            3 bytes-RTL address
+        RTL    If- SP
+
+
+
+
+                                                                   Defining your own menus        13-27
+

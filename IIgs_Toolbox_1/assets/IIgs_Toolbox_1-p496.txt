@@ -1,0 +1,46 @@
+The fields of the list record are as follows:
+listRect: This field defines the list's enclosing rectangle, not including the list's
+vertical scroll bar. The field is a RECT data structure defining the top, left, bottom,
+and right pixel coordinates. The specified points are local to the window in which
+the list appears; that is, the top number defines the number of pixels from the top of
+the window's content region, and the left number defines the numbers of pixels from
+the left side of the window's content region. This is true no matter where on the
+screen the window appears.
+The minimum height of the rectangle is 40 pixels. The right side of the rectangle
+should be the left side plus the length of the largest possible string in the list, plus 20
+(because strings are printed 10 pixels in from the left side of the list, and the right
+margin should also be 10).
+The bottom side can be computed using the following simple equation:
+topSide + (listView • listMemHeight) + 2
+2         + (    10          •     10         ) + 2 = 104
+listSize: This field specifies the total number of members in the list. This value can
+range from $0000 to $3FFF, where O means no members in the list. The pointer to
+the list is stored in the listPointer field.
+listView: This field specifies the number of members that could be displayed at any
+one time in the list. If the total number of members is greater than listView, the user
+must scroll to see the additional members.
+If the total number of members is smaller than listView, empty slots will be displayed.
+In this case, the list's scroll bar will be inactive because all members are in view and
+the user does not need to scroll to see the data.
+listType: Two bits of this field are defined, and the others reserved.
+
+
+i1sl14l13112l1111019 I aI 7 I 6 Is I 4 I 3I 2 I 1Io I
+l
+    Reserved; set to O   J                           JJ
+                                        listSelect
+                  Only single selection allowed = l
+        Arbitrary and range selection allowed = 0
+
+                                            listStrlng
+             C string-type (SOD-terminated) string = l
+                 Pascal-type (length-byte) string.c: O
+
+Figure 11-2
+The listType bit flag
+
+
+
+
+11-4        Chapter 11 : List Manager
+

@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 494
+folio: "11-2"
+---
+
+:::{table} List Manager routines and their functions
+| Routine | Description
+|---|---
+| **Housekeeping routines** |
+| {call}`ListBootInit` | Initializes the List Manager; called only by the Tool Locator—must not be called by an application
+| {call}`ListStartUp` | Starts up the List Manager for use by an application
+| {call}`ListShutDown` | Shuts down the List Manager when an application quits
+| {call}`ListVersion` | Returns the version number of the List Manager
+| {call}`ListReset` | Resets the List Manager; called only when the system is reset—must not be called by an application
+| {call}`ListStatus` | Indicates whether the List Manager is active
+| **List routines** |
+| {call}`CreateList` | Creates a list control using a specified list record
+| {call}`NewList` | Resets the list control according to a specified list record
+| {call}`SortList` | Alphabetizes a specified list by rearranging the array of member records
+| {call}`GetListDefProc` | Returns a pointer to the list control's definition procedure
+| **Member routines** |
+| {call}`DrawMember` | Draws one or all members of a specified list
+| {call}`NextMember` | Searches a specified list record, starting with a specified member, and returns a pointer to the member record of the next selected member found
+| {call}`ResetMember` | Searches a specified list record, starting with the first member, returns a pointer to the member record of the first selected member found, and deselects (but does not redraw) the member
+| {call}`SelectMember` | Selects a specified member, deselects any other selected members in the list, and scrolls the list so that the specified member is at the top of the list display
+:::
+
+## List controls and list records
+
+A **list control** is a custom control that displays lists of similar data. The initial appearance of the list control is defined by the **list record**, as shown in Figure 11-1.
+
+:::{important}
+If you want to change the list control after it is created, you must change the list control record, not the list record. Changing information in the list record after the list control is created does not affect the control. See the section "List Control Records" in this chapter.
+:::

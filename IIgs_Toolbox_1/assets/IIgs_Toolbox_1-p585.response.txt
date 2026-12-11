@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 585
+folio: "13-19"
+---
+
+## Menu records
+
+A **menu record** provides information about one of the menus in a menu bar. Only the first part of the menu record is defined. The defined part of the record is illustrated in Figure 13-8, and each field is explained in detail following the figure.
+
+:::{record} Menu record
+:label: fig-13-8
+- ["$0", word, menuID, "Menu ID number"]
+- ["2", word, menuWidth, "Menu width"]
+- ["4", word, menuHeight, "Menu height"]
+- ["7", long, menuProc, "POINTER to menu definition procedure;<br>NIL for standard menu"]
+- ["A", byte, menuFlag, "Bit flag (see Figure 13-9)"]
+- ["B", byte, menuRes, "Reserved for internal use"]
+- ["C", byte, firstItem, "Reserved for future use"]
+- ["D", byte, numOfftems, "Reserved for future use"]
+- ["E", word, titleWidth, "Title width"]
+- ["11", long, titleName, "POINTER to Pascal-type menu string"]
+- ["14", three bytes, "", "Rest of<br>record is<br>undefined"]
+:::
+
+**menuID:** See the section "ID Number Assignment" in this chapter.
+
+**menuWidth:** The width of the menu is usually set by the {call}`CalcMenuSize` routine. However, this value can be changed by the application. If the width is set to be too narrow, text will be drawn outside of the menu and thus will alter other elements on the screen.
+
+**menuHeight:** The height of the menu is generally set by {call}`CalcMenuSize`. However, this value can be changed by the application. If the height is set to be too short, text will be drawn outside of the menu and thus will alter other elements on the screen.

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 434
+folio: "9-32"
+---
+
+::::{routine} $1A0B Long2Fix
+Converts a specified Longint value to its corresponding Fixed value. Overflows are pinned to the most positive or negative value, depending on the sign of the input.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, longIntValue, "LONGINT value to be converted"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fixedResult, "FIXED result of the conversion; pinned if out-of-range"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Fixed Long2Fix(longValue)
+
+    Longint    longValue;
+:::
+::::

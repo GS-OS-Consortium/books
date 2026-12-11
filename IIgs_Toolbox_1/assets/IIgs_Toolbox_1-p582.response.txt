@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 582
+folio: "13-16"
+---
+
+:::{figure} figures/figure-13-4.png
+:label: fig-13-4
+Dividing lines and underlines
+:::
+
+Figure 13-4 shows two menus with the same information. Menu A uses dividing lines and has 9 items (dividing lines count as items). Menu B uses underlines and has 7 items (underlines don't count as items). Menu B looks crowded and would look even worse if one of the underlined items had descending lowercase letters.
+
+## ID number assignment
+
+ID numbers must be assigned in the menu and item line list. The ID numbers must be allocated as shown in Table 13-4.
+
+:::{important}
+A menu ID must be unique for each menu; that is, no two menus can have the same ID or the system will fail. Similarly, no two items can have the same item ID.
+:::
+
+:::{table} ID number assignment
+| Hex number | Decimal number | Description
+| Menu ID numbers | |
+| $0000 | 0 | Reserved for internal use; usually indicates first menu in bar
+| $0001–$FFFE | 1–65534 | Reserved for application use
+| $FFFF | 65535 | Reserved for internal use; usually indicates last menu in bar
+| Item ID numbers | |
+| $0000 | 0 | Reserved for internal use; usually indicates first item in menu
+| $0001–$00F9 | 1–249 | Reserved for desk accessory items
+| $00FA | 250 | Reserved for Undo edit item
+| $00FB | 251 | Reserved for Cut edit item
+| $00FC | 252 | Reserved for Copy edit item
+| $00FD | 253 | Reserved for Paste edit item
+| $00FE | 254 | Reserved for Clear edit item
+| $00FF | 255 | Reserved for Close command item
+| $0100–$FFFE | 256–65534 | Reserved for application use
+| $FFFF | 65535 | Reserved for internal use; usually indicates last item in menu
+:::
+
+After the {call}`NewMenu` call has been completed, you can change the ID numbers with the {call}`SetMitemID`, {call}`GetMitem`, and {call}`SetMenuID` routines.

@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 720
+folio: "14-66"
+---
+
+:::{table} Table 14-10 (continued)
+Miscellaneous Tool Set constants
+| Name | Value | Description
+|---|---|---
+| Battery RAM parameter reference numbers | |
+| layout4 | $0045 | Fourth keyboard layout
+| layout5 | $0046 | Fifth keyboard layout
+| layout6 | $0047 | Sixth keyboard layout
+| layout7 | $0048 | Seventh keyboard layout
+| layout8 | $0049 | Eighth keyboard layout
+| layout9 | $004A | Ninth keyboard layout
+| layout10 | $004B | Tenth keyboard layout
+| layout11 | $004C | Eleventh keyboard layout
+| layout12 | $004D | Twelfth keyboard layout
+| layout13 | $004E | Thirteenth keyboard layout
+| layout14 | $004F | Fourteenth keyboard layout
+| layout15 | $0050 | Fifteenth keyboard layout
+| layout16 | $0051 | Sixteenth keyboard layout
+| aTalkNodeNo | $0080 | AppleTalk node number
+| GetAddr parameter reference numbers | |
+| irqIntFlag | $0000 | Reserved for internal use
+| irqDataReg | $0001 | Reserved for internal use
+| irqSerial1 | $0002 | Reserved for internal use
+| irqSerial2 | $0003 | Reserved for internal use
+| irqAplTlkHi | $0004 | Reserved for internal use
+| tickCnt | $0005 | Tick counter
+| irqVolume | $0006 | IRQ volume
+| irqActive | $0007 | IRQ active
+| irqSndData | $0008 | IRQ sound data
+| brkVar | $0009 | Variables after a BRK
+| evMgrData | $000A | Event Manager data
+| mouseSlot | $000B | Mouse location/flag
+| mouseClamps | $000C | Mouse clamps
+| absClamps | $000D | Absolute clamps
+| sccIntFlag | $000E | Serial Communications Controller (SCC) interrupt flag
+| Hardware Interrupt status (returned by GetIRQEnable) | |
+| extVGCInt | $01 | External VGC interrupts enabled
+| scanLineInt | $02 | Scan line interrupts enabled
+| adbDataInt | $04 | Apple Desktop Bus interrupts enabled
+| oneSecInt | $10 | 1-second interrupts enabled
+| quartSecInt | $20 | Quarter-second interrupts enabled
+| vbInt | $40 | Vertical blanking interrupts enabled
+| kbdInt | $80 | Keyboard interrupts enabled
+:::

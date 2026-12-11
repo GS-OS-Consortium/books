@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 671
+folio: "14-17"
+---
+
+::::{routine} $2403 FWEntry
+Allows some Apple II emulation-mode entry points to be supported from full native mode. {call}`FWEntry` preserves the state of the data bank and direct page registers before it dispatches to the firmware entry point. During the execution of the firmware task, the data bank and direct page registers are set to 0; the registers are restored on return from the firmware entry point.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, aRegValue, "Accumulator at entry (low-order byte only)"]
+- [word, xRegValue, "X register at entry (low-order byte only)"]
+- [word, yRegValue, "Y register at entry (low-order byte only)"]
+- [word, eModeEntryPt, "Emulation mode entry point"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, status, "Processor status at exit (high-order byte only)"]
+- [word, aRegExit, "Accumulator at exit (low-order byte only)"]
+- [word, xRegExit, "X register at exit (low-order byte only)"]
+- [word, yRegExit, "Y register at exit (low-order byte only)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

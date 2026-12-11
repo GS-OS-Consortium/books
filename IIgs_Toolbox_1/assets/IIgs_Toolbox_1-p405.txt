@@ -1,0 +1,47 @@
+Table 9-1 (continued)
+Integer Math Tool Set routines and their functions
+
+Routine           Description
+
+Integer Math string routines
+Int2Hex           Takes an. unsigned Integer and produces an Integer Math string representing the value
+                  in hexadecimal format
+Long2Hex          Takes an unsigned Longint value and produces an Integer Math string representing the
+                  value in hexadecimal format
+Hex2Int           Takes an Integer Math string representing a hexadecimal value and returns an
+                  unsigned Integer
+Hex2Long          Takes an Integer Math string representing a hexadecimal value and returns an
+                  unsigned Longint
+Int2Dec           Takes a signed or unsigned Integer and produces an Integer Math string representing
+                  the value in decimal format
+Long2Dec          Takes a signed or unsigned Longint value and produces an Integer Math string
+                  representing the value in decimal format
+Dec2Int           Takes an Integer Math string representing a decimal value and returns a signed or
+                  unsigned Integer
+Dec2Long          Takes an Integer Math string representing a decimal value and produces a Longint
+                  value
+Hexit             Takes an unsigned Integer and returns a 4-byte Integer Math string representing the
+                  value in hexadecimal format
+
+
+
+
+Rounding and pinning
+When the result of a computation cannot be represented exactly in a destination's
+format due to insufficient precision, the Integer Math Tool Set will usually round the
+result. A rounded result is the nearest representable value to the actual value, with
+ties going to the value with the larger magnitude. Those Integer Math Tool Set
+routines that use rounding are identified as such in their descriptions. Some Integer
+Math routines do not round; in those cases, the delivered result will be the nearest
+representable value that is less than the actual value.
+The Integer Math Tool Set uses another concept to handle overflows that occur when
+the magnitude of the result exceeds the destination format. In these cases, the tool
+set usually supports pinning, which assigns positive overflows to the largest positive
+representable value and negative overflows to the largest negative representable
+value.
+
+
+
+
+                                                                      Rounding and pinning         9-3
+

@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 695
+folio: "14-41"
+---
+
+```
+      CALL   WRITE(f,BufPtr,HowMuch)   ; Perform I/O to write "HowMuch" bytes from
+                                       ; "BufPtr" to file "f"
+
+      lda    PicSize                   ; See if any more to pack
+      bne    loop                      ; If there is, go back for more
+      rts
+
+PicPtr    ds     4                     ; Set to $e12000 on entry (screen area)
+PicSize   ds     2                     ; Size of a picture; set to $7d00 on entry
+BufPtr    ds     4                     ; Set to point to "Buffer" on entry
+BufSize   dc     i2'$400'              ; Local buffer for storing packed data
+HowMuch   ds     2                     ; Local storage for value from PackBytes
+Buffer    ds     $400                  ; Actual buffer
+      END
+```
+
+*

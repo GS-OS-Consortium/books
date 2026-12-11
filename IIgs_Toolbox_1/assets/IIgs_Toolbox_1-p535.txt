@@ -1,0 +1,39 @@
+$0202              MMStartUp
+                   Starts up the Memory Manager for use by an application.
+
+
+                   Important
+                   Your application must make this call before it makes any other Memory Manager
+                   ca lls.
+
+                   You must save the value returned as user!Dto use when your application quits.
+                   •!• Note: If you're writing an application for operating systems such as ProDOS 8 or
+                       DOS 3.3 and the call is not made from a valid block, an ID error occurs. If this
+                       happens, your application should call the User ID Manager for an ID number and
+                       then call the Memory Manager to allocate the application's program segments.
+                       For more information about the User ID Manager, see the section "User IDs" in
+                       this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+          user!D               Word-User ID assigned to the application by the operating system
+                            f-SP
+
+Errors             $0207      idErr                  Invalid user ID
+
+C                  e xter n pascal Word MMSta r tUp ()
+
+
+
+
+                                                    Memory Manager housekeeping routines           12- 17
+

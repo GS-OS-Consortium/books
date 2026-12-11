@@ -1,0 +1,39 @@
+$2802                BlockMove
+                     Copies a specified number of bytes from a source to a destination. Block.Move works
+                     correctly even if source and destination overlap or cross bank boundaries. No
+                     address validation is performed; Block.Move simply overwrites everything.
+
+Parameters
+
+Stack before call
+     previous contents
+--       sourcePtr        --·       Long-POINTER to start of bytes to be copied
+
+
+--        destPtr         -- ·      Long-POINTER to starting address where bytes will be written
+
+
+--         count          --·       Long-Number of bytes to be copied
+
+                                 <-- SP
+
+Stack after call
+
+     previous contents
+--------<--SP
+                                I
+Errors               None
+
+C                    extern pascal void BlockMove (sourcePt r, destPt r, count )
+
+                     Pointer          sourcePtr;
+
+                     Pointer          destPtr ;
+
+                     Longword          count ;
+
+
+
+
+                                                                      Memory Manager routines       12-21
+

@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 638
+folio: "13-72"
+---
+
+::::{routine} $1FOF SetMenuFlag
+Sets the menu to a specified state. If you change a flag that affects the appearance of a menu title, call the {call}`DrawMenuBar` routine after the {call}`SetMenuFlag` call.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newValue, "New bit value to set (see Table 13-8)"]
+- [word, menuNum, "Number of menu whose state will be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMenuFlag(newValue , menuNum )
+
+Word         newValue ;
+
+Word         menuNum ;
+:::
+::::
+
+:::{table} Menu flag values
+| Name | Value | Description
+| enableMenu | $FF7F | Menu will not be dimmed and will be selectable
+| disableMenu | $0080 | Menu will be dimmed and not selectable
+| colorReplace | $FFDF | Menu's title and background will be redrawn in highlighted state
+| xorTitleHilite | $0020 | Menu's title will be XORed to highlighted state
+| standardMenu | $FFEF | Menu will be considered a standard menu
+| customMenu | $0010 | Menu will be considered a custom menu
+:::

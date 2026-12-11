@@ -1,0 +1,31 @@
+$180B                 HiWord
+                      Returns high-order word of a Long input.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace                    Word- Space for result
+
+         long Value                 Long-Value whose high-order word will be returned
+
+                                f-SP
+
+
+Stack after call
+
+    prevtous contents
+       wordResult                 Word-High-order word of longValue
+                                f-SP
+
+Errors                None
+
+C                     exte rn p a scal Word HiWord (l o ngVal ue)
+
+                      Long wo r d     l o ng Value ;
+
+
+
+
+9-28        Integer Math Tool Set routines
+

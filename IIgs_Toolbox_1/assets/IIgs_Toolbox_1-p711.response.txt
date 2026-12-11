@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 711
+folio: "14-57"
+---
+
+::::{routine} $2003 GetNewID
+Creates a new user ID. The user ID marks memory segments as belonging to a specific application or desk accessory. The routine passes the *type* and *auxID* to the User ID Manager, which concatenates the next available *mainID* to the *type* and *auxID* fields. The resulting user ID is returned to the caller. The fields are illustrated in Figure 14-3.
+
+The *type* field must be nonzero. Only 255 ID tags can be assigned for any *type* ID.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, idTag, "High-order byte = *type* and *auxID* fields; low-order byte = $0000"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "Complete user ID"]
+- sp
+:::
+:::
+
+:::{errors}
+$0301 | badInputErr | Bad input parameter
+$030B | idTagNtAvlErr | No ID tags available
+:::
+
+:::{c}
+extern pascal Word GetNewID(idTag)
+
+Word     idTag;
+:::
+::::
+
+(continued)

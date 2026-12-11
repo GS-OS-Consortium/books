@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 473
+folio: "10-29"
+---
+
+### Special characters
+
+If `theKey` contains one of the special characters, {call}`LEKey` takes the action shown in Table 10-3.
+
+:::{table} LEKey actions and special characters
+| Character | Action
+| Backspace | Deletes the selection range or the character immediately to the left of the insertion point
+| Control-F | Deletes the selection range or the character immediately to the right of the insertion point
+| Control-X | Deletes the selection range or the entire line
+| Control-Y | Deletes the selection range or the text from the insertion point to the end of the line
+| Left Arrow or<br>Right Arrow | Moves the insertion point one character at a time
+| Option-Left Arrow or<br>Option-Right Arrow | Moves the insertion point one word at a time
+| Apple-Left Arrow or<br>Apple-Right Arrow | Moves the insertion point to the beginning or end of the line
+| Shift-Left Arrow or<br>Shift-Right Arrow | Extends or shortens the selection range one character at a time
+| Shift-Option-Left Arrow or<br>Shift-Option-Right Arrow | Extends or shortens the selection range one word at a time
+| Shift-Apple-Left Arrow or<br>Shift-Apple-Right Arrow | Selects from the insertion point to the beginning or end of the line
+:::

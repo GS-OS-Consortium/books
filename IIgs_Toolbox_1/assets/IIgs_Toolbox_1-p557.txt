@@ -1,0 +1,31 @@
+$1302              PurgeAII
+                   Purges all of the purgeable blocks for a specified user ID. Only purgeable, unlocked
+                   blocks are purged. If any of the blocks were not purgeable, an error occurs, but any
+                   purgeable blocks are purged anyway.
+
+Parameters
+
+Staclc before call
+    previous contents
+          user!D                Word-User ID whose blocks will be purged
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors             $0204         lockErr                 Illegal operation on a locked or immovable block
+                   $0205         pu r geErr              Attempt to purge an unpurgeable block
+                   $0207         idErr                   Invalid user ID
+
+C                    e xter n pa s cal void PurgeAll (u s e rID )
+
+                     Word        userID;
+
+
+
+
+                                                                       Memo ry Manager routines       12-39
+

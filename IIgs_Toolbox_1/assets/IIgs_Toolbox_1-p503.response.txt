@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 503
+folio: "11-11"
+---
+
+## Using the List Manager
+
+This section discusses how the List Manager routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter. The List Manager depends upon the presence of the tool sets shown in Table 11-2 and requires that at least the indicated version of the tool set be present.
+
+:::{table} List Manager-other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+|---|---|---
+| $01 | #01 | Tool Locator | 1.0
+| $02 | #02 | Memory Manager | 1.0
+| $03 | #03 | Miscellaneous Tool Set | 1.0
+| $04 | #04 | QuickDraw II | 1.0
+| $06 | #06 | Event Manager | 1.0
+| $0E | #14 | Window Manager | 1.3
+| $10 | #16 | Control Manager | 1.3
+:::
+
+Your application must make the {call}`ListStartUp` call before it makes any other List Manager calls. Conversely, when your application quits, it must make the {call}`ListShutDown` call.
+
+Your first step is to build a list. After the list is generated, you may want to call the {call}`SortList` routine, which will alphabetize the list if the member strings are composed of ASCII characters.
+
+Next, your application should create the list control by calling the {call}`CreateList` routine, which in turn calls the Control Manager routine {call}`NewControl` and passes information from the list record to that routine. {call}`CreateList` also passes the address of a custom control definition procedure inside of the List Manager.
+
+The list definition procedure also creates a vertical scroll bar on the right side of the list. Both the list control and scroll bar are added to the given window's control list. From that point on, the Control Manager routine {call}`DrawControls` will draw both controls, and {call}`KillControls` or {call}`CloseWindow` will delete them.
+
+Fields in the control record can be obtained and changed by various Control Manager calls. See the description of the list control record for field definitions.
+
+:::{important}
+Do not use the following Control Manager routines with list controls: {call}`DisposeControl`, {call}`DragControl`, {call}`DrawOneCtl`, {call}`EraseControl`, {call}`HideControl`, {call}`HiliteControl`, {call}`MoveControl`, {call}`NewControl`, {call}`SetCtlAction`, {call}`SetCtlParams`, {call}`SetCtlTitle`, {call}`SetCtlValue`, {call}`ShowControl`.
+:::

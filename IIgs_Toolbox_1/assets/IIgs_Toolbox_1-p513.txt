@@ -1,0 +1,39 @@
+$0F1C                 ResetMember
+                      Searches a specified list record, starting with the first member, and returns a pointer
+                      to the member record of the first selected member found.
+                      A member is considered selected if bit 7 of the member's memFlag field is set to 1.
+                      That bit will be cleared to O (the other bits of memFlag will not change) before
+                      ResetMember exits. However, the member is not redrawn in its new state (see the
+                      section "DrawMember" in this chapter).
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace                 Long-Space for result
+
+         listRecPtr                Long-POINTER to list record
+
+                               ~SP
+
+
+Stack after call
+
+    prevtous contents
+
+-- nextMemberPtr --                Long-POINTER to member record of first selected member;
+                                           NIL if no more
+                               ~SP
+
+Errors                None
+
+C                     extern pascal memRecPtr ResetMember(list RecP tr)
+
+                      ListRecPtr       listRecPtr;
+
+
+
+
+                                                                            List Manager routines        11-21
+

@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 692
+folio: "14-38"
+---
+
+::::{routine} $2B03 GetAbsClamp
+Returns the current values for the absolute device clamps.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, xMinClamp, "Minimum clamp value for the X axis"]
+- [word, xMaxClamp, "Maximum clamp value for the X axis"]
+- [word, yMinClamp, "Minimum clamp value for the Y axis"]
+- [word, yMaxClamp, "Maximum clamp value for the Y axis"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal ClampRec GetAbsClamp ()
+:::
+::::

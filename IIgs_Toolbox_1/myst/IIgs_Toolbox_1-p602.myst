@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 602
+folio: "13-36"
+---
+
+::::{routine} $0EOF DeleteMenu
+Removes a specified menu from the menu list. The memory for the menu is not deallocated; if you want to deallocate the memory, call the {call}`DisposeMenu` routine. You should also call the {call}`DrawMenuBar` routine to redraw the new menu bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuNum, "ID of menu to be deleted"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DeleteMenu(menuNum)
+
+Word       menuNum;
+:::
+::::

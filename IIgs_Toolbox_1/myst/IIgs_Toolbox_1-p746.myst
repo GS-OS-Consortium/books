@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 746
+folio: "15-22"
+---
+
+For printing to the LaserWriter, you'll need to observe the following limitations:
+- Regions aren't supported; try to simulate them with polygons.
+- Clipping regions should be limited to rectangles.
+- Invert routines, such as the QuickDraw II routines {call}`InvertRect` and {call}`InvertRgn`, aren't supported.
+- Copy is the only transfer mode supported for all objects except text and bit images. For text, Bic is also supported. For bit images, the only transfer mode not supported is XOR.
+- Don't change the GrafPort's local coordinate system (with {call}`SetOrigin`) within the printing loop (between {call}`PrOpenPage` and {call}`PrClosePage`).
+
+## Sequence of events
+
+The following pseudocode will help you understand the entire sequence of calls necessary to print a document. Your application should take the following steps:
+
+1. Call {call}`PrChoosePrinter`, if user selects Choose Printer menu item.
+2. Call {call}`PrStlDialog`, if user selects Page Setup menu item.
+3. Call {call}`PrJobDialog`, when user selects Print menu item.
+4. Call either
+   
+   {call}`PrDefault`, if no existing print record
+   
+   or
+   
+   {call}`PrValidate`, if there is an existing print record.
+5. Call {call}`PrOpenDoc`.
+   
+   If tool call error, then {call}`PrSetError` to `prAbort`.
+6. Enter printing loop:
+   
+   Call {call}`PrOpenPage`.
+   
+   If tool call error, then {call}`PrSetError` to `prAbort`.
+   
+   Call appropriate QuickDraw II routines, including those that reset font information.
+   
+   Call {call}`PrClosePage`.
+   
+   If tool call error, then {call}`PrSetError` to `prAbort`.
+7. Repeat loop for each page printed.
+8. Call {call}`PrCloseDoc`.
+9. Call {call}`PrError`; if error not zero, then skip {call}`PrPicFile` call.
+10. Call Memory Manager routine {call}`MaxBlock` to check for a 10K block, if none, swap out parts of application to make room.
+11. Call {call}`PrPicFile`.

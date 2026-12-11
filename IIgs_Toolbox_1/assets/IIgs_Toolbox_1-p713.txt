@@ -1,0 +1,35 @@
+$2103              DeletelD
+                   Deletes all references to a specified user ID. Any user IDs with the same main!D and
+                   type are deleted from the current user ID list. The fields are illustrated in Figure 14-3
+                   (see the section "GetNewID" in this chapter). This routine does not report an error if
+                   the tag is not found.
+
+
+                   Important
+                   The aux/D field Is Ignored during this call.
+
+
+Parameters
+
+Stack before call
+    previous contents
+          idTag                 Word-The type and main!D fields of the user ID to delete
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  e xtern pascal void DeleteID ( idTag )
+
+                   Word        idTag ;
+
+
+
+
+                                                               Misceiianeous Tool Set routines         14-59
+

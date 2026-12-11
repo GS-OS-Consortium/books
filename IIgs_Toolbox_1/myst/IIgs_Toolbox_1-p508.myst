@@ -1,0 +1,41 @@
+---
+title: CreateList
+pdf_page: 508
+folio: "11-16"
+---
+
+::::{routine} $091C CreateList
+Calls the Control Manager routine NewControl to create a list control, using a specified list record. The routine also stores the list control's handle in the list record's *listCtl* field and passes the address of the List Manager's list control definition procedure. That definition procedure then creates the list control's vertical scroll bar and stores the scroll bar's handle in the list control's *ctlListBar* field.
+
+To dispose of a list control, use the Control Manager routine KillControls or the Window Manager routine CloseWindow.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window in which the list should appear"]
+- [long, listRecPtr, "POINTER to list record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theControlHandle, "HANDLE of list control"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal ListCtlRecHndl CreateList(theWindowPtr,listRecPtr)
+
+GrafPortPtr      theWindowPtr;
+
+ListRecPtr       listRecPtr;
+:::
+::::

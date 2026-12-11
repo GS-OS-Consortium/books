@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 480
+folio: "10-36"
+---
+
+::::{routine} $2114 LESetJust
+Sets the justification style of the text of the specified edit record. The text is justified to the destination rectangle supplied by the LENew call, as described in the section "The leDestRect and leViewRect Fields" in this chapter.
+
+After you call {call}`LESetJust`, call the Window Manager routine {call}`InvalRect` so that the text will be redrawn using the new justification style.
+
+:::{note} This call is available only in Version 2.0 or later versions of the LineEdit Tool Set.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, just, "0 = left justified, 1 = centered, $FFFF = right justified"]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void LESetJust (just, leRecHandle);
+
+Word        just;
+
+LERecHndl   leRecHandle;
+:::
+::::

@@ -1,0 +1,31 @@
+$1EOF              GetMTitleWidth
+                   Returns the width of a menu title. The width defines the area where the user can select
+                   the menu and the area that is inverted when the title is highlighted.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace               Word-Space for result
+       menuNum                 Word-Number of menu whose title width will be returned
+                              ~SP
+
+
+Stack after call
+
+    prevtous contents
+      current Width            Word-Width of the title in pixels
+                              ~SP
+
+Errors             None
+
+C                  extern pascal Word GetMTitleWidth(menuNum)
+
+                   Word       menuNum;
+
+
+
+
+13-54                     -
+           Menu Manager routines
+

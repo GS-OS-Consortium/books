@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 769
+folio: "15-45"
+---
+
+::::{routine} $0B13 PrStlDialog
+Conducts a style dialog with the user to determine the page dimensions and other information needed for page setup. The initial settings displayed in the dialog box are taken from the print record. If the user confirms the dialog, the results of the dialog are saved in the specified print record, the PrValidate routine is automatically called, and the routine returns TRUE. Otherwise, the print record is left unchanged, and the routine returns FALSE.
+
+:::{important}
+Never call PrStlDialog between PrOpenPage and PrClosePage calls.
+:::
+
+:::{note} If the print record was taken from a document, you should update its contents in the document if confirmFlag is TRUE. This causes the results of the style dialog to remain with the document.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, printRecordHandle, "HANDLE to print record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, confirmFlag, "BOOLEAN; TRUE if user confirms dialog, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Boolean PrStlDialog(printRecordHandle)
+
+PrRecHndl   printRecordHandle;
+:::
+::::

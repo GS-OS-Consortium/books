@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 747
+folio: "15-23"
+---
+
+## Methods of printing
+
+There are two basic methods of printing documents: draft and spool.
+
+- **Draft printing:** Your QuickDraw II calls are converted directly into command codes the printer understands, which are then immediately used to drive the printer. The LaserWriter always uses draft printing, since the QuickDraw II calls are translated immediately into PostScript commands. The ImageWriter and other unintelligent dot matrix printers are written to in draft mode for text only. High-quality pixel-map images are produced only during spool printing.
+- **Spool printing:** The Print Manager processes your printing requests in two steps. First it writes (spools) a representation of your document's printed image to a disk file or to memory. Second, this information is converted into a bit image and printed. This method is used to print graphics on the ImageWriter.
+
+## Printer and port drivers
+
+Both the ImageWriter and LaserWriter printers are fully supported. Other printers should work so long as drivers are written for them; these drivers may be developed by Apple or third-party developers.
+
+### Printer drivers
+
+Apple provides the printer drivers for the ImageWriter and LaserWriter.
+
+The user can install new printer drivers into the system by saving a printer driver file into the DRIVERS subdirectory within the SYSTEM subdirectory. The printer driver file must be of file type $BB and have an aux type of $0001.
+
+At the time of publication, no more information about printer driver formats was available.

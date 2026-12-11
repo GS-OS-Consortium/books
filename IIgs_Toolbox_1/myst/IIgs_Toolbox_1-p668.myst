@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 668
+folio: "14-14"
+---
+
+::::{routine} $0D03 ReadTimeHex
+Returns current time in hexadecimal format.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, [weekDay, null], "Day of week (1–7, with 1 = Sunday...) | Filling word"]
+- [word, [month, day], "Month (0–11, with 0 = January...) | Date (0–30)"]
+- [word, [curYear, hour], "Current year minus 1900 | Hour (0–23)"]
+- [word, [minute, second], "Minute (0–59) | Second (0–59)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal TimeRec ReadTimeHex()
+:::
+::::

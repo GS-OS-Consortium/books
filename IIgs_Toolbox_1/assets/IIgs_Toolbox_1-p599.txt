@@ -1,0 +1,42 @@
+$1COF              CalcMenuSize
+                   Sets menu dimensions, either manually or automatically. The Menu Manager will
+                   calculate the width if newWidth is O and the height if newHeight is 0.
+                   To compute the width, the Menu Manager finds the widest item in the menu and then
+                   adds room for a mark and a command key. A default width is used if the menu does
+                   not contain any item text.
+                   To compute the height, the Menu Manager adds together the font height of each item
+                   and then adds 4, or uses the value found in the font index of itemFlag if bit 14 of
+                   itemFlag is set.
+                   •:• Note: When FixMenuBar is called, the Menu Manager calls CalcMenuSize for each
+                       menu with a negative newWidth and newHeight.
+
+Parameters
+
+Stack before call
+    previous contents
+        newWidth                Word-Menu width in pixels, or O for automatic calculation
+       newHeight                Word-Menu height in pixels, or O for automatic calculation
+       menuNum                  Word-ID number of the menu whose width and height will be calculated
+                           f- SP
+
+
+Stack after call
+
+ previous contents
+- - - -- - - - f- SP
+                           I
+Errors             None
+
+C                  e xtern pascal void CalcMenuSize (newWi d th , newHeig ht , menuNu m)
+
+                   Word        ne wWidth;
+
+                   Word        newHeight ;
+
+                    Word       menuNum ;
+
+
+
+
+                                                                     Menu Manager routines       13-33
+

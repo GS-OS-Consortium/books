@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 449
+folio: "10-5"
+---
+
+:::{record} Edit record
+:label: fig-10-1
+- ["$0", long, leLineHandle, "Handle to text"]
+- ["4", word, leLength, "INTEGER; current text length"]
+- ["6", word, leMaxLength, "INTEGER; maximum text length"]
+- ["8", four words, leDestRect, "RECT data structure defining destination rectangle"]
+- ["10", four words, leViewRect, "RECT data structure defining view rectangle"]
+- ["19", long, lePort, "POINTER to GrafPort"]
+- ["1C", word, leHiLite, "INTEGER; used for highlighting"]
+- ["1E", word, leBaseHite, "INTEGER; used for drawing text"]
+- ["20", word, leSelStart, "INTEGER; used for start of selection range"]
+- ["22", word, leSelEnd, "INTEGER; used for end of selection range"]
+- ["24", word, leActFlg, "Reserved for internal use"]
+- ["26", word, leCarAct, "Reserved for internal use"]
+- ["28", word, leCarOn, "Reserved for internal use"]
+- ["2A", long, leCarTime, "Reserved for internal use"]
+- ["2E", long, leHiliteHook, "POINTER to highlight routine"]
+- ["32", long, leCaretHook, "POINTER to caret routine"]
+- ["36", word, leJust, "Style of text justification; added in LineEdit Version 2.0"]
+:::
+
+Some of the fields of the record are discussed in the following sections.

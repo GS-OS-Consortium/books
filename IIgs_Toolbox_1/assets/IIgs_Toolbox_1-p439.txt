@@ -1,0 +1,34 @@
+$090B                Multiply
+                     Multiplies two Integer inputs and produces a Longint result.
+
+Parameters
+
+Stack before call
+     previous contents
+--       longspace        --·     Long- Space for result
+
+         multiplicand             Word-First INTEGER input
+          multiplier              Word-Second INTEGER input
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+      longlntResult               Long- LO NGINT result
+
+                                f-SP
+
+Errors               None
+
+C                    extern pascal Longint Multiply (multiplican d,multiplier )
+
+                     Integer       multiplicand ;
+
+                     Integer       multiplier;
+
+
+
+
+                                                                Integer Math Tool Set routines   9-3 7
+

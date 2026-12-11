@@ -1,0 +1,41 @@
+                                    Chapter 12
+
+
+                                    Memory Manager
+
+
+
+
+The Memory Manager controls the allocation, deallocation, and repositioning of
+memory blocks. The manager keeps track of how much memory is free and what
+parts are allocated to whom. Memory is allocated in blocks of arbitrary length; each
+block possesses several attributes that describe how the Memory Manager may
+modify it (such as by moving it or deleting it), how it must be aligned in memory (for
+example, on a page boundary), and what program owns it.
+The Memory Manager works closely with ProDOS 16 and the System Loader to
+provide the needed memory spaces for loading programs and data and for
+providing buffers for input and output. All Apple IIGS software, including the System
+Loader and ProDOS 16, must obtain needed memory space by making Memory
+Manager calls.
+When an application makes a ProDOS 16 call that requires allocation of memory
+(such as opening a file or writing from a file to a memory location), ProDOS 16 first
+obtains any needed memory blocks from the Memory Manager and then performs
+its tasks. Likewise, the System Loader requests any needed memory either directly or
+indirectly (through ProDOS 16 calls) from the Memory Manager.
+Conversely, when an application informs the operating system that it no longer
+needs certain blocks of memory, that information is passed to the Memory
+Manager, which in turn frees those blocks. In all of these cases memory allocation
+and deallocation is completely automatic, as far as the application is concerned.
+For more information about how the Memory Manager communicates with
+ProDOS 16 and the System Loader, see the Apple JIGS ProDOS 16 Reference.
+•:• Macintosh programmers: The Apple JIGS Memory Manager is conceptually
+    very similar to the Macintosh Memory Manager. However, because of the
+    65C816 microprocessor and the architecture of the Apple IIGS, its calls are very
+    different, and its internal data structures are totally different than those of the
+    Macintosh.
+
+
+
+
+                                                                                          12-1
+

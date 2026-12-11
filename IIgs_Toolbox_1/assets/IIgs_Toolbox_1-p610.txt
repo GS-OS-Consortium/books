@@ -1,0 +1,25 @@
+$0AOF                GetMenuBar
+                     Returns the handle of the current menu bar.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace              Long-Space for result
+                             f-SP
+
+
+Stack after call
+    previous contents
+         barHandle              Long-HANDLE to current menu bar
+
+                             f-sr
+Errors               None
+
+C                    extern pascal CtlRecHndl GetMenuBar ()
+
+
+
+
+13-44      Menu Manager routines
+

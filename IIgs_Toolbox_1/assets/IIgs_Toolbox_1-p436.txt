@@ -1,0 +1,40 @@
+$0DOB                Long Divide
+                     Divides two unsigned Longint inputs and produces a Longint unsigned quotient and a
+                     Longint unsigned remainder.
+
+Parameters
+
+Stack before call
+      previous contents
+ --      longspace        --·    Long-Space for the remainder
+
+ --      longspace        --·    Long-Space for the quotient
+
+ --       dividend        --·    Long-Unsigned LONGINT dividend
+
+ --       divisor         --·    Long-Unsigned LONGINT divisor
+
+                                ~SP
+
+
+Stack after call
+      previous contents
+         remainder               Long-Unsigned LONGINT remainder
+
+          quotient               Long-Unsigned LONGINT quotient
+
+                                ~SP
+
+Errors               $0B01      imBadinptParam       Bad input parameter
+
+C                    extern pascal LongDivRec LongDivide(dividend ,divisor )
+
+                     Longint      dividend;
+
+                     Longint      divisor;
+
+
+
+
+9-34        Integer Math Tool Set routines
+

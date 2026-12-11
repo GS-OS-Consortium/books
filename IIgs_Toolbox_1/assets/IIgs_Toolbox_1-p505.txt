@@ -1,0 +1,37 @@
+$01 lC       ListBootl nit
+             Initializes the List Manager; called only by the Tool Locator.
+
+
+             Warning
+             An application must never make this call.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+$021C        ListStartU p
+             Starts up the List Manager for use by an application.
+
+
+             Important
+             Your application must make this call before It makes any other List Manager
+             ca lls.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            extern pascal void ListStartup ()
+
+
+
+
+                                                   List Manager housekeeping routines           11-13
+

@@ -1,0 +1,39 @@
+Both printers also use the same definitions of vertical sizes, although the ImageWriter
+cannot print intermediate text. The vertical-size definitions are
+• Normal, which prints for 640 mode at 80 ppi (pixels per inch), and for 320 mode
+  at 40 ppi horizontally and 36 ppi vertically
+• Intermediate, which prints at 54 ppi vertically
+• Condensed, which prints at 72 ppi vertically
+•!• Mactntosh programmers: The condensed vertical size resembles the screen size of
+    Macintosh text.
+Both printers also allow the user to choose between printing in portrait mode (in
+which text prints from left to right) and landscape mode (in which text prints from
+top to bottom) .
+Other options differ on the two printers, so the style dialog boxes also differ. The
+dialog box that appears if the user chooses an ImageWriter is shown in Figure 15-3.
+
+
+
+   IMAGEWRITER/PRIMTER               v1.2
+   Paper: @ US Letter
+          0 US Legal
+          0 A4 Letter
+          0 International Fanfold
+   Vertical Sizing: Printer Effects:
+    @Normal          D 50% Reduction
+    0 Condensed      D Mo Gaps Bet~1een
+   Orientation:             Pages
+
+                       (Cancel)(][)
+
+Figure 15-3
+Style d ia log box for lmageWriter
+
+The printer effects choices for the ImageWriter allow the user to print at half size as
+well as with no gaps between pages (that is, the printer uses the full vertical 11 inches).
+
+
+
+
+15-6       Chapter 15: Print Manager
+

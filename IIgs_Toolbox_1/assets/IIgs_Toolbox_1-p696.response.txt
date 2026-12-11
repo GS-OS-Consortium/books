@@ -1,0 +1,48 @@
+---
+title: UnPackBytes
+pdf_page: 696
+folio: "14-42"
+---
+
+::::{routine} $2703 UnPackBytes
+Unpacks data from the packed format used by PackBytes (see the section "PackBytes" in this chapter).
+
+When the call is finished, the pointer to the unpacked data is positioned 1 byte past the last unpacked byte, and the size of the area is reduced by the amount unpacked.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, bufferPtr, "POINTER to the buffer containing the packed data"]
+- [word, bufferSize, "Size of the packed data buffer"]
+- [long, startHandle, "POINTER to POINTER to area where the data will be unpacked"]
+- [long, sizePtr, "POINTER to Word containing size of area for unpacked data"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, numUnpackbytes, "Number of source bytes unpacked"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word UnPackBytes (bufferPtr, bufferSize, startHandle, sizePtr)
+
+Pointer     bufferPtr;
+Word        bufferSize;
+Handle      startHandle;
+Word        *sizePtr;
+```
+:::
+::::

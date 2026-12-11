@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 579
+folio: "13-13"
+---
+
+:::{note} The Menu Manager tries to automatically save and restore the screen behind the menu or tells the Window Manager to update the screen. However, if you are not using the Window Manager, and the Menu Manager cannot allocate a buffer large enough to save the screen behind the menu, your application must update the screen area after a menu has been pulled down. See the section "MenuRefresh" in this chapter.
+:::
+
+If you want your menu bar or menu items to change while on the screen, you can use {call}`SetMenuTitle`, {call}`InsertMenu`, {call}`DeleteMenu`, {call}`SetMitem`, {call}`InsertMitem`, and {call}`DeleteMitem` to rearrange the menus and items.
+
+Several miscellaneous Menu Manager routines may be useful. {call}`CalcMenuSize` calculates the dimensions of a menu and is called by {call}`FixMenuBar`. {call}`CountMitems` counts the number of items in a menu. {call}`FlashMenuBar` inverts the menu bar or menu title. {call}`SetMitemBlink` controls the number of times a menu item blinks when chosen.
+
+### Menu lists: menu lines and item lines
+
+Menus can be created by passing a pointer to a list of menu lines and item lines to the {call}`NewMenu` routine. {call}`NewMenu` parses the **menu lines** and **item lines**, allocates enough memory for necessary records, and initializes those records. The list can be edited using a word processor, thus allowing users to easily customize their own menus. An example of a list is
+
+```
+>>Title 1\N1
+--Item string 1\N256
+--Item string 2\N257
+--Item string 3\N258
+;
+```
+
+This is a simple list of one menu line and three item lines. The first character on the first line is the **title character**, which denotes the start of a menu. The second character simply repeats the first character, since the second character is changed by the Menu Manager for internal reasons. Each line is terminated by a return (decimal 13) or a null byte (0). The first character on subsequent lines that is different from the title character is the **item character**. The second character on subsequent lines is also changed by the Menu Manager for its own purposes. Finally, a **termination character**, different from the menu and item character, denotes the end of the list.
+
+In the preceding example, the `>` character is the title character, the `-` character is the item character, and the `;` character is the termination character. However, you may use any characters, so long as the title and item characters are different and the termination character is different from the item character. (The title and termination characters may be the same.)
+
+:::{important}
+Menu lines and item lines must remain in memory until the menu is disposed of.
+:::

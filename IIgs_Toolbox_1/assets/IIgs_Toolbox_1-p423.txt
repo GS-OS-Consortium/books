@@ -1,0 +1,40 @@
+$1208                 FracDiv
+                     Divides two like inputs and returns a rounded Frac result (no remainder). Overflows
+                     are pinned to the most positive or negative value, depending on the XOR of the signs
+                     of the inputs. The inputs can be Frac, Fixed, or signed Longint, but both must be of
+                     the same type.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace        ---       Long-Space for result
+
+--        dividend        ---       Long-First input
+
+--        divisor            ---    Long-Second input (must be the same type as dividend)
+
+                                   ~SP
+
+
+Stack after call
+     previous contents
+
+         JracResult                 Long-Rounded FRAC result; pinned if out-of-range
+
+                                   ~SP
+
+Errors                None
+
+C                     extern pascal Frac FracDiv(dividend,divisor)
+
+                      Longint        dividend;
+
+                      Longint        divisor;
+
+
+
+
+                                                                Integer Math Tool Set routines       9-21
+

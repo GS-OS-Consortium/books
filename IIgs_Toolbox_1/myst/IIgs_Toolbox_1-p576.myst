@@ -1,0 +1,67 @@
+---
+title: ""
+pdf_page: 576
+folio: "13-10"
+---
+
+Whether or not you use TaskMaster, you need to know about the task record, which looks like this in assembly language:
+
+```
+TaskRec         anop
+
+what            ds          2             ; First part is event record, defined in Event Manager
+
+message         ds          4
+
+when            ds          4
+
+where           ds          4
+
+modifiers       ds          2
+
+TaskData        ds          4             ; Place for returned values
+
+TaskMask        ds          4             ; Used by Window Manager calls, not really needed here
+```
+
+### With TaskMaster
+
+The following example uses TaskMaster:
+
+```
+poll            pha                      ;Space for returned value
+
+                pea     $002E            ;Accept at least key and mouse events
+
+                pea     TaskRec|-16      ;Pass pointer to task record
+
+                pea     TaskRec
+
+                _TaskMaster              ;Task Master will call GetNextEvent for you
+
+                pla                      ;Get return flag
+
+                beq     poll             ;Was there an event?
+
+
+
+                cmp     #winMenuBar      ;Was there a menu event?
+
+                bne     poll             ;If not, continue to poll (or check other events)
+
+
+
+                lda     TaskData         ;Get ID of item selected
+
+                and     #$00FF           ;Table shortcut, if all item IDs must be 256 to 511
+
+                asl     a
+
+                tax
+
+                jmp     (itemProcs,x)    ;Jump to item handler
+
+
+
+itemProcs       dc      i'iteml'         ;Address for item handler (only one item here)
+```

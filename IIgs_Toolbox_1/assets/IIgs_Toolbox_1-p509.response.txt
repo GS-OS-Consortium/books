@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 509
+folio: "11-17"
+---
+
+::::{routine} $0C1C DrawMember
+Draws one or all members of a specified list. If your application goes directly to the member record to change the state of a member, the application should then call {call}`DrawMember`.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, memberPtr, "POINTER to member record in list to draw; NIL for all"]
+- [long, ltstRecPtr, "POINTER to list record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawMember (memberPtr, listRecPtr);
+
+MemRecPtr        memberPtr;
+
+ListRecPtr       listRecPtr;
+:::
+::::

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 652
+folio: "13-86"
+---
+
+::::{routine} $120F SetSysBar
+Sets a new system bar. The new system menu bar becomes the current menu bar.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, barHandle, "HANDLE to new system bar"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSysBar (barHandle)
+
+    CtlRecHndl      barHandle;
+:::
+::::

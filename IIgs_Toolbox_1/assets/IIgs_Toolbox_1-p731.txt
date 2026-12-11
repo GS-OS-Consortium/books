@@ -1,0 +1,38 @@
+The dialog box that appears if the user chooses a LaserWriter is shown in Figure 15-4.
+
+
+
+  LASERWRITER/APPLETALK                 vl.O
+  Paper: @US Letter O A4 Letter
+         0 US Legal O B5 Letter
+  Orientation:       Vertica 1Sizing:
+                       @Hormal
+                       0 Intermediate
+                       0 Condensed
+  Printer Effects:        Reduce or fir.riil
+  cg] Smoothing?          En 1arge: L.!mJ %
+  cg] Font Substitution?
+                                 rn
+                       (-C-an-ce-1)
+
+Figure 15-4
+Style d ia log box for LaserWrlter
+
+There are two printing options available on the LaserWriter that don't exist on the
+Image Writer.
+Smoothing asks the system to smooth out any bit-mapped fonts with jagged edges.
+Font substitution tells the system to make the following substitutions if the specified
+font is not in the LaserWriter: Helvetica for Geneva, Courier for Monaco, Times for
+New York. Any other font is downloaded as a bit map to the LaserWriter.
+•:• Note: At the time of publication, the Print Manager did not support downloading
+   bit-mapped fonts to the LaserWriter; that is, Courier will be substituted for all
+   fonts other than those listed above. However, on the Laserwriter Plus, the Zapf
+   Chancery font will be substituted for the Venice font.
+The printed representation of the document can range from 25 to 400 percent of the
+original size, with 100 percent representing normal size.
+
+
+
+
+                                                                            Print d ia log b oxes   15-7
+

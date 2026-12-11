@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 593
+folio: "13-27"
+---
+
+### The mDrawMItem operation
+
+The mDrawMItem command is a request to draw an item in its highlighted or unhighlighted state. If *menuParam* is positive, it is the item number and should be drawn unhighlighted. If *menuParam* is negative, it should be drawn highlighted. Bits 14 to 0 of *menuParam* are the same as the item number returned by the mChoose operation of your definition procedure.
+
+Stack upon entry
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuMessage, "mDrawMItem"]
+- [long, theMenuHandle, "HANDLE to menu"]
+- [long, rectPtr, "POINTER to RECT of rectangle enclosing menu"]
+- [word, xHitPt, "Undefined"]
+- [word, yHitPt, "Undefined"]
+- [word, menuParam, "Item number; high bit set to highlight, clear for unhighlighted"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+Stack before RTL
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuResult, "Undefined"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::

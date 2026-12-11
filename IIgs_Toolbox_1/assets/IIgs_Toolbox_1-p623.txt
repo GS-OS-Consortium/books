@@ -1,0 +1,34 @@
+$0DOF              lnsertMenu
+                   Inserts a specified menu into the menu list after a specified menu or at the front of the
+                   list.
+                   After you call this routine, you should call the DrawMenuBar routine to redraw the
+                   new menu bar.
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- addMenuHandle                 Long- H ANDLE to menu to insert
+
+         insertAJter          Word-Menu is inserted after this menu; if 0, menu inserted at front
+                            f-SP
+
+Stack after call
+
+ previous contents
+- - -- - - - - f-SP
+                           I
+Errors             None
+
+C                   extern pascal void InsertMenu (addMenuHandle , inser t Aft er )
+
+                    CtlRecHndl        ado.MenuHa ndle;
+
+                    Word       insertAfter;
+
+
+
+
+                                                                      Menu Manager routines           13-57
+

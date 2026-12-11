@@ -1,0 +1,40 @@
+$2802                PtrToHand
+                     Copies a specified number of bytes from a source to a destination, with the source
+                     specified by a pointer and the destination by a handle. PtrToHand works correctly
+                     even if source and destination overlap or cross bank boundaries. No address
+                     validation is performed; PtrToHand simply overwrites everything.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       sourcePtr        --·     Long-POINTER specifying start of bytes to be copied
+
+--       destHandle       --·     Long-HANDLE specifying starting address where bytes will be written
+
+--         count          --·     Long-Number of bytes to be copied
+
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+ - - - - - - - - f- SP
+                              I
+Errors               $0202        emptyErr            Illegal operation on an empty handle
+                     $0206        handleErr           Invalid handle
+
+C                    exter n pascal void PtrToHand (sourcePtr , destHandle , count )
+
+                     Pointer        sourcePtr ;
+
+                     Handle        destHandle ;
+                     Longword          count ;
+
+
+
+
+12-38       Memory Manager routines
+

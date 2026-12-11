@@ -1,0 +1,40 @@
+$250B                Hex2Long
+                     Takes an Integer Math string representing a hexadecimal value and returns an
+                     unsigned Longint. The string must consist of digits and blanks. If the string does not
+                     fill up the space, pad the string at the left with blanks or zeros. The ASCII characters in
+                     the string may have the high-order bit either set or clear.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace          --·     Long-Space for result
+
+--         strPtr           --·     Long-POINTER to space for Integer Math string
+
+         strLength                  Word-Length of Integer Math string
+                                  f-SP
+
+
+Stack after call
+
+     prevtous contents
+       longlntResult                Long-Unsigned LONGINT equivalent of the Integer Math string
+
+                                  f-SP
+
+Errors               $0B02         imillega lChar       Illegal character in string
+                     $0B03         imOverflow           Hexadecimal value is greater than $FFFFFFFF
+
+C                    extern pascal Longword Hex2Long ( strPtr , strLength )
+
+                     Pointer          strPtr ;
+
+                     Word          strLength ;
+
+
+
+
+9-26        Integer Math Tool Set routines
+

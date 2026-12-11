@@ -1,0 +1,30 @@
+$2102              HlockAII
+                   Locks all of the blocks belonging to a specified user ID. Locked blocks cannot be
+                   moved or purged during memory compaction.
+                   •:• Note: See the section "User IDs" in this chapter for more information about user
+                     IDs.
+
+Parameters
+
+Stack before call
+    previous contents
+          user!D                 Word-User ID whose blocks are to be locked
+                            f-- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f-- SP
+                            I
+Errors             $0207        idErr               Invalid user ID
+
+C                  extern pascal void HLockAll(userID)
+
+                   Word         user ID;
+
+
+
+
+                                                                      Memory Manager routines          12-31
+

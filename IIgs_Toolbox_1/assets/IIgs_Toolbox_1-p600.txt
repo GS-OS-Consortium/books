@@ -1,0 +1,31 @@
+$320F              CheckMltem
+                   Sets a specified menu item to display or to not display a check mark to the left of the
+                   item .
+
+Parameters
+
+Stack before call
+    previous contents
+       checkedFlag              Word-BOOLEAN; TRUE to check item, FALSE to uncheck item
+        IiemNum                Word-Number of item to be checked or unchecked
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void CheckMitem (checkedFlag , itemNum )
+
+                    Boolean       checkedFlag ;
+
+                   Word        itemNum ;
+
+
+
+
+13-34      Menu Manager routines
+

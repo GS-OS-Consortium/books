@@ -1,0 +1,40 @@
+$2902               HandToPtr
+                    Copies a specified number of bytes from a source to a destination, with the source
+                    specified by a handle and the destination specified by a pointer. HandToPtr works
+                    correctly even if source and destination overlap or cross bank boundaries. No
+                    address validation is performed; HandToPtr simply overwrites everything.
+
+Parameters
+
+Stack before call
+     previous contents
+--    sourceHandle       --·       Long-HANDLE specifying start of bytes to be copied
+
+--        destPtr        --·       Long-POINTER to starting address where bytes will be written
+
+--        count          --·       Long-Number of bytes to be copied
+
+                               ~SP
+
+
+Stack after call
+
+     previous contents
+--------~SP
+                              I
+Errors              $0202         emptyErr             Illegal operation on an empty handle
+                    $0206         handle Err           Invalid handle
+
+C                   e xtern pasc a l void HandToPtr (sourceHan d le , destPtr , count )
+
+                    Handl e        sourceHandle ;
+
+                    Pointer         destPtr ;
+
+                    Longword         count ;
+
+
+
+
+                                                                     Memory Manager routines       12-29
+

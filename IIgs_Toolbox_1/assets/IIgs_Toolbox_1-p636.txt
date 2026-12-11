@@ -1,0 +1,23 @@
+Bar colors
+Figure 13-11 illustrates the menu bar color table.
+
+Offset        Field
+                           Word- Color of bar when not selected
+   $1      newBarColor         Bits 15-8 =0 Bits 7-4 =Background color
+     2                          Bits 3--0 = Text color
+                           Word- Color of bar when selected
+     3    newlnvertColor       Bits 15-8 =O Bits 7-4 =Background color
+     4                          Bits 3--0 = 0
+                           Word- Color of outline. Including underlines and dividing lines
+     5    newOutColor          Bits 15-8 =0 Bits 7-4 =Color
+     6                          Bits 3--0 = 0
+
+
+Figure 13-11
+Menu bar color table for SetBarColors
+
+
+
+
+· 13-70       Menu Manager routines
+

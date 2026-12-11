@@ -1,0 +1,32 @@
+$1908                 LoWord
+                   Returns low-order word of Long input.
+                      •!• Note: To return the high-order word, use the HiWord routine.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                 Word-Space for result
+
+         long Value              Long-Long input whose low-order word will be returned
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+        lowWord                 Word-Low-order word of longValue
+                              f-SP
+
+Errors                None
+
+C                     extern pascal Word LoWord ( longValue )
+
+                      Longword      longValue ;
+
+
+
+
+9-36        Integer Math Tool Set routines
+

@@ -1,0 +1,33 @@
+Special characters
+If theKey contains one of the special characters, LEKey takes the action shown in
+Table 10-3.
+
+Table 10-3
+LEKey actions and special characters
+Character                      Action
+
+Backspace                      Deletes the selection range or the character
+                               immediately to the left of the insertion point
+Control-F                      Deletes the selection range or the character
+                               immediately to the right of the insertion point
+Control-X                      Deletes the selection range or the entire line
+Control-Y                      Deletes the selection range or the text from the
+                               insertion point to the end of the line
+Left Arrow or                  Moves the insertion point one character at a time
+Right Arrow
+Option-Left Arrow or           Moves the insertion point one word at a time
+Option-Right Arrow
+Apple-Left Arrow or            Moves the insertion point to the beginning or end of
+Apple-Right Arrow              the line
+Shift-Left Arrow or            Extends or shortens the selection range one character
+Shift-Right Arrow              at a time
+Shift-Option-Left Arrow or     Extends or shortens the selection range one word at a
+Shift-Option-Right Arrow       time
+Shift-Apple-Left Arrow or      Selects from the insertion point to the beginning or
+Shift-Apple-Right Arrow        end of the line
+
+
+
+
+                                                                   LlneEdit Tool Set routines   10-29
+

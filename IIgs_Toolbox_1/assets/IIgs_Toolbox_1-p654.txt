@@ -1,0 +1,24 @@
+Table 13-11
+Menu Manager data structures
+
+Name             Offset      Type        Definition
+
+MENU (Menu record)
+menuID            $00        Word        Menu ID number
+menuWidth         $02,       Word        Width of menu
+menuHeight        $04        Word        Height of menu
+menuProc          $06        Pointer     Menu definition procedure
+menuFlag          $0A        Byte        Bit flags
+menuRes           $OB        Byte        Reserved for internal use
+firstltem         $0C        Byte        Reserved for future use
+numOfltems        $OD        Byte        Reserved for future use
+title Width       $OE        Word        Width of menu title
+title Name        $10        Pointer     Menu title
+Note: The actual assembly-language equates have a lowercase o (the letter)
+in front of all of the names given in this table.
+
+
+
+
+13-88      Chapter 13: Menu Manager
+

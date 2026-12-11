@@ -1,0 +1,29 @@
+$310F              DisableMltem
+                   Sets a specified item to display in dimmed characters and does not allow it to be
+                   selected.
+
+Parameters
+
+Stack before call
+    previous contents
+        itemNum               Word-Number of item to be disabled
+                            (-SP
+
+
+Stack after call
+
+I   previous contents      I(-   SP
+
+
+
+Errors             None
+
+C                   e xtern pascal void DisableMitem (itemNum )
+
+                    Word      itemNum;
+
+
+
+
+13-38     Menu Manager routines
+

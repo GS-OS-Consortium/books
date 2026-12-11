@@ -1,0 +1,38 @@
+---
+title: DisposeAll
+pdf_page: 541
+folio: "12-23"
+---
+
+::::{routine} $1102 DisposeAll
+Discards all of the handles and blocks belonging to a specified user ID.
+
+:::{important}
+Your application must discard all memory blocks it has allocated for itself before making the MMShutDown call. However, if you used the unmodified master user ID to allocate your own private memory, you must call DisposeHandle to deallocate that memory handle by handle. If you use DisposeAll in that instance, you will also deallocate the very space your application is using for execution. See the section "Using the Memory Manager" in this chapter for more details.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "User ID whose handles will be discarded"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0207 | idErr | Invalid user ID
+:::
+
+:::{c}
+extern pascal void DisposeAll(userID)
+
+Word        userID;
+:::
+::::

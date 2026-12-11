@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 437
+folio: "9-35"
+---
+
+::::{routine} $0C0B LongMul
+Multiplies two Longint values and produces a 64-bit result.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, longspace, "Space for result"]
+- [long, multiplicand, "First LONGINT input"]
+- [long, multiplier, "Second LONGINT input"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, msResult, "Most significant 32 bits of the result"]
+- [long, lsResult, "Least significant 32 bits of the result"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongMulRec LongMul(multiplicand,multiplier)
+
+LongWord      multiplicand;
+
+LongWord      multiplier;
+:::
+::::

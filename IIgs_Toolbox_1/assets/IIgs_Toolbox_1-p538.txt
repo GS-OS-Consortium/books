@@ -1,0 +1,26 @@
+$0602              MMStatus
+                   Indicates whether the Memory Manager is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                           f- SP
+
+
+Stack after call
+
+    previous contents
+        activeFlag            Word-BOOLEAN; TRUE if Memory Manager active, FALSE if inactive
+                           ~SP
+
+Errors             None
+
+C                  extern pascal Boolean MMStatus()
+
+
+
+
+12-20     Memory Manager housekeeping routines
+

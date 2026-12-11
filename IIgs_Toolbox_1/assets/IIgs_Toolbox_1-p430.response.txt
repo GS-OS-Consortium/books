@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 430
+folio: "9-28"
+---
+
+::::{routine} $180B HiWord
+Returns high-order word of a Long input.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, longValue, "Value whose high-order word will be returned"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordResult, "High-order word of longValue"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word HiWord(longValue)
+
+LongWord    longValue;
+:::
+::::

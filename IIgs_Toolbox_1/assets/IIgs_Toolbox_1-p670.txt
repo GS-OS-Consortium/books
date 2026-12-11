@@ -1,0 +1,49 @@
+$0F03                   ReadAsciiTime
+                        Reads elapsed time since 00:00:00, January 1, 1904, converts the elapsed time to
+                        ASCII time output, and places the output at the specified address.
+
+Parameters
+
+Stack before call
+    previous contents
+
+          bufferPtr                 Long-POINTER to start of buffer
+
+                                  (-SP
+
+
+Stack after call
+
+I   previous contents             I(-   SP
+
+
+
+Errors                  None
+
+C                       extern pascal void ReadAsciiTime (bufferPtr )
+
+                        Pointer         bufferPtr ;
+
+
+
+
+ASCII output time
+The output is always 20 characters, with the most significant byte of each character set
+to 1. The time format is defined by the format set up in the Battery RAM by the
+Control Panel, as shown in Table 14-4.
+
+Table 14-4
+ASC II time
+
+Date          Time         ASCII time                               Va lu es
+for mat       fo rmat      format
+
+0             0            mm/ dd/yy         HH:MM·SS AM or PM      HH         Hour
+1             0            dd/ mm!yy         HH:MM·SS AM or PM      MM         Minute
+2             0            yy!mm/dd          HH:MM·SS AM or PM      ss         Second
+0             1            mmldd/yy          HH:MM:SS               mm         Month
+1             1            ddlmm!yy          HH:MM:SS               dd         Day
+2             1            yy/ mm/ dd        HH:MM:SS               yy         Year
+
+14-16         Miscellaneous Tool Set routines
+

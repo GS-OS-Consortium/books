@@ -1,0 +1,31 @@
+$1514              LE Delete
+                   Removes the selection range from the specified text and redraws the text as necessary.
+                   LEDelete is the same as LECut except that it doesn't transfer the selection range to the
+                   scrap. If the selection range is an insertion point, nothing happens.
+
+Parameters
+
+Stack before call
+    previous contents
+      leRecHandle                 Long-HANDLE to edit record
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - - f- SP
+                            I
+Errors             Memory Manager errors             Returned unchanged
+                   QuickDraw II errors               Returned unchanged
+
+C                  extern pascal void LEDelete (leRecHa ndle )
+
+                    LERecHn d l      leRecHandle;
+
+
+
+
+                                                                     LineEdlt Tool Set routines      10-2 1
+

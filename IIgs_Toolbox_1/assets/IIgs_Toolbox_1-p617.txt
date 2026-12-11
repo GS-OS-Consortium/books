@@ -1,0 +1,30 @@
+$340F              GetMltemMark
+                   Returns the current character that is displayed to the left of a specified menu item.
+
+Parameters
+
+Stack before call
+
+    prevtous contents
+       wordspace               Word-Space for result
+        ttemNum                Word-Number of item whose mark character will be returned
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+          mark                 Word-Character marking item; 0 if no mark
+                            f-SP
+
+Errors             None
+
+C                   extern pascal Word GetMiternMark(itemNum}
+
+                    Word      itemNum;
+
+
+
+
+                                                                      Menu Manager routines           13-51
+

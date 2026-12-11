@@ -1,0 +1,32 @@
+$2B03              GetAbsClamp
+                   Returns the current values for the absolute device clamps.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+       wordspace               Word-Space for result
+       wordspace               Word-Space for result
+       wordspace             Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+       :xMinClamp              Word-Minimum clamp value for the X axis
+       xMaxClamp               Word-Maximum clamp value for the X axis
+       yMinClamp               Word-Minimum clamp value for the Y axis
+       yMaxClamp             Word-Maximum clamp value for the Y axis
+                            ~SP
+
+Errors             None
+
+C                  e xtern p a sca l ClampRec GetAbsClamp ()
+
+
+
+
+14-38     Miscellaneous Tool Set routines
+

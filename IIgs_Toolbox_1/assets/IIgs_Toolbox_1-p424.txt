@@ -1,0 +1,39 @@
+$1008                 FracMul
+                     Multiplies two Frac inputs and returns a rm.mded Frac result. Overflows are pinned to
+                     the most positive or negative value, depending on the XOR of the signs of the input.
+
+Parameters
+
+Stack before call
+
+      previous contents
+ -       longspace             --·     Long-Space for result
+
+ --     multiplicand           -·      Long- First FRAC input
+
+ --      multtplter            --      Long-Second FRAC input
+
+                                     f- SP
+
+
+Stack after call
+
+      previous contents
+
+         JracResult                    Long- Rounded FRAC result; pinned if out-of-range
+
+                                     f-SP
+
+Errors                None
+
+C                     e xt ern pascal Frac FracMul (mu ltiplica nd ,multi pl ier )
+
+                      Frac            multiplicand;
+
+                      Fr a c          mu ltiplier ;
+
+
+
+
+9-22        Integer Math Tool Set routines
+

@@ -1,0 +1,30 @@
+$2903              GetlRQEnoble
+                   Returns with the hardware interrupt enable states for the interrupt sources that can be
+                   controlled by the Miscellaneous Tool Set. The interrupt sources are given in
+                   Figure 14-1.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       hdlntstatus            Word-Status of hardware interrupts (see Figure 14-1)
+                            f-SP
+
+Errors             None
+
+C                  exte r n p a scal Wor d GetIRQEna b l e()
+
+                                                                                                 (continued)
+
+
+
+
+                                                               Miscellaneous Tool Set routines        14-23
+

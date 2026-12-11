@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 611
+folio: "13-45"
+---
+
+::::{routine} $200F GetMenuFlag
+Returns the menu flag for a specified menu (see the section "Menu Records" in this chapter for further definition).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuNum, "Number of menu whose state will be returned"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuState, "Current state of menu bar ctlFlag"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetMenuFlag (menuNum)
+
+Word      menuNum;
+:::
+::::

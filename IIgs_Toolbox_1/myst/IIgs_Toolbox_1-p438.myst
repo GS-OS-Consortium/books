@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 438
+folio: "9-36"
+---
+
+::::{routine} $190B LoWord
+Returns low-order word of Long input.
+
+:::{note} Note
+To return the high-order word, use the {call}`HiWord` routine.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, longValue, "Long input whose low-order word will be returned"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, lowWord, "Low-order word of longValue"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word LoWord ( longValue )
+
+    LongWord        longValue ;
+:::
+::::

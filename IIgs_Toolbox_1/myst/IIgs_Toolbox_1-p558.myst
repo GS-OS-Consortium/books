@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 558
+folio: "12-40"
+---
+
+::::{routine} $1202 PurgeHandle
+Purges a specified purgeable, unlocked block, but does not deallocate the handle; that is, *theHandle* itself remains allocated but is empty.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE of block to be purged"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0204 | lockErr | Illegal operation on a locked or immovable block
+$0205 | purgeErr | Attempt to purge an unpurgeable block
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal void PurgeHandle(theHandle)
+
+Handle       theHandle;
+:::
+::::

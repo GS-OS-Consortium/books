@@ -1,0 +1,25 @@
+---
+title: Menu bar records
+pdf_page: 583
+folio: "13-17"
+---
+
+## Menu bar records
+
+The Menu Manager keeps the information required for performing operations on a menu bar in a **menu bar record**, which contains the menu position, color, menu lists, item lists, and other flags the Menu Manager needs to manage menus. The menu bar record is similar to a control record (see Chapter 4, "Control Manager"), with the addition of a menu list at the end. The record is illustrated in Figure 13-5.
+
+:::{record} Menu bar record
+:label: fig-13-5
+- ["$0", long, ctlNext, "HANDLE to next control; NIL for last control"]
+- ["4", long, ctlOwner, "POINTER to window to which menu belongs;<br>NIL for system menu bars"]
+- ["8", four words, ctlRect, "RECT defining rectangle enclosing menu bar"]
+- ["10", byte, ctlFlag, "Style of menu bar (see Figure 13-6)"]
+- ["11", byte, ctlHllite, "number of highlighted titles"]
+- ["12", word, ctlValue, "not used"]
+- ["14", long, ctlProc, "$0A000000"]
+- ["18", long, ctlAction, "not used"]
+- ["1C", long, ctlData, "Reserved for ctlProc use"]
+- ["20", long, ctlRefCon, "Reserved for application use"]
+- ["24", long, ctlColor, "POINTER to color table (see Figure 13-7)"]
+- ["28", long, menuList, "Array of menu handles for internal use"]
+:::

@@ -1,0 +1,60 @@
+---
+title: WriteTimeHex
+pdf_page: 669
+folio: "14-15"
+---
+
+::::{routine} $0E03 WriteTimeHex
+Sets the current time using hexadecimal format.
+
+:::{note} Note
+The value for *curYear* cannot be 0, 1, 2, or 3.
+:::
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, [month, day], "Byte—Month (0–11 with 0 = January...) | Byte—Date (0–30)"]
+- [word, [curYear, hour], "Byte—Current year minus 1900 | Byte—Hour (0–23)"]
+- [word, [minute, second], "Byte—Minute (0–59) | Byte—Second (0–59)"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void WriteTimeHex(month, day, curYear, hour, minute, second);
+
+Byte          month;
+
+Byte          day;
+
+Byte          curYear;
+
+Byte          hour;
+
+Byte          minute;
+
+Byte          second;
+:::
+::::
+
+## Assembly-language example
+
+```
+            PEA      $0104                   ; February 5th (numbers are from 0-30)
+
+            PEA      $560A                   ; 1986, 10th hour
+
+            PEA      $1900                   ; 25th minute, no seconds
+
+            _WriteTimeHex
+```

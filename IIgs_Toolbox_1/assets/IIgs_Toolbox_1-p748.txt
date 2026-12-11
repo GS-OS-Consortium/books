@@ -1,0 +1,45 @@
+Printer peripheral cards and printer ports
+Port drivers are used to support the various methods of connecting a printer to the
+Apple IIGS. A port driver can be written to work with a built-in port or with a
+peripheral card in a slot. Currently, the following three types of drivers are defined,
+all of which support the internal ports:
+• Printer.Port
+• Modem.Port
+• Appletalk.Port
+The user can install new port drivers into the system by saving a port driver file into
+the DRIVERS subdirectory within the SYSTEM subdirectory. The port driver file must
+be of file type $BB and have an aux type of $0002.
+At the time of publication, no more information about port driver formats was
+available.
+
+
+
+Background processing
+As already mentioned, the job subrecord includes a pointer, p!dleProc, to an
+optional background procedure run whenever the Print Manager has directed
+output to the printer and is waiting for the printer to finish. The background
+procedure has no parameters and returns no result; the Print Manager simply runs it
+at every opportunity.
+If you don't designate a background procedure, the Print Manager uses a default
+procedure for canceling printing. The default procedure polls the keyboard and sets
+a Print Manager error code if the user types Apple-period. If you use this option, you
+should display a dialog box during printing to inform the user that the Apple-period
+option is available.
+If you do designate a background procedure, you must set p!dleProc after presenting
+the dialogs, validating the print record, and initializing the GrafPort. The routines
+that perform these operations reset p!dleProc to NIL.
+
+
+Important
+If you write your own background procedure, you must be careful to avoid a
+number of subtle concurrency problems that can arise. For Instance, If the
+background procedure uses QulckDraw II, It must be sure to restore the GrafPort
+being used for printing as the current port before returning. It's particularly
+Important not to attempt any printing from within the background procedure:
+The Print Manager Is not reentrant. If you use a background procedure that runs
+your application concurrently with printing, It should disable all menu Items
+having to do with printing, such as Page Setup and Print.
+
+
+15-24       Chapter 15: Print Manager
+

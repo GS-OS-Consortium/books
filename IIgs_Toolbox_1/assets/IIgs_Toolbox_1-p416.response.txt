@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 416
+folio: "9-14"
+---
+
+::::{routine} $110B FixDiv
+Divides two like inputs and returns a rounded Fixed result (no remainder). Overflows are pinned to the most positive or negative value, depending on the XOR of the signs of the inputs. The inputs can be Frac, Fixed, or signed Longint, but both must be of the same type.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, dividend, "First input"]
+- [long, divisor, "Second input (must be same type as dividend)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fixedResult, "Rounded FIXED result; pinned if out-of-range"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Fixed FixDiv(dividend,divisor)
+
+Longint       dividend;
+
+Longint       divisor;
+```
+:::
+::::

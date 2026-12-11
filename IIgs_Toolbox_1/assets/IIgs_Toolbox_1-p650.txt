@@ -1,0 +1,28 @@
+$190F              SetMTitleStart
+                   Sets the starting position for the leftmost title within the current menu bar.
+                   For square-cornered menu bars, xStart should be at least 1 (0 overwrites the left line
+                   of the menu bar).
+
+Parameters
+
+Stack before call
+    prevtous contents
+          xStart                Word-Starting position of first title from left in pixels (0-127)
+                            f-SP
+
+Stack after call
+
+  prevtous contents
+ --------f-SP
+                           I
+Errors              None
+
+C                   extern pascal void SetMTitleStart(xStart)
+
+                    Word       xStar t ;
+
+
+
+
+13-84     Menu Manager routines
+

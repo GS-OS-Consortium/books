@@ -1,0 +1,43 @@
+$0402              MMVersion
+                   Returns the version number of the Memory Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo             Word-Version number of the Memory Manager
+                            f-SP
+
+Errors             None
+
+C                  e x tern pascal Word MMVers ion()
+
+
+
+
+$0502               MMReset
+                    Reset the Memory Manager; called only when the system is reset.
+
+
+                    Warning
+                    An application must never make this call.
+
+
+Parameters          The stack is not affected by this call. There are no input or output parameters.
+
+Errors              $0201     mernErr                 Unable to reset
+
+C                   Call must not be made by an application.
+
+
+
+
+                                                     Memory Manager housekeeping routines              12- 19
+

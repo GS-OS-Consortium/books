@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 640
+folio: "13-74"
+---
+
+::::{routine} $210F SetMenuTitle
+Specifies the title for a menu.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newStrPtr, "POINTER to string to become new title"]
+- [word, menuNum, "Number of menu whose title will be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMenuTitle (newStrPtr, menuNum)
+
+Pointer newStrPtr;
+
+Word menuNum;
+:::
+::::

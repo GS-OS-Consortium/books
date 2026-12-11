@@ -1,0 +1,28 @@
+$2302              HUnlockAII
+                   Unlocks all of the blocks for a specified user ID. Unlocked blocks can be moved or
+                   purged during memory compaction.
+
+Parameters
+
+Stack before call
+    previous contents
+          user!D              Word-User ID of the blocks to be unlocked
+                            f-SP
+
+
+Stack after call
+
+I   previous contents      If- SP
+
+
+Errors             $0207      idErr                  Invalid user ID
+
+C                  e xtern pa s cal void HUnloc kAll (us erID )
+
+                   Word      user ID ;
+
+
+
+
+                                                                   Memory Manager routines        12-33
+

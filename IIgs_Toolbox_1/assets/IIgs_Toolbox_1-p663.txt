@@ -1,0 +1,36 @@
+    0903             WriteBRam
+                     Writes 252 bytes of data from a specified memory location, plus 4 checksum bytes, to
+                     the Battery RAM.
+
+
+                     Important
+                     The WriteBRam routine affects the default system configuration, which will be
+                     used the next time the system is booted. The routine does not change the
+                     current system configuration.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         bufferPtr               Long-POINTER to the 252 bytes to be written to Battery RAM
+
+                               f- SP
+
+
+Stack after call
+
+     previous contents
+ - - -- - - - - - f- SP
+                             I
+Errors               None
+
+C                    extern pascal void WriteBRam (bufferPtr )
+
+                     Pointer       bufferPtr;
+
+
+
+
+                                                              Miscellaneous Tool Set routines        14-9
+

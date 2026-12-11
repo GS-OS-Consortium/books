@@ -1,0 +1,28 @@
+$1Dl4              LESetScraplen
+                   Sets the size of the LineEdit scrap to a specified number of bytes. If newLength is
+                   greater than 256, it is set to 256.
+
+Parameters
+
+Stack before call
+    previous contents
+         newLength             Word-Number of bytes, 0-256
+                            ~SP
+
+
+Stack after call
+
+I   previous contents      I~   SP
+
+
+Errors             None
+
+C                  extern pascal void LESet Scr a pLen (newLength)
+
+                   Word      newLength;
+
+
+
+
+                                                                     LlneEdit Tool Set routines          10-37
+

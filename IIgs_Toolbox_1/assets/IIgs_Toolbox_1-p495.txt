@@ -1,0 +1,53 @@
+Offset        Field
+
+   $0 I
+              listRect
+                            Ii Four words-RECT defining list's enclosing rectangle minus the scroll bar
+    7 I---------<
+    8         /ls/Size        Word-Number of members in list; 16383 ($3FFF) maximum
+    9 1-----------<
+   QA
+             listVlew         Word-Maximum number of members that can be seen at once
+   OB I - - - - - - - - - <
+   OC      listType   Word-Type of members (see Figure 11-2)
+   OD f - - - - - - i
+   OE         listStart       Word-Number of member at which the list will start
+   OF I - - - - - - - - - <
+    10
+    11
+                 1/stCtl      Long-Handle to control associated with this list
+    12
+    13 1 - - - - - - - - ;
+    14
+    15
+               /ls/Draw       Long-POINTER to routine to draw list's members; NIL for default
+    16
+    17 1 - - - - - - - - ;
+    18    lstMemHelgh         Word-Height of each member in pixels; normally 10 for standard
+    19 1 - - - - - - - - ;                                            list using system font
+   lA
+           llstMemSize        Word-Number of bytes in a member record
+   1B
+       1--------;
+   lC
+   lD
+             /ls/Pointer      Long-POINTER to the member list; an array of member records
+   1E                                                         (see Figure 11-3)
+   1 F I---------<
+   20
+   21       1/stRefCon        Long-ReseNed for application's use
+   22
+   23 1 - - - - - - - - - - 1
+   24
+   25       1/stScrol/Clr     Long-POINTER to color table; NI L for default (see Figure 11-4)
+   26
+   27
+
+Figure 11-1
+List record
+
+
+
+
+                                                                                List controls and list records   11 -3
+

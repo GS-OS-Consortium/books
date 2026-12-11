@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 731
+folio: "15-7"
+---
+
+The dialog box that appears if the user chooses a LaserWriter is shown in Figure 15-4.
+
+:::{figure} figures/figure-15-4.png
+:label: fig-15-4
+Style dialog box for LaserWriter
+:::
+
+There are two printing options available on the LaserWriter that don't exist on the ImageWriter.
+
+**Smoothing** asks the system to smooth out any bit-mapped fonts with jagged edges.
+**Font substitution** tells the system to make the following substitutions if the specified font is not in the LaserWriter: Helvetica for Geneva, Courier for Monaco, Times for New York. Any other font is downloaded as a bit map to the LaserWriter.
+
+:::{note} Note: At the time of publication, the Print Manager did not support downloading bit-mapped fonts to the LaserWriter; that is, Courier will be substituted for all fonts other than those listed above. However, on the Laserwriter Plus, the Zapf Chancery font will be substituted for the Venice font.
+:::
+
+The printed representation of the document can range from 25 to 400 percent of the original size, with 100 percent representing normal size.

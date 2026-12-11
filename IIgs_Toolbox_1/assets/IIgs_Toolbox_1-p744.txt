@@ -1,0 +1,42 @@
+Printer and print record information is obtained via the style and job dialogs:
+• Call PrChoosePrinter when the user chooses the Select Printer command from the
+  File menu. No print record is required for this call.
+• Call PrStlDialog to get the page dimensions when the user chooses the Page Setup
+  command. From the rPage field of the printer information subrecord, you can
+  then determine where page breaks will be in the document. You can show rulers
+  and margins correctly by using the information in the print record iVRes, iHRes,
+  and rPaper fields .
+• Call PrJobDialog to get the specific information about that printing job (such as
+  the page range and number of copies) when the user chooses the Print command.
+When the user chooses the Print command, your application normally should
+immediately start its printing loop in order to conform to the Human Interface
+Guidelines: The Apple Desktop Interface.
+The first step of the printing loop is using the PrOpenDoc routine to obtain a pointer
+to the GrafPort to be used for printing. This must be done only once for each print
+job.
+The next step calls for beginning the inner loop of printing the pages one by one, as
+detailed in the next section.
+
+
+
+Printing loop
+To print a document, you call the following routines:
+1 . PrOpenDoc, which returns a pointer to the GrafPort to be used for printing
+2. PrOpenPage, which starts each new page (reinitializing the GrafPort)
+3 . QuickDraw routines, for drawing the page into the GrafPort whose pointer was
+    returned by PrOpenDoc
+4 . PrClosePage, which terminates the page
+5. PrCloseDoc, at the end of the entire document, to close the GrafPort being used
+   for printing
+Each page is either printed immediately (draft printing) or written to the disk or to
+memory (spool printing). You should test to see whether spooling was done and, if
+so, print the spooled document. First, your application should use the Memory
+Manager routine MaxBlock to ensure that a lOK block of memory is available. If it
+isn't, you should swap out enough memory to allow for that lOK block and then call
+PrPicFile .
+
+
+
+
+15-20      Chapter 15: Print Manager
+

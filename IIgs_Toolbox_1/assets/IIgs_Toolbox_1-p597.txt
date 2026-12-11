@@ -1,0 +1,46 @@
+$030F              MenuShutDown
+                   Shuts down the Menu Manager when an application quits. The routine closes the
+                   Menu Manager's port and frees any allocated menus.
+
+
+                   Important
+                   If your application has started up the Menu Manager, the application must make
+                   this call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal vo i d MenuShut Down ()
+
+
+
+
+$040F              MenuVersion
+                   Returns the version number of the Menu Manager.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace             Word- Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo           Word-Version number of the Menu Manager
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Word MenuVersion ()
+
+
+
+
+                                                     Menu Manager housekeeping routines               13-31
+

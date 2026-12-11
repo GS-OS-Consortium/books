@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 501
+folio: "11-9"
+---
+
+The complete definition of a list control record is shown in Figure 11-6.
+
+:::{record} List control record
+:label: fig-11-6
+- ["$0", long, ctlNext, "HANDLE to next control, 0 for last control"]
+- ["4", long, ctlOwner, "POINTER to window to which control belongs"]
+- ["8", four words, ctlRect, "RECT defining control's enclosing rectangle<br>(initialized by list record listRect field)"]
+- ["10", byte, ctlFlag, "Style of scroll bar as shown in Figure 4-16"]
+- ["11", byte, ctlHilit, "Not used"]
+- ["12", word, ctlValue, "First member in display (listStart)"]
+- ["14", long, ctlProc, "POINTER to list definition procedure"]
+- ["18", long, ctlAction, "POINTER to list action procedure"]
+- ["1C", long, ctlData, "High-order word is total number of members (listSize)<br>low-order word is view size (listView)"]
+- ["20", long, ctlRefCon, "Reserved for application's use (listRefCon)"]
+- ["24", long, ctlColor, "POINTER to color table; NIL for default (see Figure 11-7)"]
+- ["28", long, ctlMemDraw, "POINTER to procedure to draw members (listDraw)"]
+- ["2C", word, ctlMemHeight, "Member's height in pixels (listMemHeight)"]
+- ["2E", word, ctlMemSize, "Number of bytes in a member record (listMemSize)"]
+- ["30", long, ctlList, "POINTER to member list (listPointer)"]
+- ["34", long, ctlListBar, "HANDLE of list control's scroll bar control"]
+:::

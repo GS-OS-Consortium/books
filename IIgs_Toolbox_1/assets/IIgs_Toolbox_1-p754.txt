@@ -1,0 +1,38 @@
+$0Fl3              PrCloseDoc
+                   Closes the GrafPort being used for printing. For draft printing, PrCloseDoc ends the
+                   printing job.
+                   For spool printing, PrCloseDoc ends the spooling process; the spooled document
+                   must now be printed. Before printing it, yciur application should call the PrError
+                   routine to find out whether spooling succeeded. If spooling did succeed, the
+                   application must make sure that a lOK block of memory is available to allow for the
+                   printing buffer and then call the PrPicFile routine.
+                   •:• Note: Your application can use the Memory Manager routine MaxBlock to ensure
+                       that a lOK block is available. See the section "MaxBlock" in Chapter 12, "Memory
+                       Manager."
+
+Parameters
+
+Stack before call
+    previous contents
+
+ -- printGrajFortPtr            Long-POINTER to GrafPort to be used for printing
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                           I
+Errors             $1302       portNotOn               Specified port not selected in Control Panel
+
+C                  e xter n pascal voi d Pr Clo se Doc (p r intGr a fPortPt r)
+
+                   Gr a fPortPtr       printGr a fPortPtr ;
+
+
+
+
+15-30     Print Manager routines
+

@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 420
+folio: "9-18"
+---
+
+::::{routine} $1D0B Frac2Fix
+Converts a specified Frac value to its corresponding Fixed value. Conversions are rounded.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, fracValue, "FRAC value to be converted"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fixedResult, "Rounded FIXED result"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Fixed Frac2Fix(fracValue)
+    Frac        fracValue;
+:::
+::::

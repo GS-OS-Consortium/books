@@ -1,0 +1,38 @@
+$1102              DisposeAII
+                   Discards all of the handles and blocks belonging to a specified user ID.
+
+
+                   Important
+                   Your application must discard all memory blocks It has a llocated for itself before
+                   making the MMShutDown call. However, If you used the unmodified master user
+                   ID to allocate your own private memory, you must call DlsposeHa ndle to
+                   deallocate that memory handle by handle. If you use DisposeAII in tha t
+                   Instance. you will a lso deallocate the very space your applicatio n is using for
+                   execution. See the section ·using the Memory Manager· In this c hapter for
+                   more details.
+
+
+Parameters
+
+Stack before call
+    previous contents
+          user!D                Word-User ID whose handles will be discarded
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             $0207       idErr                Invalid user ID
+
+C                  extern pascal void DisposeAll (u serID)
+
+                   Word        user ID;
+
+
+
+
+                                                                   Memory Manager routi nes     12-23
+

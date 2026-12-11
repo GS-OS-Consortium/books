@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 754
+folio: "15-30"
+---
+
+::::{routine} $0F13 PrCloseDoc
+Closes the GrafPort being used for printing. For draft printing, PrCloseDoc ends the printing job.
+
+For spool printing, PrCloseDoc ends the spooling process; the spooled document must now be printed. Before printing it, your application should call the PrError routine to find out whether spooling succeeded. If spooling did succeed, the application must make sure that a 10K block of memory is available to allow for the printing buffer and then call the PrPicFile routine.
+
+:::{note} Note
+Your application can use the Memory Manager routine MaxBlock to ensure that a 10K block is available. See the section "MaxBlock" in Chapter 12, "Memory Manager."
+:::
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, printGrafPortPtr, "POINTER to GrafPort to be used for printing"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1302 | portNotOn | Specified port not selected in Control Panel
+:::
+
+:::{c}
+extern pascal void PrCloseDoc(printGrafPortPtr)
+
+GrafPortPtr        printGrafPortPtr;
+:::
+::::

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 767
+folio: "15-43"
+---
+
+::::{routine} $2413 PrPortVer
+Returns the version number of the currently installed port driver.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the port driver"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word PrPortVer ()
+:::
+::::

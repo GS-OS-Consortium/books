@@ -1,0 +1,41 @@
+---
+title: FracMul
+pdf_page: 424
+folio: "9-22"
+---
+
+::::{routine} $100B FracMul
+Multiplies two Frac inputs and returns a rounded Frac result. Overflows are pinned to the most positive or negative value, depending on the XOR of the signs of the input.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, multiplicand, "First FRAC input"]
+- [long, multiplier, "Second FRAC input"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fracResult, "Rounded FRAC result; pinned if out-of-range"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Frac FracMul (multiplicand, multiplier)
+Frac    multiplicand;
+Frac    multiplier;
+```
+:::
+::::

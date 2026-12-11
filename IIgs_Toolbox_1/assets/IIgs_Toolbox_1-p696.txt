@@ -1,0 +1,47 @@
+$2703                 UnPackBytes
+                      Unpacks data from the packed format used by PackBytes (see the section "PackBytes"
+                      in this chapter).
+                      When the call is finished, the pointer to the unpacked data is positioned 1 byte past
+                      the last unpacked byte, and the size of the area is reduced by the amount unpacked.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                    Word- Space for result
+
+--        bufferPtr          --·     Long-POINTER to the buffer containing the packed data
+
+          bufferSiz e                Word-Size of the packed data buffer
+
+--       startHandle         --·     Long-POINTER to POINTER to area where the data will be unpacked
+
+--         sizePtr           --·     Long-POINTER to Word containing size of area for unpacked data
+
+
+
+
+Stack after call
+
+     previous contents
+                                                                                                         •
+     numunpackbytes                  Word-Number of source bytes unpacked
+                                   f- SP
+
+Errors                None
+
+C                     e xtern p a scal Word UnPackBytes (bufferPtr , bufferSize , st a rtHan d le ,sizeP tr )
+
+                      Pointer          bufferPtr ;
+
+                      Word          b ufferSize ;
+
+                      Handle          start Handle ;
+
+                      Word     * s izePtr ;
+
+
+
+
+14-42        Miscellaneous Tool Set routines
+

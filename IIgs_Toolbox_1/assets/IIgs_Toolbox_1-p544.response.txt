@@ -1,0 +1,38 @@
+---
+title: FreeMem
+pdf_page: 544
+folio: "12-26"
+---
+
+::::{routine} $1B02 FreeMem
+Returns the total number of free bytes in memory, not counting memory that can be freed by purging. However, because of memory fragmentation, it might not be possible to allocate a block as large as the size indicated by this routine.
+
+:::{note} Use the {call}`MaxBlock` routine to find the size of the largest block that can be allocated.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, freeSize, "Total number of free bytes in memory"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord FreeMem ()
+:::
+::::

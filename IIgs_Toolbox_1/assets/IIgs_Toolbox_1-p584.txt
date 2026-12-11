@@ -1,0 +1,61 @@
+The bit positions in the ct/Flag are shown in Figure 13-6.
+
+
+                           J716JsJ4!3J2! 1!01
+           l = Invisible   J   J~
+Reserved for future use         J     ,, .,.,~,
+                Starting position of titles
+
+Figure 13-6
+Menu bar ct/Flag values (Note: At the time of publication,
+the Invisib le flag was not yet Implemented.)
+
+The bit positions in the color table pointed to by ct/Color are shown ;n Figure 13-7.
+
+
+
+
+                                                        J
+    Color 0-Unhighlighted color of text and background
+
+11sl14J13 J12J11110191a17 I 6IsI4I312 I1IaI
+\
+     Reserved   J                 J    ~
+                                       J
+                                       ,,M
+                    Background color
+
+                                                  Text color
+
+    Color 1-Unhighlighted color of text and background
+
+[1sl1•l1al12l111,01•I•!~ 1,J12 I1IO I
+  Reserved J      ,,M J
+                    Background color
+
+                                                  Text color
+
+
+
+
+                                      T J
+                    Color 2-Color of outline
+
+11s 114113112111110! 91a1716 1s 14131211 1a                    1
+
+
+
+, Rese,ved J            ,
+                        Outline color
+
+                                                  Text color
+
+Figure 13-7
+Menu bar color table
+
+The menuLtst in the menu bar record is an array of handles to the menu records.
+Menu records are explained in the next section.
+
+
+13-18            Chapter 13: Menu Manager
+

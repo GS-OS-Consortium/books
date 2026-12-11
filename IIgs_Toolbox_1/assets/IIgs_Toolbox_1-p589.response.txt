@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 589
+folio: "13-23"
+---
+
+### The `mDrawMenu` operation
+
+The message `mDrawMsg` tells the menu definition procedure to draw the menu inside the rectangle whose `RECT` data structure is pointed to by `rectPtr`. The `RECT` passed specifies the coordinates of the menu's interior; that is, the menu minus its frame. The current `GrafPort` will be the Menu Manager port.
+
+The standard menu definition procedure determines how to draw the menu items by looking in the menu record at the data that defines them. For menus of your own definition, you may set up the data defining the menu items any way you like. You should also check the `menuFlag` field of the menu record to see whether the menu is disabled (or whether any of the menu items are disabled, if you're using all the flags), and if the menu is disabled, draw it in gray. You may even print the items in a different font, so long as you restore the original font when you finish. The returned value is not used.
+
+Stack upon entry
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuMessage, "mDrawMsg message"]
+- [long, theMenuHandle, "HANDLE to menu"]
+- [long, rectPtr, "POINTER to RECT that defines the menu's interior"]
+- [word, xHitPt, "Undefined"]
+- [word, yHitPt, "Undefined"]
+- [word, menuParam, "Undefined"]
+- [three bytes, [RTL, RTL], "RTL address"]
+- sp
+:::
+
+Stack before RTI.
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuResult, "Not used; may be any value"]
+- [three bytes, [RTL, RTL], "RTL address"]
+- sp
+:::

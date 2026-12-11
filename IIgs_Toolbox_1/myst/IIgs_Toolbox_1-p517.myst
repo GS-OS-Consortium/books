@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 517
+folio: "11-25"
+---
+
+### List Manager summary
+
+This section briefly summarizes the constants and data structures contained in the List Manager. There are no tool set error codes for the List Manager.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} List Manager constants
+| Name | Value | Description
+|---|---|---
+| Bit mask for listType | |
+| cString | $0001 | Null terminated string type
+| selectOnlyOne | $0002 | Only one selection allowed
+| memFlag | |
+| memDisabled | $40 | Sets member flag to disabled
+| memSelected | $80 | Sets member flag to selected
+:::
+
+:::{record} List Manager data structures
+:label: fig-list-manager-data-structures
+- ["$0", byte, listRect, "Enclosing rectangle"]
+- ["$8", word, listSize, "Number of members in the list"]
+- ["$A", word, listView, "Maximum number of members visible to the user at one time"]
+- ["$C", word, listType, "Bit flag"]
+- ["$E", word, listStart, "First member in view"]
+- ["$10", word, listCtl, "List control's handle"]
+- ["$14", long, listDraw, "Pointer to custom drawing routine"]
+- ["$18", word, listMemHeight, "Height of list members"]
+- ["$1A", word, listMemSize, "Size of member records"]
+- ["$1C", long, listPointer, "Pointer to first element in MemRec"]
+- ["$20", long, listRefCon, "Becomes control's refCon"]
+- ["$24", long, listScrollClr, "Color table for list's scroll bar"]
+:::

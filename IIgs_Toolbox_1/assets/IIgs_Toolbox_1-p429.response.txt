@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 429
+folio: "9-27"
+---
+
+::::{routine} $2A0B Hexit
+Takes an unsigned Integer and returns a 4-byte Integer Math string representing the value in hexadecimal format.
+
+:::{note} The difference between this routine and Int2Hex is that Hexit returns its result on the stack.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, intValue, "Unsigned INTEGER to be converted"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, hexResult, "4-byte Integer Math string representing value in hex format"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal LongWord Hexit (intValue)
+
+Word intValue;
+```
+:::
+::::

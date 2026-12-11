@@ -1,0 +1,51 @@
+Menu records
+A menu record provides information about one of the menus in a menu bar. Only
+the first part of the menu record is defined. The defined part of the record is
+illustrated in Figure 13-8, and each field is explained in detail following the figure.
+
+Offset      Field
+    so     menu/D        Word-Menu ID number
+     l
+     2
+          menu Width     Word-Menu width
+     3
+     4
+         menuHelght      Word-Menu height
+     5
+     6
+     7
+          menuProc       Long-POINTER to menu definition procedure;
+     8                        NIL for standard menu
+    9
+    A     menuF/og       Byte-Bit flag (see Figure 13-9)
+     B     menuRes       Byte-Reserved for internal use
+    C       first/fem    Byte-Reserved for future use
+     D    numOfltems     Byte-Reserved for future use
+     E     title Width   Word- Title width
+     F
+    10
+    11     tltleNome     Long-POINTER to Pascal-type menu string
+    12
+    13
+    14      Rest of
+           record ls
+          undefined
+
+
+Figure 13-8
+Menu record
+
+menuID: See the section "ID Number Assignment" in this chapter.
+menu Width: The width of the menu is usually set by the CalcMenuSize routine.
+However, this value can be changed by the application. If the width is set to be too
+narrow, text will be drawn outside of the menu and thus will alter other elements on
+the screen.
+menuHetght: The height of the menu is generally set by CalcMenuSize. However,
+this value can be changed by the application. If the height is set to be too short, text
+will be drawn outside of the menu and thus will alter other elements on the screen.
+
+
+
+
+                                                                                  Menu records   13-19
+

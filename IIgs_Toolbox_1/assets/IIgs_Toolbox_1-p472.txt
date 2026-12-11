@@ -1,0 +1,46 @@
+$1114              LEKey
+                   Replaces the selection range in the specified text with a specified character and leaves
+                   an insertion point just past the inserted character. If the selection range is an
+                   insertion point, LEKey just inserts the character there. LEKey redraws the text as
+                   necessary.
+                   Every time a keyboard event that your application decides should be handled by
+                   LineEdit is reported, you should call LEKey.
+                   •!• Note: LEKey inserts every character passed in theKey (except for Backspace,
+                       Control-F, Control-X, Control-Y, Left Arrow, and Right Arrow, as detailed in the
+                       section "Special Characters" in this chapter), so it's up to the application to filter
+                       out all undesired characters (such as command keys and other control characters).
+
+Parameters
+
+Stack before call
+     previous contents
+          th eKey                 Word-Key reported by the event record
+         modifiers                Word-Copy of the modifiers field in the event record
+
+--      leRecHandle        --·    Long-HANDLE to edit record
+
+                                 ~SP
+
+
+Stack after call
+
+     previous contents       '
+--------~SP
+
+
+Errors             Memory Manager errors               Returned unchanged
+                   QuickDraw II errors                 Returned unchanged
+
+C                  extern p ascal v oi d LEKey( th e Ke y , rnodifiers , leRe c Handle)
+
+                   Wor d         theKe y;
+
+                   Word          modifiers ;
+
+                     LERecHndl         leRecHandle ;
+
+
+
+
+10-28       LlneEdit Tool Set routines
+

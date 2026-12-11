@@ -1,0 +1,41 @@
+$230F              MenuGlobal
+                   Specifies a mask that determines how the Menu Manager performs tasks. If
+                   menuGlobalMaskhas bit 15 set to 1, the mask will be ANDed with the global flag . If
+                   menuGlobalMask has bit 15 set to 0, the mask will be ORed with the global flag.
+                   MenuGlobal also returns the current state of the global flag in menuGlobalFlag.
+
+
+                   Important
+                   At the time of publication, all bits except 15 and O are reserved for future use .
+
+                   The MenuGlobal routine can use bit Oto turn menu help on or off and return the
+                   current state of menu help. This feature allows users find out how inactive items can
+                   be made active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+    menuGlobalMask             Word-Global mask (see Table 13-6)
+                            ~SP
+
+
+Stack after call
+    previous contents
+     menuGlobalFlag            Word-Current state of menu global flag (see Table 13-7)
+                            ~SP
+
+Errors             None
+
+C                   ext ern p a scal Word MenuGlob al (menuGlobalMas k)
+
+                    Word      menuGlobalMask ;
+
+                                                                                               (continued)
+
+
+
+
+                                                                     Menu Manager routines          13-59
+

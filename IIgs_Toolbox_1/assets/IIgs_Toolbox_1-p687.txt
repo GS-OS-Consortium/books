@@ -1,0 +1,36 @@
+$1E03              PosMouse
+                   Positions mouse at specified coordinates .
+
+Parameters
+
+Stack before call
+    previous contents
+          xPos                  Word-X axis (horizontal) position of the mouse
+          yPos                  Word-Y axis (vertical) position of the mouse
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - -- - - f- SP
+                            I
+Errors             None
+
+C                   e xtern pascal v oid PosMouse (xPox , yPos )
+
+                    Integer       xPox ;
+
+                    Integer       yPo s;
+
+
+
+                    extern pascal void PosMo u se (pos )
+
+                    Point       pos ;
+
+
+
+
+                                                                Miscellaneous Tool Set routines   14-33
+

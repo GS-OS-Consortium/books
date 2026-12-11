@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 537
+folio: "12-19"
+---
+
+::::{routine} $0402 MMVersion
+Returns the version number of the Memory Manager.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the Memory Manager"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word MMVersion()
+:::
+::::
+
+::::{routine} $0502 MMReset
+Reset the Memory Manager; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$0201 | memErr | Unable to reset
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

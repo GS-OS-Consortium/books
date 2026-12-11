@@ -1,0 +1,44 @@
+$031C              ListShutDown
+                   Shuts down the List Manager.
+
+
+                   Important
+                   If your application has started up the List Manager, the application must make
+                   this call before it quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal v oid ListShutDown ()
+
+
+
+
+$041C              ListVersion
+                   Returns the version number of the List Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for output
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo             Word-Version number of the List Manager
+                            f-SP
+
+Errors             None
+
+C                  e x tern p a sca l Word ListVersion ( )
+
+
+
+
+11-14     List Manager housekeeping routines
+

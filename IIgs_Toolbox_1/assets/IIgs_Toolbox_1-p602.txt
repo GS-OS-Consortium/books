@@ -1,0 +1,29 @@
+$0EOF              DeleteMenu
+                   Removes a specified menu from the menu list. The memory for the menu is not
+                   deallocated; if you want to deallocate the memory, call the DisposeMenu routine.
+                   You should also call the DrawMenuBar routine to redraw the new menu bar.
+
+Parameters
+
+Stack before call
+    previous contents
+       menuNum                 Word-ID of menu to be deleted
+                           f-SP
+
+
+Stack after call
+
+  previous contents
+ --------f-SP
+                          I
+Errors             None
+
+C                  extern pascal void DeleteMenu(menuNum)
+
+                   Word       menuNum;
+
+
+
+
+13-36     Menu Manager routines
+

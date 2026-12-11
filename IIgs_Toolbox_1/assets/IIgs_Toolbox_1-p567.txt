@@ -1,0 +1,43 @@
+                                    Chapter 13
+
+
+                                    Menu Manager
+
+
+
+
+The Menu Manager supports the use of the style of menus approved by the Human
+Interface Guidelines: The Apple Desktop Interface. Menus allow users to examine
+all choices available to them at any time without being forced to choose one of them
+and without having to remember command words or special keys. The Apple IIGS
+user simply positions the cursor in the menu bar and presses the mouse button over a
+menu title. The application then calls the Menu Manager, which highlights the
+selected title (by redrawing it in inverted colors) and "pulls down" the menu below it;
+such menus are thus called pull-down menus. So long as the mouse button is held
+down, the menu is displayed. Dragging through the menu causes each of the menu
+items (commands) to be highlighted in turn. If the mouse button is released over an
+item, that item is "chosen." The item blinks briefly to confirm the choice, and the
+menu disappears.
+When the user chooses an item, the Menu Manager tells the application which item
+was chosen, and the application performs the corresponding action. When the
+application completes the action, it removes the highlighting from the menu title,
+indicating to the user that the operation is complete.
+If the user moves the cursor out of the menu with the mouse button held down, the
+menu remains visible, though no menu items are highlighted. If the mouse button is
+released outside the menu, no choice is made: The menu just disappears, and the
+application takes no action. The user can always look at a menu without causing any
+changes in the document or on the screen.
+
+
+
+
+A preview of the Menu Manager routines
+To introduce you to the capabilities of the Menu Manager, all Menu Manager
+routines are grouped by function and briefly described in Table 13-1. These routines
+are described in detail later in this chapter, where they are separated into
+housekeeping routines (discussed in routine number order) and the rest of the Menu
+Manager routines (discussed in alphabetical order).
+
+
+                                                                                          13-1
+

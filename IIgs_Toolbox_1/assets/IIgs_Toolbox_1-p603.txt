@@ -1,0 +1,27 @@
+$100F              DeleteMltem
+                   Removes a specified item from the current menu. Call CalcMenuSize after
+                   DeleteMitem to resize the menu if necessary.
+
+Parameters
+
+Stack before call
+    previous contents
+        itemNum              Word-Item ID of item to be deleted
+                           f-SP
+
+Stack after call
+
+ previous contents
+- - - -- - - - f-SP
+                          I
+Errors             None
+
+C                  extern pascal void DeleteMitem ( itemNum)
+
+                   Word       itemNum;
+
+
+
+
+                                                                  Menu Manager routines      13-37
+

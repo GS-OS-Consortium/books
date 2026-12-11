@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 538
+folio: "12-20"
+---
+
+::::{routine} $0602 MMStatus
+Indicates whether the Memory Manager is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Memory Manager active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean MMStatus()
+:::
+::::

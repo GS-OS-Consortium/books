@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 584
+folio: "13-18"
+---
+
+The bit positions in the *ctlFlag* are shown in Figure 13-6.
+
+:::{figure} figures/figure-13-6.png
+:label: fig-13-6
+Menu bar *ctlFlag* values (*Note:* At the time of publication, the invisible flag was not yet implemented.)
+:::
+
+The bit positions in the color table pointed to by *ctlColor* are shown in Figure 13-7.
+
+:::{figure} figures/figure-13-7.png
+:label: fig-13-7
+Menu bar color table
+:::
+
+The *menuList* in the menu bar record is an array of handles to the menu records.
+Menu records are explained in the next section.

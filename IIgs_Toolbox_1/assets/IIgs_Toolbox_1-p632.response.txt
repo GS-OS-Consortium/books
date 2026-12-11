@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 632
+folio: "13-66"
+---
+
+::::{routine} $2B0F MenuSelect
+Draws highlighted titles, pulls down menus, and handles user interaction when a mouse button is clicked on a menu bar (see the Window Manager FindWindow routine if you're using the Window Manager). These tasks are handled automatically for the system menu bar when TaskMaster is used in the Window Manager.
+
+If the user makes a selection, the low-order word of the when element in the event record will contain the ID number of the item selected, and the high-order word will contain the menu ID number. The selected menu's title will remain highlighted. See the section "HiliteMenu" in this chapter to redraw the title normally.
+
+If the user doesn't make a selection, the low-order word of the when element in the event record will be 0.
+
+The specified menu bar becomes the current menu bar.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, taskRecPtr, "POINTER to task record containing button-down point"]
+- [long, barHandle, "HANDLE to menu bar; 0 for system menu bar"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MenuSelect (taskRecPtr, barHandle)
+
+WmTaskRecPtr taskRecPtr;
+
+CtlRecHndl barHandle;
+:::
+::::

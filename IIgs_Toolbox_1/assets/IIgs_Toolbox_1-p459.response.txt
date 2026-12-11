@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 459
+folio: "10-15"
+---
+
+::::{routine} $0514 LEReset
+Returns an error if LineEdit is active.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$1402      leResetError            LineEdit can't be reset
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0614 LEStatus
+Indicates whether the LineEdit Tool Set is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if LineEdit Tool Set active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean LEStatus ()
+:::
+::::

@@ -1,0 +1,63 @@
+---
+title: ""
+pdf_page: 694
+folio: "14-40"
+---
+
+```c
+extern pascal Word PackBytes(startHandle, sizePtr, bufferPtr, bufferSize)
+
+    Handle          startHandle;
+
+    Word            *sizePtr;
+
+    Pointer         bufferPtr;
+
+    Word            bufferSize;
+```
+
+### Assembly-language example
+
+This example packs a screen image and writes it to a file named f.
+
+```assembly
+PB          START
+
+            lda             #$7D00                  ; Size of area to pack
+
+            sta             PicSize
+
+            lda             #$E12000                ; Address of screen image
+
+            sta             PicPtr
+
+            lda             #^$E12000
+
+            sta             PicPtr+2
+
+            lda             #buffer                 ; Pointer to local buffer
+
+            sta             BufPtr
+
+            lda             #^Buffer
+
+            sta             BufPtr+2
+
+
+
+loop        PUSHWORD        #0                      ; Space for result
+
+            PUSHLONG        #PicPtr                 ; Pointer to Pointer to data to pack
+
+            PUSHLONG        #PicSize                ; Pointer to word with size of area
+
+            PUSHLONG        BufPtr                  ; Pointer to start of output area
+
+            PUSHWORD        BufSize                 ; Size of output buffer area
+
+            _PACKBYTES
+
+            pla                                     ; Get how much packed this pass
+
+            sta             HowMuch
+```

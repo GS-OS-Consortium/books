@@ -1,0 +1,48 @@
+$1F03              Serve Mouse
+                   Returns the mouse interrupt status.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                Word-Space for result
+                              f- SP
+
+
+Stack after call
+
+    previous contents
+         intStatus              Word-Mouse interrupt status (see Figure 14-2)
+                              f-SP
+
+Errors              None
+
+C                   extern pascal Word ServeMouse()
+
+
+
+     i1sl14i13112111!10191 aI 7 I6 Is I4I 3 I 2 I 1Io I
+ Re,e~ed"etto OJ                 I'J
+                 Button down = 1        J
+         Button down on last read = 1
+
+           Movement since last read = 1 -
+
+                                   Reserved -
+
+                 Interrupt from CBL Interrupt = 1 -
+
+                 Interrupt from button Interrupt = 1 -
+
+                          Interrupt from movement = 1 -
+
+                                                  Reserved -
+
+ Figure 14· 2
+ Mouse Interrupt status word
+
+
+
+
+                                                               Miscellaneous Tool Set routines   14-35
+

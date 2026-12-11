@@ -1,0 +1,27 @@
+---
+title: "Job subrecord"
+pdf_page: 738
+folio: "15-14"
+---
+
+### Job subrecord
+
+The **job subrecord** (the print record field *prJob*) contains information about a particular printing job. Its contents are set as a result of the job dialog. The job subrecord is defined as shown in Figure 15-10.
+
+:::{record} Job subrecord
+:label: fig-job-subrecord
+- ["$0", word, iFstPage, "first page to print"]
+- ["2", word, iLstPage, "last page to print"]
+- ["4", word, iCopies, "number of copies"]
+- ["6", byte, bJDocLoop, "Printing method; 0 = draft printing, 128 = spool printing"]
+- ["7", byte, fFromUsr, "reserved for internal use"]
+- ["$8", three bytes, ["$", "$", "pidleProc"], "POINTER to background procedure"]
+- ["$E", word, pFileName, "POINTER to pathname for spool file"]
+- ["11", word, iFileVol, "spool file volume reference number"]
+- ["13", byte, bFileVers, "Spool file version number"]
+- ["14", byte, bJobX, "Reserved for internal use"]
+:::
+
+The *iFstPage* and *iLstPage* fields designate the first and last pages to be printed. These page numbers are relative to the first page counted by the Print Manager. The Print Manager cannot use any page numbering placed within a document by an application.
+
+The *iCopies* field is the number of copies to print. The Print Manager automatically handles multiple copies for spool printing or for printing on the LaserWriter. Your application needs this number only for draft printing on the ImageWriter.

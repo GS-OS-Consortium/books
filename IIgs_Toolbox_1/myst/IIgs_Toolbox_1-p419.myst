@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 419
+folio: "9-17"
+---
+
+::::{routine} $130B FixRound
+Takes a Fixed input and returns a rounded Integer result.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, fixedValue, "Original FIXED value"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, intResult, "Rounded INTEGER result"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Integer FixRound (fixedValue)
+
+Fixed       fixedValue;
+:::
+::::

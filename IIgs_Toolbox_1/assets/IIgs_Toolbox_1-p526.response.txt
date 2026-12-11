@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 526
+folio: "12-8"
+---
+
+:::{important}
+To help prevent fragmentation, your application should use movable blocks whenever possible and leave blocks unlocked whenever possible.
+:::
+
+## Purging memory
+
+If the Memory Manager is still unable to allocate a block after compacting memory, it tries to **purge** blocks.
+
+:::{note} Only blocks that are marked *purgeable* and *unlocked* can be purged. See the section "Assigning Memory Block Attributes" later in this chapter for more information.
+:::
+
+Purging throws out the contents of the block and frees it. The block's master pointer remains allocated, and its value is set to NIL.
+
+:::{note} NIL is equivalent to 0 (zero).
+:::
+
+A handle pointing to a NIL master pointer is called an **empty handle**. If you want your application to refer to the purged block, the application must detect that the handle is empty and ask the Memory Manager to reallocate the block.
+
+:::{important}
+Even if the block is reallocated, the data in a purged block has been lost and must be restored by your application.
+:::

@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 554
+folio: "12-36"
+---
+
+:::{errors}
+$0201 | memErr | Unable to allocate block
+$0204 | lockErr | Illegal operation on a locked or immovable block
+$0207 | idErr | Invalid user ID
+:::
+
+:::{c}
+extern pascal Handle NewHandle(blockSize,userID,attributes,locationPtr)
+
+     LongWord        blockSize;
+
+     Word        userID;
+
+     Word        attributes;
+
+     Pointer        locationPtr;
+:::

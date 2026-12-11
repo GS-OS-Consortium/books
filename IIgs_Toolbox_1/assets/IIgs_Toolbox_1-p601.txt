@@ -1,0 +1,29 @@
+$140F              CountMltems
+                   Returns the number of items, including any dividing lines, in a specified menu.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+       menuNum                Word-Menu ID of menu whose items will be counted
+                           f- SP
+
+
+Stack after call
+
+    previous contents
+      numberltems              Word-Number of items in the menu
+                           f-SP
+
+Errors             None
+
+C                  extern pascal Word CountMitems (menuNum )
+
+                   Word      menuNum ;
+
+
+
+
+                                                                    Menu Manager routines            13-35
+

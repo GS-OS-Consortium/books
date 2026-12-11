@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 447
+folio: "10-3"
+---
+
+:::{table} LineEdit Tool Set routines and their functions
+| Routine | Description
+| **Housekeeping routines** | 
+| {call}`LEBootInit` | Initializes the LineEdit Tool Set; called only by the Tool Locator—must not be called by an application
+| {call}`LEStartUp` | Starts up the LineEdit Tool Set for use by an application
+| {call}`LEShutDown` | Shuts down the LineEdit Tool Set and releases any workspace allocated to it
+| {call}`LEVersion` | Returns the version number of the LineEdit Tool Set
+| {call}`LEReset` | Returns an error if LineEdit is active
+| {call}`LEStatus` | Indicates whether the LineEdit Tool Set is active
+| **Edit record routines** | 
+| {call}`LENew` | Allocates space for text, creates and initializes an edit record, and returns a handle to the new edit record
+| {call}`LEDispose` | Releases the memory allocated for a specified edit record
+| {call}`LESetText` | Incorporates a copy of the specified text into a specified edit record
+| {call}`LEGetTextHand` | Returns a handle to the text of a specified edit record
+| {call}`LEGetTextLen` | Returns the length of the text of a specified edit record in bytes
+| **Insertion point and selection range routines** | 
+| {call}`LEIdle` | Causes the caret at the insertion point (if any) in specified text to blink
+| {call}`LEClick` | Controls the placement and highlighting of the selection range as determined by mouse events
+| {call}`LESetSelect` | Sets the selection range of a specified edit record
+| {call}`LEActivate` | Highlights the selection range or caret of a specified edit record
+| {call}`LEDeactivate` | Unhighlights the selection range or caret of a specified edit record
+| **Editing routines** | 
+| {call}`LEKey` | Replaces the selection range or caret in the text of a specified edit record with a specified character and leaves an insertion point just past the inserted character
+| {call}`LECut` | Removes the selection range from the text of a specified edit record and places it in the LineEdit scrap
+| {call}`LECopy` | Copies the selection range from the text of a specified edit record to the LineEdit scrap
+| {call}`LEPaste` | Replaces the selection range or caret in the text of a specified edit record with the contents of the LineEdit scrap and leaves an insertion point just past the inserted text
+| {call}`LEDelete` | Removes the selection range from the text of a specified edit record without placing it in the LineEdit scrap
+| {call}`LEInsert` | Takes specified text and inserts it just before the selection range or caret in the text of a specified edit record
+| **Text display routines** | 
+| {call}`LEUpdate` | Redraws the text of a specified edit record
+| {call}`LETextBox` | Draws specified text in a specified rectangle, justifying the text as specified
+| {call}`LETextBox2` | Draws specified text in a specified rectangle, justifying the text as specified (including fill justification), performing word wrap when necessary, and handling embedded changes
+| {call}`LESetJust` | Sets the style of justification for the text of a specified edit record
+:::

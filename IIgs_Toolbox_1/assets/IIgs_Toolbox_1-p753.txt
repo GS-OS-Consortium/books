@@ -1,0 +1,30 @@
+$1613              PrChoosePrinter
+                   Conducts a chooser dialog with the user to determine what printer and port driver to
+                   use. The driverChangedFlag, if TRUE, signals that the user has selected a different
+                   driver than the one currently being used.
+
+Parameters
+
+Stack before call
+    previous contents
+         wordspace           Word-Space for result
+                           f-SP
+
+
+Stack after call
+
+    prevtous contents
+    driverChangedFlag          Word-BOOLEAN; TRUE if driver changed, FALSE if no change
+                            f-SP
+
+
+
+Errors             None
+
+C                  exte rn pas cal Boolean PrChoosePrinter ()
+
+
+
+
+                                                                      Print Manager routines        15-29
+

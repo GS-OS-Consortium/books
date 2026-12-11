@@ -1,0 +1,45 @@
+$1C03              ClampMouse
+                   Sets clamp values to new values and then sets the mouse position to the minimum
+                   clamp values. The clamp values limit the maximum and minimum X and Y
+                   coordinates for the mouse position. For more information about clamping, see the
+                   mouse firmware chapter in the Apple JIGS Firmware Reference.
+
+Parameters
+
+Stack before call
+    previous contents
+       xMinClamp                Word-Minirr,um clamp value for the X axis
+         xMaxClamp              Word-Maximum clamp value for the X axis
+         yMinClamp              Word-Minimum clamp value for the Y axis
+         yMaxClamp              Word-Maximum clamp value for the Y axis
+                               f-SP
+
+
+Stack after call
+
+    previous contents      '
+- -- - - - - - f- SP
+
+
+Errors             None
+
+C                  extern pascal void ClampMouse (xMinCl amp ,xMaxClamp , yMinC l amp , yMaxClamp )
+
+                   Word        xMinClamp ;
+
+                   Word        xMaxClamp ;
+
+                   Word        yMinClamp ;
+
+                   Word        yMaxClamp ;
+
+                   You can also use the following alternate form of the call:
+                    extern pascal void ClampMouse (clamp )
+
+                   ClampRec        clamp ;
+
+
+
+
+14-30       Miscellaneous Tool Set routines
+

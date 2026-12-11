@@ -1,0 +1,32 @@
+$260F              SetMltemFlag
+                   Sets a specified item number to be underlined or not underlined and sets the
+                   highlighting style.
+
+Parameters
+
+Stack before call
+    previous contents
+        newValue                Word-New bits to set (see Table 13-9)
+        itemNum                 Word-Number of item whose text style will be set
+                           f-SP
+
+Stack after call
+
+ previous contents
+- - - - -- - - f - S P
+                           I
+Errors             None
+
+C                  extern pascal void SetMitemFlag (newValue , itemNum )
+
+                   Word        newValue ;
+
+                   Word        i temNum ;
+
+                                                                                             (continued)
+
+
+
+
+                                                                    Menu Manager routines         13-77
+

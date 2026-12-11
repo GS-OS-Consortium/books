@@ -1,0 +1,35 @@
+$1714              LE Update
+                   LEUpdate redraws the text of the specified edit record. Your application should call
+                   LEUpdate every time an update event for a window associated with an edit window is
+                   reported. LEUpdate should be called after you call the Window Manager routine
+                   BeginUpdate and the QuickDraw II routine EraseRect, and before you call the Window
+                   Manager routine EndUpdate.
+                   If you do not include the EraseRect call, the caret may sometimes remain visible when
+                   the window is deactivated.
+
+Parameters
+
+Stack before call
+    previous contents
+        leRecHandle              Long-HANDLE to edit record
+
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - -- - - f- SP
+                           I
+Errors             Memory Manager errors            Returned unchanged
+                   QuickDraw II errors              Returned unchanged
+
+C                  extern pascal void LEUpdate ( leRecHa n dle )
+
+                   LERecHn d l      leRecHandle ;
+
+
+
+
+10-46      LlneEdlt Tool Set routines
+

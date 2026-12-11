@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 759
+folio: "15-35"
+---
+
+::::{routine} $0C13 PrJobDialog
+Conducts a job dialog with the user to determine the print quality, range of pages to print, and so on. The initial settings displayed in the dialog box are taken from the printer driver, where they were retained from the previous job (with the exception of the page range, which is set to All, and the number of copies, which is set to 1).
+
+If the user confirms the dialog, the print record is updated, the {call}`PrValidate` routine is automatically called, and the routine returns TRUE. Otherwise, the print record is left unchanged, and the routine returns FALSE.
+
+:::{important}
+Never call {call}`PrJobDialog` between the {call}`PrOpenPage` and {call}`PrClosePage` calls.
+:::
+
+:::{note} Since the job dialog is associated with the Print command, you should proceed with the requested printing operation if *confirmFlag* is TRUE.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, printRecordHandle, "HANDLE of print record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, confirmFlag, "BOOLEAN; TRUE if user confirms dialog, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Boolean PrJobDialog (printRecordHandle)
+
+PrRechndl printRecordHandle;
+:::
+::::

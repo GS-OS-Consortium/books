@@ -1,0 +1,43 @@
+$020F              MenuStartUp
+                   Starts up the Menu Manager for use by an application by taking the following actions:
+                   • Making a system menu bar with no menus the current menu bar
+                   • Calling Desktop in the Window Manager to reserve space for the menu bar
+                   • Opening a GrafPort
+                   • Calling DrawMenuBar to draw the empty system menu bar
+
+
+                   Important
+                   Your application must make this call before It makes any other Menu Manager
+                   calls.
+
+
+Parameters
+
+Stack before call
+     previous contents
+           userID               Word-ID number of the application
+        dPageAddr            Word-Bank $0 starting address for one page of direct-page space
+                            ~SP
+
+
+Stack after call
+
+ -
+     p revious contents
+     -   - - - - --
+                           I~SP
+
+
+Errors             None
+
+C                  extern pascal void MenuStartUp(userID,dPageAddr)
+
+                   Word        user ID;
+
+                   Word        dPageAddr;
+
+
+
+
+13-30      Menu Manager housekeeping routines
+

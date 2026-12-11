@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 756
+folio: "15-32"
+---
+
+::::{routine} $0913 PrDefault
+Fills the fields of the specified print record with default values for the current printer. The record with the *printRecordHandle* may be a new or an existing print record.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, printRecordHandle, "HANDLE to print record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1303 | noPrintRecord | No print record was specified
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void PrDefault(printRecordHandle);
+
+PrRecHndl        printRecordHandle;
+:::
+::::

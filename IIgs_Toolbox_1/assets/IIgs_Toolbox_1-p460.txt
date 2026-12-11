@@ -1,0 +1,35 @@
+$0Fl4              LEActivate
+                   Highlights the selection range in specified text. If the selection range is an insertion
+                   point, the routine displays a caret.
+                   Your application will usually call LEActivate when an activate event is reported for a
+                   window associated with an edit record.
+
+Parameters
+
+Stack before call
+    prevtous contents
+        leRecHandle                 Long-HANDLE to edit record
+
+                                 f- SP
+
+
+Stack after call
+
+    prevtous contents
+- -- --            -
+                                I
+                         - - f- SP
+
+
+Errors                 Memory Manager errors                 Returned unchanged
+                       QuickDraw II errors                   Returned unchanged
+
+C                      e x ter n p a sca l void LEAct i v a te (leRe c Handle )
+
+                       LERecHndl         leRecHandle ;
+
+
+
+
+10-16       LlneEdlt Tool Set routines
+

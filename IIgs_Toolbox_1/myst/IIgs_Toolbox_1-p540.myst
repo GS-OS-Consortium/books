@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 540
+folio: "12-22"
+---
+
+::::{routine} $1E02 CheckHandle
+Checks a handle to see whether it is valid. If the Memory Manager does not recognize *theHandle*, an error occurs. The routine is intended primarily as a debugging aid.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE whose validity will be checked"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal void CheckHandle(theHandle)
+
+Handle         theHandle;
+:::
+::::
+
+::::{routine} $1F02 CompactMem
+Compacts memory space.
+
+:::{note} CompactMem has no effect
+CompactMem has no effect if it is called during an interrupt. Thus, if you're writing an interrupt handler, you can't use CompactMem to force the Memory Manager to compact memory space.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CompactMem()
+:::
+::::

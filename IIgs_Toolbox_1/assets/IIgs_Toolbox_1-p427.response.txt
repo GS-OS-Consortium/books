@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 427
+folio: "9-25"
+---
+
+::::{routine} $240B Hex2Int
+Takes an Integer Math string representing a hexadecimal value and returns an unsigned Integer. The string must consist of digits and blanks. If the string does not fill up the space, pad the string at the left with blanks or zeros. The ASCII characters in the string may have the high-order bit either set or clear.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, strPtr, "POINTER to space for Integer Math string"]
+- [word, strLength, "Length of Integer Math string"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, intResult, "Unsigned INTEGER equivalent of the Integer Math string"]
+- sp
+:::
+:::
+
+:::{errors}
+$0B02 | imIllegalChar | Illegal character in string
+$0B03 | imOverflow | Hexadecimal value is greater than $FFFF
+:::
+
+:::{c}
+extern pascal Word Hex2Int(strPtr,strLength);
+
+Pointer          strPtr;
+
+Word          strLength;
+:::
+::::

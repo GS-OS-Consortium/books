@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 414
+folio: "9-12"
+---
+
+::::{routine} $1E0B Fix2X
+Converts a Fixed value to its corresponding Extended value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fixedValue, "FIXED input"]
+- [long, extendPtr, "POINTER to space for EXTENDED value"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void Fix2X(fixedValue,extendPtr)
+
+Fixed       fixedValue;
+
+ExtendPtr       extendPtr;
+:::
+::::

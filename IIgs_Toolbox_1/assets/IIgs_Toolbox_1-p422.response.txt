@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 422
+folio: "9-20"
+---
+
+::::{routine} $150B FracCos
+Takes a Fixed input (radians) and returns its Frac cosine.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, angle, "Angle in radians, as a FIXED value"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fracCosineResult, "FRAC cosine result"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Frac FracCos (angle)
+
+Fixed       angle;
+:::
+::::

@@ -1,0 +1,34 @@
+$2214                LEGetTextHand
+                     Returns a handle to the text of a specified edit record.
+                     •!• Note: This call is available only in Version 2.0 or later versions of the LineEdit
+                         Tool Set.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         longspace               Long-Space for result
+
+
+        leRecHandle              Long-HANDLE to edit record
+
+                              f-SP
+
+
+Stack after call
+    prevtous contents
+-       leLtneHandle             Long-HANDLE to text
+
+                              f- SP
+
+Errors               None
+
+C                    extern pascal Handle LEGetTextHand(leRecHandle)
+
+                     LERecHndl        leRecHandle;
+
+
+
+
+10-24       LlneEdlt Tool Set routines
+

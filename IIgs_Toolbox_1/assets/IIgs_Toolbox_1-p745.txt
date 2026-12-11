@@ -1,0 +1,46 @@
+You should check for errors after each Print Manager call. If an error occurs, you
+should abort printing by setting the error to prAbort using the PrSetError routine.
+Be sure that your application exits the printing loop normally so that all allocated
+memory is deallocated accordingly; that is, be sure that PrOpenDoc is matched by
+PrCloseDoc and that every PrOpenPage is matched by a PrClosePage.
+•!• Note: The maximum number of pages in a spool file is 16,382. If you need to
+    print more than 16,382 pages at one time, just repeat the printing loop (without
+    calling PrValidate, PrStlDialog, or PrJobDialog) .
+
+
+
+Printing a specified range of pages
+Your application can try to print an entire document even when the user wants to
+print only a selected subrange of pages. The Print Manager processes each page but
+actually prints only the pages from iFstPage to iLstPage.
+However, if the application knows the page boundaries in the document, it is much
+faster to loop through only the specified pages. The application can do this by saving
+the values of iFstPage and iLstPage after the PrJobDialog call, recalculating the page
+range using 1 as the starting page and storing these values into the appropriate fields
+in the print record. For example, to print pages 20 to 25 of a document, you would set
+tFstPage to 1 and iLstPage to 6 and then begin the printing loop at the document's
+page 20.
+Remember that iFstPage and iLstPage are relative to the first page counted by the
+Print Manager. The Print Manager counts one page each time PrOpenPage is called;
+the count begins at 1.
+
+
+
+Using QuickDraw II for printing
+When drawing into the QuickDraw II GrafPort being used for printing, you should
+note the following:
+• With each new page, you get a completely reinitialized GrafPort, so you'll need to
+  reset font information and other GrafFort characteristics as you want them.
+• Don't use clipping to select text to be printed. There are a number of subtle
+  differences between how text appears on the screen and how it appears on the
+  printer; you can't count on knowing the exact dimensions of the rectangle
+  occupied by the text.
+• Don't use fixed-width fonts to align columns. Since spacing is adjusted by the
+  printer, you should explicitly move the pen to where you want it.
+• Don't make calls that don't do anything on the printer. For example, erase
+  operations are time consuming and normally aren't needed on the printer.
+
+
+
+                                                                     Using the Print Manager   15-21
+

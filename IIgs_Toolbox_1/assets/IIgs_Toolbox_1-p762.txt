@@ -1,0 +1,47 @@
+$1013              PrOpenPage
+                   Begins a new page. The page is printed only if it falls within the page range given in
+                   the job subrecord.
+
+
+                   Important
+                   You must balance every call to PrOpenPage with a call to PrClosePage.
+
+                   For spool printing, pageFramePtr points to a rectangle to be used as the QuickDraw II
+                   picture frame for this page. This rectangle can be used for scaling. When you print
+                   the spooled document, this rectangle will be scaled (with the QuickDraw II Auxiliary
+                   DrawPicture routine) to coincide with the rPage r~ctangle in the printer information
+                   subrecord. Unless you want the printout to be scaled, you should set pageFramePtr to
+                   NIL. This uses the rPage rectangle as the picture frame, so that the page will be
+                   printed with no scaling.
+
+
+                   Important
+                   Don't call the QuickDraw II Auxiliary routine OpenPicture while a page Is open
+                   (after a PrOpenPage ca ll and before the following PrClosePage ca ll) . You can,
+                   however, call the QuickDraw II Auxiliary routine DrawPicture at any time.
+                   Also , the GrafPort Is completely relnltia lized by PrOpenPage. Therefore, after a
+                   PrOpenPage call, you must set GrafPort features such as the font and font size
+                   for every page that you draw.
+
+
+Parameters
+
+Stack before call
+   previous contents
+
+ - - printGrajPortPtr          Long-POINTER to Grafport being used for printing
+
+
+ -- pageFramePtr               Long-POINTER to scaling rectangle; NIL for none
+
+                            ~SP
+
+
+Stack after call
+
+   previous contents
+ - - -- -- - - ~ S P
+                           I
+
+15-38     Print Manager routines
+

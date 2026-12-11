@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 529
+folio: "12-11"
+---
+
+For your application, you will be most interested in the *auxID* field; you can use it to allocate any additional, private memory that your application needs. Since the field's valid values are from $1 to $F, you can create up to 15 new and distinct user IDs, each of which can be used to allocate memory in a {call}`NewHandle` call.
+
+:::{important}
+Do not use an *auxID* of 0. The Memory Manager routines {call}`PurgeAll` and {call}`DisposeAll` treat an *auxID* field with 0 in it as a wildcard that matches all values.
+:::
+
+When your application is through using all of the memory for a particular *auxID*, it can discard the ID all at once by calling {call}`DisposeAll` with the fully specified ID. An example of this technique is shown in the following assembly-language code fragment:
+
+```assembly
+            pushword #0                 ; Space for master user ID
+
+            _MMStartUp
+
+            pla                         ; Retrieve master user ID
+
+            sta MasterID                ; Store master user ID
+
+            ora #$0100                  ; Create user ID with auxID = 1
+
+            sta MyID                    ; Store ID for use with private memory
+
+
+
+            ;   (Your code here)
+
+
+
+            ;   (Ready to exit program)
+
+            pushword MyID
+
+            _DisposeAll                 ; Discard all of my private memory
+
+            ;   (Continue with termination processing)
+```
+
+Using this technique, you don't have to deallocate the new user ID you obtained by modifying the *auxID* field. When the master user ID is deallocated when the application quits, any derivatives of the master ID are automatically deleted.
+
+There are two other methods of assigning the user ID, although we recommend that you modify the *auxID*. The options and their disadvantages are:
+
+1. Simply use the master user ID to obtain new private memory. This is the simplest method; however, your application must then individually discard any blocks it obtains, rather than using a {call}`DisposeAll` call to discard them all at once.
+2. Obtain an entirely new user ID by calling the Miscellaneous Tool Set {call}`GetNewID` routine. This method allows you to discard all private memory at once; however, you must be sure that your application discards the memory and deletes the new user ID before the application quits.

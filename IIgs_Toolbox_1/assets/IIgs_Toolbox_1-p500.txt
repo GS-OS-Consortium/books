@@ -1,0 +1,36 @@
+MyList       de   i4 ' memberl ', il ' 0'   ;Pointer to first member ' s string I memFlag byte
+
+             de   i4 'member2 ', il'0 '     ;Pointer to first member's string I memFlag byte
+
+             de   i4 ' member3',il ' 0'     ;Pointer to first member ' s string I memFlag byte
+
+             de   i4 'member4 ' ,il'0'      ;Pointer to first member's string I memFlag byte
+
+
+
+memberl      de   il ' 8 ', e ' String l'   ;String for member 1
+
+member2      de   il ' 8' , e'String 2 1    ;String for member 2
+
+member3      de   il'8',e'String 3 '        ;String for member 3
+
+member4      de   il ' 8 ', e'String 4 '    ;String for member 4
+
+
+
+
+List control records
+The list control record is used to define the appearance of the control after the
+control has been created. Some fields in the list control record are initialized using
+corresponding values in the list record; those fields are identified in Figure 11-6.
+Your application can add and delete members from the list after the list control is
+created by adding or subtracting from the list and then changing the low-order word
+of ct/Data. The SortList routine can be used to realphabetize the list. If SortList is
+called after the list control is already visible (that is, after the list control record has
+already been created), then DrawMember should be called to redraw the entire list.
+
+
+
+
+11-8       Chapter 11 : List Manager
+

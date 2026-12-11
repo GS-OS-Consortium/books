@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 441
+folio: "9-39"
+---
+
+::::{routine} $0B0B UDivide
+Divides two unsigned Integer inputs and produces an unsigned Integer quotient and an unsigned Integer remainder.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for remainder"]
+- [word, wordspace, "Space for quotient"]
+- [word, dividend, "INTEGER dividend"]
+- [word, divisor, "INTEGER divisor"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, remainder, "Unsigned INTEGER remainder"]
+- [word, quotient, "Unsigned INTEGER quotient"]
+- sp
+:::
+:::
+
+:::{errors}
+$0B01 | imBadInptParam | Bad input parameter
+:::
+
+:::{c}
+extern pascal WordDivRec UDivide(dividend, divisor)
+
+Word    dividend;
+Word    divisor;
+:::
+::::

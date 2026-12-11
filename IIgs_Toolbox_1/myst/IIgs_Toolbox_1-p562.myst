@@ -1,0 +1,48 @@
+---
+title: SetPurge
+pdf_page: 562
+folio: "12-44"
+---
+
+::::{routine} $2402 SetPurge
+Sets the purge level of a specified block. The purge level is a 2-bit number in the attributes word specifying the purging priority of the block. The values are
+
+:::{grid}
+3 | Most purgeable; used only by the System Loader
+2 | Next most purgeable
+1 | Least purgeable
+0 | Not purgeable
+:::
+
+Your application should use only levels 0 to 2; level 3 is reserved for the System Loader.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newPurgeLevel, "New purge level of block (bits 1-0 only; set others to 0)"]
+- [long, theHandle, "HANDLE of block whose purge level is to be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+```c
+extern pascal void SetPurge (newPurgeLevel,theHandle);
+
+    Word        newPurgeLevel;
+
+    Handle      theHandle;
+```
+:::
+::::

@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 686
+folio: "14-32"
+---
+
+::::{routine} $1A03 HomeMouse
+Positions the mouse at the minimum clamp position.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void HomeMouse ()
+:::
+::::
+
+::::{routine} $1803 InitMouse
+Initializes mouse clamp values to $000 minimum and $3FF maximum and clears the mouse mode and status.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, mouseSlot, "Requests search for mouse ($0000) or slot for mouse ($0001–7)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0302 | noDevParamErr | No device for input parameter
+:::
+
+:::{c}
+extern pascal void InitMouse (mouseSlot)
+
+Word        mouseSlot;
+:::
+::::

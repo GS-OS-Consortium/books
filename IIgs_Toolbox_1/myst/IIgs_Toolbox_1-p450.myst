@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 450
+folio: "10-6"
+---
+
+### The leDestRect and leViewRect fields
+
+The **destination rectangle** is the rectangle that determines where the text will be drawn. The **view rectangle** is the rectangle within which the text is actually visible. In other words, the portion of the text that the user can see in the destination rectangle is determined by the view rectangle.
+
+The view rectangle also determines the area in which mouse activity affects the text. If the user clicks or drags the mouse outside the view rectangle, that action does not affect the insertion point or selection range. In most cases, the view rectangle should be a few pixels larger than the destination rectangle. This provides users with some margin for error, so that their mouse operations still have the desired effect.
+
+You specify both the destination and the view rectangle in the local coordinates of the GrafPort. The rectangles are illustrated in Figure 10-2.
+
+:::{figure} figures/figure-10-2.png
+:label: fig-10-2
+LineEdit destination and view rectangles
+:::
+
+Edit operations may of course lengthen or shorten the text. LineEdit doesn't support scrolling or wrapping to the next line. If the text becomes too long to be enclosed by the destination rectangle, it's drawn beyond the edge as appropriate for the style of justification in effect, as illustrated in Figure 10-3.
+
+:::{figure} figures/figure-10-3.png
+:label: fig-10-3
+Justification and the destination rectangle
+:::

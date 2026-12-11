@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 534
+folio: "12-16"
+---
+
+::::{routine} $0102 MMBootInit
+Initializes the Memory Manager; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call, because it will destroy all currently allocated blocks.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

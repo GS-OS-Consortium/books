@@ -1,0 +1,43 @@
+$0514              LEReset
+                   Returns an error if LineEdit is active.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             $1402      leResetError            LineEdit can't be reset
+
+C                  Call must not be made by an application.
+
+
+
+
+$0614              LEStatus
+                   Indicates whether the LineEdit Tool Set is active.
+
+Parameters
+
+Staclt before call
+    previous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+        activeFlag            Word-BOOLEAN; TRUE if LineEdit Tool Set active, FALSE if inactive
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Boolean LESt a tus ()
+
+
+
+
+                                                      LineEdit Tool Set housekeeping routines         10-15
+

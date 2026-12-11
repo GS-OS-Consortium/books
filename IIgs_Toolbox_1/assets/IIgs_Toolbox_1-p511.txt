@@ -1,0 +1,38 @@
+$101C                 Newlist
+                      Resets the list control according to a specified list record. The routine uses the
+                      listSize, listStart, and listPointer fields of the list record pointed to by listRecPtr to
+                      reset the list control. The list control's scroll bar is also readjusted, and the list is
+                      redrawn with the new list and the member pointed to by memberPtr selected and in
+                      view.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         memberPtr                 Long-POINTER to member to be selected
+
+
+         ltstRecPtr                Long-POINTER to list record
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - - f- SP
+                              I
+Errors                None
+
+C                     exter n pascal void NewList (memberPtr,listRecPtr )
+
+                      MemRecPtr        memberPtr;
+
+                      ListRecPtr         listRecPtr ;
+
+
+
+
+                                                                               List Manager routines          11 - 19
+

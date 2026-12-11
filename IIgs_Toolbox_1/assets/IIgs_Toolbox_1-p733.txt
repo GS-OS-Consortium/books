@@ -1,0 +1,46 @@
+The LaserWriter job dialog box is shown in Figure 15-6.
+
+
+
+   LASmlR ITER/APPLETALK             vl.O
+   Pages:    @All
+             0 From:   D To: D
+   Copies:[[]
+   Paper Source:
+              @Paper Cassette
+              0 Manual Feed
+                     (Cancel)(][)
+
+
+Figure 15-6
+Job dialog box for LaserWriter
+
+
+
+
+Print records
+To format and print a document, the Print Manager checks the information
+contained in a data structure called a print record. The Print Manager fills in the
+entire print record for you by using information specified by the user during the job
+and style dialogs.
+•!• Note: Whenever your application saves a document, it should write an
+    appropriate print record into the document. This sets up the printing parameters
+    so that the document retains and uses those parameters the next time the
+    document is printed.
+Information contained in the print record includes the following:
+• Dimensions of the printable area of the page
+• Whether the application must calculate the margins, the size of the physical sheet
+  of paper, and the printer's vertical and horizontal resolution
+• Whether draft or spool printing is being used
+
+
+Important
+Your application doesn't need to change much of the data In the print record;
+usually, the only fields you'll need to set directly are those conta ining optional
+Information In the Job subrecord. You should use use standard dialog routines for
+controlling the print record Information. If you want to directly change values In
+the print record, be sure you know what you are doing.
+
+
+                                                                                 Print records   15-9
+

@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 641
+folio: "13-75"
+---
+
+::::{routine} $240F SetMItem
+Specifies the name for a menu item by pointing to an item line. The menu item with {call}`itemNum` has its pointer replaced by *newItemLinePtr*. All other parameters of the item, such as ID number, text style, marked status, and keyboard equivalent, remain the same.
+
+:::{important}
+The string pointed to by *newStrPtr* must remain in memory at that address.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newItemLinePtr, "POINTER to an item line"]
+- [word, itemNum, "Number of item whose name will be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMItem (newItemLinePtr, itemNum);
+
+Pointer         newItemLinePtr;
+
+Word            itemNum;
+:::
+::::
+
+## Assembly-language example
+
+An example of what *newItemLinePtr* should point to is as follows:
+
+```
+NewLine         dc      c'--New Name',i1'0'
+```
+
+SetMItem replaces the second dash with the length of the name, and it replaces the item's name pointer with a pointer to the length byte, which produces a pointer to a Pascal string.

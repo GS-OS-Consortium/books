@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 513
+folio: "11-21"
+---
+
+::::{routine} $0F1C ResetMember
+Searches a specified list record, starting with the first member, and returns a pointer to the member record of the first selected member found.
+
+A member is considered selected if bit 7 of the member's *memFlag* field is set to 1. That bit will be cleared to 0 (the other bits of *memFlag* will not change) before {call}`ResetMember` exits. However, the member is not redrawn in its new state (see the section "DrawMember" in this chapter).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, listRecPtr, "POINTER to list record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "prevtous contents", ""]
+- [long, nextMemberPtr, "POINTER to member record of first selected member;<br>NIL if no more"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal memRecPtr ResetMember(listRecPtr)
+    ListRecPtr       listRecPtr;
+:::
+::::

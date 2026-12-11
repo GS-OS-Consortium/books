@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 603
+folio: "13-37"
+---
+
+::::{routine} $100F DeleteMItem
+Removes a specified item from the current menu. Call {call}`CalcMenuSize` after {call}`DeleteMItem` to resize the menu if necessary.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemNum, "Item ID of item to be deleted"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DeleteMItem ( itemNum)
+
+Word       itemNum;
+:::
+<span></span>
+::::

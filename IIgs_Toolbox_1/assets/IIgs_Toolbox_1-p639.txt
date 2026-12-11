@@ -1,0 +1,29 @@
+$370F              SetMenulD
+                   Specifies a new menu number.
+
+Parameters
+
+Stack before call
+    previous contents
+     newMenuNum                 Word-New menu number for the menu
+      curMenuNum                Word-Current menu number whose ID will be changed
+                            rSP
+
+Stack after call
+
+ previous contents
+--------rSP
+                           I
+Errors             None
+
+C                   extern pascal void SetMenuID (newMenuNum , curMenuNum )
+
+                   Word        newMenuNum;
+
+                    Word       curMenuNum ;
+
+
+
+
+                                                                  Menu Manager routines   13-73
+

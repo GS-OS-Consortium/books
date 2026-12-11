@@ -1,0 +1,58 @@
+Figure 12-6 shows a block being purged and reallocated.
+
+
+                Memory                                         Memory
+
+
+
+Handle                                      Handle
+
+
+
+t                        -   t-   Master
+                                  pointer
+                                         ~---                           - - Master pointer
+                                                                            = Nil
+
+
+
+       ~                 -   t-   Purgeable
+                                  block
+
+           Block before purging                        Block after pu rgi ng
+                                                       (handle empty and
+                                                       data lost)
+                                        Memory
+
+
+
+
+                                                            New block
+
+
+
+                                                            Master pointer
+
+
+
+
+                                  Handl e rea ll oca t ed
+                                  (pointer points to
+                                  new b lock)
+
+Flgure12-6
+Memory b lock being purged and reallocated
+
+When the Memory Manager runs out of memory, it starts purging purgeable blocks in
+an attempt to make more room. The order of the purging is based on the purge level
+of the block. The purge level is a 2-bit number in the attributes word specifying the
+purging priority of the block. The values are as follows:
+3    Most purgeable; used by the System Loader
+2    Next most purgeable
+1    Least purgeable
+0    Not purgeable
+
+
+
+                                                                                   Purging memory   12-9
+

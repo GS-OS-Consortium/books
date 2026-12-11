@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 654
+folio: "13-88"
+---
+
+:::{table} Menu Manager data structures
+| Name | Offset | Type | Definition
+|---|---|---|---
+| **MENU (Menu record)** | | |
+| menuID | $00 | Word | Menu ID number
+| menuWidth | $02 | Word | Width of menu
+| menuHeight | $04 | Word | Height of menu
+| menuProc | $06 | Pointer | Menu definition procedure
+| menuFlag | $0A | Byte | Bit flags
+| menuRes | $0B | Byte | Reserved for internal use
+| firstItem | $0C | Byte | Reserved for future use
+| numOfItems | $0D | Byte | Reserved for future use
+| titleWidth | $0E | Word | Width of menu title
+| titleName | $10 | Pointer | Menu title
+:::
+
+:::{note}
+The actual assembly-language equates have a lowercase o (the letter) in front of all of the names given in this table.
+:::

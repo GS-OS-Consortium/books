@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 487
+folio: "10-43"
+---
+
+:::{errors}
+Memory Manager errors
+:::
+
+:::{c}
+extern pascal void LETextBox2(textPtr,textLength,rectPtr,just)
+
+    Pointer        textPtr;
+
+    Word           textLength;
+
+    Rect *rectPtr;
+
+    Word           just;
+:::
+
+### Using embedded changes
+
+You can change the appearance of the displayed text by using embedded changes in the text. To specify an embedded change, you insert a delta flag byte ($01) into the text, followed by a change flag byte, followed by the appropriate data. The values for the change flag byte and the data are given in Table 10-4.
+
+:::{table} LETextBox2 embedded change values
+| Change flag value | Parameter changed | Data size | Data description
+| S ($53) | Font style | Word | Font style or combination of styles, as shown in the following bit flag (1 means that the style is applied):
+:::
+
+:::{figure} figures/letextbox2-embedded-change-values.png
+:label: fig-letextbox2-embedded-change-values
+:::
+
+:::{note} Note
+QuickDraw II Auxiliary must be loaded and started up for the shadow, outline, and italic styles to be applied.
+:::
+
+(continued)

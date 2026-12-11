@@ -1,0 +1,31 @@
+$220F                GetMenuTitle
+                     Returns a pointer to the title of a menu.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+         menuNum                 Word-Number of menu whose title pointer will be returned
+                              ~SP
+
+
+Stack after call
+    previous contents
+      menu TitlePtr              Long-POINTER to the title of the menu
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal Pointer GetMenuTitle(menuNum )
+
+                     Word       menuNum;
+
+
+
+
+                                                                    Menu Manager routines   13-47
+

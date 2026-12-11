@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 402
+folio: "8-52"
+---
+
+:::{table} Font Manager error codes
+| Code | Name | Description
+| --- | --- | ---
+| $1B01 | fmDupStartUpErr | FMStartUp call already made
+| $1B02 | fmResetErr | Can't reset the Font Manager
+| $1B03 | fmNotActiveErr | Font Manager not active
+| $1B04 | fmFamNotFndErr | Family not found
+| $1B05 | fmFontNtFndErr | Font not found
+| $1B06 | fmFontMemErr | Font not in memory
+| $1B07 | fmSysFontErr | System font cannot be purgeable
+| $1B08 | fmBadFamNumErr | Illegal family number
+| $1B09 | fmBadSizeErr | Illegal font size
+| $1B0A | fmBadNameErr | Illegal name length
+| $1B0B | fmMenuErr | FixFontMenu never called
+| $1B0C | fmScaleSizeErr | Scaled size of font exceeds limits
+:::

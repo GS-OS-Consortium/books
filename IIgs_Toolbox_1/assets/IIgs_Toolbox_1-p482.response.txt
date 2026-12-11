@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 482
+folio: "10-38"
+---
+
+::::{routine} $00E14 LESetSelect
+Sets the selection range in the specified text.
+
+The text selected is between *selStart* and *selEnd* in the text specified by *leRecHandle*. The old selection range is unhighlighted, and the new one is highlighted. If *selStart* equals *selEnd*, the selection range is an insertion point, and a caret is displayed.
+
+The *selStart* parameter must be less than or equal to *selEnd*. If *selEnd* is beyond the last character of the text, the position just past the last character is used.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, selStart, "INTEGER; start of selection range, 0–256"]
+- [word, SelEnd, "INTEGER; end of selection range, 0–256"]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+:::
+
+:::{parameters}
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | Returned unchanged
+--- | ---
+QuickDraw II errors | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LESetSelect (selStart, selEnd, leRecHandle);
+
+Word          selStart;
+
+Word          selEnd;
+
+LERecHndl     leRecHandle;
+:::
+::::

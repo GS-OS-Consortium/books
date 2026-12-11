@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 629
+folio: "13-63"
+---
+
+::::{routine} $290F MenuNewRes
+Adjusts screen resolution and redraws the current system menu bar. Call this routine when the screen resolution changes.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MenuNewRes()
+:::
+::::

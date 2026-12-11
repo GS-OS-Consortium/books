@@ -1,0 +1,47 @@
+Table 10-4 (continued)
+LETextBox2 embedded change values
+
+Change          Parameter                    Data     Data
+flag value      changed                      size     description
+
+C ($43)         Foreground color             Word     Color of foreground, as an index into the current color
+                                                      table .
+B ($42)         Background color             Word     Color of background, as an index into the current color
+                                                      table.
+F ($46)         Font                         FontID   Font ID specifying which font family number, font style,
+                                                      and font size to use.
+                                                      If the JamNum field of the font ID is 0, it's translated
+                                                      into the family number of the system font. A family
+                                                      number of $FFFF is not allowed, nor is a font size of 0.
+                                                      •:• Note: If this change flag is used, the Font Manager
+                                                          must have already been loaded and started up. See
+                                                          Chapter 8, "Font Manager," for more information.
+J ($4A)         Justification                Word     How the text should be justified, as follows:
+                                                      0             Left justification
+                                                      1             Centered
+                                                      $FFFF         Right justification
+                                                      2             Fill justification (text is justified to both
+                                                                    margins)
+L ($4C)         Left margin                  Word     Number of pixels to indent from the left edge of the
+                                                      destination rectangle.
+M ($4D)         Right margin                 Word     Number of pixels to indent from the right edge of the
+                                                      destination rectangle.
+X ($58)         Extra spacing                Word     Number of extra pixels to be added to normal line
+                                                      spacing. This number may be negative, which can lead
+                                                      to overlapping text.
+A simple assembly-language example that changes the style of a single word is as follows:
+MyText de e ' This is '
+
+          de h ' 01 ', e'S',i'$0001'
+
+          de e'My'
+
+          de h ' 01 ', e ' S ', i ' $0000'
+
+          dee' text'
+
+LETextBox2 will print this text as
+This is My text
+
+l 0-44       LlneEdit Tool Set routines
+

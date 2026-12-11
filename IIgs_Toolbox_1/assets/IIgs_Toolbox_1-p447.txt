@@ -1,0 +1,49 @@
+Table 10-1
+LlneEdit Tool Set routines and their functions
+
+Routine                Description
+
+Housekeeping routines
+LEBootlnit             Initializes the LineEdit Tool Set; called only by the Tool Locator-must not be called
+                       by an application
+LEStartUp              Starts up the LineEdit Tool Set for use by an application
+LEShutDown             Shuts down the LineEdit Tool Set and releases any workspace allocated to it
+LEVersion              Returns the version number of the LineEdit Tool Set
+LEReset                Returns an error if LineEdit is active
+LEStatus               Indicates whether the LineEdit Tool Set is active
+Edit record routines
+LENew                  Allocates space for text, creates and initializes an edit record, and returns a handle
+                       to the new edit record
+LED is pose            Releases the memory allocated for a specified edit record
+LESetText              Incorporates a copy of the specified text into a specified edit record
+LEGetTextHand          Returns a handle to the text of a specified edit record
+LEGetTextLen           Returns the length of the text of a specified edit record in bytes
+Insertion point and selection range routines
+LEidle                  Causes the caret at the insertion point (if any) in specified text to blink
+LEClick                 Controls the placement and highlighting of the selection range as determine~ by
+                        mouse events
+LESetSelect             Sets the selection range of a specified edit record
+LEActivate              Highlights the selection range or caret of a specified edit r<:!cord
+LEDeactivate            Unhighlights the selection range or caret of a specified edit record
+Editing routines
+LEKey                   Replaces the selection range or caret in the text of a specified edit record with a
+                        specified character and leaves an insertion point just past the inserted character
+LECut                   Removes the selection range from the text of a specified edit record and places it in
+                        the LineEdit scrap
+LECopy                  Copies the selection range from the text of a specified edit record to the LineEdit scrap
+LEPaste                 Replaces the selection range or caret in the text of a specified edit record with the
+                        contents of the LineEdit scrap and leaves an insertion point just past the inserted text
+LEDelete                Removes the selection range from the text of a specified edit record without placing
+                        it in the LineEdit scrap
+LEinsert                Takes specified text and inserts it just before the selection range or caret in the text of
+                        a specified edit record
+Text display routines
+LEUpdate                Redraws the text of a specified edit record
+LETextBox               Draws specified text in a specified rectangle, justifying the text as specified
+LETextBox2              Draws specified text in a specified rectangle, justifying the text as specified
+                        (including fill justification), performing word wrap when necessary, and handling
+                        embedded changes
+LESetJust               Sets the style of justification for the text of a specified edit record
+                                                                                                     (continued)
+                                                      A preview of the Line Edit Tool Set routines          l 0-3
+

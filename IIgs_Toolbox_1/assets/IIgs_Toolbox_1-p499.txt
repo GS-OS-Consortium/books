@@ -1,0 +1,77 @@
+listRefCon: This field is reserved for use by the application.
+lis tScrollClr: This field indicates a pointer to the color table of the list's scroll bar,
+or NIL for the default color table. The color table is shown in Figure 11-5.
+
+Offset           Field
+   so    f-    barOutflne      -
+                                       Word -Outline color
+                                            Bits 15-8 = 0 Bits 7-4 = Outline color for arrow boxes. thumb, page region
+                                             Bits 3-0 = 0
+                                       Word -Color of arrows when not highlighted
+    2 f-                                   Bits 15-8 =0      Bits 7-4 =Background color (only bits 5-4 used In 640 mode)
+              barNarArrow -
+    3                                       Bits 3-0 = Foreground color (only bits 1-0 used In 640 mode)
+                                       Word -Color of arrows when highlighted (selected)
+    4
+    5    -    barSe/Arrow      -            Bits 15-8 = 0 7-4 = Background color (only bits 1--0 used In 640 mode)
+                                                  3--0 = 0
+                                       Word -Color of arrow box Interior background
+    6                                       Bits 15-8 =0 Bits 7-4 =Background color
+         >- barArrowBack -
+     7                                       Bits 3--0 = 0
+                                       Word -Thumb's Interior color when not highlighted
+    8
+    9
+      -       barNorThumb -                 Bits 15-8 = 0 Bits 7-4 = Background color
+                                             Bits 3--0 = 0
+                                       Word- Reserved for future use
+
+    B-
+    A         barSe/Thumb -
+
+                                       Word-Page region's Interior color
+
+    D-
+    C         barPageRgn       -            Bits 15-8 =0         Bit 8 = l for dotted pattern. 0 for solid
+                                            Bits 7-4 = Background of pattern. or color If solid Bits 3--0 = Foreground of pattern
+                                       Word-Color of scroll bar's interior color when inactive
+    E
+     F-       barlnactive      -            Bits 15-8 =0 Bits 7-4 =Background color
+                                             Bits 3--0 = 0
+
+
+Figure 11-5
+List Manager scro ll bar color table
+
+An assembly-language example of a list record follows.
+MyListRec         de     i2 ' 2 , 120 , 104 , 270 '            ;listRect                   Rectangle starts 2 pixels down ,           120 in .
+
+                  de     i2 ' 4 '                              ; list Size                 4 members
+
+                  de     i2 ' 10 '                             ; list View                 10 members would be visible at once ;
+
+                                                                                          thus ,     6 empty slots , scroll bar inactive
+
+                  de     i2 ' 0 '                              ;listType                   Multiple-selection OK , Pascal strings
+
+                  de     i2 ' 1 '                              ;listStart                  First member at top of view
+
+                  de     i4 ' 0 '                              ;listCtl                    Space for list control ' s handle
+
+                  de     i4 ' 0 '                               ; listDraw                 Default draw routine
+
+                  de     i2 ' 10 '                              ; listMemHeight            Each member 10 pixels tall
+
+                  de     i2 ' 5 '                               ;listMemSize               Each member record is 5 bytes
+
+                  de     i4 ' MyList '                          ;listPointer               Pointer to my list of member records
+
+                  de     i4 ' 0 '                               ; listRefCon               Application defined
+
+                  de        i4 ' 0 '                            ;listScrollClr             Default scroll bar color table
+
+
+
+
+                                                                                                       Li st controls a nd list records      l 1- 7
+

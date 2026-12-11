@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 637
+folio: "13-71"
+---
+
+::::{routine} $390F SetMenuBar
+Sets the current menu bar. If you want the system menu bar to be the current menu bar, pass 0 for *barHandle*.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, barHandle, "HANDLE to new current bar; 0 for system menu bar"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMenuBar (barHandle)
+
+    CtlRecHndl      barHandle;
+:::
+::::

@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 505
+folio: "11-13"
+---
+
+::::{routine} $011C ListBootInit
+Initializes the List Manager; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $021C ListStartUp
+Starts up the List Manager for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other List Manager calls.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ListStartUp()
+:::
+::::

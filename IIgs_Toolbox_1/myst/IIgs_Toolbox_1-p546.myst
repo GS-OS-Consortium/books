@@ -1,0 +1,41 @@
+---
+title: HandToHand
+pdf_page: 546
+folio: "12-28"
+---
+
+::::{routine} $2A02 HandToHand
+Copies a specified number of bytes from a source to a destination, using handles. HandToHand works correctly even if source and destination overlap or cross bank boundaries. No address validation is performed; HandToHand simply overwrites everything.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, sourceHandle, "HANDLE specifying start of bytes to be copied"]
+- [long, destHandle, "HANDLE specifying starting address where bytes will be written"]
+- [long, count, "Number of bytes to be copied"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0202 | emptyErr | Illegal operation on an empty handle
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal void HandToHand(sourceHandle, destHandle, count);
+
+Handle             sourceHandle;
+
+Handle             destHandle;
+
+LongWord           count;
+:::
+::::

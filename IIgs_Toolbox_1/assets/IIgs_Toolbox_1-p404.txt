@@ -1,0 +1,50 @@
+Table 9-1
+Integer Math Tool Set routines and their functions
+
+Routine          Description
+
+
+Housekeeping routines
+IMBootlnit       Initializes the tool set; called only by the Tool Locator-must not be called by an
+                 application
+IMStartUp        Starts up the Integer Math Tool Set for use by an application
+IMShutDown       Shuts down the Integer Math Tool Set when an application quits
+IMVersion        Returns the version number of the Integer Math Tool Set
+IMReset          Resets the tool set; called only when the system is reset-must not be called by an
+                 application
+IMStatus         Indicates whether the Integer Math Tool Set is active
+Math routines
+Multiply         Multiplies two Integer inputs and produces a Longint result
+SDivide          Divides two Integers and produces a signed Integer quotient and a signed Integer
+                 remainder
+UDivide          Divides two unsigned Integer inputs and produces an Integer quotient and an unsigned
+                 Integer remainder
+LongMul          Multiplies two Longint values and produces a 64-bit result
+LongDivide       Divides two unsigned Longint inputs and produces a Longint unsigned quotient and a
+                 Longint unsigned remainder
+Fix:Ratio        Takes two signed Integers and produces a Fixed number as a ratio of the numerator and
+                 denominator
+FixMul           Multiplies two 32-bit Fixed inputs and produces a 32-bit Fixed result
+FracMul          Multiplies two Frac inputs and returns a rounded Frac result
+Fix:Div          Divides two like inputs and returns a rounded Fixed result (no remainder)
+FracDiv          Divides two like inputs and returns a rounded Frac result (no remainder)
+FixRound         Takes a Fixed input and returns a rounded Integer result
+FracSqrt         Takes a Frac input and returns a rounded Frac square root
+FracCos          Takes a Fixed input (in radians) and returns its Frac cosine
+FracSin          Takes a Fixed input (in radians) and returns its Frac sine
+FixATan2         Takes two like inputs and returns a Fixed arc tangent (in radians) of their coordinates
+HiWord           Returns high-order word of a Long input
+LoWord           Returns low-order word of a Long input
+Long2Fix         Converts a specified Longint value to its corresponding Fixed value
+Fix2Long         Converts a Fixed value to its corresponding Longint value
+Fix2Frac         Converts a Fixed value to its corresponding Frac value
+Frac2Fix         Converts a specified Frac value to its corresponding Fixed value
+Fix2X            Converts a Fixed value to its corresponding Extended value
+Frac2X           Converts a specified Frac value to its corresponding Extended value
+X2Fix            Converts an Extended value to its corresponding Fixed value
+X2Frac           Converts an Extended value to its corresponding Frac value
+
+
+
+9-2         Chapter 9: Integer Math Tool Set
+

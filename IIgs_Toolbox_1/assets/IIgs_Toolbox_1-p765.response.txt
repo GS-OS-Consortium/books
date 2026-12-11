@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 765
+folio: "15-41"
+---
+
+:::{c}
+extern pascal void PrPicfile(printRecordHandle, printGrafPortPtr,
+statusRecPtr)
+
+PrRechndl printRecordHandle;
+
+GrafPortPtr printGrafPortPtr;
+
+PrStatusRecPtr statusRecPtr;
+:::
+
+### Printer status record
+
+The {call}`PrPicFile` routine uses the printer status record pointed to by *statusRecPtr* to report on its progress. The record is 28 bytes long and is shown in Figure 15-13. Your background procedures (if any) can use this record to monitor the state of the printing operation.
+
+The *fPgDirty* field is TRUE if anything has already been printed on the current page; otherwise, the field is FALSE.
+
+:::{record} Printer status record
+:label: fig-printer-status-record
+- ["$0", word, iTotPages, "Number of pages in spool file"]
+- ["2", word, iCurPage, "Page being printed"]
+- ["4", word, iTotCopies, "Number of copies being requested"]
+- ["6", word, iCurCopy, "Copy being printed"]
+- ["8", word, iTotBands, "Reserved for internal use"]
+- ["0A", word, iCurBand, "Reserved for internal use"]
+- ["0C", word, fPgDirty, "BOOLEAN; TRUE if started printing page"]
+- ["0E", word, fImaging, "Reserved for internal use"]
+- ["10", long, hPrint, "HANDLE of print record"]
+- ["14", long, pPrPort, "POINTER to GrafPort being used for printing"]
+- ["18", long, hPic, "Reserved for internal use"]
+:::

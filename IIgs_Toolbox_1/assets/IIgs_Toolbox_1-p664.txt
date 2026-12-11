@@ -1,0 +1,29 @@
+$0A03                ReadBRam
+                     Reads 252 bytes of data from the Battery RAM, plus 4 checksum bytes, and writes the
+                     data into a specified memory location.
+
+Parameters
+
+Stack before call
+    previous contents
+         bufferPtr               Long-POINTER to 256 bytes to be written to application
+
+                               f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors               None
+
+C                    extern pascal void ReadBRam (buff e rPtr )
+
+                     Pointer      bufferPtr ;
+
+
+
+
+14-10       Miscellaneous Tool Set routines
+

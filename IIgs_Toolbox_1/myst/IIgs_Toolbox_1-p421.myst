@@ -1,0 +1,37 @@
+---
+title: Frac2X
+pdf_page: 421
+folio: "9-19"
+---
+
+::::{routine} $1F0B Frac2X
+Converts a specified Frac value to its corresponding Extended value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fracValue, "FRAC value to be converted"]
+- [long, extendPtr, "POINTER to space for EXTENDED value"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void Frac2X (fracValue, extendPtr)
+
+Frac        fracValue;
+
+ExtendPtr   extendPtr;
+:::
+::::

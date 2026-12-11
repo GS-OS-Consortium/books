@@ -1,0 +1,29 @@
+Redraw routine example
+The Redraw routine that MenuRefresh calls should look something like this:
+                lda #$90
+Refresh         START
+
+
+rect addr       equ 6                      ;Offset down stack to RECT point er
+
+                                           ; (These would be any needed operations
+                                           ; to redraw the screen inside the give n REC T)
+
+  Remove the given pointer from the stack:
+
+
+                lda O, s                   ;Move the return address down
+                sta 4 , s                  ;the stack
+                lda 2 , s
+                sta 6,s
+
+                pla                        ;Move the stack back to the return
+                pla                        ;address
+
+                rtl                        ;Return to the Menu Manager
+
+
+
+
+                                                                   Menu Manager routines     13-65
+

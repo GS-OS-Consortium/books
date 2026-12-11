@@ -1,0 +1,38 @@
+$170F               SetBarColors
+                    Sets the normal, inverse, and outline colors of the current menu bar. The
+                    newlnvertColor value is the color of an item when selected; newOutColor is the color
+                    of the menu bar outline, menu outline, underlines, and dividing lines. Any negative
+                    values will not change the specified color.
+
+Parameters
+
+Staclc before call
+    previous contents
+      newBarColor                Word-Normal color (see Figure 13-11)
+     newlnvertColor              Word-Selected color (see Figure 13-11)
+         newOutColor           Word-Outline color (see Figure 13-11)
+                             f-SP
+
+
+Staclc after call
+
+ previous contents
+- - - - - - --
+                            If-SP
+
+Errors              None
+
+C                   e xtern pa sc a l voi d SetBa rC ol ors (newB a rColor , new i nvertColo r, ne wOutCo l or )
+
+                    Wo rd       newB arCo l o r;
+                    Wo rd       newinvertColor ;
+
+                    Word        ne wOutColor ;
+
+                                                                                                       (continued)
+
+
+
+
+                                                                            Menu Manager routines             13-69
+

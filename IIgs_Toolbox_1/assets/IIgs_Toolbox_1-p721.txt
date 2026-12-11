@@ -1,0 +1,48 @@
+Table 14-10 (continued)
+Miscellaneous Tool Set constants
+
+Name                Value      Description
+
+Interrupt reference numbers
+kybdEnable          $0000      Enable keyboard Interrupts
+kybdDisable         $0001      Disable keyboard Interrupts
+vblEnable           $0002      Enable vertical blanking interrupts
+vb1Disable          $0003      Disable vertical blanking interrupts
+qSecEnable          $0004      Enable quarter-second interrupts
+qSecDisable         $0005      Disable quarter-second interrupts
+oSecEnable          $0006      Enable 1-second interrupts
+oSecDisable         $0007      Disable 1-second interrupts
+adbEnable           $000A      Enable FDB data interrupts
+adbDisable          $000B      Disable FDB data interrupts
+scLnEnable          $000C      Enable scan-line interrupts
+scLnDisable         $000D      Disable scan-line interrupts
+exVCGEnable         $000E      Enable external VGC interrupts
+exVCGDisable        $000F      Disable external VGC interrupts
+Mouse mode reference numbers
+mouseOff            $0000      Turn mouse off
+transparent         $0001      Set transparent mode
+moveintrpt          $0003      Set movement interrupt mode
+bttnintrpt          $0005      Set button interrupt mode
+bttnOrMove          $0007      Set button or movement interrupt mode
+mouseOffVI          $0008      Turn mouse off, VBL IRQ active (VBL IRQ supports
+                               emulation-mode interrupts via $3F2)
+transparent VI      $0009      Set transparent mode, VBL IRQ active
+moveintrptVI        $000B      Set movement interrupt mode, VBL IRQ active
+bttnintrptVI        $000D      Set button interrupt mode, VI3L IRQ active
+bttnOrMoveVI        $000F      Set button or movement interrupt mode, VBL IRQ
+                               active
+Vector reference numbers
+toolLocl             $0000     Tool Locator #l
+too1Loc2             $0001     Tool Locator #2
+usrTLocl             $0002     User's tool locator #l
+usrTLoc2             $0003     User's tool locator #2
+intrptMgr            $0004     Interrupt Manager
+copMgr               $0005     COP Manager
+abortMgr             $0006     Abort Manager
+sysFailMgr           $0007     System Failure Manager
+aTalkintHnd          $0008     AppleTalk interrupt handler
+sccintHnd            $0009     Serial Communications Controller interrupt handler
+                                                                          (continued)
+
+                                                             Miscellaneous Tool Set summary   14-67
+

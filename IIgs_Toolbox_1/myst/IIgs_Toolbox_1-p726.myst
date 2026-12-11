@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 726
+folio: "15-2"
+---
+
+Your application defines the image to be printed by using either the GrafPort that the Print Manager automatically gives you when you open a document for printing, or by supplying its own GrafPort.
+
+:::{note} Note
+The Print Manager does not automatically save the current GrafPort when it initializes the new GrafPort. If the application will need that GrafPort's information for later use, it must save the information itself.
+:::
+
+Your application then prints text and graphics by drawing into the GrafPort with QuickDraw II, just as if it was drawing on the screen. The Print Manager installs its own versions of QuickDraw II's low-level drawing routines in this GrafPort, causing your higher-level QuickDraw II calls to drive the printer instead of drawing on the screen.
+
+:::{important}
+Don't customize the QuickDraw II routines in the GrafPort being used for printing unless you're sure of what you're doing.
+:::
+
+### A preview of the Print Manager routines
+
+To introduce you to the capabilities of the Integer Math Tool Set, all Print Manager routines are grouped by function and briefly described in Table 15-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the Print Manager routines (discussed in alphabetical order).

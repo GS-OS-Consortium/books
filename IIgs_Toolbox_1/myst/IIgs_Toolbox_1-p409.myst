@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 409
+folio: "9-7"
+---
+
+::::{routine} $050B IMReset
+Resets the Integer Math Tool Set; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $060B IMStatus
+Indicates whether the Integer Math Tool Set is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Integer Math is active, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean IMStatus ()
+:::
+::::

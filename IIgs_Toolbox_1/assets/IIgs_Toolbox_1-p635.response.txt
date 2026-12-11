@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 635
+folio: "13-69"
+---
+
+::::{routine} $170F SetBarColors
+Sets the normal, inverse, and outline colors of the current menu bar. The *newInvertColor* value is the color of an item when selected; *newOutColor* is the color of the menu bar outline, menu outline, underlines, and dividing lines. Any negative values will not change the specified color.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newBarColor, "Normal color (see Figure 13-11)"]
+- [word, newInvertColor, "Selected color (see Figure 13-11)"]
+- [word, newOutColor, "Outline color (see Figure 13-11)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetBarColors(newBarColor, newInvertColor, newOutColor)
+
+Word    newBarColor;
+Word    newInvertColor;
+Word    newOutColor;
+:::
+::::
+
+(continued)

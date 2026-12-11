@@ -1,0 +1,42 @@
+$0BlC                 NextMember
+                      Searches a specified list record, starting with a specified member, and returns a
+                      pointer to the member record of the next selected member found .
+                      A member is considered selected if the memSelect field (bits 7--0) of the member's
+                      memFlag field is set to 10. The NextMember routine does not change that bit.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --      long space        --      Long-Space for result
+
+
+ --      memberPtr         --·     Long-POINTER to member at which to begin search; NIL for first
+
+
+ --      listRecPtr        --·     Long-POINTER to list record
+
+                                 f-SP
+
+
+Stack after call
+      previous contents
+
+ -- nextMemberPtr                  Long- POINTER to member record of next selected member;
+                                            NIL if no more
+                                 f-SP
+
+Errors                None
+
+C                     extern pascal memRecPtr NextMember (memberPtr , listRecPtr )
+
+                      MemRecPtr         memberPtr;
+
+                      ListRecPtr         listRecPtr ;
+
+
+
+
+11-20       List Manager routines
+

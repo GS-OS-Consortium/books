@@ -1,0 +1,57 @@
+Job subrecord
+The job subrecord (the print record field prjob) contains information about a
+particular printing job. Its contents are set as a result of the job dialog. The job
+subrecord is defined as shown in Figure 15-10.
+
+Offset       Field
+         .--------,
+    so      /FstPage     Word-INTEGER; first page to print
+
+     2
+         /LstPage  Word-INTEGER; last page to print
+     3
+       ------t
+     4
+          /Cop les Word-INTEGER; number of copies
+     5
+         >--------1
+     6     bJDocLoop
+         >--------1
+                         Byte-Printing method; 0 =draft printing, 128 =spool printing
+     7
+          fFro m Usr Word-BOOLEAN; reserved for internal use
+     8 >--------1
+     9
+   OA      p /d leProc   Long-POINTER to background procedure
+   OB
+   QC
+         >--------1
+   OD
+   OE
+         pFl/eName       Long-POINTER to pathname for spool file
+   0 F
+    10 >--------1
+    11
+           IFl/e Vo/     Word-INTEGER; spool file volume reference number
+    12
+       >--------1
+    13    bFlleVers      Byte-Spool file version number
+       ------t
+    14     bJo b X       Byte-Reserved for internal use
+
+Figure 15-10
+Job subrecord
+
+The iFstPage and iLstPage fields designate the first and last pages to be printed.
+These page numbers are relative to the first page counted by the Print Manager. The
+Print Manager cannot use any page numbering placed within a document by an
+application.
+The iCopies field is the number of copies to print. The Print Manager automatically
+handles multiple copies for spool printing or for printing on the LaserWriter. Your
+application needs this number only for draft printing on the ImageWriter.
+
+
+
+
+15-14       Chapter 15: Print Manager
+

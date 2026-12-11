@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 653
+folio: "13-87"
+---
+
+## Menu Manager summary
+
+This section briefly summarizes the constants and data structures contained in the Menu Manager. There are no tool set error codes for the Menu Manager.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} Menu Manager constants
+| Name | Value | Description
+|---|---|---
+| **Masks for MenuFlag** | |
+| minvis | $0004 | Set if menu is not visible
+| mCustom | $0010 | Set if menu is a custom menu
+| mXor | $0020 | Set if menu title is highlighted using XOR
+| mSelected | $0040 | Set if menu title is highlighted
+| mDisabled | $0080 | Set if menu is disabled
+| **Messages to menu definition procedures** | |
+| mDrawMsg | $0000 | Draw menu
+| mChooseMsg | $0001 | Hit test item
+| mSizeMsg | $0002 | Compute menu size
+| mDrawTitle | $0003 | Draw menu's title
+| mDrawMitem | $0004 | Draw item
+| mGetMitemID | $0005 | Return item ID number
+| **Inputs to the SetMenuFlag routine** | |
+| customMenu | $0010 | Menu will be considered a custom menu
+| disableMenu | $0080 | Menu will be dimmed and not selectable
+| enableMenu | $FF7F | Menu will not be dimmed and will be selectable
+| colorReplace | $FFDF | Menu title and background will be redrawn highlighted
+| standardMenu | $FFEF | Menu will be considered a standard menu
+| **Inputs to the SetMItemFlag routine** | |
+| xorMitemHilite | $0020 | Menu title area will be XORed to highlighted
+| underMitem | $0040 | Underline item
+| noUnderMitem | $FFBF | Don't underline item
+| colorMitemHilite | $FFDF | Menu title and background will be redrawn highlighted
+| disableItem | $0080 | Disable menu item
+| enableItem | $FF7F | Enable menu item
+:::

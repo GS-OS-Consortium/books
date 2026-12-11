@@ -1,0 +1,41 @@
+The mChoose operation
+When the menu definition procedure receives the message mChooseMsg, the yHitPt
+and xHitPt parameters specify the mouse location in global coordinates. The
+procedure should determine whether the given point is within an enabled menu
+item. Before calling this routine, the Menu Manager checks that the point is within
+the rectangle whose data structure is pointed to by rectPtr, and that the menu is
+enabled.
+If the mouse location is in an enabled menu item, return the item number in
+menuResult, with the high-order bit of the item set. If the mouse location isn't in an
+enabled item, return 0.
+
+Stack upon entry
+
+      previous contents
+         wordspace                Word-Space for result
+        menuMessage               Word-mChooseMsg
+
+ -- theMenuHandle --·             Long-HANDLE to menu
+
+
+ --           rectPtr       --·   Long-POINTER to RECT specifying rectangle enclosing menu
+
+              xHitPt              Word-X coordinate of point to check
+              yHitPt              Word-Y coordinate of point to check
+        menuParam                 Word-Undefined
+        RTI       I RTZ           3 bytes-RTL address
+        RTZ       If- SP
+Stack before Rn
+
+      previous contents
+         menuResult               Word-0 if no item at point; otherwise, item number with high bit set
+        RTZ        I RTZ          3 bytes-RTL
+                                      I
+                                              address
+        RTZ        If- SP
+
+
+
+
+13-24          Chapter 13: Menu Manager
+

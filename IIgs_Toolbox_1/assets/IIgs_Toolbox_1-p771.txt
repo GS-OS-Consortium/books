@@ -1,0 +1,43 @@
+Print Manager summary
+This section briefly summarizes the constants, data structures, and tool set error
+codes contained in the Print Manager.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 15-5
+Print Manager constants
+Name           Value     Description
+
+
+Printer error codes
+pr Abort       $80       Abort printing
+
+Table 15-6
+Print Manager data structures
+Name                   Offset     Type             Definition
+
+Print record (PrRec)
+prVersion              $0          Word            Version number of the printer driver
+prlnfo                 $2          PrinfoRec       Printer information subrecord
+rPaper                 $10         Rect            Paper rectangle
+prStl                  $18         PrStyleRec      Style subrecord
+prinfoPT               $2A         14 bytes        Reserved for internal use
+prXInfo                $38         24 bytes        Reserved for internal use
+prJob                  $50         PrJobRec        Job sub record
+printX                 $64         38 bytes        Reserved for internal use
+iReserved              $SA         Word            Reserved for internal use
+Printer Information subrecord (PrlnfoRec)
+iDev                   $0          Word            Printer type
+iVRes                  $2          Word            Vertical resolution of printer
+iHRes                  $4          Word            Horizontal resolution of printer
+rPage                  $6          Rect            Page rectangle
+                                                                              (continued)
+
+
+
+
+                                                                     Print Manager summary   15-47
+

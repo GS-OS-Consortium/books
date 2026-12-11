@@ -1,0 +1,42 @@
+$2803               Munger
+                    Manipulates bytes in a string of bytes.
+                    The basic operation is to search a destination string for a target string and, if one is
+                    found, replace it with a replacement string. If the destination string is shortened, the
+                    end of the string is padded with a pad character. If the string is elongated, the extra
+                    characters are truncated. Other special cases are discussed in this section.
+
+Parameters
+
+Stack before call
+     previous contents
+         wordspace                   Word-Space for result
+
+--        destPtr         --·        Long-POINTER to pointer to the text to be manipulated
+
+--       destlenPtr       --·        Long-POINTER to number of bytes to manipulate
+
+--        targPtr         --·        Long-POINTER to be searched for from destPtr
+
+          targlen                    Word-Number of bytes for targPtr
+
+--        rep/Ptr            --·     Long-POINTER to string to replace when targPtr found
+
+          rep/Len                    Word-Number of bytes for replPtr
+
+--        padPtr          --·        Long-POINTER to character value to be added to short input
+
+                                   f-SP
+
+
+Stack after call
+     previous contents
+      padBytesFound                  Word-Number of bytes padded or truncated; 0 if target found,
+                                   f- SP                                           negative if not found
+
+Errors                None
+
+
+
+
+                                                                 Miscellaneous Tool Set routines           14-45
+

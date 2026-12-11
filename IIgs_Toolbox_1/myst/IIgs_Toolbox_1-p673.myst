@@ -1,0 +1,38 @@
+---
+title: GetAddr
+pdf_page: 673
+folio: "14-19"
+---
+
+::::{routine} $1603 GetAddr
+Returns an address of a byte, word, or long parameter referenced by the firmware.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, refNum, "Parameter reference number (see Table 14-5)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, paramPtr, "POINTER to parameter"]
+- sp
+:::
+:::
+
+:::{errors}
+$0301 | badInputErr | Bad input parameter
+:::
+
+:::{c}
+extern pascal Pointer GetAddr (refNum)
+
+Word refNum;
+:::
+::::
+
+(continued)

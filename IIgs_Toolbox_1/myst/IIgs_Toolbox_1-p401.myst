@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 401
+folio: "8-51"
+---
+
+:::{table} Font Manager constants
+| Name | Value | Meaning
+| Family numbers | |
+| newYork | $0002 | New York font
+| geneva | $0003 | Geneva font
+| monaco | $0004 | Monaco font
+| venice | $0005 | Venice font
+| london | $0006 | London font
+| athens | $0007 | Athens font
+| sanFran | $0008 | San Francisco font
+| toronto | $0009 | Toronto font
+| cairo | $000B | Cairo font
+| losAngeles | $000C | Los Angeles font
+| times | $0014 | Times font
+| helvetica | $0015 | Helvetica font
+| courier | $0016 | Courier font
+| symbol | $0017 | Symbol font
+| taliesin | $0018 | Taliesin font
+| shaston | $FFFE | Shaston font
+:::
+
+:::{table} Font Manager data structures
+| Name | Offset | Type | Definition
+| FontID | | |
+| famNum | $00 | Word | Family number of font
+| fontStyle | $02 | Byte | Style of font (bold, italicized, and so on)
+| fontSize | $03 | Byte | Size of font in points
+| Fon!StatRec | | |
+| resultID | $00 | FontID | Includes family number, font style, and font<br>size
+| resultStats | $04 | Word | Equal to FontStatBits
+:::
+
+:::{note} Note
+The actual assembly-language equates have a lowercase *o* (the letter) in front of all of the names given in this table.
+:::

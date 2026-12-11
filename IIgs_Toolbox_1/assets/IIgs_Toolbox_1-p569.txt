@@ -1,0 +1,49 @@
+Table 13-1 (continued)
+Menu Manager routines and their functions
+
+Routine               Description
+
+Menu bar access routines
+SetSysBar              Sets a new system bar; the system menu bar becomes the current menu bar
+GetSysBar              Returns the handle of the current system menu bar
+SetMenuBar             Sets the current menu bar
+GetMenuBar             Returns the handle of the current menu bar
+SetBarColors           Sets the normal, inverse, and outline colors of the current menu bar
+GetBarColors           Returns the colors for the current menu bar
+SetMTitleStart         Sets the starting position for the leftmost title within the current menu bar
+GetMTitleStart         Returns the starting position for the leftmost title within the current menu bar
+CountMitems            Returns the number of items, including any dividing lines, in a specified menu
+Menu record access routines
+GetMHandle             Returns a handle to a menu record
+SetMTitleWidth         Sets the width of a title
+GetMTitleWidth         Returns the width of a menu title
+SetMenuFlag            Sets the menu to a specified state
+GetMenuFlag            Returns the menu flag for a specified menu
+SetMenuTitle           Specifies the title for a menu
+GetMenuTitle           Returns a pointer to the title of a menu
+SetMenuID              Specifies a new menu number
+Item record access routines
+SetMitem               Specifies the name for a menu item by pointing to an item line
+GetMitem               Returns a pointer to the name of an item
+SetMitemName           Specifies the name of a menu item by pointing to a Pascal-type string
+EnableMitem            Sets a specified menu item to display normally and allows it to be selected
+DisableMitem           Sets a specified menu item to display in dimmed characters and does not allow it
+                       to be selected
+CheckMitem             Sets a specified menu item to display or to not display a check mark to the left of
+                       the item
+SetMitemMark           Sets a specified menu item to display or to not display a specified character to the
+                       left of the item
+GetMitemMark           Returns the current character that is displayed to the left of a specified menu item
+SetMitemStyle          Sets the text style for a specified menu item
+GetMitemStyle          Returns the text style for a specified menu item
+SetMitemFlag           Sets a specified item number to be underlined or not underlined and sets the
+                       highlighting style
+GetMitemFlag           Returns the values for a specified item, such as whether it is disabled, underlined,
+                       or highlighted
+SetMitemID             Specifies the ID number of a menu item
+SetMitemBlink          Determines how many times all menu items should blink when selected
+                                                                                                (continued)
+
+
+                                                  A preview of the Menu Manager routines              13-3
+

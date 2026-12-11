@@ -1,0 +1,46 @@
+Table 14-6
+Interrupt source reference numbers
+
+Numbe r    Name                 Action
+
+$0000      kybdEnable           Enable keyboard interrupts
+$0001      kybdDisable          Disable keyboard interrupts
+$0002      vblEnable            Enable vertical blanking interrupts
+$0003      vb1Disable           Disable vertical blanking interrupts
+$0004      qSecEnable           Enable quarter-second interrupts
+$0005      qSecDisable          Disable quarter-second interrupts
+$0006      oSecEnable           Enable 1-second interrupts
+$0007      o Se cDisable        Disable 1-second interrupts
+$0008      Reserved
+$0009      Reserved
+$000A      adbEnable            Enable ADB data interrupts
+$000B      adbDisable           Disable ADB data interrupts
+$000C      scLnEnable           Enable scan-line interrupts
+$000D      scLnDisable          Disable scan-line interrupts
+$000E      exVCGEnable          Enable external VGC interrupts
+$000F      exVCGDisable         Disable external VGC interrupts
+
+
+
+Asse mbly-language example
+The following example installs and enables a 1-second interrupt handler. For more
+information about the 1-second handler, see the section "Writing a 1-Second
+Interrupt Handler" in this chapter.
+            PE A             $0015              Set 1 - second vector
+
+            PUSHLONG         #ONEHANDLER        Pointer to handler
+
+           - SETVECTOR
+            BC S             ERROR              I f tool set error occurred
+
+            PE A             $0006              Enable 1 - s ec o nd I RQ
+
+             I NTSOURCE
+
+            BC S             ERROR              I f too l   s e t erro r occurred
+
+
+
+
+14-26     Misce lla neous Tool Set routi nes
+

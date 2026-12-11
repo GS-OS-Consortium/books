@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 607
+folio: "13-41"
+---
+
+::::{routine} $130F FixMenuBar
+Computes standard sizes for the menu bar and menus.
+
+The routine searches all the menu title fonts and uses the tallest one to compute the height of the menu bar, adds that value to the top of the bar, and stores that value in the bottom of the bar. It also sets the *titleWidth* field in the menu record for every *titleWidth* specified as 0 and calls {call}`CalcMenuSize` for each menu in the menu bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuHght, "Height of the menu bar"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word FixMenuBar ()
+:::
+::::
+
+::::{routine} $0COF FlashMenuBar
+Flashes the entire current menu bar by first redrawing it using the colors specified as *newInvertColor* by the {call}`SetBarColors` routine and then redrawing it again using normal colors.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void FlashMenuBar ()
+:::
+::::

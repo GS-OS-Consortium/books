@@ -1,0 +1,31 @@
+$1214              LECut
+                   Removes the selection range from the specified text and places it in the LineEdit
+                   scrap. The text is redrawn as necessary. Anything previously in the scrap is deleted.
+                   If the selection range is an insertion point, the scrap is emptied.
+
+Parameters
+
+Stack before call
+    prevtous contents
+      leRecHandle              Long-HANDLE to edit record
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             Memory Manager errors            Returned unchanged
+                   QuickDraw II errors              Returned unchanged
+
+C                  extern pascal void LECut ( leRecHandl e)
+
+                   LERecHndl       leRecHandle ;
+
+
+
+
+                                                                    LlneEdit Tool Set routines      10-19
+

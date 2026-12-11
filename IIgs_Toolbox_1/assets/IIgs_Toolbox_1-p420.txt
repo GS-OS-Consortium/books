@@ -1,0 +1,34 @@
+$1DOB                Frac2Fix
+                     Converts a specified Frac value to its corresponding Fixed value. Conversions are
+                     rounde d.
+
+Parameters
+
+Stack before call
+
+    prevtous contents
+         longspace              Long- Space for result
+
+         JracValue              Long- FRAC value to be converted
+
+
+
+
+Stack after call
+
+    previous contents
+         fixedResult            Long- Rounde d FIXED result
+
+                             ~SP
+
+Errors               None
+
+C                    exter n pascal Fixed Frac2Fi x( fracValue )
+
+                     Frac      fracValue;
+
+
+
+
+9-18        Integer Math Tool Set routines
+

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 689
+folio: "14-35"
+---
+
+::::{routine} $1F03 ServeMouse
+Returns the mouse interrupt status.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, intStatus, "Mouse interrupt status (see Figure 14-2)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word ServeMouse()
+:::
+::::
+
+:::{figure} figures/figure-14-2.png
+:label: fig-14-2
+Mouse interrupt status word
+:::

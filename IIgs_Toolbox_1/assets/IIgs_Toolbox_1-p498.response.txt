@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 498
+folio: "11-6"
+---
+
+**listMemHeight:** This field specifies the height of each member in pixels. The minimum height is 10 pixels, a good default value when using a standard list with the system font. This field is provided for lists that use a different size font or custom lists.
+
+**listMemSize:** This field specifies the size of each member record in the list. The minimum size is 5. If, for example, you need to associate a different ID number with each member, you could extend the member by a word and set listMemSize to 7. The word for the ID number should be added after the memFlag field in each member record.
+
+**listPointer:** This field indicates a pointer to the list of member records. If the list is empty, the pointer must be NIL. Each member record must be as shown in Figure 11-3.
+
+:::{record} Member record
+:label: fig-member-record
+- ["$0", long, memPtr, "POINTER to string; can be used for custom members"]
+- ["4", byte, memFlag, "Selected or disabled status (see Figure 11-4)<br>n Bytes—The Value n is defined by the listMemSize field."]
+:::
+
+The memFlag controls whether the member can be selected by the user as well as the current state of the member, as shown in Figure 11-4. A selected member is drawn using the highlight colors. Note that a disabled member cannot be selected because bit 6 of the member must be clear to be selected.
+
+:::{figure} figures/memflag-bit-flag.png
+:label: fig-memflag-bit-flag
+The memFlag bit flag
+:::

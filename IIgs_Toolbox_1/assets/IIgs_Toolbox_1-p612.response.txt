@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 612
+folio: "13-46"
+---
+
+::::{routine} $1BOF GetMenuMgrPort
+Returns a pointer to the Menu Manager's port. For example, you need the port if you want to change its font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, menuMgrPtr, "POINTER to Menu Manager port"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal GrafPortPtr GetMenuMgrPort()
+:::
+::::

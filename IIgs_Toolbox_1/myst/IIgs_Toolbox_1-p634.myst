@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 634
+folio: "13-68"
+---
+
+::::{routine} $150F NewMenuBar
+Creates a default menu bar with no menus. {call}`MenuStartup` calls {call}`NewMenuBar` to create a default system menu bar. The upper-left corner of the default menu bar matches the port, and the width is the width of the screen. The height of the bar is 13 pixels. The menu bar is visible and has default colors of black text on a white background.
+
+If you are going to use only one system menu bar, you don't have to call {call}`NewMenuBar`.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's port; NIL for system"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, barHandle, "HANDLE to menu bar"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal CtlRecHndl NewMenuBar (theWindowPtr)
+
+    GrafPortPtr    theWindowPtr;
+:::
+::::

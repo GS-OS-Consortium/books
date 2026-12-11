@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 606
+folio: "13-40"
+---
+
+::::{routine} $2A0F DrawMenuBar
+Draws the current menu bar, along with any menu titles on the bar.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawMenuBar ()
+:::
+::::
+
+::::{routine} $300F EnableMItem
+Sets a specified item to display normally and allows it to be selected.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemNum, "Number of item to be enabled"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EnableMItem (itemNum)
+
+Word       itemNum;
+:::
+::::

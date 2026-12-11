@@ -1,0 +1,55 @@
+C                        extern pascal void PrPicfile (printReco rdHandle,printGrafPortP t r ,
+                         statusRecPtr)
+
+                         PrRecHndl        printRecordHandle ;
+
+                         GrafPortPtr        printGrafPortPtr ;
+
+                         PrStatusRecPtr         statusRecPtr ;
+
+Printer status record
+The PrPicFile routine uses the printer status record pointed to by statusRecPtr to
+report on its progress. The record is 28 bytes long and is shown in Figure 15-13.
+Your background procedures (if any) can use this record to monitor the state of the
+printing operation.
+The jPgDirty field is TRUE if anything has already been printed on the current page;
+otherwise, the field is FALSE.
+
+Offset       Field
+    $0 , - - - - - - - ,
+           iTotPages       Word-Number of pages in spool file
+     l 1--------1
+     2     iCurPage        Word-Page being printed
+     3 ,______       ....,
+     4
+            /To/Coples       Word-Number of copies being requested
+     5 f-------i
+     6
+            ICurCopy         Word-Copy being printed
+     7 1-------t
+     8      iTotBands        Word-Reserved for internal use
+     9 1--------1
+    OA      iCurBand         Word-Reserved for internal use
+    0 B f-------,
+    QC                       Word-BOOLEAN; TRUE if started printing page
+             fPgDirty
+    OD 1 - - - - - - - t
+    OE    flmaging Word-Reserved for internal use
+    0 F 1-------t
+     10
+     11     hPrint Long-HANDLE of p rint record
+     12
+     13 f - - - - - - - i
+     14
+     15       pPrPort        Long-POINTER to Graf Port being used for printing
+     16
+     17 1 - - - - - - - t
+     18
+     19       hPic        Long-Reserved for internal use
+    lA
+     l B '-------'
+
+Figure 15- 13
+Printer status record
+                                                                                 Print Manager routines   15-4 1
+

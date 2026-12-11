@@ -1,0 +1,33 @@
+$1414              LEPaste
+                   Replaces the selection range in the specified text with the contents of the LineEdit
+                   scrap and leaves an insertion point just past the inserted text. The text is redrawn as
+                   necessary. If the scrap is empty, the selection range is deleted. If the selection range
+                   is an insertion point, LEPaste inserts the scrap at that point.
+
+Parameters
+
+Stack before call
+    previous contents
+
+        leRecHandle             Long-HANDLE to edit record
+
+
+
+
+Stack after call
+
+  previous contents
+ - - - - - - - - f- SP
+                           I
+Errors             Memory Manager errors             Returned unchanged
+                   QuickDraw II errors               Returned unchanged
+
+C                  extern pascal void LEPaste(leRecHandle)
+
+                    LERecHndl       leRecHandle;
+
+
+
+
+10-32       LlneEdlt Tool Set routines
+

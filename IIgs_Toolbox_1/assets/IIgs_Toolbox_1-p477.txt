@@ -1,0 +1,28 @@
+$1B14                LEScrapHandle
+                     Returns a handle to the LineEdit scrap.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+                              f-SP
+
+
+Stack after call
+
+    prevtous contents
+      scrapHandle                Long-HANDLE to LineEdit scrap
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Handle LEScrapHandle ()
+
+
+
+
+                                                                 LlneEdlt Too l Set routines   10-33
+

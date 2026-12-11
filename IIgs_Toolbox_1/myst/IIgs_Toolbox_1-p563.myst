@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 563
+folio: "12-45"
+---
+
+::::{routine} $2502 SetPurgeAll
+Sets the purge level of all blocks associated with a specified user ID. The purge level is a 2-bit number in the attributes word specifying the purging priority of the block. The values are
+
+:::{grid}
+3 | Most purgeable; used only by the System Loader
+2 | Next most purgeable
+1 | Least purgeable
+0 | Not purgeable
+:::
+
+Your application should use only levels 0 to 2; level 3 is reserved for the System Loader.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newPurgeLevel, "New purge level of block (bits 1-0 only; set others to 0)"]
+- [word, userID, "User ID whose blocks are to be set to newPurgeLevel"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0207 | idErr | Invalid user ID
+:::
+
+:::{c}
+extern pascal void SetPurgeAll (newPurgeLevel, userID)
+
+Word newPurgeLevel;
+
+Word userID;
+:::
+::::

@@ -1,0 +1,29 @@
+$1303              DelHeartBeat
+                   Deletes a specified task from the Heartbeat Interrupt Task queue.
+
+Parameters
+
+Stack before call
+    previous contents
+         taskPtr                   Long-POINTER to the task header
+
+                               (-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - (- SP
+                               I
+Errors             $0305           queueDmgdErr      Damaged Heartbeat queue detected
+                   $0306           taskNtFdErr       Specified task not in queue
+
+C                  e xtern pasc a l void DelHeartBeat (taskPtr )
+
+                   Po inte r         t a skPtr ;
+
+
+
+
+14-52     Misce llaneous Tool Set routines
+

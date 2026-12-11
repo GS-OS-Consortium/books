@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 630
+folio: "13-64"
+---
+
+::::{routine} $0B0F MenuRefresh
+Called when the application is not using the Window Manager, and the Menu Manager cannot restore the screen under a menu. In the attempt to recover, the Menu Manager takes the following steps:
+1. It tries to allocate a buffer large enough to save the screen before it draws the menu.
+2. If the buffer is allocated, the screen will be restored from it, and then the memory buffer will be deallocated. If the buffer cannot be allocated, the Menu Manager tries to call the Window Manager (via the call the Window Manager made to MenuRefresh during initialization) to refresh the screen when the menu goes away.
+3. If no buffer can be allocated and the Window Manager isn't installed, the Menu Manager will call the routine pointed to by *redrawRoutinePtr* to refresh the screen under the menu.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, redrawRoutinePtr, "POINTER to redraw routine in the application"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MenuRefresh (redrawRoutinePtr);
+
+VoidProcPtr         redrawRoutinePtr;
+:::
+::::

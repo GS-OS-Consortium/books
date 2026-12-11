@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 656
+folio: "14-2"
+---
+
+:::{table} Miscellaneous Tool Set routines and their functions
+| Routine | Description
+| --- | ---
+| Housekeeping routines |
+| {call}`MTBootInit` | Initializes the Miscellaneous Tool Set; called only by the Tool Locator—must not be called by an application
+| {call}`MTStartUp` | Starts up the Miscellaneous Tool Set for use by an application
+| {call}`MTShutDown` | Shuts down the Miscellaneous Tool Set
+| {call}`MTVersion` | Returns the Miscellaneous Tool Set version number
+| {call}`MTReset` | Resets the Miscellaneous Tool Set; called only when the system is reset—must not be called by an application
+| {call}`MTStatus` | Indicates whether the Miscellaneous Tool Set is active
+| Battery RAM routines |
+| {call}`WriteBRam` | Writes 252 bytes of data from a specified memory location, plus 4 checksum bytes, to the Battery RAM
+| {call}`ReadBRam` | Reads 252 bytes of data from the Battery RAM, plus 4 checksum bytes, and writes the data into a specified memory location
+| {call}`WriteBParam` | Writes data to a specified parameter in Battery RAM
+| {call}`ReadBParam` | Reads data from a specified parameter in Battery RAM
+| Clock routines |
+| {call}`ReadTimeHex` | Returns current time in hexadecimal format
+| {call}`WriteTimeHex` | Sets the current time in hexadecimal format
+| {call}`ReadAsciiTime` | Reads elapsed time since 00:00:00, January 1, 1904, converts the elapsed time to ASCII time output, and places the output at the specified address
+| Firmware entry routine |
+| {call}`FWEntry` | Allows some Apple II emulation-mode entry points to be supported from full native mode
+| Get address routine |
+| {call}`GetAddr` | Returns an address of a byte, word, or long parameter referenced by the firmware
+| Tick counter routine |
+| {call}`GetTick` | Returns the current value of the tick counter
+| Interrupt control routines |
+| {call}`GetIRQEnable` | Returns with the hardware interrupt enable states for interrupt sources that can be controlled by the Miscellaneous Tool set
+| {call}`IntSource` | Enables or disables certain interrupt sources
+:::

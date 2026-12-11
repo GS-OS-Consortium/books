@@ -1,0 +1,34 @@
+$1A02                FindHandle
+                     Returns the handle of the block containing a specified address. If the block is not
+                     locked, it may later move. If locationPtr is not in any handle, then NIL is returned.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+
+         locationPtr             Long-POINTER whose handle will be found
+
+                               ~SP
+
+
+Stack after call
+    previous contents
+
+         theHandle               Long-HANDLE of locationPtr; NIL if not found
+
+                               ~SP
+
+Errors               None
+
+C                    e x tern pascal Handle FindHandle ( locationPtr)
+
+                     Pointer       locationPtr ;
+
+
+
+
+                                                                     Memory Manager routines           12-25
+

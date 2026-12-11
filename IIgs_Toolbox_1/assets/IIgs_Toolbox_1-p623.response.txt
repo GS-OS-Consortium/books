@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 623
+folio: "13-57"
+---
+
+::::{routine} $0DOF InsertMenu
+Inserts a specified menu into the menu list after a specified menu or at the front of the list.
+
+After you call this routine, you should call the {call}`DrawMenuBar` routine to redraw the new menu bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, addMenuHandle, "HANDLE to menu to insert"]
+- [word, insertAfter, "Menu is inserted after this menu; if 0, menu inserted at front"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InsertMenu (addMenuHandle, insertAfter);
+
+CtlRecHndl        addMenuHandle;
+
+Word       insertAfter;
+:::
+::::

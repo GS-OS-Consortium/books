@@ -1,0 +1,40 @@
+$110B                FixDiv
+                     Divides two like inputs and returns a rounded Fixed result (no remainder). Overflows
+                     are pinned to the most positive or negative value, depending on the XOR of the signs
+                     of the inputs. The inputs can be Frac, Fixed, or signed Longint, but both must be of
+                     the same type.
+
+Parameters
+
+Stack before call
+      prevtous contents
+
+ --      longspace        --·    Long-Space for result
+
+ --       dividend        --·    Long-First input
+
+ --        divisor        --·    Long-Second input (must be same type as dividend)
+
+                                f-SP
+
+
+Stack after call
+      previous contents
+
+         fixedResult             Long-Rounded FIXED result; pinned if out-of-range
+
+                                f-SP
+
+Errors               None
+
+C                    e xte rn pascal Fixed FixDiv (d ividend,d i v isor )
+
+                     Longint       dividend;
+
+                     Longint       divisor;
+
+
+
+
+9-14        Integer Math Tool Set routines
+

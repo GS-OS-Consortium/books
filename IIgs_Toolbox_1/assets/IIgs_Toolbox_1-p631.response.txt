@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 631
+folio: "13-65"
+---
+
+## Redraw routine example
+
+The Redraw routine that {call}`MenuRefresh` calls should look something like this:
+
+```
+                lda #$90
+Refresh         START
+;
+rect_addr       equ 6                      ;Offset down stack to RECT pointer
+                .
+                .                          ;(These would be any needed operations
+                .                          ; to redraw the screen inside the given RECT)
+;
+; Remove the given pointer from the stack:
+;
+                lda 0, s                   ;Move the return address down
+                sta 4, s                   ;the stack
+                lda 2, s
+                sta 6, s
+;
+                pla                        ;Move the stack back to the return
+                pla                        ;address
+;
+                rtl                        ;Return to the Menu Manager
+```

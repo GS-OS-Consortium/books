@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 511
+folio: "11-19"
+---
+
+::::{routine} $101C NewList
+Resets the list control according to a specified list record. The routine uses the *listSize*, *listStart*, and *listPointer* fields of the list record pointed to by *listRecPtr* to reset the list control. The list control's scroll bar is also readjusted, and the list is redrawn with the new list and the member pointed to by *memberPtr* selected and in view.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, memberPtr, "POINTER to member to be selected"]
+- [long, listRecPtr, "POINTER to list record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void NewList (memberPtr, listRecPtr)
+
+MemRecPtr memberPtr;
+
+ListRecPtr listRecPtr;
+:::
+::::

@@ -1,0 +1,34 @@
+$0FOF              lnsertMltem
+                   Inserts a menu item into a menu after a specified menu item or at the front of the list.
+                   Call CalcMenuSize to resize the menu, if necessary.
+
+Parameters
+
+Stack before call
+     previous contents
+--       addltemPtr        --·     Long-POINTER to item to insert
+
+         insertAJter               Word-Item after which item is inserted; 0 to add to front, $FFFF at end
+         menuNum                   Word-Menu ID of menu to contain new item, 0 for first menu
+                                 f-SP
+
+Stack after call
+
+ previous contents
+--------f-SP
+                             I
+Errors             None
+
+C                   extern pascal void InsertMitem (add!temPtr,insertAfter , menuNum )
+
+                    Pointer          add!temPtr;
+
+                    Word          insertAfter;
+
+                    Word          menuNum;
+
+
+
+
+13-58       Menu Manager routines
+

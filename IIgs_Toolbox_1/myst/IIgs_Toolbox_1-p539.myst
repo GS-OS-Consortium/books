@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 539
+folio: "12-21"
+---
+
+::::{routine} $2B02 BlockMove
+Copies a specified number of bytes from a source to a destination. BlockMove works correctly even if source and destination overlap or cross bank boundaries. No address validation is performed; BlockMove simply overwrites everything.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, sourcePtr, "POINTER to start of bytes to be copied"]
+- [long, destPtr, "POINTER to starting address where bytes will be written"]
+- [long, count, "Number of bytes to be copied"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void BlockMove (sourcePtr, destPtr, count)
+
+Pointer          sourcePtr;
+
+Pointer          destPtr;
+
+LongWord         count;
+:::
+<span></span>
+::::

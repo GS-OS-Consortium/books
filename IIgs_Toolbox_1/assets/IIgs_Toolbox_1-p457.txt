@@ -1,0 +1,39 @@
+$0214              LEStartUp
+                   Starts up the LineEdit Tool Set for use by an application and allocates a handle for the
+                   LineEdit scrap. The scrap is initially empty.
+
+
+                   Important
+                   You should call LEStartUp even if your application doesn't use LlneEdit, so that
+                   desk accessories, dialog boxes, and alert boxes will work correctly.
+
+
+Parameters
+
+Stack before call
+    previous contents
+           user!D                Word-ID number of the application
+         dPageAddr               Word-Bank $0 starting address for one page of direct-page space
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - --           -~SP
+                            I
+Errors             $1 401       leDupStrtUpErr       LEStartUp already called
+                   Memory Manager errors             NewHandle routine called; any errors returned
+                                                     unchanged
+
+C                  extern pascal void LEStartUp(userID , dP a geAddr)
+
+                   Word         user ID ;
+
+                   Word         dPageAddr ;
+
+
+
+
+                                                    LlneEdlt Tool Set housekeeping routines          10-1 3
+

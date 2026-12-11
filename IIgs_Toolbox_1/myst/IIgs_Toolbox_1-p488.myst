@@ -1,0 +1,31 @@
+---
+pdf_page: 488
+folio: "10-44"
+---
+
+:::{table} Table 10-4 (continued)
+LETextBox2 embedded change values
+| Change flag value | Parameter changed | Data size | Data description
+| --- | --- | --- | ---
+| C ($43) | Foreground color | Word | Color of foreground, as an index into the current color table.
+| B ($42) | Background color | Word | Color of background, as an index into the current color table.
+| F ($46) | Font | FontID | Font ID specifying which font family number, font style, and font size to use.<br>If the *famNum* field of the font ID is 0, it's translated into the family number of the system font. A family number of $FFFF is not allowed, nor is a font size of 0.<br>If this change flag is used, the Font Manager must have already been loaded and started up. See Chapter 8, "Font Manager," for more information.
+| J ($4A) | Justification | Word | How the text should be justified, as follows:<br>0 <br> Left justification<br>1 <br> Centered<br>$FFFF <br> Right justification<br>2 <br> Fill justification (text is justified to both margins)
+| L ($4C) | Left margin | Word | Number of pixels to indent from the left edge of the destination rectangle.
+| M ($4D) | Right margin | Word | Number of pixels to indent from the right edge of the destination rectangle.
+| X ($58) | Extra spacing | Word | Number of extra pixels to be added to normal line spacing. This number may be negative, which can lead to overlapping text.
+:::
+
+A simple assembly-language example that changes the style of a single word is as follows:
+
+```
+MyText dc c'This is '
+       dc h'01',c'S',i'$0001'
+       dc c'My'
+       dc h'01',c'S',i'$0000'
+       dc c' text'
+```
+
+LETextBox2 will print this text as
+
+This is **My** text

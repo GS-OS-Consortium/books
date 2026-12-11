@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 610
+folio: "13-44"
+---
+
+::::{routine} $0A0F GetMenuBar
+Returns the handle of the current menu bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, barHandle, "HANDLE to current menu bar"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal CtlRecHndl GetMenuBar ()
+:::
+::::

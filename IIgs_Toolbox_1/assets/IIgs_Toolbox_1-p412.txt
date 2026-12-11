@@ -1,0 +1,32 @@
+$1COB                Fix2Frac
+                     Converts a Fixed value to its corresponding Frac value. Out-of-range values are
+                     pinned to the most positive or- negative value, depending on the sign of the input.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+         fixedValue              Long-FIXED value to be converted
+
+                              f- SP
+
+
+Stack after call
+    previous contents
+         JracResult              Long-FRAC result of conversion; pinned if out-of-range
+
+                              f-SP
+
+Errors                None
+
+C                     extern pascal Frac Fix2Frac (fi xedValue)
+
+                      Fixed      fixedValue;
+
+
+
+
+9-10        Integer Math Tool Set routines
+

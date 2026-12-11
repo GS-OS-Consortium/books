@@ -1,0 +1,51 @@
+The signature word must be set to $5AA5 prior to a task installation and is used by the
+SetHeartBeat routine and the Heartbeat Interrupt Handler to check the integrity of
+the Heartbeat Interrupt Task queue.
+Tasks are executed in native mode with 8-bit m and x registers. You should terminate
+the task with an RTI instruction.
+The following code installs the task shown above.
+Inst a ll    a nop
+
+             pushlong #label
+
+              Set Hear t Beat
+
+When you install a task into the Heartbeat Interrupt Task queue, the Heartbeat
+Interrupt Handler is automatically installed into the VBL interrupt handler vector.
+This displaces any handler already installed. However, installing the task into the
+Heartbeat queue doesn't automatically enable VBL interrupts; your application must
+do so. Also, since tasks are linked with simple pointers, the tasks should reside in
+locked memory. Tasks that make use of system resources should conform to the
+protocol detailed in Chapter 19, "Scheduler," in Volume 2.
+
+
+
+Installing a ROM-based task
+To install a ROM-based task, your application must allocate 12 bytes of RAM for the
+task header. The task must execute a jump absolute long to the ROM-based task. An
+example of this is as follows:
+TasklHdr     DATA
+
+             DC            H' 00000000 '             Space for link pointer
+
+TasklCnt     DC            i ' 10 '                  Count word preset to 10
+
+TasklSig     DC            H ' SAAS '                Signature word $ASSA
+
+             DC            H ' 00000000 '
+
+             END
+
+TasklJmp     START
+
+             USING TASKlHDR
+
+             jmp           >RomTaskl                 Jump to ROM-based task
+
+             END
+
+
+
+
+14-50       Miscellaneous Tool Set routines
+

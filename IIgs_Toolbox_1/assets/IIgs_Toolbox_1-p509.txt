@@ -1,0 +1,35 @@
+$0C1C                 DrawMember                                                              I
+                      Draws one or all members of a specified list. If your application goes directly to the
+                      member record to change the state of a member, the application should then call
+                      DrawMembe r.
+
+Parameters
+
+Stack before call
+    previous contents
+         memberPtr                 Long-POINTER to member record in list to draw; NIL for all
+
+
+         ltstRecPtr                Long-POINTER to list record
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents
+- -- - - -- - f- SP
+                              I
+Errors                None
+
+C                     extern pascal void DrawMember (memberPtr , l is t RecPtr )
+
+                      MemRecPtr        memberPtr ;
+
+                      ListRecPtr        listRecPtr;
+
+
+
+
+                                                                           List Manager ro utines       11 - 17
+

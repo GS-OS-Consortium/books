@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 446
+folio: "10-2"
+---
+
+* Selecting from the insertion point to the beginning or end of the line by using
+  Shift-Apple-Left Arrow or Shift-Apple-Right Arrow
+* Extending or shortening the selection by clicking the mouse while holding down
+  the Shift key
+* Deleting the selection or the character to the left of the insertion point by using
+  Backspace
+* Deleting the selection or the character to the right of the insertion point by using
+  Control-F
+* Deleting the selection or the whole line by using Control-X
+* Deleting the selection or from the insertion point to the end of the line by using
+  Control-Y
+* Inverse highlighting the current text selection or displaying a blinking vertical bar
+  at the insertion point
+* Cutting (or copying) and pasting (LineEdit places cut or copied text into the
+  LineEdit scrap)
+* Left- or right-justified or centered text
+
+In addition, the LineEdit routines that work with text that cannot be edited by the user
+support the following features:
+
+* More than 256 characters per line
+* Fill-justified text (text aligned with both the left and right margins)
+* Automatic word wrap
+* More than one font or stylistic variation per line
+
+The LineEdit routines do not support
+
+* Scrolling
+* Fonts that kern characters (see the section "Fonts" in Chapter 16, "QuickDraw II,"
+  in Volume 2)
+* "Intelligent" cut and paste operations (that is, LineEdit doesn't adjust spaces
+  between words during cutting and pasting)
+* Tabs
+
+### A preview of the LineEdit Tool Set routines
+
+To introduce you to the capabilities of the LineEdit Tool Set, all LineEdit routines are
+grouped by function and briefly described in Table 10-1. These routines are
+described in detail later in this chapter, where they are separated into housekeeping
+routines (discussed in routine number order) and the rest of the LineEdit routines
+(discussed in alphabetical order).

@@ -1,0 +1,32 @@
+$250F                GetMltem
+                     Returns a pointer to the name of an item.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+         ttemNum               Word-Number of item whose name pointer will be returned
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+      ttemNamePtr                Long-POINTER to the name of the item
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Pointer GetMitem ( itemNum )
+
+                     Word      itemNum ;
+
+
+
+
+                                                                  Menu Manager routines   13-49
+

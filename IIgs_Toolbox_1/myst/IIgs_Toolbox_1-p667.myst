@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 667
+folio: "14-13"
+---
+
+::::{routine} $0C03 ReadBParam
+Reads data from a specified parameter in Battery RAM. The data is read from the location specified by the *paramRefNum*, as described in Table 14-3 in the section "WriteBParam" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, paramRefNum, "Parameter reference number (see Table 14-3)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, theData, "Data that was read (low-order byte only)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal word ReadBParam (paramRefNum)
+
+Word         paramRefNum;
+:::
+::::
+
+## Assembly-language example
+
+```
+            PEA     $0000             ; Space for result
+
+            PEA     $0028             ; Reference number specifying startup slot
+
+            _ReadBParam
+```

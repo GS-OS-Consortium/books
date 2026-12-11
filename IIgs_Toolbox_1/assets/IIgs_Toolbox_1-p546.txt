@@ -1,0 +1,43 @@
+$2A02               HandToHand
+                    Copies a specified number of bytes from a source to a destination, using handles.
+                    HandToHand works correctly even if source and destination overlap or cross bank
+                    boundaries. No address validation is performed; HandToHand simply overwrites
+                    everything.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --     sou rceHa ndle    - -·       Long-HANDLE specifying start of bytes to be copied
+
+
+ --      destHandle       --·        Long- HANDLE specifying starting address where bytes will be written
+
+
+ --         count         -- ·       Long-Number of bytes to be copied
+
+                                 f-SP
+
+
+Stack after call
+
+      previous contents
+ - - - - - - - - f- SP
+                                 I
+Errors              $0202            emptyErr            Illegal operation on an empty handle
+                    $0206            handleE r r         Invalid handle
+
+C                   extern pascal void HandToHand (sourceHandle , destHandle , count )
+
+                    Handle             sourceHandl e ;
+
+                    Handle            destHandle ;
+
+                    Longword             count ;
+
+
+
+
+12-28        Memory Manager routines
+

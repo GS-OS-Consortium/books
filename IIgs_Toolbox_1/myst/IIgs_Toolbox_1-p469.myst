@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 469
+folio: "10-25"
+---
+
+::::{routine} $2314 LEGetTextLen
+Returns the length of the text, in bytes, of a specified edit record.
+
+:::{note} This call is available only in Version 2.0 or later versions of the LineEdit Tool Set.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, leLength, "Length of the text in bytes"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word LEGetTextLen (leRecHandle)
+
+    LERecHndl         leRecHandle;
+:::
+<span></span>
+::::

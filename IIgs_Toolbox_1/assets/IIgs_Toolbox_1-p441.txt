@@ -1,0 +1,33 @@
+$0BOB              UDivide
+                   Divides two unsigned Integer inputs and produces an unsigned Integer quotient and
+                   an unsigned Integer remainder.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for remainder
+       wordspace              Word-Space for quotient
+         dividend             Word-INTEGER dividend
+          divisor           Word-INTEGER divisor
+                           ~SP
+
+
+Stack after call
+    previous contents
+        remainder             Word-Unsigned INTEGER remainder
+         quotient           Word-Unsigned INTEGER quotient
+                           ~SP
+
+Errors             $0B01     imBadinptParam        Bad input parameter
+
+C                  extern pascal WordDivRec UDivide(dividend ,divisor )
+
+                   Word      dividend;
+                   Word      divisor;
+
+
+
+
+                                                            Integer Math Tool Set routines       9-39
+

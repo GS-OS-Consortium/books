@@ -1,0 +1,28 @@
+$120F              SetSysBar
+                   Sets a new system bar. The new system menu bar becomes the current menu bar.
+
+Parameters
+
+Stack before call
+
+    previous contents
+         barHandle              Long- HANDLE to new system bar
+
+                           f-SP
+
+Stack after call
+
+  previous contents
+ - - -- - - --f-SP
+                          I
+Errors             None
+
+C                  extern pascal voi d SetSysBar (barHandle )
+
+                   CtlRecHndl       bar Handle ;
+
+
+
+
+13-86      Menu Manager routines
+

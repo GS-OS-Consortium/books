@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 591
+folio: "13-25"
+---
+
+### The mSize operation
+
+The message `mSizeMsg` tells the menu definition procedure to calculate the horizontal and vertical dimensions of the menu. The menu width should be computed and stored in the *menuWidth* field of the menu record if *menuWidth* was 0 on entry; the same is true for *menuHeight*. By the same token, don't replace the value in the *menuWidth* field if it is nonzero on entry or the value in the *menuHeight* field if it is nonzero on entry.
+
+Stack upon entry
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuMessage, "mSizeMsg"]
+- [long, theMenuHandle, "HANDLE of menu"]
+- [long, rectPtr, "Undefined"]
+- [word, xHitPt, "Undefined"]
+- [word, yHitPt, "Undefined"]
+- [word, menuParam, "Undefined"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+Stack before RTL
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuResult, "Undefined"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::

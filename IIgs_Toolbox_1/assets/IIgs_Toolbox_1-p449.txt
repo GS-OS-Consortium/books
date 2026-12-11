@@ -1,0 +1,64 @@
+Offset          Field
+   so,-------,
+             /eL/neHandle       Long-Handle to text
+    2
+    3 1-------1
+    4
+          leLengffl             Word-INTEGER; current text length
+    5 1-------1
+    6
+        leMaxLength             Word-INTEGER; maximum text length
+    7 1-------<
+    8
+
+   OF    H    leDestRect   ii   Four words-RECT data structure defining destination rectangle
+
+
+   10
+         :   leVlewRect     :   Four words-RECT data structure defining view rectangle
+   17'                      '
+   18
+   19
+                /ePort          Long-POINTER to GrafPort
+   lA
+    lB 1 - - - - - - - <
+   lC
+              /eL/neHite        Word-INTEGER; used for highlighting
+   lD 1 - - - - - - - <
+    lE
+              leBoseHite        Word-INTEGER; used for drawing text
+   lF 1 - - - - - - - 1
+   20      leSe/Start           Word-INTEGER; used for start of selection range
+   21 1 - - - - - - - 1
+   22
+           leSe/End             Word-INTEGER; used for end of selection range
+   23 1 - - - - - - - 1
+   24
+               leActF/g         Word-ReseNed for internal use
+   25 1 - - - - - - - 1
+   26
+          leCarAct              Word-ReseNed for internal use
+   27 1 - - - - - - - 1
+   28
+               leCarOn          Word-ReseNed for Internal use
+   29 1 - - - - - - - 1
+   2A         leCarTlme         Long-ReseNed for internal use
+   20~-----1
+   2E
+         leH/1/teHook           Long-POINTER to highlight routine
+   31 1 - - - - - - - <
+   32
+             leCaretHook        Long-POINTER to caret routine
+   35 1 - - - - - - - 1
+   36
+                leJust          Word-Style of text justification; added In LineEdlt Version 2.0
+   37
+
+Figure 10·1
+Edit record
+
+Some of the fields of the record are discussed in the following sections.
+
+
+                                                                                                  Edit records   10-5
+

@@ -1,0 +1,47 @@
+Table 15-3 specifies average resolution because the dots for each pixel don't always
+fall on the same printing line. At 40 pixels per inch, each pixel is actually comprised
+of two horizontal by two vertical dots. At 20 pixels per inch, the pixel consists of four
+horizontal by two vertical dots. The concepts are illustrated in Figure 15-11.
+
+
+   1 pixel     1 pixel         1 pixel               1 pixel
+
+
+
+
+                           -88'- -8888-}
+ at 160 ppi   at 80 ppi       at40 ppi              at20 ppi
+
+
+
+ [1 _00_-                                                               2 prlntllne,
+
+
+ Figure 15-11
+ Pixels and print lines
+
+The second phase of the color transformation consists of a simple linear translation
+of the old color-level value (16 possible levels per color) to a new color-level value
+(either 2, 3, 5, or 9 possible levels, depending on the mode).
+At this point, the color data information is defined for printing on the color printer.
+However, for a black-and-white printer, there must be one more transformation that
+changes the pixels from color space to black-and-white space. This transformation is
+performed by another matrix multiplication that converts the three color values
+(CMY) into a single black-and-white value.
+ The resultant black-and-white value is actually a gray-scale value that is sent to the
+ printer in the same manner as the color values. The only difference is that each pixel
+ is a specified number of black dots instead of color dots. The level information is
+ retained in the translation from color to black and white.
+ The horizontal and vertical resolutions, the pixel size, and the page rectangle size of
+ the various modes, and the print quality for the ImageWriter II are summarized in
+ Figure 15-12.
+ •!• Note: The terms portrait and landscape refers to the page orientation,
+     representing vertical and horizontal orientations, respectively. The printing
+     area for a page with a gap is 8 x 10 1/ 2 inches, and that for a page without a gap is
+     8 x 11 inches.
+
+
+
+
+                                                                  Printing modes and resolutions   15- 17
+

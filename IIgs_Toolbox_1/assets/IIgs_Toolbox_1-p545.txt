@@ -1,0 +1,33 @@
+$1802                GetHandleSize
+                     Returns the size of a specified block in bytes.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long- Space for result
+
+         theHandle               Long-HANDLE of block whose size is to be retrieved
+
+                               f-- SP
+
+
+Stack after call
+
+    previous contents
+         blockSiz e              Long-Size of block, in bytes
+
+                               f-- SP
+
+Errors                $0206     handleErr               Invalid handle
+
+C                     extern pascal Longword GetHandleSize (theHandle)
+
+                      Handle      theHandle ;
+
+
+
+
+                                                                       Memory Manager routines   12-27
+

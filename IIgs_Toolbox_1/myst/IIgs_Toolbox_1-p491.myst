@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 491
+folio: "10-47"
+---
+
+## LineEdit Tool Set summary
+
+This section briefly summarizes the constants, data structures, and tool set errors contained in the LineEdit Tool Set.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} LineEdit Tool Set constants
+| Name | Value | Description
+|---|---|---
+| **Justification** | |
+| leJustLeft | $0000 | Left justification
+| leJustCenter | $0001 | Center justification
+| leJustRight | $FFFF | Right justification
+| leJustFill | $0002 | Fill justification (text is justified to both the left and right margins)
+:::
+
+:::{table} LineEdit Tool Set data structures
+| Name | Offset | Type | Definition
+|---|---|---|---
+| **LERec (Edit Record)** | | |
+| leLineHandle | $00 | Handle | Handle to text
+| leLength | $04 | Integer | Current length of text
+| leMaxLength | $06 | Integer | Maximum text length
+| leDestRect | $08 | Rect | Destination rectangle
+| leViewRect | $10 | Rect | View rectangle
+| lePort | $18 | GrafPortPtr | Pointer to GrafPort
+| leLineHite | $1C | Integer | Used for highlighting
+| leBaseHite | $1E | Integer | Used for drawing the text
+| leSelStart | $20 | Integer | Start of selection range
+| leSelEnd | $22 | Integer | End of selection range
+| leActFlg | $24 | Word | Reserved for internal use
+| leCarAct | $26 | Word | Reserved for internal use
+| leCarOn | $28 | Word | Reserved for internal use
+| leCarTime | $2A | Longint | Reserved for internal use
+| leHiliteHook | $2E | VoidProcPtr | Pointer to highlight routine
+| leCaretHook | $32 | VoidProcPtr | Pointer to caret routine
+| leJust | $36 | Word | Text justification (Version 2.0 or later)
+:::
+
+:::{note} Note
+The actual assembly-language equates have a lowercase *o* (the letter) in front of all of the names given in this table.
+:::

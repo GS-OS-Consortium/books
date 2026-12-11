@@ -1,0 +1,49 @@
+Memory Manager summary
+This section briefly summarizes the constants and tool set error codes contained in
+the Memory Manager. There are no predefined data structures for the Memory
+Manager.
+
+
+Important
+These definitions are provided in the appropriate Interface file.
+
+
+Table 12-4
+Memory Manager c onstants
+
+Name               Value     Description
+
+Attribute bits
+attrNoPurge        $0000     Not purgeable
+attrBank           $0001     Fixed bank
+attrAddr           $0002     Fixed address
+attrPage           $0004     Page aligned
+attrNoSpec         $0008     May not use special memory
+attrNoCross        $0010     May not cross banks
+attrP urgel        $0100     Purge level 1
+attrPurge2         $0200     Purge level 2
+attrPurge3         $0300     Purge level 3
+attrPurge          $0300     Test or set both purge bits
+attrHandle         $1000     Block of handles (reserved for Memory Manager)
+attrSystem         $2000     System handle (reserved for Memory Manager)
+attrFixed          $4000     Fixed block
+attrLocked         $8000     Locked block
+
+Table 12-5
+Memory Manager error codes
+
+Code       Name              Description
+
+$0201      memErr            Unable to allocate block
+$0202      emptyErr          Illegal operation on an empty handle
+$0203      notEmptyErr       Empty handle expected for this operation
+$0204      lockErr           Illegal operation on a locked or immovable block
+$0205      purgeErr          Attempt to purge an unpurgeable block
+$0206      handleErr         Invalid handle
+$0207      idErr             Invalid user ID
+$0208      attrErr           Illegal operation with specified attributes
+
+
+
+                                                                    Memory Manager summary   12-47
+

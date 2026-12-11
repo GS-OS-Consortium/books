@@ -1,0 +1,44 @@
+An example that shows how a program can construct the task header area in RAM for
+a ROM-based task is shown next. Note that this program is run in full native mode
+(16-bit m and x registers).
+Install Tl   Start
+
+             Using TasklHdr
+
+             lda          #$0001                  Initialize task count
+             sta          >TasklCnt
+
+             lda          #$ASSA                  Initialize task signature
+
+             sta          >Task1Sig
+
+             lda          #RomTaskl              Now install JMP to task
+             pha
+
+             xba
+
+             and          #$),FOO
+
+             ora          #$00SC
+
+             sta          >TasklJmp
+
+             pla
+
+             and          #$FFOO
+
+             ora          #ARomTaskl
+
+             xba
+
+             sta          >Task1Jmp+2
+
+             pushlong     TasklHdr
+
+              Set Heart Beat
+
+
+
+
+                                                          Miscellaneous Tool Set routines   14-51
+

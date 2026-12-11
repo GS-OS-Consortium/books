@@ -1,0 +1,37 @@
+$220B                lnt2Hex
+                     Takes an unsigned Integer and produces an Integer Math string representing the value
+                     in hexadecimal format. The string must consist of digits and blanks. If the string does
+                     not fill up the space, pad the string at the left with blanks or zeros. The ASCII
+                     characters in the output string have the high-order bit clear.
+
+Parameters
+
+Stack before call
+    previous contents
+         intValue                    Word-Unsigned INTEGER to be converted
+
+-         strPtr            -        Long-POINTER to space for Integer Math string
+
+         strlength                Word-Length of Integer Math string
+                                f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                                I
+Errors               $0B04          imStrOverflow       Length of string is too short to represent the value
+
+C                    extern pascal void Int2Hex(intValue,strPtr,strLength)
+
+                     Word           int Value;
+
+                     Pointer           strPtr;
+                     Word           strLength;
+
+
+
+
+9-30       Integer Math Tool Set routines
+

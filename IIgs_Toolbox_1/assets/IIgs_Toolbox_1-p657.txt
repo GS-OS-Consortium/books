@@ -1,0 +1,46 @@
+Table 14-1 (continued)
+Miscellaneous Tool Set routines and their functions
+
+Routine                 Description
+
+Mouse and absolute clamp routines
+ClampMouse              Sets clamp values to new values and then sets the mouse position to the minimum
+                        clamp values
+ClearMouse              Sets the X and Y axis to $0000 if minimum clamps are negative or to the minimum
+                        clamp position if the clamps are positive
+GetMouseClamp           Returns the current mouse clamp values
+HomeMouse               Positions the mouse at the minimum clamp position
+InitMouse               Initializes mouse clamp values to $000 minimum and $3FF maximum and clears
+                        the mouse mode and status
+PosMouse                Positions the mouse at specified coordinates
+ReadMouse               Returns mouse position, status, and mode
+ServeMouse              Returns the mouse interrupt status
+SetMouse                Sets the mouse mode
+SetAbsClamp             Sets the clamp values for an absolute device to new values
+GetAbsClamp             Returns the current values of the absolute device clamps
+Packing and munging routines
+PackBytes               Packs bytes into a special format that uses less storage space
+UnPackBytes             Unpacks data from the packed format used by PackBytes
+Munger                  Manipulates bytes in a string of bytes
+Heartbeat routines
+SetHeartBeat            Installs a specifed task into the HeartBeat Interrupt Task queue
+DelHeartBeat            Deletes a specified task from the Heartbeat Interrupt Task queue
+ClrHeartBeat            Removes all tasks from the Heartbeat Interrupt Task queue by clearing the
+                        Heartbeat Task pointer
+System bell routine
+SysBeep                 Calls the Apple II monitor entry point BELLI
+System Failure Manager routine
+SysFai!Mgr              Displays system failure message and halts program execution
+User ID Manager routines
+GetNewID                Creates a new user ID
+DeleteID                Deletes all references to a specified user ID
+StatusID                Indicates whether a specified user ID is active
+Vector Initialization routines
+SetVector               Sets the vector address for a specified interrupt manager or handler
+GetVector               Returns the vector address for a specified interrupt manager or handler
+
+
+
+
+                                              A preview of the Miscellaneous Tool Set routines      14-3
+

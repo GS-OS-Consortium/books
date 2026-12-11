@@ -1,0 +1,50 @@
+menuProc: A value of O to 255 in this field means that a standard definition
+procedure is being used. Values greater than 255 are considered to be the address of
+a custom menu definition procedure and are called accordingly. See the section
+"Defining Your Own Menus" in this chapter for more information about custom
+menus.
+menuFlag: 1his is a bit flag controlling various menu attributes, as shown in
+Figure 13-9.
+
+Warning
+The undefined bits In Figure 13-9 are reserved for Internal use by the Menu
+Manager; their values must not be changed by an application.
+
+
+             [7[6[5[4[3[2[ 110[
+ Disabled = 1 J
+  Enabled= 0
+                   J
+     Selected= 1
+      Normal =0
+
+ XOR highlighting = 1
+         Redraw= 0
+
+      Custom menu = 1
+     Standard menu = 0
+
+                   Invisible = l
+                     Visible= O
+Figure 13-9
+The menuF/ag values (Note: At the time of publication,
+the invisible flag was not yet Implemented.)
+
+menuRes: This byte is reserved and should not be relied on for information nor
+modified by an application.
+firstitem: This byte is reserved for the future implementation of menus that can be
+ scrolled. This field should not be relied on for information nor modified by
+ applications written before the implementation is defined.
+numOfltems: This byte is reserved for the future implementation of scrollable
+menus. 1his field should not be relied on for information, nor modified by
+applications written before the implementation is defined.
+title Width: The width of the title can be set to any value between 1 and $FFFF
+(unsigned). The value is used to highlight the title and compute where the next menu
+title should start. The title's text is left justified.
+tilleName: 1his field indicates a pointer to the string to be used for the menu title.
+The first byte of the string should be the length of the string followed by the ASCII
+text. Custom menus may store any type of value desired, so long as the title is drawn
+by the custom definition procedure.
+
+13-20       Chapter 13: Menu Manager
+

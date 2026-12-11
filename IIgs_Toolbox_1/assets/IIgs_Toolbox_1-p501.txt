@@ -1,0 +1,63 @@
+The complete definition of a list control record is shown in Figure 11-6.
+
+Offset         Field
+   so~-----,
+     l
+               ct/Next         Long-HANDLE to next control, 0 for last control
+    2
+    3 ,__    _____,
+    4
+    5
+              ct/Owner         Long-POINTER to window to which control belongs
+    6
+    7 1--------,
+    8
+               cttRect         Four Words-RECT defining control's enclosing rectangle
+   OF                                       (initialized by list record listRect field)
+   10          ct/Flag         Byte-Style of scroll bar as shown in Figure 4-16
+   11          ct/Hitite       Byte- Not used
+   12
+   13    -    ct/Value     -   Word-First member in display (listStart)
+
+   14
+   17    -     ct/Proc     -   Long-POINTER to list definition procedure
+
+   18
+            ct/Action        Long-POINTER to list action procedure
+   l B 1--------,
+   lC
+   lD
+             ct/Data         Long- High-order word is total number of members (listSize)
+   1E                              low-order word is view size (listView)
+   l F 1---------1
+    20
+            ct/RefCon        Long-Reserved for application's use (listRefCon)
+    23 1 - - - - - - - - - ,
+   24
+               ct/Color        Long-POINTER to color table; NIL for default (see Figure 11-7)
+   27 ,_______,
+   28           Long-POINTER to procedure to draw members (listDraw)
+   28 ,_______,
+             ct/MemDraw
+
+   2C
+             t/MemHelgh        Word-Member's height in pixels (listMemHeight)
+   2D 1 - - - - - - - ;
+   2E      ct/MemSize     Word-Number of bytes in a member record (listMemSize)
+   2F ,__    ____      _,
+   30 ,       ct/List     Long-POINTER to member list (listPointer)
+   33:,__    ____      _,
+   34,
+   37 :.__   ____
+            ct/ListBar
+                       _,
+                          Long-HANDLE of list control's scroll bar control
+
+
+Figure 11-6
+List control record
+
+
+
+                                                                                          List co ntrol records   11-9
+

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 404
+folio: "9-2"
+---
+
+:::{table} Integer Math Tool Set routines and their functions
+| Routine | Description
+| --- | ---
+| Housekeeping routines | 
+| {call}`IMBootInit` | Initializes the tool set; called only by the Tool Locator—must not be called by an application
+| {call}`IMStartUp` | Starts up the Integer Math Tool Set for use by an application
+| {call}`IMShutDown` | Shuts down the Integer Math Tool Set when an application quits
+| {call}`IMVersion` | Returns the version number of the Integer Math Tool Set
+| {call}`IMReset` | Resets the tool set; called only when the system is reset—must not be called by an application
+| {call}`IMStatus` | Indicates whether the Integer Math Tool Set is active
+| Math routines | 
+| {call}`Multiply` | Multiplies two Integer inputs and produces a Longint result
+| {call}`SDivide` | Divides two Integers and produces a signed Integer quotient and a signed Integer remainder
+| {call}`UDivide` | Divides two unsigned Integer inputs and produces an Integer quotient and an unsigned Integer remainder
+| {call}`LongMul` | Multiplies two Longint values and produces a 64-bit result
+| {call}`LongDivide` | Divides two unsigned Longint inputs and produces a Longint unsigned quotient and a Longint unsigned remainder
+| {call}`FixRatio` | Takes two signed Integers and produces a Fixed number as a ratio of the numerator and denominator
+| {call}`FixMul` | Multiplies two 32-bit Fixed inputs and produces a 32-bit Fixed result
+| {call}`FracMul` | Multiplies two Frac inputs and returns a rounded Frac result
+| {call}`FixDiv` | Divides two like inputs and returns a rounded Fixed result (no remainder)
+| {call}`FracDiv` | Divides two like inputs and returns a rounded Frac result (no remainder)
+| {call}`FixRound` | Takes a Fixed input and returns a rounded Integer result
+| {call}`FracSqrt` | Takes a Frac input and returns a rounded Frac square root
+| {call}`FracCos` | Takes a Fixed input (in radians) and returns its Frac cosine
+| {call}`FracSin` | Takes a Fixed input (in radians) and returns its Frac sine
+| {call}`FixATan2` | Takes two like inputs and returns a Fixed arc tangent (in radians) of their coordinates
+| {call}`HiWord` | Returns high-order word of a Long input
+| {call}`LoWord` | Returns low-order word of a Long input
+| {call}`Long2Fix` | Converts a specified Longint value to its corresponding Fixed value
+| {call}`Fix2Long` | Converts a Fixed value to its corresponding Longint value
+| {call}`Fix2Frac` | Converts a Fixed value to its corresponding Frac value
+| {call}`Frac2Fix` | Converts a specified Frac value to its corresponding Fixed value
+| {call}`Fix2X` | Converts a Fixed value to its corresponding Extended value
+| {call}`Frac2X` | Converts a specified Frac value to its corresponding Extended value
+| {call}`X2Fix` | Converts an Extended value to its corresponding Fixed value
+| {call}`X2Frac` | Converts an Extended value to its corresponding Frac value
+:::

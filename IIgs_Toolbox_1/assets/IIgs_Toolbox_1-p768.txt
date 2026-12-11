@@ -1,0 +1,30 @@
+$1513              PrSetError
+                   Stores a specified value into the global variable where the Print Manager keeps its
+                   printer error code.
+                   For example, you can use this procedure to abort a printing operation in progress by
+                   setting the error code to prAbort.
+
+Parameters
+
+Stack before call
+    previous contents
+      errorNumber                Word-Error number to be stored
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                            I
+Errors             None
+
+C                  extern pascal void PrSetError (e rrorNumber )
+
+                   Wo r d       errorNumber ;
+
+
+
+
+15-44     Print Manager routines
+

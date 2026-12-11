@@ -1,0 +1,31 @@
+$1314              LECopy
+                   Copies the selection range from the specified text into the LineEdit scrap. Anything
+                   previously in the scrap is deleted. The selection range is not deleted. If the selection
+                   range is an insertion point, the scrap is emptied.
+
+Parameters
+
+Stack before call
+    previous contents
+         leRecHandle           Long-HANDLE to edit record
+
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - - - f- SP
+                           I
+Errors             Memory Manager errors             Returned unchanged
+                   QuickDrawII errors                Returned unchanged
+
+C                  extern pascal void LECopy (leRecHandle )
+
+                   LERecHndl        leRecHandle ;
+
+
+
+
+l 0-18      Line Edit Tool Set routines
+

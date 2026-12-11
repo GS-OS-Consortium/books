@@ -1,0 +1,35 @@
+$1503              SysFailMgr
+                   Displays system failure message and halts application execution. At system power-up
+                   time, a default System Failure Manager is installed into the System Failure Manager
+                   vector. The manager displays either a default system failure message followed by an
+                   error code, or a user-defined system failure message followed by an error code.
+
+Parameters
+
+Stack before call
+    previous contents
+        errorCode               Word-Error code (see Table 14-8)
+
+         strPtr                 Long-POINTER to ASCII string to be displayed as system failure message
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - -- - - ~ SP
+                           I
+Errors             None
+
+C                   extern pascal void SysFailMgr (errorCode , strPtr )
+
+                    Word       errorCode;
+
+                    Pointer       strPtr;
+
+
+
+
+14-54     Misce llaneous Tool Set routines
+

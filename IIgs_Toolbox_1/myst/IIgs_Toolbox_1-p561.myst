@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 561
+folio: "12-43"
+---
+
+::::{routine} $1902 SetHandleSize
+Changes the size of a specified block. The block can be made larger or smaller. If you need more room to lengthen a block, you may compact memory or purge blocks.
+
+You should unlock *theHandle* before making the {call}`SetHandleSize` call, because the block may have to move to change size. If *newSize* is set to 0, *theHandle* becomes an empty handle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newSize, "New size of block in bytes"]
+- [long, theHandle, "HANDLE of block whose size is to be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0201 | memErr | Unable to allocate block
+$0202 | emptyErr | Illegal operation on an empty handle, usually caused by attempting to resize a purged block
+$0204 | lockErr | Illegal operation on a locked or immovable block
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal void SetHandleSize(newSize , theHandle);
+
+LongWord newSize;
+
+Handle theHandle;
+:::
+::::

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 570
+folio: "13-4"
+---
+
+:::{table} Table 13-1 (continued)
+Menu Manager routines and their functions
+| Routine | Description
+| Miscellaneous Menu Manager routines | |
+| {call}`GetMenuMgrPort` | Returns a pointer to the Menu Manager's port
+| {call}`MenuNewRes` | Adjusts screen resolution and redraws the current system menu bar
+| {call}`InitPalette` | Reinitializes the palettes needed for the colored Apple logo in the system menu bar
+:::
+
+## Menu bars
+
+A **menu bar** is an outlined rectangle that holds the titles of all the menus associated with the bar. A menu may be enabled or temporarily disabled. A disabled menu can still be pulled down, but its title and all the items in it are dimmed and not selectable.
+
+:::{note} Note
+If your program is likely to be translated into other languages, the menu titles may take up more space. If you're having trouble fitting your menus into the menu bar, you should review your menu organization and menu titles.
+:::
+
+### System menu bar
+
+There is one special type of menu bar called the **system menu bar**, shown in Figure 13-1.
+
+:::{figure} figures/figure-13-1.png
+:label: fig-13-1
+System menu bar
+:::
+
+Only one system menu bar at a time can appear on the screen. The system menu bar always appears at the top of the {iigs}`Apple IIGS` screen; nothing but the cursor ever appears in front of it. In applications that support desk accessories, the first menu should be the **Desk Accessory menu** (the menu whose title is a colored Apple symbol). The Desk Accessory menu contains the names of all available desk accessories. When the user chooses a desk accessory from the menu, the title of a menu belonging to the desk accessory may appear in the menu bar for as long as the accessory is active, or the entire menu bar may be replaced by menus belonging to the particular desk accessory.

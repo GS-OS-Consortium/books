@@ -1,0 +1,40 @@
+For printing to the LaserWriter, you'll need to observe the following limitations:
+• Regions aren't supported; try to simulate them with polygons.
+• Clipping regions should be limited to rectangles.
+• Invert routines, such as the QuickDraw II routines InvertRect and InvertRgn, aren't
+  supported.
+• Copy is the only transfer mode supported for all objects except text and bit
+  images. For text, Bic is also supported. For bit images, the only transfer mode not
+  supported is XOR.
+• Don't change the GrafFort's local coordinate system (with SetOrigin) within the
+  printing loop (between PrOpenPage and PrClosePage).
+
+
+Sequence of events
+The following pseudocode will help you understand the entire sequence of calls
+necessary to print a document. Your application should take the following steps:
+ 1. Call PrChoosePrinter, if user selects Choose Printer menu item.
+ 2. Call PrStlDialog, if user selects Page Setup menu item.
+ 3. Call PrJobDialog, when user selects Print menu item.
+ 4. Call either
+        PrDefault, if no existing print record
+                  or
+        PrValidate, if there is an existing print record.
+ 5. Call PrOpenDoc.
+       If tool call error, then PrSetError to prAbort .
+ 6. Enter printing loop:
+        Call PrOpenPage.
+                  If tool call error, then PrSetError to prAbort.
+        Call appropriate QuickDraw II routines, including those that reset font
+        information.
+        Call PrClosePage.
+                  If tool call error, then PrSetError to prAbort.
+ 7. Repeat loop for each page printed.
+ 8. Call PrCloseDoc.
+ 9. Call PrError; if error not zero, then skip PrPicFile call.
+10. Call Memory Manager routine MaxBlock to check for a lOK block, if none, swap
+    out parts of application to make room.
+11 . Call PrPicFile.
+
+15-22      Chapter 15: Print Manager
+

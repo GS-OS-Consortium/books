@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 614
+folio: "13-48"
+---
+
+::::{routine} $160F GetMHandle
+Returns a handle to a menu record.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, menuNum, "Menu whose handle will be returned"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, menuHandle, "HANDLE to specified menu; 0 if menu not found"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal CtlRecHndl GetMHandle(menuNum)
+
+Word      menuNum;
+:::
+::::

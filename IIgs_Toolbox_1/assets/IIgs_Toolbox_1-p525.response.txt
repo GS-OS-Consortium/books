@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 525
+folio: "12-7"
+---
+
+When the Memory Manager is unable to allocate a block, it tries to compact memory. **Compaction** moves all movable blocks to consolidate free space into a single region in memory. Figure 12-4 illustrates memory compaction.
+
+:::{figure} figures/memory-compaction.png
+:label: fig-memory-compaction
+Memory compaction
+:::
+
+Fixed blocks and locked movable blocks interfere with compaction by forming immovable islands in memory. Such blocks can prevent the Memory Manager from collecting together the free blocks and can leave memory fragmented after compaction, as shown in Figure 12-5.
+
+:::{figure} figures/fragmentation-after-compaction.png
+:label: fig-fragmentation-after-compaction
+Fragmentation after compaction
+:::
+
+The Memory Manager never moves a movable block around a nonmovable one. To minimize this problem, the Memory Manager tries to allocate fixed blocks toward the bottom of memory and movable blocks toward the top of memory.

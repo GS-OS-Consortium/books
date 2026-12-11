@@ -1,0 +1,28 @@
+---
+title: Print Manager
+pdf_page: 725
+folio: "15-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 15
+:::
+
+# Print Manager
+
+The **Print Manager** allows you to use standard QuickDraw II routines to print text or graphics on a printer. The Print Manager calls a printer driver to perform the specific printing tasks, so that your application doesn't need to know what kind of printer is connected to the computer.
+
+You should already be familiar with QuickDraw II.
+
+An application that supports printing must have three items in its File menu: Choose Printer, Page Setup, and Print. The following actions occur when the user selects one of these items:
+
+- **Choose Printer:** When the user selects the Choose Printer item, a dialog is displayed that allows the user to select a destination device from the printer drivers on the system disk. The Choose Printer dialog also lets the user pick the port or slot to which the device is connected from the port drivers on the system disk. If AppleTalk is installed, the network is scanned for the names of all printers of the specified printer type.
+
+:::{note} Macintosh programmers
+On the {iigs}`Apple IIGS`, the Choose Printer function is part of the Print Manager, rather than being implemented as part of the Chooser desk accessory.
+:::
+
+- **Page Setup:** When the user selects the Page Setup item, the style dialog is displayed. The style dialog allows the user to specify formatting information, such as the page size and printing orientation. This information is not changed frequently and is usually saved with the document.
+
+- **Print:** When the user selects the Print item, the job dialog is displayed. The job dialog lets the user select print quality, page range, number of copies, and printer-specific features, such as color printing.

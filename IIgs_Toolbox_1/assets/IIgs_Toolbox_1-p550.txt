@@ -1,0 +1,29 @@
+$2202              HUnlock
+                   Unlocks a specified block. Unlocked blocks can be moved or purged during memory
+                   compaction.
+
+Parameters
+
+Stack before call
+    previous contents
+         theHandle                 Long- HANDLE of block to be unlocked
+
+
+
+
+Stack after call
+
+    prevtous contents
+ - - - - - - - - f- SP
+                               I
+Errors               $0206         handl e Err        Invalid handle
+
+C                    exte rn pascal void HUnlock (t h eHa ndle )
+
+                     Hand le        theHandle ;
+
+
+
+
+12-32      Memory Manager routines
+

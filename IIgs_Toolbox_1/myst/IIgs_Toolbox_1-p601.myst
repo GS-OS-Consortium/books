@@ -1,0 +1,36 @@
+---
+title: CountMitems
+pdf_page: 601
+folio: "13-35"
+---
+
+::::{routine} $140F CountMitems
+Returns the number of items, including any dividing lines, in a specified menu.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuNum, "Menu ID of menu whose items will be counted"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, numberItems, "Number of items in the menu"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word CountMItems (menuNum)
+
+Word       menuNum;
+:::
+::::

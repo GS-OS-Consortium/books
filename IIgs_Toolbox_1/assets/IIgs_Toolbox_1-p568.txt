@@ -1,0 +1,46 @@
+Table 13-1
+Menu Manager routines and their functions
+
+Routine                 Description
+
+Housekeeping routines
+MenuBootinit            Initializes the Menu Manager; called only by the Tool Locator-must not be
+                        called by an application
+MenuStartUp             Starts up the Menu Manager for use by an application
+MenuShutDown            Shuts down the Menu Manager when an application quits
+Menu Version            Returns the version number of the Menu Manager
+MenuReset               Resets the Menu Manager; called only when the system is reset-must not be
+                        called by an application
+Menu Status             Indicates whether or not the Menu Manager is active
+Initialization and termination routines
+NewMenuBar              Creates a default menu bar with no menus
+NewMenu                 Allocates space for a menu list and its items
+DisposeMenu             Frees the memory allocated by NewMenu
+FixMenuBar              Computes standard sizes for the menu bar and menus
+CalcMenuSize            Sets menu dimensions, either manually or automatically
+User Interaction routines
+MenuSelect              Draws highlighted titles, pulls down menus, and handles user interaction when a
+                        mouse button is clicked on a menu bar
+MenuKey                 Maps a character to the associated menu and item for that character
+MenuRefresh             Attempts to refresh the screen
+MenuGlobal              Turns menu help on or off or returns the current state of menu help; your
+                        application can use menu help to let users find out how inactive items can be
+                        made active
+Menu drawing routines
+DrawMenuBar              Draws the current menu bar, along with any menu titles on the bar
+HiliteMenu               Highlights or unhighlights the title of a specified menu
+FlashMenuBar             Flashes the entire current menu bar
+
+Menu and item shuffling routines
+InsertMenu               Inserts a specified menu into the menu list after a specified menu item or at the
+                         front of the list
+DeleteMenu               Removes a specified menu from the menu list
+InsertMitem              Inserts a menu item into a menu after a specified menu item or at the front of the
+                         list
+DeleteMitem              Removes a specified item from the current menu
+
+
+
+
+13-2        Chapter 13: Menu Manager
+

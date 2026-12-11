@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 464
+folio: "10-20"
+---
+
+::::{routine} $1014 LEDeactivate
+Unhighlights the selection range in the specified text. If the selection range is an insertion point, the routine removes the caret.
+
+Your application will usually call {call}`LEDeactivate` when an activate event (for a window becoming inactive) is reported for a window associated with an edit record.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | Returned unchanged
+QuickDraw II errors | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LEDeactivate(leRecHandle)
+
+LERecHndl       leRecHandle;
+:::
+::::

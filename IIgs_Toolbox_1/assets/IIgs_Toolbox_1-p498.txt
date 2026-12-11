@@ -1,0 +1,49 @@
+listMemHeight: This field specifies the height of each member in pixels. The
+minimum height is 10 pixels, a good default value when using a standard list with the
+system font. This field is provided for lists that use a different size font or custom
+lists.
+listMemSize: This field specifies the size of each member record in the list. The
+minimum size is 5. If, for example, you need to associate a different ID number with
+each member, you could extend the member by a word and set listMemSize to 7.
+The word for the ID number should be added after the memFlag field in each
+member record.
+listPointer: This field indicates a pointer to the list of member records. If the
+list is empty, the pointer must be NIL. Each member record must be as shown in
+Figure 11-3.
+
+
+Offset       Field
+       ~----~
+    $0
+     l      memPlr         Long-POINTER to string: can be used for custom members
+     2
+     3 1-------1
+    4                                                                11-4)
+       ,___m_em_F_1a_g_ _, Byte-Selected or disabled status (see Figure
+     5                     n Bytes-The Value n is defined by the listMemSize field.
+        I
+    n '-------'
+Figure 11-3
+Member record
+
+The memFlag controls whether the member can be selected by the user as well as the
+current state of the member, as shown in Figure 11-4. A selected member is drawn
+using the highlight colors. Note that a disabled member cannot be selected because
+bit 6 of the member must be clear to be selected.
+
+
+                                        l716ls!4l3!2!1!o l
+                             memSelect J
+                         Invalid value = 11
+                  Member is selected = l 0
+Member is disabled: can't be selected= 01
+ Member is enabled , but not selected= 00
+
+Figure 11-4
+The memF/ag bit flag
+
+
+
+
+11 -6       Chapter 11 : List Manager
+

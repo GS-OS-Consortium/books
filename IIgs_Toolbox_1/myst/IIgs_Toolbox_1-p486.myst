@@ -1,0 +1,39 @@
+---
+title: LETextBox2
+pdf_page: 486
+folio: "10-42"
+---
+
+::::{routine} $2014 LETextBox2
+Draws the specified text in a specified rectangle, justifying the text as specified. LETextBox2 supports left, right, centered, and fill justification and can also support embedded changes.
+
+:::{important}
+LETextBox2 is available only in Version 2.0 or later versions of the LineEdit Tool Set. Also, in addition to the tool sets required by the LineEdit Tool Set, LETextBox2 requires that the Integer Math Tool Set be loaded and started up.
+:::
+
+LETextBox2 performs an `EraseRect` on the rectangle before drawing the text and then clips the text to the rectangle. LETextBox2 is not limited to a single line on the screen. The routine will wrap to the next line whenever a carriage return character (ASCII $0D) occurs in the text string, or will automatically wrap to the next line whenever the text reaches the right side of the rectangle.
+
+:::{important}
+The text pointed to by *textPtr* must not contain a Pascal-type length byte; the length of the text is passed as the *textLength* parameter.
+:::
+
+LETextBox2 does not create an edit record, so the text it draws cannot be edited. The routine does not allocate space for the text or make any copies of the text.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textPtr, "POINTER to text (text can include embedded changes)"]
+- [word, textLength, "Includes carriage returns and embedded changes (0–32767)"]
+- [long, rectPtr, "POINTER to RECT data structure specified in local coordinates"]
+- [word, just, "0 = left, 1 = centered, $FFFF = right, 2 = fill justified"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+::::

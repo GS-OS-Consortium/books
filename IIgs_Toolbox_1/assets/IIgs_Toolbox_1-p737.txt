@@ -1,0 +1,35 @@
+lmageWriter style subrecord values
+wDev         Bit 6    0 = no gap, 1 = gap
+             Bit 5    0 = black and white, 1 = color
+             Bit 4    reserved
+             Bit 3    0 = 50% reduction, 1 = full size
+             Bit 2    0 = condensed, 1 = normal
+             Bit 1    0 = landscape, 1 = portrait
+             Bit 0    0 = normal quality, 1 = best quality
+feed         feedManual = 0, feedAuto = 1
+paperType    UsLetter = 0
+             UsLegal = 1
+             A4Letter = 2
+             IntlFanFold = 3
+crWidth      960 for all pa per types
+
+
+LaserWriter style subrecord values
+wDev         Bit 3    0 = substitute fonts, 1 = don't substitute fonts
+             Bit 2    0 = smoothing; 1 = no smoothing
+             Bit 1    0 = portrait, 1 = landscape
+             Bit 0    Reserved
+feed         feedManual = 0, feedAuto = 1
+paperType    UsLetter = 0
+             UsLegal = 1
+             A4Letter = 2
+             B5Letter = 3
+vSizing      Normal= 0
+             Intermediate = 1
+             Condensed = 2
+
+
+
+
+                                                                         Print records   15- 13
+

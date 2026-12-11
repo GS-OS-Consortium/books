@@ -1,0 +1,39 @@
+$2AOF              DrawMenuBar
+                   Draws the current menu bar, along with any menu titles on the bar.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void DrawMen uBa r ()
+
+
+
+
+$300F              EnableMltem
+                   Sets a specified item to display normally and allows it to be selected.
+
+Parameters
+
+Stack before call
+    previous contents
+        itemNum               Word-Number of item to be enabled
+                            (-SP
+
+
+Stack after call
+
+    previous contents
+ --------(-SP
+                           I
+Errors             None
+
+C                   extern pascal void EnableMitem (itemNum )
+
+                    Word       itemNum ;
+
+
+
+
+13-40     Menu Manager routines
+

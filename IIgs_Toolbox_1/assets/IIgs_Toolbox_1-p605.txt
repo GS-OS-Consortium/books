@@ -1,0 +1,46 @@
+$2EOF              Dispose Menu
+                   Disposes of the memory allocated for a specified menu. The menu list will no longer
+                   be usable. For more information about how memory is disposed of, see Chapter 12,
+                   "Memory Manager."
+
+Parameters
+
+Stack before call
+    previous contents
+      menuHandle                Long-HANDLE to menu list to be discarded
+
+                             f-SP
+
+Stack after call
+
+ previous contents
+--------f-SP
+                            I
+Errors             None
+
+C                  extern pascal void DisposeMenu (me nuHandle )
+
+                   CtlRecHndl       menuHandle ;
+
+
+
+
+Assembly-language example
+To delete a menu from the menu list and free its memory, you can enter something
+like this:
+         pha                                        Space for returne d handle
+         pha
+         pea            Men u ID                    ID of menu to delete
+          GetMHandle                                Get the handle of the menu
+                                                    Leave menu handle on stack
+
+         pea              Menu ID                   ID of menu to delete fr om list
+          DeleteMenu                                Delete menu fro m list
+                                                    Handle still on stack
+         _DisposeMenu                               Deallocate menu re c o rd
+
+
+
+
+                                                                   Menu Manager routines         13-39
+

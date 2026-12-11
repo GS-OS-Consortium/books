@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 735
+folio: "15-11"
+---
+
+### Printer information subrecord
+
+The **printer information subrecord** (the print record field *prInfo*) gives you the information needed for page composition. The structure of the printer information subrecord is shown in Figure 15-8.
+
+:::{record} Printer Information subrecord
+:label: fig-15-8
+- ["$0", word, iDev, "Printer type; 1 = ImageWriter, 3 = LaserWriter"]
+- ["2", word, iVRes, "Vertical resolution of printer"]
+- ["4", word, iHRes, "Horizontal resolution of printer"]
+- ["6", four words, rPage, "RECT defining page rectangle"]
+:::
+
+The *iDev* field identifies which type of printer the user selected in the Choose Printer dialog.
+
+The *rPage* field is the page rectangle, representing the boundaries of the printable page. The GrafPort's boundsRect, portRect, and clipRgn are set to this rectangle. Its top-left corner always has coordinates (0,0); the coordinates of the bottom-right corner give the maximum page height and width attainable on the given printer, in pixels. Typically these are slightly less than the physical dimensions of the paper, because of the printer's mechanical limitations. The value of *rPage* is set as a result of the style dialog.
+
+The *rPage* rectangle is inside the paper rectangle, specified by the print record *rPaper* field. The *rPaper* field gives the physical paper size, defined in the same coordinate system as *rPage*. Thus, the top-left coordinates of the paper rectangle are typically negative, and the bottom-right coordinates are greater than those of the page rectangle.
+
+The *iVRes* and *iHRes* fields contain the printer's vertical and horizontal resolution in pixels per inch. Thus, if you divide the width of *rPage* by *iHRes*, you get the width of the page rectangle in inches.

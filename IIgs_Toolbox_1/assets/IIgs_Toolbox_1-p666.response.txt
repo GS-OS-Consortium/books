@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 666
+folio: "14-12"
+---
+
+:::{table} Battery RAM parameter reference numbers
+| Number | Parameter | Number | Parameter
+| --- | --- | --- | ---
+| $00 | Port 1 Printer/modem | $20 | System speed
+| $01 | Port 1 Line length | $21 | Slot 1 Internal/external
+| $02 | Port 1 Delete line feed after carriage return | $22 | Slot 2 Internal/external
+| $03 | Port 1 Add line feed after carriage return | $23 | Slot 3 Internal/external
+| $04 | Port 1 Echo | $24 | Slot 4 Internal/external
+| $05 | Port 1 Buffer | $25 | Slot 5 Internal/external
+| $06 | Port 1 Baud | $26 | Slot 6 Internal/external
+| $07 | Port 1 Data/stop Bits | $27 | Slot 7 Internal/external
+| $08 | Port 1 Parity | $28 | Startup slot
+| $09 | Port 1 DCD handshake | $29 | Text display language
+| $0A | Port 1 DSR handshake | $2A | Keyboard language
+| $0B | Port 1 XON/XOFF handshake | $2B | Keyboard buffering
+| $0C | Port 2 Printer/modem | $2C | Keyboard repeat speed
+| $0D | Port 2 Line length | $2D | Keyboard repeat delay
+| $0E | Port 2 Delete line feed after carriage return | $2E | Double click time
+| $0F | Port 2 Add line feed after carriage return | $2F | Flash Rate
+| $10 | Port 2 Echo | $30 | Shift caps/lowercase
+| $11 | Port 2 Buffer | $31 | Fast space/delete keys
+| $12 | Port 2 Baud | $32 | Dual speed
+| $13 | Port 2 Data/stop Bits | $33 | High mouse resolution
+| $14 | Port 2 Parity | $34 | Month/day/year format
+| $15 | Port 2 DCD handshake | $35 | 24/am-pm format
+| $16 | Port 2 DSR handshake | $36 | Minimum Ram for RAM disk
+| $17 | Port 2 XON/XOFF handshake | $37 | Maximum Ram for RAM disk
+| $18 | Display color/monochrome | $38–40 | Number of languages
+| $19 | Display 40/80 column | $41–51 | Number of layouts
+| $1A | Display text color | $52–7F | Reserved
+| $1B | Display background color | $80 | AppleTalk node number
+| $1C | Display border color | $81–A1 | Operating system variables
+| $1D | 50/60 Hz | $A2–FB | Reserved
+| $1E | User volume | $FC–FF | Checksum
+| $1F | Bell volume | |
+:::

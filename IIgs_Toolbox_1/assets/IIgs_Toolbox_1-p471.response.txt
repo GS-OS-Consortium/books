@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 471
+folio: "10-27"
+---
+
+::::{routine} $1614 LEInsert
+Takes specified text and inserts it just before the selection range in the specified text and redraws the text as necessary. The routine doesn't affect either the selection range or the scrap.
+
+:::{important}
+The text pointed to by *textPtr* must not contain a Pascal-type length byte; the length of the text is passed as the *textLength* parameter.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textPtr, "POINTER to text to be inserted"]
+- [word, textLength, "INTEGER; number of characters to be inserted"]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+| Memory Manager errors | Returned unchanged
+| QuickDraw II errors | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LEInsert(textPtr,textLength,leRecHandle);
+
+Pointer         textPtr;
+
+Word            textLength;
+LERecHndl       leRecHandle;
+:::
+::::

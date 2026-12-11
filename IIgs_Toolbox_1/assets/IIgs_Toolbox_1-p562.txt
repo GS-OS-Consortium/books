@@ -1,0 +1,39 @@
+$2402              SetPurge
+                   Sets the purge level of a specified block. The purge level is a 2-bit number in the
+                   attributes word specifying the purging priority of the block. The values are
+                   3      Most purgeable; used only by the System Loader
+                   2      Next most purgeable
+                   1      Least purgeable
+                   0      Not purgeable
+                   Your application should use only levels O to 2; level 3 is reserved for the System
+                   Loader.
+
+Parameters
+
+Stack before call
+    previous contents
+     newPurgeLevel                 Word-New purge level of block (bits 1-0 only; set others to 0)
+
+         theHandle                 Long-HANDLE of block whose purge level is to be set
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - -- f- SP
+                              I
+Errors             $0206          handl e Err           Invalid handle
+
+C                  e xtern pascal void SetPurge (newPurgeLevel , theHandle )
+
+                   Word           newPurgeLevel ;
+
+                     Handle         theHandle ;
+
+
+
+
+12-44       Memory Manager routines
+

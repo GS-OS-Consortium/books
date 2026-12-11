@@ -1,0 +1,33 @@
+$2503                GetTick
+                     Returns the current value of the tick counter. The value will be incremented only if the
+                     Heartbeat Interrupt Handler is installed (always true if the Event Manager is active)
+                     and VBL interrupts are enabled.
+                     If you want your application to use the Ge(fick routine without activating the Event
+                     Manager, install at least one Heartbeat Task, which will then automatically install the
+                     Heartbeat Interrupt Handler.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+                              f- SP
+
+
+Stack after call
+
+    previous contents
+         ttckCounter             Long-Current value of the tick counter
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Longword GetTick ()
+
+
+
+
+14-22       Miscellaneous Tool Set routines
+

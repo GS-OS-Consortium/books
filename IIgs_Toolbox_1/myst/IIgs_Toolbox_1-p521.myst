@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 521
+folio: "12-3"
+---
+
+:::{table} Memory Manager routines and their functions (continued)
+| Routine | Description
+| --- | ---
+| **Locking and purge-level routines** |
+| {call}`HLock` | Locks a specified block
+| {call}`HLockAll` | Locks all of the blocks belonging to a specified user ID
+| {call}`HUnlock` | Unlocks a specified block
+| {call}`HUnlockAll` | Unlocks all of the blocks belonging to a specified user ID
+| {call}`SetPurge` | Sets the purge level of a specified block
+| {call}`SetPurgeAll` | Sets the purge level of all blocks belonging to a specified user ID
+| **Other routines** |
+| {call}`BlockMove` | Copies a specified number of bytes from a source to a destination
+| {call}`PtrToHand` | Copies a specified number of bytes from a source to a destination, with the source specified by a pointer and the destination specified by a handle
+| {call}`HandToPtr` | Copies a specified number of bytes from a source to a destination, with the source specified by a handle and the destination specified by a pointer
+| {call}`HandToHand` | Copies a specified number of bytes from a source to a destination, with the source specified by a handle and the destination specified by a handle
+:::
+
+## Apple {iigs}`IIGS` memory map
+
+The memory in the {iigs}`Apple IIGS` is divided into three categories, as follows:
+
+- **Nonspecial or normal memory:** memory that has no special restrictions on it. This memory includes banks $2–$DF and parts of banks $E0$ and $E1$.
+- **Special memory:** memory that has restrictions on its use because it is memory that appears in the Apple IIe. Special memory may not be used by desk accessories, tool sets, and other routines that might be called while running old applications. This memory includes banks $0–$1 and parts of banks $E0$ and $E1$.
+- **Reserved memory:** memory not managed by the Memory Manager. This includes the language cards, addresses $0000–$0800 in banks $0$ and $1$, and addresses $0000–$2000 in banks $E0$ and $E1$. This memory is marked as *busy* in the Memory Manager at startup time.
+
+Figure 12-1 shows which parts of memory can be allocated through requests to the Memory Manager.
+
+:::{note} At the time of publication, the {iigs}`Apple IIGS` can address up to 8 megabytes, which means that normal memory contains only banks $2–$7F and parts of banks $E0$ and $E1$. In the future, this may expand; that expansion will be transparent to your application if you follow the rules for using the Memory Manager.
+:::

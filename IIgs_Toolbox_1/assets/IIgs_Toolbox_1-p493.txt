@@ -1,0 +1,33 @@
+                                     Chapter 11
+
+                                     List Manager
+
+
+
+
+The List Manager allows your application to display lists of similar data from which
+the user can choose. Generally, the list is a list of strings, such as names of files,
+fonts, or pictures. However, a list may also be a list of icons, pictures, colors,
+patterns, or any graphic display. A list appears vertically, with a vertical scroll bar to
+the right of it.
+The List Manager does not use a direct page, so it needs 768 bytes of stack space.
+•!• Note: At the time of publication, the system did not allow a list control to be
+    part of a dialog window.
+The List Manager is basically a custom control definition procedure. The List
+Manager routines help your application interface with the control.
+
+
+
+
+A preview of the List Manager routines
+To introduce you to the capabilities of the List Manager, all List Manager routines are
+grouped by function and briefly described in Table 11-1. These routines are
+described in detail later in this chapter, where they are separated into housekeeping
+routines (discussed in routine number order) and the rest of the List Manager
+routines (discussed in alphabetical order).
+
+
+
+
+                                                                                             11 - 1
+

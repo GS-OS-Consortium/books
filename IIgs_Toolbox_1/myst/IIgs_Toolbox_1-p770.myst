@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 770
+folio: "15-46"
+---
+
+::::{routine} $0A13 PrValidate
+Checks the contents of the specified print record for compatibility with the current version number of the Print Manager and the currently installed printer. If the record is valid, the routine returns FALSE (no change). If the record is invalid, the record is adjusted to the default values for the current printer, and the routine returns TRUE.
+
+:::{important}
+Never call {call}`PrValidate` (or {call}`PrStlDialog` or {call}`PrJobDialog`, which call it) between {call}`PrOpenPage` and {call}`PrClosePage` calls.
+:::
+
+If the current print record is set for an ImageWriter while a LaserWriter is selected or vice versa, {call}`PrValidate` calls {call}`PrDefault` to set the print record for the appropriate printer.
+
+{call}`PrValidate` also makes sure all the information in the print record is internally self-consistent and updates the print record as necessary. These changes do not affect the routine's Boolean result.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, printRecordHandle, "HANDLE to print record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, recAdjustFlag, "BOOLEAN; TRUE if record adjusted, FALSE if no change"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Boolean PrValidate(printRecordHandle)
+
+PrRecHndl       printRecordHandle;
+:::
+::::

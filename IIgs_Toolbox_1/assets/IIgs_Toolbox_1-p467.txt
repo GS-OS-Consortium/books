@@ -1,0 +1,44 @@
+$1914              LEFromScrap
+                   Copies the desk scrap to the LineEdit scrap. If the number of characters in the desk
+                   scrap is greater than 256, an error is returned, and the scrap is not copied.
+
+
+                   Important
+                   Th e Scrap Manager must have a lready been loaded and started up.
+
+
+Parameters         The stack is not affected by this call. There are no input or output
+                    parameters.
+
+Errors             $1 404      leScrapErr             Desk scrap too big to copy
+                   Scrap Manager errors               GetScrapHandle and GetScrapSize called; any errors
+                                                      returned unchanged
+
+C                  e x tern pascal void LEFromScrap ()
+
+
+
+
+$1Cl4              LEGetScraplen
+                   Returns the length of the LineEdit scrap in bytes.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                Word-Space for result
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+       scrap Length             Word-Length of LineEdit scrap in bytes
+                             ~SP
+
+Errors              None
+
+C                   e xtern pascal Word LEG e tScrapLen ()
+
+                                                                        LlneEdit Tool Set routines   10-23
+

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 477
+folio: "10-33"
+---
+
+::::{routine} $1B14 LEScrapHandle
+Returns a handle to the LineEdit scrap.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, scrapHandle, "HANDLE to LineEdit scrap"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Handle LEScrapHandle ()
+:::
+::::

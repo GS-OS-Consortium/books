@@ -1,0 +1,33 @@
+---
+title: "The mGetItemID operation"
+pdf_page: 594
+folio: "13-28"
+---
+
+### The mGetItemID operation
+
+The `menuParam` parameter equals the item's number, and the definition procedure is asked to return the item ID number. The item number is the value returned by the mChoose operation with the high-order bit masked off.
+
+Stack upon entry
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuMessage, "mGetItemID"]
+- [long, theMenuHandle, "HANDLE to menu"]
+- [long, rectPtr, "Undefined"]
+- [word, xHitPt, "Undefined"]
+- [word, yHitPt, "Undefined"]
+- [word, menuParam, "Item number"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+Stack before RTL
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuResult, "Item ID number"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::

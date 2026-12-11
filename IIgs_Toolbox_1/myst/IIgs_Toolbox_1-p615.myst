@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 615
+folio: "13-49"
+---
+
+::::{routine} $250F GetMItem
+Returns a pointer to the name of an item.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, itemNum, "Number of item whose name pointer will be returned"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, itemNamePtr, "POINTER to the name of the item"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetMItem ( itemNum )
+
+Word      itemNum ;
+:::
+::::

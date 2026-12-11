@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 663
+folio: "14-9"
+---
+
+::::{routine} $0903 WriteBRam
+Writes 252 bytes of data from a specified memory location, plus 4 checksum bytes, to the Battery RAM.
+
+:::{important}
+The WriteBRam routine affects the default system configuration, which will be used the next time the system is booted. The routine does not change the current system configuration.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, bufferPtr, "POINTER to the 252 bytes to be written to Battery RAM"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void WriteBRam(bufferPtr)
+
+Pointer     bufferPtr;
+:::
+::::

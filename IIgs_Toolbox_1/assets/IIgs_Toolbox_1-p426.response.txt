@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 426
+folio: "9-24"
+---
+
+::::{routine} $140B FracSqrt
+Takes a Frac input and returns a rounded Frac square root. The input is considered unsigned with the leading bit significant; that is, the input range is from 0 to almost 4.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, fracValue, "Original FRAC value"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fracResult, "Rounded FRAC square root"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Frac FracSqrt(fracValue)
+
+    Frac    fracValue;
+:::
+::::

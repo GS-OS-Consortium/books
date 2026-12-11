@@ -1,0 +1,56 @@
+Warning
+If you 're using right- or center-Justification, make sure that the text does not
+extend past the left edge of the Graf Port; that Is, the X va lue of the leftmost
+c haracter must never be negative.
+
+The bottom of the destination rectangle does not affect how the text is drawn; that is,
+LineEdit uses only the top of the destination rectangle.
+•:• Note: If you draw a box around the text, the box should be outside the view
+    rectangle. This prevents LineEdit from erasing the right side of the box when it
+    redraws the text.
+
+
+The lelineHite and leBaseHite fields
+The leBaseHtte field controls where the text is drawn relative to the top of the
+DestRect. The value of leBaseHite specifies the distance between the top of the
+DestRect and the base line Qeading + ascent). The leLineHite field controls where
+the caret or highlighting of the selection range is drawn relative to the text. The value
+of leLineHtte specifies the height of the line Qeading + ascent + descent). See
+Figure 10-4.
+
+Top of DestRect -
+                    . J. ...k . . ... . .
+                    ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· · }       .
+                                                                          Lead,ng
+
+
+       Base li n e _ m
+                    ..~
+                             1
+                            ....... ....... ...... .......
+                                                                          Ascent
+
+                                                                          Descent
+
+Figure 10-4
+Line height a nd base line
+
+
+The leSelStart and leSelEnd fields
+The edit record includes fields that specify the beginning and end of the selection
+range. The selection range is the series of characters where the next editing
+operation will occur. For example, the procedures that cut or copy from the text of
+an edit record do so to the selection range.
+The selection range, which is inversely highlighted when the window and edit record
+are active, extends from the beginning character position to the end character
+position. A character position is an index into the text, with position 0
+corresponding to the first character. Figure 10-5 shows a selection range between
+positions 3 and 8, consisting of five characters (the character at position 8 isn't
+included). The end position of a selection range may be one greater than the
+position of the last character of the text, so that the selection range can include the
+last character.
+
+
+
+                                                                                    Edit records   10-7
+

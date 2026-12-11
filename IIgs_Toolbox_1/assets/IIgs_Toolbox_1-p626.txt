@@ -1,0 +1,45 @@
+Menu help
+Using the standard desktop interface, a menu item is dimmed to indicate that the user
+can't choose the item. This presents a problem: The user wouldn't be able to select
+the item to determine how to make the menu item active. The MenuGlobal routine
+provides a menu help feature that enables an application to provide that information
+to the user. The values used to turn menu help on and off are shown in Table 13-6.
+
+Table 13-6
+Menu global mask values
+
+Value     Description
+
+$0000     Flag does not change
+          (used to retrieve
+          current state of flag)
+$0001     Turn menu help on
+$FFFE     Turn menu help off
+
+When your application passes $0001 to the MenuGlobal routine, it indicates to the
+Menu Manager that the application can use the menu help feature. The Menu
+Manager will then
+• Highlight a dimmed item when the user moves the cursor over the item
+• Allow the MenuSelect routine to return the ID number of the selected, dimmed
+  item in the high-order word of task.Data in the task record passed to that routine
+If you're using the Window Manager routine TaskMaster, you will need to set the
+tmlnactive bit (bit 14) in the taskMask field of the task record. TaskMaster will then
+return winactMenu ($001C) when the user chooses a dimmed menu item. The
+dimmed item's ID number can then be returned in the high-order word of task.Data.
+The value returned in menuGlobalFlag indicate the state of the flag after any changes
+have been made. The values at the time of publication are shown in Table 13-7.
+
+
+Table 13-7
+Menu global flag values
+
+Value      Description
+
+$0000     Menu help off
+$0001     Menu help on
+
+
+
+
+13-60      Menu Manager routines
+

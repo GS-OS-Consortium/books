@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 690
+folio: "14-36"
+---
+
+::::{routine} $1903 SetMouse
+Sets the mouse mode.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, mouseMode, "Mouse mode, low-order byte only (see Table 14-7)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMouse (mouseMode)
+
+    Word    mouseMode;
+:::
+::::
+
+:::{table} Mouse mode values
+| Name | Value | Description
+| mouseOff | $0000 | Turn mouse off
+| transparent | $0001 | Set transparent mode
+| moveintrpt | $0003 | Set movement interrupt mode
+| bttnintrpt | $0005 | Set button interrupt mode
+| bttnOrMove | $0007 | Set button or movement interrupt mode
+| mouseOffVI | $0008 | Turn mouse off, VBL IRQ active (VBL IRQ supports emulation-mode interrupts via $3F2)
+| transparentVI | $0009 | Set transparent mode, VBL IRQ active
+| moveintrptVI | $000B | Set movement interrupt mode, VBL IRQ active
+| bttnintrptVI | $000D | Set button interrupt mode, VBL IRQ active
+| bttnOrMoveVI | $000F | Set button or movement interrupt mode, VBL IRQ active
+:::

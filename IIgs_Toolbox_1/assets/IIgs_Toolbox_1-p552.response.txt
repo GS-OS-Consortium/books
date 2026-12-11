@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 552
+folio: "12-34"
+---
+
+::::{routine} $1C02 MaxBlock
+Returns the size of the largest free block in memory, not counting memory that can be freed by purging or compacting.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longSpace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, blockSize, "Size in bytes of largest free block in memory"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord MaxBlock ()
+:::
+::::

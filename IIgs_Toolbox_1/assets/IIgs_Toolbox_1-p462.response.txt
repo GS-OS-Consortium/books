@@ -1,0 +1,38 @@
+---
+title: LECopy
+pdf_page: 462
+folio: "10-18"
+---
+
+::::{routine} $1314 LECopy
+Copies the selection range from the specified text into the LineEdit scrap. Anything previously in the scrap is deleted. The selection range is not deleted. If the selection range is an insertion point, the scrap is emptied.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | Returned unchanged
+--- | ---
+QuickDraw II errors | Returned unchanged
+:::
+
+:::{c}
+```c
+extern pascal void LECopy (leRecHandle);
+
+LERecHndl	leRecHandle;
+```
+:::
+::::

@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 636
+folio: "13-70"
+---
+
+### Bar colors
+
+Figure 13-11 illustrates the menu bar color table.
+
+:::{record} Menu bar color table for SetBarColors
+:label: fig-menu-bar-color-table
+- ["$1", word, newBarColor, "Color of bar when not selected<br>Bits 15-8 =0 Bits 7-4 = Background color<br>Bits 3-0 = Text color"]
+- ["3", word, newInvertColor, "Color of bar when selected<br>Bits 15-8 = 0 Bits 7-4 = Background color<br>Bits 3-0 = 0"]
+- ["5", word, newOutColor, "Color of outline, including underlines and dividing lines<br>Bits 15-8 =0 Bits 7-4 = Color<br>Bits 3-0 = 0"]
+:::

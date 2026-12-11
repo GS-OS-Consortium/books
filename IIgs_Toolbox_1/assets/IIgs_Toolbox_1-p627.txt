@@ -1,0 +1,46 @@
+$090F              MenuKey
+                   Maps a character to the associated menu and item for that character. When your
+                   application receives a key-down event while the user is holding down the Apple
+                   key-or while the user is holding down the Apple key and another key, if the
+                   command being invoked can be repeated-the application should call MenuKey with
+                   the character that was typed. MenuKey highlights the appropriate menu title if the key
+                   matches and then returns the selection. The specified menu bar becomes the current
+                   menu bar.
+                   If the user makes a selection, the low-order word of the when element in the event
+                   record contains ID number of the item selected, and the high-order word contains
+                   the menu's ID number. The selected menu's title will remain highlighted. Use the
+                   HiliteMenu routine to redraw the title normally. If the user doesn't make a selection,
+                   the low-order word of the when element in the event record will be 0.
+                   There should generally be no more than one item in the menu list with the same
+                   keyboard equivalent; if there is, MenuKey returns the first one that it encounters.
+
+Parameters
+
+Stack before call
+    previous contents
+         taskRecPtr             Long-POINTER to task record containing character to check
+
+
+         barHandle              Long-HANDLE to menu bar, or O for system menu bar
+
+                            f-SP
+
+Stack after call
+
+ previous contents
+--------f-SP
+                           I
+Errors             None
+
+C                  ext ern p as c al voi d MenuKe y( t as kRecPtr , barHa nd le )
+
+                   WmTaskRecPtr          taskRecPtr ;
+
+                   CtlRecHndl         bar Handle ;
+
+                                                                                              (continued)
+
+
+
+                                                                          Menu Manager routines     13-61
+

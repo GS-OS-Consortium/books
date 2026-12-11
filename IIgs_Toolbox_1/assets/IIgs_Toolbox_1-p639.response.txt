@@ -1,0 +1,37 @@
+---
+title: SetMenuID
+pdf_page: 639
+folio: "13-73"
+---
+
+::::{routine} $370F SetMenuID
+Specifies a new menu number.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newMenuNum, "New menu number for the menu"]
+- [word, curMenuNum, "Current menu number whose ID will be changed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMenuID (newMenuNum, curMenuNum);
+
+Word       newMenuNum;
+
+Word       curMenuNum;
+:::
+::::

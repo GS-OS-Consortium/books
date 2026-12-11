@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 757
+folio: "15-33"
+---
+
+::::{routine} $2313 PrDriverVer
+Returns the version number of the currently installed printer driver.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the printer driver"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word PrDriverVer()
+:::
+::::

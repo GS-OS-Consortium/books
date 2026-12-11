@@ -1,0 +1,33 @@
+$150B                FracCos
+                     Takes a Fixed input (radians) and returns its Frac cosine.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+           angle                 Long-Angle in radians, as a FIXED value
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+ -- JracCostneResult --          Long-FRAC cosine result
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal Frac FracCos (angle )
+
+                     Fixed       angle;
+
+
+
+
+9-20        Integer Math Tool Set routines
+

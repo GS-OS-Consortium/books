@@ -1,0 +1,32 @@
+$140B                 FracSqrt
+                     Takes a Frac input and returns a rounded Frac square root. The input is considered
+                     unsigned with the leading bit significant; that is, the input range is from O to almost 4.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         longspace               Long-Space for result
+
+         JracValue               Long-Original FRAC value
+
+                              ~SP
+
+
+Stack after call
+    prevtous contents
+         fracResult              Long-Rounded FRAC square root
+
+                              ~SP
+
+Errors                None
+
+C                     extern pascal Frac FracSqrt(fracValue)
+
+                      Frac      fr acValue;
+
+
+
+
+9-24         Integer Math Tool Set routines
+

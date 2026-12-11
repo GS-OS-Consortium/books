@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 721
+folio: "14-67"
+---
+
+:::{table} Miscellaneous Tool Set constants (continued)
+| Name | Value | Description
+|---|---|---
+| **Interrupt reference numbers** | |
+| kybdEnable | $0000 | Enable keyboard interrupts
+| kybdDisable | $0001 | Disable keyboard interrupts
+| vblEnable | $0002 | Enable vertical blanking interrupts
+| vblDisable | $0003 | Disable vertical blanking interrupts
+| qSecEnable | $0004 | Enable quarter-second interrupts
+| qSecDisable | $0005 | Disable quarter-second interrupts
+| oSecEnable | $0006 | Enable 1-second interrupts
+| oSecDisable | $0007 | Disable 1-second interrupts
+| adbEnable | $000A | Enable ADB data interrupts
+| adbDisable | $000B | Disable ADB data interrupts
+| scLnEnable | $000C | Enable scan-line interrupts
+| scLnDisable | $000D | Disable scan-line interrupts
+| exVCGEnable | $000E | Enable external VGC interrupts
+| exVCGDisable | $000F | Disable external VGC interrupts
+| **Mouse mode reference numbers** | |
+| mouseOff | $0000 | Turn mouse off
+| transparent | $0001 | Set transparent mode
+| moveIntrpt | $0003 | Set movement interrupt mode
+| bttnIntrpt | $0005 | Set button interrupt mode
+| bttnOrMove | $0007 | Set button or movement interrupt mode
+| mouseOffVI | $0008 | Turn mouse off, VBL IRQ active (VBL IRQ supports emulation-mode interrupts via \$3F2)
+| transparentVI | $0009 | Set transparent mode, VBL IRQ active
+| moveIntrptVI | $000B | Set movement interrupt mode, VBL IRQ active
+| bttnIntrptVI | $000D | Set button interrupt mode, VBL IRQ active
+| bttnOrMoveVI | $000F | Set button or movement interrupt mode, VBL IRQ active
+| **Vector reference numbers** | |
+| toolLoc1 | $0000 | Tool Locator #1
+| toolLoc2 | $0001 | Tool Locator #2
+| usrTLoc1 | $0002 | User's tool locator #1
+| usrTLoc2 | $0003 | User's tool locator #2
+| intrptMgr | $0004 | Interrupt Manager
+| copMgr | $0005 | COP Manager
+| abortMgr | $0006 | Abort Manager
+| sysFailMgr | $0007 | System Failure Manager
+| aTalkIntHnd | $0008 | AppleTalk interrupt handler
+| sccIntHnd | $0009 | Serial Communications Controller interrupt handler
+:::
+
+(continued)

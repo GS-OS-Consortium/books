@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 714
+folio: "14-60"
+---
+
+::::{routine} $2203 StatusID
+Indicates whether a specified user ID is active.
+
+The call must specify the *type* and *mainID* of the desired user ID. The fields are illustrated in Figure 14-3 (see the section "GetNewID" in this chapter). If the user ID is active, no error will be returned.
+
+:::{important}
+The *auxID* is ignored during this call.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, idTag, "The type and mainID fields of the desired user ID"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$030B | idTagNtAvlErr | No ID tag available
+:::
+
+:::{c}
+extern pascal void StatusID(idTag)
+
+Word idTag;
+:::
+::::

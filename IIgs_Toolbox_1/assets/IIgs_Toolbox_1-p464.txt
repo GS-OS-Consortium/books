@@ -1,0 +1,31 @@
+$1014              LE Deactivate
+                   Unhighlights the selection range in the specified text. If the selection range is an
+                   insertion point, the routine removes the caret.
+                   Your application will usually call LEDeactivate when an activate event (for a window
+                   becoming inactive) is reported for a window associated with an edit record.
+
+Parameters
+
+Stack before call
+    prevtous contents
+        leRecHandle            Long-HANDLE to edit record
+
+                            f-SP
+
+Stack after call
+
+ prevtous contents
+--------f-SP
+                           I
+Errors             Memory Manager errors             Returned unchanged
+                   QuickDraw II errors               Returned unchanged
+
+C                  extern pascal void LEDeactivate(leRecHandle)
+
+                   LERecHndl        leRecHandle;
+
+
+
+
+10-20       LlneEdlt Tool Set routines
+

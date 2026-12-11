@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 410
+folio: "9-8"
+---
+
+::::{routine} $020B Dec2Int
+Takes an Integer Math string representing a decimal value and returns a signed or unsigned Integer. The string must consist of digits and blanks. If the string does not fill up the space, pad the string at the left with blanks or zeros. The ASCII characters in the string may have the high-order bit either set or clear.
+
+If the *signedFlag* is a nonzero value, the string may contain an ASCII plus or minus sign directly in front of the most significant digit.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, strPtr, "POINTER to Integer Math string"]
+- [word, strLength, "Length of Integer Math string"]
+- [word, signedFlag, "0 if *intResult* is unsigned, nonzero if *intResult* is signed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, intResult, "INTEGER equivalent of the Integer Math string"]
+- sp
+:::
+:::
+
+:::{errors}
+$0B02 | imIllegalChar | Illegal character in string
+$0B03 | imOverflow | Signed value is greater than 32,767 or less than -32,768, or unsigned value is greater than 65,535
+:::
+
+:::{c}
+extern pascal Integer Dec2Int (strPtr, strLength, signedFlag)
+
+Pointer strPtr;
+
+Word strLength;
+
+Boolean signedFlag;
+:::
+::::

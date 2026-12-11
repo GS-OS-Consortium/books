@@ -1,0 +1,36 @@
+$OA0B              SDivide
+                   Divides two Integers and produces a signed Integer quotient and a signed Integer
+                   remainder. The sign of the remainder will always be the same as the sign of the
+                   dividend .
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                Word-Space for result
+       wordspace                Word-Space for result
+         dividend               Word-I NTEGER dividend
+          divisor               Word-INTEGER divisor
+                              f-- SP
+
+
+Stack after call
+
+    previous contents
+        remainder               Word-I NTEGER remainder
+         quotient               Word-INTEGER quotient
+                              f-- SP
+
+Errors             $0B01       imBad i nptParam      Bad input parameter
+
+C                  e x tern pascal IntDivRe c SDivide( dividend , divi s or )
+
+                    Integer       dividend ;
+
+                    Integer       divisor ;
+
+
+
+
+9-38       Integer Math Tool Set routines
+

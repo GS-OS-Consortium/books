@@ -1,0 +1,25 @@
+Item flag values
+Table 13-9 shows the values for the item flags .
+
+Table 13-9
+Item flag values
+Name                       Value       Description
+
+
+underMitem                 $0040       Underline item
+noUnderMitem               $FFBF       Don't underline item
+xorMitemHilite             $0020       Use XOR highlighting
+colorMitemHilite           $FFDF       Use redraw highlighting
+enable Item                $FF7F       Enable menu item
+disable Item               $0080       Disable menu item
+
+
+Important
+Fonts that have a descent value of less than 2, such as Shaston 8 (the system
+font at the time of publication), wlll not be underlined.
+
+
+
+
+13-78       Menu Manager routines
+

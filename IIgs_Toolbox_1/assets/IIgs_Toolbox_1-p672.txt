@@ -1,0 +1,58 @@
+C              extern pascal FWRec FWEntry(aRegValue , xRegValue , yRegValue , eModeEntryPt)
+
+               Word      aRegValue ;
+
+               Word      xRegValue ;
+
+               Word      yRegValue ;
+
+               Word      eModeEntryPt ;
+
+
+
+
+Assembly-language example
+        lda           #$0000
+
+        pha                            Space for result
+
+        pha                            Space for result
+
+        pha                            Space for result
+
+        pha                            Space for result
+
+        pea           A Val            Low byte   A register on FW entry
+
+        pea           X Val            Low byte   X register on FW entry
+
+                      Y Val            Low byte   y register on FW entry
+        pea
+
+        pea           FW Addr          Apple II monitor ROM entry point to be cal led
+
+          FWENTRY
+
+         pla                           Save returned Y Reg
+
+         sta          Y Result
+
+         pla                           Save returned X Reg
+
+         sta          X Result
+
+         pla                           Save returned A Reg
+
+         sta          A Result
+
+         pla                           Save returned P Reg
+
+         sta          P Result
+
+         bes          error            To error routine if tool returned an error
+
+
+
+
+14-18   Miscellaneous Tool Set routines
+

@@ -1,0 +1,46 @@
+Backslash characters are also included in the preceding example. A backslash
+character denotes the end of a title's text and the beginning of special characters.
+The N immediately following the backslash in the example precedes an ID number,
+which is a decimal, unsigned ASCII number. Every menu and title item, even
+dividing lines, must have an ID number. The ID number for each menu title must be
+different from the ID number for every other menu title on the menu bar, and the ID
+number of each item must be different from the ID number for every other item.
+Items that are dividing lines, and thus always disabled, can have the same ID
+number.
+The special characters are shown in Table 13-3.
+Table 13-3
+Menu sp ecia l c haracters
+
+Character     Description
+
+\             Denotes beginning of special characters
+•             Followed by the character to be displayed on the screen as a keyboard equivalent (usu ally
+              an uppercase letter) followed by the alternate keyboard character (usu ally the
+              corresponding lowercase letter)
+B             Make the text bold
+C             Followed by a character to be used to mark the item
+D             Dim (disable) the selection
+H             Hexadecimal, non-ASCII ID number follows; low-order byte/high-order byte
+I             Italicize the text
+N             Decimal ASCII ID number follows; any length between 1 and 65535
+u             Underscore the text
+V             Place an underline under the item without using a separate item
+X             Use color replace, and not XOR, highlighting
+
+•!• Note: You cannot include a backslash(\) in a text string. It will always be seen as
+    the beginning of special characters.
+All special characters can be used for items, but the characters •, B, C, I, U, and V
+cannot be used for menu titles.
+An example of a menu and item lines using multiple special characters and different
+title, item, and terminating characters is as follows:
+$$Title l\Nl                   Title character=$, ID= 1; ID can be same as item ID
+--Item-string l\N256*Xx        Item character = dash, ID = 256, key equivalents = X and x
+--Item-string 2\BC~UN257       Item character = dash, bold, checked, underscored; ID = 257
+--Item-string 3\IN258          Item character = dash, text is italicized, ID = 258
+$                              Terminating character; can be same as title character
+
+
+
+
+13- 14      Chapter 13: Menu Manager
+

@@ -1,0 +1,59 @@
+Menu bar records
+The Menu Manager keeps the information required for performing operations on a
+menu bar in a menu bar record, which contains the menu position, color, menu
+lists, item lists, and other flags the Menu Manager needs to manage menus. The
+menu bar record is similar to a control record (see Chapter 4, "Control Manager"),
+with the addition of a menu list at the end. The record is illustrated in Figure 13-5.
+Offset     Field
+    $0 ..----- --,
+
+     l                       Long-HANDLE to next control; NIL for last control
+                ct/Next
+     2
+     3 1-------1
+     4
+     5
+               ct/Owner      Long-POINTER to window to which menu belongs;
+     6                             NIL for system menu bars
+     7 1-------1
+     8
+                cHRect       Four words-RECT defining rectangle enclosing menu bar
+    OF 1 - - - - - - - 1
+    10 1 - - -ct/Flag        Byte-Style of menu bar (see Figure 13-6)
+                -----1
+    11        ct/H/1/te      Byte-number of highlighted titles
+       1--------1
+    12
+            ct/Value         Word-not used
+    13 1 - - - - - - - 1
+    14
+    15        ct/Proc        Long-SOAOOOOOO
+    16
+    17 1 - - - - - - - - 1
+    18
+               ct/Action     Long-not used
+         '
+
+   l B
+   lC,
+         1-- -----i
+                ct/Data      Long-Reserved for ct lP roc use
+   1F:
+         1--------1
+    20
+    21         ct/RefCon     Long-Reserved for application use
+    22
+    23 1 - - - - - - - - 1
+    24
+    25       ct/Color      Long-POINTER to color table (see Figure 13-7)
+    26
+    27
+    28   1-------1
+    29      menuL/st       Long-Array of menu handles for internal use
+   2A
+    2B ' - - - - - - - '
+
+Figure 13-5
+Menu bar record
+                                                                                     Menu bar records   13-17
+

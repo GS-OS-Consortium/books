@@ -1,0 +1,40 @@
+---
+title: SetHeartBeat
+pdf_page: 702
+folio: "14-48"
+---
+
+::::{routine} $1203 SetHeartBeat
+Installs a specified task into the Heartbeat Interrupt Task queue.
+
+You must set *taskPtr* to point to the task header that precedes the task. The task header consists of a long link pointer, a count word, and a signature word of $5AA5.
+
+*SetHeartBeat* maintains *taskPtr*, which is set to NIL ($00000000) if the task is the last task in the queue. When a task is installed, the *taskPtr* of the previous task is set to point at the task header for the task being installed.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, taskPtr, "POINTER to the task header"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0303 | taskInstlErr | Specified task already in Heartbeat queue
+$0304 | noSigTaskErr | No signature detected in task header
+$0305 | queueDmgdErr | Damaged Heartbeat queue detected
+:::
+
+:::{c}
+extern pascal void SetHeartBeat(taskPtr)
+
+    Pointer     taskPtr;
+:::
+::::

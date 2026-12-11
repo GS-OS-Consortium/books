@@ -1,0 +1,45 @@
+$270B                 Long2Dec
+                    Takes a signed or unsigned Longint value and produces an Integer Math string
+                    representing the value in decimal format. The string must consist of digits and
+                    blanks. If the string does not fill up the space, pad the string at the left with blanks or
+                    zeros .
+                    The ASCII characters in the string have the high-order bit clear. If the long Value is
+                    signed and negative, the string will contain an ASCII minus sign to the left of the most
+                    significant digit.
+
+Parameters
+
+Stack before call
+     prevtous contents
+
+--       long Value          --·        Long-LONGINT to be converted
+
+
+-          strPtr            --·        Long-POINTER to space for Integer Math string
+
+          strlength                  Word-Length of Integer Math string
+         stgnedFlag                  Word-BOOLEAN ; TRUE if long Value is signed, FALSE if unsigned
+                                   f-SP
+
+
+Stack after call
+
+     prevtous contents
+- - - - - - - - f- SP
+                                   I
+Errors                $0B04            imStrOverflow       Length of string is too short to represent the value
+
+C                     extern pascal void Long2Dec (longValue , strPtr ,str1e ngth ,s i gnedF1 ag)
+
+                      Long int            longValue;
+
+                      Pointer             strPtr ;
+                      Word             strLength ;
+
+                      Boolean             signedFlag ;
+
+
+
+
+                                                                     Integer Math Tool Set routines          9-31
+

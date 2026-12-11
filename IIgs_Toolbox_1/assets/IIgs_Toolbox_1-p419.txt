@@ -1,0 +1,31 @@
+$130B              FixRound
+                   Takes a Fixed input and returns a rounded Integer result.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace               Word-Space for result
+
+         fixedValue            Long-Original FIXED value
+
+                            ~SP
+
+
+Stack after call
+
+    prevtous contents
+         tntResult           Word-Rounded INTEGER result
+                            ~SP
+
+Errors             None
+
+C                  extern pasc a l   Integer FixRound ( fi xedVa lue )
+
+                   Fixed       fixedV a lue ;
+
+
+
+
+                                                                 Integer Math Tool Set routines   9-17
+

@@ -1,0 +1,55 @@
+Custom comparison routine example
+An example of a custom comparison routine follows.
+     IN : memberA       pointer to member A
+
+         memberB        pointer to member B
+
+
+
+Compare START
+
+
+
+membe rA equ        4
+
+memberBequ          memberA +4
+
+         (Your comparison code would go here. How the routine does the
+
+          comparison is up to you.       For example :)
+
+         if me mberA >= me mberB
+
+                    sec                    Carry set if memberA is greater
+
+                                           than or equal to memberB
+
+         el s e
+
+                    clc                    Carry clear if me mberA is less t h an memberB
+
+
+
+         lda        O,s      Remove input parameters and return
+
+         sta        8, s
+
+         lda        2, s
+
+         sta        10 , s
+
+         pla
+
+         pla
+
+         pla
+
+         pla
+
+         rtl
+
+
+
+
+11 -24      List Manager routines
+

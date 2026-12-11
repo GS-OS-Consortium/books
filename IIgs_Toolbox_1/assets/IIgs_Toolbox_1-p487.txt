@@ -1,0 +1,52 @@
+Errors            Memory Manager errors              Returned unchanged
+
+C                 e xte r n pascal voi d LETe xtBox2 (textPt r, text Lengt h, rectPtr ,j us t)
+
+                  Pointer        te xtPtr ;
+
+                  Wo r d     te xt Le ngth ;
+
+                  Rect *re ctPtr ;
+
+                  Word       j us t ;
+
+
+
+
+Using embedded changes
+You can change the appearance of the displayed text by using embedded changes in
+the text. To specify an embedded change, you insert a delta flag byte ($01) into the
+text, followed by a change flag byte, followed by the appropriate data. The values for
+the change flag byte and the data are given in Table 10-4.
+
+Table 10-4
+LETextBox2 embedded change va lues
+
+Change       Parameter                  Data     Data
+flag value   changed                    size     description
+
+S ($53)      Font style                 Word     Font style or combination of styles, as shown in the
+                                                 following bit flag (1 means that the style is applied):
+
+
+                                                  Iisl 14113112111I10191 a I 7 I 6 I s I 41 31 2 I 11o I
+                                                 R~e,ved"etto O J                     'J I
+                                                                          Shadow= l
+
+                                                                              Outline= l
+                                                                                           J
+                                                                                Underline= l
+                                                                                        Italic= l
+
+                                                                                           Bold= l
+
+                                                •!• Note: QuickDraw II Auxiliary must be loaded and
+                                                    started up for the shadow, outline, and italic styles to
+                                                    be applied.
+                                                                                                    (continued)
+
+
+
+
+                                                                      LlneEdit Tool Set routines           10-43
+

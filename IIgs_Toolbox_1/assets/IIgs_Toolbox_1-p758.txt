@@ -1,0 +1,30 @@
+$1413              PrError
+                   Returns the last printer error code left during the printing loop by Print Manager
+                   routines. In addition to the tool set error codes (see Table 15-7 in the section "Print
+                   Manager Summary" at the end of this chapter), other possible error codes are as
+                   follows:
+                   No error       $00
+                   prAbort        $80
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f-SP
+
+
+Stack after call
+    previous contents
+         lastError            Word-Last printer error code left by Print Manager routine
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word PrError ()
+
+
+
+
+15-34     Print Manager routines
+

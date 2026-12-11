@@ -1,0 +1,35 @@
+C                  e xtern pascal Word Munger (destPtr , destLenPtr , targPtr , targLen ,
+                   replPtr , replLen , padPtr )
+
+                   Handle        destPtr ;
+
+                   Word     *d estLenPtr ;
+
+                   Pointer         targPtr ;
+
+                   Word        ta r gLen ;
+
+                   Po in ter       replPtr ;
+
+                   Wor d       replLen ;
+
+                   Pointer         padPtr ;
+
+
+
+
+Special cases
+If targPtr is NIL, the substring of length targLen is replaced by the rep!Ptr string.
+If targLen is 0, the string pointed to by rep!Ptr is inserted at destPtr.
+If rep!Ptr is NIL, destPtr is updated past the end of the match of the targPtr string.
+If rep!Len is O (and rep!Ptr is not NIL), the targPtr string is deleted rather than
+replaced (since the replacement string is empty).
+There is one case in which Munger performs a replacement, even if it doesn't find all
+of the target string. If the entire destPtr string is at the beginning of the targPtr string,
+then the destPtr string is totally replaced by the rep!Ptr string.
+
+
+
+
+14-46      Miscellaneous Tool Set routines
+

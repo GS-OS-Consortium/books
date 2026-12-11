@@ -1,0 +1,33 @@
+$2314              LEGetTextlen
+                   Returns the length of the text, in bytes, of a specified edit record.
+                   •:• Note: This call is available only in Version 2.0 or late r versions of the LineEdit
+                      Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                  Word-Space for result
+
+      leRecHandle                 Long-HANDLE to edit record
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+         lelength                 Word-Length of the text in bytes
+                             f-SP
+
+Errors             None
+
+C                   e x tern pascal Wor d LEGetTe x t Le n ( l e RecHandle )
+
+                    LERecHndl         leRecH a ndle ;
+
+
+
+
+                                                                          LlneEdit Tool Set routines   10-25
+

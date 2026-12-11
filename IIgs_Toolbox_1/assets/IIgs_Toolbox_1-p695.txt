@@ -1,0 +1,37 @@
+          CALL   WRITE(f,BufPtr,HowMuch)   Perform I/0 to write " HowMuch " byte s from
+                                           "BufPir " to file " f"
+
+
+
+          lda    PicSize                   See if any more to pack
+
+          bne    loop                      If there is, go back for more
+
+          rts
+
+
+
+PicPtr    ds     4                         Set to $el2000 on entry (screen a r ea )
+
+PicSize   ds     2                         Size of a picture; set to $7d00 on entry
+
+BufPtr    ds     4                         Set to point to " Buffer " on entry
+
+BufSize   de     i2 ' $400'                Local buffer for storing packed data
+
+HowMuch   ds     2 ·                       Local storage for value from PackByt es
+
+Buffer    ds     $400                      Actual buffer
+
+          END
+
+
+
+
+    •
+
+
+
+
+                                              Miscellaneous Tool Set routines     14-41
+

@@ -1,0 +1,39 @@
+$2002              Hlock
+                   Locks a block specified by a handle. A locked block cannot be relocated or purged
+                   during memory compaction.
+                   •:• Note: If you need to quickly lock a block, you can directly set bit 15 of the attributes
+                       word to 1. Apple guarantees that the locked attribute will stay at that location. In
+                       65C816 assembly language, you could set the bit as in the following fragment:
+                                      LDY        #4
+
+                                      LDA        [myhandle ],y
+
+                                      ORA        #AttrLocked
+                                      STA        [myhandle] ,y
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+         theHandle                Long-HANDLE of block to be locked
+
+                               ~SP
+
+
+Stack after call
+
+    prevtous contents
+--------~SP
+                              I
+Errors               $0206        handleErr                Invalid handle
+
+C                    ext er n pas ca l void HLo c k (t heH a ndle )
+
+                     Handle        theHandl e;
+
+
+
+
+12-30       Memory Manager routines
+

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 588
+folio: "13-22"
+---
+
+Stack before {call}`RTL`
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, MenuResult, "Depends on operation"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+:::{important}
+Do not change the original `rect` pointed to by `rectPtr`. If you need to change something, first make a copy of the `rect` and then change that copy.
+:::
+
+:::{note} The term *item number* referred to in the following sections of this document does not refer to the same thing as an *item ID number*. The *item number* can be any value, although bit 15 and bit 0 each have a specific meaning. The Menu Manager passes this value back to the definition procedure and compares the value to other item numbers returned by the same definition procedure during a previous call. The definition procedure can use any numbering system desired, but it should be the same system for each definition procedure function.
+:::
+
+The `menuMessage` parameter identifies the operation to be performed. It has one of the values shown in Table 13-5.
+
+:::{table} Menu messages
+| Value | Name | Description
+| 0 | mDrawMsg | Draw the menu
+| 1 | mChooseMsg | Tell which item was chosen and highlight it
+| 2 | mSizeMsg | Calculate the menu dimensions
+| 3 | mDrawTitle | Draw the menu title
+| 4 | mDrawMitem | Highlight or unhighlight an item
+| 5 | mGetMitemID | Return the item ID number
+:::

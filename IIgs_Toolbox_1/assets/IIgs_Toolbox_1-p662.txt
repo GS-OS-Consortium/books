@@ -1,0 +1,43 @@
+$0503              MTReset
+                   Resets the Miscellaneous Tool Set; called when the system is reset. Clears the
+                   Heartbeat Task pointer and sets the Mouse flag to NOT FOUND.
+
+
+                   Warning
+                   An application must never make this ca ll.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0603              MTStatus
+                   Indicates whether the Miscellaneous Tool Set is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            ~SP
+
+
+Stack after call
+    previous contents
+        activeFlag             Word-BOOLEAN; TRUE if Miscellaneous Tool Set is active, FALSE if not
+                            ~SP
+
+Errors             None
+
+C                  e xter n pa scal Boole a n MT Stat us()
+
+
+
+
+14-8      Misce llaneous Tool Set housekeeping routines
+

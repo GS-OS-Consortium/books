@@ -1,0 +1,44 @@
+$0C14              LEldle
+                   Makes a blinking caret appear at the insertion point (if any) in the specified text. The
+                   caret appears only when the window and the edit record are active.
+                   LineEdit observes a minimum blink interval: No matter how often LEidle is called,
+                   the time between blinks will never be less than the minimum interval. The user can
+                   adjust the minimum blink interval with the Control Panel desk accessory.
+                   To provide a constant frequency of blinking, LEidle should be called as often as
+                   possible, at least once each time through the main event loop. Call it more than once
+                   if your application performs an unusually large amount of processing each time
+                   through the loop.
+                   •:• Note: LEidle actually only needs to be called when the window associated with the
+                      edit record is active.
+
+Parameters
+
+Stack before call
+
+    previous contents
+
+        leRecHandle             Long-HANDLE to edit record
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - --            -
+                            I
+                            ~SP
+
+
+Errors             Memory Manager errors             Returned unchanged
+                   QuickDrawII errors                Returned unchanged
+
+C                  extern pascal void LEidle (leRecHandl e )
+
+                    LERecHndl       leRecHandle ;
+
+
+
+
+10-26       LlneEdit Tool Set routines
+

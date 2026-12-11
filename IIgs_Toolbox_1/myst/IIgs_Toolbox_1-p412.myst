@@ -1,0 +1,36 @@
+---
+title: Fix2Frac
+pdf_page: 412
+folio: "9-10"
+---
+
+::::{routine} $1C0B Fix2Frac
+Converts a Fixed value to its corresponding Frac value. Out-of-range values are pinned to the most positive or negative value, depending on the sign of the input.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, fixedValue, "FIXED value to be converted"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fracResult, "FRAC result of conversion; pinned if out-of-range"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+`extern pascal Frac Fix2Fix (fixedValue)`
+
+`Fixed      fixedValue;`
+:::
+::::

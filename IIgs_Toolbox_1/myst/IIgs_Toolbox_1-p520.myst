@@ -1,0 +1,37 @@
+---
+title: "A preview of the Memory Manager routines"
+pdf_page: 520
+folio: "12-2"
+---
+
+## A preview of the Memory Manager routines
+
+To introduce you to the capabilities of the Memory Manager, all Memory Manager routines are grouped by function and briefly described in Table 12-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the Memory Manager routines (discussed in alphabetical order).
+
+:::{table} Memory Manager routines and their functions
+| Routine | Description
+| Housekeeping routines |
+| {call}`MMBootInit` | Called only by the Tool Locator when the Memory Manager is initialized—must not be made by an application
+| {call}`MMStartUp` | Starts up the Memory Manager for use by an application
+| {call}`MMShutDown` | Shuts down the Memory Manager when the application quits
+| {call}`MMVersion` | Returns the version number of the Memory Manager
+| {call}`MMReset` | Called only when the system is Reset—must not be made by an application
+| {call}`MMStatus` | Indicates whether or not the Memory Manager is active
+| Memory allocation routines |
+| {call}`NewHandle` | Creates a new block and returns the handle to the block
+| {call}`ReAllocHandle` | Reallocates a purged block using new attributes
+| {call}`RestoreHandle` | Reallocates a purged block using the same attributes, user ID, and size that were associated with the purged handle
+| {call}`DisposeHandle` | Discards a specified block and deallocates its handle
+| {call}`DisposeAll` | Discards all of the handles and blocks belonging to a specified user ID
+| {call}`PurgeHandle` | Purges a specified purgeable, unlocked block, but does not deallocate the handle
+| {call}`PurgeAll` | Purges all of the purgeable, unlocked blocks for a specified user ID
+| Block information and free space routines |
+| {call}`FindHandle` | Returns the handle of a block containing a specified address
+| {call}`CheckHandle` | Checks a specified handle to see whether it is valid
+| {call}`GetHandleSize` | Returns the size of a block
+| {call}`SetHandleSize` | Changes the size of a specified block
+| {call}`CompactMem` | Compacts memory space
+| {call}`FreeMem` | Returns the total number of free bytes in memory
+| {call}`MaxBlock` | Returns the size of the largest free block in memory, not counting memory that can be freed by purging or compacting
+| {call}`TotalMem` | Returns the size of all memory, including the main 256K
+:::

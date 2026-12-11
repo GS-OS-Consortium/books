@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 736
+folio: "15-12"
+---
+
+### Style subrecord
+
+The **style subrecord** (the print record field *prStl*) contains information obtained from the user via the style dialog as well as the job dialog. Some of the fields in this subrecord have different meanings for different printers. The structure of the style subrecord is shown in Figure 15-9.
+
+:::{record} Printer style subrecord
+:label: fig-style-subrecord
+- ["$0", word, wDev, "INTEGER; output quality information"]
+- ["2", word, res1, "INTEGER; reserved for internal use"]
+- ["4", word, res2, "INTEGER; reserved for internal use"]
+- ["6", word, res3, "INTEGER; reserved for internal use"]
+- ["8", word, feed, "INTEGER; type of feeding"]
+- ["0A", word, paperType, "INTEGER; type of paper"]
+- ["0C", word, crWidth/vSizing, "INTEGER; carriage width if ImageWriter,<br>vertical size if LaserWriter"]
+- ["0E", word, reduction, "INTEGER; reserved if ImageWriter,<br>percent reduction if LaserWriter"]
+- ["10", word, internB, "INTEGER; reserved for internal use"]
+:::
+
+The possible values for these fields are shown in the following sections.

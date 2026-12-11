@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 739
+folio: "15-15"
+---
+
+The *bjDocLoop* field designates the printing method, either draft or spool, that the Print Manager will use. Draft printing means that the document will be printed immediately. Spool printing means that printing may be deferred: The Print Manager writes a representation of the document's printed image to a disk file (or possibly to memory); this information is then converted into a bit image and printed. Your application can check this field to determine which type of printing the user selected.
+
+The *pIdleProc* field is a pointer to the background procedure (explained later) for this printing operation. In a newly initialized print record this field is set to NIL, designating the default background procedure, which just polls the keyboard and cancels further printing if the user types Apple-period. You can install your own background procedure by storing a pointer to that procedure directly into the *pIdleProc* field.
+
+For spool printing, your application may optionally provide a spool file pathname, volume reference number, and version number, as follows:
+
+* *pFileName* is the full pathname of the spool file as a ProDOS string. This field is initialized to NIL and is generally not changed by the application. NIL denotes the default filename.
+* *tFileVol* is the unit number of spool file volume, initialized to 0.
+* *bFileVers* is the version number of the spool file, initialized to 0.
+
+## Printing modes and resolutions
+
+The Print Manager supports the various display modes available on the {iigs}`Apple IIGS`. The IIGS is capable of both color and gray scale in either 320 or 640 modes. When the user requests color printing via the job dialog, the Print Manager prints the document in color on a printer that is capable of color printing, such as the ImageWriter II; otherwise it will print it in black and white.
+
+This next section presents an overview of the algorithm for printing the Super Hi-Res color screen to the ImageWriter printer. It describes both the transformation from the color screen to a color printer and the method used to print the color screen in black and white (gray scale).
+
+The IIGS screen has two resolution modes:
+
+* 320 horizontal by 200 vertical pixels, 16 colors per line
+* 640 horizontal by 200 vertical pixels, 4 colors per line
+
+For more detail regarding the exact implementation of the color, see Chapter 16, "QuickDraw II," in Volume 2.

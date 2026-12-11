@@ -1,0 +1,40 @@
+$0213              PMStartUp
+                   Starts up the Print Manager for use by an application.
+
+
+                   Important
+                   Your application must make this call before It makes any other Print Manager
+                   ca lls.
+
+
+Parameters
+
+Stack before call
+    prevtous contents
+          user!D                Word-ID number of the application
+       dPa.geAddr               Word-Bank $0 starting address for 2 pages of direct-page space
+                            f-SP
+
+
+Stack after call
+
+    prevtous contents
+ - - - - - - - - f- SP
+                           I
+Errors             $1301       missingDriver        Specified driver not in DRIVERS subdirectory of
+                                                    SYSTEM subdirectory
+                   System Loader errors             Returned unchanged
+                   Tool Locator errors              Returned unchanged
+                   Memory Manager errors            Returned unchanged
+
+C                   extern pascal v o id PMStartUp (userID,dPageAddr)
+
+                   Word        user ID;
+
+                   Word        dPageAddr;
+
+
+
+
+15-26     Print Manager housekeeping routines
+

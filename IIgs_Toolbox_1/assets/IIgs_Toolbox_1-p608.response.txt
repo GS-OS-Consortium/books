@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 608
+folio: "13-42"
+---
+
+::::{routine} $180F GetBarColors
+Returns the colors for the current menu bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, menuBarColor, "Current menu bar colors (see Figure 13-10)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord GetBarColors ()
+:::
+::::

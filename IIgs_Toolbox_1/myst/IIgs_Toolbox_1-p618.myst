@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 618
+folio: "13-52"
+---
+
+::::{routine} $360F GetMItemStyle
+Returns the text style for a specified menu item. The values are shown in Figure 13-12 in the section "SetMItemStyle" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, itemNum, "Number of item whose text style will be returned"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textStyle, "Text style (see Figure 13-12 in the section \"SetMItemStyle\")"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal TextStyle GetMItemStyle(itemNum)
+
+    Word    itemNum;
+:::
+::::

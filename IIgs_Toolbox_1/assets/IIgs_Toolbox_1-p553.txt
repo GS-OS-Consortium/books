@@ -1,0 +1,45 @@
+$0902                 NewHandle
+                    Creates a new block and returns the handle to the block. The user!D parameter marks
+                    the block as belonging to a specific owner. You can specify the user ID as
+                    • A new ID obtained by modifying the aux!D field of the master user ID
+                    • The master user ID the Memory Manager returned to you in the MMStartUp call
+                    • An entirely new user ID you obtained by calling the Miscellaneous Tool Set
+                       GetNewID routine
+                    For more information about the ramifications of these different kinds of IDs, see the
+                    sections "User IDs" and "Using the Memory Manager" in this chapter.
+                    The block is located and its attributes are set according to the flags set in the attributes
+                    parameter, as shown in Figure 12-9.
+                    The locationPtr points to the starting address of the block only if the attributes
+                    parameter specifies fixed address or fixed bank. Otherwise, locationPtr is ignored. If
+                    a block of O bytes is created, theHandle becomes an empty handle.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--      longspace         --·    Long-Space for result
+
+--      blockSize         --·    Long-Size in bytes of block to create
+
+          user!D                 Word-User ID to be associated with the block
+         attributes              Word-Attributes (see Figure 12-9)
+
+--     locationPtr        --·    Long-POINTER to where in memory the block is to begin
+
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+
+        theHandle                Long-HANDLE of new block; empty if block of O bytes created
+
+                                f-SP
+
+
+
+
+                                                                      Memory Manager routines            12-35
+

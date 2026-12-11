@@ -1,0 +1,15 @@
+Keyboard equivalents and the MenuKey routine
+For the returned key, bit 8 should be set. The application can then easily determine
+whether the Apple key was held down when the character key was pressed. When the
+Event Manager returns a key-down message, you can clear the low-order byte of the
+event modifier flag and then OR it with the event message (where the key is). Then
+MenuKey will check the flag for you.
+Any lowercase key is changed to uppercase before being used. MenuKey also makes
+some other changes to accommodate the way the key is packed into the item's
+record .
+
+
+
+
+13-62      Menu Manager routines
+

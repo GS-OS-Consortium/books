@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 557
+folio: "12-39"
+---
+
+::::{routine} $1302 PurgeAll
+Purges all of the purgeable blocks for a specified user ID. Only purgeable, unlocked blocks are purged. If any of the blocks were not purgeable, an error occurs, but any purgeable blocks are purged anyway.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "User ID whose blocks will be purged"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0204 | lockErr | Illegal operation on a locked or immovable block
+$0205 | purgeErr | Attempt to purge an unpurgeable block
+$0207 | idErr | Invalid user ID
+:::
+
+:::{c}
+extern pascal void PurgeAll(userID)
+
+Word        userID;
+:::
+::::

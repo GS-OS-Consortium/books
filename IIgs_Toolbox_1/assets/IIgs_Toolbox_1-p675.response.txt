@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 675
+folio: "14-21"
+---
+
+:::{table} Table 14-5 (continued)
+GetAddr parameter reference numbers
+| Number | Length | Parameter
+| $000C | 4 bytes | Mouse clamps (MouseClamps). The bytes are defined as follows:
+Byte | Low X-axis mouse clamp
+Byte | Low Y-axis mouse clamp
+Byte | High X-axis mouse clamp
+Byte | High Y-axis mouse clamp
+
+:::{important}
+Do not set the mouse values directly. Use the mouse routines to correctly set the clamps.
+:::
+
+| $000D | 4 bytes | Absolute clamps (AbsClamps). The bytes are defined as follows:
+Byte | Low X-axis absolute device clamp
+Byte | Low Y-axis absolute device clamp
+Byte | High X-axis absolute device clamp
+Byte | High Y-axis absolute device clamp
+
+Absolute device drivers are responsible for clamping the device position within the absolute device bounds.
+| $000E | Byte | Serial Communications Controller (SCC) interrupt flag. You can use this reference number to set a system interrupt flag byte called SerFlag and handle interrupts yourself. Do so by taking the following steps:
+1. Set your bank $00 handling address to $3FE and $3FF.
+2. Check the version of the firmware by making an emulation call to $00FE1F. If the version is $0, the address of the SerFlag byte is $E10104. If the version is greater than $0, retrieve the address of SerFlag by making a GetAddr call with this parameter reference number ($000E).
+3. Preserve the SerFlag byte's current value.
+4. Turn on the bits in the SerFlag byte to reflect the port you're using to handle interrupts, as follows:
+Port 1 ORA #%00111000
+Port 2 ORA #%00000111
+5. When you no longer wish to handle interrupts from that port (such as at application shutdown), restore the byte to its original value.
+:::

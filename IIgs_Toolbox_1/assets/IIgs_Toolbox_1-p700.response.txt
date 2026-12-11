@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 700
+folio: "14-46"
+---
+
+:::{c}
+extern pascal Word Munger (destPtr, destLenPtr, targPtr, targLen,
+replPtr, replLen, padPtr);
+
+Handle        destPtr;
+
+Word     *destLenPtr;
+
+Pointer         targPtr;
+
+Word        targLen;
+
+Pointer         replPtr;
+
+Word        replLen;
+
+Pointer         padPtr;
+:::
+
+### Special cases
+
+If *targPtr* is NIL, the substring of length *targLen* is replaced by the *replPtr* string.
+
+If *targLen* is 0, the string pointed to by *replPtr* is inserted at *destPtr*.
+
+If *replPtr* is NIL, *destPtr* is updated past the end of the match of the *targPtr* string.
+
+If *replLen* is 0 (and *replPtr* is not NIL), the *targPtr* string is deleted rather than replaced (since the replacement string is empty).
+
+There is one case in which Munger performs a replacement, even if it doesn't find all of the target string. If the entire *destPtr* string is at the beginning of the *targPtr* string, then the *destPtr* string is totally replaced by the *replPtr* string.

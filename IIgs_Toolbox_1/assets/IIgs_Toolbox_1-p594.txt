@@ -1,0 +1,32 @@
+The mGetltemlD operation
+The menuParam parameter equals the item's number, and the definition procedure
+is asked to return the item ID number. The item number is the value returned by the
+mChoose operation with the high-order bit masked off.
+
+Stack upon entry
+
+      previous contents
+         wordspace                  Word-Space for result
+        menuMessage                 Word-mGetitemID
+
+ -- theMenuHandle --·               Long-HANDLE to menu
+
+ --           rectPtr         --·   Long-Undefined
+
+              xHitPt                Word-Undefined
+          yHitPt                    Word-Undefined
+        menuParam                   Word-Item number
+        RTL       I RTL             3 bytes-RTL address
+        RTL       1~ SP
+Stack before RTI..
+
+      previous contents
+         menuResult                 Word-Item ID number
+        RTL       I     RTL         3 bytes-RTL address
+        RTL       1~ SP
+
+
+
+
+13-28          Chapter 13: Menu Manager
+

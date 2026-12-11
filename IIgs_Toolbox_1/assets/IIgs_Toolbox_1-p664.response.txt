@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 664
+folio: "14-10"
+---
+
+::::{routine} $0A03 ReadBRam
+Reads 252 bytes of data from the Battery RAM, plus 4 checksum bytes, and writes the data into a specified memory location.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, bufferPtr, "POINTER to 256 bytes to be written to application"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ReadBRam (bufferPtr)
+
+Pointer bufferPtr;
+:::
+::::

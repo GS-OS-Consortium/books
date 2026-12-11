@@ -1,0 +1,32 @@
+$330F              SetMltemMark
+                   Sets a menu item to display or not display a specified character to the left of the item.
+                   The character will appear to the left of the item's text; it will not appear, or will be
+                   removed if it already appears, if markltem is 0.
+
+Parameters
+
+Stack before call
+
+    prevtous contents
+          mark                  Word-Character to mark item with or O for no mark
+        ttemNum                 Word-Number of item to be marked or unmarked
+                            ~SP
+
+Stack after call
+
+ prevtous contents
+- - -- - - - - ~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetMitemMa rk (ma rk , itemNum )
+
+                   Word        mark;
+
+                   Word        itemNum ;
+
+
+
+
+13-80     Menu Manager routines
+

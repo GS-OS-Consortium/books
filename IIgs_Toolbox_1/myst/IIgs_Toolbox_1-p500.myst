@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 500
+folio: "11-8"
+---
+
+```
+MyList       dc   i4'member1',il'0'   ;Pointer to first member's string / memFlag byte
+             dc   i4'member2',il'0'   ;Pointer to first member's string / memFlag byte
+             dc   i4'member3',il'0'   ;Pointer to first member's string / memFlag byte
+             dc   i4'member4',il'0'   ;Pointer to first member's string / memFlag byte
+;
+memberl      dc   il'8',c'String 1'   ;String for member 1
+member2      dc   il'8',c'String 2'   ;String for member 2
+member3      dc   il'8',c'String 3'   ;String for member 3
+member4      dc   il'8',c'String 4'   ;String for member 4
+```
+
+## List control records
+
+The **list control record** is used to define the appearance of the control after the control has been created. Some fields in the list control record are initialized using corresponding values in the list record; those fields are identified in Figure 11-6.
+
+Your application can add and delete members from the list after the list control is created by adding or subtracting from the list and then changing the low-order word of {calsig}`ctlData`. The {call}`SortList` routine can be used to realphabetize the list. If {call}`SortList` is called after the list control is already visible (that is, after the list control record has already been created), then {call}`DrawMember` should be called to redraw the entire list.

@@ -1,0 +1,39 @@
+---
+title: X2Fix
+pdf_page: 442
+folio: "9-40"
+---
+
+::::{routine} $200B X2Fix
+Converts an Extended value to its corresponding Fixed value. Conversions are rounded. Overflows, NaNs (Not a Number), and infinities are pinned to the most positive or negative value, depending on the sign of the input.
+
+:::{note} For more information on NaNs and infinities, refer to the *Apple Numerics Manual*.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, extendPtr, "POINTER to EXTENDED value"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fixedResult, "Rounded FIXED result; pinned if out-of-range"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longint X2Fix(extendPtr)
+
+ExtendPtr       extendPtr;
+:::
+::::

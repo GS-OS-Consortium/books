@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 483
+folio: "10-39"
+---
+
+::::{routine} $0B14 LESetText
+Incorporates a copy of the specified text into the specified edit record.
+
+The selection range is set to an insertion point at the end of the text. If the *textLength* parameter is greater than the maximum text length allowed for the edit record, only the maximum number of characters allowed will be copied into the edit record.
+
+:::{important}
+The text pointed to by *textPtr* must not contain a Pascal-type length byte; the length of the text is passed as the *textLength* parameter.
+:::
+
+{call}`LESetText` doesn't redraw the text, so call the Window Manager routine {call}`InvalRect` afterward, if necessary. Pass the {call}`InvalRect` routine a pointer to the edit record's view rectangle, so that the view rectangle will be added to the window's update region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textPtr, "POINTER to text"]
+- [word, textLength, "INTEGER; number of characters in text"]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+QuickDraw II errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LESetText (textPtr, textLength, leRecHandle)
+
+Pointer          textPtr;
+
+Word             textLength;
+
+LERecHndl        leRecHandle;
+:::
+::::

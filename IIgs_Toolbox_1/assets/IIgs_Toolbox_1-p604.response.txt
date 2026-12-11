@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 604
+folio: "13-38"
+---
+
+::::{routine} $310F DisableMItem
+Sets a specified item to display in dimmed characters and does not allow it to be selected.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemNum, "Number of item to be disabled"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DisableMItem (itemNum)
+
+    Word      itemNum;
+:::
+::::

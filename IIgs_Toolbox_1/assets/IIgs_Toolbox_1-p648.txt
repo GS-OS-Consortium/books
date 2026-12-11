@@ -1,0 +1,32 @@
+$350F              SetMltemStyle
+                   Sets the text style for a specified menu item.
+                   If you need to change only one of the characteristics, call the GetMitemStyle routine
+                   and use the current states for the attributes that should stay the same.
+
+Parameters
+
+Stack before call
+    previous contents
+         textStyle                Word-Text style (see Figure 13-12)
+         itemNum             Word-Number of item whose text style will be set
+                            ~SP
+
+
+Stack after call
+
+  previous contents
+ --------~SP
+                           I
+Errors             None
+
+C                  e xte r n pa scal void SetMitemStyle (text St y le , itemNum )
+
+                    Text Style        textStyle ;
+
+                   Word          itemNum ;
+
+
+
+
+13-82     Menu Manager routines
+

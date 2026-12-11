@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 600
+folio: "13-34"
+---
+
+::::{routine} $320F CheckMItem
+Sets a specified menu item to display or to not display a check mark to the left of the item.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, checkedFlag, "BOOLEAN; TRUE to check item, FALSE to uncheck item"]
+- [word, itemNum, "Number of item to be checked or unchecked"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CheckMItem(checkedFlag, itemNum)
+
+    Boolean        checkedFlag;
+
+    Word           itemNum;
+:::
+::::

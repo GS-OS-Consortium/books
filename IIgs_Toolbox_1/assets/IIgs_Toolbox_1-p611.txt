@@ -1,0 +1,30 @@
+$200F              GetMenuFlag
+                   Returns the menu flag for a specified menu (see the section "Menu Records" in this
+                   chapter for further definition).
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word- Space for result
+       menuNum                Word-Number of menu whose state will be returned
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+       menuState               Word-Current state of menu bar ct/Flag
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word GetMenuFl a g (me nuNum )
+
+                   Word      menuNum ;
+
+
+
+
+                                                                    Menu Manager routines         13-45
+

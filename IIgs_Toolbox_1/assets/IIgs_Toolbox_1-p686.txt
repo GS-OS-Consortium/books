@@ -1,0 +1,40 @@
+$1A03              HomeMouse
+                   Positions the mouse at the minimum clamp position.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void HomeMouse ()
+
+
+
+
+$1803              lnitMouse
+                   Initializes mouse clamp values to $000 minimum and $3FF maximum and clears the
+                   mouse mode and status.
+
+Parameters
+
+Stack before call
+    previous contents
+        mouseSlot               Word-Requests search for mouse ($0000) or slot for mouse ($0001-7)
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             $0302       noDevParamErr         No device for input parameter
+
+C                  extern pascal void InitMouse (mouseSlot)
+
+                   Word        mouseSlot ;
+
+
+
+
+14-32     Miscellaneous Tool Set routines
+

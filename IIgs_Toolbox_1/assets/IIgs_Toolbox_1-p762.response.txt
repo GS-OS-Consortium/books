@@ -1,0 +1,39 @@
+---
+title: PrOpenPage
+pdf_page: 762
+folio: "15-38"
+---
+
+::::{routine} $1013 PrOpenPage
+Begins a new page. The page is printed only if it falls within the page range given in the job subrecord.
+
+:::{important}
+You must balance every call to {call}`PrOpenPage` with a call to {call}`PrClosePage`.
+:::
+
+For spool printing, `pageFramePtr` points to a rectangle to be used as the QuickDraw II picture frame for this page. This rectangle can be used for scaling. When you print the spooled document, this rectangle will be scaled (with the QuickDraw II Auxiliary DrawPicture routine) to coincide with the `rPage` rectangle in the printer information subrecord. Unless you want the printout to be scaled, you should set `pageFramePtr` to NIL. This uses the `rPage` rectangle as the picture frame, so that the page will be printed with no scaling.
+
+:::{important}
+Don't call the QuickDraw II Auxiliary routine OpenPicture while a page is open (after a {call}`PrOpenPage` call and before the following {call}`PrClosePage` call). You can, however, call the QuickDraw II Auxiliary routine DrawPicture at any time.
+
+Also, the GrafPort is completely reinitialized by {call}`PrOpenPage`. Therefore, after a {call}`PrOpenPage` call, you must set GrafPort features such as the font and font size for every page that you draw.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, printGrafPortPtr, "POINTER to GrafPort being used for printing"]
+- [long, pageFramePtr, "POINTER to scaling rectangle; NIL for none"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+::::

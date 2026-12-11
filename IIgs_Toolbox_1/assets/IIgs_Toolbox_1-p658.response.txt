@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 658
+folio: "14-4"
+---
+
+## Using the Miscellaneous Tool Set
+
+This section discusses how the Miscellaneous Tool Set routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+The Miscellaneous Tool Set depends upon the presence of the tool sets listed in Table 14-2 and requires that at least the indicated version of the tool set be present.
+
+:::{table} Miscellaneous Tool Set—other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+| --- | --- | ---
+| $01 #01 | Tool Locator | 1.0
+| $02 #02 | Memory Manager | 1.0
+:::
+
+Your application should make a {call}`MTStartUp` call before making any other Miscellaneous Tool Set calls.
+
+:::{note} At the time of publication, the {call}`MTStartUp` call was not an absolute requirement, because the Tool Locator automatically started up the Miscellaneous Tool Set at boot time. However, you should make the call anyway to guarantee that your application remains compatible with all future versions of the system.
+:::
+
+If your application starts up the Miscellaneous Tool Set, the application should make the {call}`MTShutDown` call when the application quits.
+
+In keeping with the flexible spirit of the {iigs}`Apple IIGS`, many of the routines in the Miscellaneous Tool Set retrieve the address of a given parameter or return the value of an appropriate parameter so that you do not need the address.
+
+:::{important}
+Use these calls only as directed; there is no guarantee that an address being used for something in this version will be used the same way in future versions.
+:::
+
+You can use the {call}`WriteBRam`, {call}`ReadBRam`, {call}`WriteBParam`, and {call}`ReadBParam` routines to write and read data to and from the Battery RAM. Any data written to the Battery RAM will affect the default system configuration, which will be used the next time the system is booted.

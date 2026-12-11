@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 439
+folio: "9-37"
+---
+
+::::{routine} $090B Multiply
+Multiplies two Integer inputs and produces a Longint result.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, multiplicand, "First INTEGER input"]
+- [word, multiplier, "Second INTEGER input"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longIntResult, "LONGINT result"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longint Multiply (multiplicand,multiplier)
+
+Integer       multiplicand;
+
+Integer       multiplier;
+:::
+::::

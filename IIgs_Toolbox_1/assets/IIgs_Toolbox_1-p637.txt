@@ -1,0 +1,30 @@
+$390F              SetMenuBar
+                   Sets the current menu bar. If you want the system menu bar to be the current menu
+                   bar, pass O for barHandle.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         barHandle              Long-HANDLE to new current bar; 0 for system menu bar
+
+
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  e xtern pasc a l vo i d SetMenuBar (barHandle )
+
+                   CtlRecHndl       bar Handle ;
+
+
+
+
+                                                                     Menu Manager routines        13-71
+

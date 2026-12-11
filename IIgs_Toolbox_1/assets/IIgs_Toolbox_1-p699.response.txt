@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 699
+folio: "14-45"
+---
+
+::::{routine} $2803 Munger
+Manipulates bytes in a string of bytes.
+
+The basic operation is to search a destination string for a target string and, if one is found, replace it with a replacement string. If the destination string is shortened, the end of the string is padded with a pad character. If the string is elongated, the extra characters are truncated. Other special cases are discussed in this section.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, destPtr, "POINTER to pointer to the text to be manipulated"]
+- [long, destLenPtr, "POINTER to number of bytes to manipulate"]
+- [long, targPtr, "POINTER to be searched for from destPtr"]
+- [word, targLen, "Number of bytes for targPtr"]
+- [long, replPtr, "POINTER to string to replace when targPtr found"]
+- [word, replLen, "Number of bytes for replLen"]
+- [long, padPtr, "POINTER to character value to be added to short input"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, padBytesFound, "Number of bytes padded or truncated; 0 if target found, negative if not found"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

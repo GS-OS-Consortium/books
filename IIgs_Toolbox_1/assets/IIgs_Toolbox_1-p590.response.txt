@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 590
+folio: "13-24"
+---
+
+### The mChoose operation
+
+When the menu definition procedure receives the message `mChooseMsg`, the *yHitPt* and *xHitPt* parameters specify the mouse location in global coordinates. The procedure should determine whether the given point is within an enabled menu item. Before calling this routine, the Menu Manager checks that the point is within the rectangle whose data structure is pointed to by *rectPtr*, and that the menu is enabled.
+
+If the mouse location is in an enabled menu item, return the item number in *menuResult*, with the high-order bit of the item set. If the mouse location isn't in an enabled item, return 0.
+
+Stack upon entry
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuMessage, "mChooseMsg"]
+- [long, theMenuHandle, "HANDLE to menu"]
+- [long, rectPtr, "POINTER to RECT specifying rectangle enclosing menu"]
+- [word, xHitPt, "X coordinate of point to check"]
+- [word, yHitPt, "Y coordinate of point to check"]
+- [word, menuParam, "Undefined"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+Stack before RTL
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, menuResult, "0 if no item at point; otherwise, item number with high bit set"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::

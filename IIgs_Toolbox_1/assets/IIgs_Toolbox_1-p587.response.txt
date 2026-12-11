@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 587
+folio: "13-21"
+---
+
+## Defining your own menus
+
+The standard type of menu is predefined. However, you may want to define your own type of menu—perhaps one with more graphics or a nonlinear text arrangement. QuickDraw and the Menu Manager make it possible for you to do this.
+
+To define your own type of menu, you write a custom **menu definition procedure**. The Menu Manager calls the menu definition procedure to perform basic operations, such as drawing the menu.
+
+:::{important}
+Do not make any Menu Manager calls from within a custom definition procedure.
+:::
+
+To create a custom menu record you must allocate a block of memory large enough for your menu record. Only the defined part (see the section "Menu Records" in this chapter) of the menu record has to follow Menu Manager form; the format of the rest of the record is up to you. You can also pass a menu line with no items to the {call}`NewMenu` routine and then resize the allocated block to your needs. Fields in the menu record that need to be initialized are
+
+**menuID:** Menu ID number
+**menuWidth:** Width of menu, or you can wait for the mSize operation
+**menuHeight:** Height of menu, or you can wait for the mSize operation
+**menuProc:** Pointer to menu definition procedure
+**menuFlag:** In addition to other flags, bit 4 must be set
+**titleWidth:** Width of title
+**titleName:** Pointer to title text (first byte of text is a length byte) or to any other desired data
+
+You may choose any name you wish for the menu definition procedure. The inputs and outputs are as follows:
+
+Stack upon entry to custom routine
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, menuMessage, "Operation to perform"]
+- [long, theMenuHandle, "HANDLE to menu"]
+- [long, rectPtr, "POINTER to RECT of rectangle enclosing menu"]
+- [word, xHitPt, "X coordinate of point to check"]
+- [word, yHitPt, "Y coordinate of point to check"]
+- [word, menuParam, "Additional parameter for each operation"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::

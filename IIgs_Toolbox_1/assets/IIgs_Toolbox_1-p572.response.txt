@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 572
+folio: "13-6"
+---
+
+## Menu appearance
+
+A standard menu consists of a number of menu items listed vertically inside a shadowed rectangle. A **menu item** may be the text of a command or just a line dividing groups of choices. Menus always appear in front of everything else, except the cursor. The menu in Figure 13-3 is a menu with six items, including one dividing line.
+
+:::{figure} figures/figure-13-3.png
+:label: fig-13-3
+Standard menu
+:::
+
+Each item can vary slightly from the standard appearance:
+
+- A mark may appear on the left side of the item to denote the status of the item or of the mode it controls. See the sections {call}`SetMitemMark`, {call}`GetMitemMark`, and {call}`CheckMitem` in this chapter.
+- An Apple logo may appear on the right side of the item to show that the item may be invoked from the keyboard (that is, the item has a keyboard equivalent), followed by a capital letter. If the user presses this key while holding down the Apple key, the menu item is invoked just as if it had been chosen from the menu. See the section {call}`MenuKey` in this chapter.
+- Each item's text may have its own style. See the sections {call}`SetMitemStyle` and {call}`GetMitemStyle` in this chapter.
+- An item can be dimmed to indicate that it is disabled and can't be chosen (dividing lines should always be disabled). See the sections {call}`DisableMitem` and {call}`EnableMitem` in this chapter.
+- Any menu can be drawn directly by the application and can contain anything (see the section "Defining Your Own Menus" in this chapter).
+
+:::{note} Note
+If an item without any text is dimmed, the item appears the same as the menu background.
+:::
+
+If the standard menu doesn't suit your needs—for example, if you want more graphics or a nonlinear text arrangement—you can define a custom menu that, although visibly different to the user, responds to your application's Menu Manager calls just like a standard menu (see the section "Defining Your Own Menus" in this chapter).

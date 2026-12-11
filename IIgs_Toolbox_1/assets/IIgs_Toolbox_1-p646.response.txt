@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 646
+folio: "13-80"
+---
+
+::::{routine} $330F SetMItemMark
+Sets a menu item to display or not display a specified character to the left of the item. The character will appear to the left of the item's text; it will not appear, or will be removed if it already appears, if *markItem* is 0.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, mark, "Character to mark item with or 0 for no mark"]
+- [word, itemNum, "Number of item to be marked or unmarked"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMItemMark (mark, itemNum);
+
+Word	mark;
+
+Word	itemNum;
+:::
+::::

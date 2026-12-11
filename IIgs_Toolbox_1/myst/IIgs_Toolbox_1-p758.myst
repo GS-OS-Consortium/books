@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 758
+folio: "15-34"
+---
+
+::::{routine} $1413 PrError
+Returns the last printer error code left during the printing loop by Print Manager routines. In addition to the tool set error codes (see Table 15-7 in the section "Print Manager Summary" at the end of this chapter), other possible error codes are as follows:
+
+:::{grid}
+No error | $00
+prAbort | $80
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, lastError, "Last printer error code left by Print Manager routine"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word PrError ()
+:::
+::::

@@ -1,0 +1,48 @@
+Miscellaneous Tool Set summary
+This section briefly summarizes the constants, data structures, and tool set errors
+contained in the Miscellaneous Tool Set.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 14-10
+Miscellaneous Tool Set constants
+
+Name                Value      Description
+
+Battery RAM parameter reference numbers
+plPrntModem          $0000     Port 1 Printer/ modem
+plLineLnth           $0001     Port 1 Line length
+plDelLine            $0002     Port 1 Delete line feed after carriage return
+plAddLine            $0003     Port 1 Add line feed after carriage return
+plEcho               $0004     Port 1 Echo
+p1Buffer             $0005     Port 1 Buffer
+p1Baud               $00o6     Port 1 Baud
+plDtStpBits          $0007     Port 1 Data/ stop bits
+plParity             $0008     Port 1 Parity
+plDCDHndShk          $0009     Port 1 DCD handshake
+plDSRHndShk          $000A     Port 1 DSR handshake
+plXnfHndShk          $000B     Port 1 XON/XOFF handshake
+p2PrntModem          $000C     Port 2 Printer/ modem
+p2LineLnth           $000D     Port 2 Llne length
+p2De1Line            $000E     Port 2 Delete line feed after carriage return
+p2AddLine            $000F     Port 2 Add line feed after carriage return
+p2Echo               $0010     Port 2 Echo
+p2Buffer             $0011     Port 2 Buffer
+p2Baud               $0012     Port 2 Baud
+p2DtStpBits          $0013     Port 2 Data/ stop Bits
+p2Parity             $0014     Port 2 Parity
+p2DCDHndShk          $0015     Port 2 DCD handshake
+p2DSRHndShk          $0016     Port 2 DSR handshake
+p2XnfHndShk          $0017     Port 2 XON/XOFF handshake
+dspColMono           $0018     Display color/ monochrome
+dsp40or80            $0019     Display 40/ 80 column
+dspTxtColor          $001A     Display text color
+dspBckColor          $001B     Display background color
+dspBrdColor          $001C     Display border color
+hrtz50or60           $001D     50/ 60 Hz
+
+14-64       Chapter 14: Miscellaneous Tool Set
+

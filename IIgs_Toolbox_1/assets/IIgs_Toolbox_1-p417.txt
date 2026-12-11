@@ -1,0 +1,44 @@
+$0FOB                 FixMul
+                      Multiplies two Fixed inputs and produces a Fixed result.
+
+
+                     Important
+                     The result Is the same as If two 32-blt Integers were multiplied, producing a 64-blt
+                     product. and only the middle 32 bits were returned.
+
+
+Parameters
+
+Stack before call
+
+     prevtous contents
+
+--       longspace         --·    Long-Space for result
+
+--     multtpltcand        --·    Long-First FIXED input
+
+--       multtplter        --·    Long-Second FIXED input
+
+                                 f-SP
+
+
+Stack after call
+
+     prevtous contents
+         product                  Long-FIXED result
+
+                                 f-SP
+
+Errors                None
+
+C                     extern pascal Fixed FixMul(multiplicand,multiplier)
+
+                      Fixed       multiplicand;
+
+                      Fixed       multiplier;
+
+
+
+
+                                                                 Integer Math Tool Set routines     9-15
+

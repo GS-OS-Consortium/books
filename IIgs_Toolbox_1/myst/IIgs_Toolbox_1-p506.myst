@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 506
+folio: "11-14"
+---
+
+::::{routine} $031C ListShutDown
+Shuts down the List Manager.
+
+:::{important}
+If your application has started up the List Manager, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ListShutDown()
+:::
+::::
+
+::::{routine} $041C ListVersion
+Returns the version number of the List Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for output"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the List Manager"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word ListVersion()
+:::
+::::

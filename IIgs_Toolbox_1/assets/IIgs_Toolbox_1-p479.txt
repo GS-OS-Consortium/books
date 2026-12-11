@@ -1,0 +1,36 @@
+$1El4              LESetHilite
+                   Sets the leHtliteHook field in the edit record to point to a custom highlighting
+                   procedure. LineEdit will use that procedure to both highlight and unhighlight the
+                   selection range.
+
+Parameters
+
+Stack before call
+    previous contents
+
+      h iliteProcPtr             Long-POINTER to custom highlighting procedure; NIL for standard
+
+
+      leRecHandle                Long-HANDLE to edit record
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  exter n pascal voi d LESetHilite (hi l iteProcPtr , leRecHandle )
+
+                   VoidProcPtr         hiliteProcPtr ;
+
+                    LERecH ndl       leRecHandl e ;
+
+
+
+
+                                                                   LineEdit Tool Set routines     10-35
+

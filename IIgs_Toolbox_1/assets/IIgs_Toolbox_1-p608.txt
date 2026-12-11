@@ -1,0 +1,30 @@
+$180F                GetBarColors
+                     Returns the colors for the current menu bar.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+
+-- menuBarColor                  Long-Current menu bar colors (see Figure 13-10)
+
+                             f-SP
+
+Errors               None
+
+C                    extern pascal Longword GetBarColors ()
+
+
+
+
+13-42       Menu Manager routines
+

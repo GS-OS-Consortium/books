@@ -1,0 +1,23 @@
+Table 8-8
+Font Manager error codes
+
+Code     Name                Description
+
+$1B01    fmDupStartUpErr     FMStartUp call already made
+$1B02    frnResetErr         Can't reset the Font Manager
+$1B03    fmNotActiveErr      Font Manager not active
+$1B04    fmFamNotFndErr      Family not found
+$1B05    fmFontNtFndErr      Font not found
+$1B06    fmFontMemErr        Font not in memory
+$1B07    fmSysFontErr        System font cannot be purgeable
+$1B08    frnBadFamNumErr     Illegal family number
+$1B09    frnBadSizeErr       Illegal font size
+$1BOA    frnBadNameErr       Illegal name length
+$1BOB    fmMenuErr           Fi.x:FontMenu never called
+$1BOC    fmScaleSizeErr      Scaled size of font exceeds limits
+
+
+
+
+8-52      Chapter 8: Font Manager
+

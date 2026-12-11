@@ -1,0 +1,42 @@
+$OE0B                FixRatio
+                     Takes two signed Integers and produces a Fixed number as a ratio of the numerator
+                     and denominator.
+
+
+                     Important
+                     FlxRatlo doesn't check for the divide-by-zero condition, nor does It cause an
+                     error to occur when that condition happens. Therefore, your application must
+                     prevent that condition from occurring.
+
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace        --·    Long-Space for result
+
+        numerator                Word-INTEGER specifying the input numerator
+       denominator               Word-INTEGER specifying the input denominator
+                                ~SP
+
+
+Stack after call
+     previous contents
+         fixedResult             Long-FIXED result
+
+                                ~SP
+
+Errors               None
+
+C                    extern pascal Fixed FixRatio(numerator , denominator )
+
+                     I nteger      numerato r ;
+
+                     I nteger      denomin a tor;
+
+
+
+
+9-16         Integer Math Tool Set routines
+

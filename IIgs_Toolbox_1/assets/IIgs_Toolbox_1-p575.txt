@@ -1,0 +1,51 @@
+In the preceding example, the menu and item line data might look like this:
+DATA:
+
+Menu l   de     c ' >>Title\Nl ', il ' O'              Menu title
+
+         de     c'--Item l\N256 ', i1 ' 0 '            Item text
+
+         de     c'.'                                   Termination character
+
+
+
+
+Setting the sizes of the menu bar and items
+After you have created and inserted all the menus you want, you must set the sizes of
+the menu bar and menus.
+         pha                                ;Space for returned bar height
+
+          FixMenuBar                        ;Initialize menu bar and menu sizes
+
+         pla                                ;Get the height of the menu bar ; generally not useful
+
+
+
+
+Drawing the new menu bar
+After the menu bars have been created and initialized, you should draw them. If you
+need to change the color of the menu bar and the menus, use the SetBarColors
+routine before drawing the menu.
+          DrawMenuBar                         ; Draws the menu bar and the menu titles
+
+The menu bar is displayed, and initialization is complete.
+
+
+Important
+Remember to consult the Apple Human Interface Guidelines before changing the
+color of the menu bar and the menu titles.
+
+
+
+
+Accepting input from the user
+Now you are ready to accept input from the user. You can do so either with or without
+the Window Manager routine TaskMaster. The routine is described in detail in
+Chapter 25, "Window Manager," in Volume 2; this section describes how it is used
+with the Menu Manager.
+
+
+
+
+                                                                     Using the Menu Manager     13-9
+

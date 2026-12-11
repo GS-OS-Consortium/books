@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 698
+folio: "14-44"
+---
+
+```
+Done       rts
+
+BufPtr     dc         i4'Buffer'         ; Pointer to buffer area
+bufsize    dc         i2'$400'           ; Local buffer for storing packed data
+PicPtr     ds         4                  ; Set to $e12000 on entry (screen area)
+PicSize    ds         2                  ; Size of a picture; set to $7d00 on entry
+Mark       ds         2                  ; File mark position
+Buffer     ds         $400               ; Actual buffer
+           END
+```

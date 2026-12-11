@@ -1,0 +1,40 @@
+$3AOF              SetMltemName
+                   Specifies the name of a menu item by pointing to a Pascal stnng. The menu item with
+                   ttemNum will use the string pointed to by strPtrwhenever the menu is drawn. All
+                   other parameters of the item, such as ID number, text style, marked <;tatus, and
+                   keyboard equivalent, remain the same.
+
+
+                   Important
+                   The string pointed to by strPtr must remain In memory at that address.
+
+
+Parameters
+
+
+Stack before call
+    previous contents
+
+          strPtr               Long-POINTER to a Pascal-type string Oength in first byte)
+
+         ttemNum               Word-Number of item whose name will be set
+                             f-SP
+
+Stack after call
+
+ previous contents
+--------f-SP
+                          I
+Errors             None
+
+C                  extern pascal void SetMitemName(strPtr,itemNum)
+
+                   Pointer       strPtr;
+
+                   Word       itemNum;
+
+
+
+
+                                                                   Menu Manager routines         13-81
+

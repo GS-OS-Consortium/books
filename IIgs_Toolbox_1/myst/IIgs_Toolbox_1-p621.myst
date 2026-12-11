@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 621
+folio: "13-55"
+---
+
+::::{routine} $110F GetSysBar
+Returns the handle of the current system menu bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, barHandle, "HANDLE to current system bar"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal CtlRecHndl GetSysBar ()
+:::
+::::

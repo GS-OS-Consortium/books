@@ -1,0 +1,47 @@
+$0914              LENew
+                   Allocates space for text, creates and initializes an edit record for that text, and returns
+                   a handle to the new edit record. Call LENew once for every edit record you want
+                   allocated. The edit record incorporates the drawing environment of the current
+                   GrafFort and is initialized with an insertion point at character position 0.
+                     •!• Note: The caret won't appear until you call the LEActivate routine.
+                   The text will be limited to the length specified in the ma.xTextLen parameter .
+
+
+                   Important
+                   The view rectangle must not be emp1y. For example, don't make its right edge
+                   less than its left edge. If you don't want any text visible, specify a recta ng le off
+                   the screen instead.
+
+                     If you want the LineEdit item to appear in a special font, you must call the Font
+                     Manager routine Instal!Font before you make the LENew call. If you want to change
+                     the font for an existing LineEdit item, you must make a LEDispose call for that record,
+                     make the InstallFont call, and then call LENew to create a new LineEdit record.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --      longspace        --·     Long-Space for result
+
+ --     destRectPtr       --·     Long-POINTER to RECT data structure in current GrafFort's coordinates
+
+
+ --     viewRectPtr       --·     Long-POINTER to RECT data structure in current GrafFort's coordinates
+
+         maxTextLen               Word-INTEGER specifying number of bytes to allocate for text Cl-256)
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+
+        leRecHandle               Long-HANDLE to new edit record
+
+                                f-SP
+
+
+
+10-30       LineEdit Tool Set routines
+

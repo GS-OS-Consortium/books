@@ -1,0 +1,63 @@
+You should first determine whether the button was pressed in the menu bar. If you
+are using the Window Manager, call the FindWindow routine, which returns a value
+that indicates whether the specified point is in the system menu bar. If you are not
+using the Window Manager, your application must determine how to tell whether the
+button was pressed in the menu bar (the height of the menu bar, returned from
+FixMenuBar, could be useful) .
+Continue if the point is in the menu bar:
+                pea      TaskRec l-16       ; Pass TaskRec , which contains where mouse was pressed
+
+                pea      TaskRec
+
+                pea      0                  ; Use current menu bar flag
+                pea      0
+
+                  MenuSelect                ;Menu select will wait for button up before returning
+
+
+
+ck Menu         lda      TaskData           ; Get ID of item selected
+
+                beq      poll               ; Was an item selected?     If not , return to polling
+
+
+
+                 cmp     #256               ; Item IDs 1-255 are reserved for desk accessory items
+
+                bee      call_deskmgr       ; Do what is necessary for desk accessories
+
+
+
+                 and     #$00FF             ; Short cut for table , if all item IDs between 256 - 511
+
+                 asl     a
+
+                 tax
+
+                 jmp     (itemProcs , x ) ; Jump to item handler
+
+
+
+itemProcs        de      i ' iteml '        ;Address for item handler (only one item here )
+
+
+
+iteml                                       ; (Perf o rm whatever action the item dictates )
+
+                 pea     0                  ; Pass FALSE to unhighlight the menu title
+
+                 l da    TaskData+2         ; Get menu ' s ID , returned from MenuKey or Men uSele ct
+
+                 pha                        ; Pass the menu ' s ID number
+
+                 _HiliteMenu                ; Unhighlight the menu ' s title after item acti o n
+
+
+
+                 jmp     poll               ; Return to polling
+
+
+
+
+13- 12      Chapter 13: Menu Manager
+

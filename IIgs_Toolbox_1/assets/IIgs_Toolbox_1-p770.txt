@@ -1,0 +1,47 @@
+$0A13              PrValidate
+                   Checks the contents of the specified print record for compatibility with the current
+                   version number of the Print Manager and the currently installed printer. If the record
+                   is valid, the routine returns FALSE (no change). If the record is invalid, the record is
+                   adjusted to the default values for the current printer, and the routine returns TRUE.
+
+
+                   lmportan_t
+                   Never call PrValldate (or PrStlDialog or PrJobDialog, which call It) between
+                   PrOpenPage and PrClosePage calls.
+
+                   If the current print record is set for an ImageW!"iter while a LaserWriter is selected or
+                   vice versa, PrValidate calls PrDefault to set th~ print record for the appropriate
+                   printer.
+                   PrValidate also makes sure all the information in the print record is internally self-
+                   consistent and updat1es the print record as necessary. These changes do not affect the
+                   routine's Boolean result.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace                Word-Space for result
+
+--printRecordHandle --          Long-HANDLE to print record
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+      recAdjustFlag             Word-BOOLEAN; TRUE if record adjusted, FALSE if no change
+                            f-SP
+
+Errors             Memory Manager errors              Returned unchanged
+
+C                   extern pascal Boolean PrValidate(printRecordHandle)
+
+                    PrRecHndl       printRecordHandle;
+
+
+
+
+15-46     Print Manager routines
+

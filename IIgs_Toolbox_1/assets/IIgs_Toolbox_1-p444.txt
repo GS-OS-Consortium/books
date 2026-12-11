@@ -1,0 +1,45 @@
+Integer Math Tool Set summary
+This section briefly summarizes the constants and tool set error codes contained in
+the Integer Math Tool Set. There are no predefined data structures for the Integer
+Math Tool Set.
+
+
+Important
+These definitions are provided In the appropriate interface file.
+
+
+Table 9-3
+Integer Math Tool Set constants
+
+Name                 Value          Description
+
+Limits
+minLongint           $80000000      Minimum negative signed Longint
+minFrac              $80000000      Pinned value for negative Frac overflow
+minFixed             $80000000      Pinned value for negative Fixed overflow
+minint               $8000          Minimum negative signed Integer
+maxint               $7FFF          Maximum positive signed Integer
+maxUint              $FFFF          Maximum unsigned Integer
+maxLongint           $7FFFFFFF      Maximum positive signed Longint
+maxFrac              $7FFFFFFF      Pinned value for positive Frac overflow
+maxFixed             $7FFFFFFF      Pinned value for positive Fixed overflow
+maxULong             $FFFFFFFF      Maximum unsigned Long
+SignedFlag
+unsignedFlag         $0000          Value is not signed
+signedFlag           $0001          Value is signed
+
+Table 9-4
+Integer Math Tool Set error codes
+
+Code         Name                Description
+
+$0B01        imBadinptParam      Bad input parameter
+$0B02        imillegalChar       Illegal character in string
+$0B03        imOverflow          Integer or Longint overflow
+$0B04        imStrOverflow       String overflow
+
+
+
+
+9-42         Chapter 9: Integer Math Tool Set
+

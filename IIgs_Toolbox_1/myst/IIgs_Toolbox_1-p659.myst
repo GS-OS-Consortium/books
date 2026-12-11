@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 659
+folio: "14-5"
+---
+
+The clock routines {call}`ReadTimeHex`, {call}`ReadAsciiTime`, and {call}`WriteTimeHex` provide you with a way to read the current time either in hex or ASCII format or to set the current time using hex format.
+
+Use the {call}`SetVector` and {call}`GetVector` routines to set or return the vector address for a specified interrupt manager or handler. For more information about interrupt handlers, see the *Apple IIGS Firmware Reference*. Similarly, the {call}`GetAddr` routine returns the address of some important firmware parameters, and the {call}`FWEntry` routine allows some Apple II emulation-mode entry points to be used from full native mode.
+
+The {call}`IntSource` routine allows your application to enable or disable certain interrupt sources. The {call}`GetIRQEnable` routine returns the current status of those interrupts.
+
+The HeartBeat routines allow you to install or delete tasks from the HeartBeat Interrupt Task queue. Such tasks include controlling cursor movement, posting a disk-insert event, or checking the stack.
+
+The {call}`SysFailMgr` routine allows you to customize the system failure message. Thus, if the user causes your application to fail, you can produce a message that gives the user an idea of what happened.
+
+The mouse routines allow your application to directly control the mouse. However, the Event Manager calls these routines automatically, so most applications don't need to make the calls. If you're not using the Event Manager, you will need to use the mouse routines. Similarly, you could use the {call}`SetAbsClamp` and {call}`GetAbsClamp` routines to set the clamps for absolute devices, but normally won't need to, since the Event Manager automatically handles those clamps. For more information, see the section "Using Alternative Pointing Devices" in Chapter 7, "Event Manager," and the chapter about the mouse in the *Apple IIGS Firmware Reference*.
+
+The {call}`PackBytes` routine packs data to make a file smaller. This can be useful, for instance, in graphic images, which would ordinarily take up too much space on disk. {call}`UnPackBytes` unpacks the data from the PackBytes format.
+
+The {call}`Munger` routine allows your application to manipulate strings easily, and the {call}`SysBeep` routine causes the system speaker to beep.

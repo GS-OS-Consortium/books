@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 657
+folio: "14-3"
+---
+
+:::{table} Table 14-1 (continued)
+Miscellaneous Tool Set routines and their functions
+| Routine | Description
+| --- | ---
+| Mouse and absolute clamp routines | 
+| {call}`ClampMouse` | Sets clamp values to new values and then sets the mouse position to the minimum clamp values
+| {call}`ClearMouse` | Sets the X and Y axis to $0000 if minimum clamps are negative or to the minimum clamp position if the clamps are positive
+| {call}`GetMouseClamp` | Returns the current mouse clamp values
+| {call}`HomeMouse` | Positions the mouse at the minimum clamp position
+| {call}`InitMouse` | Initializes mouse clamp values to $000 minimum and $3FF maximum and clears the mouse mode and status
+| {call}`PosMouse` | Positions the mouse at specified coordinates
+| {call}`ReadMouse` | Returns mouse position, status, and mode
+| {call}`ServeMouse` | Returns the mouse interrupt status
+| {call}`SetMouse` | Sets the mouse mode
+| {call}`SetAbsClamp` | Sets the clamp values for an absolute device to new values
+| {call}`GetAbsClamp` | Returns the current values of the absolute device clamps
+| Packing and munging routines | 
+| {call}`PackBytes` | Packs bytes into a special format that uses less storage space
+| {call}`UnPackBytes` | Unpacks data from the packed format used by PackBytes
+| {call}`Munger` | Manipulates bytes in a string of bytes
+| Heartbeat routines | 
+| {call}`SetHeartBeat` | Installs a specifed task into the HeartBeat Interrupt Task queue
+| {call}`DelHeartBeat` | Deletes a specified task from the Heartbeat Interrupt Task queue
+| {call}`ClrHeartBeat` | Removes all tasks from the Heartbeat Interrupt Task queue by clearing the Heartbeat Task pointer
+| System bell routine | 
+| {call}`SysBeep` | Calls the Apple II monitor entry point BELL1
+| System Failure Manager routine | 
+| {call}`SysFailMgr` | Displays system failure message and halts program execution
+| User ID Manager routines | 
+| {call}`GetNewID` | Creates a new user ID
+| {call}`DeleteID` | Deletes all references to a specified user ID
+| {call}`StatusID` | Indicates whether a specified user ID is active
+| Vector Initialization routines | 
+| {call}`SetVector` | Sets the vector address for a specified interrupt manager or handler
+| {call}`GetVector` | Returns the vector address for a specified interrupt manager or handler
+:::

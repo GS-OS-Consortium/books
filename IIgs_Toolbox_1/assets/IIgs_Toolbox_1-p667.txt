@@ -1,0 +1,41 @@
+$0C03              ReadBParam
+                   Reads data from a specified parameter in Battery RAM. The data is read from the
+                   location specified by the paramRejNum, as described in Table 14-3 in the section
+                   "WriteBParam" in this chapter.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace              Word-Space for result
+     paramRefNum              Word-Parameter reference number (see Table 14-3)
+                            f-SP
+
+
+Stack after call
+
+    prevtous contents
+         theData              Word-Data that was read Oow-order byte only)
+                            f-SP
+
+Errors             None
+
+C                  extern pascal word ReadBParam (paramRefNum)
+
+                   Word         paramRefNum;
+
+
+
+
+Assembly-language example
+            PEA     $0000             Space for result
+
+            PEA     $0028             Reference number specifying startup slot
+
+             ReadBParam
+
+
+
+
+                                                           Miscellaneous Tool Set routines      14-13
+

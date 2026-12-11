@@ -1,0 +1,29 @@
+$1C02                MaxBlock
+                     Returns the size of the largest free block in memory, not counting memory that can be
+                     freed by purging or compacting.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+         blockStze               Long-Size in bytes of largest free block in memory
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal Longword MaxBlock ()
+
+
+
+
+12-34       Memory Manager routines
+

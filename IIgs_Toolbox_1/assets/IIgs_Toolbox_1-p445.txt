@@ -1,0 +1,36 @@
+                                    Chapter 10
+
+                                    LineEdit Tool Set
+
+
+
+
+This chapter describes the LlneEdit Tool Set. The LineEdit routines provide line-
+editing capabilities that follow the Human Interface Guidelines: The Apple Desktop
+Interface .
+These capabilities include
+• Inserting new text
+• Deleting characters that are backspaced over
+• Translating mouse or arrow key activity into text selection
+• Deleting selected text and possibly inserting it elsewhere
+• Copying selected text without deleting it
+The LineEdit routines support these standard user interface features :
+• Positioning the insertion point by clicking the mouse
+• Moving the insertion point one character at a time by using the Left and Right
+  Arrow keys
+• Moving the insertion point one word (plus its following spaces) at a time by using
+  Option-Left Arrow or Option-Right Arrow
+• Moving the insertion point to the beginning or end of the line by using
+  Apple-Left Arrow or Apple-Right Arrow
+• Selecting text by clicking and dragging with the mouse
+• Selecting text by using Shift-Left Arrow and Shift-Right Arrow
+• Selecting a word and its following spaces by double-clicking the mouse
+• Selecting a word and its following spaces by using Shift-Option-Left Arrow or
+  Shift-Option-Right Arrow
+• Selecting the whole line by triple-clicking the mouse
+
+
+
+
+                                                                                       l 0-1
+

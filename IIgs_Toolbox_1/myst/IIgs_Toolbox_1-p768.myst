@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 768
+folio: "15-44"
+---
+
+::::{routine} $1513 PrSetError
+Stores a specified value into the global variable where the Print Manager keeps its printer error code.
+
+For example, you can use this procedure to abort a printing operation in progress by setting the error code to prAbort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, errorNumber, "Error number to be stored"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void PrSetError(errorNumber)
+
+Word        errorNumber;
+:::
+::::

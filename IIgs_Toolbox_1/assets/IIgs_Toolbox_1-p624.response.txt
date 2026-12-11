@@ -1,0 +1,38 @@
+---
+title: InsertMItem
+pdf_page: 624
+folio: "13-58"
+---
+
+::::{routine} $0FOF InsertMItem
+Inserts a menu item into a menu after a specified menu item or at the front of the list. Call {call}`CalcMenuSize` to resize the menu, if necessary.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, addItemPtr, "POINTER to item to insert"]
+- [word, insertAfter, "Item after which item is inserted; 0 to add to front, $FFFF at end"]
+- [word, menuNum, "Menu ID of menu to contain new item, 0 for first menu"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InsertMItem (addItemPtr, insertAfter, menuNum);
+
+    Pointer         addItemPtr;
+
+    Word            insertAfter;
+
+    Word            menuNum;
+:::
+::::

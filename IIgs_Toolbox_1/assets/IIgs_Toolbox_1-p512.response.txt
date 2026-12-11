@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 512
+folio: "11-20"
+---
+
+::::{routine} $0B1C NextMember
+Searches a specified list record, starting with a specified member, and returns a pointer to the member record of the next selected member found.
+
+A member is considered selected if the *memSelect* field (bits 7–0) of the member's *memFlag* field is set to 10. The {call}`NextMember` routine does not change that bit.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, memberPtr, "POINTER to member at which to begin search; NIL for first"]
+- [long, listRecPtr, "POINTER to list record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, nextMemberPtr, "POINTER to member record of next selected member;<br>NIL if no more"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal memRecPtr NextMember (memberPtr, listRecPtr)
+
+MemRecPtr   memberPtr;
+
+ListRecPtr   listRecPtr;
+:::
+::::

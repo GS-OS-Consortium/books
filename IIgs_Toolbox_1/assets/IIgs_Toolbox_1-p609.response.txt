@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 609
+folio: "13-43"
+---
+
+### Returned colors
+
+The values returned in *menuBarColor* are shown in Figure 13-10.
+
+:::{record} Menu bar color table for GetBarColors
+:label: fig-13-10
+- ["31", two words, "", "Reserved; set to 0"]
+- ["27", four words, "", "Color of menu bar outline,<br>menu outline, underlines,<br>and dividing lines"]
+- ["19", four words, "", "Reserved; set to 0"]
+- ["15", word, "", "Background color<br>when highlighted"]
+- ["11", word, "", "Text color<br>when highlighted"]
+- ["7", word, "", "Background color<br>when not highlighted"]
+- ["3", word, "", "Text color<br>when not highlighted"]
+:::

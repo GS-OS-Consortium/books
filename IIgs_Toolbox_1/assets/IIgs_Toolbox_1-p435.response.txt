@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 435
+folio: "9-33"
+---
+
+::::{routine} $230B Long2Hex
+Takes an unsigned Longint value and produces an Integer Math string representing the value in hexadecimal format. The string must consist of digits and blanks. If the string does not fill up the space, pad the string at the left with blanks or zeros. The ASCII characters in the output string have the high-order bit clear.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longValue, "Unsigned LONGINT value to be converted"]
+- [long, strPtr, "POINTER to space for Integer Math string"]
+- [word, strlength, "Length of Integer Math string"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0B04 | imStrOverflow | Length of string is too short to represent the value
+:::
+
+:::{c}
+extern pascal void Long2Hex(longValue,strPtr,strLength);
+
+LongWord              longValue;
+
+Pointer               strPtr;
+
+Word                  strLength;
+:::
+::::

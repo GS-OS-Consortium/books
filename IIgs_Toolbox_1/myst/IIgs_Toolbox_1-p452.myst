@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 452
+folio: "10-8"
+---
+
+:::{note} LineEdit highlights
+LineEdit highlights the selection range by calling the QuickDraw II routine InvertRect, not by swapping the text and background colors. You can supply your own highlight routine; see the section "The leHiliteHook and leCaretHook Fields" and "LESetHilite" in this chapter.
+:::
+
+If the selection range is empty—that is, if its beginning and end positions are the same—that position is the text's **insertion point**, the position where characters will be inserted. By default, it's marked with a blinking caret (actually a vertical bar). See Figure 10-5.
+
+:::{figure} figures/figure-10-5.png
+:label: fig-10-5
+Selection range and Insertion point
+:::
+
+If you call the {call}`LEKey` routine to insert characters when there's a selection range of one or more characters rather than an insertion point, the routine automatically deletes the selection range and replaces it with an insertion point before inserting the characters.

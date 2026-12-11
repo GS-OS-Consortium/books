@@ -1,0 +1,29 @@
+$1BOF                GetMenuMgrPort
+                     Returns a pointer to the Menu Manager's port. For example, you need the port if you
+                     want to change its font.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace                Long-Space for result
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents
+        menuMgrPtr                Long- POINTER to Menu Manager port
+
+                               f-SP
+
+Errors               None
+
+C                    e x t e rn p asc a l Gra fPo r tPtr GetMe n uMg rPo rt()
+
+
+
+
+13-46       Menu Manager routines
+

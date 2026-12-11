@@ -1,0 +1,27 @@
+$2313              PrDriverVer
+                   Returns the version number of the currently installed printer driver.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word- Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       verstonlnjo             Word-Version number of the printer driver
+                            f-SP
+
+
+Errors             None
+
+C                  ext e rn pasca l Word PrDrive rVe r()
+
+
+
+
+                                                                      Print Manager routines   15-33
+

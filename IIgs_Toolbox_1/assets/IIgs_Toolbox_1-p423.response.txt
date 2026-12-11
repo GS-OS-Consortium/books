@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 423
+folio: "9-21"
+---
+
+::::{routine} $120B FracDiv
+Divides two like inputs and returns a rounded Frac result (no remainder). Overflows are pinned to the most positive or negative value, depending on the XOR of the signs of the inputs. The inputs can be Frac, Fixed, or signed Longint, but both must be of the same type.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, dividend, "First input"]
+- [long, divisor, "Second input (must be the same type as dividend)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fracResult, "Rounded FRAC result; pinned if out-of-range"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Frac FracDiv(dividend,divisor)
+
+Longint        dividend;
+
+Longint        divisor;
+:::
+::::

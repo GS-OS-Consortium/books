@@ -1,0 +1,47 @@
+List Manager summary
+This section briefly summarizes the constants and data structures contained in the
+List Manager. There are no tool set error codes for the List Manager.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 11-3
+List Manager constants
+
+Name                      Value    Description
+
+Bit mask for llstType
+cString                   $0001    Null terminated string type
+selectOnlyOne             $0002    Only one selection allowed
+memFlag
+memDisabled               $40      Sets member flag to disabled
+memSelected               $80      Sets member flag to selected
+
+Table 11-4
+List Manager data structures
+
+Name                    Offset    Type           Definition
+
+List record (LlstRec)
+listRect                $0        Rect           Enclosing rectangle
+listSize                $8        Word           Number of members in the list
+listView                $A        Word           Maximum number of members visible to the user at one
+                                                 time
+listType                $C        Word           Bit flag
+listStart               $E        Word           First member in view
+listCtl                 $10       CtlRecHndl     List control's handle
+listDraw                $14       VoidProcPtr    Pointer to custom drawing routine
+listMemHeight           $18       Word           Height of list members
+listMemSize             $1A       Word           Size of member records
+listPointer             $1C       MemRecPtr      Pointer to first element in MemRec
+listRefCon              $20       Long           Becomes control's refCon
+listScrollClr           $24       BarColorsPtr   Color table for list's scroll bar
+                                                                                           (continued)
+
+
+
+
+                                                                      List Manager summary       11 -25
+

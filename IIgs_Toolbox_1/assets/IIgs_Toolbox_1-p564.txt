@@ -1,0 +1,28 @@
+$1002                TotalMem
+                     Returns the size of all memory, including the main 256K.
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+         longspace              Long-Space for result
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+         tota/Size               Long-Total size in bytes of memory, including main 256K
+
+                              ~SP
+
+Errors               None
+
+C                    exte r n pascal Longword TotalMem ()
+
+
+
+
+12-46       Memory Manager routines
+

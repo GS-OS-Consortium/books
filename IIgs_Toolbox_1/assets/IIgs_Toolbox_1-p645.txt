@@ -1,0 +1,29 @@
+$380F              SetMltemlD
+                   Specifies the ID number of a menu item.
+
+Parameters
+
+Stack before call
+    prevtous contents
+      newltemNum                 Word-New ID number to be assigned to the item
+      curltemNum                 Word-Current item whose ID will be changed
+                            f-SP
+
+Stack after call
+
+ prevtous contents
+- -- - -- - - f-SP
+                            I
+Errors             None
+
+C                  extern pascal void SetMitemID (ne witemNum , curitemNum )
+
+                   Wo r d       ne wit e mNum ;
+
+                   Word         curitemNum ;
+
+
+
+
+                                                                  Menu Manager routines   13-79
+

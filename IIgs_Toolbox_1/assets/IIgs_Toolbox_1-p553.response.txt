@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 553
+folio: "12-35"
+---
+
+::::{routine} $0902 NewHandle
+Creates a new block and returns the handle to the block. The *userID* parameter marks the block as belonging to a specific owner. You can specify the *userID* as
+- A new ID obtained by modifying the *auxID* field of the master user ID
+- The master user ID the Memory Manager returned to you in the MMStartUp call
+- An entirely new user ID you obtained by calling the Miscellaneous Tool Set GetNewID routine
+
+For more information about the ramifications of these different kinds of IDs, see the sections "User IDs" and "Using the Memory Manager" in this chapter.
+
+The block is located and its attributes are set according to the flags set in the *attributes* parameter, as shown in Figure 12-9.
+
+The *locationPtr* points to the starting address of the block only if the *attributes* parameter specifies fixed address or fixed bank. Otherwise, *locationPtr* is ignored. If a block of 0 bytes is created, *theHandle* becomes an empty handle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, blockSize, "Size in bytes of block to create"]
+- [word, userID, "User ID to be associated with the block"]
+- [word, attributes, "Attributes (see Figure 12-9)"]
+- [long, locationPtr, "POINTER to where in memory the block is to begin"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE of new block; empty if block of 0 bytes created"]
+- sp
+:::
+:::
+::::

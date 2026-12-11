@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 679
+folio: "14-25"
+---
+
+::::{routine} $2303 IntSource
+Enables or disables certain interrupt sources, as specified by the *srcRefNum*
+parameter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, srcRefNum, "Word—Source reference number of interrupt (see Table 14-6)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void IntSource (srcRefNum);
+
+Word         srcRefNum;
+:::
+::::
+
+(continued)

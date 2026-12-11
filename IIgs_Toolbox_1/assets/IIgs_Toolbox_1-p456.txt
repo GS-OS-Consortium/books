@@ -1,0 +1,19 @@
+$0114           LEBootlnit
+                Initializes the LineEdit Tool Set; called only by the Tool Locator.
+
+
+                Warning
+                An application must never make this call.
+
+
+Parameters      The stack is not affected by this call. There are no input or output parameters.
+
+Errors          None
+
+C               Call must not be made by an application.
+
+
+
+
+10-12    LlneEdlt Tool Set housekeeping routines
+

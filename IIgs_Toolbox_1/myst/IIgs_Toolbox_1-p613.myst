@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 613
+folio: "13-47"
+---
+
+::::{routine} $220F GetMenuTitle
+Returns a pointer to the title of a menu.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, menuNum, "Number of menu whose title pointer will be returned"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, menuTitlePtr, "POINTER to the title of the menu"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetMenuTitle(menuNum)
+
+Word       menuNum;
+:::
+::::

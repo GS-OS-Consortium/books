@@ -1,0 +1,44 @@
+$0313              PMShutDown
+                   Shuts down the Pr.int Manager.
+
+
+                   Important
+                   If your appllcatlon has started up the Print Manager, the application must make
+                   this call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void PMShutDown{ )
+
+
+
+
+$0413              PMVersion
+                   Returns the version number of the Print Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo              Word-Version number of the Print Manager
+                             f-SP
+
+Errors              None
+
+C                   extern pascal Word PMVersion ()
+
+
+
+
+                                                        Print Manager housekeeping routines           15-27
+

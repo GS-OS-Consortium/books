@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 564
+folio: "12-46"
+---
+
+::::{routine} $1D02 TotalMem
+Returns the size of all memory, including the main 256K.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, totalSize, "Total size in bytes of memory, including main 256K"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord TotalMem()
+:::
+::::

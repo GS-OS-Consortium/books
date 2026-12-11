@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 734
+folio: "15-10"
+---
+
+Print records are referred to by handles. The structure of a print record is shown in Figure 15-7.
+
+:::{figure} figures/figure-15-7.png
+:label: fig-print-record
+Print record
+:::
+
+The *prVersion* field identifies the version of the printer driver that initialized this print record. If you try to use a print record that is invalid for the current version of the Print Manager or for the currently installed printer, the Print Manager will correct the record by filling it with default values.
+
+The other fields of the print record are discussed in the following sections.

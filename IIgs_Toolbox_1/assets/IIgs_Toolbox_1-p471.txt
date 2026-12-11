@@ -1,0 +1,44 @@
+$1614               LElnsert
+                    Takes specified text and inserts it just before the selection range in the specified text
+                    and redraws the text as necessary. The routine doesn't affect either the selection
+                    range or the scrap.
+
+
+                    Important
+                    The text pointed to by textPtr must not contain a Pasca l-type leng th byte;
+                    the length of the text is passed as the textLength parameter.
+
+
+Parameters
+
+Stack before call
+     previous contents
+--        textPtr          --·    Long-POINTER to text to be inserted
+
+         textLength               Word-INTEGER; number of characters to be inserted
+
+--     leRecHandle         --·    Long-HANDLE to edit record
+
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - -- - f- SP
+                             I
+Errors              Memory Manager errors              Returned unchanged
+                    QuickDraw II errors                Returned unchanged
+
+C                   extern pascal void LEinsert(textPtr , textLength , leRecHandle )
+
+                    Pointer         textPtr;
+
+                    Word         text Length;
+                    LERecHndl           leRecHandle;
+
+
+
+
+                                                                        LineEdit Tool Set routines       10-27
+

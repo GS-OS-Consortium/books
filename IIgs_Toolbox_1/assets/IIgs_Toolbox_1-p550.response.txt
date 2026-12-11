@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 550
+folio: "12-32"
+---
+
+::::{routine} $2202 HUnlock
+Unlocks a specified block. Unlocked blocks can be moved or purged during memory compaction.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE of block to be unlocked"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal void HUnlock (theHandle);
+
+Handle theHandle;
+:::
+::::

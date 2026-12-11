@@ -1,0 +1,44 @@
+The first LineEdit call that your application must make is LEStartUp. Conversely,
+when you quit your application, you must make the LEShutDown call.
+Call LENew to allocate an edit record; it returns a handle to the record. Most text
+editing routines require you to pass this handle as a parameter. You can also obtain
+the handle to the text of a specified edit record by using the LEGetTextHand routine,
+or you can determine the length of the text in a specified edit record by using the
+LEGetTextLen routine.
+When you're completely done with an edit record and want to dispose of it, call
+LED is pose .
+To make a blinking caret appear at the insertion point, call the LEidle routine as often
+as possible (at least once each time through the main event loop); if it's not called
+often enough, the caret will blink irregularly.
+When a mouse-down event occurs in the view rectangle (and the window is active),
+call the LEClick routine. LEClick controls the placement and highlighting of the
+selection range in response to mouse activity, including supporting use of Shift-Click
+to make extended selections.
+Key-down, auto-key, and mouse events that pertain to text editing can be handled by
+several LineEdit routines:
+• LEKey inserts characters; deletes characters backspaced over; controls the
+  placement and highlighting of the selection range in response to the Left Arrow
+  and Right Arrow keys; and handles the Control-F, Control-X, and Control-Y
+  commands.
+• LECut transfers the selection range to the LineEdit scrap, removing the selection
+  range from the text.
+• LEPaste inserts the contents of the LineEdit scrap. By calling LECut, changing the
+  insertion point, and then calling LEPaste, you can perform a cut and paste
+  operation, moving text from one place to another.
+• LECopy copies the selection range to the LineEdit scrap. By calling LECopy,
+  changing the insertion point, and then calling LEPaste, you can make multiple
+  copies of text.
+• LEDelete removes the selection range (without transferring it to the scrap). You
+  can use LEDelete to implement the Clear command.
+• LEinsert inserts specified text.
+After each editing procedure, LineEdit redraws the text if necessary. You never have
+to set the selection range or insertion point yourself; LEClick and the editing routines
+leave it where it should be. If you want to set the selection range directly, however-
+to highlight an initial default name or value, for example-you can use the
+LESetSelect routine.
+
+
+
+
+10-10      Chapter 10: LlneEdlt Tool Set
+

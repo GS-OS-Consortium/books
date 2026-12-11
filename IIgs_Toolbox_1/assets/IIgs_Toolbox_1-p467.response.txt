@@ -1,0 +1,56 @@
+---
+title: ""
+pdf_page: 467
+folio: "10-23"
+---
+
+::::{routine} $1914 LEFromScrap
+Copies the desk scrap to the LineEdit scrap. If the number of characters in the desk scrap is greater than 256, an error is returned, and the scrap is not copied.
+
+:::{important}
+The Scrap Manager must have already been loaded and started up.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$1404 | leScrapErr | Desk scrap too big to copy
+Scrap Manager errors | GetScrapHandle and GetScrapSize called; any errors returned unchanged
+:::
+
+:::{c}
+extern pascal void LEFromScrap()
+:::
+::::
+
+::::{routine} $1C14 LEGetScrapLen
+Returns the length of the LineEdit scrap in bytes.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, scrapLength, "Length of LineEdit scrap in bytes"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word LEGetScrapLen()
+:::
+::::

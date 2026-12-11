@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 415
+folio: "9-13"
+---
+
+::::{routine} $1708 FixATan2
+Takes two like inputs and returns a Fixed arc tangent (in radians) of their coordinates. The inputs can be Frac, Fixed, or signed Longint, but both must be of the same type.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, input1, "First input"]
+- [long, input2, "Second input (must be same type as first)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, arcTanResult, "FIXED arc tangent, in radians, of {i}input1{/i} and {i}input2{/i}"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Fixed FixATan2 (input1, input2)
+
+Longint input1;
+
+Longint input2;
+:::
+::::

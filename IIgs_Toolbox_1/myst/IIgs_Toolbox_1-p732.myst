@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 732
+folio: "15-8"
+---
+
+### Job dialog box
+
+The **job dialog box** allows the user to communicate the page range, the number of copies, and the paper source to the Print Manager. In addition, the ImageWriter job dialog offers print-quality choices and the option to print in color.
+
+In most cases, your application doesn't need to know what choices the user makes for this dialog; that is, the application will simply use QuickDraw II calls to draw into the GrafPort being used for printing, and the Print Manager will handle the user's selections.
+
+The ImageWriter job dialog box is shown in Figure 15-5.
+
+:::{figure} figures/job-dialog-box.png
+:label: fig-job-dialog-box
+Job dialog box for ImageWriter
+:::
+
+The Better Text option doubles the resolution, but halves the color choices available; therefore, if your application isn't printing color graphics, this choice by the user will produce the highest quality.
+
+The Better Color option prints the document at the same resolution as the screen, with the same number of screen colors available. The option is most appropriate when printing color graphics.
+
+The Draft option is useful only when the user wants to quickly print text without any formatting information.
+
+If the user clicks the Color box, the ImageWriter driver will print using a color ribbon if the ribbon is available on the specified ImageWriter. If the ribbon is not available, or if the user does not click the Color box, the ImageWriter will print in black and white.

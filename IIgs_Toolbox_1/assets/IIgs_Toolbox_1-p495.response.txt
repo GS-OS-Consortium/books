@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 495
+folio: "11-3"
+---
+
+:::{record} List record
+:label: fig-11-1
+- ["$0", four words, listRect, "FOUR words—RECT defining list's enclosing rectangle minus the scroll bar"]
+- ["8", word, listSize, "Number of members in list; 16383 ($3FFF) maximum"]
+- ["$A", word, listView, "Maximum number of members that can be seen at once"]
+- ["$C", word, listType, "Type of members (see Figure 11-2)"]
+- ["$E", word, listStart, "Number of member at which the list will start"]
+- ["$10", long, listCtl, "Handle to control associated with this list"]
+- ["$14", long, listDraw, "POINTER to routine to draw list's members; NIL for default"]
+- ["$18", word, listMemHeight, "Height of each member in pixels; normally 10 for standard<br>list using system font"]
+- ["$1A", word, listMemSize, "Number of bytes in a member record"]
+- ["$1C", long, listPointer, "POINTER to the member list; an array of member records<br>(see Figure 11-3)"]
+- ["$20", long, listRefCon, "Reserved for application's use"]
+- ["$24", long, listScrollClr, "POINTER to color table; NIL for default (see Figure 11-4)"]
+:::

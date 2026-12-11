@@ -1,0 +1,54 @@
+Selection modes
+The List Manager allows the user to choose between three possible selection modes:
+single, arbitrary, and range. The Apple and Shift keys are used to choose the
+selection mode. The state of the Apple and shift keys is checked only when the user
+first presses the mouse button. After that, the user can release the key, and the
+selection mode remains in effect until the user releases the mouse button. The three
+modes are as follows:
+• Single mode: The user selects single mode by simply pressing the mouse button
+    and not pressing either the Apple or Shift key. Any selection the user makes
+    deselects all other selected members. Thus, when the user drags the mouse, the
+    selection moves from one member to another.
+• Arbitrary mode: If the user holds down the Apple key and then presses the mouse
+    button, already selected members are not deselected. This allows unselected
+    members to be between selected members in the list. Dragging is allowed in this
+    mode, so any enabled member the mouse is dragged over will be selected. The
+    arbitrary mode overrides the range mode if the user presses both the Apple and
+    Shift keys.
+• Range mode: If the user holds down the Shift key and then presses the mouse
+    button, a range of members is selected, and all of the members outside the range
+    are deselected. A range is defined as follows: The first selected member in the list
+    is the beginning of the range. The end of the range is the current selection if it
+    appears after the beginning of the range. If the current selection is the first selection
+    in the list, and therefore the beginning of the range, then the end of the range is the
+    last selected member in the list. This concept is illustrated in Figure 11-9.
+
+                       Courier
+User c licks here      Geneva
+in range mode          He 1vetica
+
+
+
+
+                       Courier
+                       Geneva
+                                                     m
+Results in this {
+selection range
+
+
+Figure 11-9
+                       Helvetica
+                       Shaston
+                       Times
+                       Venice
+                                                     I
+                                                     w
+Range-mode selection
+The current selection is both the beginning and end of the range if it is the only
+selection in the list.
+The application can shut off arbitrary and range mode to allow only single selections
+by setting the listSelect bit (bit 1) in the listType field of the list record.
+
+11-12       Chapter 11 : List Manager
+

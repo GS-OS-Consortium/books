@@ -1,0 +1,26 @@
+$2413              PrPortVer
+                   Returns the version number of the currently installed port driver.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word- Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo            Word- Version number of the port driver
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word PrPortVer ()
+
+
+
+
+                                                                      Print Manager routines   15-43
+

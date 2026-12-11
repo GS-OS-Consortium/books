@@ -1,0 +1,43 @@
+$051C              ListReset
+                   Resets the List Manager; called only when a system reset occurs.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$061C              Li sf Status
+                   Indicates whether the List Manager is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+         activeF/ag            Word-BOOLEAN; TRUE if List Manager is active, FALSE if not
+                            ~SP
+
+Errors             None
+
+C                  e x tern pascal Boolean ListStatus ()
+
+
+
+
+                                                        List Manager housekeeping routines            11-15
+

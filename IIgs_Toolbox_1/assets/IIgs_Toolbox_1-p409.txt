@@ -1,0 +1,42 @@
+$050B              IMReset
+                   Resets the Integer Math Tool Set; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$060B              IMStatus
+                   Indicates whether the Integer Math Tool Set is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                             f- SP
+
+
+Stack after call
+    previous contents
+         activeFlag           Word-BOOLEAN; TRUE if Integer Math is active, FALSE if not
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Boolean IMStatus ()
+
+
+
+
+                                               Integer Math Tool Set housekeeping routines            9-7
+

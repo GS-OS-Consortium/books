@@ -1,0 +1,33 @@
+$1603                GetAddr
+                     Returns an address of a byte, word, or long parameter referenced by the firmware.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+          rejNum                 Word-Parameter reference number (see Table 14-5)
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+         paramPtr                Long-POINTER to parameter
+
+                              ~SP
+
+Errors               $0301     badinputErr            Bad input parameter
+
+C                    e x tern pasc a l Pointer GetAddr ( refNum)
+
+                     Word      refNum ;
+                                                                                                 (continued)
+
+
+
+
+                                                                   Miscellaneous Tool Set routines    14-19
+

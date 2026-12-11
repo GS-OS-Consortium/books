@@ -1,0 +1,51 @@
+$0E03              WriteTim e Hex
+                   Sets the current time using hexadecimal format.
+                   •:• Note: The value for curYear cannot be 0, 1, 2, or 3.
+
+Parameters
+
+Stack before call
+    previous contents
+    month   I d ay                Byte-Month (0- 11 with O = January ... ) I Byte-Date (0-30)
+    curYear I hour                Byte-Current year minus 1900 I Byte-Hour (0- 23)
+    minute I second            Byte-Minute (0-59) I Byte- Second (0- 59)
+                             (- SP
+
+
+Stack after call
+
+    previous contents
+- - -- - - - - (- SP
+                             I
+Errors             None
+
+C                  extern pascal void WriteTimeHex(month , day , curYear , hour , minute , s e con d)
+
+                   Byte          month ;
+
+                   Byte          day ;
+
+                    Byte         curYear ;
+
+                    Byte         hour;
+
+                    Byte         minute;
+
+                    Byte         second ;
+
+
+
+
+Assembly-language example
+            PEA      $0104                   February 5th (numbers are from 0-30 )
+
+            PEA      $560A                   1986, 10th hour
+
+            PEA      $1900                   25th minute , no seconds
+
+             WriteTimeHex
+
+
+
+                                                                 Misce lla neous Tool Se t routines     14- 15
+

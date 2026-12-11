@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 548
+folio: "12-30"
+---
+
+::::{routine} $2002 HLock
+Locks a block specified by a handle. A locked block cannot be relocated or purged during memory compaction.
+
+:::{note} If you need to quickly lock a block, you can directly set bit 15 of the attributes word to 1. Apple guarantees that the locked attribute will stay at that location. In 65C816 assembly language, you could set the bit as in the following fragment:
+```
+LDY        #4
+
+LDA        [myhandle],y
+
+ORA        #AttrLocked
+STA        [myhandle],y
+```
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE of block to be locked"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal void HLock(theHandle)
+
+Handle        theHandle;
+:::
+::::

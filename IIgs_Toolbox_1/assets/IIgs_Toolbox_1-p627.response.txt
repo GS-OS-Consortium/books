@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 627
+folio: "13-61"
+---
+
+::::{routine} $090F MenuKey
+Maps a character to the associated menu and item for that character. When your application receives a key-down event while the user is holding down the Apple key—or while the user is holding down the Apple key and another key, if the command being invoked can be repeated—the application should call {call}`MenuKey` with the character that was typed. {call}`MenuKey` highlights the appropriate menu title if the key matches and then returns the selection. The specified menu bar becomes the current menu bar.
+
+If the user makes a selection, the low-order word of the *when* element in the event record contains ID number of the item selected, and the high-order word contains the menu's ID number. The selected menu's title will remain highlighted. Use the {call}`HiliteMenu` routine to redraw the title normally. If the user doesn't make a selection, the low-order word of the *when* element in the event record will be 0.
+
+There should generally be no more than one item in the menu list with the same keyboard equivalent; if there is, {call}`MenuKey` returns the first one that it encounters.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, taskRecPtr, "POINTER to task record containing character to check"]
+- [long, barHandle, "HANDLE to menu bar, or 0 for system menu bar"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MenuKey(taskRecPtr,barHandle)
+
+WmTaskRecPtr          taskRecPtr;
+
+CtlRecHndl         barHandle;
+:::
+::::

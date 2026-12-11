@@ -1,0 +1,43 @@
+$2A03              SetAbsClamp
+                   Sets clamp values for an absolute device to new values. The clamp values limit the X
+                   and Y position of the absolute device to the specified minimum and maximum
+                   values.
+
+Parameters
+
+Stack before call
+    previous contents
+         xMinClamp              Word-Minimum clamp value for the X axis
+         xMaxClamp              Word-Maximum clamp value for the X axis
+         yMinClamp              Word-Minimum clamp value for the Y axis
+         yMaxClamp              Word-Maximum clamp value for the Y axis
+                            ~SP
+
+
+Stack after call
+
+ previous contents
+- - - - -- - - - ~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetAbsClamp(xMinClamp , xMaxClamp ,yMinClamp , yMaxClamp)
+
+                   Word        xMinClamp ;
+
+                   Word        xMaxClamp;
+
+                   Word        yMinClamp ;
+
+                   Word        yMaxClamp ;
+
+                   You can also use the following alternate form of the call:
+                   extern pascal void SetAbsClamp (clamp )
+
+                   ClampRec        clamp ;
+
+
+
+
+                                                              Miscellaneous Tool Set routines     14-37
+

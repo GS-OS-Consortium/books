@@ -1,0 +1,42 @@
+$230B                 Long2Hex
+                     Takes an unsigned Longint value and produces an Integer Math string representing the
+                     value in hexadecimal format. The string must consist of digits and blanks. If the
+                     string does not fill up the space, pad the string at the left with blanks or zeros. The
+                     ASCII characters in the output string have the high-order bit clear.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       long Value          --·         Long-Unsigned LONGINT value to be converted
+
+--         strPtr            -- ·        Long-POINTER to space for Integer Math string
+
+         strlength                       Word-Length of Integer Math string
+                                    ~SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - --
+                                    I
+                                    ~SP
+
+
+Errors                $0B04             imStrOverflow       Length of string is too short to represent the value
+
+C                     ext ern pascal vo i d Long2He x( lo ngValue,s trP tr,strLength)
+
+                      Longwo rd               l ongValue;
+
+                      Po in t e r            st r Ptr ;
+
+                      Word              s t r Le ngt h ;
+
+
+
+
+                                                                      Integer Math Tool Set routines          9-33
+

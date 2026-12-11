@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 559
+folio: "12-41"
+---
+
+::::{routine} $0A02 ReAllocHandle
+Reallocates a purged block, using new attributes.
+
+The *locationPtr* points to the starting address of the block only if the *attributes* parameter specifies fixed address or fixed bank. Otherwise, *locationPtr* is ignored.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, blockSize, "Size in bytes of block to create"]
+- [word, userID, "User ID associated with the block"]
+- [word, attributes, "Attributes (see Figure 12-9 in the section \"NewHandle\")"]
+- [long, locationPtr, "POINTER to where in memory the block is to begin"]
+- [long, theHandle, "HANDLE of the block to reallocate"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0201 | memErr | Unable to allocate block
+$0203 | notEmptyErr | Empty handle expected for this operation
+$0204 | lockErr | Illegal operation on a locked or immovable block
+$0206 | handleErr | Invalid handle
+$0207 | idErr | Invalid user ID
+:::
+
+:::{c}
+extern pascal void ReallocHandle(blockSize, userID, attributes,
+locationPtr, theHandle);
+
+LongWord		blockSize;
+
+Word		userID;
+
+Word		attributes;
+
+Pointer		locationPtr;
+
+Handle		theHandle;
+:::
+::::

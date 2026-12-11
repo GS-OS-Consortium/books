@@ -1,0 +1,31 @@
+$1BOB                Fix2Long
+                     Converts a Fixed value to its corresponding Longint value. Conversions are rounded.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace              Long-Space for result
+
+         fixedValue             Long-FIXED value to be converted
+
+                             (-SP
+
+
+Stack after call
+    previous contents
+     longlntResult              Long-Rounded LONGINT result of conversion
+
+                             <-SP
+
+Errors               None
+
+C                    extern pascal Longint Fix2Long(fixedValue )
+
+                     Fixed      fixedValue;
+
+
+
+
+                                                              Integer Math Tool Set routines       9- 11
+

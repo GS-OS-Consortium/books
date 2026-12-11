@@ -1,0 +1,36 @@
+$0Al4              LE Dispose
+                   Releases the memory allocated for a specified edit record. Call this routine when
+                   you're completely through with an edit record.
+
+
+                   Important
+                   All edit records created by ca lling LENew must be disposed of by calling
+                   LEDispose before calling LEShutDown.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         leRecHandle             Long-HANDLE to edit record
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ - - - -- -- - ~ S P
+                           I
+Errors             Memory Manager errors                DisposeHandle called; any errors returned
+                                                        unchanged
+
+C                  e xtern pascal void LEDispos e( leRecHa nd l e)
+
+                    LERec Hndl      l eRe c Hand le ;
+
+
+
+
+l 0-22      LineEdlt Tool Set routines
+

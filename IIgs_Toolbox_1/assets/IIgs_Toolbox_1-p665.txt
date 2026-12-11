@@ -1,0 +1,49 @@
+$0803              WriteBParam
+                   Writes data to a specified parameter in Battery RAM. The data is written to the
+                   location specified by the paramRejNum, as described in Table 14-3.
+
+
+                   Important
+                   The WrlteBParam routine affects the default system configuration. which will be
+                   used the next time the system Is booted. The routine does not change the
+                   current system configuration.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         theData                    Word-Data to be written (low-order byte only)
+     paramRefNum                 Word-Parameter reference number (see Table 14-3)
+                               f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                               I
+Errors             None
+
+C                   extern pascal void WriteBParam(theData,paramRefNum)
+
+                   Word            theData;
+
+                    Word           paramRefNum;
+
+
+
+
+Assembly-language example
+            PEA     $0005                     Data in low byte
+
+            PEA      $ 002 8                  Reference number specifying startup slot
+
+             WriteBParam
+                                                                                (continued)
+
+
+
+
+                                                                 Miscellaneous Tool Set routines     14-11
+

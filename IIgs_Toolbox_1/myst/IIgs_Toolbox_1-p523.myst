@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 523
+folio: "12-5"
+---
+
+## Pointers and handles
+
+Because the Memory Manager on the {iigs}`Apple IIGS` can move memory blocks, an application cannot use a simple pointer to access the blocks. Instead, each time the Memory Manager allocates a memory block, it returns to the requesting application a handle referencing that block.
+
+A **handle** is a pointer to a **master pointer**; it is the address of a fixed (immovable) location that contains the address of the block. If the Memory Manager changes the location of the block, it updates the address in the fixed location; the value of the handle itself is not changed. Thus, the application can use the handle to access the block, no matter how often the block itself is moved in memory. Figure 12-2 illustrates a handle.
+
+:::{figure} figures/memory-handle.png
+:label: fig-memory-handle
+Memory handle
+:::
+
+If a segment will always be fixed in memory (locked or nonmovable), it may be referenced by a pointer instead of a handle. To obtain a pointer to a particular block or location, an application can **dereference** the block's handle. The application reads the address stored in the location pointed to by the handle; that address is the pointer to the block. Of course, if the Memory Manager moves the block, the pointer is no longer valid.
+
+:::{important}
+After a handle has been dereferenced, certain system calls or toolbox calls might cause memory compaction, which would then make the pointer to the block invalid. In that case, your application must dereference the handle again. However, compaction won't occur unexpectedly; that is, toolbox calls made from interrupt handlers cannot force compaction. This means that unlocked blocks can safely be dereferenced so long as no system or toolbox calls are made between the dereference and the use of the handle.
+:::

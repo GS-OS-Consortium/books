@@ -1,0 +1,63 @@
+        FFFF-->                                                  FFFF-->
+
+
+
+
+       EOOO-->                                                  EOOO-->
+                       Language Card                                         Language Cord
+       DOOO--> -    - - --+--------'                            DOOO--> 1 - - - - - - - + -- - - - ~
+                       ROM                                                    ROM
+       COOO-->
+
+
+
+
+                                   Bank $00                                               Bank $01
+
+
+       OCOO-->                                                 OCOO-->
+       0800-->                    Text page 2                  0800-->                  Text page 2
+       0000-->                    Direct page, stack,          0000-->                  Direct page , stack,
+                                  text page 1                                           text page 1
+
+        FFFF- >                                                  FFFF-->
+
+
+
+
+       EOOO-->                                                  EOOO-->
+                       Language Card                                          Language Card
+       DOOO-->                                                  DOOO-->
+                  1--- - - --+-- - - - - - - - '                           -----+-----~
+                       ROM                                                    ROM
+       COOO-->                                                 COOO-->
+                  - - -- --<                                               r------1
+
+
+
+                                   Bank $EO                                               Bank $El
+                                                                                        Super Hi-Res
+       6000-->
+
+                                  Hi-Res pag es 1and 2                                  Hi-Res pages 1and 2
+       2000-->
+
+                                  Rese rved                                            Reserved
+       OCOO-->                                                 OCOO-->
+                  1-------1                                            t - - - - - --1
+       0800--> -    - - - --< Text page 2                      0800-->
+                                                                       1-------1
+                                                                                       Text page 2
+       0000-->                    Dire ct page, stack,         0000-->                 Direct page , stack ,
+                                  t ext page 1                                         text page 1
+
+                                                         Allocatable , but special
+        Unmanage d M e mory                              (lie + video memory)
+
+          Allocatabl e M e mory
+Figure 12-1
+Memory Manager memory use
+For more information about the memory layout, see the Apple JIGS Hardware
+Reference.
+12-4         Chapter 12: Memory Manager
+

@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 489
+folio: "10-45"
+---
+
+::::{routine} $1A14 LEToScrap
+Copies the LineEdit scrap to the desk scrap.
+
+:::{important}
+The Scrap Manager must have already been loaded and started up.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+Scrap Manager errors
+:::
+
+:::{c}
+extern pascal void LEToScrap ()
+:::
+::::

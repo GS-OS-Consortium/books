@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 549
+folio: "12-31"
+---
+
+::::{routine} $2102 HLockAll
+Locks all of the blocks belonging to a specified user ID. Locked blocks cannot be moved or purged during memory compaction.
+
+:::{note} Note
+See the section "User IDs" in this chapter for more information about user IDs.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "User ID whose blocks are to be locked"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0207 | idErr | Invalid user ID
+:::
+
+:::{c}
+extern pascal void HLockAll(userID)
+
+Word userID;
+:::
+::::

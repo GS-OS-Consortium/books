@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 581
+folio: "13-15"
+---
+
+:::{note} Note
+Because you cannot type a $\sqrt{}$ character from the keyboard, you must write a line of code that looks something like the following fragment of 65816 assembly language (the ASCII equivalent for $\sqrt{}$ is 18):
+
+`dc c'--Item-string 2\BC',i1'18'c'UN257',i1'0'`
+:::
+
+Using just the @ symbol in a title provides the Apple logo. The @ must follow the character denoting a menu title and then be followed by an end-of-line mark (carriage return). Do not place a space before or after the @, as you should with other menu titles.
+
+An example of an Apple logo menu title is as follows:
+
+`$$\@\NlX` Apple logo title; ID = 1, color replace highlighting
+
+A single dash (-) as an item's text denotes a dividing line. Special characters apply to dividing lines. Dividing lines should be marked as dimmed with $D$. For example, if the $>$ character denotes an item line, the code
+
+`>>-\N256D`
+
+will produce a dashed, dimmed dividing line.
+
+## Dividing lines and underlines
+
+There are two standard ways to separate groups of items. The first is to use a **dividing line**, created with an item string that has only a place-holding character and a single dash. It uses the space of an entire item and an entire item record. The second way is to use an **underline**, set either in the menu line or SetMitemFlag. This will draw a solid line on the bottom line of the item. The underlined item doesn't use any more space, on the screen or in memory, than the item does without the underline.
+
+The advantages of underlines are that they save memory, the menu draws faster, the user has to move the mouse less to move from the menu's title to the last item in the menu, and you can put more items in the menu and still have dividing lines. The disadvantage of underlines is that there isn't as much space separating items, which is the dividing line's function.

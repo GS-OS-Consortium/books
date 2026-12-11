@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 693
+folio: "14-39"
+---
+
+::::{routine} $2603 PackBytes
+Packs bytes into a special format that uses less storage space.
+
+When the call is finished, the pointer to the area to be packed is moved forward to the next packable byte, and the size of area pointed to by the second input parameter is reduced by the number of bytes traversed.
+
+The packed data is in the form of 1 byte containing a flag in the first 2 bits and a count in the remaining 6 bits, followed by 1 or more data bytes, depending on the flags, as follows:
+
+00xxxxxx : (xxxxxx : 0 ~ 63) = 1 to 64 bytes follow—all different
+01xxxxxx : (xxxxxx : 2, 4, 5, or 6) = 3, 5, 6, or 7 repeats of next byte
+10xxxxxx : (xxxxxx : 0 ~ 63) = 1 to 64 repeats of next 4 bytes
+11xxxxxx : (xxxxxx : 0 ~ 63) = 1 to 64 repeats of next byte taken as 4 bytes
+                                                (as in 10xxxxxx case)
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, startHandle, "POINTER to POINTER to start of area to be packed"]
+- [long, sizePtr, "POINTER to Word containing the size of the area"]
+- [long, bufferPtr, "POINTER to start of the output buffer area"]
+- [word, bufferSize, "Size of the output buffer area"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, numPackbytes, "Number of packed bytes generated"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

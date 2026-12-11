@@ -1,0 +1,45 @@
+Printer information subrecord
+The printer information subrecord (the print record field pr!nfo) gives you the
+information needed for page composition. The structure of the printer information
+subrecord is shown in Figure 15-8.
+
+Offset       Field
+         ~----~
+   so        iDev     Word-Printer type; l = lmageWriter, 3 = LaserWriter
+
+    2
+             iVres    Word- Vertical resolution of printer
+    3 1--------l
+    4
+         iHRes   Word-Horizontal resolution of printer
+    5
+         1--------l
+    6
+         '   ,Page   i Four words-RECT defining page rectangle
+   ODb~~"J
+Figure 15-8
+Printer Information subrecord
+
+The tDev field identifies which type of printer the user selected in the Choose Printer
+dialog.
+The rPage field is the page rectangle, representing the boundaries of the printable
+page. The GrafPort's boundsRect, portRect, and clipRgn are set to this rectangle. Its
+top-left corner always has coordinates (0,0); the coordinates of the bottom-right
+corner give the maximum page height and width attainable on the given printer, in
+pixels. Typically these are slightly less than the physical dimensions of the paper,
+because of the printer's mechanical limitations. The value of rPage is set as a result of
+the style dialog.
+The rPage rectangle is inside the paper rectangle, specified by the print record
+rPaper field. The rPaper field gives the physical paper size, defined in the same
+coordinate system as rPage. Thus, the top-left coordinates of the paper rectangle are
+typically negative, and the bottom-right coordinates are greater than those of the
+page rectangle.
+The iVRes and iHRes fields contain the printer's vertical and horizontal resolution in
+pixels per inch. Thus, if you divide the width of rPage by iHRes, you get the width of
+the page rectangle in inches.
+
+
+
+
+                                                                                   Print records   15-11
+

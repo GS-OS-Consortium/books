@@ -1,0 +1,65 @@
+---
+title: ""
+pdf_page: 701
+folio: "14-47"
+---
+
+### Assembly-language example
+
+This example replaces a word in lowercase format with its uppercase equivalent.
+
+```
+*    Changes "robert irwin eagle toranaga marcia houdini berns"
+
+*       into "robert irwin EAGLE toranaga marcia houdini berns"
+
+MG          START
+
+            lda         #Name                       ; Set pointer to name
+
+            sta         DestPtr
+
+            lda         #^Name
+
+            sta         DestPtr+2
+
+            lda         #48                         ; Get length
+
+            sta         DestLen
+
+
+
+            PUSHWORD    #0                          ; Space for result
+
+            PUSHLONG    DestPtr                     ; Pointer to text string to manipulate
+
+            PUSHLONG    #DestLen                    ; Pointer to word with number bytes to change
+
+            PUSHLONG    #eagleLC                    ; Points to "eagle" (lowercase)
+
+            PUSHWORD    #5                          ; "eagle" has 5 letters
+
+            PUSHLONG    #eagleUC                    ; Pointer to "EAGLE" (uppercase)
+
+            PUSHWORD    #5                          ; "EAGLE" has 5 letters
+
+            PUSHLONG    #PAD                        ; Pad character (don't care for this example)
+
+            _MUNGER
+
+            pla                                     ; (This will be 0, as will pad)
+
+            rts
+
+DestPtr     ds          4                           ; On entry will point to name
+
+DestLen     ds          2                           ; On entry will be set to "NLen"
+
+PAD         ds          2                           ; Pad value
+
+eagleLC     dc          c'eagle'
+
+eagleUC     dc          c'EAGLE'
+
+name        dc          c'robert irwin eagle toranaga marcia houdini berns'
+```

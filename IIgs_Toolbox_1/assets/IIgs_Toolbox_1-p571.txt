@@ -1,0 +1,44 @@
+Color number 1 is reserved for drawing the Apple logo as the title for the Desk
+Accessory menu. Therefore, color number 1 should not be used as the color for the
+bar, as the inverse colors for the bar, or as the outline color. The color can be used
+for menus, items, window menu bars, and the rest of the screen.
+
+
+
+Window menu bars
+In addition to the system menu bar, your application can have various window
+menu bars (see Figure 13-2). These can appear anywhere on the screen and in
+windows.
+
+
+                                                      System menu bar
+
+
+
+        Layout Arrange             Color              Window menu bar
+           This is my memo that I wan t to send to
+           everyone .
+
+
+
+
+Figure 13-2
+Window menu bar
+
+Window menu bars are provided to give you more flexibility and to address the
+limited resolution in 320 mode. However, be careful when using window menu bars;
+your application may be better served by a revised system menu bar. In addition,
+there are several factors which you must consider, including the following:
+• TaskMaster doesn't handle events in the content region of a window; thus, your
+  application must handle events coming from a window menu bar.
+• To affect a window menu bar, you must first install as the current Grafport the port
+  of the window that owns the menu bar.
+• Because the menus will be drawn in the window's port, they will be dipped to that
+  port's clip region; thus, the menus must fit inside the content region of the window
+  or parts of the menus will not be visible to the user.
+
+
+
+
+                                                                                    Menu bars   13-5
+

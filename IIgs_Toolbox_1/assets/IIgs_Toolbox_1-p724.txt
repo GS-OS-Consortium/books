@@ -1,0 +1,49 @@
+Table 14-12
+Miscellaneous Tool Set error codes
+
+Code          Name                   Description
+
+System failure codes
+$0001         pdosUnClmdintErr       Unclaimed interrupt (ProDOS 16)
+$0004         divByZeroErr           Division by 0
+$000A         pdosVCBErr             Volume control block unusable (ProDOS 16)
+$000B         pdosFCBErr             File control block unusable (ProDOS 16)
+$000C         pdosB1k0Err            Block zero allocated illegally (ProDOS 16)
+$000D         pdosintShdwErr         Interrupt with I/0 shadowing off (ProDOS 16)
+$0015         segLoaderlErr          Segment Loader error
+$0017         sPackageOErr           Can't load a package
+$0018         packagelErr            Can't load a package
+$0019         package2Err            Can't load a package
+$001A         package3Err            Can't load a package
+$001B         package4Err            Can't load a package
+$001C         packageSErr            Can't load a package
+$001D         package6Err            Can't load a package
+$001E         package7Err            Can't load a package
+$0020         package8Err            Can't load a package
+$0021         package9Err            Can't load a package
+$0022         packagelOErr           Can't load a package
+$0023         packagellErr           Can't load a package
+$0024         packagel2Err           Can't load a package
+$0025         outOfMemErr            Out of memory
+$0026         segLoader2Err          Segment Loader error
+$0027         fMapTrshdErr           File map destroyed
+$0028         stkOvrFlwErr           Stack overflow
+$0030         psinstDiskErr          Please insert disk (File Manager alert)
+$0032-53                             Memory Manager errors
+$0100         stupVolMntErr          Can't mount system startup volume
+Miscellaneous Tool Set error codes
+$0301         badinputErr            Bad input parameter
+$0302         noDevParamErr          No device for input parameter
+$0303         taskinstlErr           Specified task already in Heartbeat queue
+$0304         noSigTaskErr           No signature detected in task header
+$0305         queueDmgdErr           Damaged Heartbeat queue detected
+$0306         taskNtFdBrr            Specified task not in queue
+$0307         firmTaskErr            Unsuccessful firmware task
+$0308         hbQueueBadErr          Damaged Heartbeat queue detected
+$0309         unCnctdDevErr          Dispatch attempted to unconnected device
+$030B         idTagNtAvlErr          No ID tag available
+
+
+
+14-70       Chapter 14: Miscellaneous Tool Set
+

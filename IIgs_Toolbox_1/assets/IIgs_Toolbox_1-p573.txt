@@ -1,0 +1,45 @@
+Keyboard equivalents for commands
+Your program can set up a keyboard equivalent for any of its menu commands to
+allow the user to invoke the command from the keyboard. The character you specify
+for a keyboard equivalent will usually be a letter that the user can type in either
+uppercase or lowercase. For example, typing either C or c while holding down the
+Apple key invokes the command whose equivalent is C
+•:• Note: For consistency with the Apple Human Interface Guidelines, you should
+    specify the letter in uppercase in the menu.
+
+
+
+Using the Menu Manager
+This section discusses how the Menu Manager routines fit into the general flow of an
+application and gives you an idea of which routines you'll need to use under normal
+circumstances. Each routine is described in detail later in this chapter.
+The Menu Manager depends upon the presence of the tool set shown in Table 13-2
+and requires that at least the indicated version of the tool set be present.
+
+Table 13-2
+Menu Manager-other tool sets required
+
+Tool set      Tool set               Minimum version
+number        name                   needed
+
+$01    #01    Tool Locator           1.2
+$02    #02    Memory Manager         1.2
+$04    #04    QuickDraw II           1.2
+$06    #06    Event Manager          1.0
+$OE    #14    Window Manager         1.3
+$10    #16    Control Manager        1.3
+
+The first Menu Manager call that your application must make is MenuStartUp. When
+you quit your application, you must call MenuShutDown.
+The procedure described on the following pages presents the steps necessary to set
+up the menu bar using 65C816 assembly language. The procedure basically consists
+of the following steps (the next few sections explain these steps in detail):
+1 . Initialize the Menu Manager.
+2 . Define the menus and items.
+3 . Set the sizes of the menu bar and menus.
+4 . Draw the menu bar.
+5. Accept input from the user, either with or without the Window Manager routine
+    TaskMaster.
+
+                                                                   Using the Menu Manager   13- 7
+

@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 586
+folio: "13-20"
+---
+
+**menuProc:** A value of 0 to 255 in this field means that a standard definition procedure is being used. Values greater than 255 are considered to be the address of a custom menu definition procedure and are called accordingly. See the section "Defining Your Own Menus" in this chapter for more information about custom menus.
+
+**menuFlag:** This is a bit flag controlling various menu attributes, as shown in Figure 13-9.
+
+:::{important}
+The undefined bits in Figure 13-9 are reserved for internal use by the Menu Manager; their values must not be changed by an application.
+:::
+
+:::{figure} figures/figure-13-9.png
+:label: fig-13-9
+The *menuFlag* values (*Note:* At the time of publication, the invisible flag was not yet implemented.)
+:::
+
+**menuRes:** This byte is reserved and should not be relied on for information nor modified by an application.
+
+**firstItem:** This byte is reserved for the future implementation of menus that can be scrolled. This field should not be relied on for information nor modified by applications written before the implementation is defined.
+
+**numOfItems:** This byte is reserved for the future implementation of scrollable menus. This field should not be relied on for information, nor modified by applications written before the implementation is defined.
+
+**titleWidth:** The width of the title can be set to any value between 1 and $FFFF (unsigned). The value is used to highlight the title and compute where the next menu title should start. The title's text is left justified.
+
+**titleName:** This field indicates a pointer to the string to be used for the menu title. The first byte of the string should be the length of the string followed by the ASCII text. Custom menus may store any type of value desired, so long as the title is drawn by the custom definition procedure.

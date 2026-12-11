@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 533
+folio: "12-15"
+---
+
+To allocate memory for the application's own purposes, you must use one or more Memory Manager {call}`NewHandle` calls and assign to the memory blocks you acquire the appropriate user ID and allocation attributes. After you have acquired blocks of memory, you can temporarily lock a single block by using the {call}`HLock` routine or lock all of the blocks associated with a particular user ID by using the {call}`HLockAll` routine.
+
+When your application no longer needs the blocks to be locked, you should unlock them with the {call}`HUnlock` or {call}`HUnlockAll` routine, so that the Memory Manager may move them during compaction. If you are temporarily through using the blocks, you can set their purge levels by using the {call}`SetPurge` or {call}`SetPurgeAll` routine. If the Memory Manager needs more space, it can then purge those blocks.
+
+If the Memory Manager does purge the blocks, you can restore the block with the same attributes, user ID, and size by using the {call}`RestoreHandle` routine, or you can reallocate the block with new characteristics by using the {call}`ReAllocHandle` routine.
+
+:::{important}
+If the Memory Manager purges the blocks, the data in them is lost. Your application has the responsibility to save and restore the data appropriately.
+:::
+
+When your application is completely done with its own private memory, it should call the {call}`DisposeAll` routine and specify the appropriate user ID (usually an ID with a modified *auxID* field) to discard all of that memory.
+
+:::{important}
+Do not call {call}`DisposeAll` with the unmodified master user ID.
+:::

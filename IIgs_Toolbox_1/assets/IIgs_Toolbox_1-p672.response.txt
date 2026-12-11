@@ -1,0 +1,61 @@
+---
+title: ""
+pdf_page: 672
+folio: "14-18"
+---
+
+C
+
+```c
+extern pascal FWRec FWEntry(aRegValue, xRegValue, yRegValue, eModeEntryPt)
+
+    Word    aRegValue;
+
+    Word    xRegValue;
+
+    Word    yRegValue;
+
+    Word    eModeEntryPt;
+```
+
+### Assembly-language example
+
+```assembly
+        lda           #$0000
+
+        pha                                 ; Space for result
+
+        pha                                 ; Space for result
+
+        pha                                 ; Space for result
+
+        pha                                 ; Space for result
+
+        pea           A_Val                 ; Low byte = A register on FW entry
+
+        pea           X_Val                 ; Low byte = X register on FW entry
+
+        pea           Y_Val                 ; Low byte = Y register on FW entry
+
+        pea           FW_Addr               ; Apple II monitor ROM entry point to be called
+
+        _FWENTRY
+
+        pla                                 ; Save returned Y Reg
+
+        sta           Y_Result
+
+        pla                                 ; Save returned X Reg
+
+        sta           X_Result
+
+        pla                                 ; Save returned A Reg
+
+        sta           A_Result
+
+        pla                                 ; Save returned P Reg
+
+        sta           P_Result
+
+        bcs           error                 ; To error routine if tool returned an error
+```

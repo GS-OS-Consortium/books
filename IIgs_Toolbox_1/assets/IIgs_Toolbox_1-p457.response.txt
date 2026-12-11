@@ -1,0 +1,43 @@
+---
+title: LEStartUp
+pdf_page: 457
+folio: "10-13"
+---
+
+::::{routine} $0214 LEStartUp
+Starts up the LineEdit Tool Set for use by an application and allocates a handle for the LineEdit scrap. The scrap is initially empty.
+
+:::{important}
+You should call LEStartUp even if your application doesn't use LineEdit, so that desk accessories, dialog boxes, and alert boxes will work correctly.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "ID number of the application"]
+- [word, dPageAddr, "Bank $0 starting address for one page of direct-page space"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1401 | leDupStrtUpErr | LEStartUp already called
+---|---|---
+Memory Manager errors | NewHandle routine called; any errors returned<br>unchanged
+:::
+
+:::{c}
+extern pascal void LEStartUp(userID , dPageAddr);
+
+Word    userID;
+
+Word    dPageAddr;
+:::
+::::

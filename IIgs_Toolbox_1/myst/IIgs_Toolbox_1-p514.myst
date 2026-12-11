@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 514
+folio: "11-22"
+---
+
+::::{routine} $0D1C SelectMember
+Selects a specified member, deselects any other selected members in the list, and scrolls the list so that the specified member is at the top of the list display.
+
+:::{important}
+The specified member is not selected if it is disabled.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, memberPtr, "POINTER to member to be selected"]
+- [long, listRecPtr, "POINTER to list record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SelectMember (memberPtr , listRecPtr )
+
+MemRecPtr       memberPtr ;
+
+ListRecPtr       listRecPtr;
+:::
+::::

@@ -1,0 +1,48 @@
+ iteml
+                                        ; (Perform whatever action the item dict a tes )
+                pea       0             ; Pass FALSE to unhighlight the menu title
+                lda       TaskData+2    ; Get menu ' s ID, returned from MenuKey or MenuSelect
+                pha                     ; Pass the menu ' s ID number
+                 HiliteMenu             ; Unhighlight the menu ' s title after item task action
+
+
+                jmp       poll          ;Return to polling
+
+
+ Without TaskMaster
+The following example does not use TaskMaster:
+ poll          pha                      ; Space for returned value
+               pea        $002E         ; Accept at least key and mouse events
+               pea     TaskRecl - 16    ;Pass pointer to event record
+               pea     TaskRec
+
+                Get Next Event
+
+               pla                     ; Get return flag
+               beq     poll            ;Was there an event?
+
+
+               lda     what            ;Get event code
+               cmp     #3              ; Keypress event?
+               beq     ck_key
+
+               cmp     it5             ; Autokey event?
+               hne    ck button
+
+
+ck_ key        pea    TaskRecl-16      ;Pass TaskRec , which contains key pressed in ' message '
+               pea    TaskRec
+              pea     0                ;Use current menu bar flag
+              pea     0
+
+              _MenuKey
+
+              bra     ck Menu          ;Execute common menu selection routine
+
+
+ck button     cmp     #1               ; Mouse down event?
+              bne     poll             ; If not key or button, continue to poll
+
+
+                                                               Using the Menu Manager      13- 11
+

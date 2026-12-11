@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 706
+folio: "14-52"
+---
+
+::::{routine} $1303 DelHeartBeat
+Deletes a specified task from the Heartbeat Interrupt Task queue.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, taskPtr, "POINTER to the task header"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0305 | queueDmgdErr | Damaged Heartbeat queue detected
+$0306 | taskNtFdErr | Specified task not in queue
+:::
+
+:::{c}
+extern pascal void DelHeartBeat (taskPtr)
+
+    Pointer         taskPtr;
+:::
+::::

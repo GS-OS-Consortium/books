@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 740
+folio: "15-16"
+---
+
+The ImageWriter II can print horizontally at 160 dots per inch and vertically at 144. With a color ribbon, which consists of bands of cyan, magenta, yellow, and black, the ImageWriter II supports eight possible colors per dot. These color dot combinations, except for black, are composed of all the different mixtures of the colors cyan, magenta, and yellow. Black is represented by the black ribbon, and no other color dots include black and another color.
+
+The color screen is initially converted into color pixels before the screen-to-printer transformation occurs. Each pixel consists of a total of 12 bits: 4 bits each for red, blue, and green (RGB). Thus, each color has 16 possible levels, and each pixel has 4096 possible colors (or levels). The first part of the algorithm must convert these RGB pixels into color pixels that the printer understands. These pixels consist of three colors: cyan, magenta, and yellow (CMY).
+
+This conversion routine performs a straightforward matrix multiplication to achieve the translation from RGB to CMY space. All level information is retained, which means that the CMY result is also 4 bits per color. The matrix values used for this translation are described at the end of this section.
+
+After the algorithm has calculated the CMY levels, it enters the second translation phase: converting from 16 levels of each color to a number of color levels supported by the printer. The number of color levels and the resolution (color pixels per inch) can be traded off by the higher-level software routines. For example, at 160 color pixels per inch (ppi), each pixel can represent one of 8 possible colors, but if the resolution is cut in half (80 ppi), then each pixel has 27 possible colors. Table 15-3 illustrates the possible tradeoffs allowed by the low-level driver.
+
+:::{table} Resolution, colors, and gray scales
+| Average <br> resolution (ppi) | Colors <br> per pixel | Levels per <br> ribbon color | Gray-scale <br> levels
+|---|---|---|---
+| 160 | 8 | 2 | 2
+| 80 | 27 | 3 | 3
+| 40 | 125 | 5 | 5
+| 20 | 729 | 9 | 9
+:::
+
+The gray-scale column in Table 15-3 helps clarify how the colors-per-pixel value is determined. For example, when there are only 40 pixels per inch, there can be 4 possible dots for each pixel (as determined by the 160-dots-per-inch capability of the printer). These 4 possible dots represent five different levels of brightness: 0 dots, 1 dot, 2 dots, 3 dots, and 4 dots can be printed at a time. Regardless of which 3 dots are printed, the eye will perceive the same amount of brightness and color from that pixel. Since there are 3 possible colors (CMY) that can be printed at each dot, this means that there are $5^3$, or 125, possible colors.

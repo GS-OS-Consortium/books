@@ -1,0 +1,38 @@
+---
+title: "LEDispose"
+pdf_page: 466
+folio: "10-22"
+---
+
+::::{routine} $0A14 LEDispose
+Releases the memory allocated for a specified edit record. Call this routine when you're completely through with an edit record.
+
+:::{important}
+All edit records created by calling {call}`LENew` must be disposed of by calling {call}`LEDispose` before calling {call}`LEShutDown`.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | DisposeHandle called; any errors returned unchanged
+:::
+
+:::{c}
+extern pascal void LEDispose(leRecHandle)
+
+LERecHndl leRecHandle;
+:::
+::::

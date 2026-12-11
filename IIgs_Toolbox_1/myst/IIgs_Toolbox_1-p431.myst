@@ -1,0 +1,46 @@
+---
+pdf_page: 431
+folio: "9-29"
+---
+
+::::{routine} $260B Int2Dec
+Takes a signed or unsigned Integer and produces an Integer Math string representing the value in decimal format. The string must consist of digits and blanks. If the string does not fill up the space, pad the string at the left with blanks or zeros.
+
+The ASCII characters in the string have the high-order bit clear. If *wordValue* is signed and negative, the string will contain an ASCII minus sign to the left of the most significant digit.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordValue, "INTEGER to be converted"]
+- [long, strPtr, "POINTER to space for Integer Math string"]
+- [word, strlength, "Length of Integer Math string"]
+- [word, signedFlag, "BOOLEAN; TRUE if wordValue is signed, FALSE if unsigned"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0B04 | imStrOverflow | Length of string is too short to represent the value
+:::
+
+:::{c}
+extern pascal void Int2Dec(wordValue,strPtr,strLength,signedFlag)
+
+Integer          wordValue;
+
+Pointer          strPtr;
+
+Word          strLength;
+
+Boolean          signedFlag;
+:::
+::::

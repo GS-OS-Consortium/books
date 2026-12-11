@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 633
+folio: "13-67"
+---
+
+::::{routine} $2D0F NewMenu
+Allocates space for a menu list and its items. A menu string that describes menu titles, items, and special flags must be passed to the routine. See the section "Menu Lists: Menu Lines and Item Lines" in this chapter for the format needed.
+
+The menu pointed to by *menuStringPtr* can then be inserted in the default system menu bar by an {call}`InsertMenu` call.
+
+Call {call}`DisposeMenu` to deallocate the menu list when you are finished. To set the colors of the menu bar, see the section "SetBarColor" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, menuStringPtr, "POINTER to an array of menu lines and item lines"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, menuHandle, "HANDLE to menu; 0 if error"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal CtlRecHndl NewMenu (menuStringPtr)
+Pointer        menuStringPtr;
+:::
+::::

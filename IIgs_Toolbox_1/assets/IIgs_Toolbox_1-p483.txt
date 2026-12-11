@@ -1,0 +1,47 @@
+$0B14               LESetText
+                    Incorporates a copy of the specified text into the specified edit record.
+                    The selection range is set to an insertion point at the end of the text. If the textlength
+                    parameter is greater than the maximum text length allowed for the edit record, only
+                    the maximum number of characters allowed will be copied into the edit record.
+
+
+                    Important
+                    The text pointed to by textPtr must not contain a Pascal-type length byte;
+                    the length of the text Is passed as the textlength parameter.
+
+                    LESetText doesn't redraw the text, so call the Window Manager routine InvalRect
+                    afterward, if necessary. Pass the InvalRect routine a pointer to the edit record's view
+                    rectangle, so that the view rectangle will be added to the window's update region.
+
+Parameters
+
+Stack before call
+     previous contents
+--        textPtr            --·         Long-POINTER to text
+
+         textlength                      Word-INTEGER; number of characters in text
+
+--     leRecHandle           --·         Long-HANDLE to edit record
+
+                                    f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - f- SP
+                                    I
+Errors              Memory Manager errors                      Returned unchanged
+                    QuickDraw II errors                        Returned unchanged
+
+C                   e xtern pascal v oid LESetText (t extPtr , te xtLength , leRe cHa ndl e )
+
+                      Po i nt e r          textPtr ;
+
+                    Word                te xt Length ;
+
+                    LERecHnd l                leRe cHandle ;
+
+
+                                                                            LineEdit Tool Set routines   10-39
+

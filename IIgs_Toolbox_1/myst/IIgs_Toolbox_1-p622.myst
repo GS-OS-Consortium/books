@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 622
+folio: "13-56"
+---
+
+::::{routine} $2C0F HiliteMenu
+Highlights or unhighlights the title of a specified menu. The routine should be called with *hiliteFlag* FALSE and the *menuNum* of the selected menu after your application has finished acting on a menu selection.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, hiliteFlag, "BOOLEAN; FALSE to draw normally, TRUE to highlight title"]
+- [word, menuNum, "ID of menu"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void HiliteMenu(hiliteFlag,menuNum);
+
+Boolean     hiliteFlag;
+
+Word        menuNum;
+:::
+::::
+
+::::{routine} $2F0F InitPalette
+Reinitializes the palette needed for the color Apple logo in the system menu bar. The routine changes the scan-line byte for lines 2 through 9 to the first color from color tables 1 through 6.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InitPalette()
+:::
+::::

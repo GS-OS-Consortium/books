@@ -1,0 +1,46 @@
+$2COF              HiliteMenu
+                   Highlights or unhighlights the title of a specified menu. The routine should be called
+                   with hiliteFlag FALSE and the menuNum of the selected menu after your application
+                   has finished acting on a menu selection.
+
+Parameters
+
+Stack before call
+
+    previous contents
+        hiliteFlag               Word- BOOLEAN; FALSE to draw normally, TRUE to highlight title
+       menuNum                   Word- ID of menu
+                               f-SP
+
+Stack after call
+
+  previous contents
+ - - -- - - - - f-SP
+                           I
+Errors             None
+
+C                  extern p a scal void HiliteMenu (hiliteFlag , me nuNum )
+
+                   Boole a n       hiliteFlag ;
+
+                   Word         menuNum ;
+
+
+
+
+$2FOF               Init Palette
+                   Reinitializes the palette needed for the color Apple logo in the system menu bar. The
+                   routine changes the scan-line byte for lines 2 through 9 to the first color from color
+                   tables 1 through 6.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors              None
+
+C                   extern pascal voi d InitPalette ()
+
+
+
+
+13-56     Menu Manager routines
+

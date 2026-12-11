@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 727
+folio: "15-3"
+---
+
+:::{table} Print Manager routines and their functions
+| Routine | Description
+| --- | ---
+| **Housekeeping routines** |
+| {call}`PMBootInit` | Initializes the Print Manager; called only by the Tool Locator—must not be called by an application
+| {call}`PMStartUp` | Starts up the Print Manager for use by an application
+| {call}`PMShutDown` | Shuts down the Print Manager
+| {call}`PMVersion` | Returns the version number of the Print Manager
+| {call}`PMReset` | Resets the Print Manager; called only when the system is reset—must not be called by an application
+| {call}`PMStatus` | Indicates whether the Print Manager is active
+| **Print record and dialog routines** |
+| {call}`PrDefault` | Fills the fields of a specified print record with default values for the appropriate printer
+| {call}`PrValidate` | Checks the contents of the specified print record for compatibility with the current version number of the Print Manager and the currently installed printer
+| {call}`PrStlDialog` | Conducts a style dialog with the user to determine the page dimensions and other information needed for page setup
+| {call}`PrJobDialog` | Conducts a job dialog with the user to determine the print quality, range of pages to print, and so on
+| {call}`PrChoosePrinter` | Conducts a Choose Printer dialog with the user to determine the printer and port driver to use
+| **Printing routines** |
+| {call}`PrOpenDoc` | Initializes a GrafPort for use in printing a document, makes it the current port, and returns a pointer to the port
+| {call}`PrCloseDoc` | Closes the GrafPort being used for printing
+| {call}`PrOpenPage` | Begins a new page
+| {call}`PrClosePage` | Ends the printing of the current page
+| {call}`PrPicFile` | Prints a spooled document
+| {call}`PrPixelMap` | Prints all or part of a specified pixel map
+| **Error handling routines** |
+| {call}`PrError` | Returns the last printer error code left during the printing loop by Print Manager routines
+| {call}`PrSetError` | Stores a specified value into the global variable where the Print Manager keeps its printer error code
+| **Printer driver and port driver routines** |
+| {call}`PrDriverVer` | Returns the version number of the currently installed printer driver
+| {call}`PrPortVer` | Returns the version number of the currently installed port driver
+:::

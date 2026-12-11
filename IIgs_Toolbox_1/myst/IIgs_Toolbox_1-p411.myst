@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 411
+folio: "9-9"
+---
+
+::::{routine} $290B Dec2Long
+Takes an Integer Math string representing a decimal value and produces a Longint value. The string should be right-justified and may be padded at the left with blanks or zeros. The ASCII characters in the string may have the high-order bit either set or clear.
+
+If the value is signed, the string may contain an ASCII plus or minus sign directly in front of the most significant digit.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for the result"]
+- [long, strPtr, "POINTER to Integer Math string"]
+- [word, strLength, "Length of Integer Math string"]
+- [word, signedFlag, "0 if longIntResult is unsigned, nonzero if longIntResult is signed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longIntResult, "LONGINT equivalent of the Integer Math string"]
+- sp
+:::
+:::
+
+:::{errors}
+$0B02 | imIllegalChar | Illegal character in string
+$0B03 | imOverflow | Signed value is greater than 2,147,483,647 or less than -2,147,483,648, or unsigned value is greater than 4,294,967,295
+:::
+
+:::{c}
+extern pascal Longint Dec2Long (strPtr,strLength,signedFlag)
+
+Pointer           strPtr;
+
+Word           strLength;
+
+Boolean           signedFlag;
+:::
+::::

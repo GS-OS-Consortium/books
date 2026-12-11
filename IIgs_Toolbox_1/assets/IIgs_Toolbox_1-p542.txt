@@ -1,0 +1,32 @@
+$1002              DisposeHandle
+                   Discards a specified block and deallocates its handle. The block is purged regardless
+                   of locked status and purge level.
+
+Parameters
+
+Stack before call
+    previous contents
+         theHandle                Long-HANDLE of the block to be discarded
+
+                              f- SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - --
+                              I
+                              f- SP
+
+
+Errors               $0206        handleErr         Invalid handle
+
+C                    extern pascal void DisposeHandle (theHandle )
+
+                     Handle        theHandle ;
+
+
+
+
+12-24       Memory Manager routines
+

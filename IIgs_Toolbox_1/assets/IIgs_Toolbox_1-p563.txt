@@ -1,0 +1,38 @@
+$2502              Set Purge All
+                   Sets the purge level of all blocks associated with a specified user ID. The purge level is
+                   a 2-bit number in the attributes word specifying the purging priority of the block. The
+                   values are
+                   3      Most purgeable; used only by the System Loader
+                   2      Next most purgeable
+                   1      Least purgeable
+                   0      Not purgeable
+                   Your application should use only levels O to 2; level 3 is reserved for the System
+                   Loader.
+
+Parameters
+
+Stack before call
+    previous contents
+     newPurgeLevel                 Word-New purge level of block (bits 1-0 only; set others to 0)
+        user/D                     Word-User ID whose blocks are to be set to newPurgeLevel
+                             f- SP
+
+
+Stack after call
+
+ previous contents
+- - - - - - - - f- SP
+                             I
+Errors             $0207         idErr                 Invalid user ID
+
+C                  ext e rn pa scal void SetPurgeAll (newPurgeLeve l , userID )
+
+                   Word          newPurgeLevel ;
+
+                   Word          us e r ID ;
+
+
+
+
+                                                                     Memory Manager routines            12-45
+

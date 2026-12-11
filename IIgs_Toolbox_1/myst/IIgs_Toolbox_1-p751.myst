@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 751
+folio: "15-27"
+---
+
+::::{routine} $0313 PMShutDown
+Shuts down the Print Manager.
+
+:::{important}
+If your application has started up the Print Manager, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void PMShutDown ()
+:::
+::::
+
+::::{routine} $0413 PMVersion
+Returns the version number of the Print Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the Print Manager"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word PMVersion ()
+:::
+::::

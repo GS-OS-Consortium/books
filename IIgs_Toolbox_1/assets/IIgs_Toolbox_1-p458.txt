@@ -1,0 +1,45 @@
+$0314              LEShutDown
+                   Shuts down the LineEdit Tool Set and discards the LineEdit scrap.
+
+
+                   Important
+                   If your application has started up the LlneEdit Tool Set, the application must
+                   make this ca ll before it quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             $1403       leNotAct i veErr     LineEdit Tool Set not active
+                   Memory Manager errors            DisposeHandle called ; any errors returned
+                                                    unchanged
+
+C                  extern pascal void LEShutDown()
+
+
+
+
+$0414              LEVersion
+                   Returns the version number of the LineEdit Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+       version!nfo              Word-Version number of the LineEdit Tool Set
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word LEVersion()
+
+
+
+l 0-14    LlneEdit Tool Set housekeeping routines
+

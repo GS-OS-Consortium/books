@@ -1,0 +1,30 @@
+$160F                GetMHandle
+                     Returns a handle to a menu record.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         longspace              Long-Space for result
+
+         menuNum                Word- Menu whose handle will be returned
+                             f-SP
+
+
+Stack after call
+    prevtous contents
+        menuHandle              Long-HANDLE to specified menu; 0 if menu not found
+
+                             f-SP
+
+Errors               None
+
+C                    extern pascal CtlRecHndl GetMHandle(menuNum)
+
+                     Word      menuNum;
+
+
+
+
+13-48      Menu Manager routines
+

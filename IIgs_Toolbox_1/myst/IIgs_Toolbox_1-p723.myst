@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 723
+folio: "14-69"
+---
+
+:::{table} Miscellaneous Tool Set data structures
+| Name | Offset | Type | Definition
+| TimeRec | | |
+| second | $00 | Byte | Second (0-59)
+| minute | $01 | Byte | Minute (0-59)
+| hour | $02 | Byte | Hour (0-23)
+| year | $03 | Byte | Current year minus 1900
+| day | $04 | Byte | Date (0-30)
+| month | $05 | Byte | Month (0-11, with 0 = January and so on)
+| extra | $06 | Byte | Fills up word
+| weekDay | $07 | Byte | Day of week (1-7, with 1 = Sunday and so on)
+| MouseRec | | |
+| mouseMode | $00 | Byte | Mouse mode
+| mouseStatus | $01 | Byte | Mouse status
+| yPos | $02 | Word | Y position of the mouse
+| xPos | $04 | Word | X position of the mouse
+| ClampRec | | |
+| yMaxClamp | $00 | Word | Maximum clamp value for the Y axis
+| yMinClamp | $02 | Word | Minimum clamp value for the Y axis
+| xMaxClamp | $04 | Word | Maximum clamp value for the X axis
+| xMinClamp | $06 | Word | Minimum clamp value for the X axis
+| FWRec | | |
+| yRegExit | $00 | Word | Y register at exit
+| xRegExit | $02 | Word | X register at exit
+| aRegExit | $04 | Word | A register at exit
+| status | $06 | Word | Processor status at exit
+:::
+
+Note: The actual assembly-language equates have a lowercase o (the letter) in front of all of the names given in this table.

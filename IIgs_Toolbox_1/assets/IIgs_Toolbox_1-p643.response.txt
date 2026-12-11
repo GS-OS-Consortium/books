@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 643
+folio: "13-77"
+---
+
+::::{routine} $260F SetMItemFlag
+Sets a specified item number to be underlined or not underlined and sets the highlighting style.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newValue, "New bits to set (see Table 13-9)"]
+- [word, itemNum, "Number of item whose text style will be set"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMItemFlag(newValue,itemNum);
+
+Word    newValue;
+
+Word    itemNum;
+
+                                                                (continued)
+:::
+::::

@@ -1,0 +1,30 @@
+$210F              SetMenuTitle
+                     Specifies the title for a menu .
+
+Parameters
+
+Stack before call
+    previous contents
+         newStrPtr                Long-POINTER to string to become new title
+
+         menuNum                 Word-Number of menu whose title will be set
+                               f-SP
+
+Stack after call
+
+ previous contents
+- - - - -- --f-SP
+                             I
+Errors               None
+
+C                    extern pascal void SetMenuTitle (newSt r Ptr,menuNu m)
+
+                     Pointer        newStrPtr;
+
+                     Word        menuNum ;
+
+
+
+
+13-74       Menu Manager routines
+

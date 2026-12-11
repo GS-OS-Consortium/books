@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 616
+folio: "13-50"
+---
+
+::::{routine} $270F GetMItemFlag
+Returns the values for a specified item, such as whether it is disabled, underlined, or highlighted. The values are shown in Table 13-9 in the section "SetMItemFlag" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, itemNum, "Number of item whose flag will be returned"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemFlag, "Values for flag (see Table 13-9 in the section \"SetMItemFlag\")"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word GetMItemFlag(itemNum)
+
+Word    itemNum;
+```
+:::
+::::

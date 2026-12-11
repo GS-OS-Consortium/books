@@ -1,0 +1,37 @@
+Table 14-10 (continued)
+Miscellaneous Tool Set constants
+
+Name               Value   Description
+
+Vector reference numbers
+scLnintHnd         $000A   Scan-line interrupt handler
+sndintHnd          $000B   Sound interrupt handler
+vblintHnd          $000C   Vertical blanking interrupt handler
+mouseintHnd        $000D   Mouse interrupt handler
+qSecintHnd         $000E   Quarter-second interrupt handler
+kybdintHnd         $000F   Keyboard interrupt handler
+adbRBIHnd          $0010   ADB response byte interrupt handler
+adbSRQHnd          $0011   ADB SRQ interrupt handler
+deskAccHnd         $0012   Desk Accessory Manager
+flshBufHnd         $0013   Flush buffer handler
+kybdMicHnd         $0014   Keyboard micro interrupt handler
+oneSecHnd          $0015   1-second interrupt handler
+extVCGHnd          $0016   External VGC interrupt handler
+otherintHnd        $0017   Other unspecified interrupt handler
+crsrUpdtHnd        $0018   Cursor update handler
+incBsyFlag         $0019   Increment busy flag (for Scheduler)
+decBsyFlag         $001A   Decrement busy flag (for Scheduler)
+bell Vector        $001B   Bell vector (for Sound Tool Set)
+breakVector        $001C   Break vector (for debuggers)
+traceVector        $001D   Trace vector
+stepVector         $001E   Step vector
+ctlYVector         $0028   Control Y vector
+proDOSVctr         $002A   ProDOS 16 MLI vector
+osVector           $002B   Operating system vector
+msgPtrVctr         $002C   Message pointer vector
+
+
+
+
+14-68     Chapter 14: Miscellaneous Tool Set
+

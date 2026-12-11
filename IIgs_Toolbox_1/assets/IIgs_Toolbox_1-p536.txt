@@ -1,0 +1,38 @@
+$0302              MMShutDown
+                   Shuts down the Memory Manager when an application quits. The user!D must be the
+                   same as the one returned by the Memory Manager in the MMStartUp call.
+
+
+                   Important
+                   If your application has started up the Memory Manager, the application must
+                   make this call before It quits. Also, your application must discard all memory
+                   blocks It has allocated before It makes the MMShutDown call. See the sections
+                   "Cleaning Up Memory· and ·using the Memory Manager· In this chapter for
+                   more Information.
+
+
+Parameters
+
+Stack before call
+    previous contents
+          user!D              Word- User ID of the application to be shut down
+                           f--- SP
+
+
+Stack after call
+
+I   previous contents      If-   SP
+
+
+
+Errors             None
+
+C                   extern pascal void MMShutDown (userID)
+
+                   Word      user ID ;
+
+
+
+
+12-18     Memory Manager housekeeping routines
+

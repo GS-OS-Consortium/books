@@ -1,0 +1,45 @@
+$0D13                PrPixelMap
+                     Prints all or part of a specified pixel map.
+
+Parameters
+
+Stack before call
+
+     previous contents
+
+--       srcLocPtr         - -·       Long-POINTER to source Loclnfo containing POINTER to pixel map
+
+
+--       srcRectPtr        --·        Long-POINTER to rectangle enclosing portion of pixel map to print
+
+         colorFlag                    Word-BOOLEAN; TRUE if printing in color, FALSE if in black and white
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+- - - -- - - - ~SP
+                                  I
+Errors                $1302           portNotOn            Specified port not selected in Control Panel
+                      $1304           badLaserPrep         The version of the LaserPrep file in the LaserWriter is
+                                                           not compatible with this version of the Print
+                                                           Manager
+                      $1305           badLPFile            The version of the LaserPrep file in the DRIVERS
+                                                           subdirectory of the SYSTEM subdirectory is not
+                                                           compatible with this version of the Print Manager
+                      $1306           papConnNotOpen       Connection can't be established with the LaserWriter
+                      $1307           papReadWriteErr Read-write error on the LaserWriter
+                      Memory Manage r errors               Returned unchanged
+                      QuickDraw II errors                  Returned unchanged
+
+C                     extern pascal void PrPixelMap (srcLocPtr , srcRectPtr , colorFlag )
+
+                      LocinfoPtr           srcLocPtr ;
+                      RectPtr           srcRectPtr ;
+                      Boolean                     colorFlag ;
+
+
+
+15-42       Print Manager routines
+

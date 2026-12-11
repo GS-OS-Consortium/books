@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 737
+folio: "15-13"
+---
+
+#### ImageWriter style subrecord values
+
+:::{grid}
+| *wDev* | Bit 6&emsp;0 = no gap, 1 = gap
+| | Bit 5&emsp;0 = black and white, 1 = color
+| | Bit 4&emsp;reserved
+| | Bit 3&emsp;0 = 50% reduction, 1 = full size
+| | Bit 2&emsp;0 = condensed, 1 = normal
+| | Bit 1&emsp;0 = landscape, 1 = portrait
+| | Bit 0&emsp;0 = normal quality, 1 = best quality
+| *feed* | feedManual = 0, feedAuto = 1
+| *paperType* | UsLetter = 0
+| | UsLegal = 1
+| | A4Letter = 2
+| | IntlFanFold = 3
+| *crWidth* | 960 for all paper types
+:::
+
+#### LaserWriter style subrecord values
+
+:::{grid}
+| *wDev* | Bit 3&emsp;0 = substitute fonts, 1 = don't substitute fonts
+| | Bit 2&emsp;0 = smoothing; 1 = no smoothing
+| | Bit 1&emsp;0 = portrait, 1 = landscape
+| | Bit 0&emsp;Reserved
+| *feed* | feedManual = 0, feedAuto = 1
+| *paperType* | UsLetter = 0
+| | UsLegal = 1
+| | A4Letter = 2
+| | B5Letter = 3
+| *vSizing* | Normal = 0
+| | Intermediate = 1
+| | Condensed = 2
+:::

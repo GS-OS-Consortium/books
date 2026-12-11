@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 648
+folio: "13-82"
+---
+
+::::{routine} $350F SetMItemStyle
+Sets the text style for a specified menu item.
+
+If you need to change only one of the characteristics, call the {call}`GetMItemStyle` routine and use the current states for the attributes that should stay the same.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textStyle, "Text style (see Figure 13-12)"]
+- [word, itemNum, "Number of item whose text style will be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SetMItemStyle (textStyle, itemNum);
+
+TextStyle      textStyle;
+Word           itemNum;
+```
+:::
+::::

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 642
+folio: "13-76"
+---
+
+::::{routine} $280F SetMItemBlink
+Determines how many times menu items should blink when selected.
+
+When an enabled item is selected by the user, the item blinks briefly to confirm the choice. Normally, your application should simply allow the user to set the rate of blinking by using the Control Panel. However, if you're writing a desk accessory, you might wish to control the duration of the blinking.
+
+SetMItemBlink affects all system and window menu bars.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, count, "Number of times any item should blink when selected"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMItemBlink (count)
+
+Word       count;
+:::
+::::

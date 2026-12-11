@@ -1,0 +1,59 @@
+Initializing the Menu Manager
+Enter the following code to initialize the Menu Manager:
+        lda     MyID                       ID number returned by Memory Manager MMStartUp
+
+        pha                               Pass ID to MenuStartUp
+
+        lda     MenuZPage                  Direct page for Menu Manager use
+
+        pha                                Pass direct page
+
+        _MenuStartUp                       Creates and draws an empty menu bar; no output
+
+You now have a system menu bar that contains no menus and is the current menu
+bar. If you are only using one menu, the system menu bar will always be the current
+menu bar. You can also create several menu bars by changing the current menu bar.
+See the section "SetSysBar" in this chapter.
+
+Defining menus and items
+Your program then must define menus and items by providing a list of menu and
+item lines to NewMenu for each menu (see the section "Menu Lists: Menu Lines and
+Item Lines" in this chapter) and by using the InsertMenu routine to add them to the
+system menu bar. FixMenuBar may be useful in setting default sizes.
+        pha                              ; Space for returned handle
+
+        pha
+
+        pea     Menull-16                  Pass pointer to menu/item lines
+
+        pea     Menul
+
+         NewMenu                           Allocate a menu record and initialize it
+
+        pla                                Get returned menu handle
+
+        sta     menu Handle                and save it
+
+        pla
+
+        sta     menuHandle +2
+
+        ora     menu Handle                Check for bad handle
+
+        beq     error                      Unable to a ll ocate handle or bad menu/item lines
+
+        lda     menuHandle+2               Pass handle of menu to insert      (jus t   allocated)
+
+        pha
+
+        lda     menuHandle
+
+        pha
+
+        pea      0                         Insert menu as first menu flag
+
+          InsertMenu                       Insert menu in data structures, not drawn
+
+
+13-8      Chapter 13: Menu Manager
+

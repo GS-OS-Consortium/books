@@ -1,0 +1,35 @@
+$1 f 14            LESetCaret
+                   Sets the leCaretHook field in a specified edit record to point to a custom caret drawing
+                   procedure. LineEdit will use that procedure to both draw and erase the caret.
+
+Parameters
+
+Stack before call
+    previous contents
+
+        caretProcPtr            Long-POINTER to custom caret drawing procedure; NIL for standard
+
+
+        leRecHandle             Long-HANDLE to edit record
+
+
+
+
+Stack after call
+
+    previous contents
+ - - - -- - -- ~ S P
+                           I
+Errors             None
+
+C                  extern pascal void LESetCaret (caretProcPtr , leRecHandle)
+
+                   VoidProcPtr        caretProcPtr ;
+
+                    LERecHndl       leRecHandle ;
+
+
+
+
+10-34       LlneEdit Tool Set routines
+

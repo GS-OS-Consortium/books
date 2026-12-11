@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 674
+folio: "14-20"
+---
+
+:::{table} GetAddr parameter reference numbers
+| Number | Length | Parameter
+| --- | --- | ---
+| $0000 | Byte | Reserved
+| $0001 | Byte | Reserved
+| $0002 | Byte | Reserved
+| $0003 | Byte | Reserved
+| $0004 | Byte | Reserved
+| $0005 | Long | Tick counter (TICKCNT)
+| $0006 | Byte | IRQ volume (IRQ.VOLUME)
+| $0007 | Byte | IRQ active (IRQ.ACTIVE)
+| $0008 | Byte | IRQ sound data (IRQ.SOUNDDATA)
+| $0009 | 20 bytes | Variables after a BRK (BRK.VAR). The bytes are defined as follows:<br>Word A register<br>Word X register<br>Word Y register<br>Word Stack pointer<br>Word Direct register<br>Byte Processor Status<br>Byte Data bank register<br>Byte Emulation flag<br>Byte Program bank register<br>Word Program counter<br>Byte State<br>Byte Shadow<br>Byte Speed register<br>Byte MSlot
+| $000A | 6 bytes | Event manager data (EVMGRDATA). The bytes are defined as follows:<br>Word Journaling flag (JournalFlag)<br>Long Pointer to journal driver (JournalPtr)
+| $000B | Byte | Mouse location/flag (MouseSlot). This is a flag used by the mouse calls. If MouseSlot contains a positive value, then it indicates the slot that the mouse resides in. If MouseSlot contains a negative value, the mouse has not been initialized by an InitMouse call.
+:::

@@ -1,0 +1,29 @@
+$2303              lntSource
+                   Enables or disables certain interrupt sources, as specified by the srcRejNum
+                   parameter .
+
+Parameters
+
+Stack before call
+    previous contents
+       srcRejNum                Word-Source reference number of interrupt (see Table 14-6)
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  e xt ern pascal void IntSource ( srcRefNum )
+
+                   Word        srcRefNum ;
+                                                                                               (continued)
+
+
+
+
+                                                            Misce llaneous Tool Set routines       14-25
+

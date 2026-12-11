@@ -1,0 +1,38 @@
+---
+title: MMShutDown
+pdf_page: 536
+folio: "12-18"
+---
+
+::::{routine} $0302 MMShutDown
+Shuts down the Memory Manager when an application quits. The *userID* must be the same as the one returned by the Memory Manager in the MMStartUp call.
+
+:::{important}
+If your application has started up the Memory Manager, the application must make this call before it quits. Also, your application must discard all memory blocks it has allocated before it makes the MMShutDown call. See the sections "Cleaning Up Memory" and "Using the Memory Manager" in this chapter for more information.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "User ID of the application to be shut down"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MMShutDown (userID)
+
+Word      userID;
+:::
+::::

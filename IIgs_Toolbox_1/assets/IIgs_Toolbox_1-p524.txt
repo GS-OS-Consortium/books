@@ -1,0 +1,48 @@
+Pointers and handles must be at least 3 bytes long to access the full range of
+Apple IIGS memory. However, all pointers and handles used by the Apple IIGS must
+be 4 bytes long for ease of manipulation by the 16-bit registers in the 65C816
+microprocessor.
+
+
+Important
+Because the address space of the IIGs requires only 24 bits, the high-order byte of
+the 32-blt address Is always $0. Do not attempt to store other Information In that
+high-order byte! If you do, the Memory Manager and other tool sets may not
+work properly.
+
+
+
+
+Memory fragmentation and compaction
+Memory blocks can be allocated and deallocated in any order, so memory tends to
+become fragmented into a jumble of free and allocated memory blocks. When
+fragmentation happens, the Memory Manager may not be able to allocate a
+requested block, even if there is enough free memory available, because the space is
+broken into small, isolated blocks. Figure 12-3 illustrates fragmented memory.
+
+                       High memory
+
+
+
+
+                                                           D Free memory
+
+   "::ii;\'.',,,
+
+    '}l        ""
+                       j   Bloc ks
+                           to be
+                           freed
+                                                           D Movable b locks
+                                                          CJ Fixed blocks
+                       Low memory                    J
+I . Before                           2. After deallocation -
+    deallocation                       fragmented memory
+Figure 12-3
+Memory fragmentation
+
+
+
+
+12-6                Chapter 12: Memory Manager
+

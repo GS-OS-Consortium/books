@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 676
+folio: "14-22"
+---
+
+::::{routine} $2503 GetTick
+Returns the current value of the tick counter. The value will be incremented only if the Heartbeat Interrupt Handler is installed (always true if the Event Manager is active) and VBL interrupts are enabled.
+
+If you want your application to use the GetTick routine without activating the Event Manager, install at least one Heartbeat Task, which will then automatically install the Heartbeat Interrupt Handler.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, tickCounter, "Current value of the tick counter"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord GetTick ()
+:::
+::::

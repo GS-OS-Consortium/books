@@ -1,0 +1,35 @@
+---
+title: Fix2Long
+pdf_page: 413
+folio: "9-11"
+---
+
+::::{routine} $1B0B Fix2Long
+Converts a Fixed value to its corresponding Longint value. Conversions are rounded.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, fixedValue, "FIXED value to be converted"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longIntResult, "Rounded LONGINT result of conversion"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longint Fix2Long(fixedValue)
+     Fixed      fixedValue;
+:::
+::::

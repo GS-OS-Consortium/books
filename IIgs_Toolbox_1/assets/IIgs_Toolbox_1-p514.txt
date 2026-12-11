@@ -1,0 +1,41 @@
+$OD1C                 SelectMember
+                      Selects a specified member, deselects any other selected members in the list, and
+                      scrolls the list so that the specified member is at the top of the list display.
+
+
+                      Important
+                      The specified member is not selected If it is disabled.
+
+
+Parameters
+
+Stack before call
+     previous contents
+         memberPtr                 Long-POINTER to member to be selected
+
+
+         listRecPtr                Long-POINTER to list record
+
+                               ~SP
+
+
+Stack after call
+
+
+ -
+     previous contents
+     - - - - -- - ~SP
+                              I
+Errors                None
+
+C                     extern pascal void SelectMember (memberPtr , listRecPtr )
+
+                      MemRecPtr       memberPtr ;
+
+                      ListRecPtr       listRecPtr;
+
+
+
+
+11-22      List Manager routines
+

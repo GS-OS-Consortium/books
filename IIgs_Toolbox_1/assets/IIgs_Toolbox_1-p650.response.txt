@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 650
+folio: "13-84"
+---
+
+::::{routine} $190F SetMTitleStart
+Sets the starting position for the leftmost title within the current menu bar.
+For square-cornered menu bars, *xStart* should be at least 1 (0 overwrites the left line of the menu bar).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, xStart, "Starting position of first title from left in pixels (0–127)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMTitleStart(xStart);
+
+Word       xStart;
+:::
+::::

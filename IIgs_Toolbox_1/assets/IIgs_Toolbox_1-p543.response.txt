@@ -1,0 +1,36 @@
+---
+title: FindHandle
+pdf_page: 543
+folio: "12-25"
+---
+
+::::{routine} $1A02 FindHandle
+Returns the handle of the block containing a specified address. If the block is not locked, it may later move. If *locationPtr* is not in any handle, then NIL is returned.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, locationPtr, "POINTER whose handle will be found"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE of locationPtr; NIL if not found"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Handle FindHandle (locationPtr)
+
+Pointer       locationPtr;
+:::
+::::

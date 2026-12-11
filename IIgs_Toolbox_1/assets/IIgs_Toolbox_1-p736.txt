@@ -1,0 +1,42 @@
+Style subrecord
+The style subrecord (the print record field prStl) contains information obtained
+from the user via the style dialog as well as the job dialog. Some of the fields in this
+subrecord have different meanings for different printers. The structure of the style
+subrecord is shown in Figure 15-9.
+
+Offset       Field
+   $0
+             wDev           Word-INTEGER; output quality information
+    l
+    2         res/          Word-INTEGER; reserved for internal use
+    3
+    4
+              res2          Word-INTEGER; reserved for internal use
+    5
+    6         resJ          Word - INTEGER: reserved for internal use
+    7
+    8
+              feed          Word-INTEGER: type of feed ing
+    9
+   OA
+           paperType        Word-INTEGER; type of paper
+   OB
+   oc    c rWidth/vSizing   Word-INTEGER: carriage width if lmageWriter,
+   OD                                        vertical size if LaserWriter
+   OE
+           red uction       Word-INTEGER; reserved if lma~eWriter,
+   0F                                        percent reduc ion if LaserWriter
+   l 0
+             lnternB
+   l l                      Word-INTEGER; reserved for internal use
+
+Figure 15-9
+Printer style subrecord
+
+The possible values for these fields are shown in the following sections.
+
+
+
+
+15-12        Chapter 15: Print Manager
+

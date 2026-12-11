@@ -1,0 +1,44 @@
+The listString bit should be 1 if the memPtr field of the member records points to
+C-type (null-terminated) strings. The bit should be O if the memPtr field of the
+member records point to Pascal-type strings (strings beginning with a length byte).
+If the listDraw field of the list record is not 0, the list is considered custom, and this
+bit's state is not used by the List Manager.
+The listSelect bit should be 1 if only the single selection mode is allowed. The bit
+should be O if the arbitrary and range selection modes are allowed (see the section
+"Selection Process" in this chapter).
+listStart: This field specifies the list control's starting value. It is the number of the
+first member appearing in the view (at the top). The value 1 indicates the first
+member, and O generally indicates that there are no members in the list.
+In most cases this field should be 1. However, if you want to display a certain
+member in the middle of the view, then listStart should be member number less half
+the view size but greater than 0.
+listCtL· The List Manager routine CreateList stores the handle to the list control in
+this field.
+listDraw: This field indicates the address of a routine in your application that will
+draw members. If this field is NIL, the list is considered a standard list, and the
+memPtr fields in every member record must point to either a Pascal-type or a C-type
+string. If this field is not NIL, the address is called by the List Manager whenever a
+member must be drawn. When the draw routine is entered the stack will appear as
+follows:
+      previous contents
+
+ --          rectPtr      --·   Long-POINTER to RECT enclosing member
+
+
+ --     memRectPtr        --·   Long-POINTER to member's record; handle is locked
+
+
+ --      listHandle       --·   Long-HANDLE to list control
+
+       RTI       I RTI          Three bytes-RTI address
+       RTI       If- SP
+There is no return value, and the input parameters must be removed from the stack
+before returning.
+The flags in the member's memFlag field should be considered when drawing a
+member.
+
+
+
+
+                                                                     List controls a nd list records   11-5
+

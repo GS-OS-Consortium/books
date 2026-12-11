@@ -1,0 +1,33 @@
+$160B                FracSin
+                     Takes a Fixed input (in radians) and returns its Frac sine.
+
+Parameters
+
+Stack before call
+
+    previous contents
+         longspace               Long-Space for result
+
+           angle                 Long-Angle in radians, as a FIXED value
+
+                              <-SP
+
+
+Stack after call
+
+    previous contents
+-- JracSineResult                Long-FRAC sine result
+
+                              <-SP
+
+Errors               None
+
+C                    extern pascal Frac FracSin(angle)
+
+                     Fixed       angle;
+
+
+
+
+                                                                 Integer Math Tool Set routines   9-23
+

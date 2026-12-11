@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 510
+folio: "11-18"
+---
+
+::::{routine} $0E1C GetListDefProc
+Returns a pointer to the list control's definition procedure. Normally, you will not need to use this call.
+
+:::{note} Note: The List Manager is basically a custom control; thus, you may need to access the control's definition procedure. See Chapter 4, "Control Manager," for information about control definition procedures.
+:::
+
+Parameters
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, defProcPtr, "POINTER to list control definition procedure"]
+- sp
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongProcPtr GetListDefProc ()
+:::
+::::

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 715
+folio: "14-61"
+---
+
+::::{routine} $1003 SetVector
+Sets the vector address for the interrupt manager or handler specified by the *vectorRefNum*. The vector reference numbers are given in Table 14-9. You can retrieve the current vector address for a specified interrupt manager or handler with a {call}`GetVector` call (see the section "GetVector" in this chapter for more information).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, vectorRefNum, "Vector to be set (see Table 14-9)"]
+- [long, vectorPtr, "POINTER to the manager or handler"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetVector (vectorRefNum , vectorAddrPtr )
+
+Word        vectorRefNum;
+
+Pointer        vectorAddrPtr;
+:::
+::::
+
+(continued)

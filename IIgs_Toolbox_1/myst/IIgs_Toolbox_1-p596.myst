@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 596
+folio: "13-30"
+---
+
+::::{routine} $020F MenuStartUp
+Starts up the Menu Manager for use by an application by taking the following actions:
+• Making a system menu bar with no menus the current menu bar
+• Calling Desktop in the Window Manager to reserve space for the menu bar
+• Opening a GrafPort
+• Calling DrawMenuBar to draw the empty system menu bar
+
+:::{important}
+Your application must make this call before it makes any other Menu Manager calls.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "ID number of the application"]
+- [word, dPageAddr, "Bank $0 starting address for one page of direct-page space"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MenuStartUp(userID,dPageAddr)
+
+Word        userID;
+
+Word        dPageAddr;
+:::
+::::

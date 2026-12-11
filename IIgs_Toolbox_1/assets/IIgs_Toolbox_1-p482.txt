@@ -1,0 +1,41 @@
+$0El4                 LESetSelect
+                      Sets the selection range in the specified text.
+                      The text selected is between selStart and selEnd in the text specified by leRecHandle.
+                      The old selection range is unhighlighted, and the new one is highlighted. If selStart
+                      equals selEnd, the selection range is an insertion point, and a caret is displayed.
+                      The selStart parameter must be less than or equal to selEnd. If selEnd is beyond the
+                      last character of the text, the position just past the last character is used .
+
+Parameters
+
+Stack before call
+      previous contents
+           selStart                  Word-INTEGER;          start of selection range, 0-256
+           SelEnd                    Word-INTEGER;          end of selection range, 0- 256
+
+ --      leRecHandle         --·     Long-HANDLE to edit record
+
+                                   f-- SP
+
+
+Stack after call
+
+      previous contents
+ - - - - - - - - f-- SP
+                               I
+Errors                Memory Manage r errors                  Returned unchanged
+                      QuickDraw II errors                     Returne d unchanged
+
+C                     extern pascal void LESetSelect (se1Start , se1End, leRecHa ndl e)
+
+                      Word          se1Start ;
+
+                      Word          selEnd ;
+
+                      LERecHndl             leRecHandle ;
+
+
+
+
+l 0-38      LlneEdit Tool Set routines
+

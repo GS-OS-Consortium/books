@@ -1,0 +1,33 @@
+$1 FOB               Frac2X
+                     Converts a specified Frac value to its corresponding Extended value.
+
+Parameters
+
+Stack before call
+    previous contents
+         JracValue                Long-FRAC value to be converted
+
+
+         extendPtr                Long-POINTER to space for EXTENDED value
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - -- - - f- SP
+                             I
+Errors               None
+
+C                    extern pascal void Frac2X ( frac Va l ue , e xte ndPtr )
+
+                     Frac        fracValue ;
+
+                     ExtendPtr        exte ndPtr ;
+
+
+
+
+                                                                  Integer Math Tool Set routines   9-19
+

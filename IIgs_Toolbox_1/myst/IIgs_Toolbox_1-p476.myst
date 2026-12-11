@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 476
+folio: "10-32"
+---
+
+::::{routine} $1414 LEPaste
+Replaces the selection range in the specified text with the contents of the LineEdit scrap and leaves an insertion point just past the inserted text. The text is redrawn as necessary. If the scrap is empty, the selection range is deleted. If the selection range is an insertion point, LEPaste inserts the scrap at that point.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, leRecHandle, "HANDLE to edit record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+QuickDraw II errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LEPaste(leRecHandle)
+
+    LERecHndl       leRecHandle;
+:::
+::::

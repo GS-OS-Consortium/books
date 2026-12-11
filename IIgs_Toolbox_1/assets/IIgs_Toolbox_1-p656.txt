@@ -1,0 +1,43 @@
+Table 14-1
+Miscellaneous Tool Set routines and their functions
+
+Routine                 Description
+
+Housekeeping routines
+MTBootlnit              Initializes the Miscellaneous Tool Set; called only by the Tool Locator-must not
+                        be called by an application
+MTS tart Up             Starts up the Miscellaneous Tool Set for use by an application
+MTShutDown              Shuts down the Miscellaneous Tool Set
+MTVersion               Returns the Miscellaneous Tool Set version number
+MTReset                 Resets the Miscellaneous Tool Set; called only when the system is reset-must not
+                        be called by an application
+MTStatus                Indicates whether the Miscellaneous Tool Set is active
+Battery RAM routines
+WriteBRam               Writes 252 bytes of data from a specified memory location, plus 4 checksum bytes,
+                        to the Battery RAM
+ReadBRam                Reads 252 bytes of data from the Battery RAM, plus 4 checksum bytes, and writes
+                        the data into a specified memory location
+WriteBParam             Writes data to a specified parameter in Battery RAM
+ReadBParam              Reads data from a specified parameter in Battery RAM
+Clock routines
+ReadTimeHex             Returns current time in hexadecimal format
+WriteTimeHex            Sets the current time in hexadecimal format
+ReadAsciiTime           Reads elapsed time since 00:00:00, January 1, 1904, converts the elapsed time to
+                        ASCII time output, and places the output at the specified ·address
+Firmware entry routine
+FWEntry                 Allows some Apple II emulation-mode entry points to be supported from full
+                        native mode
+Get address routine
+GetAddr                 Returns an address of a byte, word, or long parameter referenced by the firmware
+Tick counter routine
+GetTick                 Returns the current value of the tick counter
+Interrupt control routines
+GetIRQEnable             Returns with the hardware interrupt enable states for interrupt sources that can be
+                         controlled by the Miscellaneous Tool set
+IntSource                Enables or disables certain interrupt sources
+
+
+
+
+14-2        Chapter 14: Miscellaneous Tool Set
+

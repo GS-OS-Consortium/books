@@ -1,0 +1,43 @@
+To implement cutting and pasting of text between different applications or between
+applications and desk accessories, you need to transfer the text between the LineEdit
+scrap (a private scrap used only by LineEdit) and the Scrap Manager's desk scrap.
+To do this, use the LEFromScrap and LEToScrap routines.
+When an update event is reported for a window associated with an edit record, call
+LEUpdate (along with the Window Manager routine BeginUpdate, the QuickDraw II
+routine EraseRect, and the Window Manager routine EndUpdate) to redraw the text.
+Your application will usually call the LEActivate and LEDeactivate routines when an
+activate event is reported for a window associated with an edit record. LEActivate
+highlights the selection range or displays a caret at the insertion point; LEDeactivate
+unhighlights the selection range or removes the caret.
+The LESetText routine lets you change the text being edited. For example, if your
+application has several separate pieces of text that must be edited one at a time, you
+don't have to allocate an edit record for each of them. Allocate a single edit record
+and then use LESetText to change the text.
+You can use the LESet]ust routine to change the justification style of the text.
+If you want to draw noneditable text in any specified rectangle, you can use the
+LETextBox or LETextBox2 routines.
+If you want a custom caret or custom highlighting, use the LESetCaret or LESetHilite
+routines, respectively.
+
+
+
+
+Moving or scrolling windows that contain LineEdit items
+If you want to move a window that contains one or more LineEdit items, you must not
+be using the Window Manager routine TaskMaster. If you aren't using TaskMaster,
+you should call the LEDeactivate routine for each active LineEdit item, move the
+window, and then call the LEActivate routine for each previously active LineEdit
+item.
+If you want to scroll a window with LineEdit items in it, you will need to use the
+Window Manger routines StartDrawing, BeginUpdate, EraseRect, EndUpdate, and
+the QuickDraw II routine SetOrigin in addition to the LineEdit Tool Set LEUpdate
+routine, in the following order:
+1 . Call StartDrawing for the current window's Gra£Port.
+2. Call BeginUpdate for the current window's GrafPort.
+3. Call EraseRect to erase the view rectangle.
+4 . Call LEU pdate for the current edit record.
+5. Call EndUpdate for the current window's GrafPort.
+6 . Call SetOrigin with coordinates (0,0).
+
+                                     Moving or scrolling windows that contain LlneEd lt Items   10- 11
+

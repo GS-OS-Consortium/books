@@ -1,0 +1,44 @@
+$280B               Dec21nt
+                    Takes an Integer Math string representing a decimal value and returns a signed or
+                    unsigned Integer. The string must consist of digits and blanks. If the string does not
+                    fill up the space, pad the string at the left with blanks or zeros. The ASCII characters in
+                    the string ma;y have the high-order bit either set or clear.
+                    If the signedFlag is a nonzero value, the string may contain an ASCII plus or minus
+                    sign directly in front of the most significant digit.
+
+Parameters
+
+Stack before call
+      previous contents
+         wordspace                 Word-Space for result
+
+ --        strPtr          --·     Long-POINTER to Integer Math string
+
+          strlength                Word-Length of Integer Math string
+         signedFlag                Word-0 if intResult is unsigned, nonzero if intResult is signed
+                                 f-SP
+
+
+Stack after call
+
+      previous contents
+           intResult               Word-INTEGER equivalent of the Integer Math string
+                                 f-SP
+
+Errors              $0B02         imillegalChar         Illegal character in string
+                    $0B03         imOverflow            Signed value is greater than 32,767 or less than
+                                                        - 32,768, or unsigned value is greater than 65,535
+
+C                   extern pascal Integer Dec2Int (strPtr , str1ength , signedF1 ag)
+
+                    Pointer          strPtr ;
+
+                    Word          strLength ;
+
+                    Boolean          signedFlag;
+
+
+
+
+9-8         Integer Math Tool Set routines
+

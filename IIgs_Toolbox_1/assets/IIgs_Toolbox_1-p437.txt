@@ -1,0 +1,43 @@
+$0COB                 LongMul
+                     Multiplies two Longint values and produces a 64-bit result.
+
+Parameters
+
+Stack before call
+
+     previous contents
+
+--       longspace        --·    Long-Space for result
+
+--       longspace        --·    Long-Space for result
+
+--     multiplicand       --·    Long-First LONGINT input
+
+--       multiplier       --·    Long-Second LONGINT input
+
+                                ~SP
+
+
+Stack after call
+
+     previous contents
+
+         msResult                Long-Most significant 32 bits of the result
+
+          lsResult               Long-Least significant 32 bits of the result
+
+                                ~SP
+
+Errors                None
+
+C                     extern pascal LongMulRec LongMul(multiplicand,multiplier)
+
+                      Longword      multiplicand;
+
+                      Longword      multiplier;
+
+
+
+
+                                                                Integer Math Tool Set routines   9-35
+

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 545
+folio: "12-27"
+---
+
+::::{routine} $1802 GetHandleSize
+Returns the size of a specified block in bytes.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theHandle, "HANDLE of block whose size is to be retrieved"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, blockSize, "Size of block, in bytes"]
+- sp
+:::
+:::
+
+:::{errors}
+$0206 | handleErr | Invalid handle
+:::
+
+:::{c}
+extern pascal Longword GetHandleSize (theHandle)
+
+Handle      theHandle ;
+:::
+::::

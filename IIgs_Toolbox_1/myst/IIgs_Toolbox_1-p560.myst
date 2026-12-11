@@ -1,0 +1,37 @@
+---
+title: RestoreHandle
+pdf_page: 560
+folio: "12-42"
+---
+
+::::{routine} $0B02 RestoreHandle
+Reallocates a purged block using the same *attributes*, *userID*, and *blockSize* that were associated with the purged handle. The block must not have had a fixed address or fixed bank attribute. Any information in the purged block was lost.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theHandle, "HANDLE of the block to restore"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0201 | memErr | Unable to allocate block
+$0203 | notEmptyErr | Empty handle expected for this operation
+$0206 | handleErr | Invalid handle
+$0208 | attrErr | Illegal operation with specified attributes; block cannot have fixed address or fixed bank attribute
+:::
+
+:::{c}
+extern pascal void RestoreHandle (theHandle)
+
+Handle          theHandle;
+:::
+::::

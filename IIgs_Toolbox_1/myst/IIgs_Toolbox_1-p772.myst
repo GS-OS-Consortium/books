@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 772
+folio: "15-48"
+---
+
+:::{table} Table 15-6 (continued)
+Print Manager data structures
+
+| Name | Offset | Type | Definition
+| --- | --- | --- | ---
+| Printer style subrecord (PrStyleRec) | | |
+| wDev | $0 | Word | Output-quality information
+| internA | $2 | 3 Words | Reserved for internal use
+| feed | $8 | Word | Paper feed type
+| paperType | $A | Word | Paper type
+| crWidth | $C | Word | Carriage width for ImageWriter
+| vSizing | $C | Word | Vertical sizing for LaserWriter
+| reduction | $E | Word | Percent reduction, LaserWriter only
+| internB | $10 | Word | Reserved for internal use
+| Job information subrecord (PrJobRec) | | |
+| iFstPage | $0 | Word | First page to print
+| iLstPage | $2 | Word | Last page to print
+| iCopies | $4 | Word | Number of copies
+| bJDocLoop | $6 | Byte | Printing method
+| fFromUser | $7 | Byte | Reserved for internal use
+| pIdleProc | $9 | Pointer | Pointer to background procedure
+| pFileName | $D | Pointer | Spool file pathname
+| iFileVol | $11 | Word | Spool file volume reference number
+| bFileVers | $13 | Byte | Spool file version number
+| bJobX | $14 | Byte | Reserved for internal use
+| Printer status subrecord (PrStatusRec) | | |
+| iTotPages | $0 | Word | Number of pages in spool file
+| iCurPage | $2 | Word | Page being printed
+| iTotCopies | $4 | Word | Number of copies requested
+| iCurCopy | $6 | Copy being printed |
+| iTotBands | $8 | Word | Reserved for internal use
+| iCurBand | $A | Word | Reserved for internal use
+| fFgDirty | $C | Boolean | TRUE if started printing page
+| fImaging | $E | Word | Reserved for internal use
+| hPrint | $10 | PrRecHndl | Handle of print record
+| pPrPort | $14 | GrafPortPtr | Pointer to GrafPort being use for<br>printing
+| hPic | $18 | Long | Reserved for internal use
+:::
+
+:::{note} Note
+The actual assembly-language equates have a lowercase o (the letter) in front of all of the names given in this table.
+:::

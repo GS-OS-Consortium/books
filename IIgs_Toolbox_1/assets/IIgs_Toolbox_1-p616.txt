@@ -1,0 +1,30 @@
+$270F              GetMltemFlag
+                   Returns the values for a specified item, such as whether it is disabled, underlined, or
+                   highlighted. The values are shown in Table 13-9 in the section "SetMitemFlag" in this
+                   chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+        itemNum                Word-Number of item whose flag will be returned
+                             f-SP
+
+
+Stack after call
+    previous contents
+         itemFlag              Word-Values for flag (see Table 13-9 in the section "SetMitemFlag")
+                             f-SP
+
+Errors              None
+
+C                   extern pascal Word GetMite mFl a g ( itemNum)
+
+                    Wo r d    itemNum ;
+
+
+
+
+13-50     Menu Manager routines
+

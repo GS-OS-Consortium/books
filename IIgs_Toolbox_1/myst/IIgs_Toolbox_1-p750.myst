@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 750
+folio: "15-26"
+---
+
+::::{routine} $0213 PMStartUp
+Starts up the Print Manager for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other Print Manager calls.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "ID number of the application"]
+- [word, dPageAddr, "Bank $0 starting address for 2 pages of direct-page space"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1301 | missingDriver | Specified driver not in DRIVERS subdirectory of SYSTEM subdirectory
+System Loader errors | | Returned unchanged
+Tool Locator errors | | Returned unchanged
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void PMStartUp (userID, dPageAddr)
+
+Word    userID;
+
+Word    dPageAddr;
+:::
+::::

@@ -1,0 +1,38 @@
+$150F                NewMenuBar
+                     Creates a default menu bar with no menus. MenuStartup calls NewMenuBar to create a
+                     default system menu bar. The upper-left corner of the default menu bar matches the
+                     port, and the width is the width of the screen. The height of the bar is 13 pixels. The
+                     menu bar is visible and has default colors of black text on a white background.
+                     If you are going to use only one system menu bar, you don't have to call
+                     NewMenuBar.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace                   Long-Space for result
+
+        theWindowPtr                 Long-POINTER to window's port; NIL for system
+
+
+
+
+Stack after call
+
+    previous contents
+         barHandle                   Long- HANDLE to menu bar
+
+                                 f-SP
+
+Errors               None
+
+C                    extern pas cal CtlRecHndl NewMe nu Bar (t h eWindowPtr )
+
+                     Gr afP o r t Pt r    the WindowPtr ;
+
+
+
+
+13-68       Menu Manager routines
+

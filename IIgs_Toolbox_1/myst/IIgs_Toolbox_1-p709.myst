@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 709
+folio: "14-55"
+---
+
+### Default message
+
+The default system failure message displays a sliding Apple below a message as follows:
+
+FATAL SYSTEM ERROR -> XXXX
+
+:::{figure} figures/default-message-1.png
+:::
+
+If a system failure call is made with a user-defined message, the message is displayed starting at the upper-left corner of the screen. (The text may be moved down by embedding carriage return characters in the text.) The user-defined message may contain 1 to 254 characters.
+
+:::{figure} figures/default-message-2.png
+:::
+
+If *strPtr* is set to 0, the default system failure message and the error code passed as the tool input are displayed. If *strPtr* is set to point to an ASCII string, the ASCII string will be displayed with the error code. The first byte of the ASCII string should contain a count equal to the number of characters to be displayed. The ASCII string should have the most significant byte turned off.
+
+:::{table} System failure error codes
+| Code | Name | Description
+|---|---|---
+| $0001 | pdosUnClmdIntErr | Unclaimed interrupt (ProDOS 16)
+| $0004 | divByZeroErr | Division by 0
+| $000A | pdosVCBErr | Volume control block unusable (ProDOS 16)
+| $000B | pdosFCBErr | File control block unusable (ProDOS 16)
+| $000C | pdosBlk0Err | Block zero allocated illegally (ProDOS 16)
+| $000D | pdosIntShdwErr | Interrupt with I/O shadowing off (ProDOS 16)
+| $0015 | segLoader1Err | Segment Loader error
+| $0017 | sPackage0Err | Can't load a package
+| $0018 | package1Err | Can't load a package
+| $0019 | package2Err | Can't load a package
+| $001A | package3Err | Can't load a package
+| $001B | package4Err | Can't load a package
+| $001C | package5Err | Can't load a package
+| $001D | package6Err | Can't load a package
+| $001E | package7Err | Can't load a package
+| $0020 | package8Err | Can't load a package
+:::
+
+*(continued)*

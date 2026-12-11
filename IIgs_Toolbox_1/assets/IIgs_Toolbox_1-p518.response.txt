@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 518
+folio: "11-26"
+---
+
+:::{table} Table 11-4 (continued)
+List Manager data structures
+
+| Name | Offset | Type | Definition
+| --- | --- | --- | ---
+| *List control record (LlstCtlRec)*\* | | |
+| ctlMemDraw | $28 | VoidProcPtr | Pointer to routine to draw member
+| ctlMemHeight | $2C | Word | Member's height in pixels
+| ctlMemSize | $2E | Word | Bytes in member record
+| ctlList | $30 | MemRecPtr | Pointer to first member record in array
+| ctlListBar | $34 | CtlRecHndl | Handle to list control's scroll bar control
+| *Member record (MemRec)* | | |
+| memPtr | $0 | Pointer | Pointer to string
+| memFlag | $4 | Byte | Bit flag defining selected or disabled status
+| *List color table (LColorTable)* | | |
+| listFrameClr | $00 | Word | Frame color
+| listNorTextClr | $2 | Word | Unhighlighted text color
+| listSelTextClr | $4 | Word | Highlighted text color
+| listNorBackClr | $6 | Word | Unhighlighted background color
+| listSelBackClr | $8 | Word | Highlighted background color
+:::
+
+{iigsnote} Note: The actual assembly-language equates have a lowercase o (the letter) in front of all of the names given in this table.
+• The first few fields of the list control record are the same as those of a control record. Those fields are followed by the listed fields.

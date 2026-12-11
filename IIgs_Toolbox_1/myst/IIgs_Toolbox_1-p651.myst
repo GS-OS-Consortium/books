@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 651
+folio: "13-85"
+---
+
+::::{routine} $1DOF SetMTitleWidth
+Sets the width of a title in pixels. The title width defines the area in which the user can select the menu and the area that is inverted when the title is highlighted.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newWidth, "Width of title in pixels"]
+- [word, menuNum, "Number of menu whose width will be set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMTitleWidth (newWidth, menuNum)
+
+Word	newWidth;
+
+Word	menuNum;
+:::
+::::

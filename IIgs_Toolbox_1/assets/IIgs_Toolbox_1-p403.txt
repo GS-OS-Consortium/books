@@ -1,0 +1,36 @@
+                                     Chapter 9
+
+                                     Integer Math Tool Set
+
+
+
+
+The Integer Math Tool Set supports multiplication and division of several types of
+numbers and also converts numbers from one type to another. The types of entities
+dealt with are as follows:
+• Integer Math strings: ASCII strings with no length indication supplied by the
+  string itself
+• Integers: 16-bit signed or unsigned value&
+• Longints: 32-bit signed or unsigned values
+• Fixed: 32-bit signed values with 16 bits of fraction
+• Frac: 32-bit signed values with 30 bits of fraction
+• Extended: 80-bit signed floating-point values with 64 bits of fraction
+•!• Note: The Extended type really serves as a pathway to the Standard Apple
+    Numeric Environment (SANE) . For more information, refer to the Apple
+    Numerics Manual.
+
+
+
+
+A preview of the Integer Math Tool Set routines
+To introduce you to the capabilities of the Integer Math Tool Set, all Integer Math
+routines are grouped by function and briefly described in Table 9-1. These routines
+are described in detail later in this chapter, where they are separated into
+housekeeping routines (discussed in routine number order) and the rest of the Integer
+Math rou tines (discussed in alphabetical order).
+
+
+
+
+                                                                                        9- 1
+

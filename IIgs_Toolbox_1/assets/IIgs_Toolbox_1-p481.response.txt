@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 481
+folio: "10-37"
+---
+
+::::{routine} $1D14 LESetScrapLen
+Sets the size of the LineEdit scrap to a specified number of bytes. If *newLength* is greater than 256, it is set to 256.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newLength, "Number of bytes, 0–256"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void LESetScrapLen (newLength);
+
+    Word        newLength;
+:::
+::::

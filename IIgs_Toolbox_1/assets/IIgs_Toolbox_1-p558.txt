@@ -1,0 +1,31 @@
+$1202              Purge Handle
+                   Purges a specified purgeable, unlocked block, but does not deallocate the handle;
+                   that is, theHandle itself remains allocated but is empty.
+Parameters
+
+Stack before call
+    previous contents
+
+         theHandle              Long-HANDLE of block to be purged
+
+                               ~SP
+
+
+Stack after call
+
+I   previous contents          I~   SP
+
+
+Errors             $0204        l ockErr                Illegal operation on a locked or immovable block
+                   $0205        purgeErr                Attempt to purge an unpurgeable block
+                   $0206        handleErr               Invalid handle
+
+C                  e x ter n p a scal void PurgeH and l e( th e Handle )
+
+                   Ha nd l e        theHandl e;
+
+
+
+
+12-40       Memory Manager routines
+

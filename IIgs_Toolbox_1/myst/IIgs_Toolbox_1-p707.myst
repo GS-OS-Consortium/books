@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 707
+folio: "14-53"
+---
+
+::::{routine} $1403 ClrHeartBeat
+Removes all tasks from the Heartbeat Interrupt Task queue by clearing the Heartbeat Task pointer.
+
+:::{important}
+A desk accessory may have installed tasks in the Heartbeat Interrupt Task queue. If you make a {call}`ClrHeartBeat` call, you will remove those tasks. Therefore, under normal circumstances you should not make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ClrHeartBeat ()
+:::
+::::
+
+::::{routine} $2C03 SysBeep
+Calls the Apple II monitor entry point BELL1. The bell routine can be patched out using the {call}`SetVector` routine to patch out the bell vector. Any bell routine installed will be called in native mode (8-bit m and x registers). The routine must return with the carry flag cleared via an RTI instruction.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SysBeep ()
+:::
+::::

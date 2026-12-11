@@ -1,0 +1,45 @@
+$1814                LETextBox
+                     Draws the specified text in the specified rectangle, justifying the text as specified.
+                     LETextBox supports left, right, and centered justification.
+                     •:• Note: The LETextBox2 routine also supports fill justification; see the section
+                        "LETextBox2" in this chapter.
+                     LETextBox performs an EraseRect on the rectangle before drawing the text and then
+                     clips the text to the rectangle. LETextBox is not limited to a single line on the screen
+                     as the other LineEdit routines are. The routine wraps to the next line whenever a
+                     carriage return character (ASCII $OD) occurs in the text string. However, LETextBox
+                     does not automatically wrap when it reaches the right side of the specified rectangle;
+                     use the LETextBox2 routine for that function.
+
+
+                     Important
+                     The text pointed to by text Ptr must not contain a Pascal-type length byte; the
+                     length of the text Is passed as the textLength parameter.
+
+                     LETextBox creates its own edit record, which it deletes when it's finished, so the text it
+                     draws cannot be edited. The routine does not allocate space for the text or make any
+                     copies of the text.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --        textPtr         --        Long-POINTER to text
+
+         textLength                  Word-INTEGER, length of text including carriage returns (0-32767)
+
+ --        rectPtr         - ·       Long-POINTER to a RECT specified in local coordinates
+
+            just                     Word--0 = left justified, 1 = centered, $FFFF = right justified
+                                 f-SP
+
+
+Stack after call
+
+      previous contents
+ - - - - - - - - f- SP
+                                 I
+
+
+10-40       LlneEdit Tool Set routines
+

@@ -1,0 +1,40 @@
+---
+title: LENew
+pdf_page: 474
+folio: "10-30"
+---
+
+::::{routine} $0914 LENew
+Allocates space for text, creates and initializes an edit record for that text, and returns a handle to the new edit record. Call {call}`LENew` once for every edit record you want allocated. The edit record incorporates the drawing environment of the current GrafPort and is initialized with an insertion point at character position 0.
+
+:::{note} Note
+The caret won't appear until you call the {call}`LEActivate` routine.
+:::
+
+The text will be limited to the length specified in the *maxTextLen* parameter.
+
+:::{important}
+The view rectangle must not be empty. For example, don't make its right edge less than its left edge. If you don't want any text visible, specify a rectangle off the screen instead.
+:::
+
+If you want the LineEdit item to appear in a special font, you must call the Font Manager routine {call}`InstallFont` before you make the {call}`LENew` call. If you want to change the font for an existing LineEdit item, you must make a {call}`LEDispose` call for that record, make the {call}`Install`{call}`Font` call, and then call {call}`LENew` to create a new LineEdit record.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, destRectPtr, "POINTER to RECT data structure in current GrafPort's coordinates"]
+- [long, viewRectPtr, "POINTER to RECT data structure in current GrafPort's coordinates"]
+- [word, maxTextLen, "INTEGER specifying number of bytes to allocate for text (1–256)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, leRecHandle, "HANDLE to new edit record"]
+- sp
+:::
+:::
+::::

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 753
+folio: "15-29"
+---
+
+::::{routine} $1613 PrChoosePrinter
+Conducts a chooser dialog with the user to determine what printer and port driver to use. The *driverChangedFlag*, if TRUE, signals that the user has selected a different driver than the one currently being used.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, driverChangedFlag, "BOOLEAN; TRUE if driver changed, FALSE if no change"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean PrChoosePrinter ()
+:::
+::::

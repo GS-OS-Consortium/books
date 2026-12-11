@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 665
+folio: "14-11"
+---
+
+::::{routine} $0B03 WriteBParam
+Writes data to a specified parameter in Battery RAM. The data is written to the location specified by the *paramRefNum*, as described in Table 14-3.
+
+:::{important}
+The WriteBParam routine affects the default system configuration, which will be used the next time the system is booted. The routine does not change the current system configuration.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, theData, "Data to be written (low-order byte only)"]
+- [word, paramRefNum, "Parameter reference number (see Table 14-3)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void WriteBParam(theData,paramRefNum)
+
+Word            theData;
+
+Word            paramRefNum;
+:::
+::::
+
+### Assembly-language example
+
+```
+            PEA     $0005                   ; Data in low byte
+
+            PEA     $0028                   ; Reference number specifying startup slot
+
+            _WriteBParam
+```
+
+                                                                                (continued)

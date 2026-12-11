@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 527
+folio: "12-9"
+---
+
+Figure 12-6 shows a block being purged and reallocated.
+
+:::{figure} figures/figure-12-6.png
+:label: fig-12-6
+Memory block being purged and reallocated
+:::
+
+When the Memory Manager runs out of memory, it starts purging purgeable blocks in an attempt to make more room. The order of the purging is based on the purge level of the block. The **purge level** is a 2-bit number in the attributes word specifying the purging priority of the block. The values are as follows:
+
+:::{grid}
+3 | Most purgeable; used by the System Loader
+2 | Next most purgeable
+1 | Least purgeable
+0 | Not purgeable
+:::

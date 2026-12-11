@@ -1,0 +1,38 @@
+$2408                Hex21nt
+                     Takes an Integer Math string representing a hexadecimal value and returns an
+                     unsigned Integer. The string must con~ist of digits and blanks. If the string does not
+                     fill up the space, pad the string at the left with blanks or zeros. The ASCII characters in
+                     the string may have the high-order bit either set or clear.
+
+Parameters
+
+Stack before call
+     prevtous contents
+        wordspace                   Word-Space for result
+
+--        strPtr            --·     Long-POINTER to space for Integer Math string
+
+         strlength                  Word-Length of Integer Math string
+                                  f-SP
+
+
+Stack after call
+
+     previous contents
+          tntResult                 Word-Unsigned INTEGER equivalent of the Integer Math string
+                                  f-SP
+
+Errors               $0B02         imillegalChar        Illegal character in string
+                     $0B03         imOverflow           Hexadecimal value is greater than $FFFF
+
+C                    extern pascal Word He x2Int(strPtr,strLength )
+
+                     Pointer          strPtr;
+
+                     Word          strLength;
+
+
+
+
+                                                                  Integer Math Tool Set routines          9-25
+
