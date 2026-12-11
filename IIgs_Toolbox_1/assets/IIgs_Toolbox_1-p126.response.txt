@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 126
+folio: "4-36"
+---
+
+### Track routine
+
+You can design a control that has its action procedure in the control definition procedure. To do this, pass -1 for the {call}`actionProc` parameter to the {call}`TrackControl` routine and set the control's {call}`ctlAction` field to -1. {call}`TrackControl` responds by calling the control definition procedure with the autoTrack message. The definition procedure should respond like an action procedure, as discussed in the section "TrackControl" in this chapter.
+
+The {call}`ctlParam` parameter contains the part code, which defines in which part of the control the cursor was when the mouse button was pressed.
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "autoTrack message"]
+- [long, ctlParam, "(Low-order word only) Part code, 0 if not currently in part"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::

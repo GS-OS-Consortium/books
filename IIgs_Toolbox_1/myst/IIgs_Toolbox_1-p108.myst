@@ -1,0 +1,25 @@
+---
+pdf_page: 108
+folio: "4-18"
+---
+
+The *ctlFlag* value defines whether the check box is visible or invisible, as shown in Figure 4-11.
+
+:::{figure} figures/figure-4-11.png
+:label: fig-4-11
+Check box control flag
+:::
+
+The pointer in the *ctlColor* field points to the check box color table, which is defined as shown in Figure 4-12.
+
+:::{record} Check box color table
+:label: fig-4-12
+- ["$0", word, boxReserved, "Reserved for future use; must be 0"]
+- ["2", word, boxNor, "Color of check box when not highlighted<br>Bits 15-8 = 0<br>Bits 7-4 = Background color (only bits 5-4 used in 640 mode)<br>Bits 3-0 = Foreground color (only bits 1-0 used in 640 mode)"]
+- ["4", word, boxSel, "Color of check box when highlighted (selected)<br>Bits 15-8 = 0<br>Bits 7-4 = Background color (only bits 5-4 used in 640 mode)<br>Bits 3-0 = Foreground color (only bits 1-0 used in 640 mode)"]
+- ["6", word, boxTitle, "Color of title text<br>Bits 15-8 = 0<br>Bits 7-4 = Background color (only bits 5-4 used in 640 mode)<br>Bits 3-0 = Foreground color (only bits 1-0 used in 640 mode)"]
+:::
+
+## Radio button control record
+
+Radio buttons also retain and display an on-or-off setting. They're organized into families; only one button in a family can be on at a time. Clicking any button on turns off all the others in the family, like the buttons on a car radio. Radio buttons are used to offer a single choice among several alternatives; the radio button that's on is filled with a small black circle.

@@ -1,0 +1,43 @@
+$0510              CtlReset
+                   Resets the Control Manager; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this ca ll.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0610              CtlStatus
+                   Indicates whether the Control Manager is active.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    prevtous contents
+        activeFlag             Word-BOOLEAN; TRUE if Control Manager active; FALSE if inactive
+                            f-SP
+
+Errors             None
+
+C                  e xtern pascal Boolean Ctl Status ()
+
+
+
+
+4-44      Control Manager housekeeping routines
+

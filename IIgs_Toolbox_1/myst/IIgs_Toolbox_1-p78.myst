@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 78
+folio: "3-18"
+---
+
+::::{routine} $0B09 ReadKeyMicroMemory
+Reads a data byte from keyboard microcontroller ROM or RAM.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, dataOutPtr, "POINTER to location to store results of read"]
+- [long, datainPtr, "POINTER to keyboard memory location to be read"]
+- [word, adbCommand, "ADB command to be issued, equal to $0009"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0910 `cmndIncomplete` Command not completed
+:::
+
+:::{c}
+```c
+extern pascal void ReadKeyMicroMem(dataOutPtr , datainPtr , adbCommand);
+
+Pointer            dataOutPtr;
+Pointer            datainPtr ;
+Word               adbCommand;
+```
+:::
+::::

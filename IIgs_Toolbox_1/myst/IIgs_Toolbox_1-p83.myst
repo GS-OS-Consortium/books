@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 83
+folio: "3-23"
+---
+
+::::{routine} $1209 SetAbsScale
+Sets up scaling for absolute devices. This routine will eventually allow a generic scaling desk accessory to support almost any size or brand graphics tablet.
+
+:::{important}
+At the time of publication, this routine was not implemented. The routine is reserved for future use.
+:::
+
+The {call}`SetAbsScale` routine will not perform scaling, but will leave the scaling to the absolute device.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, dataOutPtr, "POINTER to scale record (see Figure 3-2)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetAbsScale(dataOutPtr)
+
+ScaleRecPtr        dataOutPtr;
+:::
+::::
+
+(continued)

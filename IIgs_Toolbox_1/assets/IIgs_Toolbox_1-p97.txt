@@ -1,0 +1,48 @@
+Active, inactive, and highlighted controls
+A control may be active or inactive. Active controls respond to the user's mouse
+actions; inactive controls don't. A control is made inactive when it has no meaning
+or effect in the current context, such as an Open button when no document has been
+selected to open, or a scroll bar when there's currently nothing to scroll to.
+An inactive control is shown in some special way, depending on its control type.
+Figure 4-4 illustrates some active and inactive controls.
+
+
+       Button                 Elu11on
+
+
+
+   D Check boH                ct1<1(:k [l(lll
+
+
+
+  0 Radio button             fh11lio hu tton
+
+
+
+
+ Active controls         Inactive controls
+Figure 4-4
+Active and Inactive controls
+Figure 4-4 also illustrates the two ways a scroll bar can be made inactive. The first way
+is to make the data size equal to or smaller than the view size. The second way is to
+pass 255 (inactiveHilite) to the Control Manager routine HiliteControl. This
+makes the scroll bar inactive in the same sense that the other controls are inactive.
+You can also make controls invisible, which renders them inactive in the sense that
+they can't be selected.
+If the user presses the mouse button when the cursor is over an active control, the
+control usually becomes highlighted. It's also possible for just a part of a control to
+become highlighted; for example, when the user presses the mouse button inside a
+scroll arrow in a scroll bar, the arrow, not the whole scroll bar, becomes
+highlighted. Figure 4-5 illustrates some highlighted controls.
+
+
+
+
+   (l Check BoH
+  Gt Radio Button
+
+Figure 4-5
+Highlighted active controls
+
+                                                   Active, Inactive, and highlighted controls   4-7
+

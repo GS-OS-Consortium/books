@@ -1,0 +1,42 @@
+New value routine
+The Control Manager calls the control's definition procedure with the message
+newValue any time a control's value changes. First, the Control Manager stores the
+new value in the ct/Value field of the control's record. The definition should
+compute any new parameters affected by the change, such as a new thumb position
+for scroll bars, and then redraw the control (if it is visible). The definition procedure
+can assume that the control is already drawn in the window, so, in the case of scroll
+bars, only the thumb has to be erased and redrawn. Actually, the definition
+procedure for standard scroll bars erases only the part of the thumb that uncovered
+the page region, rather than the entire thumb.
+In Version 1.2 and later of the Control Manager, ctlParam contains the previous and
+new values.
+•:• Note: The ctlParam parameter is undefined in Control Manager Version 1.1
+   and earlier.
+
+Stack before call
+      previous contents
+
+ --      longspace        --·    Long-Space for result
+
+         ct/Message              Word-newValue message
+
+ --      ct/Param         --·    Long-High-order word is previous value, low-order word is new value
+
+ --theControlHandle --·          Long- HANDLE to control
+
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+
+          retValue               Long-Undefined
+
+                                f-SP
+
+
+
+
+                                                                   Defining your own controls     4-3 7
+

@@ -1,0 +1,34 @@
+$1509              SRQRemove
+                   Removes a device previously installed by the SRQPoll routine from the SRQ list.
+
+
+                   Important
+                   The adbRegAddr must be the same as that used In the SRQPoll routine to Install
+                   the device.
+
+
+Parameters
+
+Stack before call
+    previous contents
+       adbRegAddr               Word-ADB register and address
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - - - f- SP
+                           I
+Errors             $0910       cmndincomplete      Command not completed
+                   $0982       adbBusy             ADB busy (command pending)
+
+C                  e xtern pascal void SRQRemove ( adbRegAddr )
+
+                   Word        adbRegAddr ;
+
+
+
+
+3-26      Apple Desktop Bus Tool Set routines
+

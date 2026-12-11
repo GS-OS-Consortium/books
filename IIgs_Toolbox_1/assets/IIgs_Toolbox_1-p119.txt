@@ -1,0 +1,33 @@
+Initialize routine
+After allocating and initializing the control record as appropriate when creating a
+new control, the Control Manager sends the message ini tCt 1 to the control
+definition procedure. The definition procedure can then perform any type-specific
+initialization it requires. For example, the control definition procedure for scroll
+bars initializes the thumb and page RECTs and also stores paraml and param2 in the
+ct/Data field . The initialize routine for standard buttons, check boxes, and radio
+buttons does nothing.
+
+Stack before call
+      previous contents
+ --      longspace        --·     Long-Space for result
+
+         ct/Message               Word-initCtl message
+
+ --       ctlParam        --·     Long-Low word = paraml, high word = param2; passed to NewControl
+
+ --theControlHandle --·           Long-HANDLE to control
+
+                                f-- SP
+
+
+Stack after call
+      previous contents
+          retValue                Long-Undefined
+
+                                f-- SP
+
+
+
+
+                                                                Defining your own controls     4-29
+

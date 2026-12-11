@@ -1,0 +1,63 @@
+The ct/Flag value defines the button style, as shown in Figure 4-8.
+
+
+
+
+                                         ctllnvisj
+                                                  !7!6ls!4!312! !o!
+                                      Invisible = 1
+                                        Visible= 0
+
+Single-outlined. square-cornered , and drop-shadowed button = 11
+                                                                                J
+                      Single-outlined, square-cornered button = 10
+                         Bold-outlined , round-cornered button= 01
+                       Single-outlined, round-cornered button = 00
+
+Figure 4-8
+Simple button control flag
+
+The ct/Color field points to the simple button color table, which is defined as shown in
+Figure 4-9.
+
+Offset      Field
+    so    bttnOutllne
+                        Word-Outline color
+                              Bits 15-8 = O     7-4 = Outline color (bold outline and drop shadow. It used)
+     1                              3-0 = 0
+                        Word-Interior color when not highlighted
+     2    bttnNorBack         Bits 15-8 = O     7-4 = Background color
+     3                              3-0=0
+                        Word-Interior color when highlighted (selected)
+     4                        Bits 15-8 = O     7-4 = Background color
+          bttnSe/Back
+     5                              3-0=0
+                        Word-Text color when not highlighted
+     6                        Bits 15-8 = O     7-4 = Background color (only bits 5-4 used In 640 mode)
+          bttnNorText
+     7                              3-0 = Foreground color (only bits 1-0 used In 640 mode)
+                        Word-Text color when highlighted (selected)
+     8                        Bits 15-8 = O     7-4 = Background color (only bits 5-4 used In 640 mode)
+          bttnSe!Text
+     9                              3-0 = Foreground color (only bits 1-0 used In 640 mode)
+
+
+Figure 4-9
+Simple button color table
+
+
+
+
+Check box control record
+Check boxes retain and display a setting, either checked (on) or not checked (off);
+clicking with the mouse reverses the setting. On the screen, a check box appears as a
+small square with a title to the right of the square; the box is either filled in with an X
+(checked) or is empty (not checked). Check boxes are frequently used to control or
+modify some future action, instead of causing an immediate action of their own.
+More than one box may be checked at any one time.
+
+
+
+
+4- 16        Chapter 4: Control Manager
+

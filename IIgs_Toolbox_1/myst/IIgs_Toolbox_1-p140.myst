@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 140
+folio: "4-50"
+---
+
+### More about DragRect parameters
+
+The *actionProcPtr* parameter is a pointer to a procedure that defines some action to be performed repeatedly for as long as the user holds down the mouse button; the procedure should have no parameters. If *actionProcPtr* is NIL, {call}`DragRect` simply retains control until the mouse button is released.
+
+The *dragPatternPtr* points to a QuickDraw II type of pattern. See Chapter 16, "QuickDraw II," in Volume 2 for more information.
+
+The *startX* and *startY* parameters are assumed to be the point where the cursor was when the mouse button was originally pressed in local coordinates. "Local coordinates," in this case, means coordinates that are local to the current GrafPort. However, if you want to drag an object anywhere on the screen, then the current GrafPort should be the size of the screen. When the GrafPort is the size of the screen, local and global coordinates are the same.
+
+The RECT data structures pointed to by *limitRectPtr* and *slopRectPtr* are also in local coordinates (that is, local as explained for *startX* and *startY*). To understand these parameters, you must first understand the concept of **offset point**. The offset point is initially the point whose vertical and horizontal offsets from the top-left corner of the region's enclosing rectangle are the same as those of *startX* and *startY*. The offset point follows the mouse location, except that {call}`DragRect` never moves the offset point outside of the **limit rectangle**; this limits the travel of the region's outline (but not the movements of the mouse). The **slop rectangle** (defined by the RECT data structure pointed to by *slopRectPtr*), which should completely enclose the limit rectangle, allows the user some margin for error (that is, the user doesn't have to be extremely precise) when moving the mouse. {call}`DragRect`'s behavior while tracking the mouse depends on the location of the mouse with respect to these two rectangles, as follows:
+
+- When the mouse is inside the limit rectangle, the region's outline follows it normally. If the mouse button is released while the mouse is there, the region should be moved to the mouse location.
+- When the mouse is outside the limit rectangle but inside the slop rectangle, {call}`DragRect` "pins" the offset point to the edge of the limit rectangle. If the mouse button is released while the mouse is there, the region should be moved to this pinned location.
+- When the mouse is outside the slop rectangle, the outline disappears from the screen, but the {call}`DragRect` routine continues to follow the mouse; if the mouse moves back into the slop rectangle, the outline reappears. If the mouse button is released while the mouse is outside the slop rectangle, the region should not be moved from its original position.

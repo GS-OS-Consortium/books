@@ -1,0 +1,49 @@
+The ct/Flag value defines the visibility of the size box, as shown in Figure 4-20.
+
+
+          l 7 l6lsl4l312I 1101
+          J
+   ctllnvis
+Invisible = 1
+  Visible= O
+
+Figure 4-20
+Size box control flag
+
+The pointer in ct/Color points to the size box color table, which is defined as shown in
+Figure 4-21.
+
+Offset        Field
+      ~ - - -- ~         Word-Outline color
+   $0                           Bits 15-8 = 0
+           growOuHlne
+    l                                 7-4 = Outline color
+      t-------<                       3--0= 0
+    2
+          growNorBack    Word- Color of Interior
+    3 ' - - - - -- --'         Bits 15-8 = 0
+                                     7-4 = Background color
+                                     3--0 = Icon's foreground color
+
+Figure 4-21
+Size box color table
+
+
+
+Defining your own controls
+In addition to using the predefined controls , you can also define custom controls of
+your own. Perhaps you need a three-way selector switch, a memory-space indicator
+that looks like a thermometer, a thruster control for a spacecraft simulator, or some
+other special type of control. Controls and their indicators can occupy regions of
+any shape.
+To define your own type of control, you place a control definition procedure in
+your application. The Control Manager stores the address of the procedure in the
+ct!Proc field of the control record when you create the control with a NewControl
+routine. Later, when the Control Manager needs to perform a type-dependent
+action on the control, it calls the control definition procedure.
+
+
+
+
+4-24            Chapter 4: Control Manager
+

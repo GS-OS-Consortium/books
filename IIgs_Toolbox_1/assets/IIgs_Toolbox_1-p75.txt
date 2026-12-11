@@ -1,0 +1,42 @@
+$1609              ClearSRQTable
+                   Clears the SRQ list of all entries.
+
+Parameters         The stack is not affected by this call. There are no input or output pa.rameters.
+
+Errors               None
+
+C                    extern pascal void ClearSRQTable()
+
+
+
+
+$1309                GetAbsScale
+                     Reads absolute device scaling values, as set by the SetAbsScale routine. SeP. the
+                     section "SetAbsScale" in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         datalnPtr               Long-POINTER to ScaleRec; see "SetAbsScale" in this chapter
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                             I
+Errors               None
+
+C                    e x tern pascal void GetAbsScale (datainPtr )
+
+                     ScaleRecPtr       datainPtr ;
+
+
+
+
+                                                          Apple Desktop Bus Tool Set routines            3- 15
+

@@ -1,0 +1,48 @@
+Apple Desktop Bus Tool Set summary
+This section briefly summarizes the constants, data structures, and tool set errors
+contained in the Apple Desktop Bus Tool Set.
+
+
+Important
+These definitions are provided In the appropriate Interface file .
+
+
+Table 3-6
+Apple Desktop Bus Tool Set co nstants
+Name                        Value      Description
+
+
+ReadKeyMlcroData ADB commands
+read.Modes                  $000A      Read modes of ADB command
+readConfig                  $000B      Read configuration of ADB command
+readADBError                $000C      Read ADB error byte of ADB command
+readVersionNum              $000D      Read version number of ADB command
+readAvailCharSet            $000E      Read available character sets
+readAvailLayout             $000F      Read available keyboard layouts
+ReadKeyMl c roMEM ADB command
+read.MicroMem               $0009       Read data byte from keyboard microcontroller
+Sendlnfo ADB commands
+abort                       $0001      Abort; no operation
+resetKbd                    $0002      Reset keyboard microcontroller
+flushKbd                    $0003      Flush keyboard
+setModes                    $0004      Set modes
+clearModes                  $0005      Clear modes
+setConfig                   $0006      Set configuration
+synch                       $0007      Synch
+writeMicr oMem              $0008      Write microcontroller memory
+resetSys                    $0010      Reset system
+keyCode                     $0011      Send AD B key code
+resetADB                    $0040      Reset ADB
+transmitADBBytes            $0047      Transmit ADB bytes
+enableSRQ                   $0050      Enable SRQ
+flushADBDevBuf              $0060      Flush buffer on ADB device
+disableSRQ                  $0070      Disable SRQ
+transmit2ADBBytes           $0080      Transmit 2 ADB bytes
+listen                      $0080      ADB Listen command
+talk                        $00CO      ADB Talk command
+
+
+
+
+3-28        Chapter 3: Apple Desktop Bus Tool Set
+

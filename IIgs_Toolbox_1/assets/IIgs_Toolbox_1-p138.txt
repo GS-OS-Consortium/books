@@ -1,0 +1,44 @@
+$1D10                DragRect
+                     Pulls a dotted outline of a specified rectangle around the screen, following the mouse
+                     movements until the mouse button is released.
+
+Parameters
+
+Stack before call
+     prevtous contents
+
+--       longspace        --·     Long-Space for result
+
+-- actionProcPtr          --·     Long-POINTER to routine; NIL for default
+
+-- dragPatternPtr         --·     Long-POINTER to pattern to use for drag outline
+
+            startX                Word-X coordinate of starting point in local coordinates
+            startY                Word-Y coordinate of starting point in local coordinates
+
+--       dragRectPtr      --·     Long-POINTER to RECT data structure of rectangle to be dragged
+
+
+--       limitRectPtr     --·     Long-POINTER to bounds RECT data structure
+
+
+--       slopRectPtr      --·     Long-POINTER to slop RECT data structure
+
+          dragFlag                Word-Bit flag that customizes DragRect (see Figure 4-25)
+                                f- SP
+
+
+Stack after call
+     previous contents
+
+         moveDelta                Long-High word = amount X changed, low word = amount Y changed
+
+
+
+Errors               $1001       wrnNotStartedUp       Window Manager not initialized
+
+
+
+
+4-48         Control Manager routines
+

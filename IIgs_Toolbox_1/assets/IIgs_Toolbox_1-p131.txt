@@ -1,0 +1,19 @@
+$0110        Ct1Bootlnit
+             Initializes the Control Manager; called only by the Tool Locator.
+
+
+             Werning
+             An application must never make this call.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+                                              Control Manager housekeeping routines             4-41
+

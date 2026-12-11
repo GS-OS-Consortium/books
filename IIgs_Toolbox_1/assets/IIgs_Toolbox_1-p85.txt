@@ -1,0 +1,44 @@
+$1409               SRQPoll
+                    Adds a device to the SRQ list (if the device exists) so that an application can be
+                    notified when this device has data. Whenever an SRQ is generated, the system
+                    automatically polls any device in the SRQ list to see if it has data ready. If data is
+                    available, the routine jumps to the specified completion routine with the data and
+                    notifies the application.
+
+
+                    Important
+                    The completion vector is called with 8-bit m and x flags and must return via an
+                    RTL instruction with the carry flag clear.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+          compPtr                    Long-POINTER to completion routine
+
+         adbRegAddr                  Word-ADB register and address
+                                f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                                I
+Errors              $0910           cmndincomplete     Command not completed
+                    $0983           devNotAtAddr       Device not present at address
+                    $0984           srqListFull        List full
+
+C                   extern pascal void SRQPoll (compPtr , adbRegAdd r )
+
+                    Point e r          compPtr ;
+
+                    Word            adbRegAddr ;
+
+
+
+
+                                                           Apple Desktop Bus Tool Set routines           3-25
+

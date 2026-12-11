@@ -1,0 +1,36 @@
+---
+title: "Controls and windows"
+pdf_page: 98
+folio: "4-8"
+---
+
+## Controls and windows
+
+Every control belongs to a window. When the control is displayed, it appears within that window's content region; when the control is manipulated with the mouse, it acts on that window. All coordinates pertaining to the control (such as those describing its location) are given in the window's local coordinate system. Even the state of the control can be tied to the state of the window. A bit in the window's record can be set so the controls in the window will be considered inactive if the window is inactive. See Chapter 25, "Window Manager," in Volume 2 for further information.
+
+If you would like the controls in a window to scroll with the content region, make sure that the origin of the control's window is set to its scrolled value before you call the Control Manager.
+
+### Part codes
+
+Some controls, such as buttons, are simple and straightforward. Others can be complex objects with many parts: for example, a scroll bar may have two scroll arrows, two paging regions, and a thumb. To allow different parts of a control to respond to the mouse in different ways, many of the Control Manager routines accept a **part code** as a parameter or return a part code as a result.
+
+A part code is a number between 1 and 255 that stands for a particular part of a control. Each type of control has its own set of part codes. The part codes are assigned as shown in Table 4-2.
+
+:::{table} Control Manager part codes
+| Code | Description | Code | Description
+|---|---|---|---
+| 0 | No part | 11 | Editable line
+| 1 | Reserved for internal use | 12 | User item
+| 2 | Simple button | 13 | Long static text
+| 3 | Check box | 14 | Icon
+| 4 | Radio button | 15–31 | Reserved for internal use
+| 5 | Up arrow | 32–127 | Reserved for application use
+| 6 | Down arrow | 128 | Reserved for internal use
+| 7 | Page up | 129 | Thumb
+| 8 | Page down | 130–159 | Reserved for internal use
+| 9 | Static text | 160–253 | Reserved for application use
+| 10 | Size box | 254–255 | Reserved for internal use
+:::
+
+:::{note} Some Control Manager routines need to give special treatment to the indicator of a dial, such as the thumb of a scroll bar. For the Control Manager to recognize them, such indicators always have part codes greater than 127.
+:::

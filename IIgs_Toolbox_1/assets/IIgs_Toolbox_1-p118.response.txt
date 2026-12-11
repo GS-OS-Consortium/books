@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 118
+folio: "4-28"
+---
+
+### Calculate indicator rectangle routine
+
+Just before the Control Manager starts to drag a control or its indicator, it calls the control's definition procedure to determine the coordinates of the control or its indicator. The highest bit of `ctlParam` must be 0 if the entire control is to be dragged, or 1 if the control's indicator is to be dragged.
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "calcCRect message"]
+- [long, ctlParam, "RECT data structure address"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "0 for default RECT, nonzero if RECT is set"]
+- sp
+:::
+
+If the definition procedure returns 0 and the entire control is to be dragged, the RECT pointed to by `ctlParam` is set to the control's enclosing rectangle.
+
+If the definition procedure returns 0 and the control's indicator is to be dragged, the Control Manager assumes that the record is set up like a scroll bar record, and the RECT is set to the thumb rectangle. See the section "Scroll Bar Control Record" in this chapter.

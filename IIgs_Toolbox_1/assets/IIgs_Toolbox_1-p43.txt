@@ -1,0 +1,42 @@
+Heartbeat routines: Install or delete a specified task in the Heartbeat Interrupt
+Service queue and remove all tasks from the Heartbeat Interrupt Service queue.
+System bell routine: Calls the Apple II monitor entry point BELLl.
+System Failure Manager: Calls a system failure handler, allowing you to provide
+your own failure message or code, and halts program execution.
+User ID Manager routines: Create and delete ID tags used for memory
+management and return the status of an ID tag.
+Vector initialization routines: Set or return the vector address for a specified
+interrupt manager or handler.
+
+
+Print Manager
+Print record and dialog routines: Fill a print record with default values; check the
+contents of a print record for compatibility; and conduct a style, job, or Choose
+Printer dialog with the user.
+Printing routines: Initialize a GrafPort for use in printing, close a printing
+GrafPort, begin a new page, end the printing of the current page, print a spooled
+document, and print all or part of a specified pixel map.
+Error handling routines: Return the last printer error code left during the printing
+loop by Print Manager routines and set the printer error code.
+Printer driver and port driver routines: Return the version number of the
+currently installed printer driver and the currently installed port driver.
+
+
+QuickDraw II
+Global environment routines: Set up the graphics environment for QuickDraw II
+and the other tools, allowing you to
+• Specify (set) or return (get) the settings for the scan-line bytes, the color tables,
+  and the color-table entries
+• Set or get the system font
+• Set or get the maximum width or size of a pixel map that is being drawn
+• Clear the screen
+• Turn Super Hi-Res graphics mode on or off
+• Set or get the maximum width or size of a pixel map that is being drawn
+• Set the size of the clipping and text buffers, either with or without padding
+• Save and restore the buffer sizing information
+
+
+
+
+                                                         What kinds of tool sets are provided ?   1-1 1
+

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 76
+folio: "3-16"
+---
+
+::::{routine} $1109 ReadAbs
+Reads flags to determine whether automatic polling of absolute device is on or off.
+
+:::{important}
+At the time of publication, this routine was not implemented. The routine is reserved for future use.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, autoABSPoll, "BOOLEAN; TRUE if polling on, FALSE if polling off"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

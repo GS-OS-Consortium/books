@@ -1,0 +1,49 @@
+Table 3-4 (continued)
+Apple Desktop Bus Sendlnfo parameters
+
+Com-
+mand   dafaLength    Name                Action
+
+40     0             resetADB            Reset Apple Desktop Bus; be careful with this
+                                         command, because resetting an ADB keyboard
+                                         clears all pending commands, including all key-up
+                                         events. Thus, if a keystroke is used to launch this
+                                         command, the key-up event will be lost, and the key
+                                         will autorepeat until another key is pressed. All keys
+                                         should be up before this command is executed.
+4y     n+ 1          transmitADBBytes    Transmit ADB bytes, where y = 7 + n and n = number
+                                         of bytes to transmit (n must be greater than or equal
+                                         to 2 and less than or equal to 8); data is a data
+                                         structure as follows:
+                                         Byte ADB command (ADB type, address,
+                                         register)
+                                         Byte Data byte 1
+                                         Byte Data byte 2
+
+                                         Byte     Data byte 8
+5x     0             enableSRQ           Enable SRQ ( where x = ADB address in low nibble)
+
+
+                                         Important
+                                         Use the SRQPoll routine before calling Sendlnfo
+                                         w ith the enableSRQ command.
+
+6x     0             flushADBDevBuf      Flush buffer on ADB device (x= ADB address in low
+                                         nibble); be careful with this command, because
+                                         resetting an ADB keyboard clears all pending
+                                         commands, including all key-up events. See the
+                                         Reset ADB command in this table.
+7x     0             disableSRQ          Disable SRQ (x = ADB address in low nibble); be
+                                         careful with this command, because data pending
+                                         may be lost when the command is executed. For
+                                         example, if SRQ is disabled on the ADB keyboard, all
+                                         key-up events may be lost. See the Reset ADB
+                                         command in this table.
+ry     2             transmit2ADBBytes   Transmit 2 ADB bytes (where r= 8 + register, y=
+                                         ADB address) ; data is a data structure as follows:
+                                         Byte Data byte 1
+                                         Byte Data byte 2
+                                                                                   (continued)
+
+                                                Apple Desktop Bus Tool Set routines        3-21
+

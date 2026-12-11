@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 109
+folio: "4-19"
+---
+
+Figure 4-13 shows a radio button control record.
+
+:::{record} Radio button control record
+:label: fig-4-13
+- ["$0", long, ctlNext, "HANDLE to next control; 0 for last control"]
+- ["4", long, ctlOwner, "POINTER to window to which radio button belongs"]
+- ["8", four words, ctlRect, "RECT data structure defining radio button's enclosing rectangle"]
+- ["10", byte, ctlFlag, "Visibility and family of button"]
+- ["11", byte, ctlHilite, "Current style of highlighting"]
+- ["12", word, ctlValue, "0 if off, nonzero if on"]
+- ["14", long, ctlProc, "radioProc ($04000000)"]
+- ["18", long, ctlAction, "POINTER to radio button's custom action procedure;<br>NIL for no custom procedure"]
+- ["1C", long, ctlData, "POINTER to title string of radio button"]
+- ["20", long, ctlRefCon, "Reserved for application use"]
+- ["24", long, ctlColor, "POINTER to color table; NIL for default table (see Figure 4-15)"]
+:::

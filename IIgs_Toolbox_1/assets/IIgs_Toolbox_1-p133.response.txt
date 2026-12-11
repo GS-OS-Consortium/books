@@ -1,0 +1,57 @@
+---
+title: ""
+pdf_page: 133
+folio: "4-43"
+---
+
+::::{routine} $0310 CtlShutDown
+Shuts down the Control Manager.
+
+:::{important}
+If your application has started up the Control Manager, the application must make this call before it quits.
+:::
+
+CtlShutDown does not dispose of controls, because the Window Manager disposes of all controls in a window. Therefore, the Window Manager must be shut down before the Control Manager.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CtlShutDown()
+:::
+::::
+
+::::{routine} $0410 CtlVersion
+Returns the version number of the Control Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, VersionInfo, "Version number of Control Manager"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word CtlVersion()
+:::
+::::

@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 135
+folio: "4-45"
+---
+
+::::{routine} $1210 CtlNewRes
+Reinitializes resolution and mode. Call CtlNewRes after you have changed the video mode.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CtlNewRes()
+:::
+::::
+
+::::{routine} $0A10 DisposeControl
+Deletes a specified control from its window's control list and releases the memory occupied by the control record and any data structures associated with the control.
+
+:::{note} DisposeControl does not erase the control from the screen
+If necessary, hide the control by calling HideControl before calling DisposeControl.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DisposeControl(theControlHandle)
+
+CtlRecHndl theControlHandle;
+:::
+::::

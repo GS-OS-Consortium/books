@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 67
+folio: "3-7"
+---
+
+The last example explains how to poll a device at address 7, register 0 for data.
+
+```
+ADBPOLL anop
+
+            PushLong #CPLTVC            ; Pointer to completion routine
+
+            PEA       Talk+$07          ; Register 0, address 7 (if register 3, then TALK+$37)
+
+            _AsyncADBReceive
+
+            BCC       OK                ; Everything OK
+
+            CMP       BUSYERROR         ; Check if busy error
+
+            BEQ       ADBPOLL           ; Poll again if busy
+
+            BRA       ERROR
+
+OK    EQU     *
+
+END   RT                        ; End
+```
+
+## Completion routines
+
+All completion routines are called in 8-bit native mode. Two types of completion routines are currently defined: the `AsyncADBReceive` and the SRQ list.
+
+Only a single completion routine can be active at a time. If an application wants to poll many devices sequentially, it should use the completion routine to initiate a poll of the next device.
+
+The stack looks like this when the completion routine is called:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, dataPtr, "POINTER to data"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+The data pointed to by *dataPtr* should look like Figure 3-1:
+
+:::{record} Apple Desktop Bus data
+:label: fig-apple-desktop-bus-data
+- ["$0", byte, adbByte1, "First ADB data byte"]
+- ["1", byte, adbByte2, "Second ADB data byte"]
+- ["...", "...", "...", "..."]
+- ["n", byte, lastByte, "Last ADB data byte"]
+:::

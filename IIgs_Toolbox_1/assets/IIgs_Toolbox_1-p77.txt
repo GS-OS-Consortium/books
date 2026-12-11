@@ -1,0 +1,48 @@
+$0A09               ReadKeyMicroData
+                    Receives data from the microcontroller.
+
+Parameters
+
+Stack before call
+      previous contents
+         dataLength                Word-Number of bytes to be received (see Table 3-3)
+
+ --       dataPtr          - ·     Long-POINTER to data; NIL if no data (see Table 3-3)
+
+       adbCommand                  Word-ADB command to be issued
+                                 f-SP
+
+Stack after call
+
+      previous contents
+ - - - - - - --
+                             I   f- SP
+
+
+Errors              $0910         cmndincomplete      Command not completed
+
+C                   extern pascal void ReadKeyMicroData (dataLength , dataPtr , adbCommand )
+
+                    Word          dataLength ;
+                    Pointer          dataPtr ;
+                    Word          adbCommand ;
+Table 3-3
+Apple Desktop Bus ReadKeyMicroData parameters
+
+Com-
+mend      dataLength       Name                     Action
+
+OA        1                readModes                Read modes; data is a byte returning the mode
+OB        3                r e adConfig             Read configuration; data is a data structure as follows:
+                                                    Byte     Repeat delay/ rate
+                                                    Byte     Layout/ language
+                                                    Byte     ADB address, keyboard, and mouse
+oc        1                read.AD BEr r or         Read ADB error byte; data is a byte returning the error
+                                                    code
+OD        1                readVersionNum           Read version number; data is a byte returning the
+                                                    version number
+OE        1                readAvailCharSet         Read available character sets
+OF        1                readAvailLayo ut         Read available keyboard layouts
+
+                                                          Apple Desktop Bus Tool Set routines          3- 17
+

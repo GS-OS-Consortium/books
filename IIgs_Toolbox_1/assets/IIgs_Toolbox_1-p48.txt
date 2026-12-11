@@ -1,0 +1,38 @@
+Text Tool Set
+Text global routines: Allow you to set and return the global parameters for the
+input, output, and error output devices.
+1/0 directing routines: Allow you to set the type and location, and return the type,
+of the input, output, and error output devices.
+Text routines: Allow you to
+• Initialize a text device
+• Pass a control code to a text device
+• Execute a status call to a text device
+• Combine a specified character, Pascal-type string, C-type string, line, or block of
+  characters with the output global AND mask and OR mask and write the character
+  to the output text device or error output text device
+• Read a character obtained from the input text device, combine it with the input
+  global masks, and return the character on the stack
+• Read a character string or block of characters from the input text device, combine
+  it with the input global masks, and write it to a specified memory location
+
+
+Tool Locator
+This tool set contains routines that allow you to
+• Ensure that one or more system tool sets are available and have specified
+  minimum version numbers
+• Unload a specified tool set from memory
+• Return an entry in the function pointer table for a specified function in a specified
+  tool set
+• Return the pointer to the function pointer table of a specified tool set
+• Install the pointer to a function pointer table in the appropriate tool pointer table
+• Set or return the pointer to the work area for a specified tool set
+• Display a simulated dialog box on the Super Hi-Res display or on the 40-column
+  text screen
+• Save and restore the state of the text screen
+• Allow applications to communicate with each other
+
+
+
+
+1-16        Chapter l : Introducing the Apple IIGS Toolbox
+

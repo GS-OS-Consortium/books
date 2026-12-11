@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 86
+folio: "3-26"
+---
+
+::::{routine} $1509 SRQRemove
+Removes a device previously installed by the SRQPoll routine from the SRQ list.
+
+:::{important}
+The *adbRegAddr* must be the same as that used in the SRQPoll routine to install the device.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, adbRegAddr, "ADB register and address"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0910 | cmndIncomplete | Command not completed
+$0982 | adbBusy | ADB busy (command pending)
+:::
+
+:::{c}
+extern pascal void SRQRemove ( adbRegAddr );
+
+Word        adbRegAddr;
+:::
+::::

@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 105
+folio: "4-15"
+---
+
+Figure 4-7 shows a simple button control record.
+
+:::{record} Simple button control record
+:label: fig-4-7
+- ["$0", long, ctlNext, "HANDLE to next control; 0 for last control"]
+- ["4", long, ctlOwner, "POINTER to window to which control belongs"]
+- ["8", four words, ctlRect, "RECT data structure defining button's enclosing rectangle"]
+- ["10", byte, ctlFlag, "Style of button (see Figure 4-8)"]
+- ["11", byte, ctlHilite, "Current style of highlighting"]
+- ["12", word, ctlValue, "Not used; set to 0"]
+- ["14", long, ctlProc, "simpleProc ($00000000)"]
+- ["18", long, ctlAction, "POINTER to button's custom action procedure;<br>NIL for no custom procedure"]
+- ["1C", long, ctlData, "POINTER to button title string"]
+- ["20", long, ctlRefCon, "Reserved for application use"]
+- ["24", long, ctlColor, "POINTER to control's color table, NIL for default table (see Figure 4-9)"]
+:::

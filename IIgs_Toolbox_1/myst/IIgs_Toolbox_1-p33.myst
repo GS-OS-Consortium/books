@@ -1,0 +1,28 @@
+---
+title: Introducing the Apple IIGS Toolbox
+pdf_page: 33
+folio: "1-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 1
+:::
+
+# Introducing the {iigs}`Apple IIGS` Toolbox
+
+## What is a tool set?
+
+A software **tool set**, in the {iigs}`Apple IIGS` environment, is a collection of related routines (or functions) that provides one major capability. Each routine performs a fundamental operation and converts zero or more inputs to zero or more outputs and side effects. For example, QuickDraw II provides routines that handle graphics on the {iigs}`Apple IIGS`. {call}`SetPenSize` and {call}`SetPenMode`, for example, are routines within that tool set that set the pen size and pen mode.
+
+The tool sets, then, are routines that are always available to perform many common tasks. Many of the capabilities of the {iigs}`Apple IIGS` are easily accessed through the tool sets. For example, even the Memory and Event Managers are considered to be tool sets on the {iigs}`Apple IIGS`. (*Manager*, by the way, is another name for a collection of routines. Some of the tool sets are called *XXX Tool Set*; others are called *XYZ Manager*.)
+
+:::{note} Macintosh programmers
+You'll be familiar with this concept from your work with the Macintosh Toolbox.
+:::
+
+## What can the tool sets do for you?
+
+The tool sets provide capabilities that allow your application to concentrate on its specific business rather than on background tasks.
+
+A number of the tools are included in ROM. This approach makes those tools available to all programs without using disk space or memory. Additional tools are available in RAM. However, you don't need to keep track of where a particular function is or even whether it is in ROM or RAM. A tool set called the Tool Locator, which allows tools and applications to communicate, takes care of the necessary bookkeeping functions.

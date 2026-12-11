@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 125
+folio: "4-35"
+---
+
+### Drag routine
+
+The message *dragCtl* asks the control definition procedure to drag the control or its indicator around the screen to follow the mouse until the user releases the mouse button. The *ctlParam* parameter specifies 0 to drag the entire control or a nonzero value as the part code of the part to drag.
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "dragCtl message"]
+- [long, ctlParam, "(Low-order word only) Part code to drag, 0 = drag entire control"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "0 to use default dragging, nonzero if application did dragging"]
+- sp
+:::
+
+The control definition procedure does not have to implement any form of custom dragging; if the procedure returns a *retValue* of 0, the Control Manager uses its own default method of dragging (calling {call}`DragControl` to drag the control or {call}`DragRect` to drag its indicator). Conversely, if the control definition procedure chooses to do its own custom dragging, it should signal the Control Manager not to use the default method by returning a nonzero *retValue*.

@@ -1,0 +1,34 @@
+$1109              ReadAbs
+                   Reads flags to determine whether automatic polling of absolute device is on or off.
+
+
+                   Important
+                   At the time of publication, this routine was not Implemented. The routine Is
+                   reserved for future use.
+
+
+Parameters
+
+Stack before call
+
+    prevtous contents
+       wordspace             Word-Space for result
+                            ~ SP
+
+
+
+Stack after call
+
+    prevtous contents
+       autoABSPoll           Word-BOOLEAN; TRUE if polling on, FALSE if polling off
+                            ~SP
+
+Errors              None
+
+C                   Call must not be made by an application.
+
+
+
+
+3-16      Apple Desktop Bus Tool Set routines
+

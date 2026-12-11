@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 130
+folio: "4-40"
+---
+
+### Record size routine
+
+The Control Manager calls the control definition procedure with the message `recCtl` from the `NewControl` routine before it allocates memory for the control record. `NewControl` then allocates the number of bytes returned in *retValue* for the control's record.
+
+:::{important}
+The *theControlHandle* parameter as passed to the definition procedure is not valid in this case. Because the control's record has not been allocated, no access to the record should be performed during the record size call. After the record has been allocated and initialized by the Control Manager, the definition procedure will be called again with the message `initCtl`. See the section "Initialize Routine" in this chapter.
+:::
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "`recCtl` message"]
+- [long, ctlParam, "Undefined"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Number of bytes needed for control record"]
+- sp
+:::
+
+If your control needs only the standard control record, for example, button, check box, and radio button control records, return the size of the standard record (decimal 40). If your control needs additional data fields, for example, for a scroll bar record, return the size of the standard record, plus the additional size. You should never return a number less than the number of bytes in a standard record.

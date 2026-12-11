@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 137
+folio: "4-47"
+---
+
+:::{c}
+extern pascal void DragControl (startX , startY , limitRectPtr , slopRectPtr ,
+axis , theControlHandle )
+
+Integer         startX ;
+
+Integer         startY ;
+
+Rect *limitRectPtr ;
+
+Rect *slopRectPtr ;
+
+Word       axis ;
+
+CtlRecHndl          theControlHandle ;
+
+You can also use the following alternate form of the call:
+
+extern pascal void DragControl(startPoint , limitRectPtr , slopRectPtr ,
+axis , theControlHandle )
+
+Point          startPoint ;
+
+Rect *limitRectPtr ;
+
+Rect *slopRectPtr ;
+
+Word       axis ;
+
+CtlRecHndl          theControlHandle ;
+:::

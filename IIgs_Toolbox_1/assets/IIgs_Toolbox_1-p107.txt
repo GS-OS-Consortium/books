@@ -1,0 +1,58 @@
+Figure 4-10 shows a check box control record.
+
+Offset       Field
+   so----~
+    1
+             ct/Next      Long-HANDLE to next control; 0 for last control
+    2
+    3 ,__ _____,
+    4
+    5
+            ct/Owner      Long- POINTER to window to which check box belongs
+    6
+    71-------1
+    8
+             ct/Rect
+
+                          Four words-RECT data structure defining check box's enclosing rectangle
+
+
+   OF 1 - - - - - - 1
+   10    ct/Flog          Byte-Visibility of check box (see Figure 4- 11)
+      I-------;
+   11    ct/H/1/te        Byte-Current style of highlighting
+         I-------;
+   12       ct/Va lue     Word-0 If not checked, nonzero if checked
+   13 1-------1
+   14
+   15        ct/Proc      Long- checkP roe ($02000000)
+   16
+   17 I - - - - - - - ;
+    18
+    19      ct/Action     Long-POINTER to check box's custom action procedure;
+   lA                           NIL for no custom procedure
+   1B
+       1-------1
+   lC
+   lD
+          ct/Doto         Long-POINTER to title string of check box
+   1E
+   1 F 1-------1
+   20
+   21
+            ct/RefCon     Long-ReseNed for application use
+   22
+   23 1 - - - - - - - 1
+   24
+   25       ct/Color      Long-POINTER to color table; NIL for default table (see Figure 4-12)
+   26
+   27 L - - - - - - - '
+
+Figure 4- 10
+Check box control record
+
+
+
+
+                                                                                        Control records   4- 17
+

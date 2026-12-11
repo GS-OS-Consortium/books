@@ -1,0 +1,25 @@
+---
+title: Calling the correct routine
+pdf_page: 57
+folio: "2-5"
+---
+
+## Calling the correct routine
+
+The toolbox routines are available at the time of publication from 65C816 assembly language and {iigs}`Apple IIGS` Workshop C. The general rules for accessing the tool sets are outlined in the following sections.
+
+### Calling a routine from assembly language
+
+The interface files that allow the tool sets to be accessed from assembly language are included in the {iigs}`Apple IIGS` Programmer's Workshop. They consist of equate files that provide symbolic constant and data structure field offsets and macro files that allow each tool call to be invoked by name. The steps to use a particular routine are as follows:
+
+1. Make the macro accessible by using the MCOPY assembler directive for the appropriate file (for example, `MCOPY M16.Quickdraw` for the QuickDraw II routines). You may wish to use the APW MacGen utility to create a single macro file containing only the macros that you're using (see the *{iigs}`Apple IIGS` Programmer's Workshop Reference* for more about MacGen).
+2. If the routine has any output, push room for it onto the stack.
+3. If the routine has any inputs, push them onto the stack in the specified order. The input parameters are described under each individual call in the two volumes of this manual.
+4. Invoke the appropriate macro by entering the name of the routine preceded by an underscore character; for example, `_QDStartUp`.
+5. Pull any output from the top of the stack. The output values are described under each individual call in the two volumes of this manual.
+6. Check for errors, if necessary, by examining the carry flag (c flag). If it is set to 1, an error occurred and the A register contains the error code in the following format:
+
+   High-order byte = tool set number
+   Low-order byte = error number
+
+With this method, an error can be properly identified, even if it occurs during a call from one tool set, but doesn't actually show up until a call from another tool set; for example, a QuickDraw II call can pass an error message from the Memory Manager. The error codes for each tool set are listed at the end of the relevant chapter, and all error codes are summarized in Appendix B, "Error Codes," in Volume 2.

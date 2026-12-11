@@ -1,0 +1,37 @@
+Test routine
+The Control Manager routine TestControl sends the message testCtl to the control
+definition procedure when the mouse button is pressed in a visible control. This
+message asks in which part of the control, if any, a given point lies. The point is
+passed as the value of ctlParam in the local coordinates of the control's window; the
+vertical coordinate is in the low-order word of the long integer, and the horizontal
+coordinate is in the high-order word. The control definition procedure should
+return the part code for the part of the control that contains the point; it should
+return O if the point is outside the control or if the control is inactive.
+
+Stack before call
+      previous contents
+
+ --      longspace        --·    Long-Space for result
+
+         ct/Message              Word-testCtl message
+
+ --      ctlParam         --·    Long-Point in window's local coordinates; low word = Y, high word = X
+
+ -- theControlHandle --·         Long-HANDLE to control
+
+                                ~SP
+
+
+Stack after call
+
+      previous contents
+
+          retValue               Long-Part code if part contains point, 0 if it does not
+
+                                ~SP
+
+
+
+
+                                                                   Defining your own controls    4-27
+

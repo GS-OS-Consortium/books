@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 120
+folio: "4-30"
+---
+
+### Dispose routine
+
+The Control Manager's {call}`DisposeControl` routine sends the message `dispCtl` to the control definition procedure, telling it to perform any additional actions required when disposing of the control. If the control definition procedure returns 0 for *retValue*, the control will be erased and removed from the control list, and its record will be deallocated. The predefined standard controls always return 0.
+
+If a custom control returns a nonzero *retValue*, the definition procedure has a chance to abort the disposal.
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "dispCtl message"]
+- [long, ctlParam, "Undefined"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "0 to continue disposal, nonzero to abort disposal"]
+- sp
+:::

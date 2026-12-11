@@ -1,0 +1,58 @@
+    The definition procedure inputs and output are placed on the stack as follows:
+
+    Stack before call
+          previous contents
+
+     --      longspace        -- ·      Long-Space for result
+
+             ct/Message                 Word-Desired operation, as shown in Table 4-5
+
+     --      ct!Param         -- ·      Long-Value depends on operation
+
+     --theContro!Handle --·             Long-HANDLE to control
+                                     ~SP
+
+    Stack after call
+
+          previous contents
+
+              retValue                  Long-Value depends on operation
+
+                                     ~SP
+
+
+I   The ct/Message parameter identifies the desired operation. It has one of the values
+    shown in Table 4-5.
+
+I   Table 4-5
+    Control Manager message parameters
+
+    Value       Message              Description
+I
+     0          drawCtl              Draw the control (or control part)
+     1          calcCRect            Compute the rectangle to drag
+     2          testCtl              Test where mouse button was pressed
+     3          initCtl              Perform any additional control initialization
+     4          dispCtl              Take any additional disposal actions
+     5          posCtl               Move the control's indicator
+     6                               Compute the parameters for dragging an indicator
+I    7
+                thumbCtl
+                dragCtl              Drag either a control's indicator or the entire control
+     8          autoTrack            Called while dragging if -1 is passed to TrackControl
+I    9
+     10
+                newValue
+                setParams
+                                     Called when the control gets a new value
+                                     Called when control gets a new additional parameters
+     11         moveCtl              Called when control moves; compute new position for parts
+I    12         recSize              Return control record size (in bytes)
+    The value for ct!Param depends on the operation. Similarly, the control definition
+
+I   procedure returns a retValue only where indicated; in other cases, the routine can
+    ignore retValue, since it is not used.
+
+
+I                                                                        Defining your own controls   4-25
+

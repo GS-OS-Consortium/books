@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 102
+folio: "4-12"
+---
+
+:::{record} Generic control record
+:label: fig-4-6
+- ["$0", long, ctlNext, ""]
+- ["4", long, ctlOwner, ""]
+- ["8", four words, ctlRect, ""]
+- ["10", byte, ctlFlag, ""]
+- ["11", byte, ctlHilite, ""]
+- ["12", word, ctlValue, ""]
+- ["14", long, ctlProc, ""]
+- ["18", long, ctlAction, ""]
+- ["1C", long, ctlData, ""]
+- ["20", long, ctlRefCon, ""]
+- ["24", long, ctlColor, ""]
+:::

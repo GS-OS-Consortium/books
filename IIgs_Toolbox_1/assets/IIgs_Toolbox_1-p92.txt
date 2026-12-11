@@ -1,0 +1,45 @@
+Table 4-1
+Control Manager routines and their functions
+
+Routine               Description
+
+Housekeeping routines
+CtlBootinit           Initializes the Control Manager; called only by the Tool Locator-must not be
+                      called by an application
+CtlStartUp            Starts up the Control Manager for use by an application
+CtlShutDown           Shuts down the Control Manager
+CtlVersion            Returns the version number of the Control Manager
+CtlReset              Resets the Control Manager; called only when the system is reset-must not be
+                      called by an application
+CtlStatus             Indicates whether the Control Manager is active
+lnltlallzatlon and termination routines
+CtlNewRes             Reinitializes resolution and mode
+NewControl            Creates a control, adds it to the beginning of a specified window's control list, and
+                      returns a handle to the new control
+DisposeControl        Deletes a specified control and releases the memory occupied by the control
+                      record and any data structures associated with the control
+KillControls          Disposes of all controls associated with a specified window
+HideControl           Makes a specified control invisible by filling the region the control occupies with
+                      the background pattern of the window's GrafPort
+EraseControl          Makes a specified control invisible, but does not add the control's enclosing
+                      rectangle to the window's update region
+ShowControl           Makes a specified control visible
+DrawControls          Draws all controls currently visible in a specified window
+DrawOneCtl            Draws a specified control
+HiliteControl         Changes the way a specified control is highlighted
+Mouse location routines
+FindControl           Tells in which of the window's controls, if any, the cursor was in when the user
+                      pressed the mouse button
+TestControl           Tests which part of a specified control contains a specified point
+TrackControl          Follows mouse movements and responds appropriately until the mouse button is
+                      released
+Control movement routines
+MoveControl            Moves a specified control to a new location within its window
+DragControl            Pulls a dotted outline of the control around the screen, following the movements of
+                       the mouse until the button is released
+
+
+
+
+4-2         Chapter 4: Control Manager
+

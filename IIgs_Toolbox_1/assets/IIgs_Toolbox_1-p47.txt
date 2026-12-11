@@ -1,0 +1,36 @@
+Scrap Manager
+This tool set contains routines that allow you to
+• Write or read the desk scrap
+• Clear the contents of the scrap and increment the scrap count
+• Append data to data in the appropriate scrap
+• Copy scrap information of the appropriate type to a specified handle
+• Return the current scrap count
+• Return a flag indicating the current state of the scrap
+• Return a copy of the handle for the scrap of a specified type
+• Return the size of the specified scrap
+• Set or return a pointer to the pathname used for the Clipboard file
+
+Sound Tool Set
+Sound Tool Set routines: Allow you to
+• Write and read a specified number of bytes to and from DOC RAM
+• Set and get the volume for a sound generator or change the system volume
+• Start or stop the sound for a particular generator
+• Return the status of a specifed generator or the status of all generators
+• Set up the entry points for the system and the user sound interrupt handler
+• Return the current Free-Form Synthesizer sound-playing status
+• Return the jump table address for the low-level routines
+Low-level sound routines: These routines, designed for quick access, allow you to
+• Write and read any register within the DOC
+• Write and read a specified Ensoniq RAM location
+• Write and read the next DOC or RAM location
+
+Standard File Operations Tool Set
+This tool set contains routines that allow you to display a standard or custom Open
+File or Save File dialog box and a routine to determine whether file names will be
+displayed in all uppercase letters or with uppercase and lowercase letters.
+
+
+
+
+                                                       What kir.ds of tool sets are provided?   1-15
+

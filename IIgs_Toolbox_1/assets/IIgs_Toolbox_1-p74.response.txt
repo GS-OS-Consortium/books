@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 74
+folio: "3-14"
+---
+
+::::{routine} $0D09 AsyncADBReceive
+Receives data from an ADB device. The ADB command byte sent assumes that the command type is Talk, which tells the addressed device to send data to the host. Thus, the *adbCommand* to be sent is in the form
+
+$C0+xyabcd
+
+where $C0 is the Talk command, *xy* is the register, and *abcd* is the address.
+
+Internally, AsyncADBReceive uses asynchronous communication; that is, the system sends the ADB command but doesn't wait for a response. The keyboard microcontroller notifies the system when the data is ready by sending a response byte that interrupts the system.
+
+:::{important}
+The completion vector is called with 8-bit m and x flags and must return via an RTL instruction with the carry flag clear.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, compPtr, "POINTER to completion routine"]
+- [word, adbCommand, "ADB command, in form $C0+xyabcd, as described above"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+| $0910 | cmndIncomplete | Command not completed
+| $0982 | adbBusy | ADB busy (command pending)
+:::
+
+:::{c}
+extern pascal void AsyncADBReceive(compPtr, adbCommand);
+
+Pointer compPtr;
+
+Word adbCommand;
+:::
+::::

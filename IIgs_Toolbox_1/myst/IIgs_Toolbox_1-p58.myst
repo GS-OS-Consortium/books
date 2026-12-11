@@ -1,0 +1,23 @@
+---
+title: Chapter 2 Using the Apple IIGS Tool Sets
+pdf_page: 58
+folio: "2-6"
+---
+
+### Calling a routine from C
+
+The interface libraries that allow the tool sets to be accessed from the C programming language are included in the {iigs}`Apple IIGS` Workshop C. These libraries contain the function definitions for the tools. The steps to use a particular routine are as follows:
+
+1. Make the routine accessible by using an `#include` statement that includes the appropriate file (for example, `#include <QuickDraw.h>` for the QuickDraw II routines). The included file will provide the function declarations and the necessary constants and data structures.
+2. Invoke the call by entering its name and supplying the correct parameters. The parameters should be supplied according to Pascal-style conventions; that is, the parameters are pushed from left to right rather than from right to left. The parameters for each routine are described in the individual routine descriptions in the two volumes of this reference.
+3. Examine the global variable `_toolErr` for errors, if necessary. If the variable is equal to 0, no errors occurred; otherwise, the error number will be present. The error numbers for each tool set are listed at the end of the relevant chapter and compiled in Appendix B, "Error Codes," in Volume 2.
+
+In cases where a routine returns more than one value on the stack, the C definition usually calls for those values to be returned as a data structure. The definitions for these structures are in the appropriate C interface file. The type name for the structure is the return type as shown in the C synopsis for the routine. The field names for the structure are identical to the labels shown in *Stack after call*.
+
+Two exceptions to this rule are routines that return an X and Y coordinate and those that return a font ID. These are declared in C as returning a *LongWord* rather than a *Point* or a *FontID*. Frequently, you will only need to pass that result as is to another routine that takes a *Point* or a *FontID* as a parameter.
+
+If you wish to access the individual fields of such results, you can't use the dot operator (that is, `.fieldname`) method. You can, for example, access them by the method `(FontID *) (&result) -> fontStyle`.
+
+## Passing parameters
+
+Most input and output parameters for the tool calls are passed on the stack. The parameters and parameter-passing method are defined by each routine. Usually, the parameters are passed on the stack, with the routine pulling input parameters off and leaving any output parameters on the stack for the calling program to handle. The method and parameters for each routine are described under the relevant routine in the tool set chapters.

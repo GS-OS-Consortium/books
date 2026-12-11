@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 111
+folio: "4-21"
+---
+
+Figure 4-16 shows a scroll bar control record.
+
+:::{record} Scroll bar control record
+:label: fig-4-16
+- ["$0", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["4", long, ctlOwner, "POINTER to window to which scroll bar belongs"]
+- ["8", four words, ctlRect, "RECT data structure defining scroll bar's enclosing rectangle"]
+- ["10", byte, ctlFlag, "Style of scroll bar (see Figure 4-17)"]
+- ["11", byte, ctlHilite, "Current style of highlighting"]
+- ["12", word, ctlValue, "Number between 0 and data size minus view size"]
+- ["14", long, ctlProc, "scrollProc ($06000000)"]
+- ["18", long, ctlAction, "POINTER to scroll bar's custom action procedure;<br>NIL for no custom procedure"]
+- ["1C", long, ctlData, "High-order word is data size; low-order word is view size"]
+- ["20", long, ctlRefCon, "Reserved for application use"]
+- ["24", long, ctlColor, "POINTER to color table; NIL for default table (see Figure 4-18)"]
+- ["28", four words, thumbRect, "RECT data structure defining thumb rectangle"]
+- ["30", four words, pageRegion, "RECT data structure defining page region, thumb bounds"]
+:::

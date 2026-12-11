@@ -1,0 +1,49 @@
+---
+title: Apple Desktop Bus key codes
+pdf_page: 82
+folio: "3-22"
+---
+
+## Apple Desktop Bus key codes
+
+Table 3-5 summarizes the key codes that the Apple Desktop Bus microcontroller understands. Various keyboards can generate various codes. See the appropriate keyboard's hardware reference manual for that keyboard's actual codes.
+
+:::{table} Key code specification
+| Key | Key code | Key | Key code | Key | Key code
+|---|---|---|---|---|---
+| ESC | $35 | = | $51 | (Key number 71) | $27
+| F1 | $7A | / | $4B | Return | $24
+| F2 | $7B | * | $43 | 4 | $56
+| F3 | $63 | Tab | $30 | 5 | $57
+| F4 | $76 | Q | $0C | 6 | $58
+| F5 | $60 | W | $0D | + | $45
+| F6 | $61 | E | $0E | L Shift | $38
+| F7 | $62 | R | $0F | Z | $06
+| F8 | $64 | T | $11 | X | $07
+| F9 | $65 | Y | $10 | C | $08
+| F10 | $6D | U | $20 | V | $09
+| F11 | $67 | I | $22 | B | $0B
+| F12 | $6F | O | $1F | N | $2D
+| F13 | $69 | P | $23 | M | $2E
+| F14 | $6B | [ | $21 | , | $2B
+| F15 | $71 | ] | $1E | . | $2F
+| Reset | $7F7F | \ | $2A | / | $2C
+| (Key number 18) | $32 | \X>(Del) | $75 | R Shift | $38
+| 1 | $12 | End | $77 | Up Arrow | $3E
+| 2 | $13 | Page Down | $79 | 1 | $53
+| 3 | $14 | 7 | $59 | 2 | $54
+| 4 | $15 | 8 | $5B | 3 | $55
+| 5 | $17 | 9 | $5C | L Control | $36
+| 6 | $16 | - | $4E | L Option | $3A
+| 7 | $1A | Caps Lock | 38 | L Apple | 37
+| 8 | $1C | A | 00 | Space | 31
+| 9 | $19 | S | 01 | R Apple | 37
+| 0 | $1D | D | 02 | R Option | $3A
+| - | $1B | F | 03 | R Control | 36
+| = | $18 | G | 05 | L Arrow | $3B
+| Delete | $33 | H | 04 | D Arrow | $3D
+| Help | $72 | J | 26 | R Arrow | $3C
+| Home | $73 | K | 28 | 0 | 52
+| Page Up | $74 | L | 25 | (Key number 104) | 41
+| Clear | $47 | ; | 29 | Enter | 4C
+:::

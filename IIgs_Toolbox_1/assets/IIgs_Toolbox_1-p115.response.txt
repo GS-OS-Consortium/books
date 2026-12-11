@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 115
+folio: "4-25"
+---
+
+The definition procedure inputs and output are placed on the stack as follows:
+
+**Stack before call**
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "Desired operation, as shown in Table 4-5"]
+- [long, ctlParam, "Value depends on operation"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+**Stack after call**
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Value depends on operation"]
+- sp
+:::
+
+The *ctlMessage* parameter identifies the desired operation. It has one of the values shown in Table 4-5.
+
+:::{table} Control Manager message parameters
+| Value | Message | Description
+| 0 | drawCtl | Draw the control (or control part)
+| 1 | calcCRect | Compute the rectangle to drag
+| 2 | testCtl | Test where mouse button was pressed
+| 3 | initCtl | Perform any additional control initialization
+| 4 | dispCtl | Take any additional disposal actions
+| 5 | posCtl | Move the control's indicator
+| 6 | thumbCtl | Compute the parameters for dragging an indicator
+| 7 | dragCtl | Drag either a control's indicator or the entire control
+| 8 | autoTrack | Called while dragging if -1 is passed to TrackControl
+| 9 | newValue | Called when the control gets a new value
+| 10 | setParams | Called when control gets a new additional parameters
+| 11 | moveCtl | Called when control moves; compute new position for parts
+| 12 | recSize | Return control record size (in bytes)
+:::
+
+The value for *ctlParam* depends on the operation. Similarly, the control definition procedure returns a *retValue* only where indicated; in other cases, the routine can ignore *retValue*, since it is not used.

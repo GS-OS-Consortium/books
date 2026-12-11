@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 114
+folio: "4-24"
+---
+
+The *ctlFlag* value defines the visibility of the size box, as shown in Figure 4-20.
+
+:::{figure} figures/figure-4-20.png
+:label: fig-4-20
+Size box control flag
+:::
+
+The pointer in *ctlColor* points to the size box color table, which is defined as shown in Figure 4-21.
+
+:::{record} Size box color table
+:label: fig-4-21
+- ["$0", word, growOutline, "Outline color<br>Bits 15–8 = 0<br>7–4 = Outline color<br>3–0 = 0"]
+- ["2", word, growNorBack, "Color of Interior<br>Bits 15–8 = 0<br>7–4 = Background color<br>3–0 = Icon's foreground color"]
+:::
+
+## Defining your own controls
+
+In addition to using the predefined controls, you can also define custom controls of your own. Perhaps you need a three-way selector switch, a memory-space indicator that looks like a thermometer, a thruster control for a spacecraft simulator, or some other special type of control. Controls and their indicators can occupy regions of any shape.
+
+To define your own type of control, you place a **control definition procedure** in your application. The Control Manager stores the address of the procedure in the *ctlProc* field of the control record when you create the control with a {call}`NewControl` routine. Later, when the Control Manager needs to perform a type-dependent action on the control, it calls the control definition procedure.

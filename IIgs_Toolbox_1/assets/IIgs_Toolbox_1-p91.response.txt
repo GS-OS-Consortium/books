@@ -1,0 +1,28 @@
+---
+title: Control Manager
+pdf_page: 91
+folio: "4-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 4
+:::
+
+# Control Manager
+
+The **Control Manager** is the part of the {iigs}`Apple IIGS` Toolbox that deals with controls. A **control** is an object on the IIGS screen with which the user, using the mouse, can cause instant action with graphic results or can change settings to modify a future action. Using the Control Manager, your application can
+
+- Create or dispose of controls
+- Display or hide controls
+- Monitor the user's operation of a control with the mouse and respond accordingly
+- Read or change the setting or other properties of a control
+- Change the location or appearance of a control
+
+Your application performs these actions by calling the appropriate Control Manager routines. The Control Manager carries out the actual operations, but it's up to you to decide when, where, and how.
+
+Controls are of various types, each with its own characteristic appearance on the screen and responses to the mouse. Each individual control has its own specific properties—such as its location, size, and setting—but controls of the same type behave in the same general way.
+
+### A preview of the Control Manager routines
+
+To introduce you to the capabilities of the Control Manager, all Control Manager routines are grouped by function and briefly described in Table 4-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the Control Manager routines (discussed in alphabetical order).

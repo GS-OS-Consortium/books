@@ -1,0 +1,42 @@
+The ctlParam parameter is a pointer to the limit-block data structure, which is shown
+in Figure 4-22.
+
+
+Offset      Field
+         -----~
+   $0
+    l
+    2
+    3
+          boundRect   Four words-RECT data structure specifying drag limit
+    4
+    5
+    6
+    7
+      ------<
+    8
+    9
+   OA
+   OB      s/opRect   Four words-RECT data structure specifying cursor limit
+   oc
+   OD
+   OE
+   0 F 1--------;
+    10
+         oxlsPorom Word-Movement constraint; 0 = none, l = horizontal, 2 = vertical
+    11
+       ------<
+    12
+    13
+          drogPott Long-Pointer to drag outline pattern
+    14
+    15 ~----~
+
+Figure 4-22
+Limit-block data
+
+
+
+
+                                                                        Defining yo ur own contro ls   4-33
+

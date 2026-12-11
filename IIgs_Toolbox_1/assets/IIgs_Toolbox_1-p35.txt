@@ -1,0 +1,42 @@
+The big five
+Five tool sets provide the basic framework upon which the other tool sets build. All of
+these tools must be used in every event-driven application. The tools in this group
+are as follows:
+Tool Locator: Provides the mechanism for dispatching tool calls. This tool allows
+you to get away with not knowing where in memory the tool sets reside; the Tool
+Locator knows and retrieves them when you make a tool call.
+Memory Manager: Allocates all memory available to the application. When your
+application needs memory, it must request it from the Memory Manager.
+Miscellaneous Tool Set: Includes mostly system-level routines that must be
+available for other tool sets.
+QuickDraw II: Controls the graphics environment and draws simple objects and
+text. Other tools call QuickDraw II to draw such elements as windows.
+Event Manager: Traps events as they happen, maintains a queue of the events, and
+passes the events on to the application.
+
+
+
+Desktop interface tool sets
+The interface tool sets control the desktop interface. You will almost always use the
+Window and Menu Managers and the Line Edit Tool Set to adhere to the Human
+Interface Gutdeltnes: The Apple Desktop Interface. You should use the other tool sets
+if your application needs their features (for example, you will need the Dialog
+Manager if your application uses dialog boxes). Many of the interface tool sets are
+also needed to support desk accessories. The tool sets are as follows:
+Window Manager: Updates and maintains windows.
+Control Manager: Presents controls, which are objects on the screen that the user
+can manipulate with the mouse to cause instant action or change settings.
+Menu Manager: Controls and maintains the pull-down menus and the items in the
+menus.
+LineEdit Tool Set: Presents text on the screen and allows the user to edit that text.
+Dialog Manager: Implements dialog boxes, which appear on the screen when an
+application needs more information to carry out a command.
+Scrap Manager: Supports the desk scrap, which allows data to be copied from one
+application to another (or from one place to another within an application).
+Desk Manager: Enables applications to support desk accessories, which are mini-
+applications that can be run at the same time as another application.
+
+
+
+                                                      What kinds of tool sets are provided?   1-3
+

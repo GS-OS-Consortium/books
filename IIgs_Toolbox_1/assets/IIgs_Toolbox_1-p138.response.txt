@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 138
+folio: "4-48"
+---
+
+::::{routine} $1D10 DragRect
+Pulls a dotted outline of a specified rectangle around the screen, following the mouse movements until the mouse button is released.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, actionProcPtr, "POINTER to routine; NIL for default"]
+- [long, dragPatternPtr, "POINTER to pattern to use for drag outline"]
+- [word, startX, "X coordinate of starting point in local coordinates"]
+- [word, startY, "Y coordinate of starting point in local coordinates"]
+- [long, dragRectPtr, "POINTER to RECT data structure of rectangle to be dragged"]
+- [long, limitRectPtr, "POINTER to bounds RECT data structure"]
+- [long, slopRectPtr, "POINTER to slop RECT data structure"]
+- [word, dragFlag, "Bit flag that customizes DragRect (see Figure 4-25)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, moveDelta, "High word = amount X changed, low word = amount Y changed"]
+- sp
+:::
+:::
+
+:::{errors}
+$1001 | wrnNotStartedUp | Window Manager not initialized
+:::
+::::

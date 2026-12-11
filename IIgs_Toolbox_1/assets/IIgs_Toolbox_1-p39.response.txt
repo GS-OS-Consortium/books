@@ -1,0 +1,40 @@
+---
+title: Introducing the Apple IIGS Toolbox
+pdf_page: 39
+folio: "1-7"
+---
+
+- Return the address of the direct page used by the Event Manager
+- Generate a switch event
+
+#### Font Manager
+
+**Font family routines:** Allow you to
+- Return the number of font families available
+- Return the number and name of a particular font family
+- Return the family name and characteristics of a family specified by number
+- Return the family number corresponding to a font family name
+- Add a family number and name to the Font Manager's list of known font families
+
+**Font routines:** Allow you to
+- Find a specified font, or the *best-fit* available font if the specified font isn't available, and load the font if necessary
+- Make a specified font in memory purgeable or unpurgeable
+- Return the number of fonts currently available to the Font Manager that fit a specified description
+- Return the font ID and the characteristics of a particular font
+- Load a specified font into memory (if it is not already there) and make it current and unpurgeable
+- Make a specified font the current or system font
+- Return the font ID of the current or system font
+- Add a variation of a preexisting font family to the Font Manager's collection of available fonts
+
+**Menu and dialog routines:** Append the names of available font families to a specified menu, display a dialog box enabling the user to select a new font, size, and style, or translate from a menu item ID into a font family number or vice versa.
+
+#### Integer Math Tool Set
+
+**Math routines:** Allow you to
+- Support multiplication and division of Integer, Longint, Fixed, and Frac numbers
+- Take two signed Integers and produce a Fixed number as a ratio of the numerator and denominator
+- Take a Frac input and return a rounded Frac square root
+- Take a Fixed input (radians) and return its Frac cosine or its Frac sine
+- Take two like inputs and return a Fixed arc tangent (in radians) of their coordinates
+- Return the high- or low-order word of a long input
+- Convert from one type of value to another

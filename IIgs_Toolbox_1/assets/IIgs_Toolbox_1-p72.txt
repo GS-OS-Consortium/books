@@ -1,0 +1,42 @@
+$0509              ADBReset
+                   Resets the ADB Tool Set; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0609              ADBStatus
+                   Indicates whether the ADB Tool Set is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+    previous contents
+        activeFlag            Word-BOOLEAN; TRUE if ADB Tool Set is active; FALSE if not
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Boolean ADBStatus()
+
+
+
+
+3-12      Apple Desktop Bus Tool Set housekeeping routines
+

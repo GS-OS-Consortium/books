@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 129
+folio: "4-39"
+---
+
+### Move routine
+
+The Control Manager calls the control's definition procedure with the message `moveCtl` from the `MoveControl` routine. The Control Manager first hides the control with `HideControl`, if the control was visible, and moves the control's enclosing rectangle (as defined by the *ctlRect* field of the control). The definition procedure should compute any other parameters necessary and return.
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "moveCtl message"]
+- [long, ctlParam, "High-order word = X-axis change, low-order = Y-axis change"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::
+
+For example, the standard definition procedure for scroll bars also moves the *thumb* and *pageRegion* fields in the control record. Upon return from the definition procedure, the Control Manager makes a `ShowControl` call if the control was visible on entry in order to draw the control at its new position. The definition procedure should not redraw the control here, but should do everything necessary to ensure that the control will be drawn properly at its new position.

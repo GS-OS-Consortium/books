@@ -1,0 +1,39 @@
+---
+title: Loading and starting up other tool sets
+pdf_page: 55
+folio: "2-3"
+---
+
+## Loading and starting up other tool sets
+
+When the required tool sets are in place, you can then load all other tool sets your application will use. To simplify things, and to ensure that the correct version of each tool set is available, you will usually want to load all remaining tool sets you want for your application at this time. Loading all tool sets also saves you the trouble of determining which tool sets are in ROM and which are in RAM.
+
+You load the tools by using the {call}`Tool Locator` {call}`LoadTools` routine, which needs as input a pointer to a tool table that you provide. That table must contain the following information:
+
+- The total number of tool sets to be loaded with this call
+- The tool set number of each tool set to be loaded, followed by the minimum acceptable version number of each tool set
+
+The format of the information in the tool table is shown in the section "LoadTools" in Chapter 24, "Tool Locator." The tool set numbers are listed in Table 2-1 and also in Table 24-2 in the section "LoadTools."
+
+:::{table} Tool set numbers
+| Tool set number | Tool set name | Tool set number | Tool set name
+|---|---|---|---
+| $01 | #01 | Tool Locator | $0F | #15 | Menu Manager
+| $02 | #02 | Memory Manager | $10 | #16 | Control Manager
+| $03 | #03 | Miscellaneous Tool Set | $11 | #17 | Loader
+| $04 | #04 | QuickDraw II | $12 | #18 | QuickDraw II Auxiliary
+| $05 | #05 | Desk Manager | $13 | #19 | Print Manager
+| $06 | #06 | Event Manager | $14 | #20 | LineEdit Tool Set
+| $07 | #07 | Scheduler | $15 | #21 | Dialog Manager
+| $08 | #08 | Sound Tool Set | $16 | #22 | Scrap Manager
+| $09 | #09 | Apple Desktop Bus Tool Set | $17 | #23 | Standard File Operations Tool Set
+| $0A | #10 | SANE Tool Set | $18 | #24 | Disk Utilities
+| $0B | #11 | Integer Math Tool Set | $19 | #25 | Note Synthesizer
+| $0C | #12 | Text Tool Set | $1A | #26 | Note Sequencer
+| $0D | #13 | Reserved for Apple use | $1B | #27 | Font Manager
+| $0E | #14 | Window Manager | $1C | #28 | List Manager
+:::
+
+:::{important}
+Any RAM-based tools you wish to use must be located in the TOOLS subdirectory of the SYSTEM directory.
+:::

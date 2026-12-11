@@ -1,0 +1,40 @@
+Calculations with polygons: Allow you to open, close, dispose of, or offset a
+polygon.
+Mapping and scaling utilities: Allow you to
+• Map points, rectangles, and regions from a source to a destination
+• Scale points from a source to a destination
+Cursor-handling routines: Allow you to
+• Set or get the current settings for the cursor
+• Show or hide the cursor
+• Obscure the cursor
+• Reinitialize the cursor
+Miscellaneous QuickDraw Il utilities: Allow you to
+• Return a pseudo-random number
+• Set a seed value for a random number generator
+• Get the values for a specified pixel
+• Return a pointer to a specified ROM table
+• Indicate whether the cursor drawing code should use ·s can line interrupts
+• Set up a specified record of pointers
+
+QuickDraw II Auxiliary
+Picture routines: Allocate memory for recording of a picture definition, insert
+comments into the current open picture, draw pictures, close pictures, and remove
+pictures.
+Miscellaneous QuickDraw Il Auxiliary routines: Copy a pixel image from one
+place to another and change the cursor to a watch cursor.
+
+SANE Tool Set
+The SANE Tool Set routines provide an entry to the SANE functions, which contain
+• Numeric scanners and formatter
+• Elementary functions, financial functions, and random number generator
+• Basic arithmetic operations, comparsions, conversions, environmental control,
+  and IEEE auxiliary operations
+
+Scheduler
+This tool set contains a routine that allows your own tool set or interrupt handler to
+add a task to the Scheduler's queue; this prevents tasks from calling a currently busy
+system resource.
+
+
+1-14       Chapter l: Introducing the Apple IIGs Toolbox
+

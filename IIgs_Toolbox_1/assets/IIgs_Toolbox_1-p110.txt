@@ -1,0 +1,49 @@
+The ct/Flag field is defined as shown in Figure 4-14.
+
+
+             l1l6lsl 4 131 2 1 lol
+   ctllnvis  J
+Invisible = 1
+  Visible= 0
+
+           Family number
+
+Figure 4-14
+Radio button control flag
+
+The pointer in ct/Color points to the radio button color table, which is defined as
+shown in Figure 4-15.
+
+ Offset        Field
+           .--------, Word- Reserved for future use; must be 0
+    $0
+              radReserved
+
+       21~- - - - - - 1 Word-Color of radio button when not highlighted
+                 radNor           Bits 15-8 0=              =
+                                                     Bits 7-4 Background color (only bits 5-4 used In 640 mode)
+       3                           Bits 3--0 = Foreground color (only bits 1--0 used In 640 mode)
+                             Word-Color of radio button when highlighted (selected)
+       4         radSe/           Bits 15-8 = 0      Bits 7-4 = Background color (only bits 5-4 used In 640 mode)
+       5                           Bits 3--0 = Foreground color (only bits 1--0 used In 640 mode)
+                             Word-Color of title text
+       6         radnNe           Bits 15-8 0=              =
+                                                     Bits 7-4 Background color (only bits 5-4 used In 640 model
+       7                          Bits 3--0 = Foreground color (only bits 1--0 used In 640 mode)
+
+
+Figure 4-15
+Radio button color table
+
+
+
+Scroll bar control record
+Scroll bars are predefined dials. Arrows in the scroll bars scroll data one line at a
+time, paging regions scroll data a "page" at a time, and the thumb can be dragged to
+represent any position within the data area.
+
+
+
+
+4-20             Chapter 4: Control Manager
+

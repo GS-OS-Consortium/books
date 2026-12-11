@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 113
+folio: "4-23"
+---
+
+### Size box control record
+
+Size boxes provide a graphic symbol to represent the idea of resizing something.
+Figure 4-19 shows a size box control record.
+
+:::{record} Size box control record
+:label: fig-size-box-control-record
+- ["$0", long, ctlNext, "HANDLE to next control; 0 for last control"]
+- ["4", long, ctlOwner, "POINTER to window to which size box belongs"]
+- ["8", four words, ctlRect, "RECT data structure defining size box's enclosing rectangle"]
+- ["10", byte, ctlFlag, "Visibility of size box (see Figure 4-20)"]
+- ["11", byte, ctlHilite, "Not used"]
+- ["12", word, ctlValue, "Not used"]
+- ["14", long, ctlProc, "growProc ($08000000)"]
+- ["18", long, ctlAction, "POINTER to control's custom action procedure;<br>NIL for no custom procedure"]
+- ["1C", long, ctlData, "Not used"]
+- ["20", long, ctlRefCon, "Reserved for application use"]
+- ["24", long, ctlColor, "POINTER to color table; NIL for default table (see Figure 4-21)"]
+:::

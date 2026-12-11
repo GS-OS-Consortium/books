@@ -1,0 +1,37 @@
+$0809                ReadKeyMicroMemory
+                     Reads a data byte from keyboard microcontroller ROM or RAM.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       dataOutPtr          --        Long-POI TER to location to store results of read
+
+
+--       datalnPtr           --·       Long-POINTER to keyboard memory location to be read
+
+       adbCommand                      Word-ADB command to be issued, equal to $0009
+                                   f-- SP
+
+
+Stack after call
+
+ previous contents
+- - - - - - - - f-- SP
+                                  I
+Errors                $0910           cmndincomplete       Command not completed
+
+C                     extern pascal void ReadKeyMicroMem(dataOutPtr , datainPtr , adbCommand )
+
+                      Pointer            dataOutPtr;
+
+                      Pointer            datainPtr ;
+
+                      Word            adbCommand ;
+
+
+
+
+3-18        App le Desktop Bus Tool Set routines
+

@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 107
+folio: "4-17"
+---
+
+Figure 4-10 shows a check box control record.
+
+::JPanel
+:::{record} Check box control record
+:label: fig-4-10
+- ["$0", long, ctlNext, "HANDLE to next control; 0 for last control"]
+- ["4", long, ctlOwner, "POINTER to window to which check box belongs"]
+- ["8", four words, ctlRect, "RECT data structure defining check box's enclosing rectangle"]
+- ["10", byte, ctlFlag, "Visibility of check box (see Figure 4-11)"]
+- ["11", byte, ctlHilite, "Current style of highlighting"]
+- ["12", word, ctlValue, "0 if not checked, nonzero if checked"]
+- ["14", long, ctlProc, "checkProc ($02000000)"]
+- ["18", long, ctlAction, "POINTER to check box's custom action procedure;<br>NIL for no custom procedure"]
+- ["1C", long, ctlData, "POINTER to title string of check box"]
+- ["20", long, ctlRefCon, "Reserved for application use"]
+- ["24", long, ctlColor, "POINTER to color table; NIL for default table (see Figure 4-12)"]
+:::

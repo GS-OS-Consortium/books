@@ -1,0 +1,44 @@
+$1210              CtlNewRes
+                   Reinitializes resolution and mode. Call CtlNewRes after you have changed the video
+                   mode .
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  exte r n p asca l v oi d CtlNewRes ()
+
+
+
+
+$0A10              DisposeControl
+                   Deletes a specified control from its window's control list and releases the memory
+                   o<:cupied by the control record 11-nd any data structures associated with the control.
+                   •:• Note: DisposeControl does not erase the control from the screen. If necessary,
+                      hide the control by calling HideControl before calling DisposeControl.
+
+Parameters
+
+Stack before call
+    previous contents
+ --theContro!Handle                Long-HANDLE to control
+
+
+
+
+Stack after call
+
+    previous contents
+ - - - - - - - - f- SP
+                            I
+Errors             None
+
+C                  extern p ascal v o i d DisposeControl (theControlHa ndle )
+
+                   Ct lRec Hn dl       t h e Co ntro lH a ndle;
+
+
+
+
+                                                                    Control Manager routines           4-45
+

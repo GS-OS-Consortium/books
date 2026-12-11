@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 84
+folio: "3-24"
+---
+
+### Scale record
+
+The scale record is shown in Figure 3-2.
+
+:::{record} Apple Desktop Bus scale record
+:label: fig-3-2
+- ["$0", word, xDivide, "To divide X coordinate by"]
+- ["2", word, yDivide, "To divide Y coordinate by"]
+- ["4", word, xOffset, "To add to X coordinate of result"]
+- ["6", word, yOffset, "To add to Y coordinate of result"]
+- ["8", word, xMultiply, "Low-order byte only; to multiply<br>X coordinate of result by"]
+- ["0A", word, yMultiply, "Low-order byte only; to multiply<br>Y coordinate of result by"]
+:::

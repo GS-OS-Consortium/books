@@ -1,0 +1,44 @@
+$0309              ADBShutDown
+                   Shuts down the ADB Tool Set when an application quits.
+
+
+                   Important
+                   If your application has started up the AD B Tool Set, the a pplic ation must make
+                   this call before it quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void ADBShutDown()
+
+
+
+
+$0409              ADBVersion
+                   Returns the version number of the ADB Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo             Word- Version number of the ADB Tool Set
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Word ADBVersion()
+
+
+
+
+                                         Apple Desktop Bus Tool Se t housekeeping routines            3-11
+

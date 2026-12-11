@@ -1,0 +1,38 @@
+                                    Chapter 3
+
+
+                                    Apple Desktop Bus
+                                    Tool Set
+
+
+
+The Apple Desktop Bus (ADB) is a method and a protocol for connecting input
+devices, such as keyboards and mice, with personal computers. The personal
+computer is considered to be the host during the communication, and it controls the
+communication on the bus by issuing ADB commands to the devices.
+The Apple Desktop Bus Tool Set sends commands and data between the Apple
+Desktop Bus microcontroller and the rest of the system. Typically, the tool set is
+used to control ADB activity, but other commands, which are used by diagnostic
+routines and the Control Panel, are available.
+Under normal circumstances, you won't need to use the ADB tool set. However, if
+you want to change how the system interfaces with existing or additional ADB
+devices, this tool set will be indispensable.
+More details about the bus can be found in the Apple JIGS Firmware Reference and
+the Apple If'Gs Hardware Reference. This chapter assumes that you understand how
+the ADB works.
+
+
+
+
+A preview of the Apple Desktop Bus Tool Set routines
+To introduce you to the capabilities of the Apple Desktop Bus Tool Set, all of its
+routines are grouped by function and briefly described in Table 3-1. These routines
+are described in detail later in this chapter, where they are separated into
+housekeeping routines (discussed in routine number order) and the rest of the Apple
+Desktop Bus Tool Set routines (discussed in alphabetical order).
+
+
+
+
+                                                                                      3-1
+

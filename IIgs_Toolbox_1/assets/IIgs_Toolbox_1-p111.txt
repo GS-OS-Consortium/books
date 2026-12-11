@@ -1,0 +1,64 @@
+Figure 4-16 shows a scroll bar control record.
+
+Offset         Field
+    $0                     Long-Handle to next c ontrol; NIL for last control
+    l
+               ct/Next
+    2
+    3
+    4
+    5
+              ct/Owner     Long-POINTER to window to which scroll bar belongs
+    6
+    7
+    8
+               c t/Reef
+
+                           Four words-RECT data structure defining scroll bar's enclosing rectangle
+   OF
+   10          ct/Flog     Byte-Style of scroll bar (see Figure 4- 17)
+   11          ct/H/1/te   Byte-Current style of highlighting
+   12
+              ct/Value     Word-Number between Oand data size minus view size
+   13
+   14
+   15          ct/Proc     Long- scrol1Proc ($06000000)
+   16
+   17
+   18
+              ct/Action    Long-POINTER to scroll bar's custom action procedure;
+   lB
+   lC
+         I                        NIL for no custom procedure
+
+
+         '     ct/Doto     Long-High-order word is data size; low-order word is view size
+
+
+
+   "I
+   20
+
+   23
+              ct/RefCon    Long-ReseNed for application use
+
+   24
+               ct/Color    Long-POINTER to color table; NIL for default table (see Figure 4-18)
+   27
+   28
+             thumbRect
+                           Four words-RECT data structure defining thumb rectangle
+   2F
+   30
+             page Region
+                           Four words-RECT data structure defining page region , thumb bounds
+   38
+
+Figure 4-16
+Scroll bar control record
+
+
+
+
+                                                                                            Control records   4-21
+

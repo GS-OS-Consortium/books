@@ -1,0 +1,17 @@
+---
+pdf_page: 96
+folio: "4-6"
+---
+
+Standard scroll bars are proportional; that is, they show the relationship between the total amount of data and the amount viewed and where the view is in the data, as illustrated in Figure 4-3.
+
+:::{figure} figures/figure-4-3.png
+:label: fig-4-3
+Scroll bar view
+:::
+
+Assume that you want to use a single vertical scroll bar to the right of the text. The text has 300 lines, 30 of which can be displayed at one time. To set the scroll bar, you pass 30 for the view size and 300 for the data size in a {call}`SetCtlParams` call.
+
+When the user enters a line you want the scroll bar to be updated. To do this, you pass -1 for the view size because there was no change in the view, and you pass 301 for the data size to show the increased data size.
+
+If you prefer, you can pass the view and data sizes as pixels rather than lines. If every line is 10 pixels high, and there are 300 lines, of which 30 can be displayed, you can pass 300 for the view size and 3000 for the data size. After the line is entered, you pass -1 for the view size (or 300 again) and 3010 for the data size. Because passing the number of pixels is proportionally equivalent to passing the number of lines, the scroll bar is identical using either method.

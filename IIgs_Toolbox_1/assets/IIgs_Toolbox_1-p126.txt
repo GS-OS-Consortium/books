@@ -1,0 +1,36 @@
+Track routine
+You can design a control that has its action procedure in the control definition
+procedure. To do this, pass - 1 for the actionProc parameter to the TrackControl
+routine and set the control's ctlActton field to -1. TrackControl responds by calling
+the control definition procedure with the autoTrack message. The definition
+procedure should respond like an action procedure, as discussed in the section
+"TrackControl" in this chapter.
+The ctlParam parameter contains the part code, which defines in which part of the
+control the cursor was when the mouse button was pressed.
+
+Stack before call
+      previous contents
+
+--       longspace        --·    Long-Space for result
+
+         ct/Message              Word-autoTrack message
+
+ --      ct/Param         --·    Long-(Low-order word only) Part code, 0 if not currently in part
+
+ - - theControlHandle - - ·      Long-HANDLE to control
+
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+          retValue               Long-Undefined
+
+                                f-SP
+
+
+
+
+4-36        Chapter 4: Control Manager
+

@@ -1,0 +1,36 @@
+---
+pdf_page: 37
+folio: "1-5"
+---
+
+### Groups of routines within each tool set
+
+This section describes the major functional groups of the routines within each tool set. The tool sets are organized in the order in which they appear in later chapters in the two volumes of this manual.
+
+Every tool set or manager includes a class of routines known as housekeeping routines. Included among the routines are boot initialization and application startup calls, an application shutdown call, a reset call, a call that returns the version number of the particular tool set, and a call that returns the status of the tool set.
+
+#### Apple Desktop Bus Tool Set
+
+These routines receive and send data to the ADB microcontroller.
+
+#### Control Manager
+
+**Initialization and termination routines:** Create, show, hide, draw, highlight, and dispose of controls.
+
+**Mouse location routines:** Provide the ability to find out whether the user pressed the mouse button while the cursor was in a control.
+
+**Control movement routines:** Move a control or allow the user to drag the control around the screen.
+
+**Control record access routines:** Allow your application access to some fields of the control record.
+
+**Miscellaneous routines:** Add some capabilities, such as returning the height and width of the size box control.
+
+#### Desk Manager
+
+**Installation routines:** Install new desk accessories (NDAs) or classic desk accessories (CDAs) into the system.
+
+**Classic desk accessory routines:** Activate the Desk Manager and display the CDA menu, change the names of the built-in CDAs, and return the pointer to the names of the built-in CDAs.
+
+**New desk accessory routines:** Open and close NDAs, add the names of the NDAs to a specified menu, return the total number of NDAs currently installed, and handle events relating to desk accessories.
+
+**State-saving routines:** Save and restore areas used by the Desk Manager; these routines must not be called by an application.

@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 123
+folio: "4-33"
+---
+
+The `ctlParam` parameter is a pointer to the limit-block data structure, which is shown in Figure 4-22.
+
+:::{record} Limit-block data
+:label: fig-4-22
+- ["$0", four words, boundRect, "RECT data structure specifying drag limit"]
+- ["OA", four words, slopRect, "RECT data structure specifying cursor limit"]
+- ["10", word, axisParam, "Movement constraint; 0 = none, 1 = horizontal, 2 = vertical"]
+- ["12", long, dragPatt, "Pointer to drag outline pattern"]
+:::

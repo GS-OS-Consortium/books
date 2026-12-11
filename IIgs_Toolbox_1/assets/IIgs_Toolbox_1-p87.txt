@@ -1,0 +1,48 @@
+$0E09              SyncADBReceive
+                   Receives data from an ADB device. This routine is very similar to the
+                   AsyncADBReceive routine. However, SyncADBReceive needs the inputWord
+                   parameter, which specifies the ADB command Talk and the address and register.
+                   Thus, compute the command to be sent by using the form
+                   $CO+xyabcd
+                   where $CO is the Talk command, xy is the register, and abed is the address. When
+                   you have that result, swap its high and low nibbles and use that swapped form as the
+                   input Word.
+
+                   Important
+                   The completion vector Is called with 8-blt m and x flags and must return via an
+                   RTL instruction with the carry flag clear.
+
+
+Parameters
+
+Stack before call
+     previous contents
+         input Word                 Word-ADB device command with high and low nibbles swapped
+
+--       compPtr            --·     Long-POINTER to completion routine
+
+      adbCommand                    Word-ADB command to be issued, equal to $0048
+                                  f- SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - --
+                              I   f- SP
+
+
+Errors             $0910           cmndincomplete     Command not completed
+                   $0982           adbBusy            ADB busy (command pending)
+
+C                  extern pas ca l void SyncADBReceiv e (i nput Word,c ompPtr,adbCommand)
+
+                   Wo r d          input Word ;
+
+                   Pointer            compPtr ;
+
+                    Word           adbComman d;
+
+
+                                                         Apple Desktop Bus Tool Set routines        3-27
+

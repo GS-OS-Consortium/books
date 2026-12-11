@@ -1,0 +1,46 @@
+Using other Apple Desktop Bus devices
+An application that allows the use of specific ADB devices other than the mouse or
+keyboard must use a driver for that device. The device driver must have both setup
+routines and data handling routines.
+The setup routines for the device driver must identify the devices on the ADB,
+possibly by changing ADB addresses and handlers. The data handling routines must
+contain a completion routine, called by the system when data is received from a
+device, and any other routines that operate on the data.
+
+
+
+
+Polling the Apple Desktop Bus for data
+The method you use to poll the Apple Desktop Bus for data will vary, depending
+upon whether your application is designed for a single user or for multiple users.
+
+
+
+Polling single-user applications
+A special tool mechanism called the SRQ list can be used to poll the ADB for data
+from specific devices. The system automatically starts polling the devices in the list
+whenever any device on the bus asserts SRQ. If data is received, that device's
+completion routine is called.
+The SRQPoll routine is the most efficient way for a single-user application to gather
+data from an ADB device. This mechanism assumes that the user rarely switches
+between devices. Whenever SRQ is detected, the system always starts looking for data
+by polling the last device used.
+
+
+
+Polling multiuser applications
+ln multiuser applications, such as games for two or more players, the SRQ list doesn't
+work efficiently because it always gives priority to the last device that returned data.
+For these applications, each device should be polled separately using the
+AsyncADBReceive routine. Devices can then be read in an arbitrary fashion, with
+no device getting priority (unless an application wants that), and the application can
+also regulate how often data is read. The latter feature is very important since it
+allows a game to adjust to the number of players.
+Each device must have a unique address for polling, and the application must specify
+those addresses. Here are two suggested methods for assigning unique addresses.
+
+
+
+
+                                                      Polling the Apple Desktop Bus for data   3-3
+

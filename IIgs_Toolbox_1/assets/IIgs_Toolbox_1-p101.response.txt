@@ -1,0 +1,35 @@
+---
+title: Control Manager icon font
+pdf_page: 101
+folio: "4-11"
+---
+
+## Control Manager icon font
+
+The standard control definition procedures use a font to draw some control parts and their highlighted states. If you would like to use different icons, you can replace the default font with the {call}`SetCtlIcons` call, which replaces the font or returns the handle to the current font. The font format is shown in Table 4-4.
+
+:::{table} Control Manager icon font format
+| Character | Description
+|---|---
+| 0 | Check box off and not highlighted
+| 1 | Check box off and highlighted
+| 2 | Check box on and not highlighted
+| 3 | Check box on and highlighted
+| 4 | Radio button off and not highlighted
+| 5 | Radio button off and highlighted
+| 6 | Radio button on and not highlighted
+| 7 | Radio button on and highlighted
+| 8 | Up arrow not highlighted
+| 9 | Up arrow highlighted
+| 10 | Down arrow not highlighted
+| 11 | Down arrow highlighted
+| 12 | Left arrow not highlighted
+| 13 | Left arrow highlighted
+| 14 | Right arrow not highlighted
+| 15 | Right arrow highlighted
+| 16 | Size icon
+:::
+
+## Control records
+
+The **control record** contains fields that define the behavior and appearance of the control. The first few fields of every control record are defined as shown in Figure 4-6. Additional data can be appended to the end of those fields; the {call}`NewControl` routine calls the control's definition procedure to find out the size of the record to allocate before the record is actually allocated. The generic control record is illustrated in Figure 4-6.

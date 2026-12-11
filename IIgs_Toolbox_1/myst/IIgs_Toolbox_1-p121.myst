@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 121
+folio: "4-31"
+---
+
+### Position routine
+
+When dragging a control's indicator, {call}`TrackControl` calls the control definition procedure with the message `posCtl` to reposition the indicator and update the control's setting accordingly. The value of `ctlParam` is a point giving the vertical and horizontal offset, in pixels, by which the indicator is to be moved relative to its current position. (For example, this is often the offset between the points where the user pressed and released the mouse button while dragging the indicator.) The vertical offset is given in the low-order word of `ctlParam` and the horizontal offset in the high-order word. The definition procedure should calculate the control's new setting based on the given offset, update the `ctlValue` field in the control record, and redraw the control within its window to reflect the new setting.
+
+:::{note} The Control Manager routines {call}`SetCtlValue` and {call}`SetCtlParams` do not call the control definition procedure with this message; instead, they pass the `newValue` and `setParams` messages respectively. See the sections "New Value Routine" and "Set Parameters Routine" in this chapter.
+:::
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "posCtl message"]
+- [long, ctlParam, "High word is horizontal offset, low word is vertical offset"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, retValue, "0 = default reposition, nonzero = application did reposition"]
+- sp
+:::
+
+:::{note} If you're using the default reposition, your control record must look like a scroll bar control record. The Control Manager repositions the indicator as if it was a thumb on a scroll bar.
+:::

@@ -1,0 +1,40 @@
+AsyncADBReceive completion routine
+The AsyncADBReceive completion routine obtains data from a buffer pointed to
+by an address on the top of the stack. The first byte in the buffer contains the number
+of data bytes in the buffer. The first data byte received from the ADB is the next byte
+in the buffer, with subsequent data bytes received from the ADB stored sequentially
+in the buffer. The last (nth) byte received is the n +l byte in the buffer.
+CPLTVC           EQU   *             Completion vector for AsyncADBReceive
+
+                 PHD                 Move direct page onto stack minu s 1
+
+                 TSC                 Stack now has RTL address ( 3 bytes )
+
+                 TCD                 Old direct page ( 2 bytes)
+
+                 LDA       [6]       Get length byte from buffer
+
+                 BEQ       ENDPOLL   No data remaining
+
+                 TAY                 Set index
+
+                 INY                 Index+ 1 to get     (length+ 1 ) bytes
+
+LP               LDA       [6] ' y   Get data byte
+
+                 STA       BUF,Y     Move to application buffer
+
+                 DEY                 Set index for next data byte
+
+                 BNE       LP
+
+ENDPOLL          EQU   *
+                 PLD                 Restore direct page
+
+                 RTL                 Return from completion routi n e
+
+
+
+
+3-8        Chapter 3: Apple Desktop Bus Tool Set
+

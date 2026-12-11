@@ -1,0 +1,32 @@
+---
+pdf_page: 70
+folio: "3-10"
+---
+
+### $0109 ADBBootInit
+
+Initializes the ADB Tool Set; called only by the Tool Locator.
+
+:::{important}
+**Warning**
+An application must never make this call.
+:::
+
+**Parameters** The stack is not affected by this call. There are no input or output parameters.
+
+**Errors** None
+
+**C** Call must not be made by an application.
+
+### $0209 ADBStartUp
+
+Starts up the ADB Tool Set for use by an application.
+
+:::{note} **Note:** At the time of publication, the ADBStartUp call was not an absolute requirement, because the Tool Locator automatically started up the ADB Tool Set at boot time. However, you should make the call anyway, to guarantee that your application remains compatible with all future versions of the system.
+:::
+
+**Parameters** The stack is not affected by this call. There are no input or output parameters.
+
+**Errors** None
+
+**C** `extern pascal void ADBStartUp ()`

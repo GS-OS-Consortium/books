@@ -1,0 +1,34 @@
+Thumb routine
+Before the Control Manager begins to drag a control's indicator, it calls the control's
+definition procedure with the message thurnbCtl . The control definition procedure
+should respond by calculating the limit rectangle, slop rectangle, axis constraint,
+and outline pattern to use for dragging the control's indicator. See the DragRect
+routine in this chapter for more information about these parameters. The
+parameters as they are defined in the limit block (shown in Figure 4-22) are passed to
+that routine.
+
+Stack before call
+     prevtous contents
+
+--      longspace        --·    Long- Space for result
+
+        ct/Message              Word-thurnbCtl message
+
+--      ctlParam         --·    Long-POINTER to parameter block for dragging an indicator
+
+-- theControlHandle - - ·       Long-HANDLE to control
+
+
+
+
+Stack after call
+     previous contents
+         retValue               Long-0 = default reposition, nonzero = application did reposition
+
+                               f-SP
+
+
+
+
+4-32        Chapter 4: Control Manager
+

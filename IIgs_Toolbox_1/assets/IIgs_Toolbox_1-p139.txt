@@ -1,0 +1,44 @@
+C   extern pascal Longword DragRect(actionProcPtr , dragPatternPtr ,
+    startX , startY , dragRectPtr,limitRectPtr , slopRectPtr , dragFlag)
+
+    VoidProcPtr           actionProcPtr;
+
+    Pattern       dragP a tternPtr;
+
+    Integer       startX;
+
+    Integer       startY;
+
+    Rect *dragRectPtr ;
+
+    Rect *limitRectPtr ;
+
+    Rect * s lopRectPtr ;
+
+    Word      dragFlag ;
+
+    You can also use the following alternate form of the call:
+    extern pascal Longword DragRect(actionProcPtr , dr a gPatternP t r ,
+    start , dragRectPtr,limitRectPtr,slopRectPtr , dragFlag )
+
+    VoidProcPtr           actionProcPtr;
+
+    Pattern       dragPatternPtr ;
+
+    Point       start ;
+
+    Rect *dragRectPtr;
+
+    Rect *limitRectPtr;
+
+    Rect *slopRectPtr;
+
+    Word      dragFlag ;
+
+                                                                            (continued)
+
+
+
+
+                                                     Control Manager routines     4-49
+

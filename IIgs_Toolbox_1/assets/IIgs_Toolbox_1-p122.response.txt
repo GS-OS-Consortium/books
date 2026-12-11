@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 122
+folio: "4-32"
+---
+
+### Thumb routine
+
+Before the Control Manager begins to drag a control's indicator, it calls the control's definition procedure with the message thumbCtl. The control definition procedure should respond by calculating the limit rectangle, slop rectangle, axis constraint, and outline pattern to use for dragging the control's indicator. See the DragRect routine in this chapter for more information about these parameters. The parameters as they are defined in the limit block (shown in Figure 4-22) are passed to that routine.
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "thumbCtl message"]
+- [long, ctlParam, "POINTER to parameter block for dragging an indicator"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "0 = default reposition, nonzero = application did reposition"]
+- sp
+:::

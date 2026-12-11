@@ -1,0 +1,41 @@
+Set parameters routine
+The Control Manager calls the control's definition procedure with the message
+setParams any time a control's additional parameters change. The additional
+parameters are defined by the control. The values could be anything, even a pointer
+to more parameters. The definition should perform the actions the new parameters
+cause, including redrawing the control if necessary. The definition procedure can
+assume that the control is already drawn in the window, in contrast to the situation in
+which new parameters are sent with the message initCtl (see the section "Initialize
+Routine" in this chapter).
+The only predefined control that uses additional parameters is the scroll bar. The
+low-order word is the view value, and the high-order word is the data size. Simple
+buttons, check boxes, and radio buttons do nothing with additional parameters. The
+standard scroll bar definiton procedure stores the values in the ct/Data field of the
+control's record, computes a new thumb, and draws the new thumb in the scroll bar
+(if the scroll bar is visible).
+
+Stack before call
+      previous contents.
+
+ --      longspace         --·     Long-Space for result
+
+         ct/Message                Word-setParams message
+
+ --       ctlParam         --·     Long-New parameters
+
+ --theControlHandle --·            Long-HANDLE to control
+
+                                 f- SP
+
+
+Stack after call
+      previous contents
+          retValue                 Long-Undefined
+
+                                 f-SP
+
+
+
+
+4-38        Chapter 4: Control Manager
+

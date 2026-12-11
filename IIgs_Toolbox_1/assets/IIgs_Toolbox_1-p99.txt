@@ -1,0 +1,39 @@
+Using the Control Manager
+This section discusses how the Control Manager routines fit into the general flow of
+an application and gives you an idea of which routines you'll need to use under
+normal circumstances. Each routine is described in detail later in this chapter.
+The Control Manager depends upon the presence of the tool sets shown in Table 4-3
+and requires that at least the indicated version of the tool set be present.
+
+Table 4-3
+Control Manager-other tool sets required
+
+Tool set      Tool set                    Minimum version
+number        name                        needed
+
+$01    #01    Tool Locator                1.2
+$02    #02    Memory Manager              1.2
+$03    #03    Miscellaneous Tool Set      1.2
+$04    #04    QuickDraw II                1.2
+$06    #06    Event Manager               1.0
+$OE    #14    Window Manager              1.3
+
+The first Control Manager call that your application must make is CtlStartUp.
+Conversely, when you quit your application, you must make the CtlShutDown call.
+Where appropriate in your program, use the NewControl routine to add any controls
+you need. NewCnntrol sets the control's owner to a specified window pointer and
+adds the control to the head of the window's control list. When you no longer need a
+control, call DisposeControl to remove it from its window's control list and erase it
+from the screen. To dispose of all of a window's controls at once, use KillControls.
+•!• Note: The Window Manager procedure CloseWindow automatically disposes of all
+    controls associated with a given window.
+When the Window Manager routine TaskMaster (or the Event Manager routine
+GetNextEvent, if you're not using TaskMaster) reports that an update event has
+occurred for a window, your application should call DrawControls to redraw the
+window's controls as part of the process of updating the window.
+
+
+
+
+                                                                 Using the Control Manager   4-9
+

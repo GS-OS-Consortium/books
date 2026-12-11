@@ -1,0 +1,44 @@
+---
+title: Introducing the Apple IIGS Toolbox
+pdf_page: 45
+folio: "1-13"
+---
+
+**Text drawing and measuring routines:** Allow you to
+
+* Draw a character, text, Pascal string, or C string
+* Get the width of a character, text, Pascal string, or C string
+* Get a rectangle that describes the area overwritten by a character, text, Pascal string, or C string
+
+**Calculations with rectangles:** Allow you to
+
+* Set the dimensions of a rectangle
+* Offset or inset a rectangle
+* Calculate the intersection of two rectangles and place the intersection in a third
+* Calculate the union of two rectangles and place the union in a third
+* Determine whether a point is in a particular rectangle or copy points to the upper left and lower right of a rectangle
+* Determine whether two rectangles are equal
+* Determine whether a rectangle is empty
+
+**Calculations with points:** Allow you to
+
+* Add two points together or subtract a point from another point
+* Set a point to specified values
+* Determine whether two points are equal
+* Convert a point from local to global coordinates, and vice versa
+
+**Calculations with regions:** Allow you to
+
+* Create a new region or dispose of a region
+* Copy contents from one region to another
+* Set a region to a rectangle or make it empty
+* Open or close a temporary region
+* Offset or inset a region
+* Calculate the union of two regions and place the union in a third
+* Calculate the intersection of two regions and place the intersection in a third
+* Calculate the difference between two regions and place the difference in a third
+* Calculate the difference between the union and the intersection of two regions and place the result in a third
+* Determine whether a point is in a particular region
+* Determine whether a rectangle intersects a particular region
+* Determine whether two regions are equal
+* Determine whether a region is empty

@@ -1,0 +1,36 @@
+Integer Math string routines: Convert between a binary value and an ASCII
+character string representing that value, allowing you to
+• Convert integers to hex, Long, or decimal format ASCII strings
+• Convert Longs to decimal format ASCII strings
+• Convert hex ASCII strings to Integer or Long
+• Convert decimal format ASCII strings to Integers or Longs
+
+
+LlneEdit Tool Set
+Edit record routines: Initialize an edit record, dispose of an edit record, copy text
+into an edit record, return a handle to the text of a specified edit record, or return the
+length of the text of an edit record.
+Insertion point and selection range routines: Cause the caret at the insertion
+point to blink, control the selection range, and highlight or unhighlight the selection
+range or caret.
+Editing routines: Replace, cut, copy, paste, delete, or insert the selection range or
+at the caret of an edit record, as appropriate.
+Text display routines: Draw the text of an edit record, including routines that use
+justification, word wrap, and embedded changes.
+Scrap handling routines: Copy to and from the LineEdit scrap, return a handle to
+the scrap, and set or return the size of the LineEdit scrap.
+Miscellaneous LineEdit routines: Set the leHtliteHook and leCaretHook field of a
+specified edit record.
+
+
+List Manager
+list routines: Create a list control, reset a list control, alphabetize a specified list,
+and return a pointer to the list control's definition procedure.
+Member routines: Draw one or all members of a list, search a list for the next
+selected member, and select a member.
+
+
+
+
+1-8        Chapter 1: Introducing the Apple IIGS Toolbox
+

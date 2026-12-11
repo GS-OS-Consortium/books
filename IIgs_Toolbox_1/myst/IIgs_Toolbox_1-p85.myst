@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 85
+folio: "3-25"
+---
+
+::::{routine} $1409 SRQPoll
+Adds a device to the SRQ list (if the device exists) so that an application can be notified when this device has data. Whenever an SRQ is generated, the system automatically polls any device in the SRQ list to see if it has data ready. If data is available, the routine jumps to the specified completion routine with the data and notifies the application.
+
+:::{important}
+The completion vector is called with 8-bit m and x flags and must return via an RTL instruction with the carry flag clear.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, compPtr, "POINTER to completion routine"]
+- [word, adbRegAddr, "ADB register and address"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+| $0910 | cmndIncomplete | Command not completed
+| $0983 | devNotAtAddr | Device not present at address
+| $0984 | srqListFull | List full
+:::
+
+:::{c}
+extern pascal void SRQPoll (compPtr,adbRegAddr)
+
+Pointer         compPtr;
+
+Word            adbRegAddr;
+:::
+::::

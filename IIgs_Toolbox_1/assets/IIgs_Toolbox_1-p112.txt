@@ -1,0 +1,67 @@
+The ct/Flag field is defined as shown in Figure 4-17.
+
+                     ! 7 !6lsl4!3l2l !ol
+          ctllnvis
+       Invisible = 1
+                     J            J
+         Visible = 0
+
+                      horScro/1
+    Horizontal scroll bar = 1
+     Vertical scroll bar= O
+
+                           rightF/ag -
+  Rlght arrow on scroll bar = 1
+No right arrow on scroll bar = 0
+
+                                leffF/ag -
+      Lett arrow on scroll bar = 1
+    No left arrow on scroll bar = 0
+
+                                  downF/ag -
+          Down arrow on scroll bar = 1
+       No down arrow on scroll bar = 0
+
+                                          upF/ag -
+                 Up arrow on scroll bar = 1
+                No up arrow on sroll bar = 0
+
+Figure 4-17
+Scroll bar control flag
+The pointer in ct/Color points to the scroll bar color table, which is defined as shown
+in Figure 4-18.
+Offset         Field
+         ------- Word -Outilne color
+   $0                                Bits 15---a = 0    Bits 7-4 = Outline color for arrow boxes, thumb, page region
+             barOuNlne
+     1                                Bits 3--0 = 0
+                                Word-Color of arrows when not highlighted
+    2       barNorArrow              Bits 15---a = O    Bits 7-4 = Background color (only bits 5-4 used In 640 mo de)
+    3 1--------1                      Bits 3--0 = Foreground color (only bits 1-0 used In 640 mode)
+                                Word-Color of arrows when highlighted (selected)
+    4                                Bits 15---a =O     Bits 7-4 =Background color (only bits 5-4 used In 640 mode)
+        barSe/Arrow
+                                      Bits 3--0 = Foreground color (only bits 1-0 used In 640 mode)
+    5
+      - - - ----<               Word-Color of arrow box Interior background
+    6    arArrowBac                   Bits 15-8 = O    Bits 7-4 = Background color
+    7                                 Bits 3--0 = 0
+                                Word-Thumb 's Interior color when not highlighted
+    8       barNorThum                Bits 15-8 =0     Bits 7-4 =Background color
+    9 f--------1                      Bits 3--0 = 0
+                                Word-INTEGER; Reserved for future use; con be any value
+    A
+            barSe/Thumb
+    B > - - - -- - - - <
+                                Word-Page region's Interior color
+    C       barPageRgn                Bits 15-9 =O Bit 8 = l for dotted pattern , O for solid pattern
+    D                                 Bits 7-4 =Background of pattern, or color If solid Bits 3--0 =Foreground of pattern
+    E..-------i                 Word-Color of scroll bar's Interior when Inactive
+             barlnactlve              Bits 15-8 = 0
+     F ' - - - - - - -- - '                 7-4 = Background color
+                                            3-0 = 0
+Figure 4-18
+Scroll bar color table
+
+4-22            Chapter 4: Control Manager
+

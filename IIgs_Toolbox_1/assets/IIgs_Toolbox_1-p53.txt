@@ -1,0 +1,37 @@
+                                     Chapter 2
+
+
+                                     Using the Apple I IGS
+                                     Tool Sets
+
+
+
+
+Starting up the required tool sets
+Three tool sets are required for any application using the Apple IIGS tool sets: the
+Tool Locator, the Memory Manager, and the Miscellaneous Tool Set.
+As the name implies, the Tool Locator is the tool that finds all other Apple IIGS tool
+sets. Thus, the application must start up the Tool Locator before it calls any other
+tool sets. The call to start the Tool Locator is
+TLStartup
+without any parameters. Once the Tool Locator is running, you can begin starting up
+the other tools you need.
+Next, you need to start up the Memory Manager, which performs the housekeeping
+task of assigning memory. Because all of the other tools ask the Memory Manager for
+any memory space they need, the Memory Manager must be started up before any
+other tool set except the Tool Locator. The call to start the Memory Manager is
+MM Startup
+without any input parameters. The call returns a user ID for this execution of the
+application, which other managers and tool sets need to reference in order to get
+memory space. You need to store this ID for later use.
+Next, you must start up the Miscellaneous Tool Set. Don't be misled by the name;
+this set of routines is crucial to the success of an event-driven application, since other
+tool sets need to use various calls in the Miscellaneous Tool Set. The call to start up
+the Miscellaneous Tool Set is
+MTStartup
+
+
+
+
+                                                                                             2-1
+

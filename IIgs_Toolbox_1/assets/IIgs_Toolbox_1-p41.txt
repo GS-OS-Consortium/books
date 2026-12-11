@@ -1,0 +1,41 @@
+Memory Manager
+Memory allocation routines: Create new blocks, reallocate purged blocks, dispose
+of old blocks, and purge unlocked, purgeable blocks.
+Block information and free space routines: Return the handle of a block, check a
+handle to see whether it is valid, set or return the size of a block, compact memory
+space, return the total number of free bytes or the size of the largest free block, and
+return the total amount of memory.
+Locking and purge level routines: Lock, unlock, and set the purge levels of
+memory blocks.
+Other Memory Manager routines: Copy a specified number of bytes from a
+source to a destination.
+
+
+Menu Manager
+Initialization and termination routines: Create a default menu bar, allocate
+space for a menu list and its items, free memory, compute standard sizes for the
+menu bar and menus, and set menu dimensions.
+User interaction routines: Draw highlighted titles, pull down menus, handle user
+interaction when a mouse button is clicked on a menu bar, map a character to the
+associated menu and item for that character, and attempt to refresh the screen.
+Menu drawing routines: Draw the current menu bar; highlight or unhighlight the
+title of a menu, and flash the current menu bar.
+Menu and item shuffling routines: Insert a menu into the menu list after a
+specified menu item or at the front of the list, remove a menu from the menu list,
+insert a menu item into a menu after a specified menu item or at the front of the menu
+list, and remove an item from the current menu.
+Menu bar access routines: Allow you to
+• Set a new system bar or return the handle of the current system menu bar
+• Return the handle of the current menu bar
+• Set or return the normal, inverse, and outline colors of the current menu bar
+• Set or return the starting position for the leftmost title within the current menu bar
+• Return the number of items in a specified menu
+Menu record access routines: Allow you to
+• Return a handle to a menu record
+• Set or return the width of a menu title
+• Set the state or return the current state of a menu
+• Set or return the title for a menu
+• Specify a new menu number
+
+                                                        What kinds of tool sets are provided?   1-9
+

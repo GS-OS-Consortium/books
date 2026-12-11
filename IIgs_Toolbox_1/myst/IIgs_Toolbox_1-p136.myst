@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 136
+folio: "4-46"
+---
+
+::::{routine} $1710 DragControl
+Pulls a dotted outline of the control around the screen, following the movements of the mouse until the button is released. When the mouse button is released, DragControl calls the MoveControl routine to move the control to the appropriate location. Called when the mouse button is pressed while the cursor is in a specified control.
+
+:::{note} Note
+Before beginning to follow the mouse, DragControl calls the control definition procedure to allow the application to perform its own custom dragging if it chooses. If the definition procedure doesn't choose to perform any custom dragging, DragControl uses the default dragging method.
+:::
+
+The *startX*, *startY*, *limitRectPtr*, and *slopRectPtr* parameters have the same meaning as in the DragRect routine (see the section "DragRect" in this chapter). The *axis* parameter has the same meaning as bits 1–0 in the *dragFlag* parameter of the DragRect routine.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, startX, "X coordinate of starting point in local coordinates"]
+- [word, startY, "Y coordinate of starting point in local coordinates"]
+- [long, limitRectPtr, "POINTER to bounds RECT data structure"]
+- [long, slopRectPtr, "POINTER to slop RECT data structure"]
+- [word, axis, "Movement constraint: 0 = none, 1 = horizontal, 2 = vertical"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

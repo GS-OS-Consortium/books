@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 65
+folio: "3-5"
+---
+
+7. After each keyboard has been moved to a new address, the application should ask each user to press a key. The keypress can then be used to identify the address of each user.
+
+:::{important}
+The {call}`ADBReset` and the {call}`ADBShutDown` tool set routines do not clear the SRQ list or the ABSOLUTE flag. If your application installs a device, the application should use the {call}`SendInfo` routine to issue a RESET ADB command. See the section "SendInfo" in this chapter.
+:::
+
+## Using the Apple Desktop Bus Tool Set
+
+This section discusses how the ADB Tool Set routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+The ADB Tool Set depends upon the presence of the tool sets shown in Table 3-2 and requires that at least the indicated version of the tool set be present.
+
+:::{table} Apple Desktop Bus Tool Set—other tool sets required
+| Tool set number | Tool set name | Minimum version needed |
+| --- | --- | --- |
+| $01 | Tool Locator | 1.0 |
+| $02 | Memory Manager | 1.0 |
+:::
+
+Your application should make an {call}`ADBStartUp` call before making any other ADB Tool Set calls.
+
+:::{note} At the time of publication
+The {call}`ADBStartUp` call was not an absolute requirement, because the Tool Locator automatically started up the ADB Tool Set at boot time. However, you should make the call anyway, to guarantee that your application remains compatible with all future versions of the system.
+:::
+
+Your application should also make the {call}`ADBShutDown` call when the application quits.
+
+Some commands can return an error code that indicates busy. This usually means that part of another command is currently active. Rather than queue the command, the tool set puts the burden on the calling routine to try again. A calling routine can retry the call immediately or can try it again later (perhaps by installing a task into the Heartbeat chain to remind the routine to try again).

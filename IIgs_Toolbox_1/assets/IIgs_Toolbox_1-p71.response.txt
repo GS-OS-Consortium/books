@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 71
+folio: "3-11"
+---
+
+::::{routine} $0309 ADBShutDown
+Shuts down the ADB Tool Set when an application quits.
+
+:::{important}
+If your application has started up the ADB Tool Set, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ADBShutDown()
+:::
+::::
+
+::::{routine} $0409 ADBVersion
+Returns the version number of the ADB Tool Set.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the ADB Tool Set"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word ADBVersion()
+:::
+::::

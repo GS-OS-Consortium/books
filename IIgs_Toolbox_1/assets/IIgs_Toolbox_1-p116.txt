@@ -1,0 +1,38 @@
+Draw routine
+The message drawCtl asks the control definition procedure to draw all or part of the
+control within its enclosing rectangle. The low-order word of ct!Param is a part code
+specifying the part of the control to draw or O for the entire control. If the control is
+invisible, there's nothing to do; if it's visible, the definition procedure should draw
+the control (or the requested part), taking into account the current highlighting and
+value.
+If ct!Param is the part code of the control's indicator, the draw routine can assume
+that the indicator hasn't moved; it might be called, for example, to highlight the
+indicator.
+
+Stack before call
+
+      previous contents
+
+ --      longspace        --·    Long-Space for result
+
+         ct/Message              Word-drawCtl message
+
+ --      ct!Param         --·    Long-(Low word only) If part code, draw part; if 0, draw control
+
+ --theControlHandle --·          Long-HANDLE to control
+
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+          retValue               Long-Undefined
+
+                                f-SP
+
+
+
+
+4-26         Chapter 4: Control Manager
+

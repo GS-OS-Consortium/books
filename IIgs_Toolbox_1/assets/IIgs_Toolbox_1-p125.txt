@@ -1,0 +1,40 @@
+Drag routine
+The message d r agCtl asks the control definition procedure to drag the control or its
+indicator around the screen to follow the mouse until the user releases the mouse
+button. The ctlParam parameter specifies O to drag the entire control or a nonzero
+value as the part code of the part to drag.
+
+Stack before call
+     previous contents
+
+--      longspace        --·    Long-Space for result
+
+        ctlMessage              Word-dragCtl message
+
+--       ctlParam        --·    Long-(Low-order word only) Part code to drag, 0 = drag entire control
+
+- -theControlHandle --·         Long-HANDLE to control
+
+                               f-SP
+
+
+Stack after call
+
+     previous contents
+
+         retValue               Long-0 to use default dragging, nonzero if application did dragging
+
+                               f-SP
+
+The control definition procedure does not have to implement any form of custom
+dragging; if the procedure returns a retValue of 0, the Control Manager uses its own
+default method of dragging (calling DragControl to drag the control or DragRect to
+drag its indicator). Conversely, if the control definition procedure chooses to do its
+own custom dragging, it should signal the Control Manager not to use the default
+method by returning a nonzero retValue.
+
+
+
+
+                                                                  Defining your own controls          4-35
+

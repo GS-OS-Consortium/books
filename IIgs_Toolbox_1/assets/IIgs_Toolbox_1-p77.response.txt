@@ -1,0 +1,47 @@
+---
+title: ReadKeyMicroData
+pdf_page: 77
+folio: "3-17"
+---
+
+::::{routine} $0A09 ReadKeyMicroData
+Receives data from the microcontroller.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dataLength, "Number of bytes to be received (see Table 3-3)"]
+- [long, dataPtr, "POINTER to data; NIL if no data (see Table 3-3)"]
+- [word, adbCommand, "ADB command to be issued"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0910 `cmndIncomplete` Command not completed
+:::
+
+:::{c}
+extern pascal void ReadKeyMicroData (dataLength , dataPtr , adbCommand );
+
+Word dataLength;
+Pointer dataPtr;
+Word adbCommand;
+:::
+::::
+
+:::{table} Apple Desktop Bus ReadKeyMicroData parameters
+| Com-mand | dataLength | Name | Action
+| --- | --- | --- | ---
+| OA | 1 | readModes | Read modes; data is a byte returning the mode
+| OB | 3 | readConfig | Read configuration; data is a data structure as follows:<br>Byte &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Repeat delay/rate<br>Byte &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Layout/language<br>Byte &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ADB address, keyboard, and mouse
+| OC | 1 | readADBErrOr | Read ADB error byte; data is a byte returning the error code
+| OD | 1 | readVersionNum | Read version number; data is a byte returning the version number
+| OE | 1 | readAvailCharSet | Read available character sets
+| OF | 1 | readAvailLayout | Read available keyboard layouts
+:::

@@ -1,0 +1,40 @@
+Grafl>ort routines: Set up the GrafPort for QuickDraw II and the other tool sets,
+allowing you to
+• Open, initialize, and close a GrafPort
+• Set or get the current Grafport or the GrafPort's location information
+• Set, get, or change the size of, adjust the origin of, or move the drawing location
+• Set, get, or change the current clip regions
+Pen and pattern routines: Control pen and pattern information, allowing you to
+• Hide or show the pen and set or get the current values for the pen state, size,
+  mode, pattern, and mask
+• Set or get the background pattern
+• Move the current pen location to a point or a relative distance
+Font routines: Control the pen and pattern information, allowing you to
+• Set or get the current font, font ID, font flags, and font globals
+• Set or get the text face and mode
+• Set or get the spF:xtra and chF:xtra fields
+• Set or get the foreground and background colors
+Miscellaneous Grafl>ort routines: Allow you to
+• Set or get the clip region, visible region, and handle to the visible region
+• Set or get various fields in the GrafPort record, such as ptcSave, rgnSave,
+  polySave, userFteld, and sysField
+• Set or get the pointer to the grajProcs record
+Line drawing routines: Draw a line from the current pen position to either a
+specified point or a relative distance.
+Rectangle, region, polygon, oval, round rectangle, and arc drawing
+routines: Allow you to do the following with their respective objects:
+• Frame; that is, draw the boundary of the object using the current pattern and pen
+  size
+• Paint; that is, paint the interior of the object with the current pen mode and pen
+  pattern
+• Erase; that is, fill the interior of the object with the background pattern
+• Invert; that is, invert the pixels in the interior of the object
+• Fill; that is, fill the interior of the object with a specified pen pattern
+Pixel transfer routines: Allow you to scroll or shift a region of pixels or to transfer
+pixels.
+
+
+
+
+1-12        Chapter 1: Introducing the Apple IIGs Toolbox
+

@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 106
+folio: "4-16"
+---
+
+The *ctlFlag* value defines the button style, as shown in Figure 4-8.
+
+:::{figure} figures/figure-4-8.png
+:label: fig-4-8
+Simple button control flag
+:::
+
+The *ctlColor* field points to the simple button color table, which is defined as shown in Figure 4-9.
+
+:::{record} Simple button color table
+:label: fig-4-9
+- ["$0", word, bttnOutline, "Outline color<br>Bits 15-8 = 0 &nbsp;&nbsp;&nbsp; 7-4 = Outline color (bold outline and drop shadow, if used)<br>3-0 = 0"]
+- ["2", word, bttnNorBack, "Interior color when not highlighted<br>Bits 15-8 = 0 &nbsp;&nbsp;&nbsp; 7-4 = Background color<br>3-0 = 0"]
+- ["4", word, bttnSelBack, "Interior color when highlighted (selected)<br>Bits 15-8 = 0 &nbsp;&nbsp;&nbsp; 7-4 = Background color<br>3-0 = 0"]
+- ["6", word, bttnNorText, "Text color when not highlighted<br>Bits 15-8 = 0 &nbsp;&nbsp;&nbsp; 7-4 = Background color (only bits 5-4 used in 640 mode)<br>3-0 = Foreground color (only bits 1-0 used in 640 mode)"]
+- ["8", word, bttnSelText, "Text color when highlighted (selected)<br>Bits 15-8 = 0 &nbsp;&nbsp;&nbsp; 7-4 = Background color (only bits 5-4 used in 640 mode)<br>3-0 = Foreground color (only bits 1-0 used in 640 mode)"]
+:::
+
+## Check box control record
+
+Check boxes retain and display a setting, either checked (on) or not checked (off); clicking with the mouse reverses the setting. On the screen, a check box appears as a small square with a title to the right of the square; the box is either filled in with an X (checked) or is empty (not checked). Check boxes are frequently used to control or modify some future action, instead of causing an immediate action of their own. More than one box may be checked at any one time.

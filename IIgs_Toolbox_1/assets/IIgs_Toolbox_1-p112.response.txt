@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 112
+folio: "4-22"
+---
+
+The *ctlFlag* field is defined as shown in Figure 4-17.
+
+:::{figure} figures/figure-4-17.png
+:label: fig-4-17
+Scroll bar control flag
+:::
+
+The pointer in *ctlColor* points to the scroll bar color table, which is defined as shown in Figure 4-18.
+
+:::{record} Scroll bar color table
+:label: fig-4-18
+- ["$0", word, barOutline, "Outline color<br>Bits 15–8 = 0<br>Bits 7–4 = Outline color for arrow boxes, thumb, page region<br>Bits 3–0 = 0"]
+- ["2", word, barNorArrow, "Color of arrows when not highlighted<br>Bits 15–8 = 0<br>Bits 7–4 = Background color (only bits 5–4 used in 640 mode)<br>Bits 3–0 = Foreground color (only bits 1–0 used in 640 mode)"]
+- ["4", word, barSelArrow, "Color of arrows when highlighted (selected)<br>Bits 15–8 = 0<br>Bits 7–4 = Background color (only bits 5–4 used in 640 mode)<br>Bits 3–0 = Foreground color (only bits 1–0 used in 640 mode)"]
+- ["6", word, barArrowBack, "Color of arrow box interior background<br>Bits 15–8 = 0<br>Bits 7–4 = Background color<br>Bits 3–0 = 0"]
+- ["8", word, barNorThumb, "Thumb's interior color when not highlighted<br>Bits 15–8 = 0<br>Bits 7–4 = Background color<br>Bits 3–0 = 0"]
+- ["A", word, barSelThumb, "INTEGER; Reserved for future use; can be any value"]
+- ["C", word, barPageRgn, "Page region's interior color<br>Bits 15–9 = 0<br>Bit 8 = 1 for dotted pattern, 0 for solid pattern<br>Bits 7–4 = Background of pattern, or color if solid<br>Bits 3–0 = Foreground of pattern"]
+- ["E", word, barInactive, "Color of scroll bar's interior when inactive<br>Bits 15–8 = 0<br>7–4 = Background color<br>3–0 = 0"]
+:::

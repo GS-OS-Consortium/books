@@ -1,0 +1,31 @@
+---
+pdf_page: 50
+folio: "1-18"
+---
+
+**Information bar routines:** Allow you to
+- Set or get a pointer to a specified window's draw information bar procedure
+- Set or get the value associated with the draw information bar routine for a window
+- Set the information rectangle to the coordinates of the information bar rectangle
+- Draw or hit test outside your application's information bar definition procedure
+- Put the Window Manager back into a global coordinate system
+
+**Window shuffling routines:** Allow you to
+- Make a specified window the active window
+- Make a specified window invisible
+- Make a specified window visible if it was invisible and then draw the window
+- Show or hide a window
+- Bring a specified window to the front of all other windows and redraw the windows as necessary
+- Send a specified window behind another specified window, redrawing any exposed windows
+
+**Window drawing routines:** Highlight or unhighlight a specified window and redraw the entire desktop and all the windows.
+
+**User interaction routines:** Allow you to
+- Determine which part of which window, if any, the cursor was in when the user pressed the mouse button
+- Pull around a dotted outline of a specified window, following the movements of the mouse until the mouse button is released
+- Pull around a size image of a specified window, following the movements of the mouse until the mouse button is released
+- Track the mouse until the mouse button is released, highlighting the close region so long as the mouse location remains inside it and unhighlighting it when the mouse moves outside it
+- Track the mouse until the mouse button is released, highlighting the zoom region so long as the mouse location remains inside it and unhighlighting it when the mouse moves outside it
+- Use TaskMaster to call GetNextEvent and handle the event if possible
+
+**Window sizing and positioning routines:** Move a window, enlarge or shrink a window, and switch the size and position of a window between its current size and position and its maximum size.

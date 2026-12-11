@@ -1,0 +1,44 @@
+---
+title: Apple Desktop Bus Tool Set data structures and error codes
+pdf_page: 89
+folio: "3-29"
+---
+
+:::{table} Apple Desktop Bus Tool Set data structures
+| Name | Offset | Type | Definition
+| --- | --- | --- | ---
+| ReadConfigRec (configuration record for ReadKeyMicroData) | | |
+| rcRepeatDelay | $0000 | Byte | Repeat delay/rate
+| rcLayoutOrLang | $0001 | Byte | Keyboard layout/language
+| rcADBAddr | $0002 | Byte | ADB address, keyboard, and mouse
+| SetConfigRec (configuration record for SendInfo) | | |
+| scADBAddr | $0000 | Byte | ADB address, keyboard, and mouse
+| scLayoutOrLang | $0001 | Byte | Keyboard layout/language
+| scRepeatDelay | $0002 | Byte | Repeat delay/rate
+| SynchRec (record for SendInfo) | | |
+| synchMode | $0000 | Byte | Mode
+| synchKybdMouseAddr | $0001 | Byte | ADB address, keyboard, and mouse
+| synchLayoutOrLang | $0002 | Byte | Keyboard layout/language
+| synchRepeatDelay | $0003 | Byte | Repeat delay/rate
+| ScaleRec (scale record) | | |
+| xDivide | $00 | Word | Value to divide X coordinate by
+| yDivide | $02 | Word | Value to divide Y coordinate by
+| xOffset | $04 | Word | Value to add to X coordinate of result
+| yOffset | $06 | Word | Value to add to Y coordinate of result
+| xMultiply | $08 | Word | Value to multiply X coordinate by
+| yMultiply | $0A | Word | Value to multiply Y coordinate by
+:::
+
+:::{note}
+The actual assembly-language equates have a lowercase o (the letter) in front of all of the names given in this table.
+:::
+
+:::{table} Apple Desktop Bus Tool Set error codes
+| Code | Name | Description
+| --- | --- | ---
+| $0910 | cmndIncomplete | Command not completed
+| $0911 | cantSync | Can't synchronize with system
+| $0982 | adbBusy | ADB busy (command pending)
+| $0983 | devNotAtAddr | Device not present at address
+| $0984 | srqListFull | SRQ list full
+:::

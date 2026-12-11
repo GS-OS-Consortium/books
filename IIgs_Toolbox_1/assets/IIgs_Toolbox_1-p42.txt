@@ -1,0 +1,41 @@
+Item record access routines: Allow you to
+• Set or return the name of a menu item
+• Enable or disable a menu item
+• Check or uncheck a menu item; that is, display or not display a check mark to the
+  left of the item
+• Set or return the character to be displayed or not displayed to the left of the item
+• Set or return the text style for a menu item
+• Set or return the values for a menu item, such as whether it is underlined and
+  highlighted
+• Specify the ID number of a menu item
+• Determine how many times all menu items should blink when selected
+Miscellaneous Menu Manager routines: Return a pointer to the Menu Manager
+port, adjust screen resolution and redraw the current menu bar, and reinitialize the
+palettes needed for the color Apple logo.
+
+
+Miscellaneous Tool Set
+The miscellaneous tools are a collection of various routines. Their capabilities are
+summarized below.
+Battery RAM routines: Write or read data to and from the I3attery RAM and write
+and read data to and from a specified Battery RAM parameter.
+Clock routines: Set or return the current time in various ways.
+Firmware entry routine: Allow you to use some Apple II emulation-mode entry
+points.
+Get system address routine: Retrieves the address of some important system
+parameters referenced by the firmware.
+Tick counter routine: Retrieves the current value of the tick counter.
+Interrupt control routines: Enable or disable certain interrupt sources and return
+the status of the interrupts.
+Mouse and absolute clamp routines: Allow you to
+• Initialize, set, position, home, and read the values for the mouse
+• Set and get the clamp values for the mouse
+• Return the interrupt status for the mouse
+• Set and get the clamp values for an absolute device
+Packing and munging routines: Pack bytes into, and unpack bytes from, a special
+format that uses less storage space and manipulate bytes in a string of bytes.
+
+
+
+1-10        Chapter l: Introducing the Apple IIGs Toolbox
+

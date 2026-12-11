@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 119
+folio: "4-29"
+---
+
+### Initialize routine
+
+After allocating and initializing the control record as appropriate when creating a new control, the Control Manager sends the message `initCtl` to the control definition procedure. The definition procedure can then perform any type-specific initialization it requires. For example, the control definition procedure for scroll bars initializes the thumb and page RECTs and also stores *param1* and *param2* in the *ctlData* field. The initialize routine for standard buttons, check boxes, and radio buttons does nothing.
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "initCtl message"]
+- [long, ctlParam, "Low word = param1, high word = param2; passed to NewControl"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::

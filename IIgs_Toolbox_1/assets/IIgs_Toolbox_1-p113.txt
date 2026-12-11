@@ -1,0 +1,60 @@
+Size box control record
+Size boxes provide a graphic symbol to represent the idea of resizing something.
+Figure 4-19 shows a size box control record.
+
+Offset    Field
+    $0 ~ - -- -             ~
+
+                ct/Next          Long-HANDLE to next control; 0 for last control
+    2
+    3
+        1---    ----i
+    4
+    5     ct/Owner               Long- POINTER to window to which size box belongs
+    6
+    7
+      1 - - - - --          -i
+    8
+
+                c t/Rect         Four words-RECT data structure defining size box's enclosing rectangle
+
+
+   OF 1 - - - -- --i
+   10       ct/Flag              Byte-Visibility of size box (see Figure 4-20)
+      1 - - - --     --t
+   11      ct/H/1/te             Byte-Not used
+        1---    -   - --i
+   12     ct/Value               Word-Not used
+   13 1--- - - --i
+   14
+   15      ct/Proc               Long-gr owProc ($08000000)
+   16
+   17 1 - - - -- --i
+   18
+  19           c t/Action        Long-POINTER to control's custom action procedure;
+  lA
+   18 ,__  ____      _,
+                                       NIL for no custom procedure
+
+  lC
+  1D
+           ct/Data               Long-Not used
+   lE
+   lF 1 - - - - - - - t
+  20
+  21
+               ct/RefCon         Long-Reserved for application use
+   22
+   23 1---      -   - --i
+   24
+   25   c t/Color                Long-POINTER to color table; NIL for default table (see Figure 4-21)
+   26
+   27 ~----~
+
+Figure 4-19
+Size box control record
+
+
+
+                                                                                              Control records   4-23
+

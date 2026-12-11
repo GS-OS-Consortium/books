@@ -1,0 +1,18 @@
+Update region routines: Allow you to
+• Accumulate rectangles and regions into the update region of the window whose
+  Grafport is the current port
+• Remove rectangles and regions from the update region of the window whose
+  Grafport is the current port
+• Replace the visible region of the window's GraEPort with the intersection of the
+  visible region and the update region and then set the window's update region to an
+  empty region
+• Restore the normal visible region of a specified window's GrafPort that was
+  changed by BeginUpdate
+Miscellaneous Window Manager routines: Pin a point inside a rectangle and look
+for a visible window that needs updating.
+
+
+
+
+                                                      What kinds of tool sets are provided?   1-19
+

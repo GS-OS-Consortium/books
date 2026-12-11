@@ -1,0 +1,30 @@
+Scale record
+The scale record is shown in Figure 3-2.
+
+Offset     Field
+   $0
+          xDivide     Word-To divide X coordinate by
+    1
+    2     yDivide     Word-To divide Y coordinate by
+    3
+    4
+          xOffset     Word- To add to X coordinate of result
+    5
+    6
+           yOffset    Word- To add to Y coordinate of resu lt
+    7
+    8
+          xMultiply   Word-Low-order byte only; to multiply
+    9                       X coordinate of result by
+   QA
+          yMultiply   Word-Low-order byte only; to multiply
+   OB                       Y coordinate of result by
+
+Figure 3-2
+Apple Desktop Bus scale record
+
+
+
+
+3-24       Apple Desktop Bus Tool Set routines
+

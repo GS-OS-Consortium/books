@@ -1,0 +1,48 @@
+Table 4-1 (continued)
+Control Manager routines and their functions
+
+Routine              Description
+
+Control record access routines
+SetCtlTitle          Sets a specified control's title to a given string and redraws the control
+GetCtlTitle          Returns the value in a specified control's ct/Data field, which, for controls with
+                     titles, is the pointer to the control's title string
+SetCtlValue          Sets a specified control's ct/Value field to a specified value and redraws the control
+                     to reflect the new setting
+GetCtlValue          Returns a specified control's current ct/Value field
+SetCtlAction         Sets a specified control's ct/Action field to a new action
+GetCtlAction         Returns the current value of a specified control's ct/Action field
+SetCtlRefCon         Sets a specified control's ct/Re/Con field to a new value
+GetCtlRefCon         Returns the current value of a specified control's ct/Re/Con field
+SetCtlParams         Sets new parameters in the control's definition procedure, which will set the values
+                     and redraw the control if necessary
+GetCtlParams         Returns a specified control's additional parameters
+Miscellaneous routines
+DragRect             Pulls a dotted outline of a specified rectangle around the screen, following the
+                     movements of the mouse until the button is released
+GetCtlDpage          Returns the value of the Control Manager's direct page
+GrowSize             Returns the height and width of the size box control, using the Control Manager's
+                     current icon font
+SetCtlicons          Provides a handle to a specified new icon font
+
+
+
+
+Standard controls
+Certain standard types of controls are predefined for you. Your application can
+easily use controls of these standard types, and it can also define its own custom
+control types. The predefined control types are as follows:
+• Buttons cause an immediate or continuous action when clicked or pressed with
+  the mouse. They appear on the screen as rectangles with a title centered inside.
+• Check boxes retain and display a setting, either checked (on) or unchecked (off);
+  clicking with the mouse reverses the setting. On the screen, a check box appears as
+  a small square with a title to the right of the square; the box is either filled in with
+  an X (checked) or empty (unchecked). Check boxes are frequently used to control
+  or modify some future action instead of causing an immediate action of their own.
+  More than one box may be checked at any one time.
+
+
+
+
+                                                                             Standard controls          4-3
+

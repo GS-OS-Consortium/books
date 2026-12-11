@@ -1,0 +1,34 @@
+---
+title: Return from a call
+pdf_page: 59
+folio: "2-7"
+---
+
+### Return from a call
+
+When a routine finishes, the routine returns control directly back to the application. The state of all flags and registers upon return from a tool set call is summarized in Table 2-3.
+
+:::{table} Flags and registers on return from a call
+| Flag or register | Value• |
+|---|---|
+| n flag | As set by routine |
+| V flag | As set by routine |
+| m flag | Unchanged (must be 0) |
+| X flag | Unchanged (must be 0) |
+| d flag | Set to 0 |
+| i flag | Unchanged |
+| z flag | As set by routine |
+| C flag | As set by routine or error flag |
+| e flag | Unchanged (must be 0) |
+| A register | As set by routine or, if carry flag is set, A = error code |
+| X register | As set by routine |
+| Y register | As set by routine |
+| S register | Parameters have been removed from stack |
+| D register | Unchanged |
+| P register | See preceding list of flags |
+| DB register | Unchanged |
+| PB register | Unchanged |
+| PC register | Address following call |
+:::
+
+• "Unchanged" means that the value is the same as it was just before the routine call.

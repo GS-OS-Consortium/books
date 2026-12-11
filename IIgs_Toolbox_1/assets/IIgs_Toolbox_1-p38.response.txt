@@ -1,0 +1,43 @@
+---
+title: Introducing the Apple IIGS Toolbox
+pdf_page: 38
+folio: "1-6"
+---
+
+#### Dialog Manager
+
+**Dialog creation and disposal routines:** Create and close modal or modeless dialog boxes.
+
+**Item creation and removal routines:** Add and remove items from dialog boxes.
+
+**Dialog event-handling routines:** Handle events in dialog boxes, including the standard Cut, Copy, Paste, and Delete commands.
+
+**Alert routines:** Invoke alerts, including those containing predefined icons.
+
+**Item manipulation routines:** Allow you to
+- Change or return text for items in dialog boxes
+- Set or return the item type, display rectangle, or current value of an item
+- Return the ID of the first item, or the next item after a specified item
+- Set or return the default button item
+- Return or reset the alert stage of an alert
+- Hide, show, or find a dialog item
+- Call the standard dialog filter
+- Enable or disable a dialog item
+- Redraw a part of a dialog in a specified update region
+
+**Miscellaneous dialog routines:** Establish the sound procedure for alerts and specify the font for the dialog and alert window.
+
+#### Event Manager
+
+**Event accessing routines:** Check events to see if they are of interest to the application and returns them if appropriate.
+
+**Mouse status routines:** Provide the ability to read the location of the mouse and the status of the mouse buttons.
+
+**Event queue routines:** Allow you to place or remove events into the event queue.
+
+**Miscellaneous Event Manager routines:** Allow you to
+- Check the number of ticks (sixtieths of a second) since the system was last started
+- Return the suggested maximum difference between ticks that determines a double mouse-click
+- Return the number of ticks between blinks of the caret marking the insertion point
+- Specify the system event mask
+- Allow use of an alternative pointing device, such as a graphics tablet, in place of or in conjunction with the mouse

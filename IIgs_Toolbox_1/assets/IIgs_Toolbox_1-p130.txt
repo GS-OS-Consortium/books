@@ -1,0 +1,50 @@
+Record size routine
+The Control Manager calls the control definition procedure with the message
+recCtl from the NewControl routine before it allocates memory for the control
+record. NewControl then allocates the number of bytes returned in retValue for the
+control's record.
+
+
+Important
+The theContro /Hand/e parameter as passed to the definition procedure Is not
+va lid In th is case. Because the control's record has not been allocated, no
+access to the record should be performed during the record size call. After the
+record has been a llocated and Initialized by the Control Manager, the d efinitio n
+procedure will be called again w ith the message initCtl. See the section
+· 1nltla ll ze Routine· In this chapter.
+
+
+
+Stack before call
+      prevtous contents
+
+ --      longspace        --·    Long-Space for result
+
+         ct/Message              Word-recCtl message
+
+ --      ctlParam         --·    Long-Undefined
+
+ --theControlHandle --·          Long-HANDLE to control
+
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+
+          retValue               Long-Number of bytes needed for control record
+
+                                f-SP
+
+If your control needs only the standard control record, for example, button, check
+box, and radio button control records, return the size of the standard record
+(decimal 40). If your control needs additional data fields, for example, for a scroll
+bar record, return the size of the standard record, plus the additional size. You
+should never return a number less than the number of bytes in a standard record.
+
+
+
+
+4-40        Chapter 4: Control Manager
+

@@ -1,0 +1,44 @@
+The ADB Change Address When Activated handler
+The simplest method for assigning a unique address to each device is to ask a player
+to hold down the activator button (mouse button or Apple key). You can then use the
+ADB Change Address When Activated handler. This command changes the address
+of any device that is currently activated.
+After you verify that a device has changed addresses, tell the player to release the
+button. Repeat the request for each player, giving each device a new and different
+address, until all of the players' devices have been assigned unique addresses.
+If this technique doesn't suit your taste (you may not wish to ask each player to hold
+down the button), there is a more complicated, but more automated, way to assign
+unique addresses, detailed in the next section.
+
+
+The Collision Detect handler
+You can use the Collision Detect handler to move each ADB device to a unique
+address. You request the ID at a specific address (TALK-REG .3), which forces a
+collision between the devices at this address, and then issue the Change Address
+command using the Collision Detect Handler. Any device that did not detect a
+collision will change its address.
+It's possible that two (or more) devices may not detect a collision and both will move
+to the new address. To alleviate this problem, you should move the devices between
+the new addresses many times, thus increasing the odds that the devices will collide
+and only a single device will be moved.
+For example, if an application needs to distinguish four keyboards from each other,
+it can
+1 . Use the Sendinfo routine to send the ADB command TALK and an appropriate
+    register and address (TALK register 3, address 2).
+2 . Issue the Change Address command to address 8, with the Collision Detect handler
+    (=$FE). Any device that didn't detect a collision (at least one) will change to the
+    new address.
+3 . Repeat step 2, changing address 8 to 9.
+4. Move any device that stays at address 8 (it lost the collision) back to address 2.
+S. Continue swapping the device between addresses 8 and 9 another 30 times, always
+   moving any losers back to address 2. Swapping 32 times yields very good statistical
+   odds that only one device will have its address changed to 8 from the original
+   keyboard address.
+6 . Repeat the command for each keyboard, using two open addresses (such as 9 and
+   10, then 10 and 11, and so on).
+
+
+
+
+3-4        Chapter 3: Apple Desktop Bus Tool Set
+

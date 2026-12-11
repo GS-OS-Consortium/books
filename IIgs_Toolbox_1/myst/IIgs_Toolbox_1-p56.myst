@@ -1,0 +1,33 @@
+---
+pdf_page: 56
+folio: "2-4"
+---
+
+After you have loaded the tools, you must then start up each tool set. Because each tool set depends upon the presence of other tool sets, certain tool sets must be started up for others to work. In addition, these tool sets must be started up in a prescribed order. This order is shown in Table 2-2, with tool sets lower on the list depending upon the presence of all the tool sets higher on the list. Thus, the Menu Manager depends upon the presence of all of the tool sets up to the Control Manager; those tool sets must all be started up before the Menu Manager.
+
+When you shut down the tools before you quit your application, you must shut them down in the reverse order from which they were started up; that is, the last one started up must be shut down first, the next-to-the-last one started up must be shut down next, and so on.
+
+:::{table} Tool set startup order
+| Tool set number | | Tool set name
+| --- | --- | ---
+| $01 | #01 | Tool Locator
+| $02 | #02 | Memory Manager
+| $03 | #03 | Miscellaneous Tool Set
+| $04 | #04 | QuickDraw II
+| $06 | #06 | Event Manager
+| $0E | #14 | Window Manager
+| $10 | #16 | Control Manager
+| $0F | #15 | Menu Manager
+| $14 | #20 | LineEdit Tool Set
+| $15 | #21 | Dialog Manager
+| $05 | #05 | Desk Manager
+| $17 | #23 | Standard File Operations Tool Set
+| $16 | #22 | Scrap Manager
+| $1C | #28 | List Manager
+| $13 | #19 | Print Manager
+| $1B | #27 | Font Manager
+:::
+
+In addition, if you are using QuickDraw II Auxiliary, it must be started up after QuickDraw II. You may assume that any other tool sets do not need to be started up in any particular order; that is, they may be started up or shut down at any time.
+
+Tool sets require the presence of certain minimum versions of other tool sets. Those versions are given in the section "Using the XXX Tool Set" in each chapter. The versions are also summarized, along with the tool set startup order, in Appendix C, "Tool Set Dependencies and Startup Order," in Volume 2.

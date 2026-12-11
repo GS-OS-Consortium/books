@@ -1,0 +1,58 @@
+    Figure 4-7 shows a simple button control record.
+
+    Offset    Field
+       $0
+         l
+              cf/Next      Long-HANDLE to next control; 0 for last control
+        2
+        3
+        4
+        5    c t/Owner     Long-POINTER to window to which control belongs
+        6
+        7
+        8
+              cHRect
+
+                          i Four words-RECT data structure defining button's enclosing rectangle
+
+       OF
+       10     ct/Flag      Byte-Style of button (see Figure 4-8)
+       11     cf/H/1/te    Byte-Current style of highlighting
+       12    cf/Value      Word-Not used; set to 0
+       13
+       14
+       15     ct/Proc      Long- s impleProc ($00000000)
+       16
+       17
+       18
+       19    ct/Action     Long-POINTER to button's custom action procedure;
+       lA                         NIL for no custom procedure
+        lB
+
+
+I      lC
+       lD
+        lE
+              ct/Data      Long-POINTER to button title string
+
+        lF
+
+I      20
+       21
+       22
+             cf/RefCon     Long-Reserved for application use
+
+       23
+       24
+       25     ct/Color     Long-POINTER to control's color table, NIL for default table (see Figure 4-9)
+       26
+       27
+
+    Figure 4-7
+    Simple button control record
+
+
+
+
+                                                                                            Control records   4-15
+

@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 87
+folio: "3-27"
+---
+
+::::{routine} $0E09 SyncADBReceive
+Receives data from an ADB device. This routine is very similar to the AsyncADBReceive routine. However, SyncADBReceive needs the inputWord parameter, which specifies the ADB command Talk and the address and register. Thus, compute the command to be sent by using the form
+$C0+xyabcd
+where $C0 is the Talk command, $xy is the register, and abcd is the address. When you have that result, swap its high and low nibbles and use that swapped form as the inputWord.
+
+:::{important}
+The completion vector is called with 8-bit m and x flags and must return via an RTL instruction with the carry flag clear.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, inputWord, "ADB device command with high and low nibbles swapped"]
+- [long, [compPtr, compPtr], "POINTER to completion routine"]
+- [word, adbCommand, "ADB command to be issued, equal to $0048"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0910 | cmndIncomplete | Command not completed
+$0982 | adbBusy | ADB busy (command pending)
+:::
+
+:::{c}
+extern pascal void SyncADBReceive (inputWord,compPtr,adbCommand)
+
+Word        inputWord;
+
+Pointer     compPtr;
+
+Word        adbCommand;
+:::
+::::

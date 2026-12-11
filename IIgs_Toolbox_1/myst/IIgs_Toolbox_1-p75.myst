@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 75
+folio: "3-15"
+---
+
+::::{routine} $1609 ClearSRQTable
+Clears the SRQ list of all entries.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ClearSRQTable()
+:::
+::::
+
+::::{routine} $1309 GetAbsScale
+Reads absolute device scaling values, as set by the {call}`SetAbsScale` routine. See the section "{call}`SetAbsScale`" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, dataInPtr, "POINTER to ScaleRec; see \"SetAbsScale\" in this chapter"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetAbsScale (dataInPtr)
+
+ScaleRecPtr       dataInPtr;
+:::
+::::

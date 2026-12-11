@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 79
+folio: "3-19"
+---
+
+::::{routine} $0909 SendInfo
+Sends data to the microcontroller or an ADB device. The command and data to be sent are shown in Table 3-4.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dataLength, "Number of bytes of data to be sent (see Table 3-4)"]
+- [long, dataPtr, "POINTER to data; NIL if no data (see Table 3-4)"]
+- [word, adbCommand, "ADB command to be issued"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0910 `cmndIncomplete` Command not completed
+:::
+
+:::{c}
+`extern pascal void SendInfo (dataLength, dataPtr, adbCommand)`
+
+`Word`          `dataLength`;
+
+`Pointer`          `dataPtr`;
+
+`Word`          `adbCommand`;
+
+                                                                                            (continued)
+:::
+::::

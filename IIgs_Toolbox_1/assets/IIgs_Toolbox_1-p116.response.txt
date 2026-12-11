@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 116
+folio: "4-26"
+---
+
+### Draw routine
+
+The message `drawCtl` asks the control definition procedure to draw all or part of the control within its enclosing rectangle. The low-order word of `ctlParam` is a part code specifying the part of the control to draw or 0 for the entire control. If the control is invisible, there's nothing to do; if it's visible, the definition procedure should draw the control (or the requested part), taking into account the current highlighting and value.
+
+If `ctlParam` is the part code of the control's indicator, the draw routine can assume that the indicator hasn't moved; it might be called, for example, to highlight the indicator.
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, ctlMessage, "drawCtl message"]
+- [long, ctlParam, "(Low word only) If part code, draw part; if 0, draw control"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::

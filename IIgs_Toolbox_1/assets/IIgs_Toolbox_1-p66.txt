@@ -1,0 +1,58 @@
+The following examples assume that you are using the APW equate and macro files .
+The first example enables SRQ on a device at address 7.
+ENSRQ EQU   *
+        PEA        $0000                     Count of O bytes (lengthB yte )
+
+        PEA        $0000                     Dummy address (not used since length Byte is 0 )
+
+        PEA        $0000
+
+        PEA        enableSRQ+7               Enable SRQ of address 7
+
+          Sendinfo
+
+        BCS        ERROR
+The next example shows how to make a tool call to change the handler of an ADB
+device at address 7. It uses the ADB Tool Set routine Sendlnfo to transmit 2 bytes to
+register 3 at address 7.
+         LDA       #$020 7                   Change device at address 7 to handler 2
+
+         STA       DATABUF                   into data buffer
+
+         PEA       $0002                     Count of 2 bytes to be sent on ADB (lengt h Byte )
+
+         Pushlong #DATABUF                   Data-buffer address
+
+         PEA       transmit2ADBBytes+$37     Transmit 2 data bytes to register 3 , ADB a ddress 7
+
+          Sendinfo
+
+         BCS       ERROR
+
+The next example sends data to an ADB device.
+DATASND EQU         *
+         PEA       $0005                     5 data bytes    (4 data & 1 ADB command )
+
+         Pushlong #DATA                      Data-buffer address with AxBy
+
+         PEA       transmitADBBytes+$4       Command to microcontroller (transmit 4 data bytes )
+
+          Sendinfo
+
+         BCS       ERROR
+
+
+
+DATA          DS        $8A,l , 2,3 , 4      First byte= ADB device command ,
+
+*                                            device at address 8 , Listen , register 2
+
+*                                            Other bytes are data
+
+•!• Note: The first byte sent is transmitte4 directly as the ADB device command.
+
+
+
+
+3-6         Chapter 3: Apple Desktop Bus Tool Set
+

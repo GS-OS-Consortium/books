@@ -1,0 +1,47 @@
+Sendlnfo parameters
+Table 3-4 summarizes the values for the Sendlnfo parameters. For more information
+about the ADB, see the Apple JIGS Firmware Reference.
+
+Important
+All of the commands In Table 3-4 that require more than a 1-byte transfer, except
+the Synch command, will automatically timeout In 10 milliseconds If there Is no
+response. The Synch command will timeout In 20 milliseconds.
+
+Table 3-4
+Apple Desktop Bus Send lnfo parameters
+
+Com-
+mand    dafaLengfh      Name                Action
+
+01      0               abort               Abort; no operation
+02      0               resetKbd            Reset keyboard microcontroller
+03      0               flushKbd            Flush keyboard
+04      1               setModes            Set modes; data is a byte specifying the mode
+05      1               clearModes          Clear modes; data is a byte specifying the mode
+06      3               setConfig           Set configuration; data is a data structure as follows:
+                                            Byte        ADB addresss, keyboard, and mouse
+                                            Byte        Layout/ language
+                                            Byte        Repeat delay/ rate
+07      4               synch               Synch; data is a data structure as follows:
+                                            Byte        Mode
+                                            Byte        ADB addresss, keyboard, and mouse
+                                            Byte        Layout/language
+                                            Byte        Repeat delay/ rate
+08      2               writeMic roMem      Write microcontroller memory; data is a data structure as
+                                            follows:
+                                            Byte       Direct-page memory address
+                                            Byte       Data
+10      0               resetSys            Reset system; pull the reset line low for 4 milliseconds
+11      1               keyCode             Send ADB key code; data is a byte specifying the key code
+                                            (for key codes, see Table 3-5). This command can be
+                                            used to emulate an ADB keyboard by accepting key codes
+                                            from a device and then sending them to the
+                                            microcontroller to be processed as keystrokes . The
+                                            command doesn't support buffering, nor will it process
+                                            Reset Up or Reset Down codes; those codes must be
+                                            handled before this command is used.
+
+
+
+3-20        Apple Desktop Bus Tool Set routines
+

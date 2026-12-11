@@ -1,0 +1,33 @@
+---
+title: SRQ list completion routine
+pdf_page: 69
+folio: "3-9"
+---
+
+### SRQ list completion routine
+
+The **SRQ list completion routine** is very similar to the {call}`AsyncADBReceive` routine. The only major difference is that an extra return address is on the stack when the routine is called. (These 3 extra bytes are left by the SRQ list handler.) Thus, the SRQ completion routine finds the data buffer address 3 bytes into the stack instead of on top of the stack.
+
+```prolog
+SRQCPLT          EQU   *            ; Completion vector from SRQ list
+
+                 PHD                ; Save direct page
+
+                 TSC                ; Move direct page onto stack
+
+                 TCD                ; and perform indirect indexed long to
+
+                 LDA   [9]          ; get data length (NOT 0)
+
+                 TAY                ; Set index
+
+                 INY                ; Index + 1 to get (length + 1) bytes
+
+                 LDA   [9],Y        ; Get last data byte
+
+                 DEY                ; More data, etc.
+
+ENDABS           PLD                ; Restore stack and return
+
+                 RTL
+```

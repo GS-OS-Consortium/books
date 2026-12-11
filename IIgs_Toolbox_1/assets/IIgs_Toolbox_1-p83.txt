@@ -1,0 +1,39 @@
+$1209              SetAbsScale
+                   Sets up scaling for absolute devices. This routine will eventually allow a generic
+                   scaling desk accessory to support almost any size or brand graphics tablet.
+
+
+                   Important
+                   At the time of publication, this routine was not implemented . The routine is
+                   reserved for future use.
+
+                   The SetAbsScale routine will not perform scaling, but will leave the scaling to the
+                   absolute device.
+
+Parameters
+
+Stack before call
+    previous contents
+         dataOutPtr            Long-POINTER to scale record (see Figure 3-2)
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             No ne
+
+C                  extern pascal void SetAbsScale(dataOutPtr)
+
+                   ScaleRecPtr        dataOutPtr;
+
+                                                                                               (continued)
+
+
+
+
+                                                        Apple Desktop Bus Tool Set routines              3-23
+

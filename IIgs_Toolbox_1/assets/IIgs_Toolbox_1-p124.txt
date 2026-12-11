@@ -1,0 +1,41 @@
+If the definition procedure returns 0, the default parameters shown in Figure 4-23 are
+used.
+
+Offset     Field
+         ~----~
+   $0
+    1
+    2
+    3
+        boundRect     Four words-RECT data structure specifying pageRegion
+    4
+    5
+    6
+    7
+      1--------<
+    8
+    9
+   OA
+   OB     stopRect    Four words-RECT data structure specifying pageRegion plus 16 pixels a ll around
+   oc
+   OD
+   0E
+   0F
+      1--------<
+   10
+        axlsParam     Word-2 if bit 4 of ct/Flag is c lear, 1 if bit 4 is set
+   11
+      1--------<
+   12
+   13
+         dragPatt     Long-Pattern generated from pageRgnColor in control's color table
+   14
+   15    ~----~
+Figure 4-23
+Default limit-block values
+
+
+
+
+4-34      Chapter 4: Control Manager
+

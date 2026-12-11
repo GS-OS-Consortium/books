@@ -1,0 +1,44 @@
+The Tool Locator is automatically initialized when ProDOS 16 is booted; thereafter,
+the Tool Locator does its work behind the scenes. To use the Apple IIGS Toolbox in
+the simplest fashion, you'll need to load and start the appropriate tool sets; after that
+you don't need t_o know anything but the name of the routine and how to call it from
+the appropriate programming language. (Calling information is in Chapter 2,
+"Using the Apple IIGS Tool Sets.")
+The tool sets thus provide their capabilities at a minimum cost; their bookkeeping
+functions are almost automatic, the interface to them is simple, and the applications
+you write will not be rendered obsolete by any future changes in the hardware.
+The Tool Locator is also flexible enough to allow you to extend the scope of the tool
+sets by writing your own, and it is powerful enough to keep track of both the Apple
+tools and your tools. You can write and install your own tool sets if you wish and still
+have the Apple tool sets available when you need them.
+
+
+
+
+Are there any limitations?
+There is at least one important point to consider when you are planning to call an
+Apple IIGS tool from your application: The tools are designed to run in full native
+mode rather than in Apple II emulation mode. In full native mode, the e, m, and x
+registers are all set to 0, which provides a 16-bit accumulator and 16-bit index
+registers. Almost all of the tools require this mode and simply will not work if the
+machine is in any other state. The limited exceptions to this rule are documented
+under the individual calls described in later chapters of this manual.
+
+
+
+
+What kinds of tool sets are provided?
+In this section, we simply list the categories of tool sets and the groups of routines
+within each tool set. The listing does not contain definitions of the individual
+routines for each tool set; for that summary, look at the first few pages of the chapter
+describing the appropriate tool set. To find an individual routine, look it up by its
+name in the index or look under the appropriate tool set.
+A summary such as this can seem like teasing; in fact, that's part of its purpose. At
+this point, we wish to introduce you to the entire range of the Apple IIGS Toolbox
+routines and encourage you to use as many of the tool sets as possible.
+
+
+
+
+1-2        Chapter l : Introducing the Apple IIGs Toolbox
+

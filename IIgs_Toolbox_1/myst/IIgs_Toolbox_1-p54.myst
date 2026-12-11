@@ -1,0 +1,34 @@
+---
+title: Chapter 2: Using the Apple IIGS Tool Sets
+pdf_page: 54
+folio: "2-2"
+---
+
+The next step is to start up QuickDraw II, which is the tool set responsible for manipulating graphics on the {iigs}`Apple IIGS`. Many of the other tool sets call QuickDraw II to draw their graphics, particularly the tool sets controlling the desktop interface. Therefore, QuickDraw II must be started up before those other tools.
+
+:::{important}
+QuickDraw II and several other tool sets require some direct-page space. Because the Memory Manager has already been started up, you can obtain the direct-page space from it. You then provide the appropriate address in the startup call for the appropriate tool set (and can thus find the total direct-page space needed for the tool sets you're using by totaling the pages needed in the startup calls), such as in the {call}`QDStartup` routine that follows.
+
+The starting address for a page of direct-page space must be page aligned (that is, must be a multiple of $100). If you need more information about assigning direct-page space, see the *Programmer's Introduction to the {iigs}`Apple IIGS`*.
+:::
+
+To start QuickDraw II, you call the {call}`QDStartup` routine and provide the following:
+
+* The starting location for QuickDraw II's direct-page space (QuickDraw II needs three consecutive pages)
+* The Master Scan Line Control Byte (Master SCB), which controls the basic properties of the lines that will appear on the screen, such as the resolution and color tables
+* The maximum width, in bytes, of the largest pixel image that will be drawn (0 equals the entire screen)
+* The user ID of the program requesting the space (the user ID was provided by the Memory Manager)
+
+Now start up the Event Manager, which provides the basic support for event-driven applications by monitoring the following:
+
+* The user's actions, such as those involving the mouse and keyboard
+* The actions taken by other managers, such as the Window and Control Managers
+
+To start the Event Manager, call the {call}`EMStartup` routine and provide the following:
+
+* The starting location for the Event Manager's direct page (the Event Manager needs one page of direct-page space)
+* The maximum number of events that the event queue can hold
+* The borders for the mouse or cursor, called **clamp values**
+* The user ID of the application (the user ID was provided by the Memory Manager)
+
+The basic structure of the tools is now in place; in fact, the information up to this point is so generic that you may wish to place it in a single module. You can then either use that module for all of your applications or copy and modify it slightly when necessary.

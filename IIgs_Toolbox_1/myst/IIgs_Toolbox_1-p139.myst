@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 139
+folio: "4-49"
+---
+
+:::{c}
+extern pascal Longword DragRect(actionProcPtr, dragPatternPtr,
+startX, startY, dragRectPtr, limitRectPtr, slopRectPtr, dragFlag)
+
+VoidProcPtr	actionProcPtr;
+
+Pattern	dragPatternPtr;
+
+Integer	startX;
+
+Integer	startY;
+
+Rect *dragRectPtr;
+
+Rect *limitRectPtr;
+
+Rect *slopRectPtr;
+
+Word	dragFlag;
+:::
+
+You can also use the following alternate form of the call:
+
+:::{c}
+extern pascal Longword DragRect(actionProcPtr, dragPatternPtr,
+start, dragRectPtr, limitRectPtr, slopRectPtr, dragFlag)
+
+VoidProcPtr	actionProcPtr;
+
+Pattern	dragPatternPtr;
+
+Point	start;
+
+Rect *dragRectPtr;
+
+Rect *limitRectPtr;
+
+Rect *slopRectPtr;
+
+Word	dragFlag;
+:::
+
+(continued)

@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 124
+folio: "4-34"
+---
+
+If the definition procedure returns 0, the default parameters shown in Figure 4-23 are used.
+
+:::{record} Default limit-block values
+:label: fig-4-23
+- ["$0", four words, boundRect, "RECT data structure specifying pageRegion"]
+- ["8", four words, slopRect, "RECT data structure specifying pageRegion plus 16 pixels all around"]
+- ["10", word, axisParam, "-2 if bit 4 of ctlFlag is clear, 1 if bit 4 is set"]
+- ["12", long, dragPatt, "Pattern generated from pageRgnColor in control's color table"]
+:::

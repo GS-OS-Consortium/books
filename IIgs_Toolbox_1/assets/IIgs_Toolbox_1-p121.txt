@@ -1,0 +1,46 @@
+    Position routine
+    When dragging a control's indicator, TrackControl calls the control definition
+    procedure with the message posCtl to reposition the indicator and update the
+    control's setting accordingly. The value of ctlParam is a point giving the vertical and
+    horizontal offset, in pixels, by which the indicator is to be moved relative to its
+    current position. (For example, this is often the offset between the points where the
+    user pressed and released the mouse button while dragging the indicator.) The
+    vertical offset is given in the low-order word of ctlParam and the horizontal offset in
+    the high-order word. The definition procedure should calculate the control's new
+    setting based on the given offset, update the ct/Value field in the control record, and
+    redraw the control within its window to reflect the new setting.
+    •:• Note: The Control Manager routines SetCtlValue and SetCtlParams do not call
+       the control definition procedure with this message; instead, they pass the
+       newValue and setParams messages respectively. See the sections "New Value
+       Routine" and "Set Parameters Routine" in this chapter.
+
+    Stack before call
+          prevtous contents
+
+     --      longspace        --·    Long-Space for result
+
+             ct/Message              Word-posCtl message
+
+     --       ctlParam        --·    Long-High word is horizontal offset, low word is vertical offset
+
+
+     --theControlHandle --·          Long-HANDLE to control
+I                                   f-SP
+
+
+I   Stack after call
+          prevtous contents
+I             retValue               Long-0 = default reposition, nonzero = application did reposition
+
+
+I                                   f-SP
+
+    •!• Note: If you're using the default reposition, your control record must look like a
+
+I       scroll bar control record. The Control Manager repositions the indicator as if it
+        was a thumb on a scroll bar.
+
+
+I
+I                                                                      Defining your own controls        4-31
+

@@ -1,0 +1,35 @@
+$0109           ADBBootlnit
+                Initializes the ADB Tool Set; called only by the Tool Locator.
+
+
+                Warning
+                An application must never make this call.
+
+
+ Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+ Errors          None
+
+ C               Call must not be made by an application.
+
+
+
+
+ $0209           ADBStartUp
+                 Starts up the ADB Tool Set for use by an application.
+                 •:• Note: At the time of publication, the ADBStartUp call was not an absolute
+                   requirement, because the Tool Locator automatically started up the ADB Tool Set
+                   at boot time. However, you should make the call anyway, to guarantee that your
+                   application remains compatible with all future versions of the system.
+
+ Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+ Errors         None
+
+ C               extern pa s cal void ADBStartUp ()
+
+
+
+
+3-1 D     Apple Desktop Bus Tool Set housekeeping routines
+

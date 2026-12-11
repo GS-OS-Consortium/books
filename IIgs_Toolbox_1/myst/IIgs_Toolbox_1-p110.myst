@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 110
+folio: "4-20"
+---
+
+The *ctlFlag* field is defined as shown in Figure 4-14.
+
+:::{figure} figures/figure-4-14.png
+:label: fig-4-14
+Radio button control flag
+:::
+
+The pointer in *ctlColor* points to the radio button color table, which is defined as shown in Figure 4-15.
+
+:::{record} Radio button color table
+:label: fig-4-15
+- ["$0", word, radReserved, "Reserved for future use; must be 0"]
+- ["2", word, radNor, "Color of radio button when not highlighted<br>Bits 15–8 = 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bits 7–4 = Background color (only bits 5–4 used in 640 mode)<br>Bits 3–0 = Foreground color (only bits 1–0 used in 640 mode)"]
+- ["4", word, radSel, "Color of radio button when highlighted (selected)<br>Bits 15–8 = 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bits 7–4 = Background color (only bits 5–4 used in 640 mode)<br>Bits 3–0 = Foreground color (only bits 1–0 used in 640 mode)"]
+- ["6", word, radTitle, "Color of title text<br>Bits 15–8 = 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bits 7–4 = Background color (only bits 5–4 used in 640 mode)<br>Bits 3–0 = Foreground color (only bits 1–0 used in 640 mode)"]
+:::
+
+## Scroll bar control record
+
+Scroll bars are predefined dials. Arrows in the scroll bars scroll data one line at a time, paging regions scroll data a "page" at a time, and the thumb can be dragged to represent any position within the data area.

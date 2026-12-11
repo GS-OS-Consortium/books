@@ -1,0 +1,40 @@
+Window Manager
+Initialization and termination routines: Allow you to
+• Control the addition of regions to and the subtraction of regions from the desktop
+   and control the current desktop pattern
+• Create a window
+• Remove a window
+• Close the Window Manager's GrafPort and open a new GrafPort in the other Super
+  Hi-Res resolution
+Window record and global access routines: Allow you to
+• Return a pointer to the Window Manager port
+• Set the icon font for the Window Manager
+• Set or get a value that is inside the window record and is reserved for the
+  application's use
+• Set or get the title of a window
+• Set or get the color of a window's frame
+• Return a pointer to the the active window
+• Return a pointer to the next window in the window list after a specified window
+• Determine whether a specified window is a system or an application window
+• Set or get the bit flag that describes a specified window's frame type
+• Return a handle to a specified window's structure, content, or update region
+• Set or get a pointer to the routine that is called to draw, hit test, and otherwise
+  define a window's frame and behavior
+• Return the handle to the first control in the window's control list
+• Set or get the rectangle to be used as the zoomed or unzoomed size for the contents
+  of a specified window
+• Determine whether a specified window is a system window
+• Mark a specified window as a system window
+• Set or get the origin of the window's port
+• Specify the mask used to put the horizontal origin on a grid
+• Make a specified window the current port and set its origin
+• Set or get the height and width of the data area of a window
+• Set or get the maximum values to which a window's content region can grow
+• Set or get the number of pixels by which TaskMaster will scroll the content region
+  when the user selects the arrows on window frame scroll bars
+• Set or get the number of pixels by which TaskMaster will scroll the content region
+  when the user selects the page regions on window frame scroll bars
+• Set or get the pointer to the routine that draws the content region of a window
+
+                                                        What kinds of tool sets are provided?   1-17
+

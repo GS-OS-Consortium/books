@@ -1,0 +1,24 @@
+---
+pdf_page: 104
+folio: "4-14"
+---
+
+**ctlData:** Reserved for use by the control definition procedure, typically to hold additional information for a particular control type. For example, the standard definition procedure for scroll bars uses the low-order word as the view size and the high-order word as the data size. The standard definition procedures for simple buttons, check boxes, and radio buttons store the address of the control's title.
+
+**ctlRefCon:** This field is reserved for application use.
+
+**ctlColor:** Pointer to the control's color table, which is used by the control's definition procedure to draw the control. NIL causes a default to a standard color table defined by the control's definition procedure.
+
+More fields can be added to the end of the control record to further define the control. See the section "Scroll Bar Control Record" in this chapter for an example and the section "Defining Your Own Controls" in this chapter for more information.
+
+Control record fields used by standard controls are shown in the next sections.
+
+### Simple button control records
+
+A button causes an immediate or continuous action when the user clicks it with the mouse. A simple button can be round-cornered or square-cornered and can have a single or a bold outline. You should use the bold outline on buttons that the user can use to select default values by pressing the Return key. By convention, a default selection should never cause the destruction of something (you shouldn't, for example, use a default *Delete File*). Use a single outline for all other simple buttons.
+
+A square-cornered button can have a drop shadow.
+
+:::{note} Note
+Simple buttons with thick outlines and drop shadows are the only standard controls that are drawn outside of their control rectangle.
+:::

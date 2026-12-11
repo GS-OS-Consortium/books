@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 103
+folio: "4-13"
+---
+
+**ctlNext:** A handle to the next control associated with this control's window. All the controls belonging to a given window are kept in a linked list, beginning in the *wControl* field of the window record and chained together through the *ctlNext* fields of the individual control records. The end of the list is marked by a zero value; as new controls are created, they're added to the beginning of the list.
+
+**ctlOwner:** A pointer to the window port to which the control belongs.
+
+**ctlRect:** The rectangle that defines the control's position and size in the local coordinates of the control's window. For simple buttons, radio buttons, and check buttons, if you leave the bottom and right coordinates of the rectangle as 0, the Control Manager will calculate the values for you.
+
+**ctlFlag:** A bit flag that further describes the control. The appropriate values are shown for each control in the sections that follow.
+
+**ctlHilite:** Specifies whether and how the control is to be highlighted and indicates whether the control is active or inactive. The values for *ctlHilite* are as follows:
+
+:::{grid}
+0 | Control active; no highlighted parts
+1–254 | Part code of a highlighted part of the control
+255 | Control inactive
+:::
+
+Only one part on a control can be highlighted at any one time, and no part can be highlighted on an inactive control. See the section "HiliteControl" in this chapter for more information.
+
+**ctlValue:** The control's current setting. For check boxes and radio buttons, 0 means the control is off, and a nonzero value means it's on. For scroll bars, the value is between 0 and the data size minus the view size. The field is also available for custom controls to use as necessary.
+
+**ctlProc:** For standard controls, the high-order byte determines the type of standard control, and bits 23–0 are zero. Values for standard controls are as follows:
+
+:::{grid}
+simpleProc | $00000000 | Simple button
+checkProc | $02000000 | Check box
+radioProc | $04000000 | Radio button
+scrollProc | $06000000 | Scroll bar
+growProc | $08000000 | Size box
+:::
+
+For nonstandard controls, *ctlProc* is a pointer to the control definition procedure for this type of control.
+
+**ctlAction:** Pointer to the control's custom action procedure, if any. The procedure {call}`TrackControl` may call the custom action procedure to respond to the user's dragging the mouse inside the control. See the section "TrackControl" in this chapter for more information.

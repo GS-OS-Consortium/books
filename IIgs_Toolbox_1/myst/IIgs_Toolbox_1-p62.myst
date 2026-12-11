@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 62
+folio: "3-2"
+---
+
+:::{table} Apple Desktop Bus Tool Set routines and their functions
+| Routine | Description |
+|---|---|
+| **Housekeeping routines** | |
+| {call}`ADBBootInit` | Initializes the ADB Tool Set; called only by the Tool Locator—must not be called by an application |
+| {call}`ADBStartUp` | Starts up the ADB Tool Set |
+| {call}`ADBShutDown` | Shuts down the ADB Tool Set |
+| {call}`ADBVersion` | Returns the version number of the ADB Tool Set |
+| {call}`ADBReset` | Resets the ADB Tool Set; called only when the system is reset—must not be called by an application |
+| {call}`ADBStatus` | Indicates whether the ADB Tool Set is active |
+| **ADB routines** | |
+| {call}`SendInfo` | Sends data to the keyboard microcontroller or to an ADB device |
+| {call}`ReadKeyMicroData` | Receives data from the keyboard microcontroller |
+| {call}`ReadKeyMicroMemory` | Reads a data byte from the keyboard microcontroller memory |
+| {call}`AsyncADBReceive` | Receives data from an ADB device |
+| {call}`SyncADBReceive` | Receives data from an ADB device |
+| {call}`AbsOn` | Enables automatic polling of an absolute device (reserved for future use) |
+| {call}`AbsOff` | Disables automatic polling of an absolute device (reserved for future use) |
+| {call}`ReadAbs` | Determines whether automatic polling of an absolute device is on or off |
+| {call}`SetAbsScale` | Sets up scaling for absolute devices (reserved for future use) |
+| {call}`GetAbsScale` | Reads absolute device scaling values (reserved for future use) |
+| {call}`SRQPoll` | Adds a device to the SRQ list |
+| {call}`SRQRemove` | Removes a device previously installed by the SRQPoll routine from the SRQ list |
+| {call}`ClearSRQTable` | Clears the SRQ list of all entries |
+:::
+
+## About the Apple Desktop Bus commands
+
+As you work with the ADB Tool Set, it's important for you to understand that the ADB commands are not the same as the ADB Tool Set routines. The ADB commands are at a lower-level than the tool set routines; that is, the tool set routines often include an ADB command as an input parameter to the routine. The ADB Tool Set then interprets and issues the ADB command. In a similar fashion to other tool sets, then, the ADB tool set provides a higher-level interface to a lower-level function.
