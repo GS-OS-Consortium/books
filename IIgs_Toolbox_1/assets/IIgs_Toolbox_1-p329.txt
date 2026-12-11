@@ -1,0 +1,29 @@
+$0D06              Button
+                   Returns the current state of the specified mouse button.
+                   •!• Note: On a one-button mouse, the button number is 0.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for the result
+       buttonNum               Word-Number of button (0 or 1) to check
+                            ~SP
+
+
+Stack after call
+    prevtous contents
+       buttonDown              Word-BOOLEAN; TRUE if button is down, or FALSE if it isn't
+                            ~SP
+
+Errors             $0605      emBadBttnNoErr         Button number specified is not O or 1
+
+C                   extern pascal Boolean Button(buttonNum)
+
+                    Word     buttonNum;
+
+
+
+
+                                                                     Event Manager routines   7-31
+

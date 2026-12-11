@@ -1,0 +1,56 @@
+Item template
+Like the NewDitem routine, GetNewDitem adds a new item to a specified dialog's item
+list. However, instead of getting its parameters from the stack, GetNewDitem
+retrieves its parameters from a template whose definition is shown in Figure 6-11.
+Most of the item template fields are the same as those you would pass to NewDitem,
+except as follows:
+   • The ttemRect field contains the actual RECT definition of the display rectangle,
+     not a pointer to it.
+   • The dialog that will contain the item is not specified in the template. This allows
+     you to use dialog-independent items (such as OK and Cancel buttons) and
+     repeat them during several dialogs.
+
+See the section "Item Templates" in this chapter for a description of the parameters.
+
+
+Offset        Field
+           ~-----,
+   $0                     Word-Item ID identifying item
+              ltem/D
+       1 1-------t
+       2
+       3
+       4
+       5     ltemRect     Four Words-RECT defining item's enclosing rectangle
+       6
+       7
+       8
+       9 I-------<
+   OA                   Word- Type of item (button. check box. scroll bar. and so on)
+          ltemType
+   OB 1 - - - - - - - <
+   QC
+   OD                     Long- Item descriptor
+            ltemDescr
+   OE
+   OF 1 - - - - - - - <
+   10
+          item Value    Word- Item value
+   11 1 - - - - - - - t
+   12
+           ltemF/ag     Word- Bit flag CO for default)
+   13 1 - - - - - - - t
+    14
+    15
+            itemColor     Long-POINTER to color table; NIL for default table
+    16
+    17
+
+Figure 6-11
+Item template
+
+
+
+
+6-58          Dialog Manager routines
+

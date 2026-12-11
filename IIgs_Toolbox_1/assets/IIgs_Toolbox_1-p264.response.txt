@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 264
+folio: "6-56"
+---
+
+::::{routine} $1F15 GetIText
+Returns the text of a specified statText or editLine item in a specified dialog box.
+
+:::{important}
+Sufficient space for the returned text must be allocated before you call GetIText.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- [long, resultPtr, "POINTER to space in which to place the text"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150A | badItemType | Inappropriate item type; only statText and editLine allowed
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void GetIText(theDialogPtr,itemID,resultPtr);
+
+GrafPortPtr theDialogPtr;
+
+Word itemID;
+
+Pointer resultPtr;
+:::
+::::

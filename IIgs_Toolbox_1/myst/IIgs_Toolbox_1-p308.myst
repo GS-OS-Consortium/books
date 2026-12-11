@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 308
+folio: "7-10"
+---
+
+The *keyPad* bit gives further information about key-down events; it's set to 1 if the key pressed was on the keypad, or 0 if the key pressed was on the keyboard. Bits 12 through 6 indicate the state of the mouse button and modifier keys. Note that the *btn0State* and *btn1State* bits are set to 1 if the corresponding mouse button was up, whereas the bits for the five modifier keys are set to 1 if their corresponding keys were down.
+
+:::{note} On a one-button mouse
+the button is button 0.
+:::
+
+The *activeFlag* and *changeFlag* bits give further information about activate events. The *activeFlag* bit is set to 1 if the window pointed to by the event message is being activated, or 0 if the window is being deactivated. The *changeFlag* bit is set to 1 if the active window is changing from an application window to a system window or vice versa. Otherwise, it's set to 0.
+
+## Event masks
+
+Some Event Manager routines can be restricted to operate on a specific event type or group of types; in other words, the specified event types are enabled and all others are disabled. For instance, instead of just requesting the next available event, the application can specifically ask for the next keyboard event.
+
+An application can specify which event types a particular call applies to by supplying an **event mask** as a parameter. This is a word with one bit position for each event type, as shown in Figure 7-2. The bit position representing a given type corresponds to the event code for that type—for example, update events (event code 6) are specified by bit 6 of the mask. A 1 in bit 6 means that this call applies to update events; a 0 means that it doesn't.
+
+:::{note} Null events
+can't be disabled; a null event is always reported when none of the enabled types of events are available.
+:::
+
+There's also a global **system event mask** that controls which event types are posted into the event queue by the Event Manager. Only event types corresponding to bits set in the system event mask are posted; all others are ignored. When the system starts up, the system event mask is set to post all events.

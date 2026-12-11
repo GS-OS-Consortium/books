@@ -1,0 +1,49 @@
+Table 6-1
+Dialog Manage r routines and their functions
+
+Routine                    Description
+
+Housekeeping routines
+DialogBootinit             Initilializes the Dialog Manager; called only by the Tool Locator-must not be
+                           called by an application
+DialogStartUp              Starts up the Dialog Manager for use by an application
+DialogShutDown             Shuts down the Dialog Manager and frees any memory allocated by the Dialog
+                           Manager
+DialogVersion              Returns the version number of the Dialog Manager
+DialogReset                Resets the Dialog Manager; cailed only when the system is reset-must not be
+                           called by an application
+DialogStatus               Indicates whether the Dialog Manager is active
+Dialog creation and disposal routines
+NewModalDialog              Creates a specified modal dialog and returns a pointer to the GrafFort of the
+                            new dialog
+NewModelessDialog           Creates a specified modeless dialog and returns a pointer to the Grafl>ort of
+                            the new dialog
+GetNewModalDialog           Creates a modal dialog and returns a pointer to the port of the new dialog
+CloseDialog                 Removes a specified dialog window from the screen and deletes it from the
+                            window list
+Item creation and removal routines
+NewDitem                   Adds a new item to the dialog's item list
+GetNewDitem                Adds a new item to a specified dialog's item list using a template
+RemoveDitem                Removes a specified item from a specified dialog and erases it from the screen
+Dialog event-handling routines
+ModalDialog                If the frontmost window is a modal dialog box, ModalDialog repeatedly gets
+                            and handles events in the dialog's window
+Moda1Dialog2               If the frontmost window is a modal dialog, Moda1Dialog2 repeatedly gets and
+                           handles events in the dialog's window; after handling an event involving an
+                           enabled dialog item, it returns with the part code and the item ID in
+                            itemHitlnfo
+IsDialogEvent              Determines whether a specified event needs to be handled as part of a
+                           modeless dialog
+DialogSelect               Handles an event as part of a specified modeless dialog
+DlgCut                     Checks whether a specified dialog has any editLine items and, if so, applies
+                           the LineEdit procedure LECut to the currently selected editLine item
+DlgCopy                    Checks whether a specified dialog has any editLine items and, if so, applies
+                           the LineEdit routine LECopy to the current editLine item
+DlgPaste                   Checks whether a specified dialog has any editLine items and, if so, applies
+                           the LineEdit routine LEPaste to the current editLine item
+DlgDelete                  Checks whether a specified dialog has any editLine items and, if so, applies
+                           the LineEdit routine LEDelete to the current editLine item
+DrawDialog                 Draws the contents of a specified dialog box
+
+6-2         Chapter 6: Dialog Manager
+

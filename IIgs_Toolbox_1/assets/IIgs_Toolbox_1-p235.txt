@@ -1,0 +1,19 @@
+$0115        DialogBootlnit
+             Initializes the Dialog Manager; called only by the Tool Locator.
+
+
+             Warning
+             An application must never make this call.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+                                               Dialog Manager housekeeping routines             6-27
+

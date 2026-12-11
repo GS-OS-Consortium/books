@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 195
+folio: "5-17"
+---
+
+::::{routine} $1B05 GetNumNDAs
+Returns the total number of NDAs currently installed.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, numberOfNDAs, "INTEGER; total number of open NDAs"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal unsigned int GetNumNDAs ()
+:::
+::::

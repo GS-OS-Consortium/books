@@ -1,0 +1,41 @@
+$0C1B              GetFamNum
+                   Returns the family number corresponding to a specified font family name. The
+                   family name is pointed to by namePtr. The name must match exactly, including
+                   length, spaces, and uppercase and lowercase distinctions. If the name has a length of
+                   0, an error is returned; if the name is more than 25 characters long, only the first 25
+                   characters are used.
+                   If there is no such family, $FFFF (the illegal family number) is returned in JamNum
+                   (this also tells you whether a family name is currently in use).
+                   •:• Note: All fonts with the same family number should have the same font family
+                     name and vice versa. If the font files in the FONTS subdirectory (or those added
+                     later by the application) do not observe this rule, some fonts can get lost; that is,
+                     some of the Font Manager calls won't know about them.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace               Word-Space for result
+
+         namePtr               Long-POINTER to family name
+
+                              ~SP
+
+
+Stack after call
+
+    prevtous contents
+        JamNum                 Word-Family number
+                              ~SP
+
+Errors             $1BOA      fmBadNameErr            Illegal name length
+
+C                  exter n p a s c al Word GetFamNum (name Ptr )
+
+                   Poi nter      n a mePtr ;
+
+
+
+
+8-42       Font Manager routines
+

@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 233
+folio: "6-25"
+---
+
+## Filter procedures
+
+**Filter procedures** allow you to control the type of events handled by Dialog Manager routines. Many Dialog Manager routines allow you to specify a custom filter procedure by including a *filterProcPtr* parameter to that procedure.
+
+If you specify NIL as the *filterProcPtr*, the standard filter procedure is executed. The standard filter procedure performs the following actions:
+
+* Causes the Return key to have the same effect as clicking the default button
+* Supports the Apple-X/C/V commands for cut/copy/paste operations inside the dialog
+
+If *filterProcPtr* isn't NIL, the calling routine filters events by executing the procedure it points to.
+
+:::{note} Note
+If you set bit 31 of the *filterProcPtr* parameter to 1 before passing it to the calling routine, the standard filter procedure will also be called after your filter procedure. This allows you to define a custom filter procedure and still get the benefits of the default Return key and the cut/copy/paste feature for consistency with the Apple Human Interface Guidelines.
+:::
+
+Your *filterProc* procedure should have three parameters and return a Boolean value. For example, this is how it would be declared if it were named MyFilter:
+
+#### MyFilter
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [long, eventPtr, "POINTER to the event"]
+- [long, itemHitPtr, "POINTER to the item hit"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, ignoreFlag, "BOOLEAN; TRUE if event is to be ignored,<br>FALSE if calling routine should handle event"]
+- sp
+:::

@@ -1,0 +1,47 @@
+Event Manager summary
+This section briefly summarizes the constants, data structures, and tool set errors
+contained in the Event Manager.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 7-6
+Event Manager constants
+Name                Value     Description
+
+Event codes
+nullEvt             $0000     Null event
+mouseDownEvt        $0001     Mouse-down event
+mouseUpEvt          $0002     Mouse-up event
+keyDownEvt          $0003     Key-down event
+autoKeyEvt          $0005     Auto-key event
+updateEvt           $0006     Update event
+activateEvt         $0008     Activate event
+switchEvt           $0009     Switch event
+deskAccEvt          $000A     Desk accessory event
+driverEvt           $000B     Device driver event
+applEvt             $000C     Application-defined event
+app2Evt             $000D     Application-defined event
+app3Evt             $000E     Application-defined event
+app4Evt             $000F     Application-defined event
+Event masks
+mDownMask           $0002     Call applies to mouse-down events
+mUpMask             $0004     Call applies to mouse-up events
+keyDownMask         $0008     Call applies to key-down events
+autoKeyMask         $0020     Call applies to auto-key events
+updateMask          $0040     Call applies to update events
+activeMask          $0100     Call applies to activate events
+switchMask          $0200     Call applies to switch events
+deskAccMask         $0400     Call applies to desk accessory events
+driverMask          $0800     Call applies to device driver events
+applMask            $1000     Call applies to application-defined applEvt events
+app2Mask            $2000     Call applies to application-defined app2Evt events
+app3Mask            $4000     Call applies to application-defined app3Evt events
+app4Mask            $8000     Call applies to application-defined app4Evt events
+everyEvent          $FFFF     Call applies to all events
+
+
+7-50        Chapter 7: Event Manager
+

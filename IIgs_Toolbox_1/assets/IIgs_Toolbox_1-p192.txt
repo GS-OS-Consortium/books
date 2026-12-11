@@ -1,0 +1,37 @@
+$1C05              CloseN DAbyWinPtr
+                   Closes the NDA whose window pointer is equal to the one that is passed. This call is
+                   handy when the system is trying to close a desk accessory because the user chose Close
+                   from the File menu. When the user chooses Close, your application should use the
+                   Window Manager FrontWindow routine to determine which window is to be closed. If
+                   the front window is not an application window, the application can pass the pointer to
+                   the CloseNDAbyWinPtr routine.
+
+Parameters
+
+Stack before call
+
+    previous contents
+
+ -- theWindowPtr               Long-POINTER to window to close
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                           I
+Errors             $0510       daNotFound             Specified DA not available
+                   $0511       notSysWindow           Window pointer is not a pointer to a window owned
+                                                      by an NDA
+
+C                  e x tern pascal void CloseNDAByWinPtr(theWindowPtr)
+
+                   Gr afPortPtr      theWindowPtr ;
+
+
+
+
+5-14      Desk Manager routines
+

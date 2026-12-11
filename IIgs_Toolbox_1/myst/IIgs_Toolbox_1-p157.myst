@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 157
+folio: "4-67"
+---
+
+::::{routine} $1110 HiliteControl
+Changes the way a specified control is highlighted. HiliteControl calls the control definition routine to redraw the control with its new highlighting.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, hiliteState, "Type of highlighting: 0 = none, 1–253 = part code, 255 = inactive"]
+- [long, theControlHandle, "HANDLE to control to be highlighted"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void HiliteControl (hiliteState, theControlHandle);
+
+Word       hiliteState;
+
+CtlRecHndl theControlHandle;
+:::
+::::
+
+### More about highlighting
+
+The *hiliteState* parameter has one of the following values:
+
+1. The value 0 (*noHilite*) indicates no highlighting and that the control is active. If any part of the control is highlighted, the highlighting is removed. If the control is inactive, it's changed to active and redrawn.
+2. A value between 1 and 253 is interpreted as a part code designating the part of the (active) control to be highlighted. See Table 4-2 in the section "Part Codes" in this chapter.
+3. The value 255 (*inactiveHilite*) means that the control is to be made inactive and redrawn accordingly.
+
+:::{note} Note
+Do not use the value 254; this value is reserved for future use.
+:::

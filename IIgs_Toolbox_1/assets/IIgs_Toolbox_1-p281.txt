@@ -1,0 +1,37 @@
+C                 extern pascal GrafPortPtr NewModelessDialog (dBoundsRe ctPt r,dTit l ePtr ,
+                  d BehindPtr , dFlag,dRefCon , dFullSizePtr )
+
+                  Rect *d BoundsRectPtr;
+
+                  Pointer         dTitlePtr ;
+
+                  Gr a fPortPtr        dBehindPtr ;
+
+                  Word       dFlag ;
+
+                  Longword         dRefCon;
+
+                  Rect *dFullSizePtr;
+
+
+
+
+More about NewModelessDialog parameters
+The rectangle pointed to by dBoundsRectPtr determines the dialog window's size
+and location and must be given in global coordinates. Remember that the top
+coordinate of this rectangle should be at least 25 pixels below the top of the screen for
+a modal dialog to allow for the menu bar.
+The dBehtnd.Ptr parameter points to the window behind which the dialog window is
+to be placed on the desktop. Pass - 1 ($FFFFFFFF) to display the dialog window in
+front of all other windows.
+The dFlag parameter allows you to specify the frame of the dialog box, as described
+in the section "NewWindow" in Chapter 25, "Window Manager," in Volume 2.
+The dRe/Con parameter is reserved for application use.
+The dFullStzePtr parameter points to a rectangle describing the size and location of
+the dialog after the user has zoomed in on the dialog.
+
+
+
+
+                                                                     Dialog Ma nager routines   6-73
+

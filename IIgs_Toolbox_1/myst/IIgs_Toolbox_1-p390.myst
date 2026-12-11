@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 390
+folio: "8-40"
+---
+
+::::{routine} $181B FMSetSysFont
+Loads a specified font into memory (if it's not already there), makes it unpurgeable, and makes it the system font.
+
+If *famNum* of *fontID* = $0000, it is translated into the family number of the system font. If *fontID* = $00000000, it is translated into the font ID of the system font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontID, "Font ID"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1B05 | fmFontNtFndErr | Font not found
+$1B08 | fmBadFamNumErr | Illegal family number
+$1B09 | fmBadSizeErr | Illegal font size
+Memory Manager errors | Returned unchanged
+ProDOS errors | Returned unchanged
+:::
+
+:::{c}
+extern pascal void FMSetSysFont (fontID)
+
+FontID fontID;
+:::
+::::

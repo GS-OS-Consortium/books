@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 331
+folio: "7-33"
+---
+
+::::{routine} $0B06 EventAvail
+Allows an application to look at the next available event of a specified type or types. If the event is in the event queue, the event is left there for subsequent retrieval by GetNextEvent. If no event of the specified type or types is available, a null event is returned. EventAvail does not call the Desk Manager.
+
+EventAvail follows the event priority order discussed in the GetNextEvent routine in this chapter.
+
+A queue event returned by EventAvail will not be accessible later if, in the meantime, the queue has become full and the event has been discarded.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, eventMask, "Specifies which types of events are of interest"]
+- [long, eventPtr, "POINTER to event record in which event will be placed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, gotEventFlag, "BOOLEAN; TRUE if any specified event types available,<br>FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean EventAvail(eventMask, eventPtr)
+
+Word          eventMask;
+
+EventRecordPtr             eventPtr;
+:::
+::::

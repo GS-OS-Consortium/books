@@ -1,0 +1,50 @@
+$1815              ParamText
+                   Specifies text for 1-4 special strings in statText, longStatText, and longStatText2
+                   items. The strings pointed to by paramOPtr through param3Ptr replace the special
+                   strings "AO" through "A3" in all static-text type items in all subsequent dialog or alert
+                   boxes. Your application can make the call as many times as necessary.
+                   You may pass NIL for parameters not used or for strings that are not to be changed.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       paramOPtr       -- ·    Long-POINTER to string AO; NIL = no change
+
+
+--       paramlPtr       --·     Long- POINTER to string Al; NIL = no change
+
+
+--       param2Ptr        --·    Long-POINTER to string A2; NIL = no change
+
+
+--       param3Ptr        --·    Long-POINTER to string A3; NIL = no change
+
+                                f-SP
+
+
+Stack after call
+
+
+-
+     previous contents
+      - -- - - - - f- SP
+                            I
+Errors             None
+
+C                  exter n pasca l voi d ParamText (param0Ptr , p a r a mlPtr ,par am2 Pt r, param3Pt r)
+
+                   Pointer         paramOPtr ;
+
+                   Poin t er       paramlPtr ;
+
+                   Pointer         param2Ptr;
+
+                   Pointer         p a ram3Ptr ;
+
+
+
+
+                                                                       Dialog Manager routines             6-75
+

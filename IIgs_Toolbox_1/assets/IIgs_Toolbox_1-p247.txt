@@ -1,0 +1,33 @@
+More about t>ialogSelect and events
+The actions that DialogSelect takes in response to events are as follows:
+• For an activate or update event for a dialog window, DialogSelect activates or
+  updates the window and returns FALSE.
+• For a key-down or auto-key event with the Apple key held down, DialogSelect
+  returns FALSE.
+• For a mouse-down event in an editLine item, DialogSelect responds as
+  appropriate (displaying a caret at the insertion point or selecting text), and it
+  returns TRUE if the editLine item is enabled or FALSE if it's disabled.
+• For a key-down or auto-key event occurring without the Apple key being held down
+  and with an editLine item present, text entry and editing are handled in the
+  standard way. DialogSelect returns TRUE if the editLine item is enabled or FALSE
+  if it's disabled.
+• For a key-down or auto-key event with no editLine item present, DialogSelect
+  returns FALSE.
+•!• Note: To treat a typed character in a special way (such as to ignore it or to give it
+    the same effect as another character or as clicking a button), you need to check
+    for a key-down event with that character before calling DialogSelect.
+• For a mouse-down event in a control, DialogSelect calls the Control Manager
+  routine TrackControl. If the mouse button is released inside the control and the
+  control is enabled, DialogSelect returns TRUE; otherwise, it returns FALSE.
+• For a mouse-down event in any other enabled item, DialogSelect returns TRUE.
+• For a mouse-down event in any other disabled item or in no item, or for any other
+  event, DialogSelect returns FALSE.
+•!• Note: If the event isn't one that DialogSelect specifically checks for (if it's a null
+    event, for example), and if an editLine item is present in the dialog, DialogSelect
+    calls the LineEdit Tool Set routine LEidle to make the cursor blink.
+
+
+
+
+                                                                        Dialog Manager routines   6-39
+

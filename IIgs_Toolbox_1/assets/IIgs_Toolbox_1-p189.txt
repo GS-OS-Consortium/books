@@ -1,0 +1,43 @@
+$0505              Desk Reset
+                   Resets the Desk Manager; called only when the system is reset.
+
+
+                   Warning
+                   A n application must never make this ca ll.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0605              DeskStatus
+                   Indicates whether the Desk Manager is active.
+
+Parameters
+
+Stack before call
+    previous contents
+         wordspace             Word-Space for result
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+        activeFlag             Word-BOOLEAN; TRUE if Desk Manager active, FALSE if inactive
+                             ~SP
+
+Errors             None
+
+C                   extern pascal Boolean DeskStatus ()
+
+
+
+
+                                                       Desk Ma nager ho usekeeping routines           5-11
+

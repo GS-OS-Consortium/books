@@ -1,0 +1,34 @@
+$2315              ShowDltem
+                   Makes visible a specified item from a specified dialog. The item may have been
+                   hidden by HideDitem or may have been invisible when created.
+                   If the item is already visible, ShowDitem does nothing.
+
+Parameters
+
+Stack before call
+    previous contents
+
+      theDialogPtr              Long-POINTER to the dialog's GrafPort
+
+         itemID                 Word-ID of item in dialog
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             $150C       itemNotFound              No such item
+
+C                   extern pascal void ShowDitem(theDialogPtr,itemID)
+
+                    GrafPortPtr          theDialogPtr;
+
+                    Word       itemID;
+
+
+
+
+                                                                        Dia log Manager routines    6-85
+

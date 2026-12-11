@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 146
+folio: "4-56"
+---
+
+::::{routine} $2410 EraseControl
+Makes a specified control invisible by filling the region the control occupies with the background pattern of the window's GrafPort. Unlike the HideControl routine, EraseControl does not add the control's enclosing rectangle to the window's update region.
+
+The specified control's *ctlFlag* field is set to make the control invisible. If you need to make the control reappear, use the ShowControl routine.
+
+If the control is already invisible, EraseControl has no effect.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theControlHandle, "HANDLE to control to be erased"]
+- sp
+:::
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EraseControl(theControlHandle)
+
+CtlReckndl     theControlHandle;
+:::
+::::

@@ -1,0 +1,36 @@
+---
+title: SetDAFont
+pdf_page: 287
+folio: "6-79"
+---
+
+::::{routine} $1C15 SetDAFont
+Specifies the font for the dialog or alert window's GrafPort. SetDAFont affects statText items, editLine items, and standard controls.
+
+If you don't call this routine, the system font is used. For more information about fonts, see Chapter 8, "Font Manager."
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontHandle, "HANDLE to the new font"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetDAFont(fontHandle)
+
+FontHndl       fontHandle;
+:::
+::::

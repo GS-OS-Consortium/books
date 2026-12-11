@@ -1,0 +1,48 @@
+Table P-2
+Parameter length
+on the Apple IIGS
+
+Term      Length
+
+Byte     8 bits
+Word     2 bytes; 16 bits
+Long     4 bytes; 32 bits
+
+The function of each parameter remains constant, regardless of what language you're
+using to access the capabilities of the tools. To make this manual as useful and non-
+language-specific as possible, many of the parameters are also identified by a
+pseudo-type; that is, the type listed may or may not exist as a formal definition in a
+programming language, but the pseudo-type at least provides some additional
+information about the nature of the parameter. The pseudo-types used are defined
+in Table P-3.
+•!• Note: In fact, some of the pseudo-types may actually conflict with the type
+    definitions in some programming languages ; for example, Pascal does not
+    define BOOLEAN in the same way as the BOOLEAN pseudo-type does.
+Table P-3
+Stack diagram pseudo-types
+
+Type           Length          Definition
+
+POINTER        Long            Points to an address (see Chapter 12, "Memory Manager")
+HANDLE         Long            Points to a pointer (see Chapter 12, "Memory Manager")
+BOOLEAN        Word            TRUE is nonzero, FALSE is 0
+RECT           Four words      Data structure specifying coordinates of a rectangle as top, left, bottom,
+                               right (see Chapter 16, "QuickDraw II," in Volume 2)
+POINT          Two words       Y and X coordinates of a point (see Chapter 16, "QuickDraw II," in
+                               Volume 2)
+INTEGER        Word            16-bit signed or unsigned value
+LONGINT        Long            32-bit signed or unsigned value
+FIXED          Long            32-bit signed value with 16 bits of fraction
+FRAC           Long            32-bit signed values with 30 bits of fraction
+EXTENDED        NIA            80-bit signed floating-point values with 64 bits of fraction
+After the stack diagrams, the possible tool set errors that can occur during the routine
+are listed. Also listed separately is the C synopsis of the routine, with the parameters
+and the appropriate types. Finally, any additional information for an individual
+routine, such as an example, figure, or table, is provided after the C synopsis.
+At the end of each tool set chapter is a summary of the tool set's constants, data
+structures, and error codes.
+A comprehensive index for both volumes appears at the end of Volume 2.
+
+
+xx x       Preface: Roadmap to the Apple IIGs Technical Manuals
+

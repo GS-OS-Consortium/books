@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 329
+folio: "7-31"
+---
+
+::::{routine} $0D06 Button
+Returns the current state of the specified mouse button.
+
+:::{note} On a one-button mouse, the button number is 0.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for the result"]
+- [word, buttonNum, "Number of button (0 or 1) to check"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, buttonDown, "BOOLEAN; TRUE if button is down, or FALSE if it isn't"]
+- sp
+:::
+:::
+
+:::{errors}
+$0605 `emBadBttnNoErr` Button number specified is not 0 or 1
+:::
+
+:::{c}
+extern pascal Boolean Button(buttonNum)
+
+Word     buttonNum;
+:::
+::::

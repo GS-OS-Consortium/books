@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 239
+folio: "6-31"
+---
+
+::::{routine} $1715 Alert
+Invokes an alert defined by a specified alert template. The routine calls the current sound procedure, if any, passing it the sound number specified in the alert template for this stage of the alert. If no alert box is to be drawn at this stage, Alert returns a function result of -1; otherwise, it takes the following actions:
+1. Creates and displays the alert window for this alert
+2. Draws the alert box
+3. Waits for the user to select an item
+4. Removes the alert box
+5. Returns with the ID of the item hit
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, alertTemplatePtr, "POINTER to an alert template"]
+- [long, filterProcPtr, "POINTER to filter procedure; NIL for standard filter"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemHit, "ID of item hit (minus 1 if not drawn)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word Alert(alertTemplatePtr,filterProcPtr)
+
+AlertTempPtr     alertTemplatePtr;
+
+WordProcPtr      filterProcPtr;
+```
+:::
+::::
+
+(continued)

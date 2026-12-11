@@ -1,0 +1,46 @@
+$0215              DialogStartUp
+                   Starts up the Dialog Manager for use by an application.
+
+
+                   Important
+                   Your application must make this call before It makes any other Dialog Manager
+                   calls.
+
+                   DialogStartup performs the following initialization:
+                   • Installs the standard sound procedure
+                   • Passes empty strings to ParamText
+                   • Sets the dialog font to the System font
+                   • Sets the alert stage to 1
+
+
+                   Important
+                   The Dialog Manager shares Its direct page with the Control Manager, so it does
+                   not need a special direct page. However, the Control Manager must be present
+                   for the Dialog Manager to run, even If the application does not use any
+                   standard control Items In Its dialogs.
+
+
+Parameters
+
+Stack before call
+    previous contents
+          user/D                Word-ID number of the application
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+- - -- - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void DialogStartUp (userID )
+
+                   Word        user ID;
+
+
+
+
+6-28      Dialog Manager housekeeping routines
+

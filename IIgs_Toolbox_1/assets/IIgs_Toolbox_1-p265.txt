@@ -1,0 +1,42 @@
+$3315              GetNewDltem
+                   Adds a new item to a specified dialog's item list using a template.
+
+
+                   Important
+                   You must not have any Item with an ID of 0.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+        theDialogPtr            Long-POINTER to the dialog's GrafPort
+
+    item TemplatePtr            Long-POINTER to an item template (see Figure 6-11)
+
+
+
+
+Stack after call
+
+-
+    previous contents
+    -    - - - - - - ~SP
+                           I
+Errors             $150A       baditemType             Inappropriate item type
+                   $150B       n e witemFailed         Item creation failed
+
+C                  extern pascal void GetNewDitem (theDialogPtr , itemTemp l a tePtr )
+
+                   GrafPortPtr        theDialogPtr ;
+
+                    ItemTemp Ptr      itemTemplatePtr ;
+
+                                                                                              (continued)
+
+
+
+
+                                                                        Dialog Manager routines      6-57
+

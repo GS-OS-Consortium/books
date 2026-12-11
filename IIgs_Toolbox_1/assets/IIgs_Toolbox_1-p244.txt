@@ -1,0 +1,37 @@
+$0C15              Close Dialog
+                   Removes a specified dialog window from the screen and deletes it from the window
+                   list.
+                   The routine releases the memory occupied by the following:
+                   • The data structures associated with the dialog window (such as the window's
+                     structure, content, and update regions)
+                   • All of the items in the dialog box (except for pictures and icons) and any data
+                     structures associated with them
+                   •:• Note: CloseDialog does not affect the memory space allocated for your own
+                      structures, such as dialog, alert, and item templates
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+       theDtalogPtr            Long- POINTER to the dialog's GrafFort
+
+                            ~SP
+
+
+Stack after call
+
+ prevtous contents
+--------~SP
+                           I
+Errors             Window Manager errors              Returned unchanged
+
+C                  extern pascal void CloseDialog(theDialogPtr )
+
+                   GrafPortPtr        tneDialogPtr;
+
+
+
+
+6-36       Dialog Manager routines
+

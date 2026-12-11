@@ -1,0 +1,32 @@
+---
+title: NewControl
+pdf_page: 160
+folio: "4-70"
+---
+
+::::{routine} $0910 NewControl
+Creates a control, adds it to the beginning of a specified control list, and returns a handle to the new control. The field that determines highlighting is set to 0 (no highlighting). NewControl does not draw the control.
+
+:::{note} Note
+The control definition procedure may perform additional initialization, including changing any of the control record fields. The scroll bar is the only standard control for which additional initialization is performed; its control definition procedure computes the thumb and the page region from boundsRectPtr and flag.
+:::
+
+## Parameters
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window owner"]
+- [long, boundsRectPtr, "POINTER to RECT data structure defining enclosing rectangle"]
+- [long, titlePtr, "POINTER to title string (ctlData)"]
+- [word, flag, "Bit flag (see Figure 4-26)"]
+- [word, value, "Control's starting value"]
+- [word, param1, "Additional parameter (view size for scroll bars)"]
+- [word, param2, "Additional parameter (data size for scroll bars)"]
+- [long, defProcPtr, "POINTER to definition procedure, or standard control value"]
+- [long, refCon, "Reserved for application use"]
+- [long, colorTablePtr, "POINTER to control's color table; NIL for default color table"]
+- sp
+:::
+::::

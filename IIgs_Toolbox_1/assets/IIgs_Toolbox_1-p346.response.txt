@@ -1,0 +1,35 @@
+---
+title: TickCount
+pdf_page: 346
+folio: "7-48"
+---
+
+::::{routine} $1006 TickCount
+Returns the current number of ticks (in sixtieths of a second) since the system was last started.
+
+Your application should not depend upon an exact tick count. The tick count is incremented during the VBL interrupt, but that interrupt can be disabled. Also, because an interrupt task can keep control for more than one tick, your application should not rely on the tick count being incremented to a certain value (for example, it should not test whether the tick count has become equal to its old value plus 1). Instead, the application should check for a greater than or equal to condition.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, numTicks, "Number of ticks since system startup"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longword TickCount ()
+:::
+::::

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 330
+folio: "7-32"
+---
+
+::::{routine} $0906 DoWindows
+Returns the address of the direct-page work area used by the Event Manager.
+
+:::{important}
+An application must never make this call.
+:::
+
+DoWindows is called by the Window Manager when the Window Manager is initialized. The Window Manager uses the high end of the *dPageAddr* returned by DoWindows; the Event Manager uses the low end.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dPageAddr, "Bank $0 starting address for Event Manager's one-page work area"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

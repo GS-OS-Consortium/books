@@ -1,0 +1,41 @@
+---
+title: FlushEvents
+pdf_page: 333
+folio: "7-35"
+---
+
+::::{routine} $1506 FlushEvents
+Removes all queue events of the type or types specified by an event mask up to but not including the first event of any type specified by a stop mask. If the event queue doesn't contain any events of the types specified by *eventMask*, {call}`FlushEvents` does nothing.
+
+To remove all events specified by *eventMask*, specify a *stopMask* of 0.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, eventMask, "Types of events to be removed from queue"]
+- [word, stopMask, "Event types to stop removal process"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resultCode, "0 = all events removed from queue, or<br>event code = type of event that stopped process"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word FlushEvents(eventMask,stopMask)
+
+Word      eventMask;
+
+Word      stopMask;
+:::
+::::

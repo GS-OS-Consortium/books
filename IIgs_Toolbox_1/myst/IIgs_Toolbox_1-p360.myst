@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 360
+folio: "8-10"
+---
+
+Some of the Font Manager routines use FontStatBits as input but use only some of the bits. In these cases, the unused bits should be set to 0.
+
+If *notFoundBit* is 1, the others are undefined. See the section "Using the Font Manager" in this chapter for information about the use of *notFoundBit*.
+
+Whenever a font is made current—whether it is brought in from disk, scaled from another font, or handed over by the application—it is made unpurgeable. It can be made purgeable only by a SetPurgeStat call.
+
+If *memBit* is 0, *purgeBit* is meaningless.
+
+When the Font Manager scales a font, the *apVarBit* of the scaled font is set to be the same as that of the old font. Similarly, when a variant font of the family is created, either by Font Manager scaling or by the AddFontVar call, the *apFamBit* of the new font is set to be the same as that of the old font.
+
+When the application adds a font with the AddFontVar call, it can set the *unrealBit* to indicate whether the font is to be considered real or unreal.
+
+The FontStatRec, as shown in Figure 8–5, is defined for the convenience of some calls that return it. This record represents everything, aside from the name, that the Font Manager knows about a particular font.
+
+:::{record} FontStatRec
+:label: fig-fontstatrec
+- ["$0", long, resultID, "Font ID record"]
+- ["4", word, resultStats, "FontStatBits"]
+:::

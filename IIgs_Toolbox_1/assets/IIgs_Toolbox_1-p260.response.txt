@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 260
+folio: "6-52"
+---
+
+::::{routine} $2815 GetDItemBox
+Returns the display rectangle of a specified item.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog"]
+- [word, itemID, "ID of item in dialog"]
+- [long, itemBoxPtr, "POINTER to 8 bytes in which to store the rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void GetDItemBox (theDialogPtr,itemID, itemBoxPtr);
+
+GrafPortPtr             theDialogPtr;
+
+Word          itemID;
+
+Rect *itemBoxPtr;
+:::
+::::

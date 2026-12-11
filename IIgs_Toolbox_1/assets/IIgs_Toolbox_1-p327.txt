@@ -1,0 +1,43 @@
+$0306              EMShutDown
+                   Shuts down the Event Manager and releases any workspace allocated to it.
+
+
+                   Important
+                   If your application has started up the Event Manager, the application must
+                   make this call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void EMShut Down ()
+
+
+
+
+$0406              EMVersion
+                   Returns the version number of the Event Manager.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+    prevtous contents
+       verstonlnfo            Word-Version number of the Event Manager
+                            f-SP
+
+Errors             None
+
+C                   extern pascal Word EMVe r sion ()
+
+
+
+
+                                                       Event Manager housekeeping routines            7-29
+

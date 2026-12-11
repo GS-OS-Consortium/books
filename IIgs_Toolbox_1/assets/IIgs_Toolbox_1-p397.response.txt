@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 397
+folio: "8-47"
+---
+
+:::{c}
+extern pascal void LoadFont (desiredID, fontSpecs, positionNum, resultPtr);
+
+FontID desiredID;
+
+Word fontSpecs;
+
+Word positionNum;
+
+FontStatRecPtr resultPtr;
+:::

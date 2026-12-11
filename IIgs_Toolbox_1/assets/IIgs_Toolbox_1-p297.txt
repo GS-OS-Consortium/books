@@ -1,0 +1,49 @@
+Table 6-6 (continued)
+Dialog Manager constants
+Name                    Value        Description
+
+Item IDs
+ok                      $0001        OK button
+cancel                  $0002        Cancel button
+Part codes
+inButton                $0002        User clicked simple button
+inCheckBox              $0003        User clicked check box
+inRadioButton           $0004        User clicked radio button
+inUpArrow               $0005        User clicked up arrow
+inDownArrow             $0006        User clicked down arrow
+inPageUp                $0007        User clicked in page-up area
+inPageDown              $0008        User clicked in page-down area
+inStatText              $0009        User clicked statText item
+inGrow                  $000A        User clicked size box
+inEditLine              $000B        User clicked in text that can be edited
+inUseritem              $000C        User clicked application-defined item
+inLongStatText          $000D        User clicked longStatText item
+iniconitem              $000E        User clicked an icon
+inLongStatText2         $000F        User clicked longStatText2 item
+inThumb                 $0081        User clicked in thumb area of scroll bar
+Stage bit flags
+okDefault                  $0000     OK is the default button for alert
+cance1Default              $0040     Cancel is the default button for alert
+alertDrawn                 $0080     Draw alert
+
+Table 6-7
+Dia log Manager data structures
+
+Name              Offset      Type                   Definition
+
+AlertTemplate
+atBoundsRect      $00         Rect                   Alert bounds rectangle
+atAlertID         $08         Word                   ID identifying alert
+atStagel          $0A         Byte                   First stage of alert
+atStage2          $OB         Byte                   Second stage of alert
+atStage3          $0C         Byte                   Third stage of alert
+atStage4          $OD         Byte                   Fourth stage of alert
+atltemList        $OE         ltemTempPtr            Points to first item in item list; list terminated by a
+                                                     NIL pointer
+                                                                                                  (continued)
+
+
+
+
+                                                                     Dialog Manager summary               6-89
+

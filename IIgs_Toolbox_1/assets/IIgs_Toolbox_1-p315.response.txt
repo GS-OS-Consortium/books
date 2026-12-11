@@ -1,0 +1,64 @@
+---
+title: ""
+pdf_page: 315
+folio: "7-17"
+---
+
+```
+               phb                     ; Must preserve data bank
+
+               phk                     ; Set data bank to program bank
+
+               plb
+
+               lda      >kbd           ; Get current key
+
+               and      #%01111111     ; Mask any key-down bit
+
+               ldx      #length-1      ; Length of list containing asynchronous keys
+
+AsyncLoop      anop
+
+               cmp      AsyncTable,x   ; Is key in table?
+
+               beq      AsyncDsptch    ; Yes
+
+               dex                     ; Next key
+
+               bpl      AsyncLoop
+
+*
+* If the key is not found in the list of valid asynchronous key events, the interrupt
+* handler must dispatch to the Event Manager keyboard interrupt handler.   The application
+* initialized the jump address in the dispatcher before it installed its own keyboard
+* interrupt handler.
+
+EventKey       anop
+
+               plb                     ; Restore data bank
+
+               jmp      >$000000       ; If not recognized, dispatch to Event Manager
+
+*
+* This dispatcher will execute a subroutine associated with the asynchronous key event.
+
+AsyncDsptch    anop
+
+               txa                     ; Make a word index
+
+               asl      a
+
+               tax
+
+               rep      #$20           ; 16=bit m
+
+               lda      DsptchTable,x  ; Get dispatch table address
+
+               pea      DsptchRet-1    ; Push return address
+
+               pha                     ; Push dispatch address
+
+               sep      #$20           ; 8=bit m
+
+               rts                     ; Dispatch to subroutine (8=bit m & x)
+```

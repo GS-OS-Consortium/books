@@ -1,0 +1,46 @@
+The definition of a dialog scroll bar action procedure is as follows:
+
+Stack before call
+      previous contents
+         wordspace                 Word-Space for result
+         command                   Word-See list of possible commands in Table 6-4
+
+ --     theDialogPtr      --·      Long-POINTER to dialog the scroll bar is in
+
+         scrol/Bar!D               Word-Item ID of scroll bar
+                                f-SP
+
+
+Stack after call
+      previous contents
+            result                Word-Depends on command, as shown in Table 6-4
+                                f-SP
+
+Table 6-4
+Dialog scroll bar action procedure commands
+
+Command                   Result             Comments
+
+getinitView               Initial view       View size at creation (called before control is allocated)
+getinitTotal              Initial total      Total size at creation (called before control is allocated)
+getinitValue              Starting value     Value at creation (called before control is allocated)
+scrollLineUp              New value          Scroll one line up and return new scroll bar value
+scrollLineDown            New value          Scroll one line down and return new scroll bar value
+scrollPageUp              New value          Scroll one page up and return new scroll bar value
+scrollPageDown            New value          Scroll one page down and return new scroll bar value
+scroll Thumb              New value          Get thumb position; scroll to that position and return new
+                                             correct value (usually the same)
+
+For the commands getinitView, getinitTotal, and getinitValue, do
+not make any reference to the scroll bar control because these calls are made before
+the control is allocated.
+The commands scrollLineUp and scrollPageDown should first call the
+GetDitemValue routine with scrol/Bar!D to get the previous value of the scroll bar,
+then make some changes (such as changing an icon or the text of a statText item or
+adding or removing items from the dialog) , and finally return the new value of the
+scroll bar.
+
+
+
+                                                                                 Item templates            6- 15
+

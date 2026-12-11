@@ -1,0 +1,36 @@
+$1818              FMSetSysFont
+                   Loads a specified font into memory (if it's not already there), makes it unpurgeable,
+                   and makes it the system font.
+                   If JamNum of Jont!D = $0000, it is translated into the family number of the system
+                   font. If Jont!D = $00000000, it is translated into the font ID of the system font.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         JontID                  Long-Font ID
+
+                             f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors             $1B05         frnFontNtFndErr    Font not found
+                    $1B08        fmBadFamNumErr     Illegal family number
+                    $1B09        fmBadSizeErr       Illegal font size
+                    Memory Manager errors           Returne d unchanged
+                    ProDOS errors                   Returned unchanged
+
+C                   extern pascal void FMSetSy s Font ( fontID )
+
+                    FontID        fontID ;
+
+
+
+
+8-40       Font Manager routines
+

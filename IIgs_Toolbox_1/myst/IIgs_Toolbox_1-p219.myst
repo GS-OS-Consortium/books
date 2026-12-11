@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 219
+folio: "6-11"
+---
+
+:::{table} Table 6-2 (continued)
+Dialog item types
+| Item type | Description
+| userItem | Application-defined item, such as a picture whose appearance changes (dialogs only)
+| itemDisable + anyItem | If itemDisable is specified for an item, the Dialog Manager doesn't let the application know about events involving that item. For example, your application may not need to know every time the user types a character or clicks in an editLine item; you may need to look at the text only when the OK button is clicked. In this case, you would disable the editLine item. Standard buttons and check boxes should always be enabled so that your application will know when they've been clicked.
+:::
+
+:::{important}
+Don't confuse *disabling* a control with making one *inactive* with the Control Manager procedure {call}`HiliteControl`. When you want a control not to respond at all to being clicked, you make it inactive. An inactive control is dimmed to show that it's inactive, while a disabled control doesn't change its appearance. See Chapter 4, "Control Manager," for more information.
+:::
+
+An editLine item may initially either show default text or be empty. Text entry and editing are handled in the conventional way, as with the LineEdit Tool Set; in fact, the Dialog Manager usually calls LineEdit routines to handle text operations.
+
+The Apple-X, Apple-C, and Apple-V commands, respectively, cut, copy, and paste the current selection in the active editLine item, allowing you to copy and paste text between different editLine items (the cut/copy/paste mechanism preserves the space between words).
+
+The Tab key advances the cursor to the next editLine item in the item list, wrapping around to the first item if no other items remain. In an alert box or a modal dialog box (regardless of whether it contains an editLine item), pressing the Return key has the same effect as clicking the default button; in an alert box, the default button is identified in the alert template, whereas in a modal dialog box the default item is the item in the item list whose ID number is 1 (unless specified otherwise).

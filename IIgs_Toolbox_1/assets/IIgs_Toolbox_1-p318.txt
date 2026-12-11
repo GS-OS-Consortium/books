@@ -1,0 +1,45 @@
+To use journaling, you must place the address of the journaling driver in the Event
+Manager jump vector journa/Ptr; that is, you must place a $5C followed by the 3-byte
+address of the driver in journa/Ptr. The Event Manager then calls the journaling
+device driver by jumping through journa!Ptr. The journa!Ptr is set to $00000000
+when EMStartUp is executed.
+The journa!Flag variable controls whether journaling is active, and, if so, whether it
+is in recording or playback mode. If journa!Flag is set to 0, journaling is not active.
+If journa!Flag is a nonzero value, journaling is active. A positive value indicates
+recording mode, and a negative value indicates playback mode. The journa!Flag is
+set to $0000 when EMStartUp is executed. The locations of journa!Ptrand
+journa!Flag should be obtained by calling the Miscellaneous Tool Set routine
+GetAddr.
+If journaling is active, the routines GetNextEvent, EventAvail, GetMouse, Button,
+and TickCount will push information onto the stack and perform a JSL to the
+journaling device driver whose address is stored in journa!Ptr. The journaling driver
+should remove the information from the stack before returning with an RTL.
+The information pushed onto the stack is as follows:
+
+      previous contents
+        JournalF/ag              Word-Current value of the flag
+        journa/Code              Word-Code indicating the routine calling the journaling driver
+
+ --       resultPtr       --·    Long-POINTER to actual data returned by the calling routine
+
+                                ~SP
+
+Table 7-5 summarizes the values for journa!Code and resultPtr.
+
+Table 7-5
+Journal codes and resu lt pointers
+
+Journal                             Result pointer
+code value      Routine             values
+
+0               TickCount           LONG
+1               GetMouse            POINT
+2               Button              BOOLEAN
+4               GetNextEvent        Event record
+4               EventAvail          Event record
+
+
+
+
+7-20         Chapter 7: Event Manager
+

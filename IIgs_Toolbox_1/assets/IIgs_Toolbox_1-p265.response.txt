@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 265
+folio: "6-57"
+---
+
+::::{routine} $3315 GetNewDItem
+Adds a new item to a specified dialog's item list using a template.
+
+:::{important}
+You must not have any item with an ID of 0.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [long, itemTemplatePtr, "POINTER to an item template (see Figure 6-11)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150A | badItemType | Inappropriate item type
+$150B | newItemFailed | Item creation failed
+:::
+
+:::{c}
+extern pascal void GetNewDItem(theDialogPtr, itemTemplatePtr);
+
+GrafPortPtr theDialogPtr;
+
+ItemTempPtr itemTemplatePtr;
+:::
+::::
+
+(continued)

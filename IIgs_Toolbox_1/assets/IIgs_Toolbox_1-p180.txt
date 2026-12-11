@@ -1,0 +1,48 @@
+Table 5-1
+Desk Manager routines and their functions
+
+Routine                   Description
+
+Housekeeping routines
+DeskBootinit              Initializes the Desk Manager; called only by the Tool Locater-must not be
+                          called by an application
+DeskStartUp               Starts up the Desk Manager for use by an application
+DeskShutDown              Shuts down the Desk Manager when an application quits
+Desk Version              Returns the version number of the Desk Manager
+DeskReset                 Resets the Desk Manager; called only when the system is reset-must not be
+                          called by an application
+DeskStatus                Indicates whether the Desk Manager is active
+Installa tion routines
+InstallNDA                Installs a specified NDA in the system
+Install CD A              Installs a specified CDA in the system
+Classic desk accessory routines
+ChooseCDA                 Activates the Desk Manager and displays the CDA menu-must not be called
+                          by an application
+SetDAStrPtr               Changes the names of the built-in CDAs
+GetDAStrPtr               Returns the pointer to the names of the built-in CDAs
+New desk accessory routines
+OpenNDA                   Opens a specified NDA
+CloseNDA                  Closes a specified NDA
+CloseNDAbyWinPtr          Closes an NDA with a specified window pointer
+CloseAllNDAs              Closes all open NDAs
+FixAppleMenu              Adds the names of the NDAs to a specified menu
+GetNumNDAs                Returns the total number of NDAs currently installed
+SystemClick               Handles mouse-down events in a system (that is, desk accessory) window
+SystemEdit                Passes standard menu edits to system windows
+SystemTask                Causes a desk accessory to perform its periodic action
+SystemEvent               Previews all events returned to an application and indicates whether the event
+                          has been processed by a desk accessory
+State-saving routines
+SaveScrn                  Saves the 8()-column text screens in banks $00, $01, $EO, and $El-must not
+                          be called by an application
+RestScrn                  Restores the screen area saved by the Desk Manager-must not be called by an
+                          application
+SaveAll                   Saves all the variables that the Desk Manager preserves when the CDA menu is
+                          activated-must not be called by an application
+RestAll                   Restores all the variables that the Desk Manager preserves when the CDA menu
+                          is activated-must not be called by an application
+
+
+
+5-2          Chapter 5: Desk Manager
+

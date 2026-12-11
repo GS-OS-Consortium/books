@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 218
+folio: "6-10"
+---
+
+### Item types
+
+The **item type** identifies the type of a dialog item. The type is specified by a predefined constant or combination of constants, as listed in Table 6-2. Figure 6-5 illustrates some of these item types.
+
+:::{figure} figures/figure-6-5.png
+:label: fig-6-5
+Item types
+:::
+
+:::{table} Dialog item types
+| Item type | Description
+| buttonItem | Standard button control
+| checkItem | Standard check box control
+| radioItem | Standard radio button control
+| scrollBarItem | Special scroll bar for dialog boxes
+| userCtlItem | Application-defined control
+| userCtlItem2 | Application-defined control
+| statText | Static text; text cannot be edited (several lines allowed)
+| longStatText | Static text; text cannot be edited (several lines allowed)
+| longStatText2 | Static text; text cannot be edited and can contain embedded commands (several lines allowed)
+| editLine | Text that can be edited (dialog boxes only); the Dialog Manager accepts text typed by the user and allows editing (one line only)
+| iconItem | Icon
+| picItem | QuickDraw II picture
+:::

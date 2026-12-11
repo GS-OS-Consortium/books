@@ -1,0 +1,65 @@
+---
+title: ""
+pdf_page: 202
+folio: "5-24"
+---
+
+### Alternate-display-mode desk accessory
+
+Your alternate-display-mode desk accessory should contain code similar to the following:
+
+```
+AltDispDA        anop
+
+                 dc       i1'StrEnd-StrStart'                ; Length of string
+
+StrStart         dc       c'Alternate Display Mode'          ; Name you want
+
+StrEnd           dc       i4'Open'
+
+                 dc       i4'ShutDown'
+
+
+
+Open             sep      #$30                               ; 8-bit m and x
+
+                 longa    off
+
+                 longi    off
+
+                 phb                                         ; Save data bank register
+
+                 lda      #$00                               ; Set db reg to $00
+
+                 pha
+
+                 plb
+
+                 jsl      $E100A4                            ; Alternate display mode vector
+
+                 plb                                         ; Restore data bank register
+
+                 rep      #$30                               ; 16-bit m and x
+
+                 longa    on
+
+                 longi    on
+
+ShutDown         rtl
+```
+
+### Table of strings
+
+The table of strings pointed to by *stringTablePtr* must look like this:
+
+```
+StringTable      dc       i4'titlestr'                       ; Title line
+
+                 dc       i4'controlstr'                     ; Control Panel
+
+                 dc       i4'quitstr'                        ; Quit
+
+                 dc       i4'selectstr'                      ; Select string
+```
+
+The strings currently used are discussed in the following sections.

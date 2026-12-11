@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 322
+folio: "7-24"
+---
+
+#### Devices communicating through the serial port
+
+If the device communicates through the serial port, install the device driver by taking the following steps:
+
+1. Load the driver code into memory.
+2. Determine to which port the device is connected. Store the port number in the appropriate byte of the device driver header (described in the section "Writing Device Drivers" in this chapter).
+3. Initialize the device by calling the Serial Init routine.
+
+:::{note} Note
+For more information about the Serial Init routine and for more details about the next two steps, consult the *Apple IIGS Firmware Reference*.
+:::
+
+4. Install the driver in the serial firmware's completion vector by issuing a SetIntInfo call to the serial firmware. The command list for the call should specify that *character available* interrupts be passed to the driver.
+5. Turn on buffering by calling the Serial Write routine with the following three characters: Control-I, B, E.
+
+#### Devices communicating through the Apple Desktop Bus
+
+If the device communicates through the Apple Desktop Bus (ADB), install the device driver as follows:
+
+1. Load the driver code into memory.
+2. Determine the address number assigned to the device. Store the address number in the appropriate byte of the device driver header (described in the section "Writing Device Drivers" in this chapter).
+3. Install the driver in the ADB firmware's SRQ List completion vector by calling the SRQPoll routine in the ADB Tool Set (see Chapter 3, "Apple Desktop Bus Tool Set").
+4. Enable SRQ for the device by calling the SendInfo routine in the ADB Tool Set.

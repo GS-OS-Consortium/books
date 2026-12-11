@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 185
+folio: "5-7"
+---
+
+When the Desk Manager calls the open routine, it puts 4 bytes on the stack before it pushes the RTL address. The open routine must replace those 4 bytes with a pointer to its window and leave the RTL address intact.
+
+The close routine has no inputs or outputs. However, it must be able to work even if the desk accessory is not open when the routine is called.
+
+The action code is passed to the action routine in the A register; other information is passed to the action routine in the X and Y registers. The possible action codes are shown in Table 5-3.
+
+:::{table} New desk accessory action codes
+| Code | Action | Description
+| 1 | eventAction | Passed when an event must be handled by the desk accessory. The X and Y registers contain a pointer to the event record (low-order word in X, high-order word in Y). The only events that can be passed to an NDA are ButtonDown, ButtonUp, KeyDown, AutoKeyDown, Update, and Activate. Update and Activate events for a desk accessory are always passed to it. The other four are passed to it only if the *eventMask* indicates that they should be passed.
+| 2 | runAction | Passed when the specified time period has elapsed.
+| 3 | cursorAction | Passed to a desk accessory if it is the frontmost window when SystemTask is called. This allows the desk accessory to change the cursor when it is over the NDAs window.
+| 4 | Not used |
+| 5 | undoAction | These codes are passed to a desk accessory when the application determines that the user has selected one of these edit commands from the Edit menu. The action call should return a Boolean value in the A register indicating whether the command was handled.
+| 6 | cutAction |
+| 7 | copyAction |
+| 8 | pasteAction |
+| 9 | clearAction |
+:::
+
+The InitRoutine is called for each installed NDA every time DeskStartUp or DeskShutDown is called. The Desk Manager passes a variable in the A register to indicate whether a DeskStartUp or DeskShutDown call is being made. A 0 indicates a shutdown call; a nonzero value indicates a startup call.
+
+:::{note} As part of its cleanup process
+ProDOS 16 shuts down all new desk accessories every time it starts an application.
+:::

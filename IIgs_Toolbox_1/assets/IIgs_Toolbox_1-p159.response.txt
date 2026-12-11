@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 159
+folio: "4-69"
+---
+
+::::{routine} $1610 MoveControl
+Moves a specified control to a new location within its window. The upper-left corner of the control's enclosing rectangle is moved to the horizontal and vertical coordinates *newX* and *newY* (given in the local coordinates of the control's window); the bottom-right corner is adjusted accordingly to keep the size of the rectangle the same as before. If the control is currently visible, it's hidden and then redrawn at its new location.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newX, "New X origin of control, in local coordinates"]
+- [word, newY, "New Y origin of control, in local coordinates"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MoveControl (newX, newY, theControlHandle);
+
+    Integer     newX;
+
+    Integer     newY;
+
+    CtlRecHndl  theControlHandle;
+
+You can also use the following alternate form of the call:
+extern pascal void MoveControl (newPos, theControlHandle);
+
+    Point       newPos;
+
+    CtlRecHndl  theControlHandle;
+:::
+::::

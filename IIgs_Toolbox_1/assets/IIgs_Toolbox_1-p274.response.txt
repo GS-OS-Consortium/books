@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 274
+folio: "6-66"
+---
+
+### More about ModalDialog and events
+
+ModalDialog gets each event by calling the Event Manager routine {call}`GetNextEvent`. If the event is a mouse-down event outside the content region of the dialog window, ModalDialog emits sound number 1 (which is preset to sound a single beep) and gets the next event; otherwise, it filters and handles the event as described next.
+
+:::{note} Once before getting each event, ModalDialog calls SystemTask, a Desk Manager routine that must be called regularly so that desk accessories will work properly.
+:::
+
+If the filter procedure pointed to by `filterProcPtr` returns TRUE, ModalDialog will return immediately rather than handle the event; in this case, the filterProc procedure sets `itemHit` to the item ID that ModalDialog should return.
+
+If you want the filter procedure to handle a special event and prevent ModalDialog from handling it, but don't want to leave ModalDialog, change the `what` field of the Event Record to `nullEvent` and return FALSE.
+
+ModalDialog handles events for which the filterProc procedure returns FALSE as follows:
+
+- For an activate or update event for the dialog window, ModalDialog activates or updates the window.
+- For a mouse-down event in an editLine item, ModalDialog responds to the mouse activity as appropriate (displaying an insertion point or selecting text).
+- For a key-down event with an editLine item present, text entry and editing are handled in the standard way, with the following exception: If the Apple key is pressed, the event is ignored unless the default filter is used. In any case, ModalDialog returns if the editLine item is enabled, or does nothing if the editLine item is disabled.
+- For a key-down event with no editLine item present, ModalDialog does nothing.
+- For a mouse-down event in any control (except scroll bars), ModalDialog calls the Control Manager routine {call}`TrackControl`. If the mouse button is released inside the control and the control is enabled, ModalDialog returns; otherwise, it does nothing.
+- For a mouse-down event in a scroll bar item, ModalDialog calls the Control Manager routine {call}`TrackControl` with a special action procedure that calls your dialog scroll bar action procedure.
+- For a mouse-down event in any other enabled item in the dialog box, ModalDialog returns.
+- For a mouse-down event in any other disabled item or in no item, or if any other event occurs, ModalDialog does nothing.

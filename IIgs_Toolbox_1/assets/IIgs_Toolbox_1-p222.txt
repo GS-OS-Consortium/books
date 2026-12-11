@@ -1,0 +1,46 @@
+For a longStarrext item, itemDescr is a pointer to the beginning of the text, and
+item Value is the word length of the text CO to 32767 characters). An example of
+typical itemDescrand itemValue parameters you would use for a longStarrext item is
+as follows, where itemDescr is a pointer to the text shown in the code fragment
+myLongText       de       e ' This is a really very ... ', h ' 0D '
+
+                 de       e ' very . .. very ... ', h ' 0D '
+
+
+
+                 de       e ' long text, that eontains ', h ' 0D '
+
+                 de        e ' more than 255 eharaeters ', h ' 0D '
+
+                 de        e ' so that I need a LongStatText ' ,h ' OD'
+
+                 de        e ' item to print it in a single item ' ,h ' 0D '
+
+EndLongText anop
+
+and item Value is
+EndLongText-myLongText
+
+For an editLine item, itemDescr is a pointer to the default string containing the
+default text that first appears in the item when the dialog comes up, and item Value is
+the maximum allowed length of the editable string (0 to 255 characters). An example
+of typical itemDescr and item Value parameters you would use for an editLine item is
+as follows, where itemDescr is a pointer to the Sl:!ing
+EditLStr          str      'Untitled'          ; default string
+
+and itemValue is 15 characters (the maximum length for a ProDOS filename).
+If you pass O for itemDescr, the line will not contain any default text.
+If the item is the first editLine item to be created, it will be the current active editLine
+item, and the default text (if there is any) will be selected.
+For a scrollBaritem, itemDescr is a pointer to a special action procedure that is
+called during initialization and scrolling. This procedure can, for example, change
+the appearance of different items in the dialog in real time while the user is scrolling
+the scroll bar, and it will do so without reporting anything to the application. In fact,
+if the scrollBarltem is disabled, the application will not even know that the user
+clicked in it.
+
+
+
+
+6- 14        Chapter 6: Dialog Manager
+

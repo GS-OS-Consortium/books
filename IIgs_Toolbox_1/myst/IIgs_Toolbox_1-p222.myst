@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 222
+folio: "6-14"
+---
+
+For a longStatText item, *itemDescr* is a pointer to the beginning of the text, and *itemValue* is the word length of the text (0 to 32767 characters). An example of typical *itemDescr* and *itemValue* parameters you would use for a longStatText item is as follows, where *itemDescr* is a pointer to the text shown in the code fragment
+
+```
+myLongText       dc       c'This is a really very...',h'0D'
+                 dc       c'very... very...',h'0D'
+                 ...
+                 dc       c'long text, that contains',h'0D'
+                 dc       c'more than 255 characters',h'0D'
+                 dc       c'so that I need a LongStatText',h'0D'
+                 dc       c'item to print it in a single item',h'0D'
+EndLongText anop
+```
+
+and *itemValue* is
+
+```
+EndLongText-myLongText
+```
+
+For an editLine item, *itemDescr* is a pointer to the default string containing the default text that first appears in the item when the dialog comes up, and *itemValue* is the maximum allowed length of the editable string (0 to 255 characters). An example of typical *itemDescr* and *itemValue* parameters you would use for an editLine item is as follows, where *itemDescr* is a pointer to the string
+
+```
+EditLStr         str      'Untitled'          ; default string
+```
+
+and *itemValue* is 15 characters (the maximum length for a ProDOS filename).
+
+If you pass 0 for *itemDescr*, the line will not contain any default text.
+
+If the item is the first editLine item to be created, it will be the current active editLine item, and the default text (if there is any) will be selected.
+
+For a scrollBarItem, *itemDescr* is a pointer to a special action procedure that is called during initialization and scrolling. This procedure can, for example, change the appearance of different items in the dialog in real time while the user is scrolling the scroll bar, and it will do so without reporting anything to the application. In fact, if the scrollBarItem is disabled, the application will not even know that the user clicked in it.

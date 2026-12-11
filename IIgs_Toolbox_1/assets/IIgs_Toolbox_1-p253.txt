@@ -1,0 +1,32 @@
+$1615              DrawDialog
+                   Draws the contents of a specified dialog box. Since the normal sequence of
+                   IsDialogEvent and DialogSelect handles dialog window updating, this procedure is
+                   useful only in unusual situations. You would call it, for example, to display a dialog
+                   box that doesn't require any response but merely tells the user what's going on during
+                   a time-consuming process.
+
+Parameters
+
+Stack before call
+    previous contents
+
+      theDialogPtr             Long-POINTER to the dialog's GrafPort
+
+                            f-SP
+
+Stack after call
+
+ previous contents '
+--------f-SP
+
+Errors             None
+
+C                  extern pascal void DrawDi a log (theDi a logPtr )
+
+                   GrafPortPtr       theDialogPtr ;
+
+
+
+
+                                                                    Dialog Manager routines         6-45
+

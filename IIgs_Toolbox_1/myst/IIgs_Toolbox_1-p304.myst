@@ -1,0 +1,27 @@
+---
+title: "Event records"
+pdf_page: 304
+folio: "7-6"
+---
+
+## Event records
+
+Every event, including a null event, is represented by an **event record** containing all pertinent information about that event. The event record includes the following information:
+
+- The type of event
+- Event-specific information, such as which key the user pressed or which window is being activated
+- The time the event was posted
+- The location of the mouse at the time the event was posted (in global coordinates)
+- The state of the mouse buttons and modifier keys at the time the event was posted
+
+Every event, including a null event, has a 16-byte event record containing the preceding information defined as follows:
+
+:::{grid}
+what | WORD | Event code
+message | LONG | Event message
+when | LONG | Tick count
+where | POINT | Mouse location
+modifiers | WORD | Modifier flags
+:::
+
+The *when* field contains the number of ticks since the system was last started, and the *where* field gives the location of the mouse, in global coordinates, at the time the event was posted. The other three fields are described in the following sections.

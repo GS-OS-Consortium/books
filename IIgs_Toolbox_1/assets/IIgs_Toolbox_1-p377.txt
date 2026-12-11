@@ -1,0 +1,49 @@
+C                  extern pascal Longword ChooseFont (currentID ,famSpecs)
+
+                   FontID        current ID ;
+
+                   Word        famSpecs;
+
+                   •:• Note: C Pascal-type functions do not deal properly with data structures returned
+                       on the stack. The Long result returned by this call can be passed to any calls
+                       requiring a font ID as a parameter. You cannot use the C dot operator to access the
+                       individual font ID fields within the value returned by this call.
+
+
+Tool sets required for ChooseFont
+In addition to the tool sets required by the Font Manager, the ChooseFont routine
+requires the minimum versions of the tool sets shown in Table 8-4 to be loaded and
+started up.
+
+Table 8-4
+ChooseFont routine-other tool sets required
+Tool set        Tool set                        Minimum version
+number          name                            needed
+
+
+$03    #03      Miscellaneous Tool Set          1.2
+$OE    #14      Window Manager                  1.3
+$10    #16      Control Manager                 1.3
+$14    #20      LineEdit Tool Set               1.0
+$15    #21      Dialog Manager                  1.0
+$1C    #28      List Manager                    1.0
+
+
+Interaction with the user
+After the dialog box is drawn, the user can select a new family, style, and size. When
+a new family is selected, the list of sizes is updated to contain all available sizes for the
+selected family. The size list can hold a maximum of 12 sizes; however, any valid size
+can be entered in the Other Size text entry area. Keyboard input other than
+numbers, Return, Backspace, Left Arrow, Right Arrow, Control-F, Control-X, or
+Control-Y causes a beep. Clicking the mouse outside the dialog box also causes a
+beep.
+The user can confirm or cancel the new selection. If the user cancels the selection,
+selected!D returns $00000000. If the user attempts to confirm a selection with an
+illegal size, an alert will be posted, and the size will be highlighted.
+
+•:• Note: The size list will display the sizes of all available, real fonts.
+When the user has confirmed a valid selection, the selected font is automatically
+installed. The font ID of the selected font is then returned in selectedID.
+
+                                                                               Font Manager routines   8-27
+

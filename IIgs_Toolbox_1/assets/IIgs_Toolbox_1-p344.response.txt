@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 344
+folio: "7-46"
+---
+
+::::{routine} $1306 SetSwitch
+Generates a switch event.
+
+:::{important}
+Only switcher-type applications should make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSwitch()
+:::
+::::

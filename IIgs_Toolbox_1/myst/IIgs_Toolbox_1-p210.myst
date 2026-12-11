@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 210
+folio: "6-2"
+---
+
+:::{table} Dialog Manager routines and their functions
+| Routine | Description
+| --- | ---
+| Housekeeping routines |
+| {call}`DialogBootInit` | Initializes the Dialog Manager; called only by the Tool Locator—must not be called by an application
+| {call}`DialogStartUp` | Starts up the Dialog Manager for use by an application
+| {call}`DialogShutDown` | Shuts down the Dialog Manager and frees any memory allocated by the Dialog Manager
+| {call}`DialogVersion` | Returns the version number of the Dialog Manager
+| {call}`DialogReset` | Resets the Dialog Manager; called only when the system is reset—must not be called by an application
+| {call}`DialogStatus` | Indicates whether the Dialog Manager is active
+| Dialog creation and disposal routines |
+| {call}`NewModalDialog` | Creates a specified modal dialog and returns a pointer to the GrafPort of the new dialog
+| {call}`NewModelessDialog` | Creates a specified modeless dialog and returns a pointer to the GrafPort of the new dialog
+| {call}`GetNewModalDialog` | Creates a modal dialog and returns a pointer to the port of the new dialog
+| {call}`CloseDialog` | Removes a specified dialog window from the screen and deletes it from the window list
+| Item creation and removal routines |
+| {call}`NewDitem` | Adds a new item to the dialog's item list
+| {call}`GetNewDitem` | Adds a new item to a specified dialog's item list using a template
+| {call}`RemoveDitem` | Removes a specified item from a specified dialog and erases it from the screen
+| Dialog event-handling routines |
+| {call}`ModalDialog` | If the frontmost window is a modal dialog box, ModalDialog repeatedly gets and handles events in the dialog's window
+| {call}`ModalDialog2` | If the frontmost window is a modal dialog, ModalDialog2 repeatedly gets and handles events in the dialog's window; after handling an event involving an enabled dialog item, it returns with the part code and the item ID in {var}`itemHitInfo`
+| {call}`IsDialogEvent` | Determines whether a specified event needs to be handled as part of a modeless dialog
+| {call}`DialogSelect` | Handles an event as part of a specified modeless dialog
+| {call}`DlgCut` | Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit procedure LECut to the currently selected editLine item
+| {call}`DlgCopy` | Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit routine LECopy to the current editLine item
+| {call}`DlgPaste` | Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit routine LEPaste to the current editLine item
+| {call}`DlgDelete` | Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit routine LEDelete to the current editLine item
+| {call}`DrawDialog` | Draws the contents of a specified dialog box
+:::

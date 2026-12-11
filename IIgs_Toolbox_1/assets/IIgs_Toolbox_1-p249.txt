@@ -1,0 +1,36 @@
+    $1315               DlgCopy
+                        Checks whether a specified dialog has any editLine items and, if so, applies the
+                        LineEdit routine LECopy to the current editLine item. You can call DlgCopy to
+                        handle the Copy editing command when a modeless dialog window is active.
+
+    Parameters
+
+    Staclc before call
+
+        previous contents
+            theDialogPtr            Long-POINTER to the dialog's GrafPort
+
+                                  ~SP
+
+
+    Staclc after call
+
+
+    -
+        previous contents
+        -    - --    - - - ~SP
+                                I
+    Errors              None
+
+    C                   e x tern pascal void DlgCop y( theDialogPtr)
+
+                        Pointer       theDialogPtr ;
+
+
+
+
+                                                                                                           6-41
+
+l
+                                                                          Dialog Manager routines
+

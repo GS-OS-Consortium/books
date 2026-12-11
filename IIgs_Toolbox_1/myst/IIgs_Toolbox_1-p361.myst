@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 361
+folio: "8-11"
+---
+
+### FontSpecBits flag
+
+The FontSpecBits flag is used by certain Font Manager calls to restrict the range of fonts available to that call. The effects of the FontSpecBits are cumulative; for example, $0011 means "allow only fonts in memory with the specified family number and style, real or unreal, any size."
+
+The values for the various bits in the FontSpecBits flag are shown in Figure 8-6.
+
+:::{figure} figures/fontspecbits-values.png
+:label: fig-fontspecbits-values
+FontSpecBits values
+:::
+
+The calls that use the FontSpecBits bit flag generally also need a *fontID* parameter, which consists of a family number, style, and point size.
+
+:::{note} Note
+Even if *anyStyleBit* is set to 1, only styles that partially match the requested style will be supplied. If you want the style parameter to be completely ignored, set *anyStyleBit* to 1 and the style byte in the *fontID* parameter of the call to $FF, which is partially matched by all font styles.
+:::

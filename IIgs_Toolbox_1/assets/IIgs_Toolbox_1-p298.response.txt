@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 298
+folio: "6-90"
+---
+
+:::{table} Dialog Manager data structures
+| Name | Offset | Type | Definition
+| DialogTemplate | | |
+| dtBoundsRect | $00 | Rect | Dialog bounds rectangle
+| dtVisible | $08 | Boolean | TRUE if dialog is to be visible
+| dtRefCon | $0A | Long | Reserved for application use
+| dtItemList | $0E | ItemTempPtr | Points to first item in item list; list terminated by a<br>NIL pointer
+| IconRecord | | |
+| iconRect | $00 | Rect | Bounds rectangle (width is multiple of 8) of<br>rectangle enclosing icon
+| iconImage | $08 | Array | Pixel image
+| ItemTemplate | | |
+| itemID | $00 | Word | Number identifying item
+| itemRect | $02 | Rect | Display rectangle, in local coordinates
+| itemType | $0A | Word | Type of item (button, check, scroll, and so on)
+| itemDescr | $0C | Pointer | Item descriptor
+| itemValue | $10 | Word | Item value
+| itemFlag | $12 | Word | Bit flag (0 for default)
+| itemColor | $14 | CtlColorTablePtr | Pointer to color table (NIL for default)
+| UserCtlItemPB | | |
+| defProcParm | $00 | LongProcPtr | Address of definition procedure
+| titleParm | $04 | Pointer | Pointer to title string
+| param2 | $08 | Word | First parameter
+| param1 | $0A | Word | Second parameter
+:::
+
+Note: The actual assembly-language equates have a lowercase o (the letter) in front of all of the names given in this table.
+
+:::{table} Dialog Manager error codes
+| Code | Name | Description
+| $150A | badItemType | Inappropriate item type
+| $150B | newItemFailed | Item creation failed
+| $150C | itemNotFound | No such item
+| $150D | notModalDialog | Frontmost window not a modal dialog window
+:::

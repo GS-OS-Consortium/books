@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 383
+folio: "8-33"
+---
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, famNum, "Family number"]
+- sp
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word FindFamily(famSpecs, positionNum, namePtr);
+Word         famSpecs;
+Word         positionNum;
+Pointer      namePtr;
+:::

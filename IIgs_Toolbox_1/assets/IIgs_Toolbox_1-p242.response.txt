@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 242
+folio: "6-34"
+---
+
+Alert handles the events for which the filter procedure returns FALSE as follows:
+
+* If the mouse button is pressed in a control, Alert calls the Control Manager routine {call}`TrackControl`. If the mouse button is released inside the control and the control is enabled, Alert returns; otherwise, it does nothing.
+* If the mouse button is pressed in any other enabled item, Alert simply returns. If it's pressed in any other disabled item or in no item, or if any other event occurs, Alert does nothing.
+
+Before returning to the application with the item number, Alert removes the alert box from the screen. (Alert disposes of the alert window and its associated data structures, the item list, and the items.)
+
+:::{note} The Alert routine's removal
+The Alert routine's removal of the alert box would not be the desired result if the user clicked a check box or radio button; however, alerts normally contain only static text, icons, pictures, and buttons that are supposed to make the alert box go away. If your proposed alert box contains other items besides these, consider whether it might be more appropriate as a dialog box.
+:::

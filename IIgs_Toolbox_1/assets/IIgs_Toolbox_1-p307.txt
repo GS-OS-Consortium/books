@@ -1,0 +1,59 @@
+I'
+     Figure 7-1 shows the bit positions of the modifier flags.
+
+
+                                J1sJ14J13l12l1111019 I a17 I 6 Is I 4I 3I 2 I 1Io I
+                                       J
+                                                                  l~ - - - ~J
+
+                        ReseNe~
+                              keyPod
+              Key pressed on keypad = 1
+            Key pressed on keyboard = 0
+
+                               contro/Key -
+                  Control key was down = 1
+               Control key was not down = O
+
+                                  optionKey -
+                     Option key was down = l
+                  Option key was not down = O
+
+                                     copsLock -
+                     Caps Lock key was down = 1
+                  Caps Lock key was not down = 0
+
+                                              shiffKey -
+                                 Shift key was down = l
+                            Shift key was not down = 0
+
+                                            opp/eKey -
+                                Apple key was down = 1
+                             Apple key was not down = 0
+
+                                              btn0State -
+                                 Mouse button Owas up = 1
+                               Mouse button Owas down = 0
+
+                                                   btn 1Stote -
+                                     Mouse button 1 was up = 1
+                                   Mouse button 1 was down = 0
+
+                                                            Reserved -
+
+                                                                 chongeF/og -
+     Active window changing from application to system window, or vice versa= 1
+                                                                No change= 0
+
+                                                                   oct,veFlog -
+                      Window pointed to by event message was being activated = 1
+                                              Window was being deactivated = 0
+
+     Figure 7-1
+     Modifier flags in event record
+
+
+
+
+                                                                                      Event records   7-9
+

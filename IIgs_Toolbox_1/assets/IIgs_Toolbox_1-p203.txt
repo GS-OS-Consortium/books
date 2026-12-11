@@ -1,0 +1,56 @@
+Title string
+The title string must be exactly 39 characters long and must be built in a manner
+similar to the following:
+title s tr       de      h ' SA AO 41 AO '                    Bar - spac e -Apple-spa c e c h a r act ers
+
+                 de      c ' Desk Accessories '               Note space after s t r in g
+
+                 de      18h ' 20 '                           Invers e
+
+                 de      h ' SF 00 '                          Bar a nd term inato r
+
+If you change the title (Desk Accessories in the preceding example), you should also
+change the number (18 here) appropriately. The number specifies the number of
+inverse spaces to display.
+•:• Note: The strings used for titles by the Desk Manager are C strings (strings
+    terminated by $00); thus, there is no length byte.
+
+
+Control string
+The control string must be less than 34 characters long.
+controlstr       de      c' Control Panel '
+
+                 de      h ' 00 '
+
+
+Quit string
+The quit string must be less than 34 characters long.
+qu it s tr       de       c ' Quit '
+
+                 dC       h I 00 I
+
+
+
+Select string
+This string must be exactly 39 characters long and must be built similar to the
+following :
+selectstr        de       h ' SA '
+
+                 de       c ' Select       I
+                                                              Not e space bef ore a nd after s trin g
+
+                 de       h ' 4A AO 4B '
+
+                 de       17h ' A0 '
+
+                 de       c ' Open :   I
+                                                              Note space a fter st r ing
+
+                 de       h ' 4D AO AO SF 00 '
+
+If you change the length of the words (Select or Open), you should alter the number
+17 in the fourth line of the example. This alters the number of spaces between Select
+and Open.
+
+                                                                         Desk Manager routines              5-25
+

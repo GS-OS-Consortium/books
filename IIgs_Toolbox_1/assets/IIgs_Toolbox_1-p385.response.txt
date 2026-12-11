@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 385
+folio: "8-35"
+---
+
+:::{errors}
+$1B08 | fmBadFamNumErr | Illegal family number; *famNum* = $FFFF and *anyFamBit* = 0
+$1B09 | fmBadSizeErr | Illegal font size; *size* = $00 and *anySizeBit* = 0
+:::
+
+:::{c}
+extern pascal void FindFontStats(desiredID, fontSpecs, positionNum, resultPtr);
+
+FontID desiredID;
+
+Word fontSpecs;
+
+Word positionNum;
+
+FontStatRecPtr resultPtr;
+:::
+
+### FindFontStats example
+
+To get the *FontStatBits* of a particular font, you could take the following steps:
+
+1. Use the font ID of the font as *desiredID* in the call.
+
+2. Set *fontSpecs* in the call to $0000 (which means find a font with the family number, style, and size as specified in *desiredID*, whether the font is in memory or not, and whether it is scaled or real).
+
+3. Set *positionNum* in the call to 1 (you want to find the first such font, and there shouldn't be more than one for this example, since the family number, style, and size are completely specified).
+
+In assembly language, the instructions would look like this, if the desired font has a family number of 6, a size of 12, and a style of 0:
+
+```
+PushLong #$0C000006 ; desiredID
+
+PushWord #$0000 ; fontSpecs
+
+PushWord #$0001 ; positionNum
+
+PushPtr FontStatRec
+
+_FindFontStats
+```
+
+If the font exists, the *resultStats* field of the returned *FontStatRec* contains the *FontStatBits* for the font (the *resultID* field of the *FontStatRec* is redundant in this case, because it must be equal to *desiredID*).
+
+If the font doesn't exist, the *notFoundBit* of the *resultStats* field of the *FontStatRec* provides the information (all other bits of that field and the other field of *FontStatRec* are undefined).

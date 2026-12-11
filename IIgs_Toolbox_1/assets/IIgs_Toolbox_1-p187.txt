@@ -1,0 +1,40 @@
+$0105        DeskBootlnit
+             Initializes the Desk Manager; called only by the Tool Locator.
+
+
+             Warning
+             An application must never make this call.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+$0205        DeskStartUp
+             Starts up the Desk Manager for use by an application. An application must make this
+             call if it wishes to support desk accessories.
+
+
+             Important
+             Your application must make this call before it makes any other Desk Manager
+             calls. In addition, a ll of the tools required by NDAs must be started up before this
+             call Is made . It is a lso important that applications not make this ca ll unless they
+             comp letely support NDAs.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            e x tern pascal void DeskStartUp ()
+
+
+
+
+                                                 Desk Manager housekeeping routines             5-9
+

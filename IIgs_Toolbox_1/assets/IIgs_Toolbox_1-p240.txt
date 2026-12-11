@@ -1,0 +1,51 @@
+Alert template
+Alert gets its parameters from an alert template. The definition of an alert template is
+shown in Figure 6-8.
+
+Offset     Field
+    $0 ~ - - - - ~
+
+
+       2
+       3                         Four words-RECT data structure defining dialog box's enclosing rectangle
+                tBaundsRec
+       4
+       5
+       6
+       7 1--------<
+       8    atAlertlD Word-Number uniquely identifying alert
+       9
+   OA 1 - - - - - - - 1
+           ,___a_tSt_a_ge_,_   _, Byte-Stage byte for first stage of alert (see Figure 6-9)
+   OB            atstage2        Byte-Stage byte for second stage of alert (see Figure 6-9)
+   QC            atStageJ        Byte-Stage byte for third stage of a lert (see Figure 6-9)
+   oD            atstage4        Byte-Stage byte for fourth stage of alert (see Figure 6-9)
+   0E
+   0 F           ltem1Pfr        Long-POINTER to first item's template; item template is defined
+    10                                 in the section ' Item Template' in this chapter
+   11 1 - - - - - - - 1
+   12
+   13      ltem2Pfr     Long-POINTER to second item's template
+   14
+   15 ,___ _ __,
+
+
+
+
+                  /temPfr        Long-POINTER to last item's template
+
+
+
+
+                terminator       Long-NIL POINTER terminating Item list
+
+
+
+Figure 6-8
+Alert template
+
+
+
+
+6-32              Dialog Manager routines
+

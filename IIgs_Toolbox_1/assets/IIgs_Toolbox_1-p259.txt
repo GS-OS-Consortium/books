@@ -1,0 +1,33 @@
+$3715              GetDefButton
+                   Returns the ID of the default button item in a specified dialog. If the dialog does not
+                   contain any default button, GetDeffiutton returns 0.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace               Word-Space for result
+
+      theDialogPtr             Long- POINTER to the dialog's GrafPort
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       dejButtonID             Word-ID of dialog default button, or 0
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word GetDefButton (theD i alogPtr )
+
+                   GrafPortPtr        theDialogPtr ;
+
+
+
+
+                                                                       Dialog Manager routines          6-51
+

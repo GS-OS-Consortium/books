@@ -1,0 +1,41 @@
+---
+title: NewModelessDialog
+pdf_page: 280
+folio: "6-72"
+---
+
+::::{routine} $0B15 NewModelessDialog
+Creates a specified modeless dialog and returns a pointer to the GrafPort of the new dialog. Modeless dialogs are described in the section "Dialog and Alert Windows" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, dBoundsRectPtr, "POINTER to RECT defining window bounds rectangle"]
+- [long, dTitlePtr, "POINTER to string for dialog's title; NIL if no title"]
+- [long, dBehindPtr, "POINTER to window the dialog should be behind"]
+- [word, dFlag, "Bit flag describing the dialog's frame"]
+- [long, dRefCon, "Reserved for application use"]
+- [long, dFullSizePtr, "POINTER to RECT to be used as content's zoomed size"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort; NIL if error"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors
+:::
+
+:::{c}
+Returned unchanged
+:::
+::::

@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 398
+folio: "8-48"
+---
+
+::::{routine} $131B LoadSysFont
+Makes the system font current without forcing the application to know its font ID. The routine then enlarges the QuickDraw II text buffer (if necessary) to handle the system font. Finally, the routine sets the *fontID*, *txFace*, and *txSize* fields of the current GrafPort to the font ID, style, and size of the system font.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void LoadSysFont ()
+:::
+::::

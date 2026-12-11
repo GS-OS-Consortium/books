@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 279
+folio: "6-71"
+---
+
+### More about NewModalDialog parameters
+
+The rectangle pointed to by *dBoundsRectPtr* determines the dialog window's size and location and must be specified in global coordinates. Remember that the top coordinate of this rectangle should be at least 25 pixels below the top of the screen for a modal dialog to allow for the menu bar.
+
+If the *dVisibleFlag* parameter is TRUE, the dialog window is drawn on the screen. If it's FALSE, the window is initially invisible and may later be shown by a call to the Window Manager routine {call}`ShowWindow` or {call}`SelectWindow`.
+
+:::{note} NewModalDialog generates an update event
+{call}`NewModalDialog` generates an update event for the entire window contents, so the items aren't drawn immediately. Thus, the routine allows you to perform some processing on the items before you draw them. However, if you change the value of an item or its text, the Control Manager draws the item immediately. If you find that all the items should be drawn at the same time, make the dialog invisible initially and then call {call}`ShowWindow`.
+:::
+
+The *dRefCon* parameter is reserved for the application use.
+
+{call}`NewModalDialog` sets the font of the dialog window's GrafPort to the system font or, if you previously called {call}`SetDAFont`, to the specified font. It also sets the dialog type in the dialog record to `Modal_Type`.

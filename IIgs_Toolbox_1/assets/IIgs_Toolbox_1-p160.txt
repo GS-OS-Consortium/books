@@ -1,0 +1,42 @@
+, $0910               NewControl
+                      Creates a control, adds it to the beginning of a specified control list, and returns a
+                      handle to the new control. The field that determines highlighting is set to O (no
+                      highlighting). NewControl does not draw the control.
+                      •:• Note: The control definition procedure may perform additional initialization,
+                        including changing any of the control record fields. The scroll bar is the only
+                        standard control for which additional initialization is performed; its control
+                        definition procedure computes the thumb and the page region from
+                        boundsRectPtr and flag.
+
+ Parameters
+
+ Stack before call
+      previous contents
+ --      longspace         --·    Long-Space for result
+
+
+ -- theWindowPtr           --·    Long-POINTER to window owner
+
+
+ -- boundsRectPtr          -- ·   Long-POINTER to RECT data structure defining enclosing rectangle
+
+ --        titlePtr        --·    Long-POINTER to title string (ct/Data)
+
+            flag                  Word-Bit flag (see Figure 4-26)
+           value                  Word--Control's starting value
+          paraml                  Word-Additional parameter (view size for scroll bars)
+          param2                  Word-Additional parameter (data size for scroll bars)
+
+ --      dejProcPtr        --·    Long-POINTER to definition procedure, or standard control value
+
+
+ --        re/Con          -- ·   Long-Reserved for application use
+
+
+ -- colorTablePtr          -- ·   Long-POINTER to control's color table; NIL for default color table
+
+
+
+
+ 4-70       Control Manager routines
+

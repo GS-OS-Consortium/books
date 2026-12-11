@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 197
+folio: "5-19"
+---
+
+::::{routine} $0E05 InstallNDA
+Installs a specified new desk accessory in the system. This routine is normally called only by ProDOS 16 when the machine is booted.
+
+The NDA header section is described in the section "Writing New Desk Accessories" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, idHandle, "Long—HANDLE to NDA header section"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InstallNDA(idHandle)
+
+    Handle      idHandle;
+:::
+::::

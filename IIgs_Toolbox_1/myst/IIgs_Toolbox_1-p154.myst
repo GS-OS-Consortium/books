@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 154
+folio: "4-64"
+---
+
+::::{routine} $1A10 GetCtlValue
+Returns a specified control's current *ctlValue* field.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, curValue, "Control's current value"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetCtlValue(theControlHandle)
+
+    CtlRecHndl      theControlHandle;
+:::
+::::

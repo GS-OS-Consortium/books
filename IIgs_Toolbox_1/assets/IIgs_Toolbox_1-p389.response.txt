@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 389
+folio: "8-39"
+---
+
+::::{routine} $191B FMGetSysFID
+Returns the font ID of the system font.
+
+:::{important}
+This is the system font as set by the {call}`FMStartUp` or {call}`FMSetSysFont` calls. If the QuickDraw II {call}`SetSysFont` call has been used to set the system font, the Font Manager will not have that information.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, sysID, "Font ID of the system font"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord FMGetSysFID ()
+
+:::{note} C Pascal-type functions
+C Pascal-type functions do not deal properly with data structures returned on the stack. The Long result returned by this call can be passed to any calls requiring a font ID as a parameter. You cannot use the C dot operator to access the individual font ID fields within the value returned by this call.
+:::
+:::
+::::

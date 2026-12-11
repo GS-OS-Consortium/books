@@ -1,0 +1,45 @@
+$0315              DialogShutDown
+                   Shuts down the Dialog Manager and frees any memory allocated by the Dialog
+                   Manager.
+
+
+                   Important
+                   If your application has started up the Dialog Manager, the application must
+                   make this call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void DialogShutDown()
+
+
+
+
+$0415              DialogVersion
+                   Returns the version number of the Dialog Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+       versionlnjo            Word-Version number of the Dialog Manager
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word DialogVersion ()
+
+
+
+
+                                                    Dialog Manager housekeeping routines              6-29
+

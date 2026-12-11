@@ -1,0 +1,28 @@
+Errors   $150A     baditemTy pe               Inappropriate item type
+
+         $150B     newi t ernFailed           Item creation faile d
+
+C        extern pascal void NewDitem (theDialogPtr , itemID ,itemRectPt r , itemType,
+         itemDescr , itemValue , itemFlag , itemColorPtr )
+
+         GrafPortPtr          theDialogPtr;
+
+         Word      itemID ;
+
+         Rect *itemRectPtr ;
+
+         Word      itemType ;
+
+         Pointer       itemDescr;
+
+         Word      itemValue ;
+
+         Word      itemFlag;
+
+         CtlColorTablePtr          itemColorPtr ;
+
+
+
+
+                                                               Dialog Manager routines   6-69
+

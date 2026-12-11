@@ -1,0 +1,45 @@
+---
+title: ParamText
+pdf_page: 283
+folio: "6-75"
+---
+
+::::{routine} $1B15 ParamText
+Specifies text for 1–4 special strings in statText, longStatText, and longStatText2 items. The strings pointed to by *param0Ptr* through *param3Ptr* replace the special strings "^0" through "^3" in all static-text type items in all subsequent dialog or alert boxes. Your application can make the call as many times as necessary.
+
+You may pass NIL for parameters not used or for strings that are not to be changed.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, param0Ptr, "POINTER to string ^0; NIL = no change"]
+- [long, param1Ptr, "POINTER to string ^1; NIL = no change"]
+- [long, param2Ptr, "POINTER to string ^2; NIL = no change"]
+- [long, param3Ptr, "POINTER to string ^3; NIL = no change"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ParamText (param0Ptr, param1Ptr, param2Ptr, param3Ptr)
+
+Pointer param0Ptr;
+
+Pointer param1Ptr;
+
+Pointer param2Ptr;
+
+Pointer param3Ptr;
+:::
+::::

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 165
+folio: "4-75"
+---
+
+::::{routine} $1810 SetCtlIcons
+Replaces the current icon font with a specified new font and returns the handle of the old font, or just returns the handle of the old font. See the section "Control Manager Icon Font" in this chapter for more information.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, newFontHandle, "HANDLE to new icon font; negative value to not set new font"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, oldFontHandle, "HANDLE to old icon font"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal FontHndl SetCtlIcons(newFontHandle)
+
+FontHndl        newFontHandle;
+:::
+::::

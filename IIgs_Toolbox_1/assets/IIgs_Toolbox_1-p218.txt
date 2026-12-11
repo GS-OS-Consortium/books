@@ -1,0 +1,54 @@
+Item types
+The item type identifies the type of a dialog item. The type is specified by a
+predefined constant or combination of constants, as listed in Table 6-2. Figure 6-5
+illustrates some of these item types.
+
+
+
+iconltem - - - ·       Print the document- ---;,,,===:--t+- statltem
+                                                Cancel
+                                                               button Ite m
+                  B 1/ 2 " H 11 " paper
+radioltem         8 1/2" H 14" paper               Dk
+
+                   Stop printing after each page
+
+                Choo se file   Sample Memo                     scrol1Barltem
+                to print:      MyDocument
+userCtlltem -++-- - - - - 4    CalcSheet
+                               PlayMate
+                               File 1
+
+
+                Title: Annual Report !     - --+----++-- editline
+               Progress of printing                            userltem
+
+
+Figure 6-5
+Item types
+
+Table 6-2
+Dialog item types
+
+Item type                          Description
+
+button Item                        Standard button control
+check Item                         Standard check box control
+radio Item                         Standard radio button control
+scrollBaritem                      Special scroll bar for dialog boxes
+userCtlitem                        Application-defined control
+userCt1Item2                       Application-defined control
+statText                           Static text; text cannot be edited (several lines allowed)
+longStatText                       Static text; text cannot be edited (several lines allowed)
+longStatText2                      Static text; text cannot be edited and can contain embedded commands
+                                   (several lines allowed)
+editLine                           Text that can be edited (dialog boxes only); the Dialog Manager accepts
+                                   text typed by the user and allows editing (one line only)
+iconitem                           Icon
+picitem                            QuickDraw II picture
+
+
+
+
+6- l O      Chapter 6: Dialog Manager
+

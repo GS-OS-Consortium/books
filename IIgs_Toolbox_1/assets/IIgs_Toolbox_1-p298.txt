@@ -1,0 +1,46 @@
+Table 6-7 (continued)
+Dialog Manager data structures
+
+Name                Offset      Type                    Definition
+
+DlalogTemplate
+dtBoundsRect        $00         Rect                    Dialog bounds rectangle
+dtVisible           $08         Boolean                 TRUE if dialog is to be visible
+dtRefCon            $QA         Lorig                   Reserved for application use
+dtitemList          $OE         ItemTempPtr             Points to first item in item list; list terminated by a
+                                                        NIL pointer
+lconRecord
+iconRect            $00         Rect                    Bounds rectangle (width is multiple of 8) of
+                                                        rectangle enclosing icon
+iconlmage           $08         Array                   Pixel image
+ltemTemplate
+itemID              $00         Word                    Number identifying item
+itemRect            $02         Rect                    Display rectangle, in local coordinates
+itemType            $QA         Word                    Type of item (button, check, scroll, and so on)
+itemDescr           $QC         Pointer                 Item descriptor
+item Value          $10         Word                    Item value
+itemFlag            $12         Word                    Bit flag (0 for default)
+itemColor           $14         CtlColorTablePtr        Pointer to color table (NIL for default)
+UserCtlltemPB
+defFrocParm         $00         LongProcPtr             Address of definition procedure
+titleParm           $04         Pointer                 Pointer to title string
+param2              $08         Word                    First parameter
+paraml              $QA         Word                    Second parameter
+Note: The actual assembly-language equates have a lowercase o (the letter) in front of all of
+the names given in this table.
+
+Table 6-8
+Dialog Manager error codes
+
+Code       Name                     Description
+
+$150A      baditemType              Inappropriate item type
+$150B      newitemFailed            Item creation failed
+$150C      itemNotFound             No such item
+$150D      notModalDialog           Frontmost window not a modal dialog window
+
+
+
+
+6-90         Chapter 6: Dialog Manager
+

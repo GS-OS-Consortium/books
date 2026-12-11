@@ -1,0 +1,42 @@
+Control Manager summary
+This section briefly summarizes the constants, data structures, and tool set error
+codes contained in the Control Manager.
+
+
+Important
+These definitions are provided in the appropriate interface file.
+
+
+Table 4-8
+Control Manager constants
+
+Name                       Value       Description
+
+Invisible control flag value
+ctlinVis                   $0080       Invisible mask for any type of control
+Simple button control flag values
+s impRound                 $0000       Single-outlined, round-cornered button
+simpBRound                 $0001       Bold-outlined, round-cornered button
+simpSquare                 $0002       Single-outlined, square-cornered button
+simpDropSquare             $0003       Single-outlined, square-cornered, drop-shadowed button
+Radio button control flag values
+family                     $007F       Radio button family number
+Scroll bar control flag values
+upFlag                     $0001       Up arrow on scroll bar
+downF lag                  $0002       Down arrow on scroll bar
+leftFlag                   $0004       Left arrow on scroll bar
+rightFlag                  $0008       Right arrow on scroll bar
+horScroll                  $0010       Horizontal scroll bar
+CtlProc
+simpleProc                 $00000000   Simple button standard control
+checkProc                  $02000000   Simple button standard control
+radioProc                  $04000000   Radio button standard control
+scrollProc                 $06000000   Scroll bar standard control
+growProc                   $08000000   Size box standard control
+                                                                                             (continued)
+
+
+
+
+                                                                   Control Manager summary         4-85
+

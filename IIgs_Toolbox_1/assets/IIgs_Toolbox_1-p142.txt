@@ -1,0 +1,50 @@
+The dragFlag parameter allows you to customize the DragRect routine so that it
+performs in different ways. The meanings of the bits in the flag are summarized in
+Figure 4-25, and each bit is discussed in greater detail after the figure.
+
+
+                l1~! 1~! 1~! 1~l\11\ol; I~ lT7 I6 !JsI4 I3 I 2 I, Io I
+                 Grid value   J
+              Reserved for future use; set to 0
+
+         Set dragRect to RECT being dragged = l
+            Don't return final RECT In dragRect = 0
+
+Limit RECT contains minimum and maximum values = l
+                Limit RECT contains a bounds RECT = O
+
+                                  Custom drag shape = l
+                                    Default dragging = 0
+
+                          Drag a rubber-band rectang le = l
+                                      Drag a rectang le = 0
+
+                                                    Reserved = 11
+                                 Allow vertical movement only = l O
+                              Allow horizontal movement only = 0 l
+                                      No movement constraint = 00
+
+Figure 4-25
+DragRect routine dragF/ag parameter
+
+Bits 15-8 specify on what vertical columns the rectangle's horizontal position is to be
+bound. Values $00xx and $01:x.x both specify single horizontal movement; other
+values passsed must be a power of 2. For example, if the value $04xx is passed, the
+smallest amount of movement possible would be 4 pixels to the left or right of the
+starting position. From there, movements to the left or right of 8, 12, 16, or 20
+pixels, and so on for other multiples of 4 would be possible.
+The feature can be used to move dithered colors, which would otherwise be position
+dependent, and to speed up pixel copying by forcing a pattern to stay on byte or
+word boundaries. See Chapter 16, "QuickDraw II," in Volume 2 for more
+information about dithered colors.
+Bit 5 can be set to 1 to make the DragRect routine store coordinates of the dragged
+rectangle in the RECT data structure pointed to by the dragRectPtr parameter. That
+RECT will then be updated whenever DragRect moves the rectangle. The RECT can
+be used as the final RECT when the DragRect routine returns, or by a custom draw
+routine for drawing the current RECT. See the description of bit 3.
+
+
+
+
+4-52        Control Manager routines
+

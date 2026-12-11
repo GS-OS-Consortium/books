@@ -1,0 +1,43 @@
+If you want other sounds besides the standard ones, write your own sound procedure
+and call ErrorSound to make it the current sound procedure. For example, you
+might declare a sound procedure named MySound as follows:
+
+
+MySound
+
+Stack before call
+   previous contents
+       soundNumber           Word-Number of the sound
+                           f- SP
+
+
+Stack after call
+
+ previous contents
+- - - - - - - - f- SP
+                          I
+If you want two successive beeps of different pitch, you need to write a procedure that
+will emit that sound for a particular sound number, and you need to specify that
+number in the alert template. The Apple IIGS Miscellaneous Tool Set routine
+FWEntry allows you to be in the 16-bit environment and still call the Apple II
+firmware, which has routines for emitting sound (the standard sound procedure calls
+the BELL routine at $FBDD); for more complex sounds, you can use the Sound Tool
+Set. See Chapter 14, "Miscellaneous Tool Set," and Chapter 21, "Sound Tool Set,"
+for more information.
+•:• Note: When the Dialog Manager detects a click outside an alert box or a modal
+   dialog box, it emits sound number 1; thus, for consistency with the Apple
+   Human Interface Guidelines, sound number 1 should always be a single beep.
+Internally, alerts are treated as special modal dialogs. The alert routine creates the
+alert window by calling NewModalDialog and every item with GetNewDitem. The
+Dialog Manager works with the dialog created by NewModalDialog, just as when it
+operates on a dialog window, but it disposes of the dialog before returning to the
+application. Normally your application won't change the dialog record for an alert;
+however, there is a way that this can happen: For any alert, you can specify a filter
+procedure that will be executed repeatedly during the alert, and this procedure may
+change the dialog. For details, see the section "Filter Procedures" in this chapter.
+
+
+
+
+6-22       Chapter 6: Dia log Manager
+

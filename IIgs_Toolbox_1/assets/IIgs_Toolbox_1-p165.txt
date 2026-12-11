@@ -1,0 +1,37 @@
+$1810                SetCtllcons
+                     Replaces the current icon font with a specified new font and returns the handle of the
+                     old font, or just returns the handle of the old font. See the section "Control Manager
+                     Icon Font" in this chapter for more information.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+
+    newFontHandle                Long-HANDLE to new icon font; negative value to not set new font
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+
+-- oldFontHandle                 Long-HANDLE to old icon font
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal FontHndl SetCtlicons(newFontHandle)
+
+                     FontHndl        newFontHandle;
+
+
+
+
+                                                                     Control Manager routines          4-75
+

@@ -1,0 +1,44 @@
+$1015              lsDialogEvent
+                   Determines whether a specified event needs to be handled as part of a modeless
+                   dialog. If your application includes any modeless dialogs, call IsDialogEvent after
+                   calling the Event Manager routine GetNextEvent or the Window Manager routine
+                   TaskMaster. For more information about events, see Chapter 7, "Event Manager."
+
+
+                   Important
+                   If your modeless dialog contains any edltline items, you must call lsDialogEvent
+                   (and then DialogSelect), even if GetNextEvent returns FALSE; otherwise, your
+                   dialog won't receive null events and the cursor won't blink.
+
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace               Word-Space for result
+
+         theEventPtr           Long-POINTER to the event record
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+        eventFlag              Word-BOOLEAN; TRUE if the event is a Dialog Event, FALSE if not
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Boolean IsDialogEvent(theEventPtr )
+
+                   EventRecordPtr        theEventPtr;
+
+                                                                                              (continued)
+
+
+
+
+                                                                    Dialog Manager routines         6-63
+

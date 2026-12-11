@@ -1,0 +1,42 @@
+Table 7-6 (continued)
+Event Manager constants
+Name                 Value      Description
+
+
+Journal codes
+jcTickCount          $00        TickCount call
+jcGetMouse           $01        GetMouse call
+jcButton             $02        Button call
+jcEvent              $04        GetNextEvent and EventAvail calls
+Modifier Flags
+activeFlag           $0001      Set if window was activated
+changeFlag           $0002      Set if active window changed state
+btnlState            $0040      Set if button 1 was up
+btnOState            $0080      Set if button O was up
+appleKey             $0100      Set if Apple key was down
+shiftKey             $0200      Set if Shift key was down
+capsLock             $0400      Set if Caps Lock key was down
+optionKey            $0800      Set if Option key was down
+controlKey           $1000      Set if Control key was down
+keyPad               $2000      Set if keypress was from key pad
+
+Table 7-7
+Event Manager data structures
+
+Name             Offset      Type      Definition
+
+Event record
+what             $00         Word      Event code
+message          $02         Long      Event message
+when             $06         Long      Tick count
+where            $0A         Point     Mouse location
+modifiers        $OE         Word      Modifier flags
+Note: The actual assembly-language equates have a
+lowercase o (the letter) in front of all of the names
+given in this table.
+
+
+
+
+                                                                     Event Manager summary   7-51
+

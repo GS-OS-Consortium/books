@@ -1,0 +1,43 @@
+$OB1B              GetFomlnfo
+                   Returns the name of the font family with a specified family number, placing the name
+                   wherever namePtr is pointing. It also returns JamStats, with apFamBt~ notBaseBit,
+                   and notFoundBtt set to the correct values (see the section "FamStatBits Flag" in this
+                   chapter for definitions). The other bits of JamStats are undefined.
+                   GetFaminfo also tells you whether the family exists or not: If there is no family with
+                   the given JamNum, JamStats is returned with the notFoundBit equal to ~ (and the
+                   others undefined). In this case, nothing is altered in the buffer pointed to by
+                    namePtr.
+                   If namePtr is 0, no name is returned; if you don't need the name, you can use this
+                   characteristic to get JamStats without setting aside space for the name.
+                   If JamNum = $0000, it is translated into the family number of the system font.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                  Word-Space for result
+         JamNum                    Word-Family number of font
+
+--       namePtr           --·     Long-POINTER to space (26 bytes) for font family name
+
+                                 f-SP
+
+
+Stack after call
+     previous contents
+         famStats                  Word-FamStatBits
+                                 f-SP
+
+Errors              $1B08         fmBadFamNumErr      Illegal family number
+
+C                   extern pascal Word GetFaminfo(famNum,namePtr)
+
+                    Word          famNum ;
+
+                    Pointer          namePtr;
+
+
+
+
+                                                                        Font Manager routines           8-41
+

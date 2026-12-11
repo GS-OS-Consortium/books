@@ -1,0 +1,36 @@
+$1B1B              FamNum2ltem1D
+                   Translates a font family number into a menu item ID. This routine can be called after
+                   a FixFontMenu call to determine which item ID was assigned to a particular font
+                   family. The application can then use this information to put a check mark next to the
+                   family name in the menu, for example.
+                   See the section "ItemID2FamNum" in this chapter for information about translating
+                   the menu item ID into a family number.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace               Word-Space for result
+         JamNum                Word-Family number of menu item whose item ID will be returned
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+         itemID                Word-Item ID assigned to font family with JamNum
+                            f-SP
+
+Errors             $1BOB      fmMenuErr             FixFontMenu never called
+                    $1B04     fmFamNotFndErr        Family number not found
+
+C                   extern pascal Word FamNum2ItemID ( famNum )
+
+                    Word      famNu m;
+
+
+
+
+                                                                      Font Manager routines         8-3 l
+

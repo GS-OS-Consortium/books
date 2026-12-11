@@ -1,0 +1,34 @@
+---
+title: GetMouse
+pdf_page: 336
+folio: "7-38"
+---
+
+::::{routine} $0C06 GetMouse
+Returns the current mouse location. {call}`GetMouse` gives the location in the local coordinate system of the current GrafPort (for example, the currently active window). In contrast, the mouse location stored in the `where` field of an event record is always specified in global coordinates.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, mouseLocPtr, "POINTER to POINT for current mouse location"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+`extern pascal void GetMouse (mouseLocPtr)`
+
+`Point *mouseLocPtr;`
+:::
+::::

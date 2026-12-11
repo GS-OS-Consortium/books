@@ -1,0 +1,37 @@
+$2615              GetDltemType
+                   Returns the type of a specified item (buttonltem, radioltem, statText, and so on). If
+                   the item is currently disabled, the returned value is the type plus itemDisable. See
+                   the section "Item Types" in this chapter.
+
+Parameters
+
+Stack before call
+
+     prevtous contents
+        wordspace                  Word-Space for result
+
+--     theDtalogPtr        --·     Long-POINTER to the dialog
+
+          itemID                   Word-ID of item in dialog
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+         ttemType                  Word-Type of item, including itemDisable
+                                 f-SP
+
+Errors              $150C         itemNotFound               No such item
+
+C                   extern pascal Word GetDitemType (the DialogPtr ,itemID )
+
+                    GrafPortPtr             theDialogPtr ;
+
+                    Word          itemID;
+
+
+
+
+                                                                            Dialog Manager routines   6-53
+

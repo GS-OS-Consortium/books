@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 247
+folio: "6-39"
+---
+
+### More about {call}`DialogSelect` and events
+
+The actions that {call}`DialogSelect` takes in response to events are as follows:
+
+- For an activate or update event for a dialog window, {call}`DialogSelect` activates or updates the window and returns FALSE.
+- For a key-down or auto-key event with the Apple key held down, {call}`DialogSelect` returns FALSE.
+- For a mouse-down event in an editLine item, {call}`DialogSelect` responds as appropriate (displaying a caret at the insertion point or selecting text), and it returns TRUE if the editLine item is enabled or FALSE if it's disabled.
+- For a key-down or auto-key event occurring without the Apple key being held down and with an editLine item present, text entry and editing are handled in the standard way. {call}`DialogSelect` returns TRUE if the editLine item is enabled or FALSE if it's disabled.
+- For a key-down or auto-key event with no editLine item present, {call}`DialogSelect` returns FALSE.
+
+:::{note} Note
+To treat a typed character in a special way (such as to ignore it or to give it the same effect as another character or as clicking a button), you need to check for a key-down event with that character before calling {call}`DialogSelect`.
+:::
+
+- For a mouse-down event in a control, {call}`DialogSelect` calls the Control Manager routine {call}`TrackControl`. If the mouse button is released inside the control and the control is enabled, {call}`DialogSelect` returns TRUE; otherwise, it returns FALSE.
+- For a mouse-down event in any other enabled item, {call}`DialogSelect` returns TRUE.
+- For a mouse-down event in any other disabled item or in no item, or for any other event, {call}`DialogSelect` returns FALSE.
+
+:::{note} Note
+If the event isn't one that {call}`DialogSelect` specifically checks for (if it's a null event, for example), and if an editLine item is present in the dialog, {call}`DialogSelect` calls the LineEdit Tool Set routine {call}`LEidle` to make the cursor blink.
+:::

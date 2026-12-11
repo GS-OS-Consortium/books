@@ -1,0 +1,45 @@
+$0305              DeskShutDown
+                   Shuts down the Desk Manager.
+
+
+                   Important
+                   If your application has sta rted up the Desk Manager, the app lic ation must make
+                   this call before it quits, In addition , this ca ll must be made before a ny of the
+                   required tools are shut down.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  e x tern pascal void DeskShutDown ()
+
+
+
+
+$0405              Desk Version
+                   Returns the version number of the Desk Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo            Word-Version number of the Desk Manager
+                            f-SP
+
+Errors             None
+
+C                   e x tern pascal Word DeskVersion ()
+
+
+
+
+5-1 0     Desk Manager housekeeping routines
+

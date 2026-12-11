@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 282
+folio: "6-74"
+---
+
+::::{routine} $1915 NoteAlert
+Performs the same functions as the Alert routine, except that before drawing the items of the alert in the alert box, NoteAlert draws the note icon in the upper-left corner of the box. The note icon is shown in Figure 6-13.
+
+:::{figure} figures/6-13.png
+:label: fig-6-13
+Note icon
+:::
+
+The alert template is defined in Figure 6-8 under the Alert routine.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, alertTemplatePtr, "POINTER to an alert template"]
+- [long, filterProcPtr, "POINTER to filter procedure; NIL for default filter"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemHit, "ID of item Hit"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word NoteAlert (alertTemplatePtr, filterProcPtr);
+
+AlertTempPtr     alertTemplatePtr;
+WordProcPtr      filterProcPtr;
+```
+:::
+::::

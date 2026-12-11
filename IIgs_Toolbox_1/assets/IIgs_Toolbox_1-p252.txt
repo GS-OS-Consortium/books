@@ -1,0 +1,30 @@
+$1415              DlgPaste
+                   Checks whether a specified dialog has any editLine items and, if so, applies the
+                   LineEdit routine LEPaste to the current editLine item. You can call DlgPaste to handle
+                   the Paste editing command when a modeless dialog window is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       theDialogPtr            Long-POI NTER to the dialog's GrafFort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                           I
+Errors             None
+
+C                  extern pascal void DlgPaste (theDialogPtr)
+
+                   GrafPortPtr       theDialogPtr ;
+
+
+
+
+6-44       Dialog Manager routines
+

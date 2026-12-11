@@ -1,0 +1,44 @@
+$OE1B                Install font
+                     Performs the following actions:
+                     • Finds a specified font or the available font with the best fit if the specified font isn't
+                       available
+                     • Loads the font into memory, if necessary
+                     • If the best-fit font has been used and scaling has not been disabled, creates a new,
+                        scaled font to match the specified font's size
+                     • Makes the resulting font current and unpurgeable
+                     If JamNum of desired!D = $0000, it is translated into the family number of the system
+                     font. If destredID = $00000000, it is translated into the font ID of the system font.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         desired!D                   Long-Font ID of desired font
+
+         scale Word                  Word-Last bit of O enables scaling, 1 disables scaling (see Figure 8-10)
+                                   f-- SP
+
+
+Stack after call
+
+    previous contents          '
+- - - - - - - - f-- SP
+
+
+Errors               $1B08          fmBadFamNurnErr       Illegal family number
+                     $1B09          fmBadSizeErr          Illegal size
+                     $1BOC          fmScaleSizeErr        Scaled size of font exeeds limits
+                     Memory Manager errors                Returned unchanged (system font installed)
+                     ProDOS errors                        Returned unchanged (system font installed)
+
+C                    extern pascal void InstallFont (desiredID ,s caleWord )
+
+                     Font ID          desiredID;
+
+                     Word           scaleWord;
+                                                                                                      (continued)
+
+
+                                                                           Font Manager routines            8-43
+

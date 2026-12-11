@@ -1,0 +1,46 @@
+$1A 15              CautionAlert
+                    Invokes an alert defined by a specified alert template and draws the caution icon in the
+                    upper-left corner of the box. The caution icon is shown in Figure 6-10.
+
+
+
+
+                    &
+                    Figure 6-10
+                    Caution Icon
+
+                    The alert template is defined in Figure 6-8 under the Alert routine.
+
+Parameters
+
+Staclc before call
+     previous contents
+        wordspace                 Word-Space for result
+
+-- alertTemplatePtr --·           Long-POINTER to an alert template
+
+
+--     filterProcPtr       --·    Long-POINTER to filter procedure; NIL for standard filter
+
+                                 f-SP
+
+
+Staclc after call
+
+     previous contents
+          itemHit                 Word-ID of item hit
+                                 f-SP
+
+Errors              None
+
+C                   e x tern pas c al Word CautionAlert (alertTemplatePtr , filt e rPro c Ptr )
+
+                    AlertTempPtr         alertTemplatePtr ;
+
+                    WordProcPtr         f i lterProcPtr ;
+
+
+
+
+                                                                      Dialog Manager routines         6-35
+

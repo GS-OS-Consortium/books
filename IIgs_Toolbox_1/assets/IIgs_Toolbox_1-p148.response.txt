@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 148
+folio: "4-58"
+---
+
+:::{c}
+extern pascal Word FindControl(foundCtlPtr,pointX,pointY,theWindowPtr)
+
+CtlRecHndl *foundCtlPtr;
+
+Integer pointX;
+
+Integer pointY;
+
+GrafPortPtr theWindowPtr;
+
+You can also use the following alternate form of the call:
+
+extern pascal Word FindControl(foundCtlPtr,foundPoint,theWindowPtr)
+
+CtlRecHndl *foundCtlPtr;
+
+Point foundPoint;
+
+GrafPortPtr theWindowPtr;
+:::
+
+### About FindControl and Window Manager FindWindow routine
+
+When the Window Manager routine {call}`FindWindow` reports that the mouse button was pressed in the content region of a window and the window contains controls, your application should call {call}`FindControl` with *theWindowPtr* equal to the window pointer and *pointX*/*pointY* equal to the point (in global coordinates) where the cursor was when the mouse button was pressed.

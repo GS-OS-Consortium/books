@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 217
+folio: "6-9"
+---
+
+The structure of the item template is shown in Figure 6-4.
+
+:::{record} Item template
+:label: fig-item-template
+- ["$0", word, itemID, "Item ID identifying the item"]
+- ["4", four words, itemRect, "RECT defining item's enclosing rectangle"]
+- ["0A", word, itemType, "type of item (button, check box, scroll bar, and so on)"]
+- ["OD", long, itemDescr, "Item descriptor"]
+- ["10", word, itemValue, "Item value"]
+- ["12", word, itemFlag, "Bit flag (0 for default)"]
+- ["15", long, itemColor, "POINTER to color table (NIL for default table)"]
+:::
+
+The following sections further describe the information contained in the item template.

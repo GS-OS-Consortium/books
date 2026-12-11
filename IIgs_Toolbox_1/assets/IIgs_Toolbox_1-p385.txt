@@ -1,0 +1,50 @@
+Errors             $1B08       frnBadFamNumErr              Illegal family number; JamNum = $FFFF and
+                                                            anyFamBit = 0
+                   $1B09       frnBadSizeEr r               Illegal font size; size = $00 and anySizeBit = 0
+
+C                  e xt e rn pasca l void FindFo nt Stat s (desired I D, fontSpecs , p o sitionNum , result Ptr)
+
+                   Font ID        d esiredID ;
+
+                   Word        fontSpe cs;
+
+                   Word        p os ition Nu m;
+
+                   Font St at Re cP tr       re sultPtr ;
+
+
+
+
+FindFontStats example
+To get the FontStatBits of a particular font, you could take the following steps:
+1 . Use the font ID of the font as desiredID in the call.
+2 . Set fontSpecs in the call to $0000 (which means find a font with the family
+    number, style, and size as specified in desiredID, whether the font is in memory or
+    not, and whether it is scaled or real).
+3 . Set positionNum in the call to 1 (you w ant to find the first such font, and there
+    shouldn't be more than one for this example, since the family number, style, and
+    size are completely specified).
+In assembly langl!age, the instructions would look like this, if the desired font has a
+family number of 6, a size of 12, and a style of 0:
+         PushLong !$0C00 000 6                    d esiredID
+
+         PushWord !$0000                          font Specs
+
+         PushWo r d !$0001                        po s itionNum
+
+         PushPtr    Fo nt StatRec
+
+          Find FontStat s
+
+If the font exists, the resultStats field of the returned FontStatRec contains the
+FontStatBits for the font (the resultID field of the FontStatRec is redundant in this
+case, because it must be equal to desiredID) .
+If the font doesn't exist, the notFoundBit of the resultStats field of the FontStatRec
+provides the information (all other bits of that field and the other field of FontStatRec
+are undefined).
+
+
+
+
+                                                                              Font Manager routines            8-35
+

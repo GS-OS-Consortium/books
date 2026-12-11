@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 350
+folio: "7-52"
+---
+
+:::{table} Event Manager error codes
+| Code | Name | Description
+| --- | --- | ---
+| $0601 | emDupStrtUpErr | EMStartUp already called
+| $0602 | emResetErr | Can't reset Event Manager
+| $0603 | emNotActErr | Event Manager not active
+| $0604 | emBadEvtCodeErr | Event code is greater than 15
+| $0605 | emBadBttnNoErr | Button number specified is not 0 or 1
+| $0606 | emQSiz2LrgErr | Size of event queue is greater than 3639
+| $0607 | emNoMemQueueErr | Insufficient memory available for queue
+| $0681 | emBadEvtQErr | Event queue damaged—fatal system error
+| $0682 | emBadQHndlErr | Queue handle damaged—fatal system error
+:::

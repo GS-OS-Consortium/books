@@ -1,0 +1,30 @@
+---
+title: FindFamily
+pdf_page: 382
+folio: "8-32"
+---
+
+::::{routine} $0A1B FindFamily
+Returns the family number and name of a particular font family. The family number is returned on the stack, and the name is returned in the string pointed to by namePtr. This routine can be used to step through the list of all available families.
+
+The *positionNum* parameter specifies which font family to find. The Font Manager keeps information about every available font family in a list in memory; *positionNum* specifies the position of the font family within that list. For a *positionNum* of *n*, FindFamily returns the number and name of the *nth* match of the font families in the list.
+
+The position of a particular font family depends upon the organization of the Font Manager's list in memory. The organization of the list does not change over time, but new font families can be added to the end of the list with the {call}`AddFamily` routine.
+
+If *positionNum* is greater than the number of font families, the call returns a *famNum* of $FFFF (illegal family number) and does not return a name.
+
+The *namePtr* parameter should point to a string large enough to hold a font family name. If *namePtr* is NIL, FindFamily returns only the family number and does not return a name.
+
+If *baseOnlyBit* of *famSpecs* is 0, FindFamily considers all font families when searching for the family with the correct *positionNum*. If *baseOnlyBit* is 1, the routine considers only base font families when searching for the family with the correct *positionNum*.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, famSpecs, "FamSpecBits"]
+- [word, positionNum, "Position number of family in list of families matching famSpecs"]
+- [long, namePtr, "POINTER to space for family name"]
+- sp
+:::
+:::
+::::

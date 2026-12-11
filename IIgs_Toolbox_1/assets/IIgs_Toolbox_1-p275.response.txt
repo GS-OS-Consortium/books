@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 275
+folio: "6-67"
+---
+
+::::{routine} $2C15 ModalDialog2
+If the frontmost window is a modal dialog, ModalDialog2 repeatedly gets and handles events in the dialog's window. After handling an event involving an enabled dialog item, it returns with the part code and the item ID in *itemHitInfo*. Normally you'll then do whatever is appropriate in response to an event in that item. For example, if a key is pressed and an editLine item is present in the dialog, the part code is inEditLine and the item ID is the ID of the current active editLine. Part codes are documented in Chapter 4, "Control Manager."
+
+Call ModalDialog2 after creating a modal dialog and displaying its window in the frontmost plane.
+
+:::{note} Note
+If the frontmost window is not a modal dialog box (for instance, if it is a regular window or a modeless dialog), ModalDialog2 returns immediately with *itemHitInfo* set to 0.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, filterProcPtr, "POINTER to a filter procedure; NIL for standard"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, itemHitInfo, "High-order word = part code of item hit, low-order word = item ID"]
+- sp
+:::
+:::
+
+:::{errors}
+$150D | notModalDialog | Frontmost window not a modal dialog window
+:::
+
+:::{c}
+extern pascal LongWord ModalDialog2(filterProcPtr)
+WordProcPtr filterProcPtr;
+:::
+::::

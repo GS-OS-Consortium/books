@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 213
+folio: "6-5"
+---
+
+Most dialog boxes require the user to respond before doing anything else. Clicking a button to perform or cancel the command makes the box disappear; clicking outside the dialog box causes only a beep from the speaker. This type of box is called a **modal dialog box** because it puts the user in the state, or *mode*, of being able to work only inside the dialog box. A modal dialog box usually has the same general appearance as the box shown in Figure 6-1. One of the buttons in the dialog box may be boldly outlined. Pressing the Return key has the same effect as clicking the outlined button or, if no outlined button exists, the OK button; the particular button whose effect occurs is called the dialog's default button and is the preferred ("safest") button to use in the current situation. If no boldly outlined or OK button appears, pressing the Return key should not, by convention, have any effect.
+
+Other dialog boxes do not require the user to respond before doing anything else; these are called **modeless dialog boxes**. The user can, for example, work in document windows on the desktop before clicking a button in the dialog box, and modeless dialog boxes can be set up to respond to the standard editing commands in the Edit menu. Clicking a button in a modeless dialog box will not make the box disappear: The box will remain visible so that the user can perform the command again. A Cancel button, if present, will simply stop the action currently being performed by the command; this is useful for long printing or searching operations.
+
+As shown in Figure 6-2, a modeless dialog box looks like a document window. It can be moved, made inactive and active again, or closed like any document window. When you're done with the command and want the box to disappear, you can click its close box or choose Close from the File menu when the dialog box is the active window.
+
+:::{figure} figures/dialog-6-2.png
+:label: fig-6-2
+Modeless dialog box
+:::
+
+A dialog box can't be modal and modeless at the same time; different routines are used to create the two types.
+
+Some dialog boxes may not require any response at all. For example, when an application is performing a time-consuming process, it can display a dialog box that contains only a message telling what it's doing; then, when the process is complete, the application can simply remove the dialog box.

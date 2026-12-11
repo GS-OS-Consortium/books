@@ -1,0 +1,56 @@
+Following is an example of how you can install an asynchronous keyboard event handler:
+                _MTStartup               ; Startup call to Miscellaneous Tool Set
+
+* (Pus h appropriate EMStartup parameters on the stack.)
+                _EMStartup                 Startup call to Event Manager
+
+                pushlong #0                Space for result
+
+                pea     $000F              Vector is keyboard interrupt handler
+
+                 Get Vector                Get the vector set by the Event Manager
+
+                pla                        Low word of current keyboard IRQ vector
+
+                sta     >EventKey+l        Store for Event Manager dispatches
+
+                pla                        High word of current keyboard IRQ vector
+
+                sep     #$20               B=bit m
+
+                sta     >EventKey+3        Store for Event Manager dispatches
+
+                rep     #$20               16=bit m
+
+                pea     $000F              Vector is keyboard interrupt handler
+
+                pushlong #AsyncKey         Address of asynchronous key handler
+
+                 Set Vector                Install my handler
+
+Following is an example of how you can implement an asychronous keyboard
+interrupt handler.
+AsyncKey        start
+
+kbd             equ     $00COOO            Keyboard data
+
+k b dstrb       equ     $00C010            Keyboard strobe
+
+length          equ     3                   Three asynchronous key events are possible
+
+                longa off
+
+                longi off
+
+*
+* Interrupt handlers are called in native mode with B=bit m and x.
+* Interrupt handlers return with an RTL instruction.         The carry flag
+
+* must be cleared if the interrupt was handled.
+*
+
+
+
+
+7-16        Chapter 7: Event Manager
+

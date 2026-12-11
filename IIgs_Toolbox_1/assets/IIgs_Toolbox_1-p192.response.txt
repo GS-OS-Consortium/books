@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 192
+folio: "5-14"
+---
+
+::::{routine} $1C05 CloseNDAByWinPtr
+Closes the NDA whose window pointer is equal to the one that is passed. This call is handy when the system is trying to close a desk accessory because the user chose Close from the File menu. When the user chooses Close, your application should use the {call}`WindowManager` {iigs}`FrontWindow` routine to determine which window is to be closed. If the front window is not an application window, the application can pass the pointer to the {call}`CloseNDAByWinPtr` routine.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window to close"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0510 | daNotFound | Specified DA not available
+$0511 | notSysWindow | Window pointer is not a pointer to a window owned by an NDA
+:::
+
+:::{c}
+extern pascal void CloseNDAByWinPtr(theWindowPtr)
+
+GrafPortPtr      theWindowPtr;
+:::
+::::

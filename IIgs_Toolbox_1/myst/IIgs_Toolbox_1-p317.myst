@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 317
+folio: "7-19"
+---
+
+## Journaling mechanism
+
+The Event Manager provides a **journaling mechanism** that can be accessed through assembly language. Figure 7-3 illustrates the journaling mechanism.
+
+:::{important}
+At the time of publication, Apple did not provide a journaling driver; you will have to write your own.
+:::
+
+The mechanism can separate the Event Manager from the user and feed the manager events from a file. The file can contain a record of all events that occurred during some portion of a user's session. Specifically, this file records all calls to the GetNextEvent, EventAvail, GetMouse, Button, and TickCount routines.
+
+When a journal is being recorded, every call to any of these routines is sent to a journaling device driver, which records the call (and the results of the call) in a file. When the journal is played back, these recorded calls are taken from the journal file and sent directly to the Event Manager. The result is that the recorded sequence of user-generated events is reproduced when the journal is played back.
+
+:::{note} To play back a journal
+an application must make exactly the same Event Manager calls in the same order as when the journal was recorded.
+:::
+
+:::{figure} figures/journaling-mechanism.png
+:label: fig-journaling-mechanism
+Journaling mechanism
+:::

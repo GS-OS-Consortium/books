@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 318
+folio: "7-20"
+---
+
+To use journaling, you must place the address of the journaling driver in the Event Manager jump vector *journalPtr*; that is, you must place a $5C followed by the 3-byte address of the driver in *journalPtr*. The Event Manager then calls the journaling device driver by jumping through *journalPtr*. The *journalPtr* is set to $00000000 when {call}`EMStartUp` is executed.
+
+The *journalFlag* variable controls whether journaling is active, and, if so, whether it is in recording or playback mode. If *journalFlag* is set to 0, journaling is not active. If *journalFlag* is a nonzero value, journaling is active. A positive value indicates recording mode, and a negative value indicates playback mode. The *journalFlag* is set to $0000 when {call}`EMStartUp` is executed. The locations of *journalPtr* and *journalFlag* should be obtained by calling the Miscellaneous Tool Set routine {call}`GetAddr`.
+
+If journaling is active, the routines {call}`GetNextEvent`, {call}`EventAvail`, {call}`GetMouse`, {call}`Button`, and {call}`TickCount` will push information onto the stack and perform a JSL to the journaling device driver whose address is stored in *journalPtr*. The journaling driver should remove the information from the stack before returning with an RTL.
+
+The information pushed onto the stack is as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, journalFlag, "Current value of the flag"]
+- [word, journalCode, "Code indicating the routine calling the journaling driver"]
+- [long, resultPtr, "POINTER to actual data returned by the calling routine"]
+- sp
+:::
+
+Table 7-5 summarizes the values for *journalCode* and *resultPtr*.
+
+:::{table} Journal codes and result pointers
+| Journal code value | Routine | Result pointer values
+| 0 | TickCount | LONG
+| 1 | GetMouse | POINT
+| 2 | Button | BOOLEAN
+| 4 | GetNextEvent | Event record
+| 4 | EventAvail | Event record
+:::

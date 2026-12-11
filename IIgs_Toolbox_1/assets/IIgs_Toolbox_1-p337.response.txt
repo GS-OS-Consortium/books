@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 337
+folio: "7-39"
+---
+
+::::{routine} $0A06 GetNextEvent
+Returns the next available event of a specified type or types; if the event is in the event queue, {call}`GetNextEvent` removes the event from the queue.
+
+Events in the queue that aren't designated in the mask remain in the queue. Your application can remove the events by calling the {call}`FlushEvents` routine.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, eventMask, "Specifies which types of events are of interest"]
+- [long, eventPtr, "POINTER to the event record in which event will be placed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, handleEventFlag, "BOOLEAN; TRUE if event should be handled by application,<br>FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean GetNextEvent(eventMask,eventPtr)
+
+Word          eventMask;
+
+EventRecordPtr             eventPtr;
+:::
+::::
+
+                                                                                                   (continued)

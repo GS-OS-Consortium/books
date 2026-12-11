@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 204
+folio: "5-26"
+---
+
+::::{routine} $1705 SystemClick
+SystemClick handles mouse-down events in the size, drag, zoom, and close boxes. This routine should be called when the application detects a mouse-down event in a system window.
+
+:::{note} Note
+If an application is using TaskMaster, it never needs to make this call. TaskMaster does the work for it.
+:::
+
+If the window is inactive and the event is in the content area, information area, window frame, or vertical or horizontal scroll bar, SystemClick will make the window active. If the window is already active, SystemClick passes the event to the desk accessory.
+
+Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, eventRecPtr, "POINTER to event record"]
+- [long, theWindowPtr, "POINTER to system window"]
+- [word, findWndwResult, "Result of the FindWindow call"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SystemClick(eventRecPtr,theWindowPtr,findWndwResult)
+
+EventRecordPtr		eventRecPtr;
+
+GrafPortPtr		theWindowPtr;
+
+Word		findWndwResult;
+:::
+::::

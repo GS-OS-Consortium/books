@@ -1,0 +1,18 @@
+Stack after call
+
+    previous contents
+        resultCode              Word-0 if event posted, 1 if event type not enabled in system event mask
+                           f- SP
+
+Errors             $0604       emBadEvtCodeE r r Event code is greater than 15
+
+C                  exter n pascal Word PostEvent (eventCode , eventMsg )
+
+                   Word        even t Code;
+                   Lo ngword       eventMsg ;
+
+
+
+
+7-44      Event Manager routines
+

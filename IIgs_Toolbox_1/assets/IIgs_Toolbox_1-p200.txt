@@ -1,0 +1,41 @@
+$OBOS         SaveAII
+              Saves all the variables that the Desk Manager preserves when the CDA menu is
+              activated. The routine also sets the display to text mode in either 640 or 320 mode,
+              depending upon the settings in the Control Panel.
+
+
+              Warning
+              An application must never make this call.
+
+
+Parameters    The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C             Call must not be made by an application.
+
+
+
+
+$0905          SaveScrn
+               Saves the 80-column text screens in banks $00, $01, $EO, and $El. This new image of
+               the screen is used for subsequent calls to the RestScrn routine. The entire screen and
+               all of the screen holes are preserved.
+
+
+               Warning
+               An application must never make this call. The screen Is saved in only one p lace,
+               so a subsequent desk accessory ca ll could destroy the screen.
+
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              Call must not be made by an application.
+
+
+
+
+5-22     Desk Manager routines
+

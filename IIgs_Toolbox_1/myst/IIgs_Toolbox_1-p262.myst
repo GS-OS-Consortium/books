@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 262
+folio: "6-54"
+---
+
+::::{routine} $2E15 GetDItemValue
+Returns the current value of a specified item.
+
+For standard controls, *itemValue* is the current value of the control. For other types of items, *itemValue* may have special meaning, as follows:
+
+- For a longStatText or longStatText2 item, the value is the length of the text.
+- For a userItem, iconItem, or statText item, the value is reserved for the application's use.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "prevtous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemValue, "Current value of item"]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal Word GetDItemValue (theDialogPtr, itemID)
+
+GrafPortPtr    theDialogPtr;
+Word           itemID;
+:::
+::::

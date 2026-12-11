@@ -1,0 +1,43 @@
+$1018                Count Fonts
+                   This call returns the number of fonts currently available to the Font Manager that fit a
+                   specified description. The desiredID parameter supplies a font family number, style,
+                   and size. The JontSpecs parameter determines the following:
+                     • Which of those parameters must be satisfied (and which can be ignored)
+                     • Whether the fonts to be counted must be in memory
+                     • Whether the fonts to be counted must be real
+                     See the section "FontSpecBits Flag" in this chapter for more information. All effects
+                     are cumulative (that is, a font is counted only if it satisfies all applicable
+                     specifications).
+                     •:• Note: CountFounts does not count fonts that have been purged if the fonts were
+                         scaled by the Font Manager or were application-generated fonts.
+                     If JamNum = $0000, it is translated into the JamNum of the system font.
+                     If desiredID = $00000000, it is translated into the font ID of the system font.
+
+Parameters
+
+Stack before call
+
+     previous contents
+        wordspace                Word-Space for result
+
+--       desiredID        --·    Long-Font ID
+
+         JontSpecs               Word-FontSpecBits
+                                ~SP
+
+
+Stack after call
+
+     previous contents
+         numOjFonts              Word-Number of fonts that fit desiredID andfontSpecs
+                                ~SP
+
+Errors               $1B08      fmBadFamNumErr          Illegal family number; JamNum of desiredID =
+                                                        $FFFF and anyFamBit of JontSpecs = 0
+                     $1B09      fmBadSizeErr            Illegal font size; size of desiredID = $00 and
+                                                        anySizeBit of fontSpecs = 0
+
+
+
+                                                                          Font Manager routines          8-29
+

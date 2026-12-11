@@ -1,0 +1,34 @@
+$1A1B                 FMGetCurFID
+                      Returns the font ID of the current font.
+
+Parameters
+
+Stack before call
+       prevtous contents
+
+          longspace               Long-Space for result
+
+                               f-SP
+
+
+Stack after call
+       prevtous contents
+
+            cur!D                 Long-Font ID of the current font
+
+                               f-SP
+
+Errors                None
+
+C                     extern pascal Longword FMGetCurFID()
+
+                      •!• Note: C Pascal-type functions do not deal properly with data structures returned
+                          on the stack. The Long result returned by this call can be passed to any calls
+                          requiring a font ID as a parameter. You cannot use the C dot operator to access the
+                          individual font ID fields within the value returned by this call.
+
+
+
+
+8-38         Font Manager routines
+

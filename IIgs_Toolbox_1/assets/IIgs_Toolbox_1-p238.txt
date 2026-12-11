@@ -1,0 +1,44 @@
+$0515              Dialog Reset
+                   Resets the Dialog Manager; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this call.
+
+                   DialogReset resets the dialog font to the system font, clears the strings set by the
+                   ParamText routine, resets the sound procedure to the standard sound procedure, and
+                   resets the alert stage to 1.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0615              DialogStatus
+                   Indicates whether the Dialog Manager is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+        acttveFlag            Word-BOOLEAN; TRUE if Dialog Manager is active, FALSE if it is not
+                             ~SP
+
+Errors             None
+
+C                   e x ter n p as cal Boolean DialogSt a tus ()
+
+
+6-30       Dialog Manager housekeeping routines
+

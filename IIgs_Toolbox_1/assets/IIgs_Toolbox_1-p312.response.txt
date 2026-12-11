@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 312
+folio: "7-14"
+---
+
+### Responding to window events
+
+When the application receives an activate event for one of its own windows, the Window Manager will already have completed all of the normal housekeeping tasks associated with the event, such as highlighting or unhighlighting the window. The application can then take any further necessary action, such as showing or hiding a scroll bar or highlighting or unhighlighting a selection.
+
+On receiving an update event for one of its own windows, the application usually should update the contents of the window.
+
+### Responding to other events
+
+Applications never receive desk accessory events because the Desk Manager intercepts and handles such events. Switch events were not implemented at the time of publication; however, when they are generated, your application will be returned to after being switched out of by a switcher-type application. Thus, upon receiving a switch event, your application should check to make sure that the environment is still the same as it was before the switch event occurred.
+
+### Posting and removing events
+
+An application using application-defined events must call {call}`PostEvent` to post these events to the event queue. Device drivers can post events the same way. {call}`PostEvent` can also be useful for reposting an event that the application removed from the event queue by calling the {call}`GetNextEvent` or {call}`GetOSEvent` routine.
+
+In some situations, you may want to remove from the event queue some or all events of a certain type or types. You can do this with the {call}`FlushEvents` routine.
+
+### Performing other operations
+
+In addition to receiving the user's mouse and keyboard actions in the form of events, applications can directly read the mouse location and state of the mouse buttons by calling the {call}`GetMouse` and {call}`Button` routines, respectively. To follow the mouse when the user moves it with the button down, the application can use the {call}`StillDown` or {call}`WaitMouseUp` routines.
+
+The {call}`TickCount` routine returns the number of ticks since the last system start up. Your application can compare this to the *when* field of an event record to discover the delay since that event was posted.

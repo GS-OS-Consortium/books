@@ -1,0 +1,38 @@
+      $0915              ErrorSound
+                         Establishes the sound procedure for alerts.
+                         If you don't call ErrorSound, or if you pass NIL for soundProcPtr, the Dialog Manager
+                         uses the standard sound pr9cedure. (For details, see the section "Alerts" in this
+                         chapter.)
+                         •:• Note: The sound procedure is also called by the ModalDialog routine with a sound
+                             number of 1 when the user dicks outside the dialog box.
+
+      Parameters
+
+      Stack before call
+
+           previous contents
+
+      --    soundProcPtr             Long-POINTER to sound procedure; NIL for standard sound
+
+                                  ~SP
+
+
+      Stack after call
+
+           previous contents
+      --------~SP
+                                 I
+      Errors             None
+
+      C                   extern pascal void ErrorSound(soundProcPtr )
+
+                          VoidProcPtr       soundProcPtr;
+
+
+
+
+                                                                          Dialog Manager routines         6-4 7
+
+
+_J_
+

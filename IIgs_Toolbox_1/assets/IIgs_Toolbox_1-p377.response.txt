@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 377
+folio: "8-27"
+---
+
+:::{c}
+extern pascal Longword ChooseFont (currentID, famSpecs)
+
+FontID currentID;
+
+Word famSpecs;
+:::
+
+:::{note} C Pascal-type functions do not deal properly with data structures returned on the stack. The Long result returned by this call can be passed to any calls requiring a font ID as a parameter. You cannot use the C dot operator to access the individual font ID fields within the value returned by this call.
+:::
+
+## Tool sets required for ChooseFont
+
+In addition to the tool sets required by the Font Manager, the ChooseFont routine requires the minimum versions of the tool sets shown in Table 8–4 to be loaded and started up.
+
+:::{table} ChooseFont routine—other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+| --- | --- | ---
+| $03 \quad \text{#03}$ | Miscellaneous Tool Set | 1.2
+| $\text{\$OE} \quad \text{\#14}$ | Window Manager | 1.3
+| $\$10 \quad \text{#16}$ | Control Manager | 1.3
+| $\$14 \quad \text{#20}$ | LineEdit Tool Set | 1.0
+| $\$15 \quad \text{#21}$ | Dialog Manager | 1.0
+| $\$1\text{C} \quad \text{#28}$ | List Manager | 1.0
+:::
+
+## Interaction with the user
+
+After the dialog box is drawn, the user can select a new family, style, and size. When a new family is selected, the list of sizes is updated to contain all available sizes for the selected family. The size list can hold a maximum of 12 sizes; however, any valid size can be entered in the Other Size text entry area. Keyboard input other than numbers, Return, Backspace, Left Arrow, Right Arrow, Control-F, Control-X, or Control-Y causes a beep. Clicking the mouse outside the dialog box also causes a beep.
+
+The user can confirm or cancel the new selection. If the user cancels the selection, *selectedID* returns $00000000. If the user attempts to confirm a selection with an illegal size, an alert will be posted, and the size will be highlighted.
+
+:::{note} The size list will display the sizes of all available, real fonts.
+:::
+
+When the user has confirmed a valid selection, the selected font is automatically installed. The font ID of the selected font is then returned in *selectedID*.

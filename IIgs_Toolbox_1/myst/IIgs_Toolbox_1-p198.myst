@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 198
+folio: "5-20"
+---
+
+::::{routine} $1505 OpenNDA
+Opens a specified NDA. The *idNum* passed is the same ID returned by the Menu Manager and set up by the FixAppleMenu call.
+
+:::{note} Note
+If your application is using the Window Manager routine {call}`TaskMaster`, the application doesn't need to make the OpenNDA call.
+:::
+
+An application should make this call when the user selects an NDA from the Apple menu.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, idNum, "ID number returned from Menu Manager"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, refNum, "Reference number to use when application closes NDA"]
+- sp
+:::
+:::
+
+:::{errors}
+$0510 | daNotFound | Specified DA not available
+:::
+
+:::{c}
+extern pascal Word OpenNDA(idNum)
+
+Word      idNum;
+:::
+<span></span>
+::::

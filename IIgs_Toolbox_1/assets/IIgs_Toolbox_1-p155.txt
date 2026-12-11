@@ -1,0 +1,31 @@
+$1El0                GrowSize
+                     Returns the height and width of the size box control, using the Control Manager's
+                     current icon font. You can use this value, for example, to help you compute the size
+                     of the scroll bar.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+
+         SizeOJGrow              Long-High-order word is width, low-order word is height
+
+                              f-SP
+
+Errors               None
+
+C                    e xtern pascal Longword GrowSize ()
+
+
+
+
+                                                                     Control Manager routines         4-65
+

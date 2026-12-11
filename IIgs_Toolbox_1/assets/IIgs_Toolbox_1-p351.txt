@@ -1,0 +1,38 @@
+                                    Chapter 8
+
+                                     Font Manager
+
+
+
+
+This chapter describes the Font Manager, the tool set that allows an application to
+use different fonts. A font is a complete set of characters of one typeface. If you want
+to allow the user to choose from all of the fonts available when the application is run,
+or if you're developing an application that requires a specific font, you can use the
+Font Manager.
+As its name implies, the Font Manager is responsible for managing fonts. The Font
+Manager keeps lists in memory as to how many fonts are available and what their
+characteristics are and provides this information to applications. The expression
+available font means that the font is one of the following:
+• The ROM font (at the time of publication, the ROM font is Shaston 8)
+• A font that is in the FONTS subdirectory
+• A font that the application tells the Font Manager about directly with the
+  AddFontVar tool set routine
+Other fonts may be on disk or may be put into use directly with the QuickDraw II
+SetFont routine; those fonts are not available to the Font Manager.
+When your application requests a font, the Font Manager searches all available fonts
+for the closest fit, loads the font from disk if necessary, possibly scales an existing
+font to create a better fit, and gives QuickDraw II the information it needs to use the
+font selected.
+
+
+Important
+For the Font Manager to find fonts, the SYSTEM subdirectory must contain a
+subdirecto ry ca lled FONTS. This subdirectory must contain all fonts (except the
+ROM fo nt) that are to be available to appllcatlons.
+
+
+
+
+                                                                                           8-1
+

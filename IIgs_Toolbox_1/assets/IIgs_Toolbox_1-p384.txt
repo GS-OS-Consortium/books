@@ -1,0 +1,43 @@
+$111 B               FindFontStats
+                     Places the font ID and the FontStatBits of a particular font into a specified
+                     FontStatRec. The routine can be used to step through the list of available fonts
+                     matching the given specifications.
+                     The desiredID parameter supplies a font family number, style, and size; JontSpecs
+                     determines the following:
+                     • Which of those parameters must be satisfied (and which can be ignored)
+                     • Whether the fonts to be counted must be in memory
+                     • Whether the fonts to be counted must be real
+                     •:• Note: The font ID returned in the FontStatRec may be different than the desired!D
+                         if the JontSpecs parameter allows the routine to ignore one or more of the fields of
+                         desired!D.
+                     For positionNum = n, FindFontStats returns the font ID and the FontStatBits of the nth
+                     font that satisfies desiredID and JontSpecs. If positionNum is greater than the
+                     number of fonts that satisfy desiredID and JontSpecs, the call sets notFoundBit in the
+                     FontStatRec to 1, with the other bits of the FontStatBits in the FonStatRec and the
+                     entire font ID remaining undefined.
+                     If JamNum of desired!D = $0000, it is translated into the family number of the system
+                     font. If desired!D = $00000000, it is translated into the font ID of the system font.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--      desired!D         --·     Long-Font ID
+
+        JontSpecs                 Word-FontSpecBits
+       positionNum                Word-Position number of font
+
+--       resultPtr        --·     Long-POINTER to FontStatRec
+
+                                f-- SP
+
+
+Stack after call
+
+  previous contents
+- - - - - - - - f-- SP
+                             I
+
+8-34       Font Manager routines
+

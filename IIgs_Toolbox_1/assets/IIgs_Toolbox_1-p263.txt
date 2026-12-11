@@ -1,0 +1,38 @@
+    $2Al5              GetFirstDltem
+                       Returns the ID of the first item in a specified dialog. If there is no item in the dialog
+                       (for example, immediately following a NewModalDialog or NewModelessDialog
+                       call), GetFirstDitem returns 0.
+
+
+                       Warning
+                       You must not have any Item with an ID of 0.
+
+
+    Parameters
+
+    Stack before call
+        prevtous contents
+           wordspace               Word-Space for result
+
+          theDtalogPtr             Long-POINTER to the dialog's GrafPort
+
+                                 ~SP
+
+
+    Stack after call
+
+        prevtous contents
+            Jtrstltem              Word-ID of first item in dialog, or O if none
+                                 ~SP
+
+    Errors             None
+
+    C                  exter n pasca l Word GetFirst Ditem (theDialogPtr )
+
+                       Gr a fPortPtr      theDialogPtr ;
+
+
+
+
+J                                                                           Dialog Manager routines            6-55
+

@@ -1,0 +1,31 @@
+$1405                GetDAStrPtr
+                     Returns the pointer to the table of strings containing the built-in CDA names.
+
+Parameters
+
+Stack before call
+
+    previous contents
+
+         longspace               Long-Space for result
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+
+ -- stringTablePtr               Long-POINTER to table of strings for the built-in CDA names
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Pointer GetDAStrPtr ()
+
+
+
+
+5-16        Desk Manager routines
+

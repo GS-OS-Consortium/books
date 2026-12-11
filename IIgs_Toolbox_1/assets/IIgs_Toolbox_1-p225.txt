@@ -1,0 +1,31 @@
+Display rectangle
+The display rectangle in the item template controls how the item is displayed. You
+must specify the values for the upper-left corner of the display rectangle; however, if
+you specify (0,0) as the coordinates for the lower-right corner for simple buttons,
+radio buttons, or check boxes, the Dialog Manager will calculate the display
+rectangle for you.
+• For standard controls, scroll bars, and user controls, the display rectangle
+  becomes the control's enclosing rectangle.
+• For an editLine item, the display rectangle becomes LineEdit's view rectangle. The
+  text is clipped if there are more characters than will fit in the rectangle. In
+  addition, the Dialog Manager uses the QuickDraw II routine FrameRect to draw a
+  rectangle outside the display rectangle.
+• Any statText, longStatText, or longStatText2 items are displayed in exactly the
+  same way as editLine items, except that a rectangle isn't drawn outside the display
+  rectangle, and you can display more than one line of text by inserting carriage-
+  return characters in the text.
+• The rectangle for a statText item must always be at least as wide as the first
+  character of the text; a good rule of thumb is to make it at least 20 pixels wide. See
+  the section "StringWidth" in Chapter 16, "QuickDraw II," for more information.
+• Icons are clipped to fit the display rectangle.
+• If the procedure for a userltem draws outside the item's display rectangle, the
+  drawing is clipped to the display rectangle.
+•!• Note: Clicking anywhere within the display rectangle is considered a click in that
+    item. If display rectangles overlap, a click in the overlapping area is considered
+    a click in whichever item comes first in the item list.
+
+
+
+
+                                                                               Item templates   6-1 7
+

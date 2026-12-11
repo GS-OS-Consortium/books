@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 357
+folio: "8-7"
+---
+
+### Base families
+
+A family is called a **base family** if it is the ROM font or if a plain-styled example of the family can be found among the fonts in the FONTS subdirectory. The word *base* is used because the Font Manager can build any style variation of the family at any time; that is, the family is not restricted to a particular style (because a plain font can be arbitrarily styled) and is always available (because a plain example is in the FONTS subdirectory, which is assumed always to be available). The plain-style examples of the family can thus serve as bases for any style variation of the family. (This does not rule out the use of prestyled fonts, if the application wants them.)
+
+This definition of a base family is included because, in a typical application that allows users to choose from available fonts (a text-editing application or a paint program, for example), the application usually lists the base families in its font menu. Any other family might not be available in plain (and therefore arbitrarily styleable) form. However, this is not binding on the application; the application can put anything it wants in its font menu.
+
+### Real and scaled fonts
+
+The Font Manager depends on the concept of real and unreal fonts for some capabilities. A **real font** exists on disk or was added by an application and marked as *real* (by a cleared *unRealBit*; see the section "FontStatBits Flag" in this chapter).
+
+An **unreal font** is one that was scaled by the Font Manager from a real font of a different size or was added by an application and marked as *unreal*. *Scaling* means to take every character of a real font and make them bigger or smaller as appropriate to generate the requested font. For example, if your application specified a font of Courier 20, the Font Manager would, when it generated the font, make each Courier 10 character twice as big to generate the new characters. An example of such a multiplication is shown for a *T* character in Figure 8-3.
+
+:::{figure} figures/font-scaling.png
+:label: fig-font-scaling
+Font scaling
+:::

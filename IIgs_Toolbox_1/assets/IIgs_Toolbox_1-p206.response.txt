@@ -1,0 +1,44 @@
+---
+title: SystemEvent
+pdf_page: 206
+folio: "5-28"
+---
+
+::::{routine} $1A05 SystemEvent
+Entry point the Event Manager uses into the Desk Manager. Every event returned to an application is first processed by SystemEvent, which returns TRUE if the event has been processed by a desk accessory and FALSE if it is to be sent to the application. The CDA activation keystroke is processed in this way.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, eventWhat, "From event record"]
+- [long, eventMessage, "From event record"]
+- [long, eventWhen, "From event record"]
+- [long, eventWhere, "From event record"]
+- [word, eventMods, "From event record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, processFlag, "BOOLEAN; TRUE if event is to be processed by DA, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

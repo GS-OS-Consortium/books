@@ -1,0 +1,43 @@
+$2015               SetlText
+                    Provides the text for a specified statText or editLine item in a specified dialog box and
+                    draws the item.
+                    For example, suppose the exact content of a dialog's text item cannot be determined
+                    until the dialog is created, but the display rectangle is already defined. Call the
+                    SetIText routine with the desired text.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--     theDtalogPtr        --·     Long-POINTER to the dialog's GrafPort
+
+           itemID                  Word-ID of item in dialog
+
+--       theStringPtr      --·     Long-POINTER to the new text string
+
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - f- SP
+                             I
+Errors              $150A         baditemType                Inappropriate item type; only statText and editLine
+                                                             allowed
+                    $150C         itemNotFound               No such item
+
+C                   extern pascal void SetIText(theDialogPtr,itemID ,t heStringPtr )
+
+                    GrafPortPtr              theDialogPtr;
+
+                    Word          itemID ;
+
+                    Pointer          theStringPtr;
+
+
+
+
+6-84         Dialog Manager routines
+

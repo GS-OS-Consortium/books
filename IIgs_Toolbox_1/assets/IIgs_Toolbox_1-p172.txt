@@ -1,0 +1,46 @@
+$1510              Track Control
+                   Follows the movements of the mouse and responds appropriately until the mouse
+                   button is released; the exact response depends on the type of control and the part of
+                   the control in which the mouse button was pressed.
+                   If highlighting is appropriate, TrackControl performs the highlighting and then
+                   removes it before returning. When the mouse button is released, TrackControl
+                   returns with the part code if the mouse is in the same part of the control that it was
+                   originally in; otherwise, TrackControl returns O (in which case the application should
+                   do nothing) .
+
+Parameters
+
+Stack before call
+      previous contents
+         wordspace                  Word-Space for result
+            startX                  Word-X coordin~te, in global coordinates, of starting point
+            startY                  Word- Y coordinate, in global coordinates, of starting point
+
+ --    actionProcPtr      --·       Long- POINTER to routine; NIL, or negative (see the section "Additional
+                                             Actions and the Action Procedure" in this chapter)
+ - -theControlHandle - - ·          Long- HANDLE to control
+
+                                f-- SP
+
+
+Stack after call
+
+      previous contents
+          partCode                 Word-Selected part when button was released
+                                f-- SP
+
+Errors             None
+
+C                  exter n pascal Word Tr ackCo nt rol (s t art X, start Y, act i o nPr o c Pt r , t heContro l Handle)
+
+                    Integer           startX;
+
+                    I nte ger         startY ;
+
+                   LongProcPtr            act i onProcPtr ;
+                   Ct l Re cH ndl        theControlHandle ;
+
+
+
+4-82        Control Manager routines
+

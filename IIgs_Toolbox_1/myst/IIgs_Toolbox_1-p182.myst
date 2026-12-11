@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 182
+folio: "5-4"
+---
+
+The header section contains the name of the desk accessory and two pointers. The first pointer is the address of the primary entry point—the activation entry point—to the CDA. The CDA gets control through this entry point, with the processor in full native mode.
+
+The second pointer points to the entry point used whenever the DeskShutDown routine is called. DeskShutDown is called by all applications that have issued a DeskStartUp call, and also by ProDOS when it switches from ProDOS 16 to ProDOS 8 or vice versa.
+
+:::{note} The second entry point
+The second entry point is necessary because CDAs can spawn background tasks that rely on the availability of the current ProDOS. The shutdown routine allows the CDA to stop the tasks.
+:::
+
+When the Desk Manager displays the CDA menu, it saves the text pages in banks $0, $1, $E0, and $E1, along with pages 0 and 1 of bank $0.
+
+:::{important}
+Only the screen holes used by the Desk Manager are preserved.
+:::
+
+These parts of memory, which contain the system direct page and stack, are restored by the Desk Manager when the user selects Quit from the CDA menu. Thus, a CDA can use almost all of this memory, except for the stack, as it sees fit. Since the Desk Manager's return address is on the stack (along with other Desk Manager variables), the CDA cannot cut the stack back any farther than it is when it gets control.
+
+A CDA must be careful when using any other memory in the system that it does not already own. A CDA can ask the Memory Manager for additional memory, but there is no guarantee that the memory will be available. For example, ProDOS 8 applications already have all special memory reserved for them.
+
+:::{note} The CDA can obtain a user ID
+The CDA can obtain a user ID by using the User ID Manager routines in the Miscellaneous Tool Set. See Chapter 14, "Miscellaneous Tool Set," for more information.
+:::
+
+:::{important}
+The CDA must be able to respond appropriately when no additional memory is available.
+:::

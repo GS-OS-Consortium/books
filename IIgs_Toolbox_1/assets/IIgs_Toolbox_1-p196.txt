@@ -1,0 +1,34 @@
+$0F05               lnstallCDA
+                    Installs a specified CDA in the system. 1bis routine is normally called only by
+                    ProDOS 16 when the machine is booted.
+                    The CDA header section is described in the section "Writing Classic Desk
+                    Accessories" in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+         idHandle                Long- HANDLE to CDA header section
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - --
+                             I
+                             f- SP
+
+
+Errors              None
+
+C                   extern pascal void InstallCDA (idHandle )
+
+                    Handle       idHandle;
+
+
+
+
+5-18       Desk Manager routines
+

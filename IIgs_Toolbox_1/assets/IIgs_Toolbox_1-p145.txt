@@ -1,0 +1,31 @@
+    $2510              DrawOneCtl
+                       Draws a specified control. If you want to draw all of the controls in the control list, see
+                       the section "DrawControls" in this chapter.
+
+    Parameters
+
+    Stack before call
+
+        prevtous contents
+    -- theControlHandle             Long- HAN DLE to control to be drawn
+
+                                ~SP
+
+    Stack after call
+
+     prevtous contents
+    --------~SP
+                               I
+    Errors             None
+
+    C                  extern pascal void DrawOneCtl (theControlHandle )
+
+                       CtlRecHndl        theControlHandle ;
+
+
+
+
+I
+I
+I                                                                        Control Manager routines           4-55
+

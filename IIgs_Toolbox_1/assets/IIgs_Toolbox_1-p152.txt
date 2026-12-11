@@ -1,0 +1,33 @@
+$2310                GetCtlRefCon
+                     Returns the current value of a specified control's ctlRejCon field.
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+         longspace                Long- Space for result
+
+--theControlHandle                Long- HANDLE to control
+
+                               f-SP
+
+
+Stack after call
+    prevtous contents
+
+-- ctlReJConValue                 Long- Value in control's ctlRejCon field
+
+                               f-SP
+
+Errors               None
+
+C                    e xtern p a scal Lon g wor d GetCtlRefC o n (th e Cont r o lHa n dle )
+
+                     CtlRecHndl         theControlHandle ;
+
+
+
+
+4-62        Control Manager routines
+

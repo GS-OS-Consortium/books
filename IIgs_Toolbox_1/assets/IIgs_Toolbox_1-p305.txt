@@ -1,0 +1,30 @@
+Event codes
+  The what field of an event record contains an event code identifying the type of the
+· event. Event codes are assigned as shown in Table 7-2.
+
+Table 7-2
+Event Manager event codes
+
+Code     Name                 Description
+  0      nullEvt              Null event
+  1      mouseDownEvt         Mouse-down event
+  2      mouseUpEvt           Mouse-up event
+  3      keyDownEvt           Key-down event
+  4      Undefined
+  5      autoKeyEvt           Auto-key event
+  6      updateEvt            Update event
+  7      Undefined
+  8      activateEvt          Activate event
+  9      switchEvt            Switch event (reserved for future use)
+ 10      deskAccEvt           Desk accessory event
+ 11      driverEvt            Device driver event
+ 12      applEvt              Application-defined event
+ 13      app2Evt              Application-defined event
+ 14      app3Evt              Application-defined event
+ 15      app4Evt              Application-defined event
+
+
+
+
+                                                                               Event records   7-7
+

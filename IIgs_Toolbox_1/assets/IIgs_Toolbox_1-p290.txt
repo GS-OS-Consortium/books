@@ -1,0 +1,44 @@
+$2715              SetDltemType
+                   Changes a specified item to a new specified item type. The routine does not redraw
+                   the item. This allows you to change the type of several items and then redraw all the
+                   changes at the same time.
+                   If you want the item to be disabled, add itemDisable to itemT),pe.
+
+
+                   Important
+                   Changing the type of an Item can be very dangerous. The ltemDisable status
+                   can be changed by the DlsableDltem or EnableDltem routines.
+
+
+Parameters
+
+Stack before call
+     previous contents
+         ttemType                 Word-Type of item, including itemDisable
+
+--     theDialogPtr       --·     Long-POINTER to the dialog's GrafPort
+
+          item!D                  Word-ID of item in dialog
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+ - - - - - - - - f- SP
+                            I
+Errors             $150C         itemNotFound              No such item
+
+C                  extern pascal void SetDitemType (i temType , theDialogPtr ,it emID )
+
+                   Word         itemType ;
+
+                   GrafPortPtr             theDialogPtr;
+
+                   Word          itemID;
+
+
+
+
+6-82       Dialog Manager routines
+

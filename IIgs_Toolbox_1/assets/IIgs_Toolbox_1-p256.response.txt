@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 256
+folio: "6-48"
+---
+
+::::{routine} $2415 FindDItem
+Returns the ID of the item located at a specified point in a specified dialog. The point must be expressed in global coordinates.
+
+If there is no item at the location or if the specified point is outside of the specified dialog, FindDItem returns 0.
+
+:::{important}
+The *thePoint* parameter must be expressed in global coordinates.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [long, thePoint, "POINT in global coordinates"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemHit, "ID of item at *thePoint*, 0 if no item or point not in dialog"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word FindDItem(theDialogPtr,thePoint)
+
+    GrafPortPtr         theDialogPtr;
+
+    Point               thePoint;
+```
+:::
+::::

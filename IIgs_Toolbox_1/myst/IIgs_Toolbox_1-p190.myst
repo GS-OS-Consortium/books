@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 190
+folio: "5-12"
+---
+
+::::{routine} $1105 ChooseCDA
+Activates the Desk Manager and displays the CDA menu. {call}`ChooseCDA` causes the Desk Manager to display the CDA menu as if the user pressed the appropriate keys.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $1D05 CloseAllNDAs
+Closes all open NDAs.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CloseAllNDAs()
+:::
+::::

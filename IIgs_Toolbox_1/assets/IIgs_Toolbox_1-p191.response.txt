@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 191
+folio: "5-13"
+---
+
+::::{routine} $1605 CloseNDA
+Closes a specified NDA. You normally won't use the routine in an application, because NDAs are closed automatically when the user presses the mouse button with the cursor in the close box (the {call}`SystemClick` routine handles that situation).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, refNum, "As returned by the {call}`OpenNDA` routine"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CloseNDA (refNum);
+
+Word       refNum;
+:::
+::::

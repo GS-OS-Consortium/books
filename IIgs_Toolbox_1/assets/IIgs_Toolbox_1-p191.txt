@@ -1,0 +1,28 @@
+$1605              CloseNDA
+                   Closes a specified NDA. You normally won't use the routine in an application,
+                   because NDAs are closed automatically when the user presses the mouse button with
+                   the cursor in the close box (the SystemClick routine handles that situation).
+
+Parameters
+
+Stack before call
+    previous contents
+         refNum                 Word-As returned by the OpenNDA routine
+                            f- SP
+
+Stack after call
+
+ previous contents
+--------f-SP
+                           I
+Errors             None
+
+C                   extern pascal void CloseNDA (r efNum )
+
+                    Word       refNum ;
+
+
+
+
+                                                                    Desk Manager routines        5-13
+

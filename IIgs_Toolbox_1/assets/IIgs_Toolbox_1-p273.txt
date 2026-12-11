@@ -1,0 +1,39 @@
+$0F15               Modal Dialog
+                    If the frontmost window is a modal dialog box, ModalDialog repeatedly gets and
+                    handles events in the dialog's window. After the routine handles an event involving
+                    an enabled dialog item, it returns with the item ID in itemHit. Normally you'll then
+                    do whatever is appropriate in response to an event in that item.
+                    Call ModalDialog after creating a modal dialog box and making its window the
+                    frontmost window.
+
+Parameters
+
+Staclc before call
+
+    previous contents
+       wordspace                 Word-Space for result
+
+      JilterProcPtr              Long-POINTER to a filter procedure; NIL for standard filter
+
+                              f-SP
+
+
+Staclc after call
+
+    previous contents
+         ttemHit                 Word-ID of item hit; 0 if window not a modal dialog
+                              f- SP
+
+Errors              $150D       notModalDialog            Frontmost window not a modal dialog window
+
+C                   e x ter n pasca l Wo rd Mo dalDi a l og( f i lte rP rocPtr )
+
+                    WordP r ocPt r       filt e rPr ocPtr;
+
+                                                                                                       (co ntin ued)
+
+
+
+
+                                                                             Dialog Manager routines          6-65
+

@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 228
+folio: "6-20"
+---
+
+An alert gets its parameters from an alert template. The structure of an alert template is shown in Figure 6-6.
+
+:::{record} Alert template
+:label: fig-6-6
+- ["$0", four words, atBoundsRect, "RECT data structure defining dialog box's enclosing rectangle"]
+- ["8", word, atAlertID, "Number uniquely identifying alert"]
+- ["0A", byte, atStage1, "Stage byte for first stage of alert"]
+- ["0B", byte, atStage2, "Stage byte for second stage of alert"]
+- ["0C", byte, atStage3, "Stage byte for third stage of alert"]
+- ["0D", byte, atStage4, "Stage byte for fourth stage of alert"]
+- ["0E", byte, "", ""]
+- ["0F", long, item1Ptr, "POINTER to first item's template"]
+- ["13", long, item2Ptr, "POINTER to second item's template"]
+- ["...", byte, "", ""]
+- ["17", long, itemNPtr, "POINTER to last item's template"]
+- ["1B", long, terminator, "NIL POINTER terminating item list"]
+:::
+
+Every alert has four **alert stages**, which correspond to consecutive occurrences of the alert. The first three stages correspond to the first three occurrences, and the fourth stage includes the fourth and subsequent occurrences. (The Dialog Manager compares the current alert's ID to the last alert's ID to determine whether these indicate that it is the same alert.)

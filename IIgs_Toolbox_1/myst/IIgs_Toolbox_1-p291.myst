@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 291
+folio: "6-83"
+---
+
+::::{routine} $2F15 SetDItemValue
+Sets the value of a specified item to a new desired value and redraws the item.
+
+For standard controls, *itemValue* is the new value of the control. For the other types of items, *itemValue* may have special meaning, as follows:
+
+- For a longStatText or longStatText2 item, the value is the length for the text.
+- For a userItem, iconItem, or statText item, the value is reserved for the application's use.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemValue, "New value"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void SetDItemValue (itemValue,theDialogPtr,itemID)
+
+Word itemValue;
+
+GrafPortPtr theDialogPtr;
+
+Word itemID;
+:::
+::::

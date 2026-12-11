@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 224
+folio: "6-16"
+---
+
+For the `scrollThumb` command, you should first call the `GetDitemValue` routine with `scrollBarID`. `GetDitemValue` returns the new thumb position. You can then make whatever changes you want and return either the value obtained from `GetDitemValue` or any other suitable value.
+
+Your scroll bar action procedure is called by `NewDitem` to create a `scrollBarItem` and by `ModalDialog` when the user clicks in a `scrollBarItem`. `ModalDialog` sets the new scroll bar value according to the result returned by your procedure.
+
+For an `iconItem`, `itemDescr` is a handle to an icon, and `itemValue` is not used. The icon record contains the following fields:
+
+`iconRect` $\qquad$ `equ` $\qquad$ `boundsRect` (width is multiple of 8)
+
+`iconImage` $\qquad$ `equ iconRect + 8` $\qquad$ `pixel image of icon`
+
+Picture items were not yet implemented at the time of publication.
+
+For a `userCtlItem`, `itemDescr` is a pointer to a control definition procedure, as defined in Chapter 4, "Control Manager," and `itemValue` is the initial value of the control.
+
+For a `userItem`, `itemDescr` is a pointer to an item definition procedure, and `itemValue` is not used. The definition of an item definition procedure is as follows:
+
+#### MyItem
+
+**Stack before call**
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item to draw"]
+- sp
+:::
+
+**Stack after call**
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+The procedure for a `userItem` draws the item; for example, if the item is a clock, it will draw the clock with the current time displayed. When this procedure is called, the current port will have been set by the Dialog Manager to the dialog window's GrafPort.

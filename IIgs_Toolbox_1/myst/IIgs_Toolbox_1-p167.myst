@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 167
+folio: "4-77"
+---
+
+::::{routine} $2210 SetCtlRefCon
+Sets a specified control's *ctlRefCon* field to a new value. The *ctlRefCon* field is reserved for the application's use and is not changed (except by this call) by the Control Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newRefCon, "Value to store in the control's *ctlRefCon* field"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetCtlRefCon (newRefCon,theControlHandle)
+
+Long int        newRefCon;
+
+CtlRecHndl      theControlHandle;
+:::
+::::

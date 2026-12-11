@@ -1,0 +1,53 @@
+Stack after call
+    prevtous contents
+
+-- theControlHandle --          Long-HANDLE to control; NIL = error
+
+                              ~SP
+
+Errors             The controlHandle parameter will be NIL if the control record can't be allocated.
+
+C                  extern pasc a l CtlRecHndl NewControl (theWin d owPtr ,bounds Re c tPtr , titlePtr ,
+                   flag , value , paraml ,param2 ,defProc Ptr , ref Con ,colo r Tab l e Ptr )
+
+                   GrafPortPtr             t h eWindowPtr ;
+
+                   Rect *bo und s RectPtr ;
+
+                   Pointer        t it l ePt r;
+
+                   Word       flag ;
+
+                   Wo r d     value;
+
+                   Word       par am l ;
+
+                   Word       param2 ;
+
+                   LongProcPtr             defProcPtr ;
+
+                   Long int       refCon ;
+
+                   CtlColorTablePtr               colorTablePtr ;
+
+
+
+
+More about NewControl parameters
+The values passed as parameters are stored in the corresponding control record
+fields. The pointer in theWtndowPtr parameter points to the window to which the
+new control will belong. All coordinates pertaining to the control are interpreted
+using this window's local coordinate system.
+The RECT data structure pointed to by boundsRectPtr specifies the rectangle that
+encloses the control in the window's local coordinates and thus determines the
+control's size and location.
+The tttlePtr parameter points to the control's title, if any (if there is none, just pass a
+NIL pointer as the title). Be sure the title will fit in the control's enclosing rectangle; if
+the title doesn't fit, it may not be completely erased by the HideControl routine.
+The flag parameter is a bit flag that further defines the control. The bit values and
+their functions vary according to the type of control being displayed, as shown in
+Figure 4-26.
+                                                                                   (continued)
+
+                                                                          Control Manager routines     4-71
+

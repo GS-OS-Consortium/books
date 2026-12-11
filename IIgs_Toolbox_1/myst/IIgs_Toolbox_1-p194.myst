@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 194
+folio: "5-16"
+---
+
+::::{routine} $1405 GetDAStrPtr
+Returns the pointer to the table of strings containing the built-in CDA names.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, stringTablePtr, "POINTER to table of strings for the built-in CDA names"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetDAStrPtr()
+:::
+::::

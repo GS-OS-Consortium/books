@@ -1,0 +1,45 @@
+$1915              NoteAlert
+                   Performs the same functions as the Alert routine, except that before drawing the items
+                   of the alert in the alert box, NoteAlert draws the note icon in the upper-left corner of
+                   the box. The note icon is shown in Figure 6-13.
+
+
+
+
+                   Figure 6-13
+                   Note Icon
+
+                   The alert template is defined in Figure 6-8 under the Alert routine.
+
+Parameters
+
+Stack before call
+      previous contents
+         wordspace               Word-Space for result
+
+ -- alertTemplatePtr      --·    Long-POINTER to an alert template
+
+
+ --     filterProcPtr     --·    Long-POINTER to filter procedure; NIL for default filter
+
+                                f-SP
+
+
+Stack after call
+      previous contents
+           itemHit               Word-ID of item Hit
+                                f-SP
+
+Errors             None
+
+C                   ext e rn pasca l Word NoteAlert (alertTemplatePtr , filterProcPtr )
+
+                    Aler t TempPt r     alert Te mplatePtr ;
+
+                    Word ProcPt r      filterProcPtr ;
+
+
+
+
+6-74        Dialog Manager routines
+

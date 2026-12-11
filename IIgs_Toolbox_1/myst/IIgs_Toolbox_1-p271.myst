@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 271
+folio: "6-63"
+---
+
+::::{routine} $1015 IsDialogEvent
+Determines whether a specified event needs to be handled as part of a modeless dialog. If your application includes any modeless dialogs, call IsDialogEvent after calling the Event Manager routine GetNextEvent or the Window Manager routine TaskMaster. For more information about events, see Chapter 7, "Event Manager."
+
+:::{important}
+If your modeless dialog contains any editLine items, you must call IsDialogEvent (and then DialogSelect), even if GetNextEvent returns FALSE; otherwise, your dialog won't receive null events and the cursor won't blink.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theEventPtr, "POINTER to the event record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, eventFlag, "BOOLEAN; TRUE if the event is a Dialog Event, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean IsDialogEvent(theEventPtr)
+
+EventRecordPtr	theEventPtr;
+:::
+::::
+
+(continued)

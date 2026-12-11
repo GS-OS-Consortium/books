@@ -1,0 +1,37 @@
+$0C10               SetCtlTitle
+                    Sets a specified control's ct/Data field to a specified title and redraws the control.
+
+Parameters
+
+Staclc before call
+    previous contents
+
+         titlePtr               Long-POINTER to control's ct/Data field
+
+
+ --theControlHandle             Long-HANDLE to control
+
+                             ~ SP
+
+
+
+Staclc after call
+
+    previous contents
+ - - - - - - --
+                            I~SP
+
+
+Errors              None
+
+C                   void SetCtlTitle(titlePtr,theControlHandle)
+
+                     Pointer titlePtr ;
+
+                     Handle theControlHandle ;
+
+
+
+
+4-78       Control Manager routines
+

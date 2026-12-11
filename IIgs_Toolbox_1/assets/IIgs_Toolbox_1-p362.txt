@@ -1,0 +1,51 @@
+FamStatBits and FamSpecBits bit flags
+The Font Manager also hunts for or reports on various font families. Thus, the
+FamStatBits and FamSpecBits bit flags are defined in order to provide information
+about the families. Some of the information in these flags is closely analogous to the
+font information in the FontStatBits and FontSpecBits flags and maintains
+corresponding bit positions .
+FamStatBits reports on the status of a font family; FamSpecBits restricts, for
+certain Font Manager calls, the range of families available to the call.
+
+
+
+FomStotBits flog
+The values for the various bits in the FamStatBits flag are shown in Figure 8-7. The
+effects of the FamSpecBits are cumulative; for example, $0024 means that the family
+was supplied by the application and is not a base family.
+
+
+                          11s 1141131121111101 9 1a 17 161 s 14 13 12111o1
+               notFoundBit J l
+Specified family not found = 1
+                                                J               1
+
+
+
+   Specified family found = 0
+
+                           Reserved; set to 0
+
+                                                     notBaseBit
+                                   Family is not a base family = 1
+                                      Family is a base family = O
+
+                                                    Reserved; set to 0
+
+                                                                 apFamBit
+          Family was supplied by application (through AddFamily call) = 1
+                  Family is ROM font's family or a family in FONTS folder = O
+
+                                                              Reserved; set to 0
+
+Figure 8-7
+FamStatBlts values
+
+See the section "Using the Font Manager" in this chapter for information about the
+use of notFoundBit.
+
+
+
+
+8-12        Chapter 8: Font Manager
+

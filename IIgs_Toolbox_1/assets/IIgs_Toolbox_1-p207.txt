@@ -1,0 +1,24 @@
+$1905        SystemTask
+             For each open desk accessory, SystemTask causes the accessory to perform the
+             periodic action defined for it, if any such action was defined and if the proper time
+             period has elapsed since the action was last performed. The routine should be called
+             periodically by an application to support desk accessories that perform periodic
+             actions.
+             •!• Note: If the application is using the Window Manager routine TaskMaster, it
+                 doesn't need to make this call. TaskMaster does the work for it.
+             For example, a clock accessory can be defined such that the second hand moves once
+             every second; the periodic action for the accessory is to move the second hand to the
+             next position, and SystemTask will alert the accessory every second to perform that
+             action .
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            extern pascal void SystemTask()
+
+
+
+
+                                                                 Desk Manager routines          5-29
+

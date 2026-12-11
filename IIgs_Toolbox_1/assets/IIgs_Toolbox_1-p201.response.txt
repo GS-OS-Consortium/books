@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 201
+folio: "5-23"
+---
+
+::::{routine} $1305 SetDAStrPtr
+Changes the names of the built-in CDAs. This routine can be used to localize the built-in desk accessories.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, altDispHandle, "HANDLE to new alternate display desk accessory"]
+- [long, stringTablePtr, "POINTER to table of strings"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetDAStrPtr(altDispHandle,stringTablePtr)
+
+Handle        altDispHandle;
+
+Pointer       stringTablePtr;
+:::
+::::
+
+(continued)

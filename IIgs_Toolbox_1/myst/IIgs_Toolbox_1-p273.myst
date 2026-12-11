@@ -1,0 +1,40 @@
+---
+title: ModalDialog
+pdf_page: 273
+folio: "6-65"
+---
+
+::::{routine} $0F15 ModalDialog
+If the frontmost window is a modal dialog box, ModalDialog repeatedly gets and handles events in the dialog's window. After the routine handles an event involving an enabled dialog item, it returns with the item ID in *itemHit*. Normally you'll then do whatever is appropriate in response to an event in that item.
+
+Call ModalDialog after creating a modal dialog box and making its window the frontmost window.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, filterProcPtr, "POINTER to a filter procedure; NIL for standard filter"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemHit, "ID of item hit; 0 if window not a modal dialog"]
+- sp
+:::
+:::
+
+:::{errors}
+$150D | notModalDialog | Frontmost window not a modal dialog window
+:::
+
+:::{c}
+```c
+extern pascal Word ModalDialog(filterProcPtr);
+
+WordProcPtr        filterProcPtr;
+```
+:::
+::::
+
+(continued)

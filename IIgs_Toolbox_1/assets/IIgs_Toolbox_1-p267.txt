@@ -1,0 +1,36 @@
+$3215                GetNewModalDialog
+                     Creates a modal dialog and returns a pointer to the port of the new dialog. However,
+                     instead of getting its parameters from the stack, the routine gets them from a dialog
+                     template.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace                Long- Space for result
+
+--dialogTemplatePtr --·           Long-POINTER to a dialog template (see Figure 6-12)
+
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+      theDialogPtr                Long- POINTER to the dialog's GrafPort; NIL if error
+
+                              ~SP
+
+Errors               Memory Manager errors            Returned unchanged
+
+C                    e x tern pascal GrafPortPtr GetNewModalDialog (di a l ogTe mp latePtr )
+
+                     DlgTempPtr        dialogTemplatePtr ;
+
+                                                                                                (continued)
+
+
+
+
+                                                                       Dialog Manager routines         6-59
+

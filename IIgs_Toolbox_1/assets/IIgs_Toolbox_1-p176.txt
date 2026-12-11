@@ -1,0 +1,43 @@
+Table 4-8 (continued)
+Control Manager constants
+
+Name                       Value    Description
+
+Def Proc (message parameters)
+drawCtl                    $00      Draw the control
+calcCRect                  $01      Compute the rectangle to drag
+testCtl                    $02      Test where mouse button was pressed
+initCtl                    $03      Perform any additional control initialization
+dispCtl                    $04      Take any additional disposal actions
+posCtl                     $05      Move the control's indicator
+thumbCtl                   $06      Compute the parameters for dragging an indicator
+dragCtl                    $07      Drag either a control's indicator or the entire control
+autoTrack                  $08      Called while dragging if -1 is passed to TrackControl
+newValue                   $09      Called when the control gets a new value
+setParams                  $QA      Called when the control gets new additional parameters
+moveCtl                    $OB      Called when control moves
+recSize                    $QC      Return control record size in bytes
+Axis parameters
+noConstraint               $0000    No constraint on movement
+hAxisOnly                  $0001    Movement constrained to horizontal axis only
+vAxisOnly                  $0002    Movement constrained to vertical axis only
+Part codes
+noPart                     $00      No part
+simpleButton               $02      Simple button
+checkBox                   $03      Check box
+radioButton                $04      Radio button
+upArrow                    $05      Up arrow on scroll bar
+downArrow                  $06      Down arrow on scroll bar
+pageUp                     $07      Page up
+pageDown                   $08      Page down
+growBox                    $QA      Size box
+thumb                      $81      Thumb
+HlllteControl parameters
+noHilite                   $0000    Highlight control
+inactiveHilite             $00FF    Remove hightlighting from control
+
+
+
+
+4-86         Chapter 4: Control Manager
+

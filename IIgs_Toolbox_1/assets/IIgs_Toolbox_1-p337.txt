@@ -1,0 +1,38 @@
+$0A06               GetNextEvent
+                    Returns the next available event of a specified type or types; if the event is in the event
+                    queue, GetNextEvent removes the event from the queue.
+                    Events in the queue that aren't designated in the mask remain in the queue. Your
+                    application can remove the events by calling the FlushEvents routine.
+
+Parameters
+
+Stack before call
+     prevtous contents
+        wordspace                  Word-Space for result
+        eventMask                  Word-Specifies which types of events are of interest
+
+--       eventPtr          --·     Long-POINTER to the event record in which event will be placed
+
+                                 f-SP
+
+
+Stack after call
+     prevtous contents
+      handleEventFlag              Word-BOOLEAN; TRUE if event should be handled by application,
+                                 f- SP                 FALSE if not
+
+Errors              None
+
+C                   extern pascal Boolean GetNextEvent(eventMask,eventPtr )
+
+                    Word          eventMask;
+
+                    EventRecordPtr             eventPtr;
+
+                                                                                                   (continued)
+
+
+
+
+                                                                        Event Manager routines            7-39
+

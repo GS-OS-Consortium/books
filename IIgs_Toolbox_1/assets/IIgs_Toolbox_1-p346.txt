@@ -1,0 +1,36 @@
+$1006                Tick Count
+                     Returns the current number of ticks (in sixtieths of a second) since the system was last
+                     started.
+                     Your application should not depend upon an exact tick count. The tick count is
+                     incremented during the VBL interrupt, but that interrupt can be disabled. Also,
+                     because an interrupt task can keep control for more than one tick, your application
+                     should not rely on the tick count being incremented to a certain value (for example, it
+                     should not test whether the tick count has become equal to its old value plus 1).
+                     Instead, the application should check for a greater than or equal to condition.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              f-SP
+
+
+Stack after call
+    previous contents
+
+         numTicks                Long-Number of ticks since system startup
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Longword TickCount ()
+
+
+
+
+7-48        Event Manager routines
+

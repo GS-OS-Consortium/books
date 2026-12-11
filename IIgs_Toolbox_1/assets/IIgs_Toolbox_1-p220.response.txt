@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 220
+folio: "6-12"
+---
+
+## Item descriptor and item value
+
+The **item descriptor** and **item value** provide additional information about a specific dialog item, as shown in Table 6-3.
+
+:::{table} Dialog Item descriptors
+| Item type | Item descriptor | Item value
+| buttonItem | Pointer to the title string | Initial value of the control
+| checkItem | Pointer to the title string | Initial value of the control
+| radioItem | Pointer to the title string | Initial value of the control
+| scrollBarItem | Pointer to dialog scroll bar action procedure | 0 or default value if *itemDescr* = 0
+| userCtlItem | Pointer to control definition procedure | Initial value of the control
+| userCtlItem2 | Pointer to parameter block | Initial value of the control
+| statText | Pointer to the static string | For application use
+| longStatText | Pointer to the beginning of the text | Length of the text (0 to 32767 characters)
+| longStatText2 | Pointer to the beginning of the text | Length of the text (0 to 32767 characters)
+| editLine | Pointer to the default string | Maximum length of default text (0 to 255 characters)
+| iconItem | Handle to the icon | For application use
+| picItem | Handle to the picture | For application use
+| userItem | Pointer to item definition procedure | For application use
+:::
+
+:::{note} Whenever "For application use" is specified under "Item value," the value parameter is not accessed by the Dialog Manager and can be used by the application for its own purpose (use the {call}`GetDItemValue` and {call}`SetDItemValue` routines to change this field). For example, the application might want to store the indicator position of the {italic}`userItem` in Figure 6-5. Note that {call}`SetDItemValue` redraws the item to display its new value.
+:::
+
+The procedure for a {italic}`userItem` draws the item; for example, if the item is a clock, it draws the clock with the current time displayed. When this procedure is called, the current port will have been set by the Dialog Manager to the dialog window's GrafPort.

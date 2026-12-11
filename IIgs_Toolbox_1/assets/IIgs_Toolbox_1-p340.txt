@@ -1,0 +1,41 @@
+$1706               OS EventAvail
+                    Allows an application to look at the next available queue event of a specified type or
+                    types, but leaves the event in the queue. OSEventAvail returns the next available
+                    queue event of any type the mask designates. If no event of any of the designated types
+                    is available, OSEventAvail returns a null event.
+                    OSEventAvail doesn't return window or switch events and doesn't call the Desk
+                    Manager before returning the event.
+                    An event returned by OSEventAvail will not be accessible later, if, in the meantime,
+                    the queue has become full and the event has been discarded.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                  Word-Space for result
+        eventMask                  Word-Specifies which types of queue events are of interest
+
+--       eventPtr          --·     Long-POINTER to the event record in which the event will be placed
+
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+       gotEventFlag                Word-BOOLEAN; TRUE if any specified event types available,
+                                 f- SP           FALSE if null event
+
+Errors              None
+
+C                   extern pas c a l Boo l e an OSEve nt Avail (eventMas k, e ve nt Pt r)
+
+                    Word          e v ent Ma sk ;
+
+                    EventRecordPtr                  eve nt Ptr ;
+
+
+
+
+7-42       Event Manager routines
+

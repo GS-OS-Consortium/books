@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 396
+folio: "8-46"
+---
+
+::::{routine} $121B LoadFont
+Finds a particular font with a specified font ID and specifications (such as the {call}`FindFontStats` routine), loads the font into memory (if it is not already there), and makes the font current and unpurgeable. The routine then enlarges the QuickDraw II text buffer (if necessary) to handle the font. Finally, the routine sets the *fontID*, *txFace*, and *txSize* fields of the current GrafPort to the font ID, style, and size of the font that was loaded. If no such font is found, {call}`LoadFont` does not change the current font.
+
+{call}`LoadFont` was included for those occasions when you want your application to step through and use all the available fonts matching the given specifications.
+
+If *famNum* of *desiredID* = $0000, it is translated into the family number of the system font. If *desiredID* = $00000000, it is translated into the font ID of the system font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, desiredID, "Font ID"]
+- [word, fontSpecs, "FontSpecBits"]
+- [word, positionNum, "Position number of font"]
+- [long, resultPtr, "POINTER to FontStatRec"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1B08 | fmBadFamNumErr | Illegal family number; *famNum* is $FFFF and *anyFamBit* is 0
+$1B09 | fmBadSizeErr | Illegal font size; *size* is $00 and *anySizeBit* is 0
+Memory Manager errors | Returned unchanged
+ProDOS errors | Returned unchanged
+:::
+::::

@@ -1,0 +1,48 @@
+The structure of the item template is shown in Figure 6-4.
+
+
+Offset      Field
+       ~----~
+    $0             Word- Item ID identifying the item
+            ltem/D
+     1 1--------1
+     2
+     3
+     4
+     5    ltemRect Four Words-RECT defining item's enclosing rectangle
+    6
+    7
+    8
+    9 1-------<
+  OA                   Word-type of item (button , check box, scroll bar, and so on)
+          ltemType
+  OB 1 - - - - - - - <
+  QC
+  OD                      Long- Item descriptor
+           itemDescr
+   OE
+   OF 1 - - - - - - - - 1
+   10
+          item Value      Word- Item value
+   11
+      1--------1
+   12
+            itemF/og      Word- Bit flag CO for default)
+   13 1 - - - - - - - <
+   14
+   15
+           itemCo/or      Long-POINTER to color table (NIL for default table)
+   16
+   17
+
+Figure 6-4
+Item template
+
+The following sections further describe the information contained in the item
+template.
+
+
+
+
+                                                                                       Item templates   6-9
+

@@ -1,0 +1,48 @@
+Dialog Manager summary
+This section briefly summarizes the constants, data structures, and tool set errors
+contained in the Dialog Manager.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 6-6
+Dialog Manager constants
+Name                     Value      Description
+
+
+Dialog scroll bar commands
+getinitView              $0001      View size at creation
+getinitTotal             $0002      Total size at creation
+getinitValue             $0003      Value at creation
+scrollLineUp             $0004      Scroll one line up
+scrollLineDown           $0005      Scroll one line down
+scrollPageUp             $0006      Scroll one page up
+scrollPageDown           $0007      Scroll one page down
+scroll Thumb             $0008      Scroll to thumb position
+Item types
+button Item              $000A      Standard button control
+check Item               $000B      Standard check box control
+radio Item               $000C      Standard radio button control
+scrollBaritem            $000D      Special scroll bar for dialogs
+userCtlitem              $000E      Application-defined control
+statText                 $000F      Static text; text that cannot be edited
+longStatText             $0010      Static text
+editLine                 $0011      Text that can be edited
+iconitem                 $0012      An icon
+picitem                  $0013      A QuickDraw II picture
+useritem                 $0014      Application-defined item
+userCt1Item2             $0015      Application-defined control
+longStatText2            $0016      Static text; text cannot be edited and can contain
+                                    embedded commands
+itemDisable              $8000      Added to any item, this disables that item
+Item type range
+minitemType              $000A      Minimum valid item type
+maxitemType              $0016      Maximum valid item type
+
+
+
+
+6-88         Chapter 6: Dialog Manager
+

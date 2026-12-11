@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 241
+folio: "6-33"
+---
+
+A stage byte is a bit flag containing the bit fields shown in Figure 6-9.
+
+:::{figure} figures/figure-6-9.png
+:label: fig-6-9
+Stage byte
+:::
+
+:::{note} The Alert routine
+The Alert routine creates the alert window by calling {call}`NewModalDialog` and {call}`GetNewDitem` for each item in the alert, and it performs the rest of its processing by calling {call}`ModalDialog`.
+:::
+
+The Alert routine repeatedly gets and handles events in the alert window until an enabled item is clicked, at which time it returns the item ID. Normally you'll then do whatever is appropriate in response to a click of that item.
+
+Alert gets each event by calling the Event Manager routine {call}`GetNextEvent`. If the event is a mouse-down event outside the content region of the alert window, Alert emits sound number 1 (which should be a single beep) and gets the next event; otherwise, it filters and handles the event as described next.
+
+If you specify `NIL` for `filterProcPtr`, the standard filter procedure is executed. If `filterProcPtr` isn't `NIL`, the calling routine filters events by executing the procedure it points to.
+
+:::{note} If you set bit 31
+If you set bit 31 of the `filterProcPtr` parameter to 1 before passing it to the calling routine, the standard filter procedure will also be called after your filter procedure. This allows you to define a custom filter procedure and still get the benefits of the default Return key and the cut/copy/paste feature for consistency with the Apple Human Interface Guidelines.
+:::
+
+(continued)

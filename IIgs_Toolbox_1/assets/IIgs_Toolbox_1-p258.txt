@@ -1,0 +1,48 @@
+$1~15                GetControlDltem
+                     Returns a handle to the control record for a specified item. You can then make calls to
+                     the Control Manager to change the behavior of this item.
+                     •:• Note: Dialog Manager calls are provided to change the attributes of items.
+                       Whenever possible, use those calls instead of Control Manager calls.
+
+
+                     Important
+                     Be very careful when you use GetControlDltem . By using the Control Manager,
+                     you bypass the Dialog Manager and can destroy data used by the Dialog
+                     Manager. However, it Is safe to use GetControlDltem on sta ndard c ontrols (suc h
+                     as buttons, check boxes, and radio buttons). It Is less safe to use It with dialog
+                     scroll bars, and It Is definitely unsafe to use It w ith text Items. Do not use it to
+                     change the ct/RefCon field In the control record of any control.
+
+
+Parameters
+
+Stack before call
+      previous contents
+ --      longspace           --·     Long-Space for result
+
+
+ --     theDialogPtr         --·     Long-POINTER to the dialog's GrafPort
+
+           item!D                    Word- Unique number identifying the item
+                                   f- SP
+
+
+Stack after call
+
+      previous contents
+ -- theControlHandle --              Long-HANDLE to the item's control record
+
+                                   f-SP
+
+Errors               $150C          itemNotFound                 No such item
+
+C                    extern p a scal CtlRecHndl GetControlDit e m(the Di a logPtr , itemI D)
+
+                     Gr a fPortPtr            theDi a logPtr ;
+
+                     Wo rd          itemID;
+
+
+
+6-50        Dia log Manager routines
+

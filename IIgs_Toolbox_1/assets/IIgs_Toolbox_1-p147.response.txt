@@ -1,0 +1,40 @@
+---
+title: FindControl
+pdf_page: 147
+folio: "4-57"
+---
+
+::::{routine} $1310 FindControl
+Tells in which of a specified window's controls, if any, the cursor was in when the user pressed the mouse button, as follows:
+
+- If the mouse button was pressed while the cursor was in a visible, active control, FindControl sets the *foundCtlPtr* parameter to the control handle and returns a part code identifying the part of the control in which the cursor was located when the mouse button was pressed.
+- If the mouse button was pressed while the cursor was in an invisible or inactive control or not in any control, FindControl returns 0 as *foundPart*, and *foundCtlPtr* is undefined.
+
+:::{note} Note
+FindControl also returns 0 as *foundPart*, and *foundCtlPtr* is undefined if the window is invisible or doesn't contain the specified point. However, the Window Manager shouldn't return this window in the first place, so this situation shouldn't arise.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, foundCtlPtr, "POINTER to address where handle of found control will be stored"]
+- [word, pointX, "X coordinate to check, in global coordinates"]
+- [word, pointY, "Y coordinate to check, in global coordinates"]
+- [long, theWindowPtr, "POINTER to window to check"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, foundPart, "Part code of found part of control"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

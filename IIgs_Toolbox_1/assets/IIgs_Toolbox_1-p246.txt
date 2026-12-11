@@ -1,0 +1,48 @@
+$1115                 DialogSelect
+                      Handles an event as part of a specified modeless dialog. You'll normally call
+                      DialogSelect when the IsDialogEvent routine returns 1RUE, passing the event in the
+                      event record pointed to by theEventPtr.
+                      If the event involves an enabled dialog item, DialogSelect returns a result of 1RUE
+                      with the dialog pointer stored at the location pointed to by resultPtr and the item ID
+                      stored at the location pointed to by itemHttPtr. Otherwise, the routine returns FALSE
+                      with resultPtr and itemHitPtr undefined. Normally when DialogSelect returns 1RUE,
+                      you'll do whatever is appropriate as a response to the event, and when it returns
+                      FALSE you'll do nothing.
+
+Parameters
+
+Stack before call
+     previous contents
+         wordspace                   Word-Space for result
+
+--       theEventPtr         --      Long-POINTER to the event record
+
+
+--        resultPtr          --·     Long-POINTER to Long in which to store POINTER to dialog's GrafPort
+
+
+--       itemHitPtr          -- ·    Long-POINTER to Word in which to store ID of item hit
+
+                                    ~SP
+
+
+Stack after call
+     previous contents
+         enabledFlag                 Word-BOOLEAN; TRUE if event involved an enabled item, FALSE if not
+                                    ~SP
+
+Errors                None
+
+C                     extern p a scal Boolean DialogSele ct (theEventPtr , resultPtr , itemHitPtr )
+
+                      EventRecordPtr             theEventPtr ;
+
+                      GrafPortPtr *resultPtr ;
+
+                      Word     * itemHit Ptr ;
+
+
+
+
+6-38         Dialog Manager routines
+

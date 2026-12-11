@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 161
+folio: "4-71"
+---
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theControlHandle, "HANDLE to control; NIL = error"]
+- sp
+:::
+
+:::{errors}
+The `controlHandle` parameter will be NIL if the control record can't be allocated.
+:::
+
+:::{c}
+extern pascal CtlRecHndl NewControl(theWindowPtr,boundsRectPtr,titlePtr,flag,value,param1,param2,defProcPtr,refCon,colorTablePtr)
+
+GrafPortPtr        theWindowPtr;
+
+Rect *boundsRectPtr;
+
+Pointer        titlePtr;
+
+Word        flag;
+
+Word        value;
+
+Word        param1;
+
+Word        param2;
+
+LongProcPtr        defProcPtr;
+
+Longint        refCon;
+
+CtlColorTablePtr        colorTablePtr;
+:::
+
+### More about NewControl parameters
+
+The values passed as parameters are stored in the corresponding control record fields. The pointer in the `theWindowPtr` parameter points to the window to which the new control will belong. All coordinates pertaining to the control are interpreted using this window's local coordinate system.
+
+The `RECT` data structure pointed to by `boundsRectPtr` specifies the rectangle that encloses the control in the window's local coordinates and thus determines the control's size and location.
+
+The `titlePtr` parameter points to the control's title, if any (if there is none, just pass a NIL pointer as the title). Be sure the title will fit in the control's enclosing rectangle; if the title doesn't fit, it may not be completely erased by the `HideControl` routine.
+
+The `flag` parameter is a bit flag that further defines the control. The bit values and their functions vary according to the type of control being displayed, as shown in Figure 4-26.
+
+(continued)

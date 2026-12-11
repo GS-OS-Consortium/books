@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 199
+folio: "5-21"
+---
+
+::::{routine} $0C05 RestAll
+Restores all the variables that the Desk Manager preserves when the CDA menu is activated.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0A05 RestScrn
+Restores the screen area saved by the Desk Manager. The entire screen and all of the screen holes are restored.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

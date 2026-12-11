@@ -1,0 +1,43 @@
+Dialog boxes
+A dialog box appears on the screen when an application needs more information to
+carry out a command. As shown in Figure 6-1, a dialog box typically resembles a
+form on which the user checks boxes and fills in blanks.
+
+
+  Print the document           C11ncel
+  @81 / 2" H 11 " p11per
+  Q8 1/2" H 14" p11per           Ok
+
+  ~ Stop printing 11fter e11ch p11ge
+
+       I
+  Title: Annu11I Report!
+
+
+
+Figure 6-1
+Typical d ialog box
+
+By convention, a dialog box appears slightly below the menu bar, is somewhat
+narrower than the screen, and is centered between the left and right edges of the
+screen. It may contain any or all of the following:
+• Informative or instructional text
+• Rectangles in which text may be entered (initially blank or containing default text
+  that can be edited)
+• Controls of any kind
+• Graphics (icons or QuickDraw II pictures)
+• Anything else, as defined by the application
+The user supplies any necessary information in the dialog box; for example, by
+entering text or clicking a check box. The dialog box usually contains a button
+labeled OK to tell the application to accept the information provided and perform
+the command, and a button labeled Cancel to cancel the command as though it had
+never been given (retracting all actions since its invocation). Some dialog boxes
+may use a more descriptive word than OK; for simplicity, this chapter refers to the
+button as the OK button. There may even be more than one button that will perform
+the OK command, each in a different way.
+
+
+
+
+6-4          Chapter 6: Dialog Manager
+

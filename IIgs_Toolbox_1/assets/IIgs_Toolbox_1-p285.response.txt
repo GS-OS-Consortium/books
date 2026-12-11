@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 285
+folio: "6-77"
+---
+
+::::{routine} $2115 SelectIText
+Sets the selection range or insertion point for a specified editLine item in a specified dialog box. SelectIText also makes the specified editLine item the current edit item when the dialog box contains more than one such item.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog"]
+- [word, itemID, "ID of item in dialog"]
+- [word, startSel, "Start of selection, by character position"]
+- [word, endSel, "End of selection, by character position"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SelectIText(theDialogPtr,itemID,startSel,endSel)
+
+GrafPortPtr		theDialogPtr;
+
+Word			itemID;
+
+Word			startSel;
+
+Word			endSel;
+:::
+::::
+
+(continued)

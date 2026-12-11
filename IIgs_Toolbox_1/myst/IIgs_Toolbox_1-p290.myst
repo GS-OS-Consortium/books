@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 290
+folio: "6-82"
+---
+
+::::{routine} $2715 SetDItemType
+Changes a specified item to a new specified item type. The routine does not redraw the item. This allows you to change the type of several items and then redraw all the changes at the same time.
+
+If you want the item to be disabled, add itemDisable to itemType.
+
+:::{important}
+Changing the type of an item can be very dangerous. The itemDisable status can be changed by the DisableDItem or EnableDItem routines.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemType, "Type of item, including itemDisable"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void SetDItemType (itemType, theDialogPtr, itemID)
+
+Word itemType;
+
+GrafPortPtr theDialogPtr;
+
+Word itemID;
+:::
+::::

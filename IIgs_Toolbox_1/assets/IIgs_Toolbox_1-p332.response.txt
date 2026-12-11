@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 332
+folio: "7-34"
+---
+
+::::{routine} $1906 FakeMouse
+Allows an alternative pointing device, such as a graphics tablet, to be used in place of or in conjunction with the mouse. This call must be made only by a device driver. See the section "Using Alternative Pointing Devices" in this chapter for more information.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, changedFlag, "Indicating that device's position and/or button state has changed"]
+- [byte, [modLatch, padding], "Keyboard modifiers latch | Byte—Set to 0"]
+- [word, xPosition, "Device's clamped absolute X position"]
+- [word, yPosition, "Device's clamped absolute Y position"]
+- [word, buttonStatus, "Device's button status"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call cannot be made from C.
+:::
+::::

@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 311
+folio: "7-13"
+---
+
+### Responding to mouse events
+
+On receiving a mouse-down event, an application should first call the Window Manager to find out where the cursor was on the screen when the mouse button was pressed and then respond in whatever way is appropriate. Depending upon where the cursor was when the button was pressed, the application may have to call toolbox routines in the Menu Manager, the Desk Manager, the Window Manager, or the Control Manager.
+
+If the application attaches special significance to the user pressing a modifier key or keys along with the mouse button, the application can discover the state of the modifier keys by examining the appropriate flags in the *modifiers* field of the event record.
+
+If you want your application to respond to mouse double-clicks, it must detect them itself. It can do so by comparing the time and location of a mouse-up event with the time and location of the mouse-down event immediately following the mouse-up event. The application should assume a double-click has occurred if both of the following are true:
+
+• The times of the mouse-up event and the mouse-down event differ by a number of ticks less than or equal to the value returned by the {call}`GetDblTime` routine.
+
+• The locations of the two mouse-down events separated by the mouse-up event are sufficiently close to each other; exactly how close depends on the particular application. For example, a word-processing application might consider two locations to be essentially the same if they fall on the same character, whereas a graphics application might consider the locations essentially the same if the horizontal and vertical changes in position total no more than five pixels.
+
+Mouse-up events can be significant in other ways; for example, they can signal that the user has stopped dragging the mouse after selecting the last of several objects. Most simple applications, however, ignore mouse-up events.
+
+### Responding to keyboard events
+
+For a key-down event, the application should first check the *modifiers* field of the event record to see whether the character was typed with the Apple key held down; if so, the user may have been choosing a menu item by typing its keyboard equivalent.
+
+If the key-down event is not a menu command, the application should respond to the event in whatever way is appropriate. For example, if one of the windows is active, the application could insert the typed character into the active document; if none of the windows is active, it might choose to ignore the event.
+
+Most applications can handle auto-key events the same way as they handle key-down events. However, you may want your application to ignore auto-key events that invoke commands that you don't want continually repeated.

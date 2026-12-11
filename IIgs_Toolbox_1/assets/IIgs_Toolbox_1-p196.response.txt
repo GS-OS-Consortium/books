@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 196
+folio: "5-18"
+---
+
+::::{routine} $0F05 InstallCDA
+Installs a specified CDA in the system. This routine is normally called only by ProDOS 16 when the machine is booted.
+
+The CDA header section is described in the section "Writing Classic Desk Accessories" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, idHandle, "HANDLE to CDA header section"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InstallCDA(idHandle)
+
+    Handle      idHandle;
+:::
+::::

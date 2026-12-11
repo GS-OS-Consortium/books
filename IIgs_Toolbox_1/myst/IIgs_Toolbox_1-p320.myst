@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 320
+folio: "7-22"
+---
+
+Initialize the high-order byte of device information to $FF. The startup program will then set up this byte as required by the type of device being installed, as follows:
+
+:::{grid}
+Card device | Byte contains slot # in which the card was found
+Serial device | Byte contains port # to which the device is connected
+ADB device | Byte contains address # assigned to the device
+:::
+
+A device driver should perform the following steps each time it is called:
+
+1. Call the {call}`GetAddr` routine in the Miscellaneous Tool Set to obtain the address of the relative or absolute clamp values (depending on whether the driver is for a relative or absolute device). Save the address so that you have to make the call only the first time the device driver is executed.
+2. If the driver is installed as a Heartbeat Task, reset the Heartbeat Task counter to 1 or 2. Poll the device to obtain its current X-Y position and button state.
+If the driver is for a serial device, issue an {call}`InQStatus` call to determine how many characters are in the serial firmware's input queue. Read the characters by calling the Serial Read routine.
+
+    :::{note} For more information about the Serial Read routine, see the {iigs}`Apple IIGS` Firmware Reference.
+    :::
+
+    If the driver is for an ADB device, the stack will have a buffer pointer at offset 7. The first byte in the buffer specifies the number of data bytes in the buffer. Read the data bytes.
+3. Determine whether the device's X-Y position or button state has changed. If no changes, skip to step 11.
+4. Push the following word onto the stack:
+
+    :::{grid}
+    Bits 15–3 | Unused; set to 0
+    Bit 2 | Set to 1 if button state has changed; otherwise set to 0
+    Bit 1 | Set to 1 if XY position has changed; otherwise set to 0
+    Bit 0 | Unused; set to 0
+    :::
+
+5. Read the keyboard modifiers latch at $C025 (must be done in 8-bit mode) and push the byte onto the stack. Push a byte of 0 onto the stack.
+6. Determine the device's absolute X position. Get the current X clamps, using the address saved in step 1, and clamp the X position; that is, make sure that the X position is within the clamp boundaries. Push a word containing the clamped, absolute X position on the stack.
+7. Determine the device's absolute Y position. Get the current Y clamps, using the address saved above, and clamp the Y position; that is, make sure that the Y position is within the clamp boundaries. Push a word containing the clamped, absolute Y position on the stack.

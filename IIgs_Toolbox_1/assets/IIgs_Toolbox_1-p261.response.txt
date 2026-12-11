@@ -1,0 +1,41 @@
+---
+title: GetDItemType
+pdf_page: 261
+folio: "6-53"
+---
+
+::::{routine} $2615 GetDItemType
+Returns the type of a specified item (buttonItem, radioItem, statText, and so on). If the item is currently disabled, the returned value is the type plus itemDisable. See the section "Item Types" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemType, "Type of item, including itemDisable"]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal Word GetDItemType (theDialogPtr ,itemID )
+
+GrafPortPtr             theDialogPtr ;
+
+Word          itemID;
+:::
+::::

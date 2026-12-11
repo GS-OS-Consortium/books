@@ -1,0 +1,44 @@
+The procedure must have a dialog pointer and an item ID as input, as follows:
+
+Stack before call
+   previous contents
+
+      theDialogPtr             Long-POINTER to the dialog's GrafPort
+
+         item!D                Word-ID of item to draw
+                           ~SP
+
+
+Stack after call
+
+   previous contents
+ --------~SP
+                          I
+The theDialogPtr parameter is a pointer to the dialog window; if the procedure draws
+in more than one dialog window, this parameter tells the procedure the window in
+which to draw.
+The ttem!D parameter is the item ID; if the procedure draws more than one item,
+this parameter tells it which one to draw.
+For a button item, check item, or radio item, ttemDescr is a pointer to the title of the
+button, check box, or radio button, and item Value is the initial value of the control
+(this is useful with check boxes and radio buttons).
+For a statText item, ttemDescr is a pointer to a string containing the static text, and
+item Value is not used. You can have several lines of text in the same item by
+inserting carriage returns (ASCII 13 = $OD) inside the string. An example of a typical
+string you could use for a statText item is as follows :
+StatieStr          de     il'EndStatieStr-StatieStr-1 '
+
+                   de     e ' Do you want to save',h'0D'
+                   de     e 'be fore quitting? ', h ' 0D '
+
+EndStatieStr       anop
+
+If you're using APW, you can use the macro STR for a one-line static text item, as
+follows:
+StatieStr          str    'F ile not found '
+
+
+
+
+                                                                                 Item templates   6-13
+

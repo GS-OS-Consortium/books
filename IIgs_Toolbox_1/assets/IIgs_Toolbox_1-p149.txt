@@ -1,0 +1,34 @@
+$2 110               GetCtlAction
+                     Returns the current value of a specified control's ctlAction field.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace                Long-Space for result
+
+
+--theControlHandle                Long-HANDLE to control
+
+                              f-SP
+
+
+Stack after call
+    previous contents
+
+-- ctlActtonValue                 Long-Value in control's ctlAction field
+
+                              f-SP
+
+
+Errors               None
+
+C                    extern pascal LongProcPtr GetCtlAction (theControlHandle )
+
+                     CtlRecHndl        theControlHandle;
+
+
+
+
+                                                                       Control Manager routines   4-59
+

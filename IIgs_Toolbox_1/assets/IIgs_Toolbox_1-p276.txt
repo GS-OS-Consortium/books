@@ -1,0 +1,48 @@
+$0D15               NewDltem
+                   Adds a new item to a specified dialog's item list.
+                   The possible item types are buttonltem, checkltem, radioltem, scrollBaritem,
+                   userCtlitem, userCtlitem2, statText, longStatText, longStatText2, editLine, iconltem,
+                   picltem, and userltem. For more information about how the item type affects the
+                   itemDescr and item Value parameters, see the section "Item Descriptor and Item
+                   Value" in this chapter.
+
+
+                   Warning
+                    You must not have any Item with an ID of 0.
+
+                    If the bottom-right coordinate of the rectangle pointed to by itemRectPtr is specifed
+                    as (0,0), the Dialog Manager provides a default size for simple buttons, radio buttons,
+                    and check boxes.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--     theDialogPtr      --         Long-POINTER to dialog this item belongs to
+
+          item!D                    Word-Item identifier for all item-related calls
+
+--     itemRectPtr       --         Long-POINTER to rectangle enclosing item in dialog's local coordinates
+
+         itemType                   Word-Item type
+
+--      itemDescr        --·        Long-Depends upon item type
+
+         item Value                 Word-Depends upon item type
+          itemFlag                  Word-Includes visible/ invisible flag (0 for default flag)
+
+--     itemColorPtr      -·         Long-POINTER to item's default color table; NIL for default
+
+                                   ~SP
+
+
+Stack after call
+
+     previous contents         '
+--------~SP
+
+
+
+6-68        Dialog Manager routines
+

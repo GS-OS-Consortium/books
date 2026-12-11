@@ -1,0 +1,19 @@
+---
+title: Dialog and alert windows
+pdf_page: 215
+folio: "6-7"
+---
+
+## Dialog and alert windows
+
+A dialog box appears in a **dialog window**. When you call a Dialog Manager routine to create a dialog, you supply the same kind of information as when you create a window with a Window Manager routine. For example, you usually take the following steps:
+
+1. Call {call}`GetNewModalDialog`, {call}`NewModalDialog`, or {call}`NewModelessDialog` to determine how the window looks and behaves.
+2. Supply a rectangle that becomes the port rectangle of the window's GrafPort.
+3. Specify whether the window is visible or invisible.
+
+For modeless dialog boxes, you also specify the window's plane (which, by convention, should initially be the frontmost). The dialog window is created as specified.
+
+You can manipulate a dialog window just like any other window with Window Manager or QuickDraw routines—you can show it, hide it, move it, or change its size or plane, for example—all, of course, in conformance with the Apple *Human Interface Guidelines*. The Dialog Manager can use the clip region of the dialog window's GrafPort, so if you want clipping to occur, you can set this region with the QuickDraw II routine {call}`SetClip` or {call}`ClipRect`.
+
+In the same fashion as a dialog box, an alert box appears in an **alert window**. You don't have the same flexibility in defining and manipulating an alert window, however. The Dialog Manager chooses the window definition procedure, so that all alert windows have much the same appearance and behavior. The size and location of the box are supplied as part of the alert box definition. You don't specify the alert window's plane; it always appears in front of all other windows. Since an alert box requires the user to respond before doing anything else and the response makes the box disappear, the application doesn't manipulate the alert window.

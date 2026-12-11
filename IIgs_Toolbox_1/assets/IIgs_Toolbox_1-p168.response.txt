@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 168
+folio: "4-78"
+---
+
+::::{routine} $0C10 SetCtlTitle
+Sets a specified control's {iigs}`ctlData` field to a specified title and redraws the control.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, titlePtr, "POINTER to control's {iigs}`ctlData` field"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+void SetCtlTitle(titlePtr,theControlHandle)
+
+ Pointer titlePtr ;
+
+ Handle theControlHandle ;
+:::
+::::

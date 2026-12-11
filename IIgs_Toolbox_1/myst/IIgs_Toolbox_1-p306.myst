@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 306
+folio: "7-8"
+---
+
+## Event messages
+
+The *message* field of an event record contains the *event message*, which conveys additional information about the event. The nature of this information depends on the event type, as shown in Table 7-3.
+
+:::{table} Event messages
+| Event type | Event message
+| Mouse-down | Button number (0 or 1) in low-order word; high-order word undefined
+| Mouse-up | Button number (0 or 1) in low-order word; high-order word undefined
+| Key-down | ASCII character code in low-order byte (high bit clear); upper 3 bytes undefined
+| Auto-key | ASCII character code in low-order byte (high bit clear); upper 3 bytes undefined
+| Activate | Pointer to window
+| Update | Pointer to window
+| Device driver | Defined by the device driver
+| Application | Defined by the application
+| Switch | Undefined
+| Desk accessory | Undefined
+| Null | Undefined
+:::
+
+## Modifier flags
+
+The *modifiers* field of an event record contains further information about activate events and about the state of the modifier keys and mouse buttons at the time the event was posted. For example, your application might look at this field to find out whether the Apple key was down when a mouse-down event was posted (which could affect the way objects are selected) or when a key-down event was posted (which could mean the user is choosing a menu item by typing its keyboard equivalent).

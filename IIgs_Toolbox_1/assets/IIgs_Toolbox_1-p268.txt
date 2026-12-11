@@ -1,0 +1,53 @@
+Dialog template definition
+The beginning of a dialog template contains the same values you would pass to
+NewModa!Dialog, except that boundsRect is the actual rectangle, not a pointer.
+The iteml, item2, ... itemN fields are pointers to item templates for each of the items
+to include in the dialog. The last pointer must be O to signal the end of the list. See
+the section "Item Templates" in this chapter for description of the item template.
+
+
+Offset       Field
+   so.-------,
+    l
+    2
+    3     dtBoundsRect           Four words-RECT data structure defining dialog box's enclosing rectangle
+    4
+    5
+    6
+    7 >---------<
+    8
+            dtVisible           Word-BOOLEAN; TRUE if dialog is to be visible
+    9
+         >---------<
+   OA
+   OB       dtRefCon            Long-Reserved for application use
+   QC
+   OD 1---------l
+   OE
+   0 F      itemlPlr            Long-POINTER to first item's template
+   10
+   11 > - - - - --       ---<
+   12
+   13     item2Plr              Long-POINTER to second item's template
+   14
+   151---------l
+
+
+
+
+            ltemNPlr            Long-POINTER to last item's template
+
+
+
+
+           terminator           Long-NIL POINTER terminating item list
+
+
+
+Figure 6-12
+Dialog template
+
+
+
+6-60          Dialog Manager routines
+

@@ -1,0 +1,49 @@
+FontStatBits flag
+The values for the various bits in FontStatBits are shown in Figure 8-4. The effects of
+the FontStatBits are cumulative; for example, $0011 means that the font is purgeable,
+real, and currently in memory.
+
+
+                          I1s 114 I13I12111 I1019 I a I 7 I 6 I s I 4 I 3 I 2 I 1 I o I
+              notFoundBit  J
+Specified font not found = 1
+                             l    .           J                1
+
+
+
+   Specified font found = 0
+
+                         Reserved; set to 0
+
+                                                      notDiskBit -
+            Font is not in FONTS folder and is not ROM font = l
+        Font is in FONTS folder of system disk or is ROM font = 0
+
+                                                         purgeBit -
+                                              Font Is purgeable = l
+                                            Font is unpurgeable = O
+
+                                                      apVarBit -
+      Font added by AddFontVar call or scaled from such a font= l
+ Font not added by AddFontVar call nor scaled from such a font= 0
+
+                                                             apFamBit -
+       Font's family supplied by application (through AddFamily call) = l
+      Font has same family as either ROM font or font in FONTS folder = 0
+
+                                                                      unrea/Bit
+                                                               Font is unreal = l
+                                                                 Font is rea l = 0
+
+                                                                         memBit -
+                                                             Font is in memory = l
+                                               Font is not currently in memory = 0
+
+Figure 8-4
+FontStatBits va lues
+
+
+
+
+                                                               FontStatBlts and FontSpecBits bit flags   8-9
+

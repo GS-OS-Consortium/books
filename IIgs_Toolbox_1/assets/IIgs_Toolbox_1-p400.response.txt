@@ -1,0 +1,40 @@
+---
+title: Font Manager summary
+pdf_page: 400
+folio: "8-50"
+---
+
+## Font Manager summary
+
+This section briefly summarizes the constants, data structures, and tool set errors contained in the Font Manager.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} Font Manager constants
+| Name | Value | Meaning
+| --- | --- | ---
+| **FontStatBlts** | |
+| memBit | $0001 | Font is in memory
+| unrealBit | $0002 | Font is scaled from another font
+| apFamBit | $0004 | Font family supplied by application
+| apVarBit | $0008 | Font added by AddFontVar call or scaled from such a font
+| purgeBit | $0010 | Font is purgeable
+| notDiskBit | $0020 | Font not ROM font and not in FONTS subdirectory
+| notFoundBit | $8000 | Specified font not found
+| **FontSpecBlts** | |
+| memOnlyBit | $0001 | Allow only ROM font and fonts currently in memory
+| realOnlyBit | $0002 | Allow only real (unscaled) fonts
+| anyFamBit | $0004 | Ignore family number supplied in call
+| anyStyleBit | $0008 | Allow any font whose style partially matches style supplied in call
+| anySizeBit | $0010 | Ignore point size supplied by call
+| **FamStatBlts** | |
+| apFamBit | $0004 | Font family supplied by application
+| notBaseBit | $0020 | Family is not a base family
+| notFoundBit | $8000 | Specified font family not found
+| **FamSpecBlts** | |
+| baseOnlyBit | $0020 | Allow only base families
+| **Scale word** | |
+| dontScaleBit | $0001 | Disable font scaling
+:::

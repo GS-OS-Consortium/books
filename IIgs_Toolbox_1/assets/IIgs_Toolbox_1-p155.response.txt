@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 155
+folio: "4-65"
+---
+
+::::{routine} $1E10 GrowSize
+Returns the height and width of the size box control, using the Control Manager's current icon font. You can use this value, for example, to help you compute the size of the scroll bar.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, SizeOfGrow, "High-order word is width, low-order word is height"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord GrowSize ()
+:::
+::::

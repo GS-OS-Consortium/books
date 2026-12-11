@@ -1,0 +1,57 @@
+---
+title: ""
+pdf_page: 371
+folio: "8-21"
+---
+
+::::{routine} $031B FMShutDown
+Shuts down the Font Manager. All application-generated fonts are made purgeable. All other fonts the Font Manager knows about are disposed of if they are in memory, and then all the memory used by the Font Manager itself is released as well.
+
+FMShutDown also sets the system font to be the same as the ROM font.
+
+:::{important}
+If your application has started up the Font Manager, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$1B03 | fmNotActiveErr | Font Manager not active
+:::
+
+:::{c}
+extern pascal void FMShutDown()
+:::
+::::
+
+::::{routine} $041B FMVersion
+Returns the version number of the Font Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the Font Manager"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word FMVersion( )
+:::
+::::

@@ -1,0 +1,53 @@
+Figure 4-24 shows what happens when
+• The user moves the mouse past the boundaries of the limit rectangle but inside the
+  boundaries of the slop rectangle
+• The user moves the mouse outside the the boundaries of both the limit and the
+  slop rectangles
+
+
+
+
+       . ... ... ..                                             . .J.....
+                                    '   I      :
+
+
+
+
+         ~
+      ... . .. . . .,
+                                   ·····:·· ·· '
+                                        •                       •   •
+
+
+             Cursor           1. Outside limit            2. Outside slop
+                                 rectangle but inside        rectangle
+        Drag rectangle           slop rectangle
+
+     Limit rectangle
+
+  Slop rectangle
+
+Figure 4-24
+DragRect examples
+
+The left diagram in Figure 4-24 shows the starting position. As the cursor is moved,
+an outline of the window is dragged with it. The outline will seem to be glued to the
+cursor at the offset point. However, if the cursor moves outside the limit rectangle,
+the outline will be left behind, as shown in the center diagram. As the cursor is
+moved outside the limit rectangle, but within the slop rectangle, the outline will get as
+close to the cursor as possible without letting the offset point leave the limit
+rectangle. Finally, if the cursor moves outside the slop rectangle, the outline will
+snap back to its starting position. If the cursor moves back into the slop rectangle,
+the outline will snap out to get as close to the cursor as it can.
+If the mouse button is released within the slop rectangle, the high-order word of the
+value returned by DragRect contains the vertical coordinate of the ending mouse
+location minus that of startX and startY, and the low-order word contains the
+difference between the horizontal coordinates. If the mouse button is released
+outside the slop rectangle, both words are 0.
+                                                                               (co ntinued)
+
+
+
+
+                                                                        Control Manager routines   4-5 1
+

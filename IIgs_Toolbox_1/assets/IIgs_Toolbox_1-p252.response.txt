@@ -1,0 +1,32 @@
+---
+title: DlgPaste
+pdf_page: 252
+folio: "6-44"
+---
+
+::::{routine} $1415 DlgPaste
+Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit routine {call}`LEPaste` to the current editLine item. You can call {call}`DlgPaste` to handle the Paste editing command when a modeless dialog window is active.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "LONG—POINTER to the dialog's GrafPort"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DlgPaste(theDialogPtr)
+
+     GrafPortPtr       theDialogPtr;
+:::
+::::

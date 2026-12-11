@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 326
+folio: "7-28"
+---
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+:::{errors}
+$0601 | emDupStrtUpErr | EMStartUp already called; duplicate call ignored
+$0606 | emQSiz2LrgErr | Size of event queue exceeds 3639
+$0607 | emNoMemQueueErr | Insufficient memory available for queue; Event Manager not initialized
+:::
+
+:::{c}
+extern pascal void
+EMStartUp (dPageAddr, queueSize, xMinClamp, xMaxClamp, yMinClamp, yMaxClamp, userID)
+
+Word dPageAddr;
+
+Word queueSize;
+
+Integer xMinClamp;
+
+Integer xMaxClamp;
+
+Integer yMinClamp;
+
+Integer yMaxClamp;
+
+Word userID;
+
+Your application can also use the following alternate form of the call:
+extern pascal void EMStartUp (dPageAddr, queueSize, clamp, userID)
+
+Word dPageAddr;
+
+Word queueSize;
+
+ClampRec clamp;
+
+Word userID;
+:::

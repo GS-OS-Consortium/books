@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 237
+folio: "6-29"
+---
+
+::::{routine} $0315 DialogShutDown
+Shuts down the Dialog Manager and frees any memory allocated by the Dialog Manager.
+
+:::{important}
+If your application has started up the Dialog Manager, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DialogShutDown()
+:::
+::::
+
+::::{routine} $0415 DialogVersion
+Returns the version number of the Dialog Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the Dialog Manager"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word DialogVersion ()
+:::
+::::

@@ -1,0 +1,46 @@
+$1815              StopAlert
+                   Invokes an alert defined by a specified alert template and draws the stop icon in the
+                   upper-left corner of the box. The stop icon is shown in Figure 6-14.
+
+
+
+
+                    e
+                   Figure 6-14
+                   Stop Icon
+
+                   The alert template is defined in Figure 6-8 under the Ale rt routine.
+
+Parameters
+
+Stack before call
+      previous contents
+         wordspace                Word- Space for result
+
+ -- alertTemplatePtr - - ·        Long- POINTER to an alert template
+
+
+ --     filterProcPtr     --·     Long-POINTER to filter procedure; NIL for standard filter
+
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+           itemHit                Word- ID of item hit
+                                f-SP
+
+Errors             None
+
+C                  e x tern pascal Word StopAlert (alertTemplatePtr , filterProcPtr)
+
+                   AlertTempPtr          alertTemplatePtr ;
+
+                   WordProcPtr          filterProcPtr ;
+
+
+
+
+6-86        Dialog Manager routines
+

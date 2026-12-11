@@ -1,0 +1,61 @@
+---
+title: ""
+pdf_page: 316
+folio: "7-18"
+---
+
+```
+DsptchRet       anop
+
+                sta    >kbdstrb        ; Clear the keyboard strobe
+
+                clc                    ; Flag that interrupt was handled
+
+                plb                    ; Restore data bank
+
+                rtl                    ; Return from interrupt
+
+*
+* Following is a table of valid asynchronous event keys:
+AsyncTable      anop
+
+                dc     h'03'           ; Control-C
+
+                dc     h'13'           ; Control-S
+
+                dc     h'1B'           ; Escape
+
+*
+* Following is a table of dispatch addresses to subroutines for handling asynchronous key
+events:
+
+DsptchTable     anop
+
+                dc     i'CtrlC-1'      ; Control-C handler address-1
+
+                dc     i'CtrlS-1'      ; Control-S handler address-1
+
+                dc     i'Escape-1'     ; Escape handler address-1
+
+
+
+CtrlC           anop
+
+* This routine would do whatever you want for an asynchronous Control-C key event:
+
+                rts
+
+CtrlS           anop
+
+* This routine would do whatever you want for an asynchronous Control-S key event:
+                rts
+
+
+
+Escape          anop
+
+* This routine would do whatever you want for an asynchronous Escape key event:
+                rts
+
+                end
+```

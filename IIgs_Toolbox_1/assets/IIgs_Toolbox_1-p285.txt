@@ -1,0 +1,42 @@
+$2115                SelectlText
+                     Sets the selection range or insertion point for a specified editLine item in a specified
+                     dialog box. SelectIText also makes the specified editLine item the current edit item
+                     when the dialog box contains more than one such item.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--     theDialogPtr         --·        Long-POINTER to the dialog
+
+          item!D                       Word-ID of item in dialog
+          startSel                     Word-Start of selection, by character position
+          endSel                       Word-End of selection, by character position
+                                  <-SP
+
+
+Stack after call
+
+     previous contents
+ --------<-SP
+                                  I
+Errors               None
+
+C                    extern pascal void SelectIText(theDialogPtr , itemID,startSel , endSel )
+
+                     GrafPortPtr                theDialogPtr;
+
+                     Word             itemID;
+
+                     Word             startSel;
+
+                     Word             endSel;
+
+                                                                                                    (continued)
+
+
+
+
+                                                                          Dialog Manager routines         6-77
+

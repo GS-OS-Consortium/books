@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 328
+folio: "7-30"
+---
+
+::::{routine} $0506 EMReset
+Returns an error if the Event Manager is active; otherwise does nothing.
+
+:::{important}
+Warning  
+An application must not make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$0602 | emResetErr | Can't reset Event Manager
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0606 EMStatus
+Indicates whether the Event Manager is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Event Manager active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean EMStatus ()
+:::
+::::

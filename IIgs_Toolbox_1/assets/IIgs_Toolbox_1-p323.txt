@@ -1,0 +1,41 @@
+Removing device drivers
+The user removes the device driver by executing a shutdown program. If the
+shutdown program is a desk accessory, the user can remove the driver while running
+an application. The shutdown program should shut down the device and remove the
+device driver from the system as described in the following sections.
+
+
+Devices using their own cords
+If the device communicates using its own card, remove the device driver as follows:
+1 . Shut down the device if possible.
+2. If the driver is installed in the Heartbeat queue, remove it by calling the
+   DelHeartBeat routine in the Miscellaneous Tool Set. (See the section
+   "DelHeartBeat" in Chapter 14, "Miscellaneous Tool Set.") If the driver is
+   installed in the IRQ_Other interrupt vector, restore the previous contents of the
+   vector.
+3. Release all memory used by the driver code.
+
+Devices communicating through the serial port
+If the device communicates through the serial port, remove the device driver as
+follows:
+1 . Turn off buffering by calling the Serial Write routine with the following three
+    characters: Control-I, B, D.
+   •:• Note: For more information about the Serial Write routine, see the
+       Apple JIGS Firmware Reference.
+2 . Release all memory used by the driver code.
+
+
+Devices communicating through the Apple Desktop Bus
+If the device communicates through the Apple Desktop Bus, remove the device
+driver as follows :
+1 . Disable SRQ for the device using the Sendlnfo routine from the Apple Desktop Bus
+    Tool Set. See Chapter 3, "Apple Desktop Bus Tool Set."
+2. Remove the driver from the ADB firmware's SRQ List completion vector by
+   calling the SRQRemove routine in the ADI3 Tool Set.
+3. Release all memory used by the driver code.
+
+
+
+
+                                                            Using a lterna tive pointing d evices   7-25
+

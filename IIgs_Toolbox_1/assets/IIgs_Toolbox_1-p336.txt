@@ -1,0 +1,32 @@
+$0C06              GetMouse
+                   Returns the current mouse location. GetMouse gives the location in the local
+                   coordinate system of the current GrafPort (for example, the currently active window).
+                   In contrast, the mouse location stored in the where field of an event record is always
+                   specified in global coordinates.
+
+Parameters
+
+Stack before call
+    previous contents
+       mouseLocPtr               Long- POINTER to POINT for current mouse location
+
+                              f-SP
+
+
+Stack after call
+
+-
+    previous contents
+    - --     - - - - f- SP
+                             I
+Errors             None
+
+C                  e x tern pascal void GetMouse (mous e Lo cPtr )
+
+                   Po i nt   *mouseLocPtr;
+
+
+
+
+7-38       Event Manager routines
+

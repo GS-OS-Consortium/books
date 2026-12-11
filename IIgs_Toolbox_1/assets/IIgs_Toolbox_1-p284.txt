@@ -1,0 +1,47 @@
+$0E15              RemoveDltem
+                   Removes a specified item from a specified dialog and erases it from the screen. The
+                   routine also invalidates the item area, so that any other items behind the specified
+                   item are redrawn.
+
+Parameters
+
+Staclc before call
+    prevtous contents
+       theDtalogPtr               Long-POINTER to the dialog's GrafPort
+
+          ttemID                  Word-ID of item to be removed
+                              f-SP
+
+
+Stack after call
+
+    prevtous contents
+ - - - - - - - - f- SP
+                             I
+Errors               $150C       itemNotFound              No such item
+
+C                    extern pascal void RemoveDi t em( t heDialogPtr,itemID)
+
+                     GrafPortPtr           theDialogPtr;
+
+                     Word        itemID;
+
+
+
+
+$3515                ResetAlertStage
+                     Resets the stage of the last occurrence of an alert so that the next occurrence of that
+                     same alert will be treated as its first stage. This is useful, for example, when you've
+                     used the ParamText routine to change the text of an alert such that, from the user's
+                     point of view, it becomes a different alert.
+
+Parameters           The stack is not affected by this call. There are no input or output parameters.
+
+Errors               None
+
+C                    extern pascal void ResetAle r tStage()
+
+
+
+6-76       Dialog Manager routines
+

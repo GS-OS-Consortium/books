@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 370
+folio: "8-20"
+---
+
+### Parameters
+
+**Stack before call**
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "ID number of the application"]
+- [word, dPageAddr, "Bank $0 starting address of one page of direct-page space"]
+- sp
+:::
+
+**Stack after call**
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+:::{errors}
+$1B01 | fmDupStartUpErr | Duplicate FMStartUp call
+Memory Manager errors | Returned unchanged
+ProDOS errors | Returned unchanged
+:::
+
+:::{c}
+extern pascal void FMStartUp (userID, dPageAddr)
+
+Word userID;
+Word dPageAddr;
+:::

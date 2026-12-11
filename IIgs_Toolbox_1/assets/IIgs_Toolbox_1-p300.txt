@@ -1,0 +1,48 @@
+Table 7-1
+Event Ma nager routines and their functions
+
+Routine            Description
+
+
+Housekeeping rou tines
+EMBootlnit         Initializes the Event Manager; called only by the Tool Locator-must not be called by
+                   an application
+EMStartUp          Starts up the Event Manager for use by an application
+EMShutDown         Shuts down the Event Manager when an application quits
+EMVersion          Returns the version of the Event Manager
+EMReset            Returns an error if the Event Manager is active-must not be called by an application
+EMStatus           Indicates whether the Event Manager is active
+Eve nt accessing routines
+GetNextEvent       Returns the next available event of a specified type or types; if the event is in the event
+                   queue, GetNextEvent removes the event from the queue
+EventAvail         Allows an application to look at the next available event of a specified type or types
+GetOSEvent         Returns the next available queue event of a specified type or types and removes it from
+                   the queue
+OSEventAvail       Allows an application to look at the next available queue event of a specified type or
+                   types, but leaves the event in the queue
+Mouse statu s routines
+GetMouse            Returns the current mouse location
+Button              Returns the current status of a specified button on the mouse
+Stilldown           Tests whether the specified mouse button is still down
+WaitMouseUp         Tests whether the specified mouse button is still down and, if not, removes the
+                    preceding mouse-up event
+Event que ue ro utines
+PostEvent           Posts an event into the event queue
+FlushEvents         Removes all queue events of the type or types specified by an event mask up to but not
+                    including the first event of any type specified by a stop mask
+Miscellaneous routines
+TickCount           Returns the current number of ticks (in sixtieths of a second) since the system was last
+                    started
+GetDblTime          Returns the maximum difference (in ticks) between mouse-up and mouse-down events
+                    allowed for the mouse clicks to be considered a double-click
+GetCaretTime        Returns the time (in ticks) between blinks of the caret (usually indicated by a vertical
+                    bar) marking the insertion point in text that can be edited
+SetEventMask        Specifies the system event mask
+FakeMouse           Allows use of an alternative pointing device, such as a graphics tablet, in place of or in
+                    conjunction with the mouse
+Do Windows          Returns the address of the direct page used by the Event Manager
+SetSwitch           Generates a switch event
+
+
+7-2         C hapter 7: Event Manager
+

@@ -1,0 +1,38 @@
+$0C05        RestAII
+             Restores all the variables that the Desk Manager preserves when the CDA menu is
+             activated.
+
+
+             Warning
+             An application must never make this call.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+$0A05        RestScrn
+             Restores the screen area saved by the Desk Manager. The entire screen and all of the
+             the screen holes are restored.
+
+
+             Warning
+             An application must never make this call.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+                                                                 Desk Manager routines          5-21
+

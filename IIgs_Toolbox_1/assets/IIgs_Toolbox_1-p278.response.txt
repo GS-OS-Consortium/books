@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 278
+folio: "6-70"
+---
+
+::::{routine} $0A15 NewModalDialog
+Creates a specified modal dialog and returns a pointer to the GrafPort of the new dialog.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, dBoundsRectPtr, "POINTER to the window bounds rectangle"]
+- [word, dVisibleFlag, "BOOLEAN; TRUE if dialog is visible, FALSE if not"]
+- [long, dRefCon, "Reserved for application use"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort; NIL if error"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors     Returned unchanged
+:::
+
+:::{c}
+extern pascal GrafPortPtr NewModalDialog (dBoundsRectPtr, dVisibleFlag,
+dRefCon)
+
+Rect *dBoundsRectPtr;
+
+Boolean       dVisibleFlag;
+
+LongWord       dRefCon;
+:::
+::::

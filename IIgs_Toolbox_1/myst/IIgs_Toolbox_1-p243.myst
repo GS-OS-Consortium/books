@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 243
+folio: "6-35"
+---
+
+::::{routine} $1A15 CautionAlert
+Invokes an alert defined by a specified alert template and draws the caution icon in the upper-left corner of the box. The caution icon is shown in Figure 6-10.
+
+:::{figure} figures/figure-6-10.png
+:label: fig-6-10
+Caution Icon
+:::
+
+The alert template is defined in Figure 6-8 under the {call}`Alert` routine.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, alertTemplatePtr, "POINTER to an alert template"]
+- [long, filterProcPtr, "POINTER to filter procedure; NIL for standard filter"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemHit, "ID of item hit"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word CautionAlert (alertTemplatePtr, filterProcPtr)
+
+AlertTempPtr    alertTemplatePtr;
+WordProcPtr     filterProcPtr;
+```
+:::
+::::

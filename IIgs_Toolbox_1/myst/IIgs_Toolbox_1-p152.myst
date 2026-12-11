@@ -1,0 +1,37 @@
+---
+title: GetCtlRefCon
+pdf_page: 152
+folio: "4-62"
+---
+
+::::{routine} $2310 GetCtlRefCon
+Returns the current value of a specified control's *ctlRefCon* field.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlRefConValue, "Value in control's ctlRefCon field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal LongWord GetCtlRefCon(theControlHandle)
+CtlRecHndl      theControlHandle;
+```
+:::
+::::

@@ -1,0 +1,25 @@
+$3415              GetAlertStage
+                   Returns the stage of the last occurrence of an alert as a number from O to 3.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+    previous contents
+        alertStage            Word-Current stage of the alert
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word GetAlertStage ()
+
+
+
+
+                                                                      Dialog Manager routines      6-49
+

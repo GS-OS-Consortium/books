@@ -1,0 +1,32 @@
+$0E05               Install NOA
+                    Installs a specified new desk accessory in the system. This routine is normally called
+                    only by ProDOS 16 when the machine is booted.
+                    The NDA header section is described in the section "Writing New Desk Accessories"
+                    in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         idHandle                Long-HANDLE to NDA header section
+
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                             I
+Errors              None
+
+C                   extern pascal void Insta l lNDA(i dHa n dle )
+
+                    Handle       idHand le ;
+
+
+
+
+                                                                        Desk Manager routines          5-19
+

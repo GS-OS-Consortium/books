@@ -1,0 +1,37 @@
+$2E15               GetDltem Value
+                    Returns the current value of a specified item.
+                    For standard controls, ttemValue is the current value of the control. For other types
+                    of items, item Value may have special meaning, as follows:
+                    • For a longStatText or longStatText2 item, the value is the length of the text.
+                    • For a userltem, iconltem, or statText item, the value is reserved for the
+                      application's use.
+
+Parameters
+
+Stack before call
+      prevtous contents
+         wordspace                 Word-Space for result
+
+ --     theDtalogPtr       --·     Long-POINTER to the dialog's GrafPort
+
+           item!D                  Word-ID of item in dialog
+                                 f-SP
+
+
+Stack after call
+      previous contents
+          item Value               Word-Current value of item
+                                 f- SP
+
+Errors              $150C         iternNotFound               No such item
+
+C                   e xt e rn p as cal Word GetDitemValue (theDi"'alogPtr , itemID )
+
+                    GrafPor t Ptr            theDialogPtr ;
+                    Word          itemID ;
+
+
+
+
+6-54        Dialog Manager routines
+

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 254
+folio: "6-46"
+---
+
+::::{routine} $3A15 EnableDItem
+Enables a specified item in a specified dialog. If the item is already enabled, EnableDItem does nothing.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void EnableDItem(theDialogPtr,itemID);
+
+GrafPortPtr	theDialogPtr;
+Word		itemID;
+:::
+::::

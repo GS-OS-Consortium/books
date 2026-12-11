@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 248
+folio: "6-40"
+---
+
+::::{routine} $3915 DisableDItem
+Disables a specified item in a specified dialog. If the item is already disabled, {call}`DisableDItem` does nothing.
+
+:::{important}
+*Disabled* is different from *deactivated*. If you do not want a control to respond at all when the user clicks it, deactivate the control with the Control Manager routine {call}`HiliteControl`.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+```c
+extern pascal void DisableDItem(theDialogPtr,itemID);
+
+GrafPortPtr        theDialogPtr;
+
+Word               itemID;
+```
+:::
+::::

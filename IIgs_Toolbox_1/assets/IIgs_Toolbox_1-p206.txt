@@ -1,0 +1,44 @@
+$1A05              System Event
+                   Entry point the Event Manager uses into the Desk Manager. Every event returned to
+                   an application is first processed by SysternEvent, which returns TRUE if the event has
+                   been processed by a desk accessory and FALSE if it is to be sent to the application.
+                   The CDA activation keystroke is processed in this way.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters
+
+Stack before call
+
+     previous contents
+         wordspace                Word- Space for result
+         event What               Word-From event record
+
+-- eventMessage           --·     Long-From event record
+
+--       eventWhen        --·     Long-From event record
+
+--       event Where      --·     Long-From event record
+
+         eventMods                Word-From event record
+                                f- SP
+
+
+Stack after call
+
+     previous contents
+        processFlag               Word-BOOLEAN; TRUE if event is to be processed by DA, FALSE if not
+                                f-SP
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+5-28         Desk Manager routines
+

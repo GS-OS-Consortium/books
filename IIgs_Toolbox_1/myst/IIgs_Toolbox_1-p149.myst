@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 149
+folio: "4-59"
+---
+
+::::{routine} $2110 GetCtlAction
+Returns the current value of a specified control's *ctlAction* field.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlActionValue, "Value in control's ctlAction field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongProcPtr GetCtlAction (theControlHandle)
+
+CtlRecHndl    theControlHandle;
+:::
+::::

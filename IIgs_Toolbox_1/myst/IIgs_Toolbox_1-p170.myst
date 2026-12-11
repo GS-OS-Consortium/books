@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 170
+folio: "4-80"
+---
+
+::::{routine} $0F10 ShowControl
+Makes a specified control visible. The control is drawn in its window but may be completely or partially obscured by overlapping windows or other objects. If the control is marked as visible as specified by the *ctlInVis* bit (bit 7) in the *ctlFlag*, {call}`ShowControl` has no effect.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theControlHandle, "HANDLE to control to be shown"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ShowControl(theControlHandle)
+
+CtlRechndl        theControlHandle;
+:::
+::::

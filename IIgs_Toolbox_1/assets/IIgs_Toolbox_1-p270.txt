@@ -1,0 +1,35 @@
+$2215              HideDltem
+                   Erases a specified item from a specified dialog. The item is not removed from the
+                   item list and can be displayed again by calling the ShowDitem routine.
+                   If the item is already invisible, HideDitem does nothing.
+
+Parameters
+
+Stack before call
+
+    prevtous contents
+
+       theDtalogPtr             Long-POINTER to the dialog's GrafPort
+
+          ttemID                Word-ID of item in dialog
+                            ~SP
+
+
+Stack after call
+
+    prevtous contents
+--------~SP
+                           I
+Errors             $150C       itemNotFound              No such item
+
+C                  extern pascal void HideDitem (theDialogPtr,itemID)
+
+                   GrafPortPtr           theDialogPtr;
+
+                   Word        itemID;
+
+
+
+
+6-62       Dia log Manager routines
+

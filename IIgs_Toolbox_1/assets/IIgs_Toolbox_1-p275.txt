@@ -1,0 +1,43 @@
+$2C15                 Modo1Diolog2
+                      If the frontmost window is a modal dialog, Moda1Dialog2 repeatedly gets and handles
+                      events in the dialog's window. After handling an event involving an enabled dialog
+                      item, it returns with the part code and the item ID in itemHitlnfo. Normally you'll
+                      then do whatever is appropriate in response to an event in that item. For example, if
+                      a key is pressed and an editLine item is present in the dialog, the part code is
+                      inEdi tLine and the item ID is the ID of the current active editLine. Part codes are
+                      documented in Chapter 4, "Control Manager."
+                      Call Moda1Dialog2 after creating a modal dialog and displaying its window in the
+                      frontmost plane.
+                      •:• Note: If the frontmost window is not a modal dialog box (for instance, if it is a
+                         regular window or a modeless dialog), Moda1Dialog2 returns immediately with
+                         ttemHitlnfo set to 0.
+
+Parameters
+
+Stack before call
+    previous contents
+
+          longspace                Long-Space for result
+
+      filterProcPtr                Long-POINTER to a filter procedure; NIL for standard
+
+                               ~SP
+
+
+Stack after call
+    previous contents
+
+         ttemHttlnjo               Long-High-order word = part code of item hit, low-order word = item
+                               ~SP
+
+Errors                $150D      notModalDialog            Frontmost window not a modal dialog window
+
+C                     e x t e rn p as cal Longword Moda1D i a log2 ( f i lterProcPtr )
+
+                      Word ProcPtr        filterProcP t r ;
+
+
+
+
+                                                                             Dialog Manager routines     6-67
+

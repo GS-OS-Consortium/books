@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 293
+folio: "6-85"
+---
+
+::::{routine} $2315 ShowDItem
+Makes visible a specified item from a specified dialog. The item may have been hidden by {call}`HideDItem` or may have been invisible when created.
+
+If the item is already visible, {call}`ShowDItem` does nothing.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void ShowDItem(theDialogPtr,itemID)
+
+GrafPortPtr         theDialogPtr;
+
+Word                itemID;
+:::
+::::

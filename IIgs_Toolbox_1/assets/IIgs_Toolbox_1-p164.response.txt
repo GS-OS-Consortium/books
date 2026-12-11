@@ -1,0 +1,37 @@
+---
+title: SetCtlAction
+pdf_page: 164
+folio: "4-74"
+---
+
+::::{routine} $010,9 SetCtlAction
+Sets a specified control's *ctlAction* field to a pointer for a custom control action procedure. See the section "TrackControl" in this chapter for more information.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newActionPtr, "POINTER to custom control action procedure"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetCtlAction(newActionPtr,theControlHandle)
+
+    LongProcPtr newActionPtr;
+
+    CtlRecHndl  theControlHandle;
+:::
+::::

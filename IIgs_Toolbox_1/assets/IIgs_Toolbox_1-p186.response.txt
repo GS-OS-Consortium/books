@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 186
+folio: "5-8"
+---
+
+The Period field of the header section describes how often the DA should be called
+with the runAction code, as shown in Table 5-4.
+
+:::{table} New desk accessory
+Period field values
+| Period | Interval
+| 0 | As often as possible
+| 1 | Every sixtieth of a second
+| 2 | Every thirtieth of a second
+| 60 | Every second
+| $FFFF | Never
+:::
+
+The action routine is called with the runAction code from SystemTask. The
+application should call SystemTask every time through its event loop.
+
+The MenuLine is a line of text that will be passed to the Menu Manager to appear in
+the Apple menu. As shown in the preceding assembly-language header section, the
+line must start with two place-holding characters because the Menu Manager puts
+something in those positions. The line must also have a backslash (\) in it and an *H*
+followed by two place-holding characters. The place-holding characters are
+replaced with the menu item ID for the desk accessory when the FixAppleMenu
+routine is called.

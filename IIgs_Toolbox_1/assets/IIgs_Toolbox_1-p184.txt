@@ -1,0 +1,48 @@
+Supporting new desk accessories without TaskMaster
+Applications that do not use TaskMaster must take the following steps to support new
+desk accessories:
+1 . Call DeskStartUp to initialize the Desk Manager.
+2. Call FixAppleMenu to add the list of NDAs to the Apple menu.
+3. Call OpenNDA when the user selects an NDA from the Apple menu.
+4 . Call SystemTask frequently (at least every time through the event loop).
+5 . Call SystemClick when a mouse-down event occurs in a system window.
+6. Call SystemEdit when a desk accessory is active and the user selects Undo, Cut,
+  Copy, Paste, or Clear from the Edit menu.
+7. Close an NDA when the user selects Close from the File menu. You can use
+   CloseNDA or CloseNDAbyWinPtr to do this.
+8 . Call DeskShutDown to shut down the Desk Manager.
+
+
+
+Writing new desk accessories
+New desk accessories are load files with file type $B8. An NDA must be placed on the
+system disk in the DESK.ACCS subdirectory of the SYSTEM directory. NDAs have
+four entry points: open, close, action, and init. For each of these entry points the
+processor is in full native mode. No direct page is assigned to an NDA, so it must
+obtain space from the stack or by asking the Memory Manager.
+A new desk accessory can assume that the tool sets shown in Table 5-2 have been
+loaded and started up. A new desk accessory can also assume that the Print Manager
+is available but not necessarily loaded.
+The NDA is responsible for saving and restoring important globals such as the
+current GrafFort.
+The NDA must start with a header section as follows:
+StartOfDA        de i4 ' PtrToOpen '         Pointer to the open routine , wh i ch should RTL
+
+                 d e i4 ' PtrToClose '       Pointer to the c lose r outine , whic h sh ould RTL
+
+                 d e i4 ' PtrToAct i on '    Pointer to the action rout i ne , whi c h should RTL
+
+                 de i4 ' PtrToinit '         Pointer t o t he init routine , which s hould RTL
+
+                 de i2 ' Period '            How often t he NOA gets r u n codes
+
+                 de i2 ' Ev entMa s k '      De s cribes wh a t   events it wants
+
+                 de c '    MenuLine \H** '   The text that describes the menu item
+
+                 d e il ' O'                 Terminator for the menu line
+
+
+
+5-6         Chapter 5: Desk Manager
+

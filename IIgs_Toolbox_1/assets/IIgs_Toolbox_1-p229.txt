@@ -1,0 +1,44 @@
+The actions for each stage are specified by the following three pieces of information:
+1 . Is the alert box is to be drawn?
+2. Which is the default button-the OK button (or, if none, a button that will perform
+   the command) or the Cancel button? For an alert, the OK button should have an
+   ID 1 and the Cancel button an ID 2.
+3 . Which of four sounds should be emitted at this stage of the alert?
+The actions taken are determined by a stage byte, which contains the bit fields
+shown in Figure 6-7.
+
+
+                       [7 [6[5!4 [3[2[ 1[0[
+           alertDrawn  J
+           Draw alert = l
+                            J
+     Don't draw alert = 0
+
+Default button ID minus l
+Cancel is default button = l
+   OK is default button = 0
+
+                Reserved; set to 0
+
+    Sound number to emit at this stage (0--3)
+
+Figure 6-7
+Stage byte
+
+The alert sounds are determined by a sound procedure that emits one of up to four
+tones or sequences of tones. The sound procedure has one parameter: an integer
+from O to 3. The procedure can emit any sound for each of these numbers, which
+identify the sounds in the alert template. The volume of each beep depends on the
+current speaker volume setting, which the user can adjust with the Control Panel desk
+accessory.
+The standard sound procedure is as follows:
+0      No sound
+1      One short beep of a preset pitch and duration
+2      Two short beeps, each of the same pitch and duration as sound number 1
+3      Three short beeps, each of the same pitch and duration as sound number 1
+
+
+
+
+                                                                                         A le rts   6-21
+

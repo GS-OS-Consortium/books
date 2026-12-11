@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 214
+folio: "6-6"
+---
+
+The alert mechanism provides applications with a means of reporting errors or giving warnings. An **alert box** is similar to a modal dialog box, but an alert box appears only when something has gone wrong or must be brought to the user's attention. The alert box is usually placed slightly farther below the menu bar than a dialog box. To help the user who isn't sure how to proceed when an alert box appears, the preferred button to use in the current situation is outlined in bold so that it stands out from the other buttons in the alert box. The outlined button is also the alert box's default button; if the user presses the Return key, the effect is the same as clicking this button. See Figure 6-3.
+
+:::{figure} figures/dialog-manager-6-3.png
+:label: fig-6-3
+Typical alert box
+:::
+
+There are three standard kinds of alerts—Stop, Note, and Caution—each indicated by a particular icon in the upper-left corner of the alert box. Figure 6-3 illustrates a Caution alert. The icons identifying Stop and Note alerts are similar; instead of a danger sign, they show a stop sign and a talking face, respectively. Other alerts can have anything in the the upper-left corner, including blank space if desired.
+
+The alert mechanism also provides another type of signal: sound from the speaker. The application can base its response on the number of consecutive times an alert occurs; the first time, it might simply beep, and thereafter it may present an alert box. The sound isn't limited to a single beep but may be any sequence of tones and may occur either alone or along with an alert box. As an error is repeated, the default button can also change (perhaps from OK to Cancel). You can specify different responses for up to four occurrences of the same alert.

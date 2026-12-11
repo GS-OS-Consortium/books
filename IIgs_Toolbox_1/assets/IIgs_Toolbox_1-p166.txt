@@ -1,0 +1,42 @@
+$1810              SetCtlParams
+                   Sets new parameters to the control's definition procedure, which will set the values
+                   and redraw the control if necessary.
+                   Scroll bars use paraml as the scroll bar's view and param2 the data size. If -1 is
+                   passed for either paraml or param2, that parameter will not be changed.
+                   Simple buttons, check boxes, radio buttons, and size boxes do not use paraml or
+                   param2, and no action is performed.
+                   •:• Note: Custom controls might or might not not support this feature, depending
+                     upon the control.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         param2                 Word-Additional control parameter; de fined by control
+         paraml                 Word-Additional control parameter; defined by control
+
+ --theContro!Handle --·         Long-HANDLE to control
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetCtlParams (param2 , paraml , theControlHandle)
+
+                   Word        param2 ;
+
+                   Word        paraml;
+
+                   CtlRecHndl         theControlHandle ;
+
+
+
+
+4-76      Control Manager routines
+

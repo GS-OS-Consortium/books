@@ -1,0 +1,27 @@
+$1F10              GetCtlDpage
+                   Returns the value of the Control Manager's direct page. 1his call is normally made
+                   only by the Dialog Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                           f- SP
+
+
+Stack after call
+
+    previous contents
+         ctlDPage             Word-Bank $0 starting address of Control Manager's direct page
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word GetCtlDPage()
+
+
+
+
+4-60      Control Manager routines
+

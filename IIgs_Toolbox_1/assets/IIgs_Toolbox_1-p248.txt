@@ -1,0 +1,39 @@
+$3915               DisableDltem
+                    Disables a specified item in a specified dialog. If the item is already disabled,
+                    DisableDitem does nothing.
+
+
+                    Important
+                    Disabled Is different from deactivated. If you do not want a control to respond
+                    at all when the user clicks It, deactivate the control with the Control Manager
+                    routine HlllteControl.
+
+
+Parameters
+
+Staclc before call
+    previous contents
+       theDialogPtr                Long-POINTER to the dialog's GrafPort
+
+          item!D                   Word-ID of item in dialog
+                               f- SP
+
+
+Staclc after call
+
+    previous contents
+- - - - - - - - f- SP
+                              I
+Errors              $150C         itemNotFound                   No such item
+
+C                    e xtern p as cal void Di s ableDitem (theDi a logPtr , i tem ID )
+
+                     Gr af Po rt Ptr          theDi a logPtr ;
+
+                     Wo rd        it emI D;
+
+
+
+
+6-40        Dialog Manager routines
+

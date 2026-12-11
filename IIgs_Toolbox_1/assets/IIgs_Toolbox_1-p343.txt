@@ -1,0 +1,34 @@
+$1806              SetEventMask
+                   Specifies the system event mask.
+                   The system event mask controls what types of events are posted into the event queue.
+                   The Event Manager posts only those event types that correspond to bits set in the
+                   system event mask. The Event Manager does not post activate, update, or switch
+                   events, because those events are not stored in the event queue.
+                   The system event mask is initially set to post all events. Your application should not
+                   change the system event mask, because desk accessories may depend upon receiving
+                   certain types of events.
+
+Parameters
+
+Stack before call
+    previous contents
+      sysEventMask            Word-System event mask
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void SetEventMask (s ysEventMask )
+
+                   Word        sysEventMask;
+
+
+
+
+                                                                    Event Manager routines          7-45
+

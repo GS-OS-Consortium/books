@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 187
+folio: "5-9"
+---
+
+::::{routine} $0105 DeskBootInit
+Initializes the Desk Manager; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0205 DeskStartUp
+Starts up the Desk Manager for use by an application. An application must make this call if it wishes to support desk accessories.
+
+:::{important}
+Your application must make this call before it makes any other Desk Manager calls. In addition, all of the tools required by NDAs must be started up before this call is made. It is also important that applications not make this call unless they completely support NDAs.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DeskStartUp()
+:::
+::::

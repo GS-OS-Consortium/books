@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 253
+folio: "6-45"
+---
+
+::::{routine} $1615 DrawDialog
+Draws the contents of a specified dialog box. Since the normal sequence of {call}`IsDialogEvent` and {call}`DialogSelect` handles dialog window updating, this procedure is useful only in unusual situations. You would call it, for example, to display a dialog box that doesn't require any response but merely tells the user what's going on during a time-consuming process.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- sp
+:::
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawDialog(theDialogPtr);
+
+GrafPortPtr       theDialogPtr;
+:::
+::::

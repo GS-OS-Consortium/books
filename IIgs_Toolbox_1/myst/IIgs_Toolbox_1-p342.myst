@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 342
+folio: "7-44"
+---
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resultCode, "0 if event posted, 1 if event type not enabled in system event mask"]
+- sp
+:::
+
+:::{errors}
+$0604 `emBadEvtCodeErr` Event code is greater than 15
+:::
+
+:::{c}
+extern pascal Word PostEvent (eventCode, eventMsg)
+
+    Word        eventCode;
+    LongWord    eventMsg;
+:::

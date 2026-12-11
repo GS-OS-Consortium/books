@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 177
+folio: "4-87"
+---
+
+:::{table} Control Manager data structures
+| Name | Offset | Type | Definition
+|---|---|---|---
+| *CtlRec* (control record) | | |
+| ctlNext | $00 | CtlRecHndl | Handle to next control
+| ctlOwner | $04 | GrafPortPtr | Pointer to control's window
+| ctlRect | $08 | Rect | Enclosing rectangle
+| ctlFlag | $10 | Byte | Bit flags
+| ctlHilite | $11 | Byte | Highlighted part
+| ctlValue | $12 | Integer | Control's value
+| ctlProc | $14 | LongProcPtr | Control's definition procedure
+| ctlAction | $18 | LongProcPtr | Control's action procedure
+| ctlData | $1C | Longint | Reserved for CtlProc's use
+| ctlRefCon | $20 | Longint | Reserved for application use
+| ctlColor | $24 | Pointer | Control's color table
+| *BarColors* (scroll bar color table) | | |
+| barOutline | $00 | Word | Color for outlining bar, arrows, and thumb
+| barNorArrow | $02 | Word | Color of arrows when not highlighted
+| barSelArrow | $04 | Word | Color of arrows when highlighted
+| barArrowBack | $06 | Word | Color of arrow box's background
+| barNorThumb | $08 | Word | Color of thumb's background when not highlighted
+| barSelThumb | $0A | Word | Color of thumb's background when highlighted
+| barPageRgn | $0C | Word | Color and pattern page region; high-order byte:<br>1 = dither, 0 = solid
+| barInactive | $0E | Word | Color of scroll bar's interior when inactive
+| *BoxColors* (check box color table) | | |
+| boxReserved | $00 | Word | Reserved for future use
+| boxNor | $02 | Word | Color of box when not checked
+| boxSel | $04 | Word | Color of box when checked
+| boxTitle | $06 | Word | Color of check box's title
+| *BttnColors* (button color table) | | |
+| bttnOutline | $00 | Word | Color of outline
+| bttnNorBack | $02 | Word | Color of background when not selected
+| bttnSelBack | $04 | Word | Color of background when selected
+| bttnNorText | $06 | Word | Color of title's text when not selected
+| bttnSelText | $08 | Word | Color of title's text when selected
+:::
+
+*(continued)*

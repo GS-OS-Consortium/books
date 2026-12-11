@@ -1,0 +1,21 @@
+More about SelectlText
+Given a pointer to a dialog and the item ID of an editLine item in the dialog box,
+SelectIText does the following:
+• If the item contains text, SelectIText sets the selection range to extend from
+  character position startSel up to but not including character position endSel. The
+  selection range is inverted unless startSel equals endSel, in which case a blinking
+  vertical bar is displayed to indicate an insertion point at that position.
+• If the item doesn't contain text, SelectIText simply displays the insertion point.
+For example, if the user makes an unacceptable entry in the editLine item, the
+application can display an alert box reporting the problem and then select the entire
+text of the item so it can be replaced by a new entry. (Without this procedure, the
+user would have to select the item before making the new entry.)
+•!• Note: You can select the entire text by specifying O for startSel and 32767 for
+   endSel. For details about selection range and character position, see
+   Chapter 10, "LineEdit Tool Set."
+
+
+
+
+6-78       Dialog Manager routines
+

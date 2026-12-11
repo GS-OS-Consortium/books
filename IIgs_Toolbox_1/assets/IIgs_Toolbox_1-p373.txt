@@ -1,0 +1,46 @@
+$OD1B              AddFamily
+                   Enables the application to add a family number and name to the Font Manager's list
+                   of known families. Both JamNum and the string pointed to by namePtr must be
+                   unique (that is, not already on the Font Manager's list). The Font Manager doesn't
+                   check for this; if there's any doubt, you can use the GetFamNum and GetFamlnfo
+                   routines to find out. Families added with this call have the notBaseBit and apFamBit
+                   of FamStatBits both set to 1.
+                   The string pointed to by namePtr must have a length byte as the first byte. If the name
+                   is greater than 25 characters long, the name is truncated to 25 characters. If the name
+                   has a length of 0, an error is returned.
+                   After AddFamily is executed, the Font Manager knows about the family number and
+                   name, but won't have any fonts of that family available. You can add them using the
+                   AddFontVar routine; once some variations are in memory, more may be generated
+                   by the Font Manager's scaling algorithm.
+
+Parameters
+
+Stack before call
+    previous contents
+         JamNum                 Word-Family number
+
+         namePtr                Long-POINTER to family name
+
+
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             $1B08       frnBadFamNumErr       Illegal family number of $FFFF or $0000
+                   $1BOA       frnBadNameErr         Illegal name length
+                   Memory Manager errors             Returned unchanged
+
+C                   exte rn p asc a l vo id Ad d Family(famNum,namePtr)
+
+                   Wo rd       f a mNum;
+
+                    Poi nter       namePtr;
+
+
+
+
+                                                                          Font Manager routines      8-23
+

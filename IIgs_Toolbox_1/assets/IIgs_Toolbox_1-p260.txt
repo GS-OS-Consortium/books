@@ -1,0 +1,38 @@
+$2815               GetDltemBox
+                    Returns the display rectangle of a specified item.
+
+Parameters
+
+Stack before call
+      previous contents
+--      theDialogPtr       --·     Long- POINTER to the dialog
+
+           itemID                  Word- ID of item in dialog
+
+ --      itemBoxPtr        --·     Long- POINTER to 8 bytes in which to store the rectangle
+
+                                 f- SP
+
+
+Stack after call
+
+      previous contents
+ - - - - - - --
+                             I   f- SP
+
+
+Errors              $150C         itemNotFound                 No such item
+
+C                   extern pascal void GetDitemBox (theDia l ogPtr,itemID, itemBoxPt r)
+
+                    GrafPortPtr             t h eDialogPtr ;
+
+                    Word          itemID;
+
+                    Rect *itemBoxPtr ;
+
+
+
+
+6-52        Dialog Manager routines
+

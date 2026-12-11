@@ -1,0 +1,24 @@
+---
+title: Dialog Manager
+pdf_page: 209
+folio: "6-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 6
+:::
+
+# Dialog Manager
+
+The **Dialog Manager** allows you to implement dialog boxes and the alert mechanism, two means of communication between the application and the user. The Dialog Manager provides these capabilities in a way consistent with the *Apple Human Interface Guidelines: The Apple Desktop Interface*.
+
+You should already be familiar with the following:
+
+- The basic concepts and structures behind QuickDraw, particularly rectangles, GrafPorts, and pictures
+- The Event Manager, the Window Manager, and the Control Manager
+- The LineEdit Tool Set, to understand text editing in dialog boxes
+
+### A preview of the Dialog Manager routines
+
+To introduce you to the capabilities of the Dialog Manager, all Dialog Manager routines are grouped by function and briefly described in Table 6-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the Dialog Manager routines (discussed in alphabetical order).

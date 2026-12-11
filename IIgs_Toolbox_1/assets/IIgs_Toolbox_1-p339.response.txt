@@ -1,0 +1,41 @@
+---
+title: GetOSEvent
+pdf_page: 339
+folio: "7-41"
+---
+
+::::{routine} $1606 GetOSEvent
+Returns the next available queue event of a specified type or types and removes it from the queue.
+
+GetOSEvent returns the next available queue event of any type that the mask designates. If no event of any of the designated types is available, GetOSEvent returns a null event. GetOSEvent doesn't return window or switch events and doesn't call the Desk Manager before returning the event.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, eventMask, "Specifies which types of queue events are of interest"]
+- [long, eventPtr, "POINTER to the event record in which the event will be placed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, gotEventFlag, "BOOLEAN; TRUE if any specified event types available,<br>FALSE if null event"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean GetOSEvent(eventMask , eventPtr)
+
+Word          eventMask;
+
+EventRecordPtr             eventPtr;
+:::
+::::

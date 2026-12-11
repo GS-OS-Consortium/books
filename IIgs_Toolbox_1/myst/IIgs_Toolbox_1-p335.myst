@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 335
+folio: "7-37"
+---
+
+::::{routine} $1106 GetDblTime
+Returns the maximum difference (in ticks) between mouse-up and mouse-down events allowed for the mouse clicks to be considered a double-click. The user can adjust the *maxTicks* value by changing the Double-Click setting in the Control Panel.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, maxTicks, "Maximum number of ticks between mouse clicks"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord GetDblTime()
+:::
+::::

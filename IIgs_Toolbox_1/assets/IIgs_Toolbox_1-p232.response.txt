@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 232
+folio: "6-24"
+---
+
+To handle events in a modal dialog, just call the {call}`ModalDialog` routine after putting up the dialog box. If your application includes any modeless dialog boxes, you'll pass events to {call}`IsDialogEvent` to learn whether they need to be handled as part of a dialog. If those events do need to be handled, you'll then usually call {call}`DialogSelect`. Before calling {call}`DialogSelect`, however, you should check whether the user has given the keyboard equivalent of a command, and you may want to check for other special cases, depending on your application. For more information about event handling, see Chapter 7, "Event Manager."
+
+You can support the use of the standard editing commands in a modeless dialog's {iigs}`editText` items with {call}`DlgCut`, {call}`DlgCopy`, {call}`DlgPaste`, and {call}`DlgDelete`.
+
+A dialog box that contains {iigs}`editLine` items normally is displayed with the insertion point in the first such item in its item list. You may instead want to display a dialog box with text selected in an {iigs}`editLine` item or cause an insertion point or text selection to reappear after the user has made an error in entering text. For example, the user who accidentally types nonnumeric characters when a number is required can be given the opportunity to type the entry again. The {call}`SelectIText` routine makes this possible.
+
+To invoke a particular alert, call one of the alert routines: {call}`StopAlert`, {call}`NoteAlert`, or {call}`CautionAlert` for one of the standard kinds of alert, or {call}`Alert` for an alert with something other than a standard icon (or nothing at all) in its upper-left corner.
+
+You can find out what the current default button is by calling the {call}`GetDefButton` routine on the dialog pointer for the alert passed to your filter procedure.
+
+You can substitute text in {iigs}`statText` items with text that you specify in the {call}`ParamText` routine. This means, for example, that a document name supplied by the user can appear in an error message.
+
+By calling the {call}`HideDitem` routine, you can make an item invisible. This technique can be useful, for example, if your application needs to display a number of similar dialog boxes with one item missing or different in some of them. You can use a single dialog box in which the item or items that aren't currently relevant are invisible. To hide an item or make one reappear, use the {call}`HideDitem` or {call}`ShowDitem` routines. Note the following, however:
+
+- When you want to change text in a {iigs}`statText` item, you will find the Dialog Manager routine {call}`ParamText` (described later in this chapter) easier to use than hiding the item and showing it again.
+- Instead of making an item invisible and visible, you can use the {call}`RemoveDitem` routine to completely remove the item from the item list.
+
+If you want the font in your dialog and alert windows to be other than the system font, call {call}`SetDAFont` to change the font.

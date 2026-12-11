@@ -1,0 +1,37 @@
+$2410              EraseControl
+                   Makes a specified control invisible by filling the region the control occupies with the
+                   background pattern of the window's GrafPort. Unlike the HideControl routine,
+                   EraseControl does not add the control's enclosing rectangle to the window's update
+                   region .
+                   The specified control's ct/Flag field is set to make the control invisible. If you need to
+                   make the control reappear, use the ShowControl routine.
+                   If the control is already invisible, EraseControl has no effect.
+
+Parameters
+
+
+Stack before call
+    previous contents
+
+--theControlHandle              Long-HANDLE to control to be erased
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents      '
+- - - - - - - - f- SP
+
+
+Errors             None
+
+C                  extern pascal v oid EraseCo ntrol (theCont r ol Ha n d le )
+
+                   CtlRecHndl         the ControlH and le ;
+
+
+
+
+4-56      Control Manager routines
+

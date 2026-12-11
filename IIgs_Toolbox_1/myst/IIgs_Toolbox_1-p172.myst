@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 172
+folio: "4-82"
+---
+
+::::{routine} $1510 TrackControl
+Follows the movements of the mouse and responds appropriately until the mouse button is released; the exact response depends on the type of control and the part of the control in which the mouse button was pressed.
+
+If highlighting is appropriate, TrackControl performs the highlighting and then removes it before returning. When the mouse button is released, TrackControl returns with the part code if the mouse is in the same part of the control that it was originally in; otherwise, TrackControl returns 0 (in which case the application should do nothing).
+
+:::{parameters}
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, startX, "X coordinate, in global coordinates, of starting point"]
+- [word, startY, "Y coordinate, in global coordinates, of starting point"]
+- [long, actionProcPtr, "POINTER to routine; NIL, or negative (see the section “Additional Actions and the Action Procedure” in this chapter)"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, partCode, "Selected part when button was released"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word TrackControl(startX, startY, actionProcPtr, theControlHandle)
+
+    Integer         startX;
+    Integer         startY;
+    LongProcPtr     actionProcPtr;
+    CtlRecHndl      theControlHandle;
+```
+:::
+::::

@@ -1,0 +1,42 @@
+---
+title: HideDItem
+pdf_page: 270
+folio: "6-62"
+---
+
+::::{routine} $2215 HideDItem
+Erases a specified item from a specified dialog. The item is not removed from the item list and can be displayed again by calling the {call}`ShowDItem` routine.
+
+If the item is already invisible, {call}`HideDItem` does nothing.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemId, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void HideDItem (theDialogPtr,itemId)
+
+GrafPortPtr        theDialogPtr;
+
+Word               itemId;
+:::
+════
+::::

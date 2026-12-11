@@ -1,0 +1,42 @@
+$1618                Choose Font
+                     Displays a dialog box enabling the user to select a new font family, size, and style.
+                     When the dialog box is drawn, the family name, style, and size specified by current!D
+                     will be selected if they exist.
+                     If the baseOnlyBit of Jam.Specs is 0, this routine lists the names of all distinct font
+                     families currently available to the Font Manager. The available families can change
+                     over time if your application adds new families by using the AddFamily routine.
+                     If the baseOnlyBit is 1, this routine lists only the names of base font families. All other
+                     f amSpecs bits are ignored.
+                     If famNum of current!D = $0000, it is translated into the family number of the system
+                     font. If current!D = $00000000, it is translated into the font ID of the system font.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace         -- ·     Long-Space for result
+
+--       current!D         --·      Long-Font ID of the font currently in use
+
+         famSpecs                   Word-FamSpecBits
+                                  f-SP
+
+
+Stack after call
+
+     previous contents
+
+         selected!D                 Long-Font ID of the selected font
+
+
+
+Errors               $1B08         fmBadFamNumErr        Illegal family number; famNum = $FFFF
+                     $1B09         fmBadSizeErr          Illegal font size; size= $00
+                     Memory Manager errors               Returned unchanged
+
+
+
+
+8-26        Font Manager routines
+

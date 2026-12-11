@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 288
+folio: "6-80"
+---
+
+::::{routine} $3815 SetDefButton
+Sets the ID of the default button to a specified ID.
+
+:::{important}
+The *defButtonID* must be the ID of a button item.
+:::
+
+Parameters
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, defButtonID, "ID of new default button"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetDefButton(defButtonID , theDialogPtr );
+
+Word        defButtonID;
+
+GrafPortPtr        theDialogPtr;
+:::
+::::

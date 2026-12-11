@@ -1,0 +1,42 @@
+Dialog records
+To create a dialog, you pass information to the Dialog Manager in parameters or in a
+template; the Dialog Manager then incorporates that information into a dialog
+record. The dialog record contains the window record for the dialog window, a
+handle to the dialog's item list, and some additional fields. The Dialog Manager
+creates the dialog window by calling the Window Manager routine NewWindow and
+then setting the dialog type in the dialog record to indicate whether the dialog is
+modal or modeless.
+The routine that creates the dialog returns a dialog pointer to the dialog's GrafPort;
+thereafter, you use that pointer to refer to the dialog in Dialog Manager routines or
+even in Window Manager or QuickDraw II routines. The dialog pointer is equivalent
+to the window pointer for the dialog box. It is not a pointer to the dialog record or
+even to the window record.
+The Dialog Manager provides routines for handling events in the dialog window and
+disposing of the dialog when you're done.
+The structure of a dialog record is private. You can perform all necessary operations
+on a dialog without accessing the fields of the dialog record directly. To get or
+change information about a dialog, you pass the dialog pointer to a Dialog Manager
+routine. Similarly, to get or change information about an item in a dialog, you pass
+the dialog pointer and the item ID to a Dialog Manager routine. You'll never access
+information directly through the handle to the item.
+
+
+
+
+Alerts
+When you call a Dialog Manager routine to invoke an alert, you pass the routine a
+pointer to the alert template, which contains the following:
+• An alert ID used by the Dialog Manager to manage the stages between the different
+   alerts .
+• A rectangle, given in global coordinates, which determines the alert window's size
+  and location. This becomes the portRect of the window's GrafPort. To allow for
+  the normal menu bar and the border around the portRect, the top coordinate of
+  the rectangle should be at least 25 pixels below the top of the screen.
+• Information about exactly what should happen at each stage of the alert.
+• A list of pointers to the item templates.
+
+
+
+
+                                                                                         Al e rts   6- 19
+

@@ -1,0 +1,35 @@
+$171B              ltemlD2FamNum
+                   Translates a menu item ID into a font family number.
+                   Use this routine after you have used the FixFontMenu routine to create a menu of
+                   family names. Because the Font Manager appended the names to the menu, the
+                   application has no way of knowing which menu item IDs correspond to which
+                   families. The ItemID2FamNum routine performs the translation.
+                   •!• Note: See the section "FamNum2ItemID" in this chapter for information about
+                       translating a family number into a menu item ID.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace              Word-Space for result
+         ttem!D              Word-Item ID of menu item whose family number will be returned
+                           f- SP
+
+
+Stack after call
+
+    previous contents
+        JamNum                Word-Family number of family corresponding to ttem/D
+                           f-SP
+
+Errors             $1BOB     fmMenuErr              FixFontMenu never called
+                   $1B04     fmFamNotFndErr         Family not found; item ID not in menu
+
+C                   extern pascal Word ItemID2FamNum(itemID )
+                    Word     itemID;
+
+
+
+
+                                                                     Font Manager routines            8-45
+

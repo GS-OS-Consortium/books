@@ -1,0 +1,27 @@
+The action procedure in the control definition procedure is described in the section
+"Defining Your Own Controls" in this chapter. The input to the action procedure
+must be as follows:
+
+
+
+         partCode            Word- Selected part
+
+ - - theControlHandle --·    Long-HANDLE to control
+
+       RTZ     I    RTZ       3 bytes-RTL address
+       RTZ     , ~ SP
+
+In this case, TrackControl passes the control handle and the part code to the action
+procedure. (It passes O in the partCode parameter if the mouse has moved outside
+the original control part.) As an example of this type of action procedure, consider
+what should happen when the mouse button is pressed in a scroll arrow or paging
+region of a scroll bar. For these cases, your action procedure should examine the
+part code to determine exactly where the mouse button was pressed, scroll up or
+down a line or page as appropriate, and call the SetCtlValue routine to change the
+control's setting and redraw the thumb.
+
+
+
+
+4-84         Control Manager routines
+

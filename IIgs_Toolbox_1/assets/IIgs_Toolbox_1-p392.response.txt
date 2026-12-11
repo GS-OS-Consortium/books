@@ -1,0 +1,42 @@
+---
+title: GetFamNum
+pdf_page: 392
+folio: "8-42"
+---
+
+::::{routine} $0C1B GetFamNum
+Returns the family number corresponding to a specified font family name. The family name is pointed to by *namePtr*. The name must match exactly, including length, spaces, and uppercase and lowercase distinctions. If the name has a length of 0, an error is returned; if the name is more than 25 characters long, only the first 25 characters are used.
+
+If there is no such family, $FFFF (the illegal family number) is returned in *famNum* (this also tells you whether a family name is currently in use).
+
+:::{note} Note
+All fonts with the same family number should have the same font family name and vice versa. If the font files in the FONTS subdirectory (or those added later by the application) do not observe this rule, some fonts can get lost; that is, some of the Font Manager calls won't know about them.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, namePtr, "POINTER to family name"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, famNum, "Family number"]
+- sp
+:::
+:::
+
+:::{errors}
+$1B0A | fmBadNameErr | Illegal name length
+:::
+
+:::{c}
+extern pascal Word GetFamNum(namePtr)
+
+Pointer     namePtr;
+:::
+::::

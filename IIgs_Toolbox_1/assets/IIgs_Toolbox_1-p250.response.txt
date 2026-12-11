@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 250
+folio: "6-42"
+---
+
+::::{routine} $1215 DlgCut
+Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit routine {call}`LECut` to the current editLine item. You can call DlgCut to handle the Cut editing command when a modeless dialog window is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DlgCut(theDialogPtr)
+
+    GrafPortPtr       theDialogPtr;
+:::
+::::

@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 378
+folio: "8-28"
+---
+
+::::{routine} $091B CountFamilies
+Returns the total number of distinct font families currently available to the Font Manager that match a given specification (either *all families* or *all families that have a plain-styled font available*).
+
+If *baseOnlyBit* of the *famSpecs* parameter is 0, CountFamilies returns the number of distinct font families currently available to the Font Manager (in a one-to-one correspondence with distinct family numbers and distinct family names). The count can change over time if application-generated families are added.
+
+If *baseOnlyBit* is 1, the routine returns the number of base font families. This number should not change over the course of an application, since font families added with the AddFamily call are never base families.
+
+All other bits of the *famSpecs* parameter are ignored.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, famSpecs, "FamSpecBits"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, famCount, "Number of font families available"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word CountFamilies(famSpecs)
+
+Word     famSpecs;
+:::
+::::

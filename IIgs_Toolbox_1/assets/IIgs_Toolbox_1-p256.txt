@@ -1,0 +1,47 @@
+- "'
+
+
+
+       $2415               FindDltem
+                           Returns the ID of the item located at a specified point in a specified dialog. The point
+                           must be expressed in global coordinates.
+                           If there is no item at the location or if the specified point is outside of the specified
+                           dialog, FindDitem returns 0.
+
+
+                           Important
+                           The thePolnt parameter must be expressed In global coordinates.
+
+
+       Parameters
+
+       Stack before call
+            prevtous contents
+               wordspace                Word-Space for result
+
+       --     theDtalogPtr       --·    Long-POINTER to the dialog's GrafPort
+
+
+       --       thePotnt         --·    Long-POINT in global coordinates
+
+
+
+
+       Stack after call
+            prevtous contents
+                 itemHit                Word-ID of item at thePotnt,· 0 if no item or point not in dialog
+                                       f-SP
+
+       Errors              None
+
+       C                   extern pascal Word FindDitem (theDialogPtr,thePoint )
+
+                           GrafPortPtr         theDialogPtr;
+
+                           Point        thePoint ;
+
+
+
+
+       6-48        Dialog Manager routines
+

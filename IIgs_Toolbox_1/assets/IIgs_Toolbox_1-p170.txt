@@ -1,0 +1,32 @@
+$0Fl0              ShowControl
+                   Makes a specified control visible. The control is drawn in its window but may be
+                   completely or partially obscured by overlapping windows or other objects. If the
+                   control is marked as visible as specified by the ctllnvis bit (bit 1) in the ct/Flag,
+                   ShowControl has no effect.
+
+Parameters
+
+Stack before call
+    previous contents
+
+--theControlHandle --           Long-HANDLE to control to be shown
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void ShowControl(theControlHandle)
+
+                   CtlRecHndl        theControlHandle ;
+
+
+
+
+4-80       Control Manager routines
+

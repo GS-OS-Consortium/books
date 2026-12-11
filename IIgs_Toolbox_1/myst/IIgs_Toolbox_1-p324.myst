@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 324
+folio: "7-26"
+---
+
+::::{routine} $0106 EMBootInit
+Initializes the Event Manager; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

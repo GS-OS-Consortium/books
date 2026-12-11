@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 266
+folio: "6-58"
+---
+
+### Item template
+
+Like the {call}`NewDitem` routine, {call}`GetNewDitem` adds a new item to a specified dialog's item list. However, instead of getting its parameters from the stack, {call}`GetNewDitem` retrieves its parameters from a template whose definition is shown in Figure 6-11.
+
+Most of the item template fields are the same as those you would pass to {call}`NewDitem`, except as follows:
+
+* The *itemRect* field contains the actual RECT definition of the display rectangle, not a pointer to it.
+* The dialog that will contain the item is not specified in the template. This allows you to use dialog-independent items (such as OK and Cancel buttons) and repeat them during several dialogs.
+
+See the section "Item Templates" in this chapter for a description of the parameters.
+
+:::{record} Item template
+:label: fig-item-template
+- ["$0", word, itemID, "Item ID identifying item"]
+- ["2", four words, itemRect, "RECT defining item's enclosing rectangle"]
+- ["0A", word, itemType, "Type of item (button, check box, scroll bar, and so on)"]
+- ["0D", long, itemDescr, "Item descriptor"]
+- ["10", word, itemValue, "Item value"]
+- ["12", word, itemFlag, "Bit flag (0 for default)"]
+- ["14", long, itemColor, "POINTER to color table; NIL for default table"]
+:::

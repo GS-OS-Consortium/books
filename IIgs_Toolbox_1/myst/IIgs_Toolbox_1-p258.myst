@@ -1,0 +1,49 @@
+---
+title: GetControlDItem
+pdf_page: 258
+folio: "6-50"
+---
+
+::::{routine} $1E15 GetControlDItem
+Returns a handle to the control record for a specified item. You can then make calls to the Control Manager to change the behavior of this item.
+
+:::{note} Dialog Manager calls
+Dialog Manager calls are provided to change the attributes of items. Whenever possible, use those calls instead of Control Manager calls.
+:::
+
+:::{important}
+Be very careful when you use {call}`GetControlDItem`. By using the Control Manager, you bypass the Dialog Manager and can destroy data used by the Dialog Manager. However, it is safe to use {call}`GetControlDItem` on standard controls (such as buttons, check boxes, and radio buttons). It is less safe to use it with dialog scroll bars, and it is definitely unsafe to use it with text items. Do not use it to change the *ctlRefCon* field in the control record of any control.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "Unique number identifying the item"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theControlHandle, "HANDLE to the item's control record"]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+```c
+extern pascal CtlRecHndl GetControlDItem(theDialogPtr,itemID);
+
+GrafPortPtr          theDialogPtr;
+
+Word                 itemID;
+```
+:::
+::::

@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 221
+folio: "6-13"
+---
+
+The procedure must have a dialog pointer and an item ID as input, as follows:
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item to draw"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+The *theDialogPtr* parameter is a pointer to the dialog window; if the procedure draws in more than one dialog window, this parameter tells the procedure the window in which to draw.
+
+The *itemID* parameter is the item ID; if the procedure draws more than one item, this parameter tells it which one to draw.
+
+For a button item, check item, or radio item, *itemDescr* is a pointer to the title of the button, check box, or radio button, and *itemValue* is the initial value of the control (this is useful with check boxes and radio buttons).
+
+For a statText item, *itemDescr* is a pointer to a string containing the static text, and *itemValue* is not used. You can have several lines of text in the same item by inserting carriage returns (ASCII 13 = $0D) inside the string. An example of a typical string you could use for a statText item is as follows:
+
+```
+StaticStr          dc    il'EndStaticStr-StaticStr-1'
+
+                   dc    c'Do you want to save',h'0D'
+                   dc    c'before quitting?',h'0D'
+
+EndStaticStr       anop
+```
+
+If you're using APW, you can use the macro STR for a one-line static text item, as follows:
+
+```
+StaticStr          str   'File not found'
+```

@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 347
+folio: "7-49"
+---
+
+::::{routine} $0F06 WaitMouseUp
+Tests whether the specified mouse button is still down. If the button is not still down from the original press, {call}`WaitMouseUp` removes the preceding mouse-up event from the queue before returning FALSE.
+
+:::{note} On a one-button mouse, the button number is 0.
+:::
+
+You could use {call}`WaitMouseUp`, for example, if your application attaches some special significance to mouse double-clicks and to mouse-up events. {call}`WaitMouseUp` would allow the application to recognize a double-click without being confused by the intervening mouse-up event.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, buttonNum, "Number of button (0 or 1) to check"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, buttonDownFlag, "BOOLEAN; TRUE if button down and no mouse events are pending in event queue for the specifed button; FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+$0605 | emBadBttnNoErr | Button number specified is not 0 or 1
+:::
+
+:::{c}
+extern pascal Boolean WaitMouseUp (buttonNum)
+
+Word       buttonNum;
+:::
+::::

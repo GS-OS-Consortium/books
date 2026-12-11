@@ -1,0 +1,37 @@
+$1305              SetDAStrPtr
+                   Changes the names of the built-in CDAs. This routine can be used to localize the
+                   built-in desk accessories.
+
+Parameters
+
+Stack before call
+    previous contents
+     altDispHandle                 Long-HAN DLE to new alternate display desk accessory
+
+
+     stringTablePtr                Long-POINTER to table of strings
+
+                               f- SP
+
+
+Stack after call
+
+    previous contents
+- - -- - -- - f- SP
+                               I
+Errors             None
+
+C                   extern pascal void SetDAStrPtr(altDispH a ndle , stringTablePtr )
+
+                    Han d le        a lt DispHandle;
+
+                    Pointer          stringTablePtr ;
+
+
+                                                                                            (continued)
+
+
+
+
+                                                                      Desk Manager routines           5-23
+

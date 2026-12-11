@@ -1,0 +1,45 @@
+$1Fl5                GetlText
+                     Returns the text of a specified statText or editLine item in a specified dialog box.
+
+
+                     Important
+                     Sufficient space for the returned text must be allocated before you call
+                     GetlText.
+
+
+Parameters
+
+Stack before call
+     previous contents
+
+--     theDialogPtr         --·    Long-POINTER to the dialog's GrafPort
+
+          itemID                   Word-ID of item in dialog
+
+--       resultPtr          --·    Long-POINTER to space in which to place the text
+
+                                  ~SP
+
+
+Stack after call
+
+     prevtous contents
+--------~SP
+                              I
+Errors               $150A        baditemType               Inappropriate item type; only statText and editLine
+                                                            allowed
+                     $150C        itemNotFound              No such item
+
+C                    extern pascal void GetIText(theDialogPtr,itemID,resultPtr)
+
+                     GrafPortPtr            theDialogPtr;
+
+                     Word         itemID;
+
+                     Pointer         resultPtr;
+
+
+
+
+6-56       Dialog Manager routines
+

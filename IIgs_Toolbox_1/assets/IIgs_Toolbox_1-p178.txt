@@ -1,0 +1,30 @@
+Table 4-9 (continued)
+Control Manager data structures
+
+Name                     Offset   Type              Definition
+
+LimltBlk (limit block)
+boundRect                $00      Rect              Drag bounds
+slopRect                 $08      Rect              Cursor bounds
+axisParam                $10      Word              Movement constraints
+dragPatt                 $12      Pointer           Pattern for drag outline
+RadloColors (radio button color table)
+radReserved              $00      Word              Reserved for future use
+radNor                   $02      Word              Color of radio button when off
+radSel                   $04      Word              Color of radio button when on
+radTitie                 $06      Word              Color of radio button's title text
+Note: The actual assembly-language equates have a lowercase o (the letter) in front of all of the names given in
+this table .
+
+Table 4-10
+Control Manager error codes
+
+Code       Name                     Description
+
+$1001      wmNotStartedUp          Window Manager not initialized
+
+
+
+
+4-88        Chapter 4: Control Manager
+

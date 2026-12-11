@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 367
+folio: "8-17"
+---
+
+6. If there's still no match, the routine looks for a font with the same family number,
+   a smaller size than the requested size, and a partially matching style word. If the
+   routine finds more than one such font, the one with the largest size is used. If the
+   routine finds more than one such largest size, the one with the most styles enabled
+   is used.
+
+:::{note} Note: In steps 1-6, it is noted that, in case of a tie, the font with the most styles
+enabled is used. Of course, a tie may still occur, with two fonts that have the
+same number of, but different, styles enabled. In such a case, a font in memory
+is selected over one on disk. If this rule still doesn't determine the font to be
+used, the last font found is used.
+:::
+
+7. If there is no font with the requested family number, the system font is selected.
+
+If the winner of this font hunt has a different size than the requested size, and the last
+bit of *scaleWord* is 0, then InstallFont creates the desired font by scaling the best-fit
+font. The section "InstallFont" in this chapter discusses which fonts are purgeable
+after this point and which are unpurgeable.

@@ -1,0 +1,27 @@
+$1B05              GetNumNDAs
+                   Returns the total number of NDAs currently installed.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace              Word-Space for result
+                           f- SP
+
+
+Stack after call
+
+    previous contents
+     numberofNDAs            Word-INTEGER; total number of open NDAs
+                           f-SP
+
+Errors             None
+
+C                  extern pascal unsigned int GetNumNDAs ()
+
+
+
+
+                                                                     Desk Manager routines   5-17
+

@@ -1,0 +1,34 @@
+$2B15              GetNextDltem
+                   Returns the ID of the next item in a specified dialog after a specified item. If the item
+                   is the last item in the dialog, GetNextDitem returns 0.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                 Word-Space for result
+
+--     theDialogPtr       --·     Long-POINTER to the dialog's GrafPort
+
+          item!D                  Word-ID of item in dialog
+                                f-SP
+
+
+Stack after call
+     previous contents
+         nextltem                 Word-ID of next item in dialog, 0 if no more items
+                                f-SP
+
+Errors             None
+
+C                  e xtern pascal Word GetNe xtDite m( theDia l ogPtr , itemI D)
+
+                   GrafPortPtr              theDialogPtr ;
+
+                   Word          itemID ;
+
+
+
+
+                                                                      Dialog Manager routines           6-61
+

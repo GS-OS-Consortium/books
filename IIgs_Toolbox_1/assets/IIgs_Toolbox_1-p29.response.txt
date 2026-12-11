@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 29
+folio: "xxix"
+---
+
+## How to use this manual
+
+The first chapter of this manual introduces and defines the toolbox, gives the names of the various managers and tool sets, and provides a brief description of the kind of routines included under each manager and tool set. This chapter gives you an overview of what you can expect to find in the toolbox.
+
+Chapter 2 gives you general instructions on how to load and start up tool sets. The chapter also discusses how you set up your program to make a tool call from 65816 assembly language and from C.
+
+:::{important}
+If you're still completely lost after the first two chapters and don't know where to begin, you probably need more information than this reference manual can provide. You should read the *Programmer's Introduction to the {iigs}*Apple IIGS* before continuing with this manual.
+:::
+
+After the introductory chapters, the book presents the first tool set chapter. The tool sets are presented in alphabetical order by tool set or manager name; thus, the Apple Desktop Bus is described first, and the Window Manager is described in the last chapter of Volume 2.
+
+Each tool set chapter introduces the tool set and then previews the routines. The preview is a good place to look if you know the type of routine you want but don't know its name. In addition, the preview is a good way for you to quickly scan the specific capabilities of the tool set.
+
+After the preview, one or more sections discuss the general concepts of the tool set. One of the sections is usually entitled "Using the *XXXX* Tool Set." This section tells you about the general flow of the commands in the tool set and also provides a table indicating what other tool sets the tool set depends upon.
+
+Finally, each tool set chapter presents the specifications for all of the tool set's routines. The standard housekeeping routines are described at the beginning of the routines. The rest of the routines are presented in alphabetical order so that you can find them easily; exceptions to the alphabetical order are Chapter 14, "Miscellaneous Tool Set," and Chapter 21, "Sound Tool Set."
+
+Each individual routine begins with the routine name and number. Following a short description are stack and parameter diagrams (if applicable), which show how the stack should look for assembly-language programmers and define the length and function of each parameter. The length is defined as shown in Table P-2.

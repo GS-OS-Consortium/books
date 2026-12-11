@@ -1,0 +1,17 @@
+More about lsDialogEvent and events
+If the event is an activate or update event for a dialog window, a mouse-down event in
+the content region of an active dialog window, or any other type of event when a
+dialog window is active, IsDialogEvent returns TRUE; otherwise, it returns FALSE.
+When FALSE is returned, handle the event yourself like any other event that's not
+dialog related. When TRUE is returned, you '11 generally pass the event to
+DialogSelect for it to handle (as described in the section "DialogSelect" in this
+chapter), but in some special cases, you may want to bypass DialogSelect or to
+perform some preprocessing before calling it. If so, check for those events and
+respond accordingly.
+For cases other than these, pass the event to DialogSelect for that routine to handle.
+
+
+
+
+6-64       Dialog Manager routines
+

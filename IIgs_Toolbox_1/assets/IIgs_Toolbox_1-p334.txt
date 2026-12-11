@@ -1,0 +1,35 @@
+$1206                GetCaretTim e
+                     Returns the time (in ticks) between blinks of the caret (usually indicated by a vertical
+                     bar) marking the insertion point in text that can be edited.
+                     If your application controls the blinking of the caret, the application should call this
+                     routine. On eve ry pass through the program's main event loop, the application
+                     should check numTicks against the elapsed time since the last blink of the caret.
+                     The user can adjust the numTicks value by changing the Cursor Flash setting in the
+                     Control Panel.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+         numTicks                Long-Number of ticks between blinks of the caret
+
+                              ~SP
+
+Errors               None
+
+C                    e xte rn pascal Longword GetCaretTime ()
+
+
+
+
+7-36        Event Manager routines
+

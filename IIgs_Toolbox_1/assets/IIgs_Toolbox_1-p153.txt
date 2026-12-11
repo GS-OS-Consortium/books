@@ -1,0 +1,36 @@
+$0D10                  GetCtlTitle
+                       Returns the value in a specified control's ct/Data field. For controls with titles, the
+                       value is the pointer to the control's Pascal-type title string. For scroll bars, the
+                       ct/Data field contains the view and data sizes. For custom controls, the ct/Data field
+                       is defined by the control.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace                  Long-Space for result
+
+--theControlHandle                  Long-HANDLE to control
+
+                                f-SP
+
+
+Stack after call
+    previous contents
+
+         ctlTitlePtr                Long-POINTER to control's ct/Data field
+
+                                f-SP
+
+Errors                 None
+
+C                      extern pascal Pointer GetCtlTitle(theControlHandle)
+
+                       CtlRecHndl        theControlHandle;
+
+
+
+
+                                                                        Control Manager routines           4-63
+

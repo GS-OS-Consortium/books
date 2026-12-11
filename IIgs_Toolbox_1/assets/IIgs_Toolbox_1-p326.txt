@@ -1,0 +1,44 @@
+Stack after call
+
+    previous contents
+- - - - - - - - ~ SP
+                           I
+Errors             $0601       emDupStrt UpErr      EMS tartUp already called; duplicate call ignored
+                   $0606       emQSi z2LrgErr       Size of event queue exceeds 3639
+                   $0607       e mNoMemQu eueErr Insufficient memory available for queue; Event
+                                                    Manager not initialized
+
+C                  extern pascal void
+                   EMStartUp (dPageAddr,queueSize , xMinClamp , xMaxClamp,yMinClamp , yMaxCl a mp ,
+                   userID )
+
+                   Word        dPageAddr;
+
+                   Word        queueSize;
+
+                   Integer        xMinClamp;
+
+                   Integer        xMaxClamp;
+
+                   Integer        yMinClamp;
+
+                   Integer        yMaxClamp;
+
+                   Word        userID;
+
+                   Your application can also use the following alternate form of the call:
+                   extern pascal void EMStartUp (dPageAddr , queueSize,clamp , userID)
+
+                   Word        dPageAddr;
+
+                   Word        queue Size;
+
+                   ClampRec        clamp;
+
+                   Word        user ID;
+
+
+
+
+7-28       Event Manager house keeping routines
+

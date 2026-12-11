@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 372
+folio: "8-22"
+---
+
+::::{routine} $051B FMReset
+Resets the Font Manager; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$1B02 | fmResetErr | Can't reset the Font Manager
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $061B FMStatus
+Indicates whether the Font Manager is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Font Manager active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean FMStatus()
+:::
+::::

@@ -1,0 +1,43 @@
+$0A15                 NewModalDialog
+                      Creates a specified modal dialog and returns a pointer to the GrafPort of the new
+                      dialog.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        longspace        --·    Long- Space for result
+
+-- dBoundsRectPtr --·             Long-POINTER to the window bounds rectangle
+
+         dVtstbleFlag             Word- BOOLEAN; TRUE if dialog is visible, FALSE if not
+
+--        dRefCon          --·    Long- Reserved for application use
+
+                                 f-SP
+
+
+Stack after call
+     previous contents
+
+         theDtalogPtr             Long- POINTER to the dialog's GrafPort; NIL if error
+
+                                 f-SP
+
+Errors                Memory Manager errors             Returned unchanged
+
+C                     extern pasca l GrafPortPt r NewMo d alDialog (dBound sRectPt r,dVi s i bleF l ag ,
+                      dRefCon )
+
+                      Rect *dBoundsRectPtr ;
+
+                      Boolean       dVisible Flag ;
+
+                      Longword       dRefCon ;
+
+
+
+
+6-70         Dialog Manager routines
+

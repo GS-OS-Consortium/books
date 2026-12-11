@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 319
+folio: "7-21"
+---
+
+## Using alternative pointing devices
+
+:::{note} Note
+You need to read this section only if you are writing a device driver for an alternative pointing device. All applications that use the Event Manager work the same with alternative pointing devices as they do with the mouse.
+:::
+
+The Event Manager can use an **alternative pointing device**, such as a graphics tablet, light pen, or trackball, instead of the mouse. When an alternative pointing device is being used, its X-Y location and button status appear in the event records in place of the mouse information. Mouse-up and mouse-down events are posted when the alternative device's buttons change state.
+
+More than one pointing device can also be used. In this case, whichever device is currently moving or changing state is the device whose X-Y location appears in the event records. The device that is currently moving or changing state also determines the cursor position.
+
+For an alternative pointing device to be usable by the Event Manager, a device driver must be written for it and installed in the system.
+
+### Writing device drivers
+
+Your device driver is called with the processor in native 8-bit mode, and the driver must exit in native 8-bit mode. If the device driver is to be installed as a Heartbeat Task, it must be written according to the instructions in Chapter 14, "Miscellaneous Tool Set." See the Heartbeat Interrupt routines in that chapter. All other device drivers must be written according to interrupt routine guidelines as found in the {iigs}`Apple IIGS` Firmware Reference.
+
+All device drivers should begin with a 6-byte header, as follows:
+
+- BRA CodeStart (this generates 2 bytes of code)
+- 2 bytes of device information
+- 2 bytes initialized to $8989 (device driver signature)
+
+If the device driver is installed as a Heartbeat Task, the driver header should be immediately after the Heartbeat Task header.
+
+Initialize the low byte of device information as follows:
+
+| Bit 7 | Set if the device is an absolute device
+| Bit 6 | Set if the device is a relative device
+| Bit 5 | Unused; set to 0
+| Bit 4 | Unused; set to 0
+| Bit 3 | Set if the device communicates through the Apple Desktop Bus
+| Bit 2 | Set if the device communicates through the serial port
+| Bit 1 | Set if the device has its own card and generates interrupts
+| Bit 0 | Set if the device has its own card and does not generate interrupts

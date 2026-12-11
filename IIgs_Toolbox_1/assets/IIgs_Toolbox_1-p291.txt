@@ -1,0 +1,40 @@
+$2F15              SetDltemValue
+                   Sets the value of a specified item to a new desired value and redraws the item.
+                   For standard controls, item Value is the new value of the control. For the other types
+                   of items, item Value may have special meaning, as follows:
+                   • For a longStatText or longStatText2 item, the value is the length for the text.
+                   • For a userltem, iconltem, or statText item, the value is reserved for the
+                     application's use.
+
+Parameters
+
+Stack before call
+     previous contents
+         item Value                   Word-New value
+
+--     theDialogPtr        --·        Long-POINTER to the dialog's GrafPort
+
+          item!D                      Word-ID of item in dialog
+                                 ~SP
+
+
+Stack after call
+
+     previous contents
+--------~SP
+                                 I
+Errors             $150C             itemNotFound                No such item
+
+C                   extern pascal void SetDitemValue ( itemValue , theDialogPtr , itemID )
+
+                   Word              it e mValue ;
+
+                    GrafPortPtr                 theDialogPtr ;
+
+                    Word             itemID ;
+
+
+
+
+                                                                                Dialog Manager routines   6-83
+

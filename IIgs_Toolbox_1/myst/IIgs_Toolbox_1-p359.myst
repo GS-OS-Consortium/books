@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 359
+folio: "8-9"
+---
+
+### FontStatBits flag
+
+The values for the various bits in FontStatBits are shown in Figure 8-4. The effects of the FontStatBits are cumulative; for example, $0011 means that the font is purgeable, real, and currently in memory.
+
+:::{figure} figures/fontstatbits-values.png
+:label: fig-fontstatbits-values
+FontStatBits values
+:::

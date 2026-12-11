@@ -1,0 +1,50 @@
+Table 6-1 (continued)
+Dialog Manager routines and their functions
+
+Routine                      Description
+
+Alert routines
+Alert                        Invokes an alert defined by a specified alert template
+StopAlert                    Invokes an alert defined by a specified alert template and draws the stop icon
+                             in the upper-left corner of the alert box
+NoteAlert                    Invokes an alert defined by a specified alert template and draws the note icon
+                             in the upper-left corner of the alert box
+CautionAlert                 Invokes an alert defined by a specified alert template and draws the caution
+                             icon in the upper-left corner of the alert box
+Item manipulation routines
+ParamText                    Specifies text for 1-4 special strings in statText, longStatText, and
+                             longStatText2 items
+GetControlDitem              Returns a handle to the control for a specified item
+GetIText                     Returns the text of a specified statText or editLine item in a specified dialog
+                             box
+SetIText                     Provides the text for a specified statText or editline item in a specified dialog
+                             box and draws the item
+SelectIText                  Sets the selection range or insertion point for a specified editLine item in a
+                             specified dialog box
+GetD ItemType                Returns the type of a specified item (buttonitem, radioitem, statText, etc.)
+SetDitemType                 Changes a specified item to a new specified item type
+GetDitemBox                  Returns the display rectangle of a specified item
+SetDitemBox                  Changes the display rectangle of a specified item to a new display rectangle
+GetFirstDitem                Returns the ID of the first item in a specified dialog
+GetNextDitem                 Returns the ID of the next item in a specified dialog after a specified item
+GetDefButton                 Returns the ID of the default button item in a specified dialog
+SetDefButton                 Sets the ID of the default button to a specified ID
+GetDitemValue                Returns the current value of a specified item
+SetDitemValue                Sets the value of a specified item to a new desired value and redraws the item
+GetAlertStage                Returns the stage of the last occurrence of an alert as a number from O to 3
+ResetAlertStage              Resets the stage of the last occurrence of an alert so that the next occurrence of
+                             that same alert will be treated as its first stage
+DefaultFilter                Calls the standard default filter used by Moda!Dialog or Alert when no user
+                             filter procedure is specified
+HideDitem                     Erases a specified item from a specified dialog
+ShowDitem                     Makes visible a specified item from a specified dialog
+FindDitem                     Returns the ID of the item located at a specified point in a specified dialog
+UpdateDialog                  Redraws the part of a specified dialog that is in a specified update region
+DisableDitem                  Disables a specified item in a specified dialog
+EnableDitem                   Enables a specified item in a specified dialog
+Miscellaneous routines
+ErrorSound                   Establishes the sound procedure for alerts
+SetDAFont                    Specifies the font for the dialog or alert window's GrafFort
+
+                                                      A preview of the Dialog Manager routines              6-3
+

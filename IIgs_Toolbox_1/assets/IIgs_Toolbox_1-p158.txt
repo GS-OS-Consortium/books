@@ -1,0 +1,34 @@
+$0810              Kill Controls
+                   Disposes of all controls associated with a specified window by calling the
+                   DisposeControl routine for each control in the window's control list.
+                   •!• Note: The Window Manager routine CloseWindow calls KillControls to dispose of
+                       all controls associated with the specified window.
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- theWtndowPtr                Long-POINTER to window whose controls are to be disposed of
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - --
+                           If- SP
+
+
+Errors             None
+
+C                  e x tern pascal void KillControls(theWindo wPtr )
+
+                   Gr a fPortPtr     theWindowPtr ;
+
+
+
+
+4-68      Control Manager routines
+

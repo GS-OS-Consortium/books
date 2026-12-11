@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 363
+folio: "8-13"
+---
+
+### FamSpecBits flag
+
+The values for the various bits in the FamSpecBits flag are shown in Figure 8-8.
+
+:::{figure} figures/figure-8-8.png
+:label: fig-8-8
+FamSpecBits values
+:::
+
+## Interaction with the user
+
+The {call}`ChooseFont` routine draws the dialog box illustrated in Figure 8-9 in 320 mode
+(example fonts are shown, and the box for 640 mode is similar).
+
+:::{figure} figures/figure-8-9.png
+:label: fig-8-9
+ChooseFont dialog box
+:::

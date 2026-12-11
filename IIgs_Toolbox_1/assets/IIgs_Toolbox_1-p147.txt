@@ -1,0 +1,43 @@
+$1310              FindControl
+                   Tells in which of a specified window's controls, if any, the cursor was in when the user
+                   pressed the mouse button, as follows:
+                   • If the mouse button was pressed while the cursor was in a visible, active control,
+                     FindControl sets the JoundCtlPtr parameter to the control handle and returns a
+                     part code identifying the part of the control in which the cursor was located when
+                     the mouse button was pressed.
+                   • If the mouse button was pressed while the cursor was in an invisible or inactive
+                     control or not in any control, FindControl returns O as JoundPart, and JoundCtlPtr
+                     is undefined.
+                   •!• Note: FindControl also returns O as found.Part, and JoundCtlPtr is undefined if the
+                       window is invisible or doesn't contain the specified point. However, the Window
+                       Manager shouldn't return this window in the first place, so this situation shouldn't
+                       arise.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                 Word-Space for result
+
+--     JoundCtlPtr       -- ·     Long-POINTER to address where handle of found control will be stored
+
+          pointX                  Word-X coordinate to check, in global coordinates
+          pointY                  Word-Y coordinate to check, in global coordinates
+
+--    theWindowPtr       --·      Long-POINTER to window to check
+
+                                ~SP
+
+
+Stack after call
+     previous contents
+        foundPart                Word-Part code of found part of control
+                                ~SP
+
+Errors              None
+
+
+
+
+                                                                    Control Manager routines          4-57
+

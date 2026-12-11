@@ -1,0 +1,34 @@
+$0906              Do Windows
+                   Returns the address of the direct-page work area used by the Event Manager.
+
+
+                   Werning
+                   An application must never make this ca ll.
+
+                   DoWindows is called by the Window Manager when the Window Manager is
+                   initialized. The Window Manager uses the high end of the dPageAddr returned by
+                   DoWindows; the Event Manager uses the low end.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace             Word-Space for result
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+       dPageAddr             Word-Bank $0 starting address for Event Manager's one-page work area
+                           f-SP
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+7-32      Event Manager routines
+

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 338
+folio: "7-40"
+---
+
+### Event priority order
+
+{call}`GetNextEvent` returns the next available event of any type the mask designates, subject
+to the following priority order:
+
+1. Activate event (one window becomes inactive before another window becomes
+active)
+2. Switch event (reserved for future use)
+3. Mouse-down, mouse-up, key-down, auto-key, device driver, application-defined,
+or desk accessory event (in the order they were posted)
+4. Update event (in front-to-back order of windows)
+
+If no event of any of the designated types is available, {call}`GetNextEvent` returns a null
+event. This priority order is further discussed in the section "Event Priority" in this
+chapter.
+
+### GetNextEvent and the Desk Manager
+
+Before reporting an event to the application, {call}`GetNextEvent` calls the Desk Manager
+routine {call}`SystemEvent` to see whether the system wants to intercept and respond to the
+event. If so, or if the event being reported is a null event, {call}`GetNextEvent` returns a
+Boolean result of FALSE; a Boolean result of TRUE means that the application should
+handle the event itself. The Desk Manager intercepts the following events:
+
+* Desk accessory events
+* Activate and update events directed to a desk accessory
+* Mouse-up and keyboard events, if the currently active window belongs to a desk
+accessory
+
+In each case, the Desk Manager intercepts the event only if the desk accessory can
+handle that type of event. As a rule, all desk accessories should be set up to handle
+activate, update, and keyboard events and should not handle mouse-up events.

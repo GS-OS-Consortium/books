@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 369
+folio: "8-19"
+---
+
+::::{routine} $021B FMStartUp
+Starts up the Font Manager for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other Font Manager calls.
+:::
+
+When you make the call, the Font Manager searches the FONTS subdirectory and makes lists of the following:
+
+- All unique font families
+- All family names
+- All actual fonts in that subdirectory
+- The file names of the fonts
+
+:::{important}
+If the FONTS subdirectory does not exist, FMStartUp causes a ProDOS error, and the Font Manager is not initialized.
+:::
+
+The Font Manager AddFamily and AddFontVar routines may add fonts, families, and names to this list. If the family names of any of the fonts found in the FONTS subdirectory are more than 25 characters long, the names are truncated to 25 characters.
+
+:::{important}
+FMStartUp sets the system font to be the same as the built-in ROM font. Your application can change the system font by calling the Font Manager routine FMSetSysFont after the Font Manager has been started up. You should not use the QuickDraw II SetSysFont routine to change the system font while the Font Manager is in use, because the Font Manager's information doesn't reflect the changes made by SetSysFont.
+:::
+::::

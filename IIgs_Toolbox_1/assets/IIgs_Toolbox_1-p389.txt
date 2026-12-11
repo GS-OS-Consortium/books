@@ -1,0 +1,43 @@
+$191B                FMGetSysFID
+                     Returns the font ID of the system font.
+
+
+                     Important
+                     This is the system font as set by the FMStartUp or FMSetSysFont calls. If the
+                     QulckDraw II SetSysFont call has been used to set the system font, the Font
+                     Manager will not have that Information.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              (-SP
+
+
+Stack after call
+
+    previous contents
+
+           sys!D                 Long-Font ID of the system font
+
+                              (-SP
+
+
+Errors             None
+
+C                  e xtern pascal Longword FMGetS ys FID ()
+
+                   •:• Note: C Pascal-type functions do not deal properly with data structures returned
+                       on the stack. The Long result returned by this call can be passed to any calls
+                       requiring a font ID as a parameter. You cannot use the C dot operator to access the
+                       individual font ID fields within the value returned by this call.
+
+
+
+
+                                                                       Font Manager routines         8-39
+

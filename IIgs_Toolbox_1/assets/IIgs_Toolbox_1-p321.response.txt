@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 321
+folio: "7-23"
+---
+
+8. Push the following word on the stack:
+    Bit 15        Current state of button 0 (1 if down, 0 if up)
+    Bit 14        Previous state of button 0
+    Bit 13        Unused; set to 0
+    Bit 12        Current state of button 1
+    Bits 11–9     Unused; set bit to 0
+    Bit 8         Previous state of button 1
+    Bits 7–0      Unused; set to 0
+9. Call the Event Manager routine {call}`FakeMouse` (must be called in native 16-bit mode).
+10. Return to native 8-bit mode.
+11. Return with an RTL.
+
+### Installing device drivers
+
+The user installs the device driver by executing a startup program. If the startup program is a desk accessory, the user can install the driver while running an application. The startup program should initialize the device and install the device driver into the system as described in the following sections.
+
+#### Devices using their own cards
+
+If the device communicates using its own card, take the following steps to install the device driver:
+
+1. Load the driver code into memory.
+2. Determine which slot the device's card is in. Store the slot number in the appropriate byte of the device driver header (described in the section "Writing Device Drivers" in this chapter).
+3. Perform any initialization needed by the device, such as setting up scaling and offset values or setting the correct operation mode.
+4. Install the driver into either the heartbeat queue or the IRQ_Other interrupt vector, depending on whether the device generates interrupts.
+
+If the device does not generate interrupts, install the driver as a task in the heartbeat queue. Install the driver using the {call}`SetHeartBeat` routine in the Miscellaneous Tool Set. (See the section "SetHeartbeat" in Chapter 14, "Miscellaneous Tool Set.")
+
+If the device does generate the interrupts, install the driver in the IRQ_Other interrupt vector after saving the previous contents of the vector. The previous contents of the vector will be needed later when you remove the device driver. Obtain the contents of the vector by calling the {call}`GetVector` routine (in the Miscellaneous Tool Set) with a reference number of $17. You can then install the driver by calling the {call}`SetVector` routine (in the Miscellaneous Tool Set) with a reference number of $17. (See the sections "GetVector" and "SetVector" in Chapter 14, "Miscellaneous Tool Set.")

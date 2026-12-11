@@ -1,0 +1,44 @@
+$OF1B              SetPurgeStat
+                   Makes a specified font in memory unpurgeable or purgeable. If the routine finds the
+                   specified font, it makes it either unpurgeable (if purgeBit of purgeStat is 0) or
+                   purgeable (if purgeBit of purgeStat is 1). The other bits of purgeStat are not used.
+
+                   Important
+                   Don't make a font purgeable unless you Intend to reload the font If and when
+                   your application needs the font again . For example, If a font was purged and a
+                   GrafPort that contains that font's handle was made current, any QulckDraw II
+                   text-drawing calls would cause the system to fail.
+
+                   If the font isn't found, the call returns an error, and no purge status is changed.
+                   If famNum of Jont!D = $0000, it is translated into the family number of the system
+                   font. If Jont!D = $'00000000, it is translated into the font ID of the system font.
+Parameters
+
+Stack before call
+    previous contents
+
+         font!D                      Long-Font ID
+
+         purgeStat                   Word-FontStatBits (only purgeBit is used)
+                                f-SP
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                                I
+Errors               $1B05          fmFontNtFndErr       Font not found
+                     $1B06          fmFontMernErr        Font not in memory
+                     $1B07          fmSysFontE r r       System font cannot be purgeable
+                     $1B08          fmBadFamNurnErr      Illegal family number
+                     $1B09          fmBadSizeErr         Illegal font size
+C                    e x t er n pasca l void SetPurgeStat (fontID , purgeStat )
+
+                     Font I D         font ID ;
+
+                     Word           p urgeStat ;
+
+
+
+                                                                             Font Manager routines       8-49
+

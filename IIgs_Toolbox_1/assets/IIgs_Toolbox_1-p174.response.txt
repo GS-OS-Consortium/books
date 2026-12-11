@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 174
+folio: "4-84"
+---
+
+The action procedure in the control definition procedure is described in the section "Defining Your Own Controls" in this chapter. The input to the action procedure must be as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, partCode, "Selected part"]
+- [long, theControlHandle, "HANDLE to control"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+In this case, {call}`TrackControl` passes the control handle and the part code to the action procedure. (It passes 0 in the *partCode* parameter if the mouse has moved outside the original control part.) As an example of this type of action procedure, consider what should happen when the mouse button is pressed in a scroll arrow or paging region of a scroll bar. For these cases, your action procedure should examine the part code to determine exactly where the mouse button was pressed, scroll up or down a line or page as appropriate, and call the {call}`SetCtlValue` routine to change the control's setting and redraw the thumb.

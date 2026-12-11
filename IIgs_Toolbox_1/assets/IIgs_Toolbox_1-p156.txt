@@ -1,0 +1,33 @@
+$0E10              HideControl
+                   Makes a specified control invisible by filling the region the control occupies with the
+                   background pattern of the window's GrafPort. The routine also adds the control's
+                   enclosing rectangle to the window's update region, so that anything else previously
+                   obscured by the control reappears on the screen. If the control is already invisible,
+                   HideControl has no effect.
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+--theControlHandle --           Long-HANDLE to control to be hidden
+
+
+
+
+Stack after call
+
+  previous contents
+ --------f-SP
+                           I
+Errors             None
+
+C                  extern pascal void HideControl(theControlHandle)
+
+                   CtlRecHndl        theControlHandle;
+
+
+
+
+4-66      Control Manager routines
+

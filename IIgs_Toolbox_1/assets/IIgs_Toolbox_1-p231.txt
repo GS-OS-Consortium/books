@@ -1,0 +1,44 @@
+Using the Dialog Manager
+This section discusses how the Dialog Manager routines fit into the general flow of an
+application and gives you an idea of which routines you'll need to use under normal
+circumstances. Each routine is described in detail later in this chapter.
+The Dialog Manager depends upon the presence of the tool sets shown in Table 6-5
+and requires that at least the minimum version of the tool set be present.
+
+Table 6-5
+Dialog Manager-other tool sets required
+
+Tool set         Tool set                  Minimum version
+number           name                      needed
+
+$01        #01   Tool Locator              1.0
+$02        #02   Memory Manager            1.0
+$03        #03   Miscellaneous Tool Set    1.0
+$04        #04   QuickDraw II              1.0
+$05        #05   Desk Manager              1.0
+$06        #06   Event Manager             1.0
+$OE        #14   Window Manager            1.3
+$10        #16   Control Manager           1.3
+$14        #20   LineEdit Tool Set         1.0
+
+Your application must make the DialogStartUp call before it makes any other Dialog
+Manager calls. Conversely, when your application quits, it must make the
+DialogShutDown call.
+Where appropriate in your program, call NewModa!Dialog, NewModelessDialog, or
+GetNewModa!Dialog to create any dialogs you need. Then call NewDitem or
+GetNewDitem for each new item you want to add to the dialog. When you no longer
+need a dialog, you'll usually call CloseDialog.
+In most cases, you won't have to change the dialogs from the way they're defined at
+their creation. However, if you want to modify an item in a dialog, you can use one
+of the GetDitemXXX calls to get information about the item and SetDitemXXX to
+change it. In some cases it may be appropriate to call some other routine to change
+the item; for example, to move a control in a dialog, you would get its handle from
+GetContro!Ditem and then call the appropriate Control Manager routine. There are
+also two routines specifically for accessing or setting the content of a text item in a
+dialog box: GetIText and SetIText.                     ·
+
+
+
+
+                                                                  Using the Dialog Manager   6-23
+

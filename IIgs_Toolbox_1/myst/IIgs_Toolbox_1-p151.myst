@@ -1,0 +1,44 @@
+---
+title: GetCtlParams
+pdf_page: 151
+folio: "4-61"
+---
+
+::::{routine} $1C10 GetCtlParams
+Returns a specified control's additional parameter settings.
+Scroll bars use *param1* as the scroll bar's view and *param2* as the data size.
+Simple buttons, check boxes, radio buttons, and grow boxes do not use *param1* or *param2*.
+
+:::{note} Custom controls might or might not support this feature, depending upon the custom control.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, param1, "Value of additional control parameter"]
+- [word, param2, "Value of additional control parameter"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Longword GetCtlParams(theControlHandle)
+
+CtlRecHndl      theControlHandle;
+```
+:::
+::::

@@ -1,0 +1,39 @@
+                                   Chapter 7
+
+
+                                   Event Manager
+
+
+
+
+This chapter describes the Event Manager, the Apple JIGS tool set that allows
+applications to monitor the user's actions, such as those involving the mouse,
+keyboard, and keypad. These actions are reported to the application as events. For
+example, whenever the user presses or releases the mouse button, the Event Manager
+records the action as an event.
+A typical event-driven application decides what to do from moment to moment by
+asking the Event Manager for events and responding to them one by one in whatever
+way is appropriate.
+In general, events are collected from a variety of sources and reported to the
+application on demand, one at a time. The Event Manager doesn't necessarily
+report the events in the order they occurred because some have a higher priority
+than others.
+The Event Manager is also used by other tool sets and managers; for instance, the
+Window Manager uses events to coordinate the sequence and display of windows on
+the screen.
+
+
+
+
+A preview of the Event Manager routines
+To introduce you to the capabilities of the Event Manager, all Event Manager
+routines are grouped by function and briefly described in Table 7-1. These routines
+are described in detail later in this chapter, where they are separated into
+housekeeping routines (discussed in routine number order) and the rest of the Event
+Manager routines (discussed in alphabetical order).
+
+
+
+
+                                                                                      7-1
+

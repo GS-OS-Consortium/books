@@ -1,0 +1,42 @@
+---
+title: GetFirstDItem
+pdf_page: 263
+folio: "6-55"
+---
+
+::::{routine} $2A15 GetFirstDItem
+Returns the ID of the first item in a specified dialog. If there is no item in the dialog (for example, immediately following a {call}`NewModalDialog` or {call}`NewModelessDialog` call), {call}`GetFirstDItem` returns 0.
+
+:::{important}
+You must not have any item with an ID of 0.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, firstItem, "ID of first item in dialog, or 0 if none"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetFirstDItem (theDialogPtr);
+
+GrafPortPtr      theDialogPtr;
+:::
+::::

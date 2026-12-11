@@ -1,0 +1,46 @@
+Supporting new desk a c cessories
+New desk accessories are loaded automatically by the operating system at b oot time.
+An application that wants to make NDAs available to the user does not have to do a
+lot of work, particularly if the application is using the Window Manager routine
+TaskMaster. The application must, however, make sure that all the tool sets listed in
+Table 5-2 are loaded and starte d up.
+
+Table 5-2
+Tool sets required to sup po rt
+new desk accessorie s
+
+Tool set        Tool set                    Minimum version
+number          name                        needed
+
+$01    #01      Tool Locator                1.2
+$02    #02      Memory Manager              1.2
+$03    #03      Miscellaneous Tool Set      1.2
+$04    #04      QuickDraw II                1.2
+$06    #06      Event Manager               1.0
+$OE    # 14     Window Manager              1.3
+$OF    # 15     Menu Manager                1.3
+$ 10   #16      Control Manager             1.3
+$14    #20      LineEdit Tool Set           1.0
+$15    #21      Dialog Manager              1. 0
+$ 16   #22      Scrap Manager               1.0
+
+
+
+Supporting new desk accessories with TaskMaster
+If an application uses TaskMaster, it needs to make only three calls to support new
+desk accessories after it has loaded and started up the proper tool sets:
+• DeskStartUp: to start up the Desk Manager
+• FixAppleMenu: to add the list of NDAs to the Apple menu
+• DeskShutDow n: to shut down the Desk Manager before the other tool sets are
+  shut down
+After the FixAppleMenu call has been made, TaskMaster automatically handles
+opening NDAs in response to menu selections, calling SystemTask and SystemClick
+when appropriate. If the application sets up the menu items correctly, TaskMaster
+can even call SystemEdit when the user selects an item from the Edit menu or close a
+desk accessory in response to the user selecting Close from the File menu (if the
+appropriate task mask has been set up).
+
+
+
+                                                            Supporting new desk accessories   5-5
+

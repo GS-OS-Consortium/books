@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 234
+folio: "6-26"
+---
+
+An *ignoreFlag* value of FALSE tells the calling routine to handle the event, which either can be changed to simulate a different event, or sent through unchanged.
+
+You could use the *filterProc* procedure, for example, to treat a typed character in a special way (such as to ignore it or make it have the same effect as another character or as clicking a button); in this case, the function would test for a key event with that character. As another example, suppose the dialog box contains a *userItem* whose procedure draws a clock with the current time displayed. The *filterProc* procedure can call that procedure and return FALSE without altering the current event.

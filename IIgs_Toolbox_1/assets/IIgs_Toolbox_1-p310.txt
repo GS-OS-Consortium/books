@@ -1,0 +1,45 @@
+Using the Event Manager
+This section discusses how the Event Manager routines fit into the general flow of an
+application and gives you an idea of which routines you'll need to use under normal
+circumstances. Each routine is described in detail later in this chapter.
+The Event Manager depends upon the presence of the tool sets shown in Table 7-4
+and requires that at least the indicated version of the tool set be present.
+Table 7-4
+Event Manager-other tool sets required
+
+Tool set      Tool set                   Minimum version
+number        name                       needed
+
+$01    #01    Tool Locator               1.0
+$02    #02    Memory Manager             1.0
+$03    #03    Miscellaneous Tool Set     1.0
+$04    #04    QuickDraw II               1.0
+$05    #05    Desk Manager               1.0
+$09    #09    ADB Tool Set               1.0
+The first Event Manager call that your application must make is EMStartUp.
+Conversely, when you quit your application, you must make the EMShutDown call.
+Any application that uses both the Event Manager and the Window Manager must
+start the Event Manager before starting up the Window Manager. Because the Event
+Manager shares data with the Window Manager, both must use the same direct-page
+work area. When an application starts up the Window Manager, the Window
+Manager automatically calls the Event Manager routine DoWindows to obtain the
+address of the direct-page work area assigned to the Event Manager. If DoWindows is
+not called, the Event Manager assumes that the application does not use windows and
+makes no attempt to return window events.
+Event-driven applications have a main loop that repeatedly calls GetNextEvent to
+retrieve the next available event and then takes an appropriate action for each type of
+event. Some typical responses to commonly occurring events are described in the
+next section. Your application should respond only to those events that are directly
+related to its own operations. After calling GetNextEvent, it should test the Boolean
+result to find out whether it should respond to the event: IBUE means the event may
+be of interest to the application; FALSE means it will usually not be of interest. In
+some cases, you may want your application simply to look at a pending event while
+leaving it available for subsequent retrieval by GetNextEvent. You can use the
+EventAvail routine for this purpose. Also remember that, if you are using the
+Window Manager TaskMaster routine, TaskMaster will intercept and act upon certain
+types of events, such as mouse events occurring in a window's Close box, Zoom box,
+or scroll bars. For more details, see the section "Using TaskMaster" in Chapter 25,
+"Window Manager," in Volume 2.
+
+7-12         Chapter 7: Event Manager
+

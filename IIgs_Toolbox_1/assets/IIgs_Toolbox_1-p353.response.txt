@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 353
+folio: "8-3"
+---
+
+:::{table} Font Manager routines and their functions
+| Routine | Description
+| Font routines |
+| {call}`CountFonts` | Returns the number of fonts currently available to the Font Manager that fit a specified description
+| {call}`FindFontStats` | Returns the font ID and the characteristics of a particular font
+| {call}`LoadFont` | Loads a specified font into memory (if it is not already there) and makes it current and unpurgeable
+| {call}`LoadSysFont` | Makes the system font the current font
+| {call}`FMSetSysFont` | Makes a specified font the system font
+| {call}`FMGetSysFID` | Returns the font ID of the system font
+| {call}`FMGetCurFID` | Returns the font ID of the current font
+| {call}`AddFontVar` | Enables the application to add a variation of a preexisting font family to the Font Manager's collection of available fonts
+| Menu and dialog routines |
+| {call}`FixFontMenu` | Appends the names of available font families to a specified menu
+| {call}`ChooseFont` | Displays a dialog box enabling the user to select a new font, size, and style
+| {call}`ItemID2FamNum` | Translates a menu item ID into a font family number
+| {call}`FamNum2ItemID` | Translates a font family number into a menu item ID
+:::
+
+## Font records and font families
+
+Fonts for the {iigs}`Apple IIGS` font are grouped into font families. Each font family has a name and a number. Further, each font in a family has a characteristic style and size. This section discusses the family names, family numbers, font styles, and font sizes, and some other preliminary concepts.
+
+### Family names and numbers
+
+Each font belongs to a **font family**. The family has a name, such as Geneva, Helvetica, or Times. All fonts with the same name belong to the same font family. Different fonts in the same family are called variations of that family. For example, 10-point Helvetica, 12-point Helvetica in boldface, and 36-point Helvetica in boldface and underlined are all variations of the Helvetica font family.
+
+The font's **family name** is restricted to 25 letters. A string of length 0 is not permitted. Two family names are considered to be the same only if they are identical; thus, the following are all different family names:
+
+newYork         newyork       NewYork      NewYork
+
+The family name of the font built into ROM is Shaston.

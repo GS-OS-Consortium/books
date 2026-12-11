@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 143
+folio: "4-53"
+---
+
+Bit 4 can be set to 1 to pass the maximum and minimum amounts the cursor is allowed to move from its starting position (the delta values). This bit can be useful when you'd like to pin the cursor to a RECT other than the drag RECT. The values are signed and passed in the RECT data structure for the limit rectangle as follows:
+
+- Top of limit rectangle = minimum Y delta (0 or less)
+- Left of limit rectangle = minimum X delta (0 or less)
+- Bottom of limit rectangle = maximum Y delta (0 or greater)
+- Right of limit rectangle = maximum X delta (0 or greater)
+
+Bit 3 can be set to 1 to use a custom draw routine for drawing the drag shape. In this case, the `actionProcPtr` parameter points to the custom routine that will be called to draw the drag outline. The custom routine will not be called in the same way or at the same time intervals as an action routine, but will be called whenever the `DragRect` routine determines it should be. The custom routine picks up the change in the cursor's position from the starting position passed in the `startX` and `startY` parameters.
+
+Bit 2 defines the shape being dragged. If the bit is set to 1, the shape is a rectangle with a constant upper-left corner and a changing lower-right corner. The movement delta is added to the bottom and right sides of the drag rectangle to compute the drag rectangle. If bit 2 is 0, the shape is a rectangle with a constant width and height. The movement delta is added to all four sides of the drag rectangle to compute the drag rectangle.
+
+Bits 1–0 allow you to restrict the region's motion to only one axis. They have one of the values shown in Table 4-6.
+
+:::{table} Movement constraint values
+| Value | Name | Description
+| 0 | noConstraint | No constraint on movement
+| 1 | hAxisOnly | Movement constrained to horizontal axis only
+| 2 | vAxisOnly | Movement constrained to vertical axis only
+:::
+
+If an axis constraint is in effect, the outline will follow the mouse's movements along the specified axis only, ignoring motion along the other axis.

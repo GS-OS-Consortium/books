@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 267
+folio: "6-59"
+---
+
+::::{routine} $3215 GetNewModalDialog
+Creates a modal dialog and returns a pointer to the port of the new dialog. However, instead of getting its parameters from the stack, the routine gets them from a dialog template.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, dialogTemplatePtr, "POINTER to a dialog template (see Figure 6-12)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort; NIL if error"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors
+Returned unchanged
+:::
+
+:::{c}
+extern pascal GrafPortPtr GetNewModalDialog (dialogTemplatePtr)
+
+DlgTempPtr dialogTemplatePtr;
+:::
+::::
+
+(continued)

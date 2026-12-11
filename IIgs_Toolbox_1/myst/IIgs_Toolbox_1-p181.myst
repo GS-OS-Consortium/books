@@ -1,0 +1,39 @@
+---
+title: Using classic desk accessories
+pdf_page: 181
+folio: "5-3"
+---
+
+## Using classic desk accessories
+
+A user activates a classic desk accessory from the **CDA menu**. The **CDA menu** is displayed by pressing Apple-Control-Escape. Two CDAs are built into the system:
+
+- Control Panel
+- Alternate Display Mode
+
+Any others (up to 11) are loaded from disk. From the CDA menu, a user can select any of the CDAs currently in the system. The desk accessory selected is activated and retains control until it shuts down. When it shuts down, the Desk Manager redisplays the CDA menu. Only when the user selects Quit from the CDA menu does the original application resume operation.
+
+### When the CDA menu can be displayed
+
+The Desk Manager obtains control in two ways. If the Event Manager is active, the Desk manager is called in conjunction with {call}`GetNextEvent`. When the user presses Apple-Control-Escape, a desk accessory event is posted. Later, when the {call}`GetNextEvent` routine is called, the Desk Manager previews the event and, if the event is a desk accessory event (among others), retrieves the event for processing.
+
+If the Event Manager is not active, the Desk Manager gets control whenever the user presses Apple-Control-Escape. Before the manager displays the CDA menu, it checks the system **busy flag**. If something in the system is busy, the Desk Manager schedules a wake-up with the Scheduler. The next time the system flag is free, the Scheduler wakes up the Desk Manager, which then can display the CDA menu. This guarantees that CDAs have all system resources available to them when they are called.
+
+See Chapter 19, "Scheduler," in Volume 2 for more information.
+
+### Writing classic desk accessories
+
+Classic desk accessories are load files that have a file type of $B9 and must be placed on the system disk in the DESK.ACCS subdirectory of the SYSTEM directory.
+
+A CDA must start with a header section as follows:
+
+```
+StartOfDA         str'Name of DA'                  ; Name of the DA
+
+                  dc i4'StartOfDACode'             ; Pointer to start of code
+
+                  dc i4'ShutDownRoutine'           ; Pointer to shutdown routine
+```
+
+:::{note} The `str` in the preceding example is an APW-specific macro that generates a **Pascal-type string** (a string beginning with a length byte and followed by ASCII characters).
+:::

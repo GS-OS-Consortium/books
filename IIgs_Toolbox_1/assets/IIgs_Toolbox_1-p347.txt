@@ -1,0 +1,35 @@
+$0F06              WaitMouseUp
+                   Tests whether the specified mouse button is still down. If the button is not still down
+                   from the original press, WaitMouseUp removes the preceding mouse-up event from
+                   the queue before returning FALSE.
+                   •!• Note: On a one-button mouse, the button number is 0.
+                   You could use WaitMouseUp, for example, if your application attaches some special
+                   significance to mouse double-clicks and to mouse-up events. WaitMouseUp would
+                   allow the application to recognize a double-click without being confused by the
+                   intervening mouse-up event.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                Word-Space for result
+       buttonNum                Word-Number of button (0 or 1) to check
+                             ~SP
+
+
+Stack after call
+    previous contents
+     buttonDownFlag           Word-BOOLEAN; TRUE if button down and no mouse events are pending
+                             ~ SP            in event queue for the specifed button; FALSE if not
+
+Errors             $0605       emBadBttnNoErr            Button number specified is not O or 1
+
+C                  e xtern p as c a l Bool ea n Wai t Mou se Up (but to nNum )
+
+                   Word        b ut tonN um;
+
+
+
+
+                                                                             Event Manager routines    7-49
+

@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 300
+folio: "7-2"
+---
+
+:::{table} Event Manager routines and their functions
+| Routine | Description
+| Housekeeping routines |
+| {call}`EMBootInit` | Initializes the Event Manager; called only by the Tool Locator—must not be called by an application
+| {call}`EMStartUp` | Starts up the Event Manager for use by an application
+| {call}`EMShutDown` | Shuts down the Event Manager when an application quits
+| {call}`EMVersion` | Returns the version of the Event Manager
+| {call}`EMReset` | Returns an error if the Event Manager is active—must not be called by an application
+| {call}`EMStatus` | Indicates whether the Event Manager is active
+| Event accessing routines |
+| {call}`GetNextEvent` | Returns the next available event of a specified type or types; if the event is in the event queue, GetNextEvent removes the event from the queue
+| {call}`EventAvail` | Allows an application to look at the next available event of a specified type or types
+| {call}`GetOSEvent` | Returns the next available queue event of a specified type or types and removes it from the queue
+| {call}`OSEventAvail` | Allows an application to look at the next available queue event of a specified type or types, but leaves the event in the queue
+| Mouse status routines |
+| {call}`GetMouse` | Returns the current mouse location
+| {call}`Button` | Returns the current status of a specified button on the mouse
+| {call}`StillDown` | Tests whether the specified mouse button is still down
+| {call}`WaitMouseUp` | Tests whether the specified mouse button is still down and, if not, removes the preceding mouse-up event
+| Event queue routines |
+| {call}`PostEvent` | Posts an event into the event queue
+| {call}`FlushEvents` | Removes all queue events of the type or types specified by an event mask up to but not including the first event of any type specified by a stop mask
+| Miscellaneous routines |
+| {call}`TickCount` | Returns the current number of ticks (in sixtieths of a second) since the system was last started
+| {call}`GetDblTime` | Returns the maximum difference (in ticks) between mouse-up and mouse-down events allowed for the mouse clicks to be considered a double-click
+| {call}`GetCaretTime` | Returns the time (in ticks) between blinks of the caret (usually indicated by a vertical bar) marking the insertion point in text that can be edited
+| {call}`SetEventMask` | Specifies the system event mask
+| {call}`FakeMouse` | Allows use of an alternative pointing device, such as a graphics tablet, in place of or in conjunction with the mouse
+| {call}`DoWindows` | Returns the address of the direct page used by the Event Manager
+| {call}`SetSwitch` | Generates a switch event
+:::

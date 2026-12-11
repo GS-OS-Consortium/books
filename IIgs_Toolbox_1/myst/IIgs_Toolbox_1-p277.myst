@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 277
+folio: "6-69"
+---
+
+:::{errors}
+$150A badItemType Inappropriate item type
+
+$150B newItemFailed Item creation failed
+:::
+
+:::{c}
+extern pascal void NewDItem(theDialogPtr,itemID,itemRectPtr,itemType,
+itemDescr,itemValue,itemFlag,itemColorPtr)
+
+GrafPortPtr theDialogPtr;
+
+Word itemID;
+
+Rect *itemRectPtr;
+
+Word itemType;
+
+Pointer itemDescr;
+
+Word itemValue;
+
+Word itemFlag;
+
+CtlColorTablePtr itemColorPtr;
+:::

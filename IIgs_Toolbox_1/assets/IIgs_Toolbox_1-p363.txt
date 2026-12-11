@@ -1,0 +1,47 @@
+FamSpecBits flag
+The values for the various bits in the FamSpecBits flag are shown in Figure 8-8.
+
+
+                          I1s I14 I13 j 12 I11 I101 9 I8 I 7 I6 Is I4 I3 I 2 I 1 I O I
+                      Re~,ved, ,alto            OJ                        'J
+                                         baseOnlyBit
+                            Allow only base families = 1
+Allow families whether they are base families or not = O
+
+                                                                   ReseNed; set to 0
+
+Figure 8-8
+FamSpecBits values
+
+
+
+
+Interaction with the user
+The ChooseFont routine draws the dialog box illustrated in Figure 8-9 in 320 mode
+(example fonts are shown, and the box for 640 mode is similar).
+
+
+
+    Font:
+     Courier
+     Geneva
+      He 1vetica
+
+
+
+    r-'St'"'";".a. ale;. ;. :- -..... Size:             Other
+       [8J Plain                        : 'I} Size:
+       DBold                            16              ([]
+       D Italic
+       D Underline                                      (Cancel)
+       DOutline
+       D Shadow                       .__.......-0-"-' ( OK )
+
+Figure 8-9
+ChooseFont dialog box
+
+
+
+
+                                                                                         Interaction w ith the user   8- 13
+

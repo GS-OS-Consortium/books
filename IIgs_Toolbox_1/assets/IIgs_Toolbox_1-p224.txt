@@ -1,0 +1,47 @@
+For the scroll Thumb command, you should first call the GetDitemValue routine
+with scrollBarID. GetDitemValue returns the new thumb position. You can then
+make whatever changes you want and return either the value obtained from
+GetDitemValue or any other suitable value.
+Your scroll bar action procedure is called by NewDitem to create a scrollBaritem and
+by Moda!Dialog when the user clicks in a scrollBarltem. Moda!Dialog sets the new
+scroll bar value according to the result returned by your procedure.
+For an iconltem, itemDescr is a handle to an icon, and item Value is not used. The
+icon record contains the following fields :
+icon rect          equ                       b ou nd s Rect   (wi d th i s mu l tiple of 8)
+
+icon Image         equ ico nRect + 8         pi x e l imag e of icon
+
+Picture items were not yet implemented at the time of publication.
+For a userCt!Item, itemDescr is a pointer to a control definition procedure, as
+defined in Chapter 4, "Control Manager," and itemValue is the initial value of the
+control.
+For a userltem, ttemDescr is a pointer to an item definition procedure, and
+item Value is not used. The definition of an item definition procedure is as follows :
+
+
+Myltem
+
+Stack before call
+   previous contents
+
+        theDialogPtr           Long-POINTER to the dialog's GrafFort
+
+            itemID             Word-ID of item to draw
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                           I
+The procedure for a userltem draws the item; for example, if the item is a clock, it will
+draw the clock with the current time displayed. When this procedure is called, the
+current port will have been set by the Dialog Manager to the dialog window's
+GrafFort.
+
+
+
+
+6- 16        Chapter 6: Dialog Manager
+

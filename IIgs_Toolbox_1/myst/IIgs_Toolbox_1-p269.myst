@@ -1,0 +1,41 @@
+---
+title: GetNextDItem
+pdf_page: 269
+folio: "6-61"
+---
+
+::::{routine} $2B15 GetNextDItem
+Returns the ID of the next item in a specified dialog after a specified item. If the item is the last item in the dialog, GetNextDItem returns 0.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, nextItem, "ID of next item in dialog, 0 if no more items"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetNextDItem(theDialogPtr,itemID)
+
+GrafPortPtr        theDialogPtr;
+
+Word               itemID;
+:::
+::::

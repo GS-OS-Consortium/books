@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 150
+folio: "4-60"
+---
+
+::::{routine} $1F10 GetCtlDpage
+Returns the value of the Control Manager's direct page. This call is normally made only by the Dialog Manager.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, ctlDPage, "Bank $0 starting address of Control Manager's direct page"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetCtlDPage()
+:::
+::::

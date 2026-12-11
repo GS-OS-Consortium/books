@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 374
+folio: "8-24"
+---
+
+::::{routine} $141B AddFontVar
+Enables the application to add a variation of a preexisting font family to the Font Manager's collection of available fonts. The *fontHandle* parameter specifies the font to be added. The Font Manager gets the font's family number, style, and size out of the font record itself.
+
+:::{note} The font record is described in Chapter 16, "QuickDraw II," in Volume 2.
+The family number must be the same as that of an existing family; the font will also be assigned the same name. However, the size and style can be different, and at least one of them should be, because the new font should not have a font ID identical to that of an existing font.
+
+The *fontHandle* is left unlocked at the end of this routine. No check is made to see whether the new font ID is unique; that's up to your application. Also, the family number and size of the font are not checked for validity.
+
+AddFontVar enables you to use application-generated versions of fonts (if you don't like the results of the Font Manager's scaling algorithm), fonts styled by the application, and so on.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontHandle, "HANDLE to font"]
+- [word, newSpecs, "FontSpecBits (only *unRealBit* is used)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1B04 | fmFamNotFndErr | Family not found
+Memory Manager errors | Returned unchanged
+:::
+::::

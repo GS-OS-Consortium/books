@@ -1,0 +1,33 @@
+$1E05              FixAppleMenu
+                   Adds the names of the NDAs to a specified menu. This call is used to add the names
+                   of the currently installed NDAs to a menu (usually the Apple menu). The first NDA
+                   appended to the menu is given an ID of 1, the second NDA an ID of 2, and so on.
+
+Parameters
+
+Stack before call
+
+    previous contents
+        starting!D              Word-ID of menu that will display the NDAs
+                           ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - --
+                           I
+                           ~SP
+
+
+Errors             None
+
+C                  e xtern pascal void FixAppleMenu (startingID )
+
+                   Word        startingID ;
+
+
+
+
+                                                                    Desk Manager routines         5-15
+

@@ -1,0 +1,44 @@
+lnstallFont's actions
+To find the font you requested in the desired!D parameter, the Instal!Font routine
+does the following:
+1 . The routine searches all known fonts for the font that best fits the font identified by
+    desired!D. The algorithm for determining best fit is described in the section
+    "Best-Fit Font Algorithm" in this chapter. If the best-fit font isn't already in
+    memory, Instal!Font brings it in from disk.
+2. The last bit of scale Word controls scaling, as shown in Figure 8-10. If the best-fit
+   font is the right size, or if it is the wrong size but scaling is disabled, then it is made
+   the current font and made unpurgeable.
+
+
+i1sl14l13!12l1111019IaI7I61 sI 4I 3 I 2I 1Io I
+'      Rese,ved"etto OJ                           'J
+                                     dontScaleBit
+                                Scaling disabled = l
+                                Scaling enabled = O
+
+Figure 8-10
+Font scale word
+
+•!• Note: Scaling was implemented in Version 1.1 of the Font Manager. Only that
+    version or later versions can use dontScaleBit. Earlier Font Manager versions
+    always act as if dontScaleBit = l.
+3. If the best-fit font is the wrong size and scaling is enabled, then the Font Manager
+    creates a new font by scaling the best-fit font and makes this new font current and
+    unpurgeable. In this case, the best-fit font is either made purgeable (if it has just
+    been brought in from disk by this call), or its purge status is left alone (if it was
+    already in memory when this call was made).
+    The FontStatBits for the font created by scaling have memBit, notDiskBit, and
+    unrea!Bit set to 1 and inherit apFamBit and apVarBit from the best-fit font.
+4. Installfont next enlarges the QuickDraw II text buffer, if necessary, to handle the
+   font.
+5. The routine then sets the font ID field of the current Graf'Fort equal to desired!D.
+   Even if the precise font cannot be found at this time, future pictures and laser
+   printers will know what font was requested.
+6. Finally, Installfont sets the txFace and txSize fields of the current Graf'Fort to the
+    style and size specified in desired!D.
+
+
+
+
+8-44         Font Manager routines
+

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 169
+folio: "4-79"
+---
+
+::::{routine} $1910 SetCtlValue
+Sets a specified control's *ctlValue* field to a specified value and redraws the control to reflect the new setting. For check boxes and radio buttons, a value of 1 fills the control with the appropriate mark, and 0 clears it. For scroll bars, SetCtlValue redraws the thumb when appropriate.
+
+If the specified value is out of range, the value is pinned to the nearest endpoint of the range, as specified by the control.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, curValue, "Current value of control"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetCtlValue (curValue, theControlHandle)
+
+    Word        curValue;
+
+    CtlRechndl  theControlHandle;
+:::
+::::

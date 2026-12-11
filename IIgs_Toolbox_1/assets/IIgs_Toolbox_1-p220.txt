@@ -1,0 +1,42 @@
+Item descriptor and item value
+The item descriptor and item value provide additional information about a
+specific dialog item, as shown in Table 6-3.
+
+Table 6-3
+Dia log Item descriptors
+
+Item type             Item descriptor                                   Item value
+
+buttonitem            Pointer to the title string                       Initial value of the control
+check Item            Pointer to the title string                       Initial value of the control
+radio Item            Pointer to the title string                       Initial value of the control
+scrollBaritem         Pointer to dialog scroll bar action procedure     0 or default value if itemDescr = 0
+userCtlitem           Pointer to control definition procedure           Initial value of the control
+userCtlitem2          Pointer to parameter block                        Initial value of the control
+statText              Pointer to the static string                      For application use
+longStatText          Pointer to the beginning of the text              Length of the text (0 to 32767
+                                                                        characters)
+longStatText2         Pointer to the beginning of the text              Length of the text (O to 32767
+                                                                        characters)
+editLine              Pointer to the default string                     Maximum length of default text
+                                                                        (0 to 255 characters)
+iconitem              Handle to the icon                                For application use
+picitem               Handle to the picture                             For application use
+useritem              Pointer to item definition procedure              For application use
+
+•!• Note: Whenever "For application use" is specified under "Item value," the value
+    parameter is not accessed by the Dialog Manager and can be used by the
+    application for its own purpose (use the GetDitemValue and SetDitemValue
+    routines to change this field) . For example, the application might want to store the
+    indicator position of the useritem in Figure 6-5. Note that SetDitemValue redraws
+    the item to display its new value.
+The procedure for a userltem draws the item; for example, if the item is a clock, it
+draws the clock with the current time displayed. When this procedure is called, the
+current port will have been set by the Dialog Manager to the dialog window's
+GrafFort.
+
+
+
+
+6- 12       Chapter 6: Dialog Manager
+

@@ -1,0 +1,34 @@
+$2010              SetCtlAction
+                   Sets a specified control's ct/Action field to a pointer for a custom control action
+                   procedure. See the section "TrackControl" in this chapter for more information.
+
+Parameters
+
+Stack before call
+    previous contents
+       newActionPtr             Long-POINTER to custom control action procedure
+
+
+ -theControlHandle              Long-HANDLE to control
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ ---------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetCtlAction(newA ctionPtr , theControlH andle)
+
+                    LongProcPtr      newActionPtr;
+
+                   CtlRecHndl       theControlHandle;
+
+
+
+
+4-74       Control Manager routines
+

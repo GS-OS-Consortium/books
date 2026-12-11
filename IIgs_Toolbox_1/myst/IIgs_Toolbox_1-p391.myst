@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 391
+folio: "8-41"
+---
+
+::::{routine} $0B1B GetFamInfo
+Returns the name of the font family with a specified family number, placing the name wherever *namePtr* is pointing. It also returns *famStats*, with *apFamBit*, *notBaseBit*, and *notFoundBit* set to the correct values (see the section "FamStatBits Flag" in this chapter for definitions). The other bits of *famStats* are undefined.
+
+*GetFamInfo* also tells you whether the family exists or not: If there is no family with the given *famNum*, *famStats* is returned with the *notFoundBit* equal to 1 (and the others undefined). In this case, nothing is altered in the buffer pointed to by *namePtr*.
+
+If *namePtr* is 0, no name is returned; if you don't need the name, you can use this characteristic to get *famStats* without setting aside space for the name.
+
+If *famNum* = $0000, it is translated into the family number of the system font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, famNum, "Family number of font"]
+- [long, namePtr, "POINTER to space (26 bytes) for font family name"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, famStats, "FamStatBits"]
+- sp
+:::
+:::
+
+:::{errors}
+$1B08 | fmBadFamNumErr | Illegal family number
+:::
+
+:::{c}
+extern pascal Word GetFamInfo(famNum,namePtr)
+
+Word famNum;
+
+pointer namePtr;
+:::
+::::

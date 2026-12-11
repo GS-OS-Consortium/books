@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 364
+folio: "8-14"
+---
+
+After the dialog box is drawn, the user can select a new font family, style, and size. When a new family is selected, the list of sizes is updated to contain all available sizes for the selected family. The size list can hold a maximum of 12 sizes; however, any valid size can be entered in the Other Size text entry area. Keyboard input other than numbers, Return, Backspace, Left Arrow, Right Arrow, Control-F, Control-X, or Control-Y causes a beep. Clicking the mouse outside the dialog box also causes a beep.
+
+The user can confirm or cancel the new selection by clicking the OK or Cancel button. If the user confirms a valid selection, ChooseFont automatically installs the selected font by calling the InstallFont routine.
+
+:::{important}
+Besides the font family, font style, and font size supplied by the user, ChooseFont also supplies a *scaleWord* parameter of 0 to the InstallFont routine. See the section “InstallFont” in this chapter for more information.
+:::
+
+## Using the Font Manager
+
+This section discusses how the Font Manager routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+The Font Manager depends upon the presence of the tool sets shown in Table 8-2 and requires that at least the indicated version of the tool set be present.
+
+:::{table} Font Manager—other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+|---|---|---
+| $01 #01 | Tool Locator | 1.0
+| $02 #02 | Memory Manager | 1.0
+| $04 #04 | QuickDraw II | 1.1
+| $0B #11 | Integer Math Tool Set | 1.0
+:::
+
+In addition to these tool sets, the FixFontMenu and ChooseFont routines require additional tool sets, as detailed under those routines in this chapter. Also, if you are using the shadowed, outlined, or underlined styles, QuickDraw II Auxiliary (tool set number $12 or #18) must be loaded and started up.

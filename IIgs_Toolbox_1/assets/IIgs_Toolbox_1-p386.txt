@@ -1,0 +1,40 @@
+$151B              FixFontMenu
+                   Appends the names of available font families to a specified menu. The names are
+                   appended in alphabetical order, with the first family name assigned a menu item ID
+                   of starttngID, the next family name assigned a menu item ID of startingID + l, and so
+                   on. The Font Manager routine ItemID2FamNum can be used to translate a menu item
+                   ID into the family number assigned to it. Conversely, the Font Manager routine
+                   FamNum2ItemID can be used to translate a family number into a menu item ID.
+                   After the application calls FixFontMenu, it can call Menu Manager routines to set the
+                   menu width.
+                   If the baseOnlyBit of JamSpecs is 0, this routine appends the names of all distinct font
+                   families currently available to the Font Manager. The available families can change
+                   over time if your application adds new families.
+                   If the baseOnlyBit is 1, this routine appends only the names of base font families.
+                   This number shouldn't change over the course of an application. All other famSpecs
+                   bits are ignored.
+                   FixFontMenu also requires tool sets in addition to the ones required by the rest of the
+                   Font Manager calls. See Table 8-5 for that information.
+
+Parameters
+
+Stack before call
+   previous contents
+        menu!D                 Word-Menu ID of menu to which family names will be appended
+      starting!D               Word-Item ID to assign to first family name appended to menu
+         JamSpecs              Word-FamSpecBits
+                            f-SP
+
+
+Stack after call
+
+   previous contents
+- - - - - - - - - f- SP
+                           I
+Errors              Memory Manager errors            Returned unchanged
+
+
+
+
+8-36       Font Manager routines
+

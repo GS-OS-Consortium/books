@@ -1,0 +1,50 @@
+---
+pdf_page: 393
+folio: "8-43"
+---
+
+::::{routine} $0E1B InstallFont
+Performs the following actions:
+• Finds a specified font or the available font with the best fit if the specified font isn't available
+• Loads the font into memory, if necessary
+• If the best-fit font has been used and scaling has not been disabled, creates a new, scaled font to match the specified font's size
+• Makes the resulting font current and unpurgeable
+
+If *famNum* of *desiredID* = $0000, it is translated into the family number of the system font. If *desiredID* = $00000000, it is translated into the font ID of the system font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, desiredID, "Font ID of desired font"]
+- [word, scaleWord, "Last bit of 0 enables scaling, 1 disables scaling (see Figure 8-10)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1B08 | fmBadFamNumErr | Illegal family number
+$1B09 | fmBadSizeErr | Illegal size
+$1B0C | fmScaleSizeErr | Scaled size of font exeeds limits
+Memory Manager errors | Returned unchanged (system font installed)
+ProDOS errors | Returned unchanged (system font installed)
+:::
+
+:::{c}
+```c
+extern pascal void InstallFont (desiredID, scaleWord)
+
+FontID desiredID;
+
+Word scaleWord;
+```
+:::
+::::
+
+(continued)

@@ -1,0 +1,48 @@
+$3615              Def aultFilter
+                   Calls the standard default filter used by the ModalDialog or Alert routines when no
+                   user filter procedure is specified. Given a pointer to an event involving dialog items,
+                   DefaultFilter filters the Apple-X, Apple-C, and Apple-V keys to make them cut, copy,
+                   and paste. The routine also interprets the Return key as a click in the default button.
+                   DefaultFilter returns a TRUE result if the default button has been clicked and the item
+                   hit (pointed to by itemHitPtr) contains the button's ID number, or it returns TRUE if a
+                   cut/copy/paste operation has been performed on an enabled editLine item.
+
+Parameters
+
+Stack before call
+
+     previous contents
+         wordspace                   Word-Space for result
+
+--     theDtalogPtr          --·     Long-POINTER to the dialog's GrafPort
+
+
+--       theEventPtr         -       Long-POINTER to the event
+
+
+--       ttemHitPtr          -       Long-POINTER to Word in which to store item hit
+
+                                   f-SP
+
+
+Stack after call
+
+     previous contents
+         returnFlag                  Word-BOOLEAN; TRUE if return,
+                                   f- SP                FALSE if application should handle event
+
+Errors             None
+
+C                     extern pascal Boolean DefaultFilter(theDialogPtr,theEventPtr ,itemHitPtr )
+
+                      GrafPortPtr          theDialogPtr;
+
+                      EventRecordPtr            theEventPtr;
+
+                      Word       *itemHitPtr;
+
+
+
+
+                                                                        Dialog Manager routines      6-37
+

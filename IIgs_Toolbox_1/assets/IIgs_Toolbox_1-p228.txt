@@ -1,0 +1,54 @@
+An alert gets its parameters from an alert template. The structure of an alert template
+is shown in Figure 6-6.
+
+
+Offset       Field
+   so~-----,
+     1
+    2
+    3                      Four words-RECT data structure defining dialog box's enclosing rectangle
+           tBoundsRec
+    4
+    5
+    6
+    7 1-------l
+    8   atAfertfD Word-Number uniquely identifying a lert
+    9
+         I-------<
+   OA 1---0_1St_o_ge_1_-1 Byte-Stage byte for first stage of alert
+   OB        atS tage2    Byte-Stage byte for second stage of a lert
+   OC        atstage3     Byte-Stage byte for third stage of alert
+   OD        atstage4     Byte-Stage byte for fourth stage of a lert
+   OE
+   OF       item1Ptr       Long-POINTER to first item's template
+   10
+   11
+   12
+   13       item2Ptr       Long-POINTER to second item's template
+   14
+    15 1 - - - - - - - l
+
+
+
+
+            itemNPtr       Long-POINTER to last item's template
+
+
+
+
+           terminator      Long-N IL POINTER terminating item list
+
+
+
+ Figure 6-6
+ Alert temp late
+
+ Every alert has four alert stages, which correspond to consecutive occurrences of
+ the alert. The first three stages correspond to the first three occurrences, and the
+ fourth stage includes the fourth and subsequent occurrences. (The Dialog Manager
+ compares the current alert's ID to the last alert's ID to determine whether these
+ indicate that it is the same alert.)
+
+
+ 6-20         Chapter 6: Dialog Manager
+

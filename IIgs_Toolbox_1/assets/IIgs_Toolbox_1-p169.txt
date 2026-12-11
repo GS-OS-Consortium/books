@@ -1,0 +1,37 @@
+$1910              SetCtlValue
+                   Sets a specified control's ct/Value field to a specified value and redraws the control to
+                   reflect the new setting. For check boxes and radio buttons, a value of 1 fills the control
+                   with the appropriate mark, and O clears it. For scroll bars, SetCtlValue redraws the
+                   thumb when appropriate.
+                   If the specified value is out of range, the value is pinned to the nearest endpoint of the
+                   range, as specified by the control.
+
+Parameters
+
+Stack before call
+    previous contents
+        curValue                  Word-Current value of control
+
+-- theControlHandle               Long-HANDLE to control
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - ~SP
+                           I
+Errors             None
+
+C                   extern pasc a l void SetCtlValue (curValue , theCo ntrolHandle )
+
+                    Word       curValue ;
+
+                    CtlRecHnd l        theControlHandle ;
+
+
+
+
+                                                                      Control Manager routines           4-79
+

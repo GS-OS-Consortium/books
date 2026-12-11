@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 268
+folio: "6-60"
+---
+
+### Dialog template definition
+
+The beginning of a dialog template contains the same values you would pass to {call}`NewModalDialog`, except that *boundsRect* is the actual rectangle, not a pointer.
+
+The *item1*, *item2*, ... *itemN* fields are pointers to item templates for each of the items to include in the dialog. The last pointer must be 0 to signal the end of the list. See the section "Item Templates" in this chapter for description of the item template.
+
+:::{record} Dialog template
+:label: fig-dialog-template
+- ["$0", four words, dtBoundsRect, "RECT data structure defining dialog box's enclosing rectangle"]
+- ["8", word, dtVisible, "BOOLEAN; TRUE if dialog is to be visible"]
+- ["$A", long, dtRefCon, "Reserved for application use"]
+- ["$E", long, item1Ptr, "POINTER to first item's template"]
+- ["12", long, item2Ptr, "POINTER to second item's template"]
+- ["$18", long, itemNPtr, "POINTER to last item's template"]
+- ["$1C", long, terminator, "NIL POINTER terminating item list"]
+:::

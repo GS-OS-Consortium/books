@@ -1,0 +1,48 @@
+---
+title: SetCtlParams
+pdf_page: 166
+folio: "4-76"
+---
+
+::::{routine} $1B10 SetCtlParams
+Sets new parameters to the control's definition procedure, which will set the values and redraw the control if necessary.
+
+Scroll bars use *param1* as the scroll bar's view and *param2* the data size. If -1 is passed for either *param1* or *param2*, that parameter will not be changed.
+
+Simple buttons, check boxes, radio buttons, and size boxes do not use *param1* or *param2*, and no action is performed.
+
+:::{note} Custom controls
+Custom controls might or might not not support this feature, depending upon the control.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, param2, "Additional control parameter; defined by control"]
+- [word, param1, "Additional control parameter; defined by control"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetCtlParams (param2,param1,theControlHandle)
+
+Word        param2;
+
+Word        param1;
+
+CtlRecHndl  theControlHandle;
+:::
+::::

@@ -1,0 +1,36 @@
+$1506              Flush Events
+                   Removes all queue events of the type or types specified by an event mask up to but not
+                   including the first event of any type specified by a stop mask. If the event queue
+                   doesn't contain any events of the types specified by eventMask, FlushEvents does
+                   nothing.
+                   To remove all events specified by eventMask, specify a stopMask of 0.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         wordspace              Word-Space for result
+         eventMask              Word-Types of events to be removed from queue
+         stopMask               Word-Event types to stop removal process
+                             <-SP
+
+
+Stack after call
+
+    prevtous contents
+        resultCode            Word--0 = all events removed from queue, or
+                             ~ SP   event code= type of event that stopped process
+
+Errors             None
+
+C                   extern pa s cal Word FlushEve nt s( eventMask , stopMas k )
+
+                    Word      e v e ntMas k ;
+
+                    Word      stopMask ;
+
+
+
+
+                                                                      Event Manager routines        7-35
+

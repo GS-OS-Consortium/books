@@ -1,0 +1,41 @@
+$0206            EMStartUp
+                 Starts up the Event Manager, sets size of event queue, and sets minimum and
+                 maximum mouse clamp values.
+
+
+                 Important
+                 Your application must make this call before it makes any other Event Manager
+                 calls.
+
+                 The mouse clamp values establish the minimum and maximum X and Y
+                 coordinates for the mouse position. Since these values are usually used to prevent the
+                 user from moving the mouse position off the screen, the clamp values input to
+                 EmStartUp are generally 0,320,0,200 for 320 mode, and 0,640,0,200 for 640 mode.
+                 'Before the Event Manager passes the clamp values to the mouse, it decrements
+                 xMaxClamp and yMaxClamp by 1.
+                 The clamp values are also used to set the absolute clamps in order to support
+                 alternative pointing devices. If your application will change the relative or absolute
+                 clamps after initializing the Event Manager, the application should call either the
+                 ClampMouse or SetAbsClamp routine with the new clamp values. See Chapter 14,
+                 "Miscellaneous Tool Set," for more information about those routines.
+                 If you change the clamp values, your application should not reinitialize the Event
+                 Manager.
+
+Parameters
+
+Stack before call
+   previous contents
+      dPageAddr              Word-Bank $0 starting address for one page of direct-page space
+       queueSize             Word-Maximum number of event records in queue (0 = default of 20)
+      xMinClamp              Word-Minimum X clamp value for the mouse
+      xMaxClamp              Word-Maximum X clamp value for the mouse plus 1
+      yMinClamp              Word-Minimum Y clamp value for the mouse
+     yMaxClamp               Word-Maximum Y clamp value for the mouse plus 1
+        userID               Word-ID number Event Manager will use to get memory
+                          f-SP
+
+
+
+
+                                                   Event Manager housekeeping routi nes             7-27
+

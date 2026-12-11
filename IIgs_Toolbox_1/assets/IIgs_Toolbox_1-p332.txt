@@ -1,0 +1,33 @@
+$1906              Fake Mouse
+                   Allows an alternative pointing device, such as a graphics tablet, to be used in place of
+                   or in conjunction with the mouse. This call must be made only by a device driver.
+                   See the section "Using Alternative Pointing Devices" in this chapter for more
+                   information.
+
+Parameters
+
+Stack before call
+    previous contents
+      changedFlag              Word-Indicating that device's position and/or button state has changed
+             I
+    modlatch padding           Byte-Keyboard modifiers latch I Byte-Set to 0
+        xPosition              Word-Device's clamped absolute X position
+        yPositton              Word-Device's clamped absolute Y position
+       buttonStatus           Word-Device's button status
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  Call cannot be made from C.
+
+
+
+
+7-34       Event Manager routines
+

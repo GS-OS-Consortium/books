@@ -1,0 +1,17 @@
+$131B         LoadSysFont
+              Makes the system font current without forcing the application to know its font ID. The
+              routine then enlarges the QuickDraw II text buffer (if necessary) to handle the system
+              font. Finally, the routine sets ,the Jont!D, txFace, and txStze fields of the current
+              GrafPort to the font ID, style, and size of the system font.
+
+Parameters    The stack is not affected by this call. There are no input or output parameters.
+
+Errors        None
+
+C             extern pascal void LoadSysFont ()
+
+
+
+
+8-48     Font Manager routines
+

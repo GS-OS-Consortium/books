@@ -1,0 +1,35 @@
+---
+pdf_page: 153
+folio: "4-63"
+---
+
+::::{routine} $0D10 GetCtlTitle
+Returns the value in a specified control's *ctlData* field. For controls with titles, the value is the pointer to the control's Pascal-type title string. For scroll bars, the *ctlData* field contains the view and data sizes. For custom controls, the *ctlData* field is defined by the control.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theControlHandle, "HANDLE to control"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlTitlePtr, "POINTER to control's *ctlData* field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetCtlTitle(theControlHandle)
+
+    CtlRechndl        theControlHandle;
+:::
+::::

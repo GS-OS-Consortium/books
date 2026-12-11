@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 294
+folio: "6-86"
+---
+
+::::{routine} $1815 StopAlert
+Invokes an alert defined by a specified alert template and draws the stop icon in the upper-left corner of the box. The stop icon is shown in Figure 6-14.
+
+:::{figure} figures/stop-icon.png
+:label: fig-stop-icon
+Stop Icon
+:::
+
+The alert template is defined in Figure 6-8 under the {call}`Alert` routine.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, alertTemplatePtr, "POINTER to an alert template"]
+- [long, filterProcPtr, "POINTER to filter procedure; NIL for standard filter"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemHit, "ID of item hit"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word StopAlert (alertTemplatePtr, filterProcPtr)
+
+    AlertTempPtr        alertTemplatePtr;
+    WordProcPtr         filterProcPtr;
+```
+:::
+::::

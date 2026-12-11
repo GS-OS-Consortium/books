@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 399
+folio: "8-49"
+---
+
+::::{routine} $0F1B SetPurgeStat
+Makes a specified font in memory unpurgeable or purgeable. If the routine finds the specified font, it makes it either unpurgeable (if *purgeBit* of *purgeStat* is 0) or purgeable (if *purgeBit* of *purgeStat* is 1). The other bits of *purgeStat* are not used.
+
+:::{important}
+Don't make a font purgeable unless you intend to reload the font if and when your application needs the font again. For example, if a font was purged and a GrafPort that contains that font's handle was made current, any QuickDraw II text-drawing calls would cause the system to fail.
+:::
+
+If the font isn't found, the call returns an error, and no purge status is changed.
+
+If *famNum* of *fontID* = $0000, it is translated into the family number of the system font. If *fontID* = $00000000, it is translated into the font ID of the system font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontID, "Font ID"]
+- [word, purgeStat, "FontStatBits (only *purgeBit* is used)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1B05 | fmFontNtFndErr | Font not found
+$1B06 | fmFontMemErr | Font not in memory
+$1B07 | fmSysFontErr | System font cannot be purgeable
+$1B08 | fmBadFamNumErr | Illegal family number
+$1B09 | fmBadSizeErr | Illegal font size
+:::
+
+:::{c}
+extern pascal void SetPurgeStat (FontID fontID, Word purgeStat);
+:::
+::::

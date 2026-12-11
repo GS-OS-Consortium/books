@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 246
+folio: "6-38"
+---
+
+::::{routine} $1115 DialogSelect
+Handles an event as part of a specified modeless dialog. You'll normally call {call}`DialogSelect` when the {call}`IsDialogEvent` routine returns {const}`TRUE`, passing the event in the event record pointed to by *theEventPtr*.
+
+If the event involves an enabled dialog item, {call}`DialogSelect` returns a result of {const}`TRUE` with the dialog pointer stored at the location pointed to by *resultPtr* and the item ID stored at the location pointed to by *itemHitPtr*. Otherwise, the routine returns {const}`FALSE` with *resultPtr* and *itemHitPtr* undefined. Normally when {call}`DialogSelect` returns {const}`TRUE`, you'll do whatever is appropriate as a response to the event, and when it returns {const}`FALSE` you'll do nothing.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theEventPtr, "POINTER to the event record"]
+- [long, resultPtr, "POINTER to Long in which to store POINTER to dialog's GrafPort"]
+- [long, itemHitPtr, "POINTER to Word in which to store ID of item hit"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, enabledFlag, "BOOLEAN; TRUE if event involved an enabled item, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean DialogSelect (theEventPtr, resultPtr, itemHitPtr)
+
+EventRecordPtr theEventPtr;
+
+GrafPortPtr *resultPtr;
+
+Word *itemHitPtr;
+:::
+::::

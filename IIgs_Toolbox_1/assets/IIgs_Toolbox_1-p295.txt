@@ -1,0 +1,42 @@
+$2515              UpdateDialog
+                   Redraws the part of a specified dialog that is in a specified update region.
+                   If the specified update region is part of a region that will be updated in an upcoming
+                   update event, you should call the Window Manager routine ValidRgn to prevent the
+                   Dialog Manager from redrawing the region twice. For more information, see the
+                   sections "GetUpdateRgn" and "How a Window Is Drawn" in Chapter 25, "Window
+                   Manager, " in Volume 2.
+
+Parameters
+
+Stack before call
+
+    previous contents
+
+        theDialogPtr            Long- POINTER to the dialog's GrafPort
+
+
+--updateRgnHandle               Long- HANDLE to update region
+
+                            ~SP
+
+
+Stack after call
+
+
+-
+    previous contents
+    -    - - - - - - ~SP
+                           I
+Errors             None
+
+C                  extern pascal void UpdateDialog (theDialogPtr,updateRgnHandle )
+
+                   GrafPortPtr        theDialog Ptr ;
+
+                    RgnHandle       updateRgnHandle ;
+
+
+
+
+                                                                      Dialog Manager routines          6-8 7
+

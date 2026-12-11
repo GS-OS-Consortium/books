@@ -1,0 +1,39 @@
+---
+title: NewDItem
+pdf_page: 276
+folio: "6-68"
+---
+
+::::{routine} $0D15 NewDItem
+Adds a new item to a specified dialog's item list.
+
+The possible item types are `buttonItem`, `checkItem`, `radioItem`, `scrollBarItem`, `userCtlItem`, `userCtlItem2`, `statText`, `longStatText`, `longStatText2`, `editLine`, `iconItem`, `picItem`, and `userItem`. For more information about how the item type affects the *itemDescr* and *itemValue* parameters, see the section "Item Descriptor and Item Value" in this chapter.
+
+:::{important}
+You must not have any item with an ID of 0.
+:::
+
+If the bottom-right coordinate of the rectangle pointed to by *itemRectPtr* is specified as (0,0), the Dialog Manager provides a default size for simple buttons, radio buttons, and check boxes.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to dialog this item belongs to"]
+- [word, itemID, "Item identifier for all item-related calls"]
+- [long, itemRectPtr, "POINTER to rectangle enclosing item in dialog's local coordinates"]
+- [word, itemType, "Item type"]
+- [long, itemDescr, "Depends upon item type"]
+- [word, itemValue, "Depends upon item type"]
+- [word, itemFlag, "Includes visible/invisible flag (0 for default flag)"]
+- [long, itemColorPtr, "POINTER to item's default color table; NIL for default"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+::::

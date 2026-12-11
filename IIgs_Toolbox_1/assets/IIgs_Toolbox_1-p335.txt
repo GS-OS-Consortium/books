@@ -1,0 +1,29 @@
+$1106                GetDblTime
+                     Returns the maximum difference (in ticks) between mouse-up and mouse-down events
+                     allowed for the mouse clicks to be considered a double-click. The user can adjust the
+                     maxTicks value by changing the Double-Click setting in the Control Panel.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace              Long-Space for result
+
+                             f-- SP
+
+
+Stack after call
+    previous contents
+         maxTicks                Long-Maximum number of ticks between mouse clicks
+
+                              f-- SP
+
+Errors               None
+
+C                    extern pascal Longword GetDblTime ()
+
+
+
+
+                                                                     Event Manager routines          7-37
+

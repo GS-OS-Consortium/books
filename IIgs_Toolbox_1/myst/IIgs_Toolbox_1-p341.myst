@@ -1,0 +1,34 @@
+---
+title: PostEvent
+pdf_page: 341
+folio: "7-43"
+---
+
+::::{routine} $1406 PostEvent
+Posts an event into the event queue. PostEvent sets the fields of the event record as follows:
+
+* Sets the *what* field to the specified event type
+* Sets the *message* field to the specified message
+* Sets the *when*, *where*, and *modifiers* fields to the current time, mouse location, and state of the modifier keys and mouse buttons
+
+PostEvent should generally be used only to post application-defined events or driver events into the queue. Be careful if your application posts any other types of events into the queue. For example, an application that attempts to post an activate or update event (which aren't normally posted to the queue) will interfere with the normal operation of the Event Manager.
+
+:::{important}
+If you use PostEvent to post a keyboard or mouse event, you must supply the state of the modifier keys and mouse buttons in the high-order word of *eventMsg*. This information will be used to set the *modifiers* field of the event record.
+
+If you are posting a keyboard event, you must also supply the ASCII character code in the low-order byte of *eventMsg*. If you are posting a mouse event, you must also supply the button number in the low-order word of *eventMsg*.
+:::
+
+If your application uses PostEvent to repost an event that has been removed from the queue using GetNextEvent or GetOSEvent, the event time, mouse location, state of the modifier keys, and state of the mouse buttons will all be changed from the originally posted event. The meaning of the event may change in the process.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, eventCode, "Type of event to be placed in the queue"]
+- [long, eventMsg, "Event message"]
+- sp
+:::
+:::
+::::

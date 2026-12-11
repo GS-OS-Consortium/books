@@ -1,0 +1,46 @@
+---
+pdf_page: 379
+folio: "8-29"
+---
+
+::::{routine} $101B CountFonts
+This call returns the number of fonts currently available to the Font Manager that fit a specified description. The *destredID* parameter supplies a font family number, style, and size. The *fontSpecs* parameter determines the following:
+
+■ Which of those parameters must be satisfied (and which can be ignored)
+■ Whether the fonts to be counted must be in memory
+■ Whether the fonts to be counted must be real
+
+See the section "FontSpecBits Flag" in this chapter for more information. All effects are cumulative (that is, a font is counted only if it satisfies all applicable specifications).
+
+:::{note} CountFounts
+{call}`CountFounts` does not count fonts that have been purged if the fonts were scaled by the Font Manager or were application-generated fonts.
+:::
+
+If *famNum* = $0000, it is translated into the *famNum* of the system font.
+If *destredID* = $00000000, it is translated into the font ID of the system font.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, destredID, "Font ID"]
+- [word, fontSpecs, "FontSpecBits"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, numOffonts, "Number of fonts that fit *destredID* and *fontSpecs*"]
+- sp
+:::
+:::
+
+:::{errors}
+$1B08 | fmBadFamNumErr | Illegal family number; *famNum* of *destredID* = $FFFF and *anyFamBit* of *fontSpecs* = 0
+$1B09 | fmBadSizeErr | Illegal font size; size of *destredID* = $00 and *anySizeBit* of *fontSpecs* = 0
+:::
+::::

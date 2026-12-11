@@ -1,0 +1,35 @@
+$1505              OpenNDA
+                   Opens a specified NDA. The tdNum passed is the same ID returned by the Menu
+                   Manager and set up by the FixAppleMenu call.
+                   •!• Note: If your application is using the Window Manager routine TaskMaster, the
+                       application doesn't need to make the OpenNDA call.
+                   An application should make this call when the user selects an NDA from the Apple
+                   menu .
+
+Parameters
+
+Stack before call
+
+    prevtous contents
+       wordspace              Word-Space for result
+          idNum               Word-ID number returned from Menu Manager
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+         refNum               Word-Reference number to use when application closes NDA
+                            f-SP
+
+Errors             $0510     daNotFound            Specified DA not available
+
+C                  extern pascal Word OpenNDA(idNum)
+
+                   Word      idNum ;
+
+
+
+
+5-20      Desk Manager routines
+

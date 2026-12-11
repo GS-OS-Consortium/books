@@ -1,0 +1,49 @@
+FontSpecBits flag
+The FontSpecBits flag is used by certain Font Manager calls to restrict the range of
+fonts available to that call. The effects of the FontSpecBits are cumulative; for
+example, $0011 means "allow only fonts in memory with the specified family
+number and style, real or unreal, any size."
+The values for the various bits in the FontSpecBits flag are shown in Figure 8-6.
+
+
+                          i1s 11411311211111019 1a17 161 s14 3 2       1   1   1 ,   1   o
+                                                                                         1
+
+
+                          \
+                         Reserved; set to O   J                  JJ
+                                                       anySizeBit
+                              Ignore point size supplied by call = 1
+        Allow only fonts that have point size requested by call = O
+
+                                                         anyStyleBlt
+Allow any font whose style partially matches style supplied by call = 1
+          Allow only fonts that have exact style requested by call = 0
+
+                                                            anyFamBit
+                                 Ignore family number supplied in call = 1
+          Allow only fonts that have family number requested by call = 0
+
+                                                                rea/On lyBit
+                Allow only real fonts (fonts not scaled by Font Manager) = 1
+                                         Allow scaled and unscaled fonts = 0
+
+                                                                memOnlyBit
+                       Alow only ROM font and fonts currently in memory = 1
+         Allow ROM font, fonts in memory, and fonts In FONTS folder on disk= 0
+
+Figure 8-6
+FontSpecBits values
+
+The calls that use the FontSpecBits bit flag generally also need a Jont!D parameter,
+which consists of a family number, style, and point size.
+•:• Note: Even if anyStyleBit is set to 1, only styles that partially match the
+    requested style will be supplied. If you want the style parameter to be completely
+    ignored, set anyStyleBit to 1 and the style byte in the Jont!D parameter of the
+    call to $FF, which is partially matched by all font styles.
+
+
+
+
+                                                             FontStatBlts and FontSpecBlts bit flags   8-11
+

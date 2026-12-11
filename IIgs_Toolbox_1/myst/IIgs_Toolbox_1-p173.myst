@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 173
+folio: "4-83"
+---
+
+You can also use the following alternate form of the call:
+
+extern pascal Word TrackControl (start ,actionProcPtr ,theControlHandle)
+
+Point        start ;
+
+LongProcPtr            actionProcPtr;
+
+CtlRecHndl         theControlHandle ;
+
+### About {call}`TrackControl` and indicators
+
+If the part code indicates that the user pressed the mouse button while the cursor was in an indicator, {call}`TrackControl` drags a dotted outline of the indicator to follow the mouse. When the mouse button is released, {call}`TrackControl` calls the control definition procedure to reposition the indicator. The control definition function for scroll bars responds by redrawing the thumb, calculating the control's current setting based on the new relative position of the thumb, and storing the current setting in the control record. The application must then scroll to the corresponding relative position in the document.
+
+### Additional actions and the action procedure
+
+{call}`TrackControl` may take additional actions beyond highlighting the control or dragging the indicator, depending on the value passed in the *actionProcPtr* parameter, as described below. For a custom control, what you pass will depend on how the control is defined. What to pass for the standard control types is as follows:
+
+* The *actionProcPtr* parameter may be a pointer to an action procedure that defines some action to be performed repeatedly for as long as the user holds down the mouse button.
+* If *actionProcPtr* is NIL, {call}`TrackControl` performs no additional actions. This is appropriate for simple buttons, check boxes, radio buttons, and the thumb of a scroll bar.
+* If *actionProcPtr* is a negative number, {call}`TrackControl` checks the *ctlAction* field of the control record. No additional actions are performed if *ctlAction* is 0. If *ctlAction* is negative, the control's definition procedure is called with an *autoTrack* message. If *ctlAction* is neither 0 nor negative, it is considered a valid pointer to an action routine and is called.
+
+(continued)

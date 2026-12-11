@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 163
+folio: "4-73"
+---
+
+The *value* field gives the control's initial settings.
+
+The *param1* and *param2* fields contain additional values that are defined by the control's definition procedure. For standard scroll bars, *param1* is the size of the view and *param2* is the total data size. The standard scroll bar definition procedure will store the value of *param1* in the *ctlData* field and *param2* in *ctlData + 2* field. Any values can be passed when creating simple buttons, check boxes, radio buttons, or size boxes.
+
+The *defProcPtr* points to the control's definition procedure. The definition procedures for custom control types are discussed in the section "Defining Your Own Controls" in this chapter. The values for the standard control types are as shown in Table 4-7.
+
+:::{table} Standard control type values
+| Value | Name | Description
+| --- | --- | ---
+| $00000000 | simpleProc | Simple button
+| $02000000 | checkProc | Check box
+| $04000000 | radioProc | Radio button
+| $06000000 | scrollProc | Scroll bar
+| $08000000 | growProc | Size box
+:::
+
+The *refCon* field is reserved for application use.
+
+The *colorTablePtr* points to the color table used to draw the control. NIL can be passed to use a default color table; other values access a color table defined by the control's definition procedure.

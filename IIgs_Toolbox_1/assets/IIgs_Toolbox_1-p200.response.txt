@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 200
+folio: "5-22"
+---
+
+::::{routine} $0B05 SaveAll
+Saves all the variables that the Desk Manager preserves when the CDA menu is activated. The routine also sets the display to text mode in either 640 or 320 mode, depending upon the settings in the Control Panel.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0905 SaveScrn
+Saves the 80-column text screens in banks $00, $01, $E0, and $E1. This new image of the screen is used for subsequent calls to the RestScrn routine. The entire screen and all of the screen holes are preserved.
+
+:::{important}
+An application must never make this call. The screen is saved in only one place, so a subsequent desk accessory call could destroy the screen.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

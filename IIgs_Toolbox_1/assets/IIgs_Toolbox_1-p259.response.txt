@@ -1,0 +1,38 @@
+---
+title: GetDefButton
+pdf_page: 259
+folio: "6-51"
+---
+
+::::{routine} $3715 GetDefButton
+Returns the ID of the default button item in a specified dialog. If the dialog does not contain any default button, {call}`GetDefButton` returns 0.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, defButtonID, "ID of dialog default button, or 0"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetDefButton(theDialogPtr)
+
+    GrafPortPtr        theDialogPtr;
+:::
+::::

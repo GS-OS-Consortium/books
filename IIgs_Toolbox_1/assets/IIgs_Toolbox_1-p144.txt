@@ -1,0 +1,40 @@
+$1010              DrawControls
+                   Draws all controls currently visible in a specified window. The controls are drawn in
+                   reverse order of creation; thus, in case of overlap, the controls created first appear
+                   frontmost in the window.
+
+
+                   Important
+                   Window Manager routines such as SelectWlndow, ShowWlndow, and
+                   BrlngToFront do not call DrawControls to display the window's controls. They
+                   Just add the areas of the window that had not been visible to the window's
+                   update region, thus generating an update event. When your application
+                   receives an update event for a window that contains controls, the application
+                   should always call DrawControls explicitly between the BeglnUpdate and
+                   EndUpdate calls.
+
+
+Parameters
+
+Stack before call
+    prevtous contents
+-- theWtndowPtr                Long-POINTER to window whose controls are to be drawn
+
+                            ~SP
+
+Stack after call
+
+ prevtous contents '
+--------~SP
+
+Errors             None
+
+C                  extern pascal void DrawControls(theWindowPtr)
+
+                   GrafPortPtr       theWindowPtr;
+
+
+
+
+4-54      Control Manager routines
+

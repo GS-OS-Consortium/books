@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 251
+folio: "6-43"
+---
+
+::::{routine} $1515 DlgDelete
+Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit routine {call}`LEDelete` to the current editLine item. You can call DlgDelete to handle the Clear editing command when a modeless dialog window is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog’s GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void DlgDelete(theDialogPtr)
+
+     GrafPortPtr       theDialogPtr;
+```
+:::
+::::

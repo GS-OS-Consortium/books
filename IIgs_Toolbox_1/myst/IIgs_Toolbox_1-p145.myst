@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 145
+folio: "4-55"
+---
+
+::::{routine} $2510 DrawOneCtl
+Draws a specified control. If you want to draw all of the controls in the control list, see the section "DrawControls" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theControlHandle, "HANDLE to control to be drawn"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void DrawOneCtl(theControlHandle)
+
+CtlRecHndl        theControlHandle;
+```
+:::
+::::

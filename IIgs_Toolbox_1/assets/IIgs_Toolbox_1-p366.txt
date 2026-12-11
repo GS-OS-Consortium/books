@@ -1,0 +1,45 @@
+You shouldn't use the QuickDraw II SetFont call to make a font current when using the
+Font Manager; the call doesn't communicate everything needed for Font Manager
+information calls (for example, it doesn't associate a name with the font). However,
+SetFont, along with the QuickDraw II calls GetFont, SetFontID, and GetFontID, is
+handy for saving and restoring a Gra£Port's font status, even if the fonts in question
+were originally installed using Font Manager calls.
+Certain fonts being used for exotic purposes-like the specially designed control
+icon font used by the Control Manager-will probably continue to be invoked with
+SetFont, bypassing the Font Manager altogether. You can use this technique, but the
+Font Manager won't be able to help you. See Chapter 16, "QuickDraw II," in
+Volume 2 for more information.
+
+
+
+
+Best-fit font algorithm
+When the InstallFont routine installs a font, the routine uses the best-flt font
+algorithm to look for a font matching the specified font ID. The font ID record
+(called the desired!D in InstallFont's parameter list) has three fields: destredFam,
+destredStyle, and desiredStze. The following is the best-fit algorithm used by
+InstallFont at the time of publication (this algorithm may be improved in the future):
+1 . InstallFont first looks for a font with the same family and size and a style word that
+    partially matches destredStyle. If there is more than one such font, the one with
+    the most styles enabled is used. The intent is that the font chosen has as many
+    styles in common with desiredStyle as possible, without having any style enabled
+    that the requested font doesn't have.
+2. If the routine does not find a font as described in step 1, the routine narrows its
+   search to only real (that is, not scaled) fonts .
+3 . InstallFont looks for a font with the same family number, twice the size, and a
+    partially matching style word. If there is more than one such font, the one with the
+    most styles enabled is used.
+4. If the routine does not find any fonts as described in step 3, the routine looks for a
+   font with the same family number, half the size, and a partially matching style
+   word. In the case of a tie, the font with the most styles enabled is used.
+5. If InstallFont still hasn't found any suitable font, the routine looks for a font with
+   the same family number, a larger size than the requested size, and a partially
+   matching style word. If the routine finds more than one such font, the one with the
+   smallest size is used. If the routine finds more than one such smallest size, the font
+   with the most styles enabled is used.
+
+
+
+
+8- 16       Chapter 8: Font Manager
+

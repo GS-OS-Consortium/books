@@ -1,0 +1,43 @@
+$0518              FMReset
+                   Resets the Font Manager; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             $1B02      fmResetErr             Can't reset the Font Manager
+
+C                  Call must not be made by an application.
+
+
+
+
+$0618              FMStatus
+                   Indicates whether the Font Manager is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+        activeFlag             Word-BOOLEAN; TRUE if Font Manager active, FALSE if inactive
+                             ~SP
+
+Errors             None
+
+C                  extern pascal Boolean FMStatus()
+
+
+
+
+8-22       Font Manager housekeeping routines
+

@@ -1,0 +1,41 @@
+---
+title: FindFontStats
+pdf_page: 384
+folio: "8-34"
+---
+
+::::{routine} $111B FindFontStats
+Places the font ID and the *FontStatBits* of a particular font into a specified *FontStatRec*. The routine can be used to step through the list of available fonts matching the given specifications.
+
+The *desiredID* parameter supplies a font family number, style, and size; *fontSpecs* determines the following:
+
+- Which of those parameters must be satisfied (and which can be ignored)
+- Whether the fonts to be counted must be in memory
+- Whether the fonts to be counted must be real
+
+:::{note} Note
+The font ID returned in the *FontStatRec* may be different than the *desiredID* if the *fontSpecs* parameter allows the routine to ignore one or more of the fields of *desiredID*.
+:::
+
+For *positionNum* = *n*, {call}`FindFontStats` returns the font ID and the *FontStatBits* of the *n*th font that satisfies *desiredID* and *fontSpecs*. If *positionNum* is greater than the number of fonts that satisfy *desiredID* and *fontSpecs*, the call sets *notFoundBit* in the *FontStatRec* to 1, with the other bits of the *FontStatBits* in the *FontStatRec* and the entire font ID remaining undefined.
+
+If *famNum* of *desiredID* = $0000, it is translated into the family number of the system font. If *desiredID* = $00000000, it is translated into the font ID of the system font.
+
+Parameters
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, desiredID, "Font ID"]
+- [word, fontSpecs, "FontSpecBits"]
+- [word, positionNum, "Position number of font"]
+- [long, resultPtr, "POINTER to FontStatRec"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+::::

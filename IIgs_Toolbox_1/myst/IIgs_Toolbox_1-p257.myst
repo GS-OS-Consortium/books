@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 257
+folio: "6-49"
+---
+
+::::{routine} $3415 GetAlertStage
+Returns the stage of the last occurrence of an alert as a number from 0 to 3.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, alertStage, "Current stage of the alert"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetAlertStage ()
+:::
+::::

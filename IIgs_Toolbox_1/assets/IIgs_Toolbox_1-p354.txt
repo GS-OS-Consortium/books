@@ -1,0 +1,46 @@
+A font family also has an identifying number, called the family number. This is a
+number identifying a font family, independent of point size or style modifications
+(so London 9, London Bold 14, and London Bold Underline 24 would all have the
+same family number). A family number of $0000 can be used to specify the system
+font for most Font Manager calls; $FFFF is an invalid family number.
+At )he time of publication, the font family numbers are as shown in Table 8-2.
+
+Table 8-2
+Font fam ily numbers
+
+Number         Font family         Number              Font family
+
+$0002    #2    newYork             $000B    #ll        cairo
+$0003    #3    geneva              $000C    #12        losAngeles
+$0004    #4    monaco              $0014    #20        times
+$0005    #5    Venice              $0015    #21        helvetica
+$0006    #6    london              $0016    #22        courier
+$0007    #7    athens              $0017    #23        symbol
+$0008    #8    sanFran             $0018    #24        taliesin
+$0009    #9    toronto             $FFFE    #65524     Shaston
+
+There is a one-to-one correspondence between family numbers and family names.
+That is, any two fonts with the same family number should have the same family
+name .
+
+
+
+Font size
+The size of a font is measured in points. A point is a measure borrowed from the
+typesetting world. In that world, a point is equal to about 1/ 72 of an inch.
+•!• Note: Because measurements can't be exact on a bit-mapped output device, the
+    actual font size may be different than what it would be in normal typography.
+    Also be aware that two fonts with the same font size but from different font
+    families may not appear to be the same size. Font size is more useful for
+    distinguishing different sizes of the same font family.
+The Font Manager defines the font size as a byte. Font size is specified as an
+unsigned number in the range 1- 255 (0 is not allowed).
+•!• Note: In the Apple IIGS font record and in QuickDraw II, font size is allocated an
+    entire word, with only the low-order byte being meaningful. See Chapter 16,
+    "QuickDraw II," in Volume 2 for more information about font records.
+
+
+
+
+8-4         Chapter 8: Font Manager
+

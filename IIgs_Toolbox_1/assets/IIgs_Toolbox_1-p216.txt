@@ -1,0 +1,31 @@
+Item templates
+To create a dialog or an alert box, the Dialog Manager needs to know what items the
+dialog or alert box contains. Your application passes this information as a list of
+pointers to item templates.
+An item template contains the following information:
+• An ID number uniquely identifying the item. All subsequent Dialog Manager calls
+  referring to that item will be made using the ID number.
+• The type of item. This includes not only whether the item is a standard control,
+  editable text, or some other type, but also whether the Dialog Manager should
+  return to the application when the item is clicked.
+• An item descriptor such as a title for a control, a procedure pointer for a user-
+  defined item, or text for an editable or noneditable text item.
+• A display rectangle, which determines the location of the item within the dialog or
+   alert box.
+• The initial value of a standard control, the word length of a longStatText item, the
+  maximum string length of an editLine item, or any value you want for a useritem.
+• A flag determining whether the item should originally be visible or invisible and
+  including item-specific information; for example, the family number of a radio
+  button, or whether a scroll bar is horizontal or vertical.
+• A pointer to a color table used to draw items (custom color tables are used only for
+  standard controls or controls you define yourself). Take care that your use of
+  color conforms to the Apple Human Interface Guidelines.
+There are several Dialog Manager procedures that, given a pointer to a dialog port
+and an item ID, set or return that item's text, type, display rectangle, appearance,
+and value.
+
+
+
+
+6-8         Cha   .)r 6: Dialog Manager
+

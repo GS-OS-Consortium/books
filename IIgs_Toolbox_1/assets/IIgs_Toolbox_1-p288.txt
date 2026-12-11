@@ -1,0 +1,37 @@
+$3815              SetDefButton
+                   Sets the ID of the default button to a specified ID.
+
+
+                   Important
+                   The defButton/D must be the ID of a button Item.
+
+
+Parameters
+
+Stack before call
+    previous contents
+       dejButtonID              Word- ID of new default button
+
+       theDtalogPtr             Long-POINTER to the dialog's GrafPort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetDefButton(defButtonID , theDi a logPtr )
+
+                   Word        defButtonID ;
+
+                   GrafPortPtr        theDialogPtr ;
+
+
+
+
+6-80       Dialog Manager routines
+

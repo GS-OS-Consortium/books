@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 171
+folio: "4-81"
+---
+
+::::{routine} $1410 TestControl
+If a specified control is visible and active, TestControl tests which part of the control contains a specified point (using the local coordinates of the control's window); the routine returns the corresponding part code, or it returns 0 if the point is outside the control.
+
+If the specified control is invisible or inactive, TestControl returns 0. TestControl is called by the FindControl and TrackControl routines; normally an application won't need to use TestControl.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, pointX, "X coordinate to check, in local coordinates"]
+- [word, pointY, "Y coordinate to check, in local coordinates"]
+- [long, theControlHandle, "HANDLE of control to be tested"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, partCode, "Part code of the POINT; 0 if not in visible, active control"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word TestControl (pointX , pointY , theControlHandle )
+
+Integer        pointX;
+
+Integer        pointY;
+
+CtlRecHndl        theControlHandle ;
+
+You can also use the following alternate form of the call:
+extern pascal Word TestControl(testPoint,theControlHandle )
+
+Point        testPoint ;
+CtlRecHndl        theControlHandle;
+:::
+::::

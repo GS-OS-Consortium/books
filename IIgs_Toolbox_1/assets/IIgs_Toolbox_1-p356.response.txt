@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 356
+folio: "8-6"
+---
+
+You must decide on a case-by-case basis whether to create a prestyled font or to let the text-drawing routines handle the styling. Usually, leaving styling to the text-drawing routines is best. However, if you are using large fonts and screen quality is very important, it may be worthwhile to create fonts that are properly boldfaced, shadowed, and so on.
+
+If a particular font has been prestyled for a particular style and that style has also been set in the GrafPort's *txFace* field, then the styling is not applied during text drawing. For example, fonts that have been prestyled as italic are not further italicized by QuickDraw II, regardless of the current value of *txFace*. If several styles are requested, any styles not already built into the font are applied. Also, QuickDraw II has no method for removing the styles from the current font if the font happens to have a built-in style that is not enabled by *txFace*.
+
+For this reason, the best-fit font algorithm never chooses a font that has a style enabled that was not requested, even if it's an excellent match in other ways. This relationship between styles is called a *partial match*. That is, style A is considered to partially match style B if all of the styles enabled in style A are also enabled in style B. (For example, the style bold underline partially matches the style bold italics underline. The style plain partially matches all styles.) This concept is used in such calls as InstallFont and FindFontStats.
+
+### Font ID record
+
+A **font ID record** specifies a font by family, style, and size. It is assumed that no two fonts match in all three of these characteristics; if two fonts do match in all three, the Font Manager won't be able to distinguish between them and may not be able to handle them correctly. The font ID record is used only by the Font Manager; that is, QuickDraw II does not use the record.
+
+The structure of the font ID record is illustrated in Figure 8-2.
+
+:::{record} Font ID record
+:label: fig-font-id-record
+- ["$0", word, famNum, "Family number of font"]
+- ["2", byte, fontStyle, "Style of font"]
+- ["3", byte, fontSize, "Size of font, in points"]
+:::
+
+:::{note} If you use the *txFace* and *txStyle* fields of the GrafPort to determine the *fontStyle* and *fontSize*, be careful; *txFace* and *txStyle* are words with their information in the low-order byte, and *fontStyle* and *fontSize* are bytes.
+:::
+
+Many Font Manager routines require a font ID record as an input parameter.

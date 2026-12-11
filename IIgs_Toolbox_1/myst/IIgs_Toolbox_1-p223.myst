@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 223
+folio: "6-15"
+---
+
+The definition of a dialog scroll bar action procedure is as follows:
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, command, "See list of possible commands in Table 6-4"]
+- [long, theDialogPtr, "POINTER to dialog the scroll bar is in"]
+- [word, scrollBarID, "Item ID of scroll bar"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, result, "Depends on command, as shown in Table 6-4"]
+- sp
+:::
+
+:::{table} Dialog scroll bar action procedure commands
+| Command | Result | Comments
+| getInitView | Initial view | View size at creation (called before control is allocated)
+| getInitTotal | Initial total | Total size at creation (called before control is allocated)
+| getInitValue | Starting value | Value at creation (called before control is allocated)
+| scrollLineUp | New value | Scroll one line up and return new scroll bar value
+| scrollLineDown | New value | Scroll one line down and return new scroll bar value
+| scrollPageUp | New value | Scroll one page up and return new scroll bar value
+| scrollPageDown | New value | Scroll one page down and return new scroll bar value
+| scrollThumb | New value | Get thumb position; scroll to that position and return new correct value (usually the same)
+:::
+
+For the commands `getInitView`, `getInitTotal`, and `getInitValue`, do not make any reference to the scroll bar control because these calls are made before the control is allocated.
+
+The commands `scrollLineUp` and `scrollPageDown` should first call the {call}`GetDItemValue` routine with `scrollBarID` to get the previous value of the scroll bar, then make some changes (such as changing an icon or the text of a `statText` item or adding or removing items from the dialog), and finally return the new value of the scroll bar.

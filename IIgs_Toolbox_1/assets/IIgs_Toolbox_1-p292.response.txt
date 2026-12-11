@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 292
+folio: "6-84"
+---
+
+::::{routine} $2015 SetIText
+Provides the text for a specified statText or editLine item in a specified dialog box and draws the item.
+
+For example, suppose the exact content of a dialog's text item cannot be determined until the dialog is created, but the display rectangle is already defined. Call the SetIText routine with the desired text.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- [long, theStringPtr, "POINTER to the new text string"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150A | badItemType | Inappropriate item type; only statText and editLine allowed
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void SetIText(theDialogPtr,itemID,theStringPtr);
+
+GrafPortPtr theDialogPtr;
+
+Word itemID;
+
+Pointer theStringPtr;
+:::
+::::

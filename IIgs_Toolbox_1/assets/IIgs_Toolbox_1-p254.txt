@@ -1,0 +1,32 @@
+$3Al5              EnableDltem
+                   Enables a specified item in a specified dialog. If the item is already enabled,
+                   EnableDitem does nothing.
+
+Parameters
+
+Stack before call
+    previous contents
+       theDialogPtr             Long-POINTER to the dialog's GrafPort
+
+          item!D              Word-ID of item in dialog
+                            f- SP
+
+
+Stack after call
+
+ previous contents
+--------f-SP
+                           I
+Errors             $150C       itemNotFound               No such item
+
+C                   extern pascal void EnableDitem (theDialogPtr ,itemID)
+
+                    GrafPortPtr          theDialogPtr ;
+
+                   Word        itemID;
+
+
+
+
+6-46       Dia log Manager routines
+

@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 203
+folio: "5-25"
+---
+
+### Title string
+
+The title string must be exactly 39 characters long and must be built in a manner similar to the following:
+
+```text
+titlestr        dc      h'5A A0 41 A0'          ; Bar-space-Apple-space characters
+                dc      c'Desk Accessories '    ; Note space after string
+                dc      18h'20'                 ; Inverse
+                dc      h'5F 00'                ; Bar and terminator
+```
+
+If you change the title (*Desk Accessories* in the preceding example), you should also change the number (18 here) appropriately. The number specifies the number of inverse spaces to display.
+
+:::{note} 
+The strings used for titles by the Desk Manager are C strings (strings terminated by $00); thus, there is no length byte.
+:::
+
+### Control string
+
+The control string must be less than 34 characters long.
+
+```text
+controlstr      dc      c'Control Panel'
+                dc      h'00'
+```
+
+### Quit string
+
+The quit string must be less than 34 characters long.
+
+```text
+quitstr         dc      c'Quit'
+                dc      h'00'
+```
+
+### Select string
+
+This string must be exactly 39 characters long and must be built similar to the following:
+
+```text
+selectstr       dc      h'5A'
+                dc      c' Select '             ; Note space before and after string
+                dc      h'4A A0 4B'
+                dc      17h'A0'
+                dc      c'Open: '               ; Note space after string
+                dc      h'4D A0 A0 5F 00'
+```
+
+If you change the length of the words (*Select* or *Open*), you should alter the number 17 in the fourth line of the example. This alters the number of spaces between *Select* and *Open*.

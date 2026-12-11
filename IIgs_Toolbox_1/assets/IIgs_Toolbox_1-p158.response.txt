@@ -1,0 +1,40 @@
+---
+title: KillControls
+pdf_page: 158
+folio: "4-68"
+---
+
+::::{routine} $0B10 KillControls
+Disposes of all controls associated with a specified window by calling the {call}`DisposeControl` routine for each control in the window's control list.
+
+:::{note} The Window Manager routine CloseWindow calls KillControls to dispose of all controls associated with the specified window
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window whose controls are to be disposed of"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void KillControls(theWindowPtr)
+
+    GrafPortPtr     theWindowPtr;
+:::
+<span></span>
+::::

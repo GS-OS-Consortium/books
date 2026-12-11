@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 297
+folio: "6-89"
+---
+
+:::{table} Dialog Manager constants (continued)
+| Name | Value | Description
+|---|---|---
+| **Item IDs** | |
+| ok | $0001 | OK button
+| cancel | $0002 | Cancel button
+| **Part codes** | |
+| inButton | $0002 | User clicked simple button
+| inCheckBox | $0003 | User clicked check box
+| inRadioButton | $0004 | User clicked radio button
+| inUpArrow | $0005 | User clicked up arrow
+| inDownArrow | $0006 | User clicked down arrow
+| inPageUp | $0007 | User clicked in page-up area
+| inPageDown | $0008 | User clicked in page-down area
+| inStatText | $0009 | User clicked statText item
+| inGrow | $000A | User clicked size box
+| inEditLine | $000B | User clicked in text that can be edited
+| inUserItem | $000C | User clicked application-defined item
+| inLongStatText | $000D | User clicked longStatText item
+| inIconItem | $000E | User clicked an icon
+| inLongStatText2 | $000F | User clicked longStatText2 item
+| inThumb | $0081 | User clicked in thumb area of scroll bar
+| **Stage bit flags** | |
+| okDefault | $0000 | OK is the default button for alert
+| cancelDefault | $0040 | Cancel is the default button for alert
+| alertDrawn | $0080 | Draw alert
+:::
+
+:::{record} Dialog Manager data structures
+- ["$00", four words, atBoundsRect, "Alert bounds rectangle"]
+- ["$08", word, atAlertID, "ID identifying alert"]
+- ["$0A", byte, atStage1, "First stage of alert"]
+- ["$0B", byte, atStage2, "Second stage of alert"]
+- ["$0C", byte, atStage3, "Third stage of alert"]
+- ["$0D", byte, atStage4, "Fourth stage of alert"]
+- ["$0E", three bytes, atItemList, "Points to first item in item list; list terminated by a<br>NIL pointer"]
+:::
+
+(continued)

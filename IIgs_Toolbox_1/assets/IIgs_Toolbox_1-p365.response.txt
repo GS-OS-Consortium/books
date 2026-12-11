@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 365
+folio: "8-15"
+---
+
+The first Font Manager call that your application must make is {call}`FMStartUp`. {call}`FMStartUp` searches the `FONTS` subdirectory in the `SYSTEM` subdirectory and compiles lists of the fonts and font families in that subdirectory.
+
+:::{important}
+The `FONTS` subdirectory must exist and must contain all fonts (except the ROM font) that are to be available to applications through the Font Manager.
+:::
+
+When you quit your application, you must make the {call}`FMShutDown` call.
+
+If you're using the Font Manager to allow the user to choose from the available fonts, the routines you'll be most concerned with are {call}`FixFontMenu` and {call}`ChooseFont`. {call}`FixFontMenu` appends the names of the available font families onto a specified menu. {call}`ChooseFont` allows the user to select a new font family, size, and style and then loads the font into memory.
+
+Certain Font Manager routines—{call}`FindFamily`, {call}`GetFamInfo`, {call}`GetFamNum`, {call}`FindFontStats`, and {call}`LoadFont`—return information about some family or font which is specified in their input parameters. In each case, the call is designed to return useful information even when the specified family or font does not exist. For example, {call}`GetFamNum` can be used to determine whether a particular family name is currently in use. If the name is in use, the call returns the corresponding family number; if the name isn't in use, the call returns $FFFF (the illegal family number).
+
+Another example is that {call}`FindFontStats` is supposed to return information about the *nth* font matching certain specifications (given as input parameters to the call), where *n* = *positionNum* (another input parameter). If you wish to examine all such fonts in sequence, you do not have to first make a {call}`CountFonts` call to find out how many such fonts there are and then call {call}`FindFontStats` that many times. Instead, you only have to call {call}`FindFontStats` with *positionNum* = 1, 2, 3, . . . , examining each specification, until {call}`FindFontStats` informs you that there aren't any more fonts—your value of *positionNum* is greater than the number of available fonts. {call}`FindFontStats` signals that there aren't any more fonts by setting the *notFoundBit* in the *resultStats* field of the returned `FontStatRec`. This saves you the call to {call}`CountFonts`.
+
+Because these calls are intended to give useful information even when a hunt for a family or font fails, they do not treat the condition of *no such family or font* as an error. No error code is returned. The *no such family or font* condition can always be detected by the value of a valid output parameter returned by the calls.
+
+On the other hand, {call}`AddFontVar`, {call}`SetPurgeStat`, and {call}`FMSetSysFont` generate errors if the entities they expect to find do not exist. These routines are not designed to yield information other than the error codes in these cases.

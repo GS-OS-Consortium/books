@@ -1,0 +1,45 @@
+Desk Manager summary
+This section briefly summarizes the constants and tool set error codes contained in
+the Desk Manager. There are no predefined data structures for the Desk Manager.
+
+
+Important
+These definitions are provided In the appropriate Interface file .
+
+
+Table 5-5
+Desk Manager constants
+
+Name                 Value     Description
+
+NOA action codes
+eventAction          $0001     Code passed if event is to be handled by desk accessory
+runActio~            $0002     Code passed when specified time period has elapsed
+cursorAction         $0003     Code passed if desk accessory is frontmost window
+                               when SystemTask called
+undoAction           $0005     Code passed when user selects Undo from Edit menu
+cutAction            $0006     Code passed when user selects Cut from Edit menu
+copyAction           $0007     Code passed when user selects Copy from Edit menu
+pasteAction          $0008     Code passed when user selects Paste from Edit menu
+clearAction          $0009     Code passed when user selects Clear from Edit menu
+Edit types
+undo                 $0001     Undo edit type
+cut                  $0002     Cut edit type
+copy                 $0003     Copy edit type
+paste                $0004     Paste edit type
+clear                $0005     Clear edit type
+
+Table 5-6
+Desk Manager error codes
+
+Code         Name                Description
+
+$0510        daNotFound          Specified DA not available
+$0511        notSysWindow        Window pointer is not a pointer to a window
+                                 owned by an NDA
+
+
+
+
+5-30         Chapter 5: Desk Manager
+

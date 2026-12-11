@@ -1,0 +1,35 @@
+$2210              SetCtlRefCon
+                   Sets a specified control's ct/Re/Con field to a new value. The ct/Re/Con field is
+                   reserved for the application's use and is not changed (except by this call) by the
+                   Control Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         newRefCon               Long-Value to store in the control's ct/Re/Con field
+
+-- theControlHandle              Long-HANDLE to control
+
+                               ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors              None
+
+C                   extern pascal void SetCtlRefCon (newRefCon,theControlHandle )
+
+                    Long int       newRefCon;
+
+                    CtlRecHndl        theControlHandle;
+
+
+
+
+                                                                    Control Manager routi nes           4-77
+

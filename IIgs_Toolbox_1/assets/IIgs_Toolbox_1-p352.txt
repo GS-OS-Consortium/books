@@ -1,0 +1,49 @@
+QuickDraw II is then responsible for the actual drawing of the characters in the
+currently installed font. Thus, you can think of the Font Manager as a higher-level
+tool set that installs a font and directs QuickDraw II to use that font until directed
+otherwise. For details about how fonts are drawn and constructed, see Chapter 16,
+"QuickDraw II," in Volume 2.
+
+
+
+
+A preview of the Font Manager routines
+To introduce you to the capabilities of the Font Manager, all Font Manager routines
+are grouped by function and briefly described in Table 8-1. These routines are
+described in detail later in this chapter, where they are separated into housekeeping
+routines (discussed in routine number order) and the rest of the Font Manager
+routines (discussed in alphabetical order) .
+
+Table 8-1
+Font Manager routines and their functions
+
+Routine                Description
+
+Housekeeping routines
+FMBootinit               Initializes the Font Manager; called only by the Tool Locator-must not be called
+                         by an application
+FMStartUp                Starts up the Font Manager for use by an application
+FMShutDown               Shuts down the Font Manager
+FMVersion                Returns the version number of the Font Manager
+FMReset                  Returns an error if the Font Manager is active
+FMStatus                 Indicates whether the Font Manager is active
+Font family routines
+CountFamilies            Returns the total number of distinct font families currently available to the Font
+                         Manager that match a given specification (either all Jamiltes or all Jamiltes that
+                         have a plain-styled font available)
+FindFamily               Returns the number and name of a particular font family
+GetFaminfo               Returns the family name and characteristics of a font family with a specified
+                         family number
+GetFamNum                Returns the family number corresponding to a specified font family name
+AddFamily                Enables the application to add a family number and name to the Font Manager's
+                         list of known font families
+Font routines
+InstallFont              Finds a specified font or the available font with the best fit if the specified font isn't
+                         available; loads the font into memory, if necessary; possibly creates a new,
+                         scaled font to match the specified font's size; and makes the resulting font current
+                         and unpurgeable
+SetPurgeStat             Makes a specified font in memory purgeable or unpurgeable
+
+
+8-2           Chapter 8: Font Manager
+

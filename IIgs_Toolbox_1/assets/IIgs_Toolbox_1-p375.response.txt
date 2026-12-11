@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 375
+folio: "8-25"
+---
+
+:::{c}
+extern pascal void AddFontVar (fontHandle ,newSpecs );
+
+                   FontHndl       fontHandle;
+
+                  Word        newSpecs ;
+:::
+
+### About the preexisting font family
+
+The preexisting font family can be either given (that is, it is the ROM font, or it in the FONTS folder) or previously supplied by the application with the {call}`AddFamily` routine. {call}`AddFontVar` checks to see whether the family number already exists. If it doesn't, then an error is returned, the new font is not added, and the current font is left alone. If the family does exist, then the following actions occur:
+
+1. The new font is placed in the Font Manager's internal list of available fonts. The new font's FontStatBits are set as follows:
+
+   *memBit* = 1
+   *purgeBit* = 0
+   *apVarBit* = 1
+   *notDiskBit* = 1
+   *unRealBit* = As specified by *newSpecs*
+   *apFamBit* = Inherited from the preexisting font family
+
+2. The font is made the current font and is made unpurgeable.
+
+3. The QuickDraw II text buffer is enlarged (if necessary) to handle the new font.
+
+4. The *fontID*, *txFace*, and *txSize* fields of the current GrafPort are set to the font ID, style, and size of the new font.

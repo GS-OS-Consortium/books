@@ -1,0 +1,34 @@
+$0E06              Sti11Down
+                   Tests whether the specified mouse button is still down.
+                   •:• Note: On a one-button mouse, the button number is 0.
+                   Usually called after a mouse-down event, StillDown is a true test of whether the mouse
+                   button is still down from the original press.
+                   •:• Note: The Event Manager Button routine is not a true test; that routine returns
+                     TRUE whenever the mouse button is currently down, even if the user has released
+                     and pressed the button again since the original mouse-down event.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace               Word- Space for result
+       buttonNum              Word-Number of button (0 or 1) to check
+                            f-SP
+
+
+Stack after call
+    prevtous contents
+       buttonDown             Word- BOOLEAN; TRUE if button down and no mouse events are pending
+                            f- SP             in event queue for specifed button, or FALSE if not
+
+Errors             $0605      ernBadBttnNoErr       Button number specified is not O or 1
+
+C                  ext ern pascal Boolean StillDown (buttonNum )
+
+                   Word      buttonNum ;
+
+
+
+
+                                                                     Event Manager routines          7-4 7
+

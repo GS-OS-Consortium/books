@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 238
+folio: "6-30"
+---
+
+::::{routine} $0515 DialogReset
+Resets the Dialog Manager; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+{call}`DialogReset` resets the dialog font to the system font, clears the strings set by the {call}`ParamText` routine, resets the sound procedure to the standard sound procedure, and resets the alert stage to 1.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0615 DialogStatus
+Indicates whether the Dialog Manager is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Dialog Manager is active, FALSE if it is not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean DialogStatus ()
+:::
+::::

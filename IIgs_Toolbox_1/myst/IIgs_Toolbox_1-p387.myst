@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 387
+folio: "8-37"
+---
+
+:::{c}
+extern pascal void FixFontMenu(menuID,startingID,famSpecs)
+
+Word menuID;
+
+Word startingID;
+
+Word famSpecs;
+:::
+
+### Tool sets required for FixFontMenu
+
+In addition to the tool sets required by the Font Manager, the FixFontMenu routine requires the minimum versions of the tool sets shown in Table 8-5 to be loaded and started up.
+
+:::{table} FixFontMenu routine—other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+| --- | --- | ---
+| $0F #15 | Menu Manager | 1.3
+| $1C #28 | List Manager | 1.0
+:::

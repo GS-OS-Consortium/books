@@ -1,0 +1,36 @@
+The GetCaretTime routine returns the number of ticks between blinks of the caret
+(usually a vertical bar) marking the insertion point in editable text. Your application
+should call GetCaretTime if you want to control the blinking of the caret. The
+application should check tJ,Js value each time through the main event loop to ensure
+a constant frequency of blinking.
+Applications must never call the DoWindows or SetSwitch routines and will probably
+never call the GetOSEvent, OSEventAvail, and SetEventMask routines.
+
+
+
+
+Capturing asynchronous key events
+You may want your application to trap asynchronous key events that could affect the
+current executing process. For example, you may want the user to be able to press
+Control-C to abort a process. Using the Event Manager alone, your application
+would have to check the event queue in a synchronous process for the Control-C
+keyboard event. This requires that the current process have the extra overhead of the
+Tool Locator and the Event Manager.
+Your application can process asynchronous keyboard events without this extra
+overhead. After you make the EMStartUp call, replace the keyboard interrupt vector
+with a vector that points to an interrupt handler that you write to process
+asynchronous keyboard events.
+Besides processing the asynchronous keyboard events, your handler must pass to the
+Event Manager any keystrokes the handler does not recognize as asynchronous
+keyboard events. To do this, your application must save the keyboard interrupt
+vector initialized by the Event Manager. The handler must dispatch to the Event
+Manager when the handler doesn't recognize a keyboard event.
+In addition, your asynchronous keyboard event handler must clear the keyboard
+strobe on recognized events, but leave the keyboard strobe set on unrecognized
+events.
+
+
+
+
+                                                        Capturing asynchronous key events   7-15
+

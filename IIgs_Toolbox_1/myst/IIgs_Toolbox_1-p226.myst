@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 226
+folio: "6-18"
+---
+
+### Item ID
+
+Each item in an item list is identified by an **item ID**, a unique number in the list allowing you to further reference this item. In a modal dialog's item list, the item whose ID is 1 is assumed to be the dialog's **default button**, unless specified otherwise by the {call}`SetDefButton` routine. If the user presses the Return key, the Dialog Manager normally returns the ID of the default button, just as when that item is actually clicked. By convention, the OK button in an alert's item list should have an ID of 1 and the Cancel button should have an ID of 2 (in fact, those numbers are given to OK and Cancel constants).
+
+To conform with the *Apple Human Interface Guidelines*, the Dialog Manager automatically outlines the default button in bold, unless there is no default button (that is, no button item with ID 1).
+
+:::{note} Note
+If you don't want any default button, don't create an item with an ID of 1.
+:::
+
+An item ID of 0 is invalid.
+
+### Item flag
+
+The `itemFlag` parameter usually contains the same value as the `flag` parameter given to the Control Manager routine {call}`NewControl`. The `itemFlag` parameter may also contain the family number of a radio button or information as to whether a scroll bar is horizontal or vertical. For more details, refer to Chapter 4, "Control Manager."
+
+:::{note} Note
+Don't use `itemFlag` to outline a default button in bold, because the Dialog Manager handles the concept of a default button automatically.
+:::
+
+### Item color tables
+
+If you specify `NIL` for the color table in an item template, the item is drawn using the default color table. Otherwise, you can specify a custom color table for the item, as described in Chapter 16, "QuickDraw II." If you do decide to use a special color table, take care that your use of color conforms to the *Apple Human Interface Guidelines*.

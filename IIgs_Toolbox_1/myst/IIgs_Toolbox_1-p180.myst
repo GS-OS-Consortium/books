@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 180
+folio: "5-2"
+---
+
+:::{table} Desk Manager routines and their functions
+| Routine | Description
+|---|---
+| **Housekeeping routines** | 
+| {call}`DeskBootInit` | Initializes the Desk Manager; called only by the Tool Locater—must not be called by an application
+| {call}`DeskStartUp` | Starts up the Desk Manager for use by an application
+| {call}`DeskShutDown` | Shuts down the Desk Manager when an application quits
+| {call}`DeskVersion` | Returns the version number of the Desk Manager
+| {call}`DeskReset` | Resets the Desk Manager; called only when the system is reset—must not be called by an application
+| {call}`DeskStatus` | Indicates whether the Desk Manager is active
+| **Installation routines** | 
+| {call}`InstallNDA` | Installs a specified NDA in the system
+| {call}`InstallCDA` | Installs a specified CDA in the system
+| **Classic desk accessory routines** | 
+| {call}`ChooseCDA` | Activates the Desk Manager and displays the CDA menu—must not be called by an application
+| {call}`SetDAStrPtr` | Changes the names of the built-in CDAs
+| {call}`GetDAStrPtr` | Returns the pointer to the names of the built-in CDAs
+| **New desk accessory routines** | 
+| {call}`OpenNDA` | Opens a specified NDA
+| {call}`CloseNDA` | Closes a specified NDA
+| {call}`CloseNDAbyWinPtr` | Closes an NDA with a specified window pointer
+| {call}`CloseAllNDAs` | Closes all open NDAs
+| {call}`FixAppleMenu` | Adds the names of the NDAs to a specified menu
+| {call}`GetNumNDAs` | Returns the total number of NDAs currently installed
+| {call}`SystemClick` | Handles mouse-down events in a system (that is, desk accessory) window
+| {call}`SystemEdit` | Passes standard menu edits to system windows
+| {call}`SystemTask` | Causes a desk accessory to perform its periodic action
+| {call}`SystemEvent` | Previews all events returned to an application and indicates whether the event has been processed by a desk accessory
+| **State-saving routines** | 
+| {call}`SaveScrn` | Saves the 80-column text screens in banks $00, $01, $E0, and $E1—must not be called by an application
+| {call}`RestScrn` | Restores the screen area saved by the Desk Manager—must not be called by an application
+| {call}`SaveAll` | Saves all the variables that the Desk Manager preserves when the CDA menu is activated—must not be called by an application
+| {call}`RestAll` | Restores all the variables that the Desk Manager preserves when the CDA menu is activated—must not be called by an application
+:::

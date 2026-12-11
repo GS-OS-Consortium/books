@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 289
+folio: "6-81"
+---
+
+::::{routine} $2915 SetDItemBox
+Changes the display rectangle of a specified item to a new display rectangle.
+
+The routine does not redraw the item. This allows you to change the enclosing rectangle for several items and then redraw all of the changes at the same time.
+
+:::{note} If only one item is changed, the best way to change the display rectangle is to call HideDItem, SetDItemBox, and ShowDItem, in that order.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theDialogPtr, "POINTER to the dialog's GrafPort"]
+- [word, itemID, "ID of item in dialog"]
+- [long, itemBoxPtr, "POINTER to RECT defining new display rectangle"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$150C | itemNotFound | No such item
+:::
+
+:::{c}
+extern pascal void SetDItemBox(theDialogPtr,itemID,itemBoxPtr);
+
+GrafPortPtr	theDialogPtr;
+
+Word	itemID;
+
+Rect *itemBoxPtr;
+:::
+::::

@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 380
+folio: "8-30"
+---
+
+:::{c}
+extern pascal Word CountFonts(desiredID,fontSpecs)
+
+       FontID       desiredID;
+
+       Word        fontSpecs;
+:::
+
+### Some examples of CountFonts
+
+For example, if *desiredID* consists of a family number of 3, a style of 0, a point size of 12, and a *fontSpecs* parameter of $0002 (*anySizeBit* = 0, *anyStyleBit* = 0, *anyFamBit* = 0, *realOnlyBit* = 1, *memOnlyBit* = 0), the routine returns the number of real Geneva Plain 12 fonts available, whether these are in memory or not. If the result is 0, no such font exists; if the result is 1, such a font exists. (If the result is 2 or more, then two fonts with the same font ID have been loaded.)
+
+If *fontSpecs* is changed to $0018 (*anySizeBit* = 1, *anyStyleBit* = 1, *anyFamBit* = 0, *realOnlyBit* = 0, *memOnlyBit* = 0), the result is the number of Geneva fonts currently available—real or scaled, in memory or on disk, and of any style or size.
+
+If *fontSpecs* is changed to $001C (*anySizeBit* = 1, *anyStyleBit* = 1, *anyFamBit* = 1, *realOnlyBit* = 0, *memOnlyBit* = 0), *desiredID* is completely ignored, and the call returns the total number of fonts available.
