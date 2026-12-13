@@ -15,7 +15,7 @@ Stack before call
 :::{stack}
 - [word, "previous contents", ""]
 - [word, wordspace, "Space for result"]
-- [long, [whichWindowPtr, whichWindowPtr], "POINTER to space to store pointer to window; NIL if not found"]
+- [long, whichWindowPtr, "POINTER to space to store pointer to window; NIL if not found"]
 - [word, pointX, "X point to check, in global coordinates"]
 - [word, pointY, "Y point to check, in global coordinates"]
 - sp

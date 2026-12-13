@@ -4,6 +4,7 @@ pdf_page: 629
 folio: "25-125"
 ---
 
+:::{pseudocode}
 If FindWindow returns winGoAway ($0016):
 {
           If wmTaskMask bit tmClose (bit 8) = 0:
@@ -51,5 +52,6 @@ If FindWindow returns winGrow ($0015):
           Low word of wmTaskData = winGrow ($0015).
           Returns nullEvt ($0000).
 }
+:::
 
                                                                              (continued)

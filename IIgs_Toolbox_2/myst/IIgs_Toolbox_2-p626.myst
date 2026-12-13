@@ -4,6 +4,7 @@ pdf_page: 626
 folio: "25-122"
 ---
 
+:::{pseudocode}
 Else, menu selection made:
 {
         If low word of *wmTaskData* (menu item ID) < 250:
@@ -50,3 +51,4 @@ Else, menu selection made:
                 Returns *nullEvt* ($0000).
         }
 }
+:::

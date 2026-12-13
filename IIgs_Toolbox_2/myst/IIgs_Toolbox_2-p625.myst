@@ -4,6 +4,7 @@ pdf_page: 625
 folio: "25-121"
 ---
 
+:::{pseudocode}
 If *wmWhat* field of *TaskRec* = mouseDownEvt($0001):
 {
        If *TaskMask* bit *tmFindW* (bit 2) = 0:
@@ -39,5 +40,6 @@ Menu Selection:
                   Low word of *wmTaskData* = winMenuBar ($0011).
                   Returns nullEvt ($0000).
        }
+:::
 
 (continued)

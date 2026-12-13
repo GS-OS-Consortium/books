@@ -3,6 +3,7 @@ pdf_page: 628
 folio: "25-124"
 ---
 
+:::{pseudocode}
 If {call}`FindWindow` returns `winDrag` ($0014):
 {
        If *wmTaskMask* bit `tmDragW` (bit 6) = 0:
@@ -39,3 +40,4 @@ If {call}`FindWindow` returns `winContent` ($0013):
        Low word of *wmTaskData* = `winContent` ($0013).
        Returns `nullEvt` ($0000).
 }
+:::

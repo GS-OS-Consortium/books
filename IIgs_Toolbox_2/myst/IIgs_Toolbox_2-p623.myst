@@ -10,6 +10,7 @@ TaskMaster can be a powerful tool, and can take care of much of the mundane proc
 
 To perform its functions, TaskMaster takes the following steps:
 
+:::{pseudocode}
 Calls the Desk Manager routine {call}`SystemTask`.
 
 Calls the Event Manager routine {call}`GetNextEvent` with a *TaskRec* and *eventMask*.
@@ -52,5 +53,6 @@ If *wmWhat* field of *TaskRec* = *updateEvt* ($0006):
          *wmTaskData* low word = *updateEvt* ($0006).
          Returns *nullEvt* ($0000).
 }
+:::
 
 (continued)

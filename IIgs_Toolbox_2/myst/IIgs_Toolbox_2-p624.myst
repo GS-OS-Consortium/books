@@ -4,6 +4,7 @@ pdf_page: 624
 folio: "25-120"
 ---
 
+:::{pseudocode}
 If *wmWhat* field of *TaskRec* = *activateEvt* ($0008):
 {
          If *wmTaskMask* bit *tmCRedraw* (bit 13) = 1:
@@ -39,3 +40,4 @@ If *wmWhat* field of *TaskRec* does not equal *mouseDownEvt* ($0001):
 {
          Returns *what* field from *TaskRec*.
 }
+:::

@@ -4,6 +4,7 @@ pdf_page: 627
 folio: "25-123"
 ---
 
+:::{pseudocode}
 If low word of *wmTaskData* (menu item ID) = 250, 251, 252,
 253, or 254 (edit item):
 {
@@ -45,5 +46,6 @@ If `FindWindow` returns a negative value:
         *wmTaskData* low word = `wClickCalled` ($0012).
         Returns `nullEvt` ($0000).
 }
+:::
 
 (continued)

@@ -4,6 +4,7 @@ pdf_page: 630
 folio: "25-126"
 ---
 
+:::{pseudocode}
 If {call}`FindWindow` returns `wInInfo` ($0018):
 {
     If `wmTaskMask` bit `tmInfo` (bit 15) = 1:
@@ -48,3 +49,4 @@ Else (something returned from {call}`FindWindow` other than those handled above)
     `wmTaskData` = returned value from {call}`FindWindow`.
     Returns result from {call}`FindWindow`.
 }
+:::
