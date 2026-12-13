@@ -20,7 +20,7 @@ The I/O directing routines direct I/O from the Text Tool Set to a specific type 
 | 0 | BASIC device driver
 | 1 | Pascal device driver
 | 2 | RAM-based device driver
-| $\ge$3 | Illegal driver type
+| \>= 3 | Illegal driver type
 :::
 
 BASIC device drivers must support the standard Apple II BASIC device driver entry points (INIT, INPUT, and OUTPUT).
