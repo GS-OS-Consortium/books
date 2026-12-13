@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 585
+folio: "25-81"
+---
+
+::::{routine} $3B0E InvalRgn
+Accumulates a specified region into the update region of the window whose GrafPort is the current port. This tells the Window Manager that the region has changed and must be updated. The region is given in local coordinates and is then clipped by the Window Manager to the window's content region.
+
+:::{important}
+This routine changes the coordinates you give it. Save the coordinates if you need to restore them later.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, badRgnHandle, "HANDLE to region to be added to update region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InvalRgn (badRgnHandle)
+
+    RgnHandle   badRgnHandle;
+:::
+::::

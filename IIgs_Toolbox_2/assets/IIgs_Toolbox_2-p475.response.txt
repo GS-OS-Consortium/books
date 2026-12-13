@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 475
+folio: "23-45"
+---
+
+::::{routine} $1C0C WriteString
+Combines a pointed-to Pascal-type string (first byte of string specifies length) with the output global masks and then writes the string to the output text device.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, strPtr, "POINTER to Pascal-type string to be written"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+
+:::{c}
+extern pascal void WriteString ( strPtr )
+
+Pointer strPtr ;
+:::
+::::

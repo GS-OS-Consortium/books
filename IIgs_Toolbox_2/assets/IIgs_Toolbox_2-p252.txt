@@ -1,0 +1,30 @@
+$B604              SetlntUse
+                   Indicates to the cursor drawing code whether the code should use scan line interrupts.
+                   QuickDraw II normally uses scan line interrupts to draw the cursor without flicker. If an
+                   application wants to use scan line interrupts for some process of its own, it must tell
+                   QuickDraw II not to use them.
+
+Parameters
+
+Stack before call
+    previous contents
+          uselnt                 Word-BOOLEAN;     TRUE for cursor to use scan line interrupts,
+                            f- SP                  FALSE for cursor to not use scan line interrupts
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                            I
+Errors             None
+
+C                  extern pascal void SetlntU se(u sel nt )
+
+                   Wo r d       use Int ;
+
+
+
+
+16-230    QulckDraw II routines
+

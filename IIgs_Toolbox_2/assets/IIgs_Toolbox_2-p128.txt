@@ -1,0 +1,46 @@
+$5D04                FrameRRect
+                     Draws the frame of a specified round rectangle using the current pen mode, pen
+                     pattern, and pen size. Only pixels entirely within the rectangle are affected.
+
+
+                     Important
+                     If a region is open , this command contri b utes to the region d efinition; this ca n
+                     cause Memory Manager errors to occur.
+
+                     The corners of the round rectangle are sections of an oval defined by ova/Height and
+                     ova/Width. For more information, see Figure 16-12 in the section "Rectangles" in
+                     this chapter.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --        rectPtr            --·     Long-POINTER to RECT defining enclosing rectangle
+
+         ova/Width                    Word-INTEGER; width, in pixels, of oval defining rounded corners
+         ova/Height                   Word-INTEGER; height, in pixels, of oval defining rounded corners
+                                    f-SP
+
+
+Stack after call
+
+      previous contents         '
+- -- - --             -   -         f- SP
+
+
+Errors               Memory Manager errors                Returned unchanged
+
+C                    extern pascal void FrameRRect ( rectPtr , ovalWidt h, ovalHeight )
+
+                     Rect *rectPtr ;
+
+                     Word            oval Width ;
+
+                     Word            ova lHeig ht;
+
+
+
+
+16-106      QuickDraw II routines
+

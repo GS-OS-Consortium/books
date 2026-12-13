@@ -1,0 +1,34 @@
+You can either use the standard window types or create your own window types (see
+the section "Defining Your Own Windows" in this chapter). Some windows-such as
+the window the Dialog Manager creates to display an alert-may be created
+indirectly for you when you use other parts of the Toolbox. Windows created either
+directly or indirectly by an application are collectively called application windows.
+Another class of windows, called system windows, consists of windows in which
+desk accessories are displayed.
+The Window Manager's main function is to keep track of overlapping windows. You
+can draw in any window without running over onto windows in front of it. You can
+move windows to different places on the screen, change their planes (front-to-back
+order), or change their sizes-all without concern for how the various windows
+overlap. The Window Manager keeps track of any newly exposed areas and provides
+a convenient mechanism with which you can ensure that they are properly redrawn.
+You can also easily set up your application so that mouse actions cause the following
+standard responses inside a document window (or similar responses inside other
+windows):
+• Clicking anywhere in an inactive window makes it the active window by bringing it
+  to the front and highlighting it.
+• Clicking inside the close box of the active window closes the window. Depending
+  on the application, this may mean that the window disappears altogether or that a
+  representation of the window (such as an icon) is left on the desktop.
+• Dragging anywhere inside the title bar of a window (except in a close or zoom box)
+  pulls an outline of the window across the screen; releasing the mouse button
+  moves the window to the new location. If the window isn't the active window, it
+  becomes the active window unless the Apple key was also held down. A window
+  can never be moved completely off the screen; by convention, it can't be moved
+  such that the visible area of the title bar is less than four pixels square.
+• Dragging inside the size box of the active window changes the size of the window.
+
+
+
+
+25-8      Chapter 25: Window Manager
+

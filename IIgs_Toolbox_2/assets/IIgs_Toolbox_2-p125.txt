@@ -1,0 +1,39 @@
+$BC04              Frame Poly
+                   Draws the frame of a specified polygon using the current pen mode, pen pattern, and
+                   pen size. The polygon is framed with a series of LineTo calls.
+
+
+                   Important
+                   If this call Is used, parts of the frame are not affected by ErasePoly and FillPoly
+                   calls. You can, for example, erase the frame by using another FramePoly call
+                   using the background pattern. In addition, if a region Is open, this command
+                   contributes to the region definition; this can cause Memory Manager errors to
+                   occur.
+
+
+Parameters
+
+Stack before call
+    prevtous contents
+         polyHandle               Long-HANDLE to polygon
+
+                                f-SP
+
+
+Stack after call
+
+    prevtous contents       '
+- - - - - --           -        f- SP
+
+
+Errors             Memory Manager errors            Returned unchanged
+
+C                  extern pasca l void FrarnePoly (polyHandle )
+
+                   Handle         polyHandle ;
+
+
+
+
+                                                                       QulckDraw II routines     16-103
+

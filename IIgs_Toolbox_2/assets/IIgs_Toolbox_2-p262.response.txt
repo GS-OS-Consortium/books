@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 262
+folio: "16-240"
+---
+
+::::{routine} $4204 SetPolySave
+Sets the *polySave* field in the GrafPort to a specified value.
+
+:::{important}
+This is an internal routine that should not be used by application programs.
+:::
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polySaveValue, "New value for polySave field"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPolySave (polySaveValue)
+
+Longint         polySaveValue;
+:::
+::::

@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 527
+folio: "25-23"
+---
+
+```
+                pea    infoStrg|-16          ; Pass high word of string
+
+                pea      infoStrg                   ; Pass low word of string
+
+                _Drawstring                         ; Print the string
+
+                ; --- All done, now clean up stack and return to Window Manager ---------------------;
+
+                ply                                 ; Get original direct page back
+
+                lda      2, s                       ; Move return down over input parameters
+
+                sta      <14                        ; Works because stack and direct page are equal
+
+                lda      0, s
+
+                sta      <12
+
+                tsc                                 ; Now move stack pointer over input parameters
+
+                clc
+
+                adc      #12                        ; Number of bytes of input parameters
+
+                tcs                                 ; New stack
+
+                tya                                 ; Restore original direct page
+
+                tcd
+
+                rtl                                 ; Back to Window Manager
+
+infoStrg        dc       i'8',c'MyTitle'
+
+                END
+```
+
+The example takes some liberties, such as assuming the color and writing mode of the pen when the text is written. When entered, the current port is the Window Manager's. You may change the pen location, color, and writing mode without saving the original port state. However, that's as much as you should do without first saving the port state and then restoring it on exit.
+
+Another liberty the example takes is when the text is centered vertically. You should make QuickDraw calls to find font height, to find the InfoBar height, and then to actually center the text. You should always use InfoBar as offsets into the information bar interior because the height could be different from time to time.
+
+:::{important}
+Do not change the current port's *clipRgn* or *visRgn* fields unless you save and restore the original value.
+:::

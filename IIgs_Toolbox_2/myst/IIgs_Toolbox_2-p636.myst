@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 636
+folio: "25-132"
+---
+
+::::{routine} $3D0E ValidRgn
+Removes a specified region from the update region of the window whose GrafPort is the current port and tells the Window Manger to cancel any updates accumulated for that region. The region is clipped to the window's content region and is given in local coordinates.
+
+:::{important}
+This routine changes the coordinates you give it. Save the coordinates if you need to restore them later.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, goodRgnHandle, "HANDLE to region to be subtracted from update region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ValidRgn (goodRgnHandle)
+
+RgnHandle       goodRgnHandle;
+:::
+::::

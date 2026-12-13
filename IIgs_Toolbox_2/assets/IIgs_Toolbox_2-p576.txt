@@ -1,0 +1,35 @@
+$290E                GetWRefCon
+                     Returns a value from a specified window's record that was passed to either NewWindow
+                     or SetWRefCon by the application. The wRejCon field is reserved for use by the
+                     application.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace              Long-Space for result
+
+     theWindowPtr               Long-POINTER to window's GrafPort
+
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+         wRejCon                Long-Current value of wRefCon field
+
+                             ~SP
+
+Errors               None
+
+C                    extern pascal Longword GetWRefCon(theWindowPtr)
+
+                     GrafPortPtr       theWindowPtr ;
+
+
+
+
+25-72       Window Ma nager routi nes
+

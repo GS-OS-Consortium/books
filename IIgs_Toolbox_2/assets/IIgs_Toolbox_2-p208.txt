@@ -1,0 +1,32 @@
+$C104                OpenPoly
+                     Returns a handle to a polygon data structure that will be updated by future LineTo
+                     calls.
+                     The polygon is completed by making a ClosePoly call.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+      polyHandle                 Long-HANDLE to polygon
+
+                              ~SP
+
+Errors               $0440      polyAlreadyOpen Polygon already open and being saved in current
+                                                       GrafPort
+                     Memory Manager errors            Returned unchanged
+
+C                    e xtern pascal Handle OpenPoly ()
+
+
+
+
+16-186      QuickDraw II routines
+

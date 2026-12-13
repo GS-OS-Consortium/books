@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 88
+folio: "16-66"
+---
+
+::::{routine} $0304 QDShutDown
+Shuts down QuickDraw II when an application quits.
+
+:::{important}
+If your application has started up QuickDraw II, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void QDShutDown()
+:::
+::::
+
+::::{routine} $0404 QDVersion
+Returns the version number of QuickDraw II.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of QuickDraw II"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word QDVersion()
+:::
+::::

@@ -1,0 +1,59 @@
+read-only memory (ROM): Memory whose                   reserved memory: Memory not managed by
+contents can be read, but not changed; used for        the Memory Manager; that is, memory that is
+storing firmware. Information is placed into ROM       marked as busy at startup time.
+once, during manufacture; it then remains there
+                                                       right scroll bar: The control the user selects to
+permanently, even when the computer's power is
+                                                       scroll vertically through the data in the window.
+turned off. Compare random-access memory.
+                                                       ROM: See read-only-memory.
+real font: A font that exists on disk or was added
+by an application and marked as real. Compare          ROM font: The font contained in system ROM.
+unreal font.
+                                                       rounded result: The nearest representable value
+rectangle: One of the fundamental shapes drawn         to the actual value, with ties going to the value with
+by QuickDraw II. Rectangles are completely             the larger magnitude.
+defined by two points-their upper left and lower       rounded-corner rectangle: One of the
+right corners on the coordinate plane. The upper
+                                                       fundamental shapes drawn by QuickDraw II. The
+left corner of any rectangle is its origin.
+                                                       rounded corners of this type of rectangle are
+reentrant: Said of a routine that is able to accept    defined by an oval height and oval width.
+a call while one or more previous calls to it are
+                                                       routine: A part of a program that accomplishes
+pending, without invalidating the previous calls.
+                                                       some task subordinate to the overall task of the
+Under certain conditions, the Apple IIGS
+                                                       program.
+Scheduler manages execution of routines that are
+not reentrant.                                         RU (Return from Subroutine Long): A 65816
+                                                       assembly-language instruction.
+region: An arbitrary area or set of areas on the
+QuickDraw II coordinate plane. The outline of a        RTS (Return from Subroutine): A 65816
+region must be one or more closed loops.               assembly-language instruction.
+relocatable: Characteristic of a load segment or       SANE (Standard Apple Numeric
+other program code that includes no references to      Environment): The set of methods that
+specific address, and so can be loaded at any          provides the basis for floating-point calculations
+memory address. A relocatable segment consists         in Apple computers. SANE meets all requirements
+of a code image followed by a relocation               for extended-precision, floating-point arithmetic
+dictionary. Compare absolute.                          as prescribed by IEEE Standard 754 and ensures
+                                                       that all floating-point operations are performed
+relocation: The act of modifying a program in
+                                                       consistently and return the most accurate results
+memory so that its address operands correctly
+                                                       possible.
+reflect its location and the locations of other
+segments in memory. Relocation is performed by         SANE Tool Set: The Apple IIGS tool set that
+the system loader when a relocatable segment is        performs high-precision, floating-point
+first loaded into memory.                              calculations, following SANE standards.
+repeat delay: The time interval before the first       scaled font: A font that is created by the Font
+auto-key event is generated.                           Manager by calculation from a real font of a
+                                                       different size.
+repeat speed: The time interval between auto-
+key events, except for the first auto-key event. See   scaling: The process of taking all characters of a
+also repeat delay.                                     real font and making them bigger or smaller to
+                                                       generate a requested font.
+
+
+G-22       Glossary
+

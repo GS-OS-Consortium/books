@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 116
+folio: "16-94"
+---
+
+::::{routine} $6604 FillArc
+Fills the interior of a specified arc with a specified pen pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- [word, startAngle, "INTEGER; starting angle in degrees"]
+- [word, arcAngle, "INTEGER; arc angle in degrees"]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void FillArc(rectPtr,startAngle,arcAngle,patternPtr)
+
+Rect *rectPtr;
+
+Integer          startAngle;
+
+Integer          arcAngle;
+
+Pattern         patternPtr;
+:::
+::::

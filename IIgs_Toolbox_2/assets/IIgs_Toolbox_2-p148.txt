@@ -1,0 +1,29 @@
+$4504                GetGraf Pro cs
+                     Returns the pointer to the grajProcs record associated with the Grafport.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         tongspace               Long-Space for result
+
+                             ~SP
+
+
+Stack after call
+    previous contents
+
+      grajProcsPtr               Long-POINTER to grajProcs record
+
+                             ~SP
+
+Errors               None
+
+C                    e xt e r n pascal QDProcsPtr GetGrafProcs ()
+
+
+
+
+16-126      QuickDraw II routines
+

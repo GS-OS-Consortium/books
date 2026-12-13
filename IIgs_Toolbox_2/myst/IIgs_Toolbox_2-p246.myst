@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 246
+folio: "16-224"
+---
+
+::::{routine} $9404 SetFont
+Sets the current font to a specified font. The call also zeros out the GrafPort's *fontID* field. After the call, you can set the font ID to anything desired by using the QuickDraw II routine SetFontID (see the section "SetFontID" in this chapter).
+
+:::{important}
+Under most circumstances, your application should work with the Font Manager to set the font it needs. Use this call only if your application is handling all font manipulation by itself.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newFontHandle, "HANDLE to font"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetFont(newFontHandle)
+
+FontHndl newFontHandle;
+:::
+::::

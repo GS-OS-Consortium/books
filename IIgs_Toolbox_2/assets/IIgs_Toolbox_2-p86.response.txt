@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 86
+folio: "16-64"
+---
+
+::::{routine} $0204 QDStartUp
+Starts up QuickDraw II for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other QuickDraw II calls.
+:::
+
+The routine sets the current port to the standard port and clears the screen.
+
+QuickDraw II uses three consecutive pages of bank zero for its direct page space, starting at `dPageAddr`. The `maxWidth` parameter specifies the size in bytes of the largest pixel map that will be drawn to (a value of 0 indicates screen width). Knowing this `maxWidth` allows QuickDraw II to allocate certain buffers only once and keep them throughout the life of the application.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dPageAddr, "Bank $0 starting address for 3 pages of direct-page space"]
+- [word, masterSCB, "Master SCB for Super Hi-Res graphics"]
+- [word, maxWidth, "INTEGER; size in bytes of largest pixel map, 0 for screen width"]
+- [word, userID, "User ID of application"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0401 | alreadyInitialized | Attempt made to start up QuickDraw II a second time without first shutting it down
+$0410 | screenReserved | Memory Manager reported screen memory (bank $E1 from $2000 to $9FFF) is already owned by someone else
+Memory Manager errors | | Returned unchanged
+:::
+::::

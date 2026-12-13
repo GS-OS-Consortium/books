@@ -1,0 +1,29 @@
+$B504              GetVisRgn
+                   Copies the contents of the visible region into a specified region. The region must
+                   have already been created with a NewRgn call.
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHandle             Long-HANDLE to region
+
+                           ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void GetVisRgn(rgnHandle)
+
+                   RgnHandle       rgnHandle ;
+
+
+
+
+                                                                       QuickDraw II routines     16-153
+

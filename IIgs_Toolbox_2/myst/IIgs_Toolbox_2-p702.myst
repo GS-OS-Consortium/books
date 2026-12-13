@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 702
+folio: "G-22"
+---
+
+**read-only memory (ROM):** Memory whose contents can be read, but not changed; used for storing firmware. Information is placed into ROM once, during manufacture; it then remains there permanently, even when the computer's power is turned off. Compare **random-access memory**.
+
+**real font:** A font that exists on disk or was added by an application and marked as *real*. Compare **unreal font**.
+
+**rectangle:** One of the fundamental shapes drawn by QuickDraw II. Rectangles are completely defined by two points—their upper left and lower right corners on the coordinate plane. The upper left corner of any rectangle is its origin.
+
+**reentrant:** Said of a routine that is able to accept a call while one or more previous calls to it are pending, without invalidating the previous calls. Under certain conditions, the {iigs}`Apple IIGS` Scheduler manages execution of routines that are not reentrant.
+
+**region:** An arbitrary area or set of areas on the QuickDraw II coordinate plane. The outline of a region must be one or more closed loops.
+
+**relocatable:** Characteristic of a load segment or other program code that includes no references to specific address, and so can be loaded at any memory address. A relocatable segment consists of a code image followed by a relocation dictionary. Compare **absolute**.
+
+**relocation:** The act of modifying a program in memory so that its address operands correctly reflect its location and the locations of other segments in memory. Relocation is performed by the system loader when a relocatable segment is first loaded into memory.
+
+**repeat delay:** The time interval before the first auto-key event is generated.
+
+**repeat speed:** The time interval between auto-key events, except for the first auto-key event. See also **repeat delay**.
+
+**reserved memory:** Memory not managed by the Memory Manager; that is, memory that is marked as busy at startup time.
+
+**right scroll bar:** The control the user selects to scroll vertically through the data in the window.
+
+**ROM:** See **read-only memory**.
+
+**ROM font:** The font contained in system ROM.
+
+**rounded result:** The nearest representable value to the actual value, with ties going to the value with the larger magnitude.
+
+**rounded-corner rectangle:** One of the fundamental shapes drawn by QuickDraw II. The rounded corners of this type of rectangle are defined by an oval height and oval width.
+
+**routine:** A part of a program that accomplishes some task subordinate to the overall task of the program.
+
+**RTL (Return from Subroutine Long):** A 65816 assembly-language instruction.
+
+**RTS (Return from Subroutine):** A 65816 assembly-language instruction.
+
+**SANE (Standard Apple Numeric Environment):** The set of methods that provides the basis for floating-point calculations in Apple computers. SANE meets all requirements for extended-precision, floating-point arithmetic as prescribed by IEEE Standard 754 and ensures that all floating-point operations are performed consistently and return the most accurate results possible.
+
+**SANE Tool Set:** The {iigs}`Apple IIGS` tool set that performs high-precision, floating-point calculations, following SANE standards.
+
+**scaled font:** A font that is created by the Font Manager by calculation from a real font of a different size.
+
+**scaling:** The process of taking all characters of a real font and making them bigger or smaller to generate a requested font.

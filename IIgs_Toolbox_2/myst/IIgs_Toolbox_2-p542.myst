@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 542
+folio: "25-38"
+---
+
+::::{routine} $0B0E CloseWindow
+Removes a specified window from the screen, disposes of all controls associated with that window, and deletes the window from the window list. The routine releases the memory occupied by all data structures associated with the window, including the memory taken up by the window record if it was allocated by NewWindow. Call this routine when you're done with a window.
+
+Any update events for the window are discarded. If the deleted window was the frontmost window, the window behind it (if any) is highlighted and an appropriate activate event is generated.
+
+:::{important}
+If you allocated memory yourself and stored a handle to it in the wRefCon field, CloseWindow won't know about it—you must release the memory before calling CloseWindow.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CloseWindow (theWindowPtr)
+
+    GrafPortPtr       theWindowPtr;
+:::
+::::

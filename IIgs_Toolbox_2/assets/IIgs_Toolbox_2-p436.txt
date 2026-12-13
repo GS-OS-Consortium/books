@@ -1,0 +1,63 @@
+NoErr4   anop
+
+         pea             $0000       0   =   basic driver
+
+         pea             $0000       in slot #3
+
+         pea             $0003
+
+          Set Out put Device
+
+         bee             NoErrS      I f no error
+
+         jmp             ToolError   else
+
+NoErrS   anop
+
+         pea             $0000       0 = basic driver
+
+         pea             $0000       in slot #1
+
+         pea             $0001
+
+          SetErrorDevice
+
+         bee             NoErr6      I f no error
+
+         jmp             ToolError   else
+
+NoErr6   anop
+
+         pea             $0000       Initialize the input device
+
+          InitTextDev
+
+         bee             NoErr7      I f no error
+
+         jmp             ToolError   else
+
+NoErr7   anop
+
+         pea             $0001       Initialize the output device
+
+          InitTextDev
+
+         bee             NoErrB      I f no error
+
+         jmp             ToolError   else
+
+NoErrB   anop
+
+         pea             $0002       Initialize the error device
+
+          InitTextDev
+
+         bee             NoErr9      I f no error
+
+         jmp             ToolError   else
+
+
+
+
+23-6     Chapter 23: Text Tool Set
+

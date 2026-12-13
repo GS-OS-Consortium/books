@@ -1,0 +1,60 @@
+---
+title: ""
+pdf_page: 655
+folio: "A-7"
+---
+
+```
+CallTable     START
+
+               long        (TheEnd-CallTable)/4
+
+
+               long       MyBootInit-1
+               long       MyStartUp-1
+               long       MyShutDown-1
+               long       MyVersion-1
+               long       MyReset-1
+               long       NotImp-1
+               long       NotImp-1
+               long       NotImp-1
+
+               long FirstFunc-1
+               long LastFunc-1
+
+
+TheEND
+
+
+               END
+```
+
+```
+MyBootInit     START                          ; Called when installed
+
+               lda #0
+               clc
+               rtl
+               END
+```
+
+```
+MyStartUp      START                            ; User passes me word containing location
+                                                ; to use in bank zero
+
+RTL1           equ 1
+RTL2           equ RTL1+3
+ZPToUse        equ RTL2+3
+ToolNum        equ 5                            ; Will be SP+5 just before SetWAP call
+
+               lda ZPToUse, s                   ; Get caller's value
+               pea $8000                        ; Get ready to modify user tool tables
+               phx                              ; Tool set number and function number -
+                                                ; function number will be erased later
+               pea 0                            ; High-order word is zero
+               pha                              ; Low-order word is caller's value
+               lda ToolNum, s                   ; Get tool set number and function number
+               and #$00FF                       ; Eliminate function number (MSB)
+               sta ToolNum, s                   ; Parameter now contains only tool set number
+               _SetWAP                          ; Set our work area pointer
+```

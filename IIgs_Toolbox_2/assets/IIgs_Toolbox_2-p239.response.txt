@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 239
+folio: "16-217"
+---
+
+::::{routine} $D404 SetCharExtra
+Sets the *chExtra* field in the GrafPort to the specified value. The *chExtra* field is used to add width to every character in the font that has width. It does not affect 0 width characters. This field is present because some fonts that look fine in one graphics mode need a little extra space between characters in another mode.
+
+If you set a very large value of *chExtra*, you may have to change the size of the QuickDraw II buffer. See the sections "SetBufDims" and "ForceBufDims" in this chapter.
+
+:::{important}
+SetCharExtra uses FIXED values. You can use the Integer Math Tool Set routine FixRatio to convert values to FIXED values.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, charExtra, "Value for chExtra field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetCharExtra (charExtra );
+
+Fixed       charExtra;
+:::
+::::

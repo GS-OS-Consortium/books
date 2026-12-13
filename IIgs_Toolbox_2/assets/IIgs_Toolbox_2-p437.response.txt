@@ -1,0 +1,59 @@
+---
+title: ""
+pdf_page: 437
+folio: "23-7"
+---
+
+```
+NoErr9    anop
+
+          pha                           ; Space for result
+
+          pea             $0000         ; Don't echo
+
+          _ReadChar                     ; Wait for any key
+
+          bcc             NoErr10       ; If no error
+
+          jmp             ToolError     ; else
+
+NoErr10   anop
+
+          pushlong        #buffer       ; Pointer to input buffer
+
+          pea             $0080         ; Offset into buffer
+
+          pea             $0100         ; 256 characters is max block size
+
+          pea             $0001         ; Echo characters to output device
+
+          _ReadBlock                    ; Wait for any key
+
+          bcc             NoErr11       ; If no error
+
+          jmp             ToolError     ; else
+
+NoErr11   anop
+
+          pushlong        #outstring    ; Pointer to the output device string
+
+          _WriteCString                 ; and send it out
+
+          bcc             NoErr12       ; If no error
+
+          jmp             ToolError     ; else
+
+NoErr12   anop
+
+          pushlong        #ErrString    ; Pointer to the error device string
+
+          _ErrWriteCString              ; and send it out
+
+          bcc             NoErr13       ; If no error
+
+          jmp             ToolError     ; else
+
+NoErr13   anop
+
+          rts
+```

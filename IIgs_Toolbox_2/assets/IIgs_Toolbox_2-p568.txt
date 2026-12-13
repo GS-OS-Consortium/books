@@ -1,0 +1,32 @@
+$440E                GetScroll
+                     Returns the number of pixels by which TaskMaster will scroll the content region when
+                     the user selects the arrows on window frame scroll bars.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         longspace              Long- Space for result
+
+-- theWindowPtr                 Long-POINTER to window's Grafport
+
+                              <-SP
+
+
+Stack after call
+    prevtous contents
+     scrol!Amount                Long- Low word = vertical amount; high word = horizontal amount
+
+                              <-SP
+
+Errors               None
+
+C                    extern pascal Longword GetScroll(theWindowPtr)
+
+                     GrafPortPtr       the WindowPtr ;
+
+
+
+
+25-64       Window Manager routines
+

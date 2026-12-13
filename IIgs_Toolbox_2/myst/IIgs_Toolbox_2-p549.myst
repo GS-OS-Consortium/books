@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 549
+folio: "25-45"
+---
+
+You can also use the following alternate form of the call:
+
+```c
+extern pascal void DragWindow(grid,start,grace,boundsRectPtr,theWindowPtr);
+
+Word	grid;
+
+Point	start;
+
+Word	grace;
+
+Rect *boundsRectPtr;
+
+GrafPortPtr	theWindowPtr;
+```
+
+### Parameter description
+
+**grid** The allowed horizontal resolution movement, as shown in Table 25-7. The *grid* parameter is provided to speed up window moves by eliminating the need for bit shifting, if the *grid* value is the correct value. If *grid* is passed as 0, a default value will be used. The defaults are 4 for 320 mode and 8 for 640 mode. The only allowed values are 1, 2, 4, 8, 16, 32, 64, 128, and so on.
+
+:::{table} DragWindow grid values
+| Value | Window movement
+| 0 | Default value used.
+| 1 | Window can be positioned at any horizontal position.
+| 2 | Window can only be moved a multiple of 2 pixels horizontally.
+| 4 | Window can only be moved a multiple of 4 pixels horizontally.
+| 8 | Window can only be moved a multiple of 8 pixels horizontally.
+:::
+
+**startY and startX** Indicate where the mouse button was pressed, in global coordinates, as stored in the *where* field of the event record. This point is used with the tracked cursor position to compute the movement delta.
+
+(continued)

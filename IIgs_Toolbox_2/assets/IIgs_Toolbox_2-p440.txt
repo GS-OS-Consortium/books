@@ -1,0 +1,32 @@
+$010C         TextBootlnit
+              Initialize,; the Text Tool Set; called only by the Tool Locator.
+
+
+               Warning
+              An application must never make this call.
+
+              TextBootlnit set.s up the default device parameters as follows :
+              • Input device type is BASIC.
+              • Output device type is BASIC.
+               • Error output device type is BASIC.
+               • Input device resides in slot #3.
+               • Output device resides in slot #3.
+               • Error output device resides in slot #3.
+               • Global input AND mask is set to $FF.
+               • Global input OR mask is set to $80.
+               • Global output AND mask is set to $FF.
+               • Global output OR mask is set to $80.
+               • Global error output AND mask is set to $FF.
+               • Global error output OR mask is set to $80.
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              Call must not be made by an application.
+
+
+
+
+23-10    Text Tool Set housekeeping routines
+

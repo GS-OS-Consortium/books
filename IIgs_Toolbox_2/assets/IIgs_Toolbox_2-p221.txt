@@ -1,0 +1,41 @@
+$5004                Pt2Rect
+                     Copies a specified point to the upper left corner of a specified rectangle and another
+                     point to the lower right corner of the rectangle.
+
+Parameters
+
+
+Stack before call
+     previous contents
+--       pointlPtr        --·        Long-POINTER to first source POINT
+
+
+--       point2Ptr        --·        Long-POINTER to second source POINT
+
+
+--        rectPtr           --·      Long-POINTER to destination rectangle
+
+                                    f-SP
+
+
+Stack after call
+
+     previous contents          '
+- - - - - -- - f- SP
+
+
+Errors               None
+
+C                    extern pascal void Pt2Rect (pointlPtr , point2Ptr , rectPtr )
+
+                     Point *pointlPtr ;
+
+                     Point *point2Ptr ;
+
+                     Rect *rectPtr;
+
+
+
+
+                                                                          QuickDraw II routines      16-199
+

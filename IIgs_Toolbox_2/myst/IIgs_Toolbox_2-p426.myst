@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 426
+folio: "22-28"
+---
+
+:::{c}
+extern pascal void SFPPutFile(whereX,whereY,promptPtr,origNamePtr,maxLen,
+dlgTempPtr,dialogHookPtr,replyPtr);
+
+Integer whereX;
+
+Integer whereY;
+
+Pointer promptPtr;
+
+Pointer origNamePtr;
+
+unsigned int maxLen;
+
+DlgTempPtr dlgTempPtr;
+
+VoidProcPtr dialogHookPtr;
+
+SFReplyRecPtr replyPtr;
+:::
+
+You can also use the following alternate form of the call:
+
+:::{c}
+extern pascal void SFPPutFile(where,promptPtr,origNamePtr,maxLen,dlgTempPtr,
+dialogHookPtr,replyPtr);
+
+Point where;
+
+Pointer promptPtr;
+
+Pointer origNamePtr;
+
+unsigned int maxLen;
+
+DlgTempPtr dlgTempPtr;
+
+VoidProcPtr dialogHookPtr;
+
+SFReplyRecPtr replyPtr;
+:::

@@ -1,0 +1,28 @@
+$2D04                GetPenSize
+                     Returns the current pen size to a specified location.
+
+Parameters
+
+Stack before call
+    previous contents
+          pointPtr               Long-POINTER to space for POINT
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+- - - -- - - - - ~ S P
+                             I
+Errors               None
+
+C                    extern pascal void Get PenS i ze (pointPtr )
+
+                     Point *pointPt r ;
+
+
+
+
+16- 132     QuickDraw II routines
+

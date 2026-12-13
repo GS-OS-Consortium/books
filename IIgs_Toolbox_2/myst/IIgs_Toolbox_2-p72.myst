@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 72
+folio: "16-50"
+---
+
+For this scheme to work, two conditions must hold:
+
+1. The *locTable* entry for an undefined character must be the same as the entry for the next defined character. This prevents undefined characters, which have no image in the strike, from interfering with the hunt for images of defined characters.
+
+   Note that there always will be a next defined character because the missing symbol, which serves as a defined character, is tacked on at the end of the strike.
+
+2. To get the character image for the missing symbol, there has to be an entry in the *locTable* following the missing symbol entry. For this reason *locTable[lastChar + 2]* is included and is set equal to the length of the font strike in pixels, ignoring the padding that is added to the font strike to align it to word boundaries.
+
+### Offset/width table
+
+The offset/width table (*owTable*) is an array of integers with an entry for each character code from *firstChar* to *lastChar* + 2. If a character's entry is -1, the character is undefined (missing). Otherwise the entry's low-order and high-order bytes are the character width and character offset, respectively. Both are interpreted as numbers in the range 0–254 (255 is ruled out to avoid the case where both bytes are 255, giving an entry of -1, which would mark a missing character).
+
+The character offset is used to calculate the position of character origin relative to the image in the following way: The offset is added to the font's *kernMax*. The result is the (horizontal) distance, in pixels, from the character origin to the left edge of the image. If the result is negative, then the origin is to the right of the image's left edge (the character kerns leftward). If the result is positive, the origin is to the left of the image's left edge. (A result of 0 means that the character origin sits on the left edge of the image). Because we already know that the character origin must lie on the base line (whose position is determined from ascent and descent), this precisely locates the origin.

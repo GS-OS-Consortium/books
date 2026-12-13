@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 456
+folio: "23-26"
+---
+
+::::{routine} $0DOC GetOutGlobals
+Returns the current values for the output device global parameters.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, andMask, "Global AND mask for output device (low-order byte only)"]
+- [word, orMask, "Global OR mask for output device (low-order byte only)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal TxtMaskRec GetOutGlobals()
+:::
+::::

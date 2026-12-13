@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 270
+folio: "16-248"
+---
+
+::::{routine} $6B04 SetRectRgn
+Destroys previous region information by setting a specified region to a specified rectangle. If the inputs do not describe a valid rectangle, the region is set to the empty region. If the original region was not rectangular, the region is resized.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region being set"]
+- [word, left, "INTEGER; left X coordinate for rectangle"]
+- [word, top, "INTEGER; top Y coordinate for rectangle"]
+- [word, right, "INTEGER; right X coordinate for rectangle"]
+- [word, bottom, "INTEGER; bottom Y coordinate for rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void SetRectRgn(rgnHandle,left,top,right,bottom)
+
+RgnHandle rgnHandle;
+
+Integer left ;
+
+Integer top ;
+
+Integer right;
+
+Integer bottom;
+:::
+::::

@@ -1,0 +1,49 @@
+Table D-1 (continued)
+Routines by tool set/routine number
+Number    Routine               Number    Routine                 Number   Rou tin e
+
+QulckDraw II                    $B704     OpenPicture (Ch. 17)    Desk Manager
+(Chapter 16)                    $B804     PicComment (Ch. 17)     (Chapter 5)
+$9004     HideCursor            $B904     ClosePicture (Ch. 17)   $0105    DeskBootinit
+$9104     ShowCursor            $BA04     DrawPicture (Ch. 17)    $0205    DeskStartUp
+$9204     ObscureCursor         $BB04     KillPicture (Ch. 17)    $0305    DeskShutDown
+$9404     SetFont               $BC04     FramePoly               $0405    DeskVersion
+$9504     GetFont               $BD04     PaintPoly               $0505    DeskReset
+$9604     GetFontinfo           $BE04     ErasePoly               $0605    DeskStatus
+$9704     GetFontGlobals        $BF04     InvertPoly              $0905    SaveScrn
+$9804     SetFontFlags          $C004     FillPoly                $0A05    RestScrn
+$9904     GetFontFlags          $C104     OpenPoly                $0B05    SaveAll
+$9A04     SetTextFace           $C204     ClosePoly               $0C05    RestAll
+$9B04     GetTextFace           $C304     KillPoly                $0E05    InstallNDA
+$9C04     SetTextMode           $C404     OffsetPoly              $0F05    Install CD A
+$9D04     GetTextMode           $C504     MapPoly                 $1105    ChooseCDA
+$9E04     SetSpaceExtra         $C604     SetCli pHandle          $1305    SetDAStrPtr
+$9F04     GetSpaceExtra         $C704     GetClipHandle           $1405    GetDAStrPtr
+$A004     SetForeColor          $C804     SetVisHandle            $1505    OpenNDA
+$A104     GetForeColor          $C904     GetVisHandle            $1605    CloseNDA
+$A204     SetBackColor          $CA04     InitCursor              $1705    SystemClick
+$A304     GetBackColor          $CB04     SetBufDims              $1805    SystemEdit
+$A404     DrawChar              $CC04     ForceBufDims            $1905    SystemTask
+$A504     DrawString            $CD04     SaveBufDims             $1A05    SystemEvent
+$A604     DrawCString           $CE04     RestoreBufDims          $1B05    GetNumNDAs
+$A704     DrawText              $CF04     GetFGSize               $1C05    CloseNDAByWinPtr
+$A804     Char Width            $D004     SetFontID               $1D05    CloseA!lNDAs
+$A904     StringWidth           $D104     GetFontID               $1E05    FixAppleMenu
+$AA04     CStringWidth          $D204     SetTextSize
+$AB04     TextWidth             $D304     GetTextSize
+$AC04     Char Bounds           $D404     SetCharExtra
+$AD04     String Bounds         $D504     GetCharExtra
+$AE04     CStringBounds         $D604     PPToPort
+$AF04     TextBounds            $D704     InflateTextBuffer
+$B004     SetArcRot             $D804     GetROMFont
+$B104     GetArcRot             $D904     GetFontLore
+$B204     SetSysFont
+$B304     GetSysFont
+$B404     SetVisRgn
+$B504     GetVisRgn
+$B604     SetintUse
+
+
+
+D-4       Appendix D: List of Routines by Tool Set Number and Routine Number
+

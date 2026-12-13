@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 167
+folio: "16-145"
+---
+
+::::{routine} $0C04 GetStandardSCB
+Returns a copy of the standard SCB in the low-order byte of the word.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, scb, "Standard SCB (see Figure 16-34)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetStandardSCB ()
+:::
+::::
+
+### Standard SCB
+
+The standard SCB has values as shown in Figure 16-34.
+
+:::{figure} figures/standard-scb.png
+:label: fig-standard-scb
+Standard SCB
+:::

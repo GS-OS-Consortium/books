@@ -1,0 +1,30 @@
+$2C04              SetPenSize
+                   Sets the current pen size to a specified pen size.
+
+Parameters
+
+Stack before call
+    previous contents
+        penWidth                Word-INTEGER; width of pen in pixels
+        penHeight               Word-INTEGER; height of pen in pixels
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetPenSize (penWidth ,penHeight )
+
+                   Word        penWidth;
+
+                   Word        penHeight;
+
+
+
+
+                                                                        QulckDraw II routines   16-237
+

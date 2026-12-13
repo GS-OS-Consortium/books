@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 266
+folio: "16-244"
+---
+
+::::{routine} $2104 SetPortSize
+Changes the size of the current GrafPort's port rectangle. The routine does not affect the pixel image; it just changes the active area of the GrafPort. Normally, the call is made only by the Window Manager.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, portWidth, "width of active area in pixels"]
+- [word, portHeight, "height of active area in pixels"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPortSize(portWidth,portHeight)
+
+Word	portWidth;
+
+Word	portHeight;
+:::
+::::

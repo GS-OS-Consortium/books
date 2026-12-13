@@ -1,0 +1,30 @@
+$C804              SetVisHandle
+                   Sets the visRgn field in the GrafPort to a specified value.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rgnHandle               Long- HANDLE to visible region
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents      '
+- -- - - - --                  f- SP
+
+
+Errors             None
+
+C                  extern pascal void SetVisHandle ( r g nHandle )
+
+                   RgnHandle           rgnHandle ;
+
+
+
+
+                                                                         QuickDraw II routines   16-263
+

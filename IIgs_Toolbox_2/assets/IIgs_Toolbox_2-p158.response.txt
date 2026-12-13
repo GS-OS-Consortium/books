@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 158
+folio: "16-136"
+---
+
+::::{routine} $4304 GetPolySave
+Returns the value of the *polySave* field of the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polySaveValue, "Current polySave value"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longword GetPolySave ( )
+:::
+::::

@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 276
+folio: "16-254"
+---
+
+::::{routine} $8D04 SetStdProcs
+Sets up a specified record of pointers for customizing QuickDraw II operations. At the time of publication, more details were unavailable.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, stdProcRecPtr, "POINTER to stdProcs record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetStdProcs(stdProcRecPtr)
+
+QDProcsPtr stdProcRecPtr;
+:::
+::::

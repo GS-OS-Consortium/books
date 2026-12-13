@@ -1,0 +1,44 @@
+The arrow cursor in 320 mode is defined as shown in the following assembly-language
+fragme nt:
+de   i ' ll , 4 '                       Eleven   slices by   4 words
+
+de   h ' 0000000000000000 '             Cursor   image
+
+de   h ' Of00000000000000'
+
+de   h'OFFOOOOOOOOOOOOO '
+
+de   h ' OFFFOOOOOOOOOOOO '
+
+de   h ' OFFFFOOOOOOOOOOO '
+
+de   h ' OFFFFFOOOOOOOOOO '
+de   h ' OFFFFFFOOOOOOOOO '
+de   h ' OFFFFFFFOOOOOOOO'
+de   h ' OFFOFFOOOOOOOOOO '
+de   h ' OOOOOFFOOOOOOOOO '
+
+de   h ' OOOOOOOOOOOOOOOO '
+
+
+de   h ' FFOOOOOOOOOOOOOO '             Mask image
+
+de   h'FfFOOOOOOOOOOOOO '
+de   h ' FFFFOOOOOOOOOOOO '
+de   h ' FFFFFOOOOOOOOOOO '
+de   h'FFFFFFOOOOOOOOOO '
+de   h ' FFFFFFFOOOOOOOOO '
+de   h ' FFFFFFFFOOOOOOOO '
+de   h ' FFFFFFFFFOOOOOOO '
+de   h ' FFFFFFFFOOOOOOOO '
+de   h ' FFFOFFFFOOOOOOOO '
+de   h ' OOOOOFFFOOOOOOOO '
+
+
+de   i ' 1, 1 '                         Hot   spot
+
+
+
+
+16-38             Chapter 16: QulckDraw II
+

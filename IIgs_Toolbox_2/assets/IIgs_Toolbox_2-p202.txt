@@ -1,0 +1,36 @@
+$3A04              MoveTo
+                   Moves the current pen location to a specified point. The point is specified in local
+                   coordinates .
+
+Parameters
+
+Stack before call
+    previous contents
+            h                      Word-INTEGER; horizontal point in local coordinates
+            V                      Word-INTEGER; vertical point in local coordinates
+                                  f-SP
+
+
+Stack after call
+
+    previous contents         '
+- - - - - - - - - f- SP
+
+
+Errors             None
+
+C                   extern pascal void MoveTo(h,v)
+
+                    Integer          h;
+
+                    Integer          v;
+
+                   You can also use the following alternate form of the call:
+                   extern pascal void MoveTo (point )
+                   Point           point;
+
+
+
+
+16-180    QulckDraw II routines
+

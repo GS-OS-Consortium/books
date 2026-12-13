@@ -1,0 +1,63 @@
+---
+title: ""
+pdf_page: 408
+folio: "22-10"
+---
+
+```
+PromptP640          dc      i'9'
+                    dc      i'88,10,100,200'
+                    dc      i'UserItem+$8000'
+                    dc      i4'0'
+                    dc      i'0'
+                    dc      i'0'
+                    dc      i4'0'
+
+EditP640            dc      i'10'
+                    dc      i'100,10,118,194'
+                    dc      i'EditLine'
+                    dc      i4'0'
+                    dc      i'15'
+                    dc      i'0'
+                    dc      i4'0'
+
+StatTextP640        dc      i'11'
+                    dc      i'12,10,22,200'
+                    dc      i'StatText+$8000'
+                    dc      i4'KbFreeStr'
+                    dc      i'0'
+                    dc      i'0'
+                    dc      i4'0'
+
+CreateButP640       dc      i'12'
+                    dc      i'29,204,41,310'
+                    dc      i'ButtonItem'
+                    dc      i4'FolderStr'
+                    dc      i'0'
+                    dc      i'0'
+                    dc      i4'0'
+
+                    end
+
+320 mode
+
+PutDialog320        start
+                    using   Strings
+
+                    dc      i'0,0,128,270'
+                    dc      i'-1'
+                    dc      i4'0'
+                    dc      i4'SaveButP320'
+                    dc      i4'OpenButP320'
+                    dc      i4'CloseButP320'
+                    dc      i4'NextButP320'
+                    dc      i4'CancelButP320'
+                    dc      i4'ScrollP320'
+                    dc      i4'PathP320'
+                    dc      i4'FilesP320'
+                    dc      i4'PromptP320'
+                    dc      i4'EditP320'
+                    dc      i4'StatTextP320'
+                    dc      i4'CreateButP320'
+                    dc      i4'0'
+```

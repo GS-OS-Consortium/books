@@ -1,0 +1,28 @@
+$7C04              lnvertRgn
+                   Inverts the pixels in the interior of a specified region.
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHandle                 Long-HANDLE to region
+
+                              ~SP
+
+
+Stack after call
+
+    prevtous contents
+- - - - -- - - ~SP
+                             I
+Errors               None
+
+C                    e x ter n pascal void InvertRgn (rgnHandle )
+
+                     RgnH a ndle      rgnHandle ;
+
+
+
+
+16-168      QulckDraw II routines
+

@@ -1,0 +1,49 @@
+Table B-1 (continued)
+Tool set error codes
+Code          Name                 Description
+
+Print Manager codes
+$1301         missingDriver        Specified driver not in the DRIVERS
+                                   subdirectory of the SYSTEM subdirectory
+$1302         portNotOn            Specified port not selected in the control
+                                   panel
+$1303         noPrintRecord        No print record specified
+$1304         badLaserPrep         Version of LaserPrep file in LaserWriter is not
+                                   compatible with this version of Print Manager
+$1305         badLPFile            Version of LaserPrep file in DRIVERS
+                                   subdirectory of SYSTEM subdirectory is not
+                                   compatible with this version of Print Manager
+$1306         papConnNotOpen       Connection can't be established with the
+                                   LaserWriter
+$1307         papReadWriteErr      Read-write error on the LaserWriter
+$1321         startUpAlreadyMade   LLDStartUp call already made
+$1322         invalidCtlVal        Invalid control value specified
+LlneEdit Tool Set codes
+$1401         leDupStrtUpErr       LEStartUp already called
+$1402         leResetError         Can't reset LineEdit
+$1403         leNotActiveErr       LineEdit not active
+$1404         leScrapErr           Desk scrap too big to copy
+Dialog Manager codes
+$150A         baditemType          Inappropriate item type
+$150B         newitemFailed        Item creation failed
+$150C         itemNotFound         No such item
+$150D         notModalDialog       Frontmost window not a modal dialog
+                                   window
+Scrap Manager codes
+$1610         badScrapType         No scrap of this type
+Font Manager codes
+$1B01         fmDupStartUpErr      FMStartUp call already made
+$1B02         fmResetErr           Can't reset the Font Manager
+$1B03         fmNotActiveErr       Font Manager not active
+$1B04         fmFamNotFndErr       Family not found
+$1B05         fmFontNtFndErr       Font not found
+$1B06         fmFontMemErr         Font not in memory
+$1B07         fmSysFontErr         System font cannot be purgeable
+$1B08         fmBadFamNumErr       Illegal family number
+$1B09         fmBadSizeErr         Illegal font size
+$1BOA         fmBadNameErr         Illegal name length
+$1BOB         fmMenuErr            FixFontMenu never called
+$1BOC         fmScaleSizeErr       Scaled size of font exceeds limits
+
+                                                   Appendix B: Tool Set Error Codes   B-5
+

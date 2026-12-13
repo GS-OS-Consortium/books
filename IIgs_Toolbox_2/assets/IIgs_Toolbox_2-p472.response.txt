@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 472
+folio: "23-42"
+---
+
+::::{routine} $180C WriteChar
+Combines a specified character with the output global AND mask and OR mask and writes the character to the output text device.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, theChar, "Character to write (in low-order byte)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+
+:::{c}
+```c
+extern pascal void WriteChar(theChar)
+
+Word    theChar;
+```
+:::
+::::

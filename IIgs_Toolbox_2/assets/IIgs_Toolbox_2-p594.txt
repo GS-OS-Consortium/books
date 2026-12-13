@@ -1,0 +1,27 @@
+Errors        None
+
+C             extern pascal Long PinRect(theXPt,theYPt,theRectPtr)
+
+              Integer       theXPt ;
+
+              Integer       theYPt ;
+
+              RectPointer        theRectPtr ;
+
+              You can also use the following alternate form of the call:
+              extern pascal Long PinRect(thePoint,theRectPtr)
+
+              Point       thePoint;
+
+              RectPointer        theRectPtr;
+
+              •:• Note: C Pascal-type functions do not deal properly with data structures returned
+                  on the stack. The Long result returned by this call can be passed to any calls
+                  requiring a point as a parameter. You cannot use the C dot operator to access the
+                  individual Y and X coordinates within the value returned by this call.
+
+
+
+
+25-90    Window Manager routines
+

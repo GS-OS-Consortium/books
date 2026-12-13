@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 103
+folio: "16-81"
+---
+
+::::{routine} $A604 DrawCString
+Draws a specified C string at the current pen location and updates the pen location.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, cStringPtr, "POINTER to C string"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawCString (cStringPtr)
+
+Pointer       cStringPtr;
+:::
+<span></span>
+::::

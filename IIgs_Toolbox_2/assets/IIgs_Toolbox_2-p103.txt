@@ -1,0 +1,29 @@
+$A604                 DrawCString
+                      Draws a spe cified C string at the current pen location and updates the pen location.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         cStringPtr               Long-POINTER to C string
+
+                                ~SP
+
+
+Stack after call
+
+ previous contents
+- -- -- - --
+                                I~SP
+Errors                None
+
+C                     extern pascal void DrawCString (cStringPtr )
+
+                      Pointer       cStringPtr ;
+
+
+
+
+                                                                           QuickDraw II routines        16-81
+

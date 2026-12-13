@@ -1,0 +1,44 @@
+Errors          None
+
+C               e xtern pascal Longword WindDragRe ct (actionProcPtr , dragPatternPtr ,
+                startX , startY , dragRectPtr,limitRe ctPtr , slopRectPt r,dragFlag)
+
+                VoidProcPtr             actionProcPtr ;
+
+                Pattern            dragPatter n Ptr ;
+
+                Integer            startX ;
+
+                Integer            startY ;
+
+                Rect *dragRectPtr ;
+
+                Rect *limitRectPtr ;
+
+                Rect *slopRectPtr ;
+
+                Word         dragFlag ;
+
+                You can also use the following alternate form of the call:
+                extern pascal Longword WindDragRect(a c ti o~P ro cPtr , dragPatternPtr ,
+                st a rt , d r agRectPtr ,l imit Re ctPtr,slopRe ct Pt r , d r agFlag )
+
+                Vo i d Pro c Ptr        actionProcPtr ;
+
+                Pa ttern           dragPatternPtr ;
+
+                Po i nt       start ;
+
+                Rect *dragRectPtr ;
+
+                Rect *l i mitRectPtr ;
+
+                Rect *slopRectPtr ;
+
+                Word         dragFlag ;
+
+
+
+
+25- 134   Window Manager routines
+

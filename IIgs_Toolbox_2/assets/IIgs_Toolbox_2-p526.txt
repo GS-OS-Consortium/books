@@ -1,0 +1,60 @@
+The inputs to your routine will be as follows:
+
+
+--      infoBarPtr          --·     Long-POINTER to RECT data structure specifying enclosing rectangle
+
+
+--      infoData            --·     Long-wlnjoRefCon value from NewWindow parameter list
+
+-- theWindowPtr             --·     Long-POINTER to window's GrafPort
+
+     RTI        I    RTI            3 bytes- RTL address
+     RTI        1~ SP
+An assembly-language example of a draw information bar routine that prints a string
+looks like this:
+I nf oDefProc       START
+
+theWindow           equ       6
+
+InfoData            equ       theWindow+4
+
+InfoBar             equ       InfoData+4
+
+                    phd                                 Save the current direct page
+
+                    tsc
+
+                    tcd                               ; Switch to direct page in stack
+
+        Position the pen at the text starting point------------------------------------;
+
+                    ldy       Ueft side                 (Where left_side equals 2)
+                                    -
+                    lda       [ InfoBar l, y            Get the left side of the information bar,
+
+                    clc
+
+                    adc       f20                       plus a tab over, to get
+
+                    pha                                 a starting X position (pass to _MoveTo )
+
+
+
+                    ldy       ftop_ side                (Where top_side equals 0 )
+
+                    lda       [InfoBar] ,y              Get the top side of the information bar ,
+
+                    clc
+
+                    adc       uo                        plus enough to verticall y center the text , to
+
+                    pha                                 get   a starting Y position (pass to _MoveTo)
+
+
+
+                     MoveTo                             Move the pen to the starting point.
+
+
+
+25-22       Chapter 25: Window Manager
+

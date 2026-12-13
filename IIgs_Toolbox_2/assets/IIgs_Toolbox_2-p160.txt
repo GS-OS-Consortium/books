@@ -1,0 +1,30 @@
+$1E04              GetPortloc
+                   Gets the current port's loclnfo record and puts it at the specified location.
+
+Parameters
+
+Stack before call
+    previous contents
+         loclnfoPtr             Long-POINTER to space for loclnfo record
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - -- - - --
+                           I~SP
+
+
+Errors             None
+
+C                  e xtern pascal void GetPortLoc ( locinfoPtr )
+
+                   LocinfoPtr        locinfoPt r;
+
+
+
+
+16-138      QulckDraw II routines
+

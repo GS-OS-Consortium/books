@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 591
+folio: "25-87"
+---
+
+**wTitle:** Pointer to window's title. If the window has no title bar, this value can be 0. The first byte in the string should be the length of the string followed by the ASCII characters of the title. The title string should always include a space as the first and last character of the string.
+
+**wRefCon:** Application-defined reference value. This value is reserved for application use and can be any value.
+
+**wZoom:** RECT data structure specifying size and position of the content region when the window is zoomed. If the bottom side of the rectangle is 0, a default RECT will be used. The default is set so the window uses the entire screen.
+
+**wColor:** Pointer to window's color table. This is the color table used to draw the window's frame. NIL uses the default color table.
+
+**wYOrigin:** Vertical offset of content region from data area. This value is the vertical value passed to {call}`SetOrigin` when {call}`TaskMaster` is used to draw inside the content region. It is also used to compute the right (or vertical) scroll bar. Set {I}wYOrigin{i} to 0 if you are not using window frame scroll bars.
+
+**wXOrigin:** Horizontal offset of content region from data area. This value is the horizontal value passed to {call}`SetOrigin` when {call}`TaskMaster` is used to draw inside the content region. It is also used to compute the bottom (or horizontal) scroll bar. Set {I}wXOrigin{i} to 0 if you are not using window frame scroll bars.
+
+**wDataH:** Height of entire data area. Used to compute the right scroll bar. Set it to 0 if you are not using window frame scroll bars.
+
+**wDataW:** Width of entire data area. Used to compute the bottom scroll bar. Set it to 0 if you are not using window frame scroll bars.
+
+**wMaxH:** Maximum content height allowed when growing the window. This value is passed to {call}`GrowWindow` when called by {call}`TaskMaster`. If set to 0, a default value will be used so the window will take up the height of the desktop. Set {I}wMaxH{i} to 0 if your window frame does not have a size box.
+
+**wMaxW:** Maximum content width allowed when growing the window. This value is passed to {call}`GrowWindow` when called by {call}`TaskMaster`. If set to 0, a default value will be used so the window will take up the width of the desktop. Set {I}wMaxW{i} to 0 if your window frame does not have a size box.
+
+**wScrollVer:** Number of pixels to scroll the content region when the up or down arrows are selected in the right scroll bar. Used only if the scroll bar is part of the frame and {call}`TaskMaster` is used. Set {I}wScrollVer{i} to 0 if you are not using window frame scroll bars.
+
+**wScrollHor:** Number of pixels to scroll the content region when the left or right arrows are selected in the bottom scroll bar. Used only if the scroll bar is part of the frame and {call}`TaskMaster` is used. Set {I}wScrollHor{i} to 0 if you are not using window frame scroll bars.
+
+(continued)

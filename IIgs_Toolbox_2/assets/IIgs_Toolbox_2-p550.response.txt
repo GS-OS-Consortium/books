@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 550
+folio: "25-46"
+---
+
+*grace*           The distance, in pixels, that you will allow the cursor to move
+                away from the bounds rectangle before the dragged outline
+                should be snapped back to its starting position. TaskMaster
+                uses 8 for this value. The bounds rectangle is expanded by the
+                value of *grace* to compute the slop rectangle that is passed to
+                DragRect as the *slopRect* parameter. See the section
+                "DragRect" in Chapter 4, "Control Manager," in Volume 1 for
+                more information.
+
+*boundsRectPtr*    Pointer to a RECT data structure, in global coordinates, that is
+                 passed to DragRect as the *limitRect* parameter. See the section
+                 "DragRect" in Chapter 4, "Control Manager," in Volume 1 for
+                 more information. If NIL is passed for the pointer, the bounds
+                 of the desktop, minus 4 all around, will be used.

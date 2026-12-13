@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 607
+folio: "25-103"
+---
+
+::::{routine} $430E SetMaxGrow
+Sets the maximum values to which a specified window's content region can grow.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, maxWidth, "Maximum content width in pixels"]
+- [word, maxHeight, "Maximum content height in pixels"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMaxGrow (maxWidth , maxHeight , theWindowPtr )
+
+Word         maxWidth;
+
+Word         maxHeight;
+
+GrafPortPtr         theWindowPtr ;
+:::
+════
+::::

@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 383
+folio: "21-23"
+---
+
+### Jump table addresses
+
+Table 21-5 illustrates the format of the jump table addresses used by the Sound Tool Set low-level routines.
+
+:::{table} Jump table addresses for Sound Tool Set low-level routines
+| Routine | Offset | Constant | Address format ||||
+| | | | 8 bits | 8 bits | 8 bits | 8 bits
+| Read Register | $00 | readRegister | Address low | Address high | Bank | $00
+| Write Register | $04 | writeRegister | Address low | Address high | Bank | $00
+| Read RAM | $08 | readRam | Address low | Address high | Bank | $00
+| Write RAM | $0C | writeRam | Address low | Address high | Bank | $00
+| Read Next | $10 | readNext | Address low | Address high | Bank | $00
+| Write Next | $14 | writeNext | Address low | Address high | Bank | $00
+| Oscillator table | $18 | oscTable | Address low | Address high | Bank | $00
+| Generator table | $1C | genTable | Address low | Address high | Bank | $00
+| GCB address table | $20 | gcbAddrTable | Address low | Address high | Bank | $00
+| Disable increment | $24 | disableInc | Address low | Address high | Bank | $00
+:::

@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 480
+folio: "24-2"
+---
+
+:::{table} Tool Locator routines and their functions
+| Routine | Description
+| Housekeeping routines |
+| {call}`TLBootInit` | Initializes the Tool Locator and all other ROM-based tool sets—must not be called by an application
+| {call}`TLStartUp` | Starts up the Tool Locator for use by an application
+| {call}`TLShutDown` | Shuts down the Tool Locator when an application quits
+| {call}`TLVersion` | Returns the version number of the Tool Locator
+| {call}`TLReset` | Resets the Tool Locator and all other ROM-based tool sets when the system is reset—must not be called by an application
+| {call}`TLStatus` | Indicates whether the Tool Locator is active
+| Tool locating routines |
+| {call}`LoadTools` | Ensures that specified system tool sets are available and have specified minimum version numbers
+| {call}`LoadOneTool` | Ensures that a specified system tool set is available and has a specified minimum version number
+| {call}`UnloadOneTool` | Unloads a specified tool set from memory
+| {call}`GetFuncPtr` | Returns an entry in the function pointer table for a specified function in a specified tool set
+| {call}`GetTSPtr` | Returns the pointer to the function pointer table of a specified tool set
+| {call}`SetTSPtr` | Installs the pointer to a function pointer table in the appropriate tool pointer table
+| {call}`GetWAP` | Gets the pointer to the work area for a specified tool set
+| {call}`SetWAP` | Sets the pointer to the work area for a specified tool set
+| {call}`TLMountVolume` | Displays on the Super Hi-Res display a simulated dialog box that your application can use to ask the user to mount a volume
+| {call}`TLTextMountVolume` | Displays on the 40-column text screen a simulated dialog box that your application can use to ask the user to mount a volume
+| {call}`SaveTextState` | Saves the state of the text screen and forces the hardware to display the text screen regardless of the display mode in use
+| {call}`RestoreTextState` | Restores the state of the text screen from a specified handle and disposes of the handle
+| {call}`MessageCenter` | Allows applications to communicate with each other
+:::

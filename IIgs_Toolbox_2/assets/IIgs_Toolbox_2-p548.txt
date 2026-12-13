@@ -1,0 +1,47 @@
+$1AOE                DragWindow
+                     Pulls around a dotted outline of a specified window, following the movements of the
+                     mouse until the mouse button is released. When the button is released, DragWindow
+                     calls MoveWindow to move the specified window to the location to which it was
+                     dragged. The window will be dragged and moved in its current plane.
+                     When there is a mouse-down event in the drag region of the specified window and
+                     TaskMaster is not being used, the application should call DragWindow with startY,
+                     startX equal to the point where the mouse button was pressed (in global coordinates,
+                     as stored in the where field of the event record).
+Parameters
+
+Stack before call
+      previous contents
+            grid                     Word-Drag resolution, zero for default (see Table 25-7)
+           startX                    Word-Starting X coordinate of cursor, in global coordinates
+            startY                   Word-Starting Y coordinate of cursor, in global coordinates
+            grace                    Word-Grace buffer around bounds
+
+ -- boundsRectPtr           --·      Long-POINTER to RECT structure for cursor boundary, NIL for default
+
+ --    theWindowPtr         --·      Long-POINTER to window's GrafFort
+                                  ~SP
+
+Stack after call
+
+      previous contents
+--------~SP
+                               I
+Errors               None
+
+C                    extern p a scal void DragWindow( grid , start X, startY , grace , boundsRectPtr ,
+                     theWin dowPtr )
+
+                     Word          gri d;
+
+                     Integer           startX ;
+
+                     Integer           start Y;
+
+                     Word          grace ;
+
+                     Rect *boundsRectPtr ;
+
+                     GrafPortPtr             theWi ndowP t r ;
+
+25-44       Window Manager routines
+

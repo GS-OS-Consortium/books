@@ -1,0 +1,22 @@
+ Errors         None
+
+ C              extern pascal Boolean TrackZoom ( startX , startY , theWindowPtr )
+
+                Integer       startX ;
+
+                Integer       startY ;
+
+                GrafPortPtr           the WindowPtr ;
+
+                You can also use the following alternate form of the call:
+                extern pascal Boo l ean Trac k Zoom ( start, t h eWi ndowPtr )
+
+                Point       start ;
+
+                GrafPortPtr           theWindowPtr ;
+
+
+
+
+25- 130   Window Manager routines
+

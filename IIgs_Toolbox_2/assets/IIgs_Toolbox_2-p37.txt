@@ -1,0 +1,44 @@
+The port rectangle can coincide with the boundary rectangle, or it can be different.
+You can think of it as a movable opening that allows access to all or part of the pixel
+image. As Figure 16-5 shows, QuickDraw II can draw only where the boundary
+rectangle and port rectangle overlap.
+
+(0,0)
+
+        , 1/                                 Boundary rectang le
+
+        -0-
+        / I "
+                          (200,200)
+                                                      Port rectangle
+
+
+                           0
+
+
+
+
+Figure 16-5
+Boundary rectangle / port rectang le intersection
+
+The clipping region (as specified by the cltpRgn field in the Grafport) is provided
+for an application to use. When a GrafPort is opened or initialized, the clipping
+region is set to the entire coordinate plane (effectively preventing any clipping from
+occuring). The program can use the clipping region any way it wants. Drawing to a
+pixel image through a Grafport occurs only inside the clipping region.
+The visible region (as specified by the visRgn field in the Grafport) is normally
+maintained by the Window Manager. An application can have multiple windows on
+the screen, each one associated with a GrafPort. Windows can overlap, and each
+port's visible region represents the parts of the window that are visible.
+•!• Note: When using GrafPorts that are not associated with windows, it is up to your
+    application to maintain the visible region. When a Grafport is opened or
+    initialized, its visRgn field is set to be equal to the portRect field. It will stay that
+    way until your program changes it.
+In summary, drawing occurs in a pixel image only in the intersection of the boundary
+rectangle, port rectangle, clipping region, and visible region.
+
+
+
+
+                                                          Drawing to the screen and elsewhere   16-15
+

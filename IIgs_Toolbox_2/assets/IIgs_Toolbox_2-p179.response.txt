@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 179
+folio: "16-157"
+---
+
+::::{routine} $D704 InflateTextBuffer
+Ensures that the text buffer is big enough to handle a font with the specified width and height, increasing it if necessary.
+
+This routine is usually used only by the Font Manager, but you may need it if your application is dealing with fonts without the Font Manager's help.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newWidth, "INTEGER; width of font"]
+- [word, newHeight, "INTEGER; height of font"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InflateTextBuffer (newWidth,newHeight)
+
+Word        newWidth;
+Word        newHeight;
+:::
+::::

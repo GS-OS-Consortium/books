@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 133
+folio: "16-111"
+---
+
+::::{routine} $3504 GetBackPat
+Copies the current background pen pattern from the current GrafPort to a specified location.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, patternPtr, "POINTER to location for pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetBackPat (patternPtr )
+
+Pattern        patternPtr;
+:::
+::::

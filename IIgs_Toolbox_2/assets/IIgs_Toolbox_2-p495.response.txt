@@ -1,0 +1,38 @@
+---
+pdf_page: 495
+folio: "24-17"
+---
+
+::::{routine} $1301 SaveTextState
+Saves the state of the text screen and forces the hardware to display the text screen regardless of the display mode in use. The routine does not initialize the Text Tool Set.
+
+:::{important}
+This routine is available only in Version 2.1 or later of the Tool Locator.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, stateHandle, "HANDLE to state record (see Table 24-4)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Handle SaveTextState()
+:::
+::::
+
+(continued)

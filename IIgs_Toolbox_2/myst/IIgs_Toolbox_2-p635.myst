@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 635
+folio: "25-131"
+---
+
+::::{routine} $3C0E ValidRect
+Removes a specified rectangle from the update region of the window whose GrafPort is the current port and tells the Window Manager to cancel any updates accumulated for that rectangle. The rectangle is clipped to the window's content region and is given in local coordinates.
+
+:::{important}
+This routine changes the coordinates you give it. Save the coordinates if you need to restore them later.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, goodRectPtr, "POINTER to RECT specifying rectangle to be removed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ValidRect(goodRectPtr)
+
+Rect *goodRectPtr;
+:::
+::::

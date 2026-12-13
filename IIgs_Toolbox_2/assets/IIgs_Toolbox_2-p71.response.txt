@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 71
+folio: "16-49"
+---
+
+Because all the characters of a font have the same height, the font strike is just one long pixel image with no jumps or undefined stretches and with a height of *fRectHeight*. The strike is padded on the right, if necessary, with enough extra pixels on each row to make the row width a multiple of 16---that is, to make each row an integral number of words. This width, measured in words, is found in the *rowWords* field of the font record.
+
+### Defined versus undefined characters
+
+Not every possible ASCII code must have a character image in the font strike. The font may leave some characters undefined; these are called **missing characters**. Every character with a code less than *firstChar* or greater than *lastChar* + 1 is undefined. There may be other undefined characters as well. The offset/width table (*owTable*) has an entry for every code from *firstChar* to *lastChar* + 2, inclusive. If a character's entry in the offset/width table is -1 ($FFFF), the character is undefined or missing.
+
+Character code *lastChar* + 1 is a special case. Immediately following *lastChar* in the font strike is a character (known as the **missing symbol**) that is to be used in place of any missing character. This character must be present in the font strike. It has entries in the *locTable* and the *owTable*, and its entry in the *owTable* must not be -1. For all purposes, the missing symbol is a defined character with ASCII code *lastChar* + 1. In many fonts, the missing symbol is a hollow rectangle; in the current system font, it is a white-on-black question mark.
+
+Whenever the QuickDraw II text-handling routines encounter a missing character---less than *firstChar*, greater than *lastChar* + 1, or having an *owTable* entry of -1---the routines immediately substitute the missing symbol for the character, using the missing symbol's character image, *locTable* entry, and *owTable* entry wherever needed.
+
+### Location table
+
+The **location table** (*locTable*) is an array of integers with an entry for each character code from *firstChar* to *lastChar* + 2. It is used to find character images in the font strike. For each defined character, the *locTable* entry gives the distance, in pixels, from the beginning of the font strike to the beginning of the character's image in the font strike ("beginning," here, means left edge). This indicates where the character image starts. To see where it ends, take the next *locTable* entry (the beginning of the next character image) and subtract 1. Because the character images abut each other, this will give you the precise limits of the character image. The image width of a defined character with code *C* is *locTable*[*C* + 1] - *locTable*[*C*]. This may be 0.

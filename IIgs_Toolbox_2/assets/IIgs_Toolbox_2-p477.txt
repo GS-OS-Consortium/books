@@ -1,0 +1,32 @@
+Table 23-5
+Text Tool Set error codes
+Code       Name                      Description
+
+
+$0C01      badDevType                Illegal device type
+$0C02      badDevNum                 Illegal device number
+$0C03      bad.Mode                  Illegal operation
+$0C04      unDefHW                   Undefined hardware error
+$0C05      lostDev                   Lost device: device no longer on-line
+$0C06      lostFile                  File no longer in diskette directory
+$0C07      badTitle                  Illegal filename
+$0C08      noRoom                    Insufficient space on specified diskette
+$0C09      noDevice                  Specified volume not on-line
+$0COA      noFile                    Specified file not in directory of specified volume
+$0COB      dupFile                   Duplicate file: attempt to rewrite a file when a file
+                                     of that name already exists
+$0COC      notClosed                 Attempt to open file that is already open
+$0COD      notOpen                   Attempt to access a closed file
+$0COE      badFormat                 Error in reading real or integer number
+$0COF      ringBuffOFlo              Ring buffer overflow: characters arriving faster
+                                      than the input buffer can accept them
+$0C10      writeProtected            Specified diskette is write-protected
+$0C40      devErr                    Device error: device failed to complete a read or
+                                      write correctly
+Note: With the exception of badDevType , the errors should occur only for Pascal devices.
+
+
+
+
+                                                                           Text Tool Set summary   23-47
+

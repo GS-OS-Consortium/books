@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 55
+folio: "16-33"
+---
+
+Pixels in 640 mode are represented in memory by two-bit integers. With two bits, there are only four possible pixel values to offset into the color table. To avoid limiting 640 mode to only four colors, however, each four adjacent pixels in 640 mode use four different parts of the same color table; a color table, then, consists of four **minipalettes**, which needn't have the same sets of master colors. Therefore, although each individual pixel in 640 mode can have one of only four colors, groups of four pixels can have a total of 16 colors from which to choose, as shown in Figure 16-21.
+
+:::{figure} figures/accessing-the-color-table-in-640-mode.png
+:label: fig-accessing-the-color-table-in-640-mode
+Accessing the color table in 640 mode
+:::
+
+How to use this ability to create a large variety of colors is described in the section "Dithered Colors in 640 Mode" in this chapter.

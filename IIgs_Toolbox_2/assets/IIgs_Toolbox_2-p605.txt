@@ -1,0 +1,38 @@
+$160E              SetlnfoDraw
+                   Sets the pointer to a routine that draws the information bar for a specified window. If
+                   the window has an information bar, the standard window definition procedure calls
+                   this routine whenever the window's frame needs to be drawn. See the section "Draw
+                   Information Bar Routine" in this chapter for more information about the draw
+                   routine .
+
+Parameters
+
+Stack before call
+    previous contents
+
+      infoDrawPtr              Long-POINTER to draw information bar routine
+
+
+-- theWindowPtr                Long-POINTER to window's Gra£Port
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void Set i nfoDraw ( infoDra wPtr , theWindowPtr )
+
+                   VoidProcPtr        infoDrawPtr ;
+
+                   GrafPortPtr        theWindowPtr ;
+
+
+
+
+                                                                   Window Manager ro utines         25-101
+

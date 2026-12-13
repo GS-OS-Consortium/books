@@ -1,0 +1,52 @@
+---
+title: ""
+pdf_page: 552
+folio: "25-48"
+---
+
+::::{routine} $170E FindWindow
+Tells which part of which window, if any, the cursor was in when the user pressed the mouse button. If it was pressed in a window, the *whichWindowPtr* parameter is set to the window port pointer; otherwise, it's set to NIL.
+
+When a mouse-down event occurs, the application should, if not using TaskMaster, call FindWindow with *pointX* and *pointY* equal to the point where the cursor was when the user pressed the mouse button (in global coordinates, as stored in the *where* field of the event record).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, [whichWindowPtr, whichWindowPtr], "POINTER to space to store pointer to window; NIL if not found"]
+- [word, pointX, "X point to check, in global coordinates"]
+- [word, pointY, "Y point to check, in global coordinates"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, location, "Mouse-down event location (see Table 25-8)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word FindWindow(whichWindowPtr , pointX , pointY )
+
+GrafPortPtr *whichWindowPtr ;
+
+Integer pointX ;
+
+Integer pointY ;
+
+You can also use the following alternate form of the call:
+extern pascal Word FindWindow (whichWindowPtr , point)
+
+GrafPortPtr *whichWindowPtr ;
+Point point ;
+:::
+::::

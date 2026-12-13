@@ -1,0 +1,33 @@
+$460E                GetPage
+                     Returns the number of pixels by which TaskMaster will scroll the content region when
+                     the user selects the page regions on window frame scroll bars.
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+         longspace              Long-Space for result
+
+-- theWindowPtr                 Long-POINTER to window's GrafFort
+
+                             ~SP
+
+
+Stack after call
+    previous contents
+        pageAmount              Long-Low word = vertical amount; high word = horizontal amount
+
+                             ~SP
+
+Errors               None
+
+C                    extern pascal Longword GetPage (theWindowPtr )
+
+                     GrafPortPtr       theWindowPtr ;
+
+
+
+
+25-62       Window Manager routines
+

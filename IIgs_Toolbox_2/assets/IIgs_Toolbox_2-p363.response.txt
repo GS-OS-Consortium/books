@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 363
+folio: "21-3"
+---
+
+## Sound hardware
+
+The {iigs}`Apple IIGS` sound hardware supports two sound subsystems. The first subsystem is an extension of the Apple IIe sound capabilities. Using this subsystem, applications toggle a soft switch, which in turn generates clicks in a speaker. In addition, the {iigs}`IIGS` allows the application to control the volume of the speaker.
+
+The second subsystem uses a digital oscillator chip (DOC) and 64K of dedicated RAM. The *Sound Tool Set* contains all of the firmware routines required to access the sound hardware. Figure 21-1 shows the major functional blocks of the sound hardware.
+
+:::{figure} figures/sound-hardware-block-diagram.png
+:label: fig-21-1
+Sound hardware block diagram
+:::

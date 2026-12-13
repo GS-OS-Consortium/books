@@ -1,0 +1,30 @@
+$1C04                GetPort
+                     Returns a pointer to the current Grafl>ort.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+
+         resultPtr               Long-POINTER to GrafPort
+
+                              ~SP
+
+Errors               None
+
+C                    e x tern pascal GrafPortPt r GetP o r t()
+
+
+
+
+                                                                   QuickDraw II ro utines   16- 137
+

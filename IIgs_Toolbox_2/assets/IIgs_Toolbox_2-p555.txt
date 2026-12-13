@@ -1,0 +1,36 @@
+$480E                GetContentDraw
+                     Returns the pointer to the routine that draws the content region of a specified window.
+                     TaskMaster calls this routine when it gets an update event for that window. See the
+                     section "Draw Content Routine" in this chapter for more information about the draw
+                     routine.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+-- theWindowPtr                  Long-POINTER to window's GrafFort
+
+                              f-SP
+
+
+Stack after call
+    previous contents
+
+-- contentProcPtr                Long-POINTER to routine called to draw content region
+
+                              f-SP
+
+Errors               None
+
+C                    exter n p a scal VoidProcPtr GetContentDraw (theWindowPtr )
+
+                     GrafPortPtr       theWindo wPtr ;
+
+
+
+
+                                                                     Window Manager routines          25-51
+

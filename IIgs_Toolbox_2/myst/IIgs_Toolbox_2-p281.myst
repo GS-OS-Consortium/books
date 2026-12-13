@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 281
+folio: "16-259"
+---
+
+::::{routine} $9C04 SetTextMode
+Sets the text mode to a specified value. There are eight text-only modes (four modes and their opposites), as shown in Table 16-10. The fastest modes are the modes that only transfer the foreground to the destination. The fastest of the foreground modes are modeForeOR and modeForeXOR; modeForeBIC is almost as fast, and modeForeCOPY is the slowest.
+
+In addition to the text-only modes, the pen modes apply to text. See the section "SetPenMode" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textMode, "INTEGER; text mode (see Table 16-10)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetTextMode (textMode)
+
+Word        textMode;
+:::
+     (continued)
+::::

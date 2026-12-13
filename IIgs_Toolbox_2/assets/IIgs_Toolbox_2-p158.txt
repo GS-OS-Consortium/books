@@ -1,0 +1,30 @@
+$4304                Get PolySave
+                     Returns the value of the polySave field of the GrafPort.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              ~ SP
+
+
+
+Stack after call
+    previous contents
+
+- - polySaveValue                Long-Current polySave value
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal Longword GetPolySave ( )
+
+
+
+
+16-136      QuickDraw II routines
+

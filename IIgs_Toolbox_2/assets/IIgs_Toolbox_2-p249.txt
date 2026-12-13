@@ -1,0 +1,34 @@
+$D004              SetFontlD
+                   Sets the Jont!D field in the GrafPort. This routine does not change the current font.
+                   SetFontID is designed for use by the Font Manager for the benefit of the picture
+                   routines. The picture routines use the font ID to try to find the font the application
+                   really wanted to draw with, rather than the one that was available when the picture was
+                   recorded .
+
+Parameters
+
+Stack before call
+    previous contents
+
+         Jont!D                  Long-Font ID
+
+                                ~SP
+
+
+Stack after call
+
+    previous contents       '
+--------~SP
+
+
+Errors             None
+
+C                  extern pascal void SetFontID ( fo ntID )
+
+                   FontID        fontID ;
+
+
+
+
+                                                                        QulckDraw II routines      16-227
+

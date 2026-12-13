@@ -1,0 +1,53 @@
+wDispose: remove a window
+The Window Manager's CloseWindow and DisposeWindow procedures send this
+message so your routine can carry out any additional actions required whe.':l
+disposing of the window. The routine might, for example, release space that was
+allocated by the initialize routine. The routine is called before all controls in the
+wControls and wFrameCtrls lists are removed via a KillControls call to the Control
+Manager, the port is closed, and the window record freed. Return O to continue
+closing or 1 to abort closing.
+
+
+
+wGrow: draw the outline of a window
+The params parameter is a pointer to a RECT data structure defining a rectangle.
+Your routine should draw an outline image of your window that would fit the specified
+rectangle. The Window Manager requests this operation repeatedly as the user drags
+inside the grow region. Your routine should use the GrafPort's current pen pattern
+and pen mode.
+
+
+
+
+Origin movement
+This section describes in detail how the origin of a window can change and what the
+effects of that change are. To benefit from the following discussion, you should
+already be familiar with QuickDraw II's explanation of ports and boundsRect.
+The origin of a window is what allows data to be scrolled and drawing to occur in the
+proper place after a scroll. In Figure 25-15, the gray area is a screen with the pixel in
+its upper left corner being 0,0 (coordinates are shown here as Y,X). The window port
+appears on the screen at 65,50 to 85,80. These points are called global coordinates.
+To draw the house, the X coordinate of the left side would be 60; that is, it would be 10
+pixels inside the window port.
+
+              0     50
+          0
+
+                                     Screen
+         65
+
+                         ~
+                                                I+- Bounds rectangle
+
+
+Window port
+                                                  85
+
+
+
+                                    80
+
+Figure 25-15
+Window origin
+                                                                             Origin movement   25-29
+

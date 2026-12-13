@@ -1,0 +1,47 @@
+                If low word of wmTaskData (menu item ID) = 250, 251, 252,
+                253, or 254 (edit item):
+                {
+                        Calls Desk Manager routine SystemEdit with ID of
+                        special edit menu item.
+                        If SystemEdit returns FALSE:
+                        {
+                                Low word of wmTaskData = ID of selected
+                                menu item.
+                                High word of wmTaskData = ID of menu
+                                from which selection was made.
+                                Returns winSpecia l ($0019).
+
+                        (Top system window handled the special menu item
+                        selection.)
+                        Calls the Menu Manager routine HiliteMenu to
+                        unhighlight the selected menu.
+                        Low word ofTaskData = wCalledSysEdit
+                        ($001E).
+                        Returns nullEvt ($0000).
+
+                (Low word of wmTaskData (menu item ID) > 255.)
+                Low word of wmTaskData = ID of selected menu item.
+                High word of wmTaskData = ID of menu from which
+                selection was made.
+                Returns winMenuBar ($0011).
+        } (end menu selection)
+        (end FindWindow winMenuBar)
+If FindWindow returns a negative value:
+{
+        If wmTaskMask bit tmSysClick (bit 5) = 0:
+        {
+                wmTaskData = window pointer returned from FindWindow.
+                Returns result from FindWindow.
+
+        Calls Desk Manager routine SystemClick with result from
+        FindWindow.
+        wmTaskData low word = wClickCalled ($0012).
+        Returns nullEvt ($0000).
+
+                                                                  (co ntinued)
+
+
+
+
+                                                       Window Manager routines   25-123
+

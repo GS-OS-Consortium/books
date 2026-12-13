@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 141
+folio: "16-119"
+---
+
+::::{routine} $9504 GetFont
+Returns a handle to the current font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontHandle, "HANDLE to font"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal FontHndl GetFont ()
+:::
+::::

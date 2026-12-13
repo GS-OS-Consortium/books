@@ -1,0 +1,39 @@
+Using QuickDraw II Auxiliary
+This section discusses how the QuickDraw II Auxiliary routines fit into the general flow
+of an application and gives you an idea of which routines you'll need to use under
+normal circumstances. Each routine is described in detail later in this chapter.
+QuickDraw II Auxiliary depends on the presence of the tool sets shown in Table 17-2
+and requires that at least the indicated version of the tool set be present.
+
+Table 17-2
+Quick Draw II Auxiliary-other tool sets required
+Tool set      Tool set                     Minimum version
+number        name                         needed
+
+
+$0 1   #01    Tool Locator                 1.0
+$02    #02    Memory Manager               1.0
+$03    #03    Miscellaneous Tool Set       1.0
+$04    #04    QuickDraw II                 1.2
+
+In addition, if your application is using the DrawPicture routine, the Font Manager
+(tool set number $1B) must be loaded and started up.
+The first QuickDraw II Auxiliary call your application must make is QDAuxStartUp.
+Conversely, when you quit your application, you must make the QDAuxShutDown
+call.
+The OpenPicture begins the picture definition process. While OpenPicture is in
+effect, QuickDraw II drawing commands and any comments from PicComment calls
+are recorded and placed in the picture definition. When your application is through
+recording the picture, use the ClosePicture routine to stop the picture definition
+process and the DrawPicture routine to draw the picture in the destination rectangle.
+Finally, when you are completely through with a picture, you can use the KillPicture
+routine to release the memory the picture occupies.
+Your application can draw an icon by using a Drawlcon call, produce a cursor that
+looks like a watch by using a WaitCursor call, or copy a pixel image from one place to
+another by using a CopyPixels call.
+
+
+
+
+                                                                Using QuickDraw II Auxiliary   17-5
+

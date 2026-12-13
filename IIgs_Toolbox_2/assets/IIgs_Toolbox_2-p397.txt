@@ -1,0 +1,45 @@
+Table 21-6 (continued)
+Sound Tool Set constants
+Name                    Value     Description
+
+Generator status word
+genAvail                $0000     Generator available
+ff Syn th               $0100     Free-Form Synthesizer
+note Syn th             $0200     Note Synthesizer
+lastBlock               $8000     Last block of wave
+
+Table 21-7
+Sound Tool Set data structures
+Name            Offset    Type             Definition
+
+SoundParamBlock (sound parameter block)
+waveStart       $00       Pointer          Starting address of wave
+waveSize        $04       Word             Waveform size in pages
+freqOffse t     $06       Word             Output sample rate
+docBuffer       $08       Word             DOC buffer start address; low-order byte= 0
+bufferSize      $0A       Word             DOC buffer start address; high-order byte = 0
+nextWavePtr     $0C       SoundPBPtr       Pointer to start of next wave's parameter block
+volSetting      $10       Word             DOC volume setting; high-order byte = 0
+Note: The actual assembly-language equates have a lowercase letter o in front of all names
+given in this table.
+
+Table 21-8
+Sound Tool Set error codes
+Code        Name                           Means
+
+$0810       noDOCFndErr                    No DOC or RAM found
+$0811       docAddrRngErr                  DOC address range error
+$0812       noSAppinitErr                  No SoundStartUp call made
+$0813       invalGenNurnErr                Invalid generator number
+$0814       synthModeErr                   Synthesizer mode error
+$0815       genBusyErr                     Generator already in use
+$0817       mstrIRQNotAssgnErr             Master IRQ not assigned
+$0818       sndAlreadyStrtErr              Sound Tool Set already started
+$08FF       unclaimedSndintErr             Unclaimed sound interrupt error
+                                           (reported through System Failure Manager)
+
+
+
+
+                                                                        Sound Tool Set summary   21-37
+

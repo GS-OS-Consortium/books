@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 199
+folio: "16-177"
+---
+
+::::{routine} $8C04 MapRgn
+Maps a specified region from a source rectangle to a destination rectangle.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, mapRgnHandle, "HANDLE to region to be mapped"]
+- [long, srcRectPtr, "POINTER to RECT defining source rectangle"]
+- [long, destRectPtr, "POINTER to RECT defining destination rectangle"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void MapRgn(mapRgnHandle, srcRectPtr, destdRectPtr)
+
+RgnHandle mapRgnHandle;
+
+Rect *srcRectPtr;
+
+Rect *destdRectPtr;
+:::
+::::

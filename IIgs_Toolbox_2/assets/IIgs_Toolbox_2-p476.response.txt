@@ -1,0 +1,28 @@
+---
+title: "Text Tool Set summary"
+pdf_page: 476
+folio: "23-46"
+---
+
+## Text Tool Set summary
+
+This section briefly summarizes the constants and tool set errors contained in the {iigs}`Text Tool Set`. There are no predefined data structures for the {iigs}`Text Tool Set`.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} Text Tool Set constant
+| Name | Value | Description
+| **Echo flag values** | |
+| noEcho | $0000 | Don't echo characters to output device
+| echo | $0001 | Echo characters to output device
+| **Device numbers** | |
+| input | $0000 | Input device
+| output | $0001 | Output device
+| errorOutput | $0002 | Error output device
+| **Device types** | |
+| basicType | $0000 | Basic device type
+| pascalType | $0001 | Pascal device type
+| ramBased | $0002 | RAM-based device type
+:::

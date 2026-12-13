@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 685
+folio: "G-5"
+---
+
+**character:** (1) Any symbol that has a widely understood meaning and thus can convey information. Some characters—such as letters, numbers, and punctuation—can be displayed on the monitor screen and printed on a printer. Most characters are represented in the computer as 1-byte values. (2) In QuickDraw II, a single ASCII character.
+
+**character bounds rectangle:** The rectangle that determines the extent of the background pixels of a character.
+
+**character bounds width:** The width of a character's character bounds rectangle.
+
+**character device:** A device that transfers data to or from a computer as a stream of individual characters. Keyboards and printers are character devices.
+
+**character image:** The part of a font strike that represents a character in a font.
+
+**character image width:** The number of columns in a character image.
+
+**character origin:** The point on the base line used as a reference location for drawing a character.
+
+**character position:** An index into LineEdit text, with position 0 corresponding to the first character.
+
+**character rectangle:** A rectangle that encloses a character image. Its width is equal to the image width of the character; its height is equal to the character height.
+
+**character width:** The number of pixels the pen position is to be advanced after the character is drawn.
+
+**check box:** A small box associated with an option in a dialog box. When the user clicks the check box, that may change the option or affect related options. See also **radio button**.
+
+**Choose Printer dialog box:** A Print Manager dialog box that lets the user select a printer or port for printing.
+
+**chunkiness:** The number of bits required to describe the state of a pixel in a pixel image.
+
+**chunky pixels:** A method of representing images in computer memory. In chunky pixel organization, a number of consecutive bits in memory combine to specify the state of a single pixel in the image. Consecutive groups of bits (the size of the group is equal to the image's chunkiness) define adjacent pixels in the image. Compare **bit plane**.
+
+**clamp values:** The X- and Y-limits, in terms of pixels, on cursor position controlled by mouse movement.
+
+**classic desk accessory (CDA):** Desk accessories designed to execute in a nondesktop-, nonevent-based environment. Compare **new desk accessory**.
+
+**click:** To position the pointer on something, and then to press and quickly release the mouse or alternative pointing device's button.
+
+**clip:** To restrict drawing to within a particular boundary; any drawing attempted outside that boundary does not occur.
+
+**Clipboard:** The holding place for the material the user last cut or copied; a buffer area in memory. Information on the Clipboard can be inserted (pasted) into documents. In memory, the contents of the clipboard are called the *desk scrap*.
+
+**clipping region:** The region to which an application limits drawing in a GrafPort.
+
+**clock:** (1) The timing circuit that controls execution of a microprocessor. Also called *system clock*. (2) An integrated circuit, often with battery-backup memory, that gives the current date and time.

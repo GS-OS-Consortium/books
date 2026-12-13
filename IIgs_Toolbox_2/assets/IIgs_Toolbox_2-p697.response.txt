@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 697
+folio: "G-17"
+---
+
+**menu bar:** The horizontal strip at the top of the screen that contains menu titles for the pull-down menus.
+
+**menu bar record:** A data structure that contains the menu position, color, menu lists, item lists, and other flags the Menu Manager needs to manage menus.
+
+**menu definition procedure:** A procedure used to define the appearance and behavior of a custom menu.
+
+**menu ID:** A number in the menu record that identifies an individual menu.
+
+**menu item:** On a menu, the text of a command or a line dividing groups of choices.
+
+**menu line:** A line of text plus code characters that defines the appearance of a particular menu title.
+
+**Menu Manager:** The {iigs}`Apple IIGS` Tool Set that maintains the pull-down menus and the items in the menus.
+
+**menu record:** A data structure that provides information about one of the menus in a menu bar.
+
+**m flag:** One of three flags in the 65816 microprocessor's Processor Status register that controls execution mode. When the m flag is set to 1, the accumulator is 8 bits wide; otherwise, it is 16 bits wide. See also *e* flag, *x* flag.
+
+**MHz:** See megahertz.
+
+**microprocessor:** A central processing unit that is contained in a single integrated circuit. The {iigs}`Apple IIGS` uses a 65C816 microprocessor.
+
+**minimum blink interval:** The minimum time between blinks of the caret.
+
+**minimum version number:** The minimum version of a particular tool set that an application needs to function.
+
+**minipalette:** In Super Hi-Res 640 mode, a quarter of the color table. Each pixel in 640 mode can have one of four colors specified in a minipalette.
+
+**Miscellaneous Tool Set:** The {iigs}`Apple IIGS` tool set that includes mostly system-level routines that must be available for other tool sets.
+
+**missing character:** In a font, a character that does not have a defined symbol.
+
+**missing symbol:** In a font, the symbol substituted for any ASCII value for which the font does not have a defined symbol. In the {iigs}`Apple IIGS` system font, the missing symbol is a box containing a question mark.
+
+**modal dialog box:** A dialog box that puts the machine in a state where the user cannot execute functions outside of the dialog box until the dialog box is closed. Compare **modeless dialog box**.
+
+**mode:** A state of a computer or system that determines its behavior. A manner of operating.
+
+**modeless dialog box:** A dialog box that does not require the user to respond before doing anything else. Unlike a modal dialog box, it is possible to keep working even if the box is still in use. Compare **modal dialog box**.
+
+**modifier keys:** The Shift, Caps Lock, Control, Option, and Apple keys. Such keys do not generate a keyboard event by themselves; rather, their states are recorded whenever another event is posted.
+
+**monospaced:** Said of a font whose character widths are all identical. Compare **proportionally spaced**.
+
+**mouse:** A small device the user moves around on a flat surface next to the computer. The mouse controls a pointer on the screen whose movements correspond to those of the mouse. The pointer selects operations, moves data, and draws graphic objects.

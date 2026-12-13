@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 138
+folio: "16-116"
+---
+
+::::{routine} $0F04 GetColorTable
+Fills a specified color table with the contents of another color table.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, tableNumber, "INTEGER; color table to be copied"]
+- [long, destTablePtr, "POINTER to color table to receive new values"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0450 | badTableNum | Invalid table number; 0 to 15 are valid
+:::
+
+:::{c}
+```c
+extern pascal void GetColorTable (tableNumber, destTablePtr)
+
+Word         tableNumber;
+
+ColorTable   destTablePtr;
+```
+:::
+::::

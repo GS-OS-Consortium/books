@@ -1,0 +1,36 @@
+---
+title: GetWFrame
+pdf_page: 573
+folio: "25-69"
+---
+
+## $2COE GetWFrame
+
+Returns the bit flag that describes a specified window's frame type. See the discussion of the *wFrame* field in the section "NewWindow" in this chapter for the definition of the bits in the flag.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wFrame, "Bit flag with window's frame type"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetWFrame(theWindowPtr)
+
+    GrafPortPtr        theWindowPtr;
+:::

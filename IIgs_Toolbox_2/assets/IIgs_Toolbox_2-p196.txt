@@ -1,0 +1,39 @@
+$C504              MopPoly
+                   Maps a specified polygon from a source rectangle to a destination rectangle.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --     polyHandle        --·      Long-HANDLE to polygon to be mapped
+
+
+ --      srcRectPtr       --·      Long-POINTER to RECT defining source rectangle
+
+
+ --      destRectPtr      --·      Long-POINTER to RECT defining destination rectangle
+
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+ - - - - - - - - f- SP
+                               I
+Errors             None
+
+C                  extern pascal void MapPoly(polyHandle,srcRectPtr,destRe c tPtr)
+
+                      Handle       polyHandle;
+
+                      Rect *srcRectPtr;
+
+                      Rect *destRectPtr;
+
+
+
+
+16-174      QulckDraw II routines
+

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 486
+folio: "24-8"
+---
+
+::::{routine} $0901 GetTSPtr
+Returns the pointer to the function pointer table of a specified tool set.
+
+:::{note} Note
+This call is normally used only if you are writing your own tool set. See Appendix A, "Writing Your Own Tool Set," for more information.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, userOrSystem, "$0000 = system tool set; $8000 = user tool set"]
+- [word, tsNum, "Tool set number of tool set whose pointer is to be returned"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fptPtr, "POINTER to function pointer table of tool set"]
+- sp
+:::
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | Specified tool set not found
+:::
+
+:::{c}
+extern pascal Pointer GetTSPtr (userOrSystem, tsNum)
+
+Word         userOrSystem;
+
+Word         tsNum;
+:::
+::::

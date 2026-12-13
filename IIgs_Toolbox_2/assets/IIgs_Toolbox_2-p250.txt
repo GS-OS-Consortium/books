@@ -1,0 +1,32 @@
+$A004              SetForeColor
+                   Sets the fgColor (foreground color) field in the GrafPort to a specified value.
+                   Foreground color has either a two- or four-bit value, depending on the port SCB. If
+                   the port SCB indicates 320 mode, the lower four bits of JoreColor are used. If the port
+                   SCB indicates 640 mode, the lower two bits of JoreColor are used.
+
+Parameters
+
+Stack before call
+    previous contents
+         JoreColor                Word- INTEGER; foreground color
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - --
+                             If- SP
+
+
+Errors               None
+
+C                    extern p asca l void SetFore Co l o r( fore Color )
+
+                     Word        foreColor ;
+
+
+
+
+16-228     QulckDraw II routines
+

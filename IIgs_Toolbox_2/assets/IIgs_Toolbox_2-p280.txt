@@ -1,0 +1,32 @@
+Text face flag
+The bit values for the textFace parameter are shown in Figure 16-39.
+
+
+Important
+Shadow, outline, and Italic styles are available only If QulckDraw II Auxiliary has
+been loaded and started up. A lso, fonts that have a descent va lue of less than
+2 wlll not be underlined.
+
+
+
+
+ l
+
+Reserved; set to O   J
+
+
+                            Underline= 1
+
+                                     Italic= l
+
+                                         Bold= l
+
+
+ Figure 16-39
+ Text face flag
+
+
+
+
+ 16-258      QuickDraw II routines
+

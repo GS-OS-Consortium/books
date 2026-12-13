@@ -1,0 +1,30 @@
+$6A04              SetEmptyRgn
+                   Destroys previous region information by setting a specified region to an empty
+                   region. The empty region for this purpose is a rectangular region with a bounding
+                   box of (0,0,0,0). If the original region was not rectangular, the region is resized.
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHandle               Long-HANDLE to region being modified
+
+                            f- SP
+
+
+Stack after call
+
+ previous contents
+--------f-SP
+                           I
+Errors             Memory Manager errors             Returned unchanged
+
+C                  extern pascal void SetEmptyRgn(rgnHandle)
+
+                     RgnHandle      rgnHandle;
+
+
+
+
+                                                                        QuickDraw II routines      16-223
+

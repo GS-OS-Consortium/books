@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 94
+folio: "16-72"
+---
+
+::::{routine} $2604 ClipRect
+Changes the clipping region of the current GrafPort to a rectangle that is equivalent to a specified rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void ClipRect(rectPtr)
+
+Rect *rectPtr;
+:::
+::::
+
+::::{routine} $C204 ClosePoly
+Completes the polygon definition process started with an OpenPoly call.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+$0441 | PolyNotOpen | No polygon open in current GrafPort
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void ClosePoly()
+:::
+::::

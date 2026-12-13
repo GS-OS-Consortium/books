@@ -1,0 +1,51 @@
+·---------------------------------------------------------------------------- -----
+'
+MyReset         START
+
+                lda #0
+                clc
+                rtl
+                END
+·------- - -------------------------------------------------------------------- -----
+'
+Notimp          START
+                txa                       Tool set number and function number were
+                                          in X on entry
+                xba                       Tool set number was in LSB , move to MSB
+                                          for error
+                ora #$00FF                Easy way to put $FF in LSB as error code
+                sec                       Raise error flag
+                rtl
+                END
+·---------------------------------------------------------------------------------
+'
+FirstFunc       START
+
+                lda #0
+                clc
+                rtl
+
+                END
+
+'·- --------- ---- -------------------------------------------------------------------
+LastFunc        START
+
+                lda #0
+                clc
+                rtl
+
+                END
+; - - -------------------------------------------------------------------------------
+    Notes
+
+    The long macro deposits a 4-byte value in memory , low bytes first .
+    The PushWord macro pushes a word onto the stack (either from a memory
+                location or with a pea instruction if # is used) .
+    The PushLong macro pushes a long on the stack (either from memory
+                or with two pea instructions if# is used) .
+
+
+
+
+                                                  Disk and RAM structure of too l sets   A -9
+

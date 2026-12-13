@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 87
+folio: "16-65"
+---
+
+:::{c}
+extern pascal void QDStartUp(dPageAddr,masterSCB,maxWidth,userID)
+
+Word dPageAddr;
+
+Word masterSCB;
+
+Word maxWidth;
+
+Word userID;
+:::

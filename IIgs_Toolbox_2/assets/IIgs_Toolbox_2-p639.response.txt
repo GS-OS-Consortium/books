@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 639
+folio: "25-135"
+---
+
+::::{routine} $250E WindNewRes
+Closes the Window Manager's GrafPort and opens a new GrafPort in the other Super Hi-Res resolution. However, the screen is not redrawn by the Window Manager in the new resolution. You can then call the {call}`RefreshDesktop` routine when all resolution changes, such as changes to the desktop pattern and window colors, have been completed.
+
+You should call {call}`WindNewRes` after the screen resolution has been changed.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void WindNewRes ()
+:::
+::::

@@ -1,0 +1,34 @@
+How QuickDraw II draws
+The way QuickDraw II draws any of its objects depends on the drawing environment
+specified in the current GrafPort. Each GrafPort record includes location and
+clipping information (described earlier), information about the graphics pen
+(described next), information about any text that will be drawn (described in the
+section "Drawing Text" in this chapter), and other information, such as the patterns
+to draw with.
+
+
+Drawing pen
+Each open port has its own drawing pen. The pen controls where and how drawing
+(of both text and graphics) occurs. It has several characteristics (which can be set by
+the application) that control this.
+Pen location: The pen has a coordinate-plane location (in local coordinates). The
+pen location is used only for drawing lines and text--other shapes are drawn
+independently of pen location.
+Pen size: The pen is a rectangle that can have almost any width or height. Its default
+size is 1 x 1 (pixels). If either the width or the height is set to 0, the pen will not draw.
+Pen pattern: The pen pattern is a repeating array (eight pixels by eight pixels) that is
+used like ink in the pen. Wherever the pen draws, the pen pattern is drawn in the
+image. The pattern is always aligned with the coordinate plane so that adjacent areas
+of the same pattern drawn at different times will blend in a continuous manner.
+Background pattern: The background pattern is an array similar to the pen pattern.
+The process of erasing is that of drawing with the background pattern.
+Drawing mask: The drawing mask is an eight-bit by eight-bit pattern that is used to
+mask, or screen off, parts of the pattern as it is drawn. Only those pixels in the
+pattern aligned with an on (1) bit in the mask are drawn. Figure 16-7 shows how a
+mask affects drawing with a pattern.
+
+
+
+
+16- 18      Chapter 16: QuickDraw II
+

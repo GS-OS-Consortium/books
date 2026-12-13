@@ -1,0 +1,44 @@
+$030A              SAN EShutDown
+                   Shuts dow n the SANE Tool Set.
+
+
+                    Important
+                    If your application has started up the SANE Tool Set, the application must make
+                    this ca ll before it quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors              No ne
+
+C                   extern pascal void SANEShutDown ()
+
+
+
+
+$040A              SAN EVersion
+                   Returns the version number of the SANE Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                Word- Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo           Word- Version number of SANE Tool Set
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Word SANEVersion ( )
+
+
+
+
+                                                       SANE Tool Set housekeeping routines            18- 13
+

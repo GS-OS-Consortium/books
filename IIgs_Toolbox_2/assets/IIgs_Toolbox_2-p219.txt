@@ -1,0 +1,50 @@
+$D604                PPToPort
+                     Transfers pixels from a source pixel map to the current port and clips the pixels to the
+                     current visible region and clipping region. The routine differs from PaintPixels in
+                     that the current GrafFort is used as the destination.
+                     PPToPort can help you do the clipping correctly when you are painting a pixel image
+                     to a window.
+
+Parameters
+
+Stack before call
+
+     previous contents
+
+--       srcLocPtr          --·      Long-POINTER to source Loclnfo record
+
+
+--       srcRectPtr         --·      Long-POINTER to RECT defining source rectangle
+
+           destX                     Word-INTEGER; X coordinate of    upper left corner of destination
+           destY                     Word-INTEGER; Y coordinate of upper left corner of destination
+       transferMode                  Word-Same as pen mode (see Table 16-9 in "SetPenMode")
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+--------~SP
+                                I
+Errors               $0420          notEqualChunkiness        Source and destination pixel images not the
+                                                              same type (one is for 320 mode display and
+                                                              one for 640 mode display)
+
+C                    extern pascal void PPToPort ( srcLocPtr , srcRectPtr ,destX ,de st Y, t ra nsf erMode )
+
+                     LocinfoPtr           srcLocPtr ;
+
+                     Rect *srcRectPtr ;
+
+                      Integer          destX ;
+
+                      Integer          destY ;
+
+                     Word           transferMode ;
+
+
+
+
+                                                                          Q ulckDraw II routines      16- 197
+

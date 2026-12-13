@@ -1,0 +1,33 @@
+$130E              ShowWindow
+                   Makes a specified window visible if it was invisible and then draws the window. It does
+                   not change the front-to-back ordering of the windows. If you have previously hidden
+                   the frontmost window with HideWindow, Hide Window will have brought the window
+                   behind it to the front. If you then do a ShowWindow of the window you hid, it will no
+                   longer be frontmost.
+                   If the specified window is already visible, ShowWindow has no effect.
+
+Parameters
+
+Stack before call
+    previous contents
+-- theWindowPtr                Long-POINTER to window's GrafPort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - - f-- SP
+                           I
+Errors             None
+
+C                  e xte r n pascal void ShowWindow (theWindowPt r )
+
+                   Gr afPortPtr      theWindowPtr ;
+
+
+
+
+25-114    Window Manager routines
+

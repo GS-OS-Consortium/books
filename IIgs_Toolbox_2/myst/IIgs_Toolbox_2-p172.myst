@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 172
+folio: "16-150"
+---
+
+::::{routine} $D304 GetTextSize
+Returns the current value of the *txSize* field of the GrafPort. This value may not be the same as the point size of the current font; to obtain that value, use the {call}`GetFontLore` or {call}`GetFontGlobals` routines.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textSize, "Current value of *txSize* field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+`extern pascal Integer GetTextSize ()`
+:::
+::::

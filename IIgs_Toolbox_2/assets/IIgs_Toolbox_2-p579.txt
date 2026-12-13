@@ -1,0 +1,43 @@
+$1BOE                GrowWindow
+                     Pulls around a grow image of a specified window, following the movements of the
+                     mouse until the mouse button is released. The grow image for a document window is
+                     a dotted outline of the entire window plus the lines delimiting the title bar, size box,
+                     and scroll bar areas. See Figure 25-18.
+                     When there's a mouse-down event in the size box region of the specified window, the
+                     application should call GrowWindow with startY and startX equal to the point where
+                     the mouse button was pressed (in global coordinates, as stored in the where field of
+                     the event record).
+
+Parameters
+
+Stack before call
+
+     previous contents
+
+--       longspace        --·      Long-Space for result
+
+         minWidth                  Word-Minimum width of content region
+         minHeight                 Word-Minimum height of content region
+          startX                   Word-Starting X coordinate of cursor, in global coordinates
+           startY                  Word-Starting Y coordinate of cursor, in global coordinates
+
+--    theWindowPtr          --·    Long-POINTER to window's GrafPort
+
+                                  f-SP
+
+
+Stack after call
+
+     previous contents
+
+         newSize                   Long-High word = new width; low word = new height
+
+                                  f-SP
+
+Errors               None
+
+
+
+
+                                                                    Window Manager routines           25-75
+

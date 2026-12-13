@@ -1,0 +1,28 @@
+$0COC              GetlnGlobals
+                   Returns the current values for the input device global parameters.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+        andMask                Word-Global AND mask for input device (low-order byte only)
+         orMask               Word-Global OR mask for input device (low-order byte only)
+                            f-SP
+
+Errors             None
+
+C                  e xtern pascal TxtMa s kRec GetinGlobals()
+
+
+
+
+23-24     Text Tool Set routines
+

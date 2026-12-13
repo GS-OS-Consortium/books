@@ -1,0 +1,39 @@
+$8C04              MapRgn
+                   Maps a specified region from a source rectangle to a destination rectangle.
+
+Parameters
+
+Stack before call
+     previous contents
+
+-- mapRgnHandle --·                 Long-HANDLE to region to be mapped
+
+
+--       srcRectPtr         --·     Long-POINTER to RECT de fining source rectangle
+
+
+--       destRectPtr        --·     L ong -POINTER to RECT defining destination re ctangle
+
+                                  f- SP
+
+
+Stack after call
+
+     previous contents
+- - - - - -- - - f- SP
+                              I
+Errors             Memory Manager errors                    Retu rned unchanged
+
+C                  e x tern pascal void Ma p Rg n (mapRg nH an d le , s r c Re c tPt r , de s t dRe ctP t r )
+
+                   Rgn Handle             mapRgnHandle ;
+
+                   Rect *srcRectPtr ;
+
+                   Re c t   *destdRectPtr ;
+
+
+
+
+                                                                                    Quick Draw II routines      16- 177
+

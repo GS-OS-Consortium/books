@@ -1,0 +1,38 @@
+$0C01                GetWAP
+                     Gets the pointer to the work area for a specified tool set.
+                     •!• Note. This call is normally used only if you are writing your own tool set. See
+                         Appendix A, "Writing Your Own Tool Set," for more information.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace          --·    Long-Space for result
+
+       userOrSystem                Word-$0000 = system tool set; $8000 = user tool set
+          tsNum                    Word-Number of tool set
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+
+          waptPtr                  Long-POINTER to work area of tool set
+
+                                  ~SP
+
+Errors               $0001        toolNotFoundErr Specified tool set not found
+
+C                    extern pascal Pointer GetWAP(userOrS y stem , tsNum )
+
+                     Word         userOrSystem ;
+
+                     Word         tsNum ;
+
+
+
+
+                                                                             Tool Locator routines   24-9
+

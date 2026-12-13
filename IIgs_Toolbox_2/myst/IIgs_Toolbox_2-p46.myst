@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 46
+folio: "16-24"
+---
+
+:::{note} Pixel shape
+Remember, {iigs}`Apple IIGS` pixels are not square. A perfect circle (or square) on the screen will have unequal horizontal and vertical dimensions in terms of pixels.
+:::
+
+An **arc** (Figure 16-14) is a portion of an oval defined by the oval's enclosing rectangle and by two angles (the beginning and the end of the arc) and measured clockwise from vertical.
+
+If an arc is painted, filled, inverted, or erased, it becomes a **wedge**; its fill pattern extends to the center of the enclosing rectangle, within the area defined by the beginning and ending angle lines.
+
+:::{figure} figures/16-14.png
+:label: fig-16-14
+Arc
+:::
+
+### Polygons
+
+A **polygon** (Figure 16-15) is any sequence of connected lines. You define a polygon by moving the pen to the starting point of the polygon and drawing lines from there to the next point, from that point to the next, and so on.
+
+:::{figure} figures/16-15.png
+:label: fig-16-15
+Polygon
+:::

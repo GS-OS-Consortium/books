@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 217
+folio: "16-195"
+---
+
+::::{routine} $5E04 PaintRRect
+Paints the interior of a specified round rectangle using the current pen mode and pen pattern.
+
+The corners of the round rectangle are sections of an oval defined by *ovalHeight* and *ovalWidth*. For more information, see Figure 16-12 in the section "Rectangles" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- [word, ovalWidth, "INTEGER; width, in pixels, of oval defining rounded corners"]
+- [word, ovalHeight, "INTEGER; height, in pixels, of oval defining rounded corners"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void PaintRRect (rectPtr, ovalWidth, ovalHeight)
+
+Rect *rectPtr;
+
+Word ovalWidth;
+
+Word ovalHeight;
+:::
+::::

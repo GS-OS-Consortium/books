@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 617
+folio: "25-113"
+---
+
+::::{routine} $230E ShowHide
+Shows or hides a window. If *showFlag* is TRUE, ShowHide makes the specified window visible if it's not already visible and has no effect if it is already visible. If *showFlag* is FALSE, ShowHide makes the window invisible if it's not already invisible and has no effect if it is already invisible.
+
+Unlike {call}`HideWindow` and {call}`ShowWindow`, ShowHide never generates activate events or changes the highlighting or front-to-back ordering of windows.
+
+:::{important}
+Use this procedure carefully and only in special circumstances in which you need more control than is allowed by {call}`ShowWindow` and {call}`HideWindow`. You could end up with an active window that isn't highlighted.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, showFlag, "BOOLEAN; TRUE to show, FALSE to hide"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ShowHide (showFlag, theWindowPtr);
+
+Boolean        showFlag;
+
+GrafPortPtr        theWindowPtr;
+:::
+::::

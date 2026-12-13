@@ -1,0 +1,54 @@
+Table D-1 (continued)
+Routines by tool set/routi ne number
+Number    Routine                  Number    Routine                Number     Routine
+
+Dialog Manager                      $2715    SetDitemType           Standard File Operations
+(Chapter 6)                         $2815    GetDitemBox            Tool Set (Chapter 22)
+$0115     DialogBootinit            $2915    SetDitemBox            $0117      SFBootinit
+$0215     DialogStartUp             $2A15    GetFirstDitem          $0217      SFStartUp
+$0315     DialogShutDown            $2B15    GetNextDitem           $0317      SFShutDown
+$0415     Dialog Version            $2C15    Moda1Dialog2           $0417      SFVersion
+$05 15    DialogReset               $2E15    GetDitemValue          $0517      SFReset
+$0615     DialogStatus              $2F15    SetDitemValue          $0617      SFStatus
+$0915     ErrorSound                $3215    GetNewModalDialog      $0917      SFGetFile
+$0A15     NewModalDialog            $3315    GetNewDitem            $0A17      SFPutFile
+$0B15     NewModelessDialog         $3415    GetAlertStage          $0B17      SFPGetFile
+$0C15     CloseDialog               $3515    ResetAlertStage        $0C17      SFPPutFile
+$0D15     NewDitem                  $3615    DefaultFilter          $0D17      SFAllCaps
+$0E15     RemoveDitem               $3715    GetDefButton           Note Synthesizer (not
+$0F15     ModalDialog               $3815    SetDefButton           documented in this manual)
+$1015     IsDialogEvent             $3915    DisableDitem           $0119      NSBootinit
+$1115     DialogSelect              $3A15    EnableDitem            $0219      NSStartUp
+$1215     DlgCut                                                               NSShutDown
+                                                                    $0319
+$1315     DlgCopy                   Scrap Manager
+                                    (Chapter 20)                    $0419      NSVersion
+$1415     DlgPaste                                                             NSReset
+                                   $0116     ScrapBootinit          $0519
+$1515     DlgDelete                                                 $0619      NSStatus
+$1615     DrawDialog               $0216     ScrapStartUp
+                                   $0316     ScrapShutDown          $0919      AllocGen
+$1715     Alert                                                     $0A19      DeallocGen
+$1815     StopAlert                $0416     Scrap Version
+                                   $0516     ScrapReset             $0B19      NoteOn
+$1915     NoteAlert                                                 $0C19      NoteOff
+$1A15     CautionAlert             $0616     ScrapStatus
+                                   $0916     UnloadScrap            $0D19      AIJNotesOff
+$1B15     ParamText
+$1C15     SetDAFont                $0A16     LoadScrap                                    (continued)
+$1E15     GetControlDitem          $0B16     ZeroScrap
+$1F15     GetIText                 $0C16     PutScrap
+$2015     SetIText                 $0D16     GetScrap
+$2115     SelIText                 $0E16     GetScra pHandle
+$2115     SelectIText              $0F16     GetScrapSize
+$2215     HideDitem                $1016     GetScrapPath
+$2315     ShowDitem                $1116     SetScrapPath
+$2415     FindDitem                $1216     GetScrapCount
+$2515     UpdateDialog             $1316     GetScrapState
+$2615     GetDitemType
+
+
+
+
+                    Appendix D: List of Routines by Tool Set Number and Routine Number           D-9
+

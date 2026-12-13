@@ -1,0 +1,50 @@
+---
+pdf_page: 146
+folio: "16-124"
+---
+
+::::{routine} $D904 GetFontLore
+Returns information, up to a specified number of bytes, about the current font in a specified buffer. The routine returns the same values as the GetFontGlobals call (see the section "Font Information Calls" in this chapter), except that GetFontLore will not return more bytes than are specified in the *recordSize* parameter. Thus, you can set aside a fixed amount of space for the record.
+
+:::{important}
+This call is available in Version 2.0 or later of QuickDraw II.
+:::
+
+You can specify the number of bytes as equal to the maximum number of bytes in the record for a particular version of QuickDraw II. Future versions of QuickDraw II may add more information at the end of this record, but the current fields and their order will be maintained.
+
+The *numBytesXfer* value may sometimes be less than *recordSize*—for example, if the *recordSize* is larger than the number of bytes that GetFontLore has to return.
+
+:::{parameters}
+Stack before call:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, recordPtr, "POINTER to space for record"]
+- [word, recordSize, "Maximum number of bytes to transfer"]
+- sp
+:::
+
+Stack after call:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, numBytesXfer, "INTEGER; number of bytes transferred"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word GetFontLore (recordPtr, recordSize)
+
+FontGlobalsRecPtr         recordPtr;
+
+Word                      recordSize;
+```
+:::
+::::

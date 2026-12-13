@@ -1,0 +1,27 @@
+$150C              lnitTextDev
+                   Initializes a specified text device.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       devtceNum                Word-Device to initialize (0 = input, 1 = output, 2 = error output)
+                            ~SP
+
+
+Stack after call
+
+    prevtous contents
+--------~SP
+                           I
+Errors             $0C01       badDevType                 Illegal device type
+
+C                  extern pascal void InitTextDev(deviceNum)
+
+                   Word        deviceNum;
+
+
+
+
+23-28      Text Tool Set routines
+

@@ -1,0 +1,45 @@
+The uses for the different pen modes are shown in Table 16-2. For more detail on
+how to use the modes, see the section "SetPenMode" in this chapter.
+
+Table 16-2
+Pen modes
+Mode                      Description
+
+modeCopy, notCopy         Copy source (or NOT source) to destination. The mode Copy mode is the
+                          typical drawing mode. For text, the fully colored text pixels (both foreground
+                          and background) are copied into the destination.
+modeOR, notOR              Overlay (OR) source (or NOT source) and destination. Use mode OR to
+                           nondestructively overlay new images on top of existing images and notOR to
+                           overlay inverted images. For text, the fully colored text pixels (both
+                           foreground and background) are ORed with the destination.
+modeXOR, notXOR            Exclusive-or (XOR) pen with destination. Use these modes for cursor drawing
+                           and rubber-banding. If an image is drawn using modeXOR, the appearance of
+                           the destination at the image location can be restored merely by drawing the
+                           image again in modeXOR. For text, the fully colored text pixels (both
+                           foreground and background) are XORed with the destination.
+modeBIC, notBIC            Bit Clear (BIC) pen with destination ((NOT pen) AND destination). Use this
+                           mode to explicitly erase (turn off) pixels, often prior to overlaying another
+                           image. You can use notBIC to display the intersection of two images. For
+                           text, the fully colored text pixels (both foreground and background) are
+                           BICed with the destination.
+
+
+Basic drawing functions
+QuickDraw II draws lines using the current pen size, pen pattern, drawing mask, and
+pen mode. It draws other shapes (rectangles, rounded-corner rectangles, ovals,
+arcs, polygons, and regions) in five different ways:
+• Framing uses the current pen size, pen pattern, drawing mask and pen mode to
+   draw an outline of the shape.
+• Painting uses the current pen pattern, drawing mask, and pen mode to fill the
+  interior of the shape.
+• Erasing uses the current background pattern and drawing mask to fill the interior
+  of the shape.
+• Inverting uses the drawing mask to invert the pixels in the interior of the shape.
+• Filling uses a specified pattern and the drawing mask to fill the interior of the
+  shape.
+QuickDraw II draws text as described in the section "Drawing Text" in this chapter.
+
+
+
+16-20      Chapter 16: QulckDraw II
+

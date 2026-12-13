@@ -1,0 +1,43 @@
+$1308                SetUserSoundl RQV
+                     Sets up the entry point for an application-defined synthesizer interrupt handler.
+                     When an interrupt occurs for an application-defined synthesizer, control is passed to
+                     the RAM-based synthesizer code through this vector. The old vector installed is
+                     passed back to the caller who must preserve the vector.
+                     If control is passed to the user vector, the application-defined interrupt handler must
+                     validate that the synthesizer mode matches the synthesizer mode used by this
+                     handler. If it does not match, then the handler must pass control farther down the
+                     chain through the vector that was preserved. Control is passed through a JSL
+                     instruction; therefore, the application must return control through an RTI
+                     instruction.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+-- userIRQVector                 Long-New user sound IRQ vector
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+
+     oldIRQVector                Long-Old user sound IRQ vector
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Pointer SetUserSoundIRQV (userIRQVector )
+
+                     Longword       userIRQVector ;
+
+
+
+
+                                                                        Sound Tool Set routines       21-27
+

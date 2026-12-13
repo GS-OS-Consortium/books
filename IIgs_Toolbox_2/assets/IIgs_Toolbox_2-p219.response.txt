@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 219
+folio: "16-197"
+---
+
+::::{routine} $D604 PPToPort
+Transfers pixels from a source pixel map to the current port and clips the pixels to the current visible region and clipping region. The routine differs from PaintPixels in that the current GrafPort is used as the destination.
+
+PPToPort can help you do the clipping correctly when you are painting a pixel image to a window.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, [srcLocPtr, srcLocPtr], "POINTER to source LocInfo record"]
+- [long, [srcRectPtr, srcRectPtr], "POINTER to RECT defining source rectangle"]
+- [word, destX, "INTEGER; X coordinate of upper left corner of destination"]
+- [word, destY, "INTEGER; Y coordinate of upper left corner of destination"]
+- [word, transferMode, "Same as pen mode (see Table 16-9 in \"SetPenMode\")"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0420 | notEqualChunkiness | Source and destination pixel images not the same type (one is for 320 mode display and one for 640 mode display)
+:::
+
+:::{c}
+extern pascal void PPToPort ( srcLocPtr , srcRectPtr , destX , destY , transferMode );
+
+LocInfoPtr srcLocPtr;
+
+Rect *srcRectPtr;
+
+Integer destX;
+
+Integer destY;
+
+Word transferMode;
+:::
+::::

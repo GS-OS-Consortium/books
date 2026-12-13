@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 275
+folio: "16-253"
+---
+
+::::{routine} $9E04 SetSpaceExtra
+Sets the *spExtra* field in the GrafPort to a specified value. The *spExtra* field is used by programs that are trying to justify text to a left and right boundary. When the *spExtra* field is nonzero, its value is added to the width of each space printed in a string.
+
+:::{important}
+SetSpaceExtra uses FIXED values. You can use the Integer Math Tool Set routine FixRatio to convert values to FIXED values.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, spaceExtra, "FIXED; new value for *spExtra* field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSpaceExtra(spaceExtra)
+
+Fixed       spaceExtra;
+:::
+::::
+
+### A justifying example
+
+You want to display the words *a quick brown fox* and left- and right-justify them in a rectangle that measures 200 pixels across. You measure the string and find it to be 193 pixels long. The string has 3 spaces between words, so you divide 3 into the 7 pixels remaining (200 - 193 = 7). Thus, you set *spExtra* to 2 1/ 3 (7 + 3 = 2 1/ 3).

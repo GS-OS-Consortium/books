@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 611
+folio: "25-107"
+---
+
+::::{routine} $4B0E SetSysWindow
+Marks a specified window as a system window.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSysWindow(theWindowPtr)
+
+    GrafPortPtr     theWindowPtr;
+:::
+::::

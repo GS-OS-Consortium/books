@@ -1,0 +1,44 @@
+$1501              MessageCenter
+                   Allows applications to communicate with each other.
+
+
+                   Important
+                   This routine is available only in Version 2.1 or later of the Tool Locator.
+
+                   The message types are administered by Developer Technical Support at Apple
+                   Computer.
+
+Parameters
+
+
+Stack before call
+
+    previous contents
+          action                 Word-1 = add, 2 = get, 3 = delete (see Table 24-3)
+           type                  Word-Message ID number
+
+ -- messageHandle --·            Long-HANDLE to message
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - --           -~SP
+                            I
+Errors             $0111        messNotFoundErr Specified message not found
+
+C                  e xtern pa s cal void Mess a geCenter (action , type , messageHandle )
+
+                   Word         action ;
+
+                   Word         type ;
+
+                   Handle         messageHandle ;
+
+
+
+
+24-14      Tool Locator routines
+

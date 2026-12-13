@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 92
+folio: "16-70"
+---
+
+::::{routine} $A804 CharWidth
+Returns the character width, in pixels (pen displacement), of a specified character.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, theChar, "Character to be measured"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, charWidth, "INTEGER; width of character in pixels"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Integer CharWidth (theChar)
+
+    Word     theChar;
+```
+:::
+::::

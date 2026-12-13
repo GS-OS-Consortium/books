@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 245
+folio: "16-223"
+---
+
+::::{routine} $6A04 SetEmptyRgn
+Destroys previous region information by setting a specified region to an empty region. The empty region for this purpose is a rectangular region with a bounding box of (0,0,0,0). If the original region was not rectangular, the region is resized.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region being modified"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void SetEmptyRgn(rgnHandle)
+
+RgnHandle rgnHandle;
+:::
+::::

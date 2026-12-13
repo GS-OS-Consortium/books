@@ -1,0 +1,37 @@
+$1BOC              ErrWriteline
+                   Combines a pointed-to Pascal-type string (first byte of string specifies length) with the
+                   output global masks and then writes the string to the error output text device. For
+                   BASIC and RAM-based drivers, the routine concatenates a carriage return to the
+                   string. For Pascal drivers, the routine concatenates a carriage return and a line feed
+                   to the string.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         strPtr                Long-POINTER to Pascal-type string
+
+
+
+
+Stack after call
+
+    previous contents
+ - - - - -- --
+                           I f- SP
+
+
+Errors             Pascal device errors              Any of the errors $0C02- $0C40 as listed in the
+                                                     section "Text Tool Set Summary" at the end of this
+                                                     chapter
+
+C                  e x tern pascal void Err WriteLine ( strPtr )
+
+                   Pointer       strPtr ;
+
+
+
+
+23-20     Text Tool Set routines
+

@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 74
+folio: "16-52"
+---
+
+### Character backgrounds
+
+A character's foreground consists of all the *on* pixels (1 bits) in its image. The off pixels (0 bits) are part of the background. In QuickDraw II, the background is extended on the left to include any pixels that are to the left of the image's left edge but to the right of the character origin (and between the ascent and descent lines). On the right side, the background is extended to include any pixels (between ascent and descent) that are to the right of the image's right edge but to the left of the character origin of the next character (that is, to the left of the new pen position). Any new pixels added in this way are also considered background pixels. In other words, the foreground of a character consists of all 1 bits in its character image. The background consists of all 0 bits in the image plus all nonforeground pixels that are to the right of the character origin, to the left of the subsequent character origin (character origin + character width), above the descent line, and below the ascent line. In some cases, no extending is needed. If the character kerns to the left, no left extension is necessary; if it kerns to the right, no right extension is needed.
+
+This is a very natural definition of background. If you're going to draw a green character that doesn't stretch entirely from the old pen position to the new and you have a red background, the red background will usually extend a little to the left and/or right of the character's image. This is what people generally want for a background. But in addition to this, when characters do kern, the background extends as far left or right as the kerning, so the kerned part of the character doesn't jut out past the character's background.
+
+This brings us to the definition of the **character bounds rectangle** (Figure 16-31). It is the smallest rectangle enclosing all the foreground and background pixels of a character. It may be somewhat larger than the character rectangle, which encloses the image, because the bounds rectangle takes into account the character width (pen positions) as well as the image width. The width of a character's bounds rectangle is called the **character bounds width**. QuickDraw II includes calls for measuring character bounds rectangles and corresponding routines for strings, C strings, and text.
+
+:::{figure} figures/figure-16-31.png
+:label: fig-16-31
+Character bounds rectangle
+:::

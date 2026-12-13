@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 91
+folio: "16-69"
+---
+
+::::{routine} $AC04 CharBounds
+Places the character bounds rectangle of a specified character into a specified buffer.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, theChar, "Character to use to set bounds"]
+- [long, resultPtr, "POINTER to space for rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CharBounds (theChar, resultPtr)
+
+Word        theChar;
+
+Rect        *resultPtr;
+:::
+::::

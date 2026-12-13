@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 256
+folio: "16-234"
+---
+
+::::{routine} $2E04 SetPenMode
+Sets the current pen mode to a specified pen mode, as shown in Table 16-9.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, penMode, "INTEGER; new pen mode (see Table 16-9)"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPenMode(penMode)
+
+    Word    penMode;
+:::
+<span></span>
+::::
+
+### Pen modes
+
+Table 16-9 shows the available pen modes. Each 1 and 0 is the value of a bit in a pixel.
+
+:::{note} Special text modes
+Special text modes are also available. See Table 16-10 in the section "SetTextMode" in this chapter for those modes.
+:::

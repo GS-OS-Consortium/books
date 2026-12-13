@@ -1,0 +1,43 @@
+Table 25-13 (continue d)
+Window Manager data structures
+
+Name                 Offset      Type                Definition
+
+Paramlist (NewWlndow pa rameter list)
+wScrollVer           $24         Word               Number of pixels to scroll
+                                                    vertically when arrow is clicked
+wScrollHor           $26         Word               Number of pixels to scroll
+                                                    horizontally when arrow is clicked
+wPageVer             $28         Word               Number of pixels to scroll
+                                                    vertically for page
+wPageHor             $2A         Word               Number of pixels to scroll
+                                                    horizontally for page
+winfoRefCon          $2C         Longword           Value passed to draw information
+                                                    bar routine
+winfoHeight          $30         Word               Height of information bar
+wFrameDefFroc        $32         LongProcPtr        Pointer to standard window
+                                                    definition procedure
+wlnfoDefFroc         $36         VoidProcPtr        Pointer to routine that draws the
+                                                    interior of the information bar
+wContDefFroc         $3A         VoidProcPtr        Pointer to routine that draws the
+                                                    interior of the content region
+wPosition            $3E         Rect               Window's starting position and size
+wPlane               $46         GrafFortPtr        Window's starting plane
+wStorage             $4A         WindRecPtr         Pointer to memory to use for
+                                                    window record
+WmTaskRec (task record)
+wmWhat               $00         Word               Unchanged from event record
+wmMessage            $02         Longword           Unchanged from event record
+wmWhen               $06         Longword           Unchanged from event record
+wmWhere              $0A         Point              Unchanged from event record
+wmModifiers          $OE         Word               Unchanged from event record
+wmTaskData           $10         Longword           TaskMaster return value
+wmTaskMask           $14         Longword           TaskMaster feature mask
+Note: The actual assembly-language equates have a lowercase letter o in fro nt of all the
+names given in this table .
+
+
+
+
+                                                                   Window Manager summary   25-143
+

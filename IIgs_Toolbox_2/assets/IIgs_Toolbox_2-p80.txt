@@ -1,0 +1,46 @@
+Text width calls
+CharWidth, TextWidth, StringWidth, CStringWidth: These calls return the total
+pen displacement that would result if the character or sequence of characters were to
+be drawn. Nothing is actually drawn, however. The width calls take into account
+current styles, chFxtra, spFxtra, font flags, and the like. But they do not take kerning
+(which is independent of pen displacement) into account; that's a job for the text
+bounds calls. Note that the width calls only return a pen displacement, not a new pen
+location. They make no use of the current pen location, and they don't change it.
+
+
+Text bounds calls
+CharBounds, TextBounds, StringBounds, CStringBounds: These calls return
+the smallest rectangle that would enclose all the foreground and background pixels of
+the character or string (or text block or C string) of characters if they were to be
+drawn, starting at the current pen location. The rectangle is given in the local
+coordinates of the current GrafPort.
+Unlike the text width calls, these calls take kerning, as well as pen movement, into
+account. The bounds rectangle extends to the left as far as the starting pen position
+or the leftmost kerning pixel (if any) of the text image, whichever is farther to the left.
+Similarly, it extends as far right as the new pen position or the rightmost kerning
+pixel, whichever is farther to the right. But at the least, the bounds rectangle is
+reliable; any pixel that might be changed by a text-drawing call is inside the
+corresponding bounds rectangle.
+The rectangle extends up (from the current pen location) to the ascent line and down
+to the descent line. It is not clipped to any clipping region. It takes into account
+style modifications, chExtra, spExtra, and so forth . Note that the bounds rectangle is
+not actually drawn by these calls; its coordinates are simply returned to the
+application.
+Some strings (or text or C strings), or possibly even some characters, may have no
+foreground or background pixels. Such a character would have to have O image width
+and O character width-a space with no length. A string may have O length (no
+characters) or be composed entirely of the spaceless spaces just described. In these
+cases, the text bounds calls return a degenerate rectangle; that is, one whose right
+and left edges are the same (namely, the current pen location's X coordinate). The
+upper and lower edges of the rectangle will be the ascent and descent lines (relative to
+the pen's Y coordinate), as usual.
+
+
+Text buffer management calls
+SetBufDims, ForceBufDims, SaveBufDims, RestoreBufDims: These calls
+affect the size of the text buffer and the way it is used.
+•!• Note: If you are using the Font Manager, it takes care of all this text buffer
+    management for you.
+
+16-58      Chapter 16: QulckDraw II
+

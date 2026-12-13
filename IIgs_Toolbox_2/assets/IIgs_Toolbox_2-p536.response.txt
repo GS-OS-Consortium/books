@@ -1,0 +1,61 @@
+---
+title: ""
+pdf_page: 536
+folio: "25-32"
+---
+
+::::{routine} $010E WindBootInit
+Initializes the Window Manager; called only by the Tool Locator.
+
+:::{warning}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $020E WindStartUp
+Starts up the Window Manager for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other Window Manager calls.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "ID number of application"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void WindStartUp (userID)
+
+Word       userID;
+:::
+<span></span>
+::::

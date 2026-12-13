@@ -1,0 +1,45 @@
+$3C04              LineTo
+                   Draws a line from the current pen location to a specified point. The point must be
+                   expressed in local coordinates.
+
+
+                   Important
+                   If a region is open, this command contributes to the region definition; this can
+                   cause Memory Manager errors to occur.
+
+
+Parameters
+
+Stack before call
+    previous contents
+            h                     Word-INTEGER; horizontal point to which line will be drawn
+            V                     Word-INTEGER; vertical point to which line will be drawn
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - --
+                              I
+                              ~SP
+
+
+Errors             Memory Manager errors              Returned unchanged
+
+C                  exter n pascal void LineTo (h , v )
+
+                    Integer         h;
+
+                    Integer         v;
+
+                   You can also use the following alternate form of the call:
+                   e xtern pascal void LineTo (point )
+
+                   Poi nt         point ;
+
+
+
+
+16- 172   QuickDraw II routines
+

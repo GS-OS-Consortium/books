@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 60
+folio: "16-38"
+---
+
+The arrow cursor in 320 mode is defined as shown in the following assembly-language
+fragment:
+
+```
+dc i'11,4'                     ; Eleven slices by 4 words
+
+dc h'0000000000000000'         ; Cursor image
+dc h'0f00000000000000'
+dc h'0FF0000000000000'
+dc h'0FFF000000000000'
+dc h'0FFFF00000000000'
+dc h'0FFFFF0000000000'
+dc h'0FFFFFF000000000'
+dc h'0FFFFFFF00000000'
+dc h'0FF0FF0000000000'
+dc h'00000FF000000000'
+dc h'0000000000000000'
+
+dc h'FF00000000000000'         ; Mask image
+dc h'FFF0000000000000'
+dc h'FFFF000000000000'
+dc h'FFFFF00000000000'
+dc h'FFFFFF0000000000'
+dc h'FFFFFFF000000000'
+dc h'FFFFFFFF00000000'
+dc h'FFFFFFFFF0000000'
+dc h'FFFFFFFF00000000'
+dc h'FFFOFFFF00000000'
+dc h'OOOOOFFF00000000'
+
+dc i'1,1'                      ; Hot spot
+```

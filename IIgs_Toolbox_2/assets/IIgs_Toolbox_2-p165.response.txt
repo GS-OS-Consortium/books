@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 165
+folio: "16-143"
+---
+
+::::{routine} $1304 GetSCB
+Returns the value of a specified SCB (scan line control byte).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, scanLine, "INTEGER; scan line whose SCB is to be examined"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, scb, "Value of SCB"]
+- sp
+:::
+:::
+
+:::{errors}
+$0452 | badScanLine | Invalid scan line number; 0 to 199 are valid
+:::
+
+:::{c}
+extern pascal Word GetSCB(scanLine);
+
+Word      scanLine;
+:::
+::::

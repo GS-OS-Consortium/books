@@ -1,0 +1,56 @@
+---
+title: ""
+pdf_page: 623
+folio: "25-119"
+---
+
+### TaskMaster pseudocode
+
+TaskMaster can be a powerful tool, and can take care of much of the mundane processing of events. Because the routine is so important, this section presents pseudocode describing TaskMaster's operations.
+
+To perform its functions, TaskMaster takes the following steps:
+
+Calls the Desk Manager routine {call}`SystemTask`.
+
+Calls the Event Manager routine {call}`GetNextEvent` with a *TaskRec* and *eventMask*.
+
+The *wmMessage* field of *TaskRec* is duplicated into the *wmTaskData* field of *TaskRec*.
+
+If any of the reserved bits in the *wmTaskMask* field are not 0:
+{
+        Low word of *wmTaskData* = 0.
+        Returns *nullEvt* ($0000).
+        Error returned: *wmTaskMaskErr* ($0E03).
+}
+
+If *wmWhat* field of *TaskRec* = *nullEvt* ($0000):
+{
+        Low word of *TaskData* = 0.
+        Returns *nullEvt* ($0000).
+}
+
+If *wmWhat* field of *TaskRec* = *updateEvt* ($0006):
+{
+        If *wmTaskMask* bit *tmUpdate* (bit 1) = 0:
+        {
+                 *wmTaskData* = pointer to window to be updated.
+                 Returns *updateEvt* ($0006).
+        }
+
+        If window's *wContDefProc* field = 0:
+        {
+                 *wmTaskData* = pointer to window to be updated.
+                 Returns *updateEvt* ($0006).
+        }
+
+         Calls the {call}`BeginUpdate` routine.
+
+         The window's draw routine in window's *wContDefProc* field is called (routine in application).
+
+         Calls the {call}`EndUpdate` routine.
+
+         *wmTaskData* low word = *updateEvt* ($0006).
+         Returns *nullEvt* ($0000).
+}
+
+(continued)

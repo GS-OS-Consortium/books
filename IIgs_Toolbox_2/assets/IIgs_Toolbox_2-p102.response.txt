@@ -1,0 +1,34 @@
+---
+title: DrawChar
+pdf_page: 102
+folio: "16-80"
+---
+
+::::{routine} $A404 DrawChar
+Draws a specified character at the current pen location and updates the pen location.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, theChar, "ASCII code of character to be drawn (0-255)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawChar(theChar)
+
+Word        theChar;
+:::
+::::

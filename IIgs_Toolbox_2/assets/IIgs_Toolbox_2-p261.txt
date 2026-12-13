@@ -1,0 +1,33 @@
+$3E04              SetPicSave
+                   Sets the picSave field in the GrafPort to a specified value.
+
+
+                   Warning
+                   This is an internal routine that should not be used by application programs.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- picSaveValue                Long-New value for picSave field
+
+                             f- SP
+
+Stack after call
+
+ prevtous contents '
+--------f-SP
+
+Errors             None
+
+C                  extern pascal void SetPicSave(picSaveValue)
+
+                   Longint       picSaveValue;
+
+
+
+
+                                                                         QuickDraw II routines   16-239
+

@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 521
+folio: "25-17"
+---
+
+## Windows and GrafPorts
+
+It's easy for your application to use windows; to the application, a window is a GrafPort the application can draw into with QuickDraw II routines. When you create a window, you specify a RECT data structure that becomes the port rectangle of the GrafPort in which the window contents will be drawn. The bit map for this GrafPort, its pen pattern, and other characteristics are the same as the default values set by QuickDraw II. These characteristics apply whenever the application draws in the window, and they can easily be changed with QuickDraw II routines.
+
+There is, however, more to a window than just the GrafPort in which the application draws. The other part of a window is called the **window frame** because it usually surrounds the rest of the window. For drawing window frames, the Window Manager creates a GrafPort that has the entire screen as its port rectangle.
+
+### Window frame colors and patterns
+
+In addition to the standard window types and controls, the color of the window and controls can be selected. Each 4-bit color is an index into either the default color table or a color table pointed to by the *wColor* field in the NewWindow parameter list (see Table 25-8 in the section "NewWindow" in this chapter). See Chapter 16, "QuickDraw II," for more information about color tables.
+
+The color table for document and alert windows is shown in Figure 25-9.
+
+:::{record} Document and alert window color table
+:label: fig-document-and-alert-window-color-table
+- ["$0", word, frameColor, "Color of window frame and alert frame<br>Bits 15-8 = 0     Bits 7-4 = Outline color<br>Bits 3-0 = 0"]
+- ["2", word, titleColor, "Color of inactive title bar, inactive title, and active title<br>Bits 15-12 = 0     Bits 11-8 = Inactive title bar color<br>Bits 7-4 = Inactive title color     Bits 3-0 = Color of title, close, and zoom boxes"]
+- ["4", word, tBarColor, "Color and pattern of title bar<br>Bits 15-8 = $0000 = Solid, $0001 = Dither, $0002 = Lined     Bits 7-4 = Pattern color<br>Bits 3-0 = Background color"]
+- ["6", word, growColor, "Color of size box and alert frame's middle outline<br>Bits 15-12 = Color of alert frame's middle outline     Bits 11-8 = 0<br>Bits 7-4 = Interior color of size box when not selected     Bits 3-0 = Interior color of size box when selected"]
+- ["8", word, infoColor, "Color of information bar and alert frame's inside outline<br>Bits 15-12 = Color of alert frame's inside outline     Bits 11-8 = 0<br>7-4 = Interior color of information bar     Bits 3-0 = 0"]
+:::

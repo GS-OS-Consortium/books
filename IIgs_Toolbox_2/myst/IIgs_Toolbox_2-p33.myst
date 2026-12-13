@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 33
+folio: "16-11"
+---
+
+:::{figure} figures/quickdraw-ii-coordinate-plane.png
+:label: fig-quickdraw-ii-coordinate-plane
+QuickDraw II coordinate plane
+:::
+
+To understand how QuickDraw II does its drawing, we need to consider how it represents some basic graphic elements. On the coordinate plane, grid lines are considered to be infinitely thin. A point is defined as the intersection of two grid lines, so it also has no dimensions. Pixels, on the other hand, have a definite size; they are thought of as falling *between* the lines of the grid. The smallest element QuickDraw II can draw is a pixel, so if it were to draw a point at the location (3,3) on the coordinate plane, it would have to draw a single pixel. But which one? The point is between four pixels.

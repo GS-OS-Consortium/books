@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 170
+folio: "16-148"
+---
+
+::::{routine} $9B04 GetTextFace
+Returns the current text face. See Figure 16-39 in the section "SetTextFace" in this chapter for the bit values for the *textFace* parameter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textFace, "INTEGER; text face (see Figure 16-39 in \"SetTextFace\")"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal TextStyle GetTextFace ()
+:::
+::::

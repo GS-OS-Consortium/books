@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 184
+folio: "16-162"
+---
+
+::::{routine} $4C04 InsetRect
+Insets a specified rectangle by specified displacements. The value specified as *dH* is added to the left and subtracted from the right; the value specified as *dV* is added to the top and subtracted from the bottom.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to rectangle"]
+- [word, dH, "INTEGER; horizontal displacement"]
+- [word, dV, "INTEGER; vertical displacement"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InsetRect (rectPtr,dH,dV)
+
+Rect *rectPtr;
+
+Integer         dH;
+
+Integer         dV;
+:::
+::::

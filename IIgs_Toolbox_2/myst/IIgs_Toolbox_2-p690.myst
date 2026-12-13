@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 690
+folio: "G-10"
+---
+
+**event code:** A numeric value assigned to each event by the Event Manager. Compare **task code**.
+
+**event-driven program:** A program that responds to user inputs in real time by repeatedly testing for events. An event-driven program does nothing until it detects an event such as a click of the mouse button.
+
+**Event Manager:** The {iigs}`Apple IIGS` tool set that detects events as they happen and passes the events to the application or appropriate event handler, such as TaskMaster or GetNextEvent.
+
+**event mask:** A parameter passed to an Event Manager routine to specify which types of events the routine should apply to.
+
+**event message:** A field in the event record that contains additional information about the event.
+
+**event queue:** A list of pending events maintained by the Event Manager.
+
+**event record:** The internal representation of an event, through which your program learns all pertinent information about that event.
+
+**event type:** The type of event reported to the Event Manager.
+
+**execution environment:** See **operating environment**.
+
+**execution mode:** One of two general states of execution of the 65C816 processor: native mode and 6502 emulation mode.
+
+**expansion slot:** See **slot**.
+
+**Extended value:** An 80-bit signed floating-point value with 64 bits of fraction.
+
+**extended task event record:** A data structure based on the event record that contains information used and returned by TaskMaster.
+
+**FALSE:** Zero. The result of a Boolean operation. The opposite of **TRUE**.
+
+**family name:** The name identifying a font family. For example, the font family named Helvetica includes 10-point Helvetica, 12-point Helvetica Bold, and 36-point Helvetica Underlined. See also **font family**.
+
+**family number:** The number identifying a font family. There is a one-to-one correspondence between family number and font family name; that is, any two fonts with the same family number should have the same family name.
+
+**FamSpecBits:** A bit flag in the Font Manager that restricts the range of font families available to a calling routine.
+
+**FamStatBits:** A bit flag in the Font Manager that reports on the status of a font family.
+
+**file:** Any named, ordered collection of information stored on a disk. Application programs and operating systems on disks are examples of files; so also are text or graphics materials created by applications and saved on disks. Text and graphics files are also called **documents**.
+
+**filename:** The string of characters that identifies a particular file within its directory. ProDOS filenames may be up to 15 characters long. Compare **pathname**.
+
+**file type:** An attribute of a ProDOS file that characterizes its contents and indicates how the file may be used. On disk, file types are stored as numbers; in a directory listing, they are often displayed as three-character or single-word mnemonic codes. Compare **auxiliary type**.
+
+**filling:** In QuickDraw II, using a specified pattern and the drawing mask to fill the interior of a shape.
+
+**fill mode:** A display option in Super Hi-Res 320 mode. In fill mode, pixels in memory with the value 0 are automatically assigned the color of the previous nonzero pixel on the scan line; the program thus need assign explicit pixel values only to change pixel colors.

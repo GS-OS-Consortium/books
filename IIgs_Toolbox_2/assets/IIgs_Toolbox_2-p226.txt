@@ -1,0 +1,36 @@
+$6C04               RectRgn
+                    Destroys previous region information by setting a specified region to a specified
+                    rectangle. If the input does not describe a valid rectangle, the region is set to an
+                    empty region. If the original region was not rectangular, the region is resized.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rgnHandle                 Long-HANDLE to region being set
+
+
+          rectPtr                  Long-POINTER to RECT defining rectangle used as source
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - -- -- f- SP
+                             I
+Errors              Memory Manager errors             Returned unchanged
+
+C                   extern pasca l void RectRg n( rgnHandle , rectPtr )
+
+                    RgnH a n dle      rgnHandl e ;
+
+                    Rect *rectPtr ;
+
+
+
+
+16-204      QuickDraw II routines
+

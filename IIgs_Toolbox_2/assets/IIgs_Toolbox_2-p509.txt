@@ -1,0 +1,50 @@
+Table 25-1 (continued)
+Window Manager routines and their functions
+
+Routine                  Description
+
+User interaction routines
+FindWindow           Indicates which part of which window, if any, the cursor was in when the user pressed
+                     the mouse button
+DragWindow           Pulls around a dotted outline of a specified window, following the movements of the
+                     mouse until the mouse button is released
+GrowWindow           Pulls around a grow image of a specified window, following the movements of the
+                     mouse until the mouse button is released
+TrackGoAway          Tracks the mouse until the mouse button is released, highlighting the go-away region
+                     as long as the mouse location remains inside it and unhighlighting it when the mouse
+                     moves outside it
+TrackZoom            Tracks the mouse until the mouse button is released, highlighting the zoom region as
+                     long as the mouse location remains inside it and unhighlighting it when the mouse
+                     moves outside it
+TaskMaster           Calls GetNextEvent and looks in the event part of the task record to see if it can
+                     handle the event
+Window sizing and positioning routines
+Move Window          Moves a specified window to another part of the screen without affecting its size
+SizeWindow           Enlarges or shrinks the port rectangle of a specified window's GrafPort to a specified
+                     width and height
+ZoomWindow           Switches the size and position of a specified window between its current size and
+                     position and its maximum size
+WindDragRect         Pulls a dotted outline of a specified rectangle around the screen, following the
+                     movements of the mouse until the mouse button is released
+Update region routines
+InvalRect           Accumulates a specified rectangle into the update region of the window whose
+                    GrafFort is the current port
+Inva!Rgn            Accumulates a specified region into the update region of the window whose GrafPort
+                    is the current port
+ValidRect           Removes a specified rectangle from the update region of the window whose GrafPort
+                    is the current port and tells the Window Manager to cancel any updates accumulated
+                    for that rectangle
+ValidRgn            Removes a specified region from the update region of the window whose GrafPort is
+                    the current port and tells the Window Manager to cancel any updates accumulated
+                    for that region
+BeginUpdate         Replaces the visible region of the window's GrafPort with the intersection of the
+                    visible region and the update region and then sets the window's update region to an
+                    empty region
+EndUpdate           Restores the normal visible region of a specified window's GrafPort that was changed
+                    by a BeginUpdate call
+Miscellaneous routines
+PinRect              Pins a specified point inside a specified rectangle
+CheckUpdate          Looks from top to bottom in the window list for a visible window that needs updating
+                     (that is, for a window whose update region is not empty)
+                                                A preview of the Window Manager routines              25-5
+

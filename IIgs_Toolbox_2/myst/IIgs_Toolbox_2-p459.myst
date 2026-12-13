@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 459
+folio: "23-29"
+---
+
+::::{routine} $220C ReadChar
+Reads a character obtained from the input text device, combines it with the input global masks, and returns the character on the stack. If *echoFlag* is set to a value of $0001, the character is also written to the output device.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, echoFlag, "Echo or don't echo character to output device (see Figure 23-1)"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, char, "Character (in low-order byte)"]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+
+:::{c}
+extern pascal Word ReadChar(echoFlag);
+
+Word        echoFlag;
+:::
+::::
+
+### The echo-flag word
+
+The values for *echoFlag* are illustrated in Figure 23-1.
+
+:::{figure} figures/text-tool-set-23-29-1.png
+:label: fig-23-1
+Character echo-flag word
+:::

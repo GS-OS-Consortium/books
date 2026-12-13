@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 282
+folio: "16-260"
+---
+
+### Text modes
+
+The modes shown in Table 16-10 are used only for text. They apply when drawing from a one-bit-per-pixel world to a two- or four-bit-per-pixel world. You need this routine only when drawing from the font to a destination pixel map.
+
+:::{table} Text-only modes
+| Integer | Name | Description
+| $0004 | modeForeCopy | Copies only the foreground pixels into the destination; background pixels are not altered
+| $8004 | notForeCOPY | Same as modeForeCopy, except that foreground pixels are turned to background pixels and background pixels are turned to foreground pixels before the operation is performed
+| $0005 | modeForeOR | ORs only the foreground pixels into the destination; background pixels are not altered
+| $8005 | notForeOR | Same as modeForeOR, except that foreground pixels are turned to background pixels and background pixels are turned to foreground pixels before the operation is performed
+| $0006 | modeForeXOR | XORs only the foreground pixels into the destination; background pixels are not altered
+| $8006 | notForeXOR | Same as modeForeXOR, except that foreground pixels are turned to background pixels and background pixels are turned to foreground pixels before the operation is performed
+| $0007 | modeForeBIC | BICs only the foreground pixels into the destination; background pixels are not altered
+| $8007 | notForeBIC | Same as modeForeBIC, except that foreground pixels are turned to background pixels and background pixels are turned to foreground pixels before the operation is performed
+:::

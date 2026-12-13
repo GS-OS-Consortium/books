@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 309
+folio: "17-9"
+---
+
+::::{routine} ClosePicture
+Completes the picture definition process begun by an {call}`OpenPicture` call.
+
+:::{important}
+Calls to {call}`OpenPicture` and {call}`ClosePicture` must be balanced; that is, one {call}`ClosePicture` call must be made for every {call}`OpenPicture` call.
+:::
+
+{call}`ClosePicture` calls the QuickDraw II routine {call}`ShowPen`, thus balancing the {call}`HidePen` call made by the {call}`OpenPicture` call.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ClosePicture ()
+:::
+::::

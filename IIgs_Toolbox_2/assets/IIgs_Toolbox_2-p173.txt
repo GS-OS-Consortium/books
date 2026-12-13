@@ -1,0 +1,28 @@
+$4704                GetUserField
+                     Returns the value of the userField field of the Grafport.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+         userField               Long-Current userField value
+
+                              ~SP
+
+Errors               None
+
+C                    e x tern pascal Longint GetUs e rField()
+
+
+
+
+                                                                           QulckDraw II routines   16- 151
+

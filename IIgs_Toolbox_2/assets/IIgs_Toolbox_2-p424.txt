@@ -1,0 +1,48 @@
+                   VoidProcPtr       dia logHookPtr ;
+
+                   SFReplyRecPtr           r e pl y Ptr ;
+
+
+
+
+The dlgTempPtr and dialogHookPtr parameters
+SFPGetFile works like SFGetFile, except for the addition of the dlgTempPtr and
+dialogHookPtr parameters. The dlgTempPtr provides a pointer to a dialog
+template; the template is a record passed to the Dialog Manager routine
+GetNewModalDialog. The template contains information about the dialog to be
+created, including a bounds rectangle and a list of pointers to item templates.
+For the Open File dialog box, the item part of the template must include the following
+items in this exact order:
+Item                Item type         ID
+Open button         buttonlte m       1
+Close button        buttonltem        2
+Next button         buttonltem        3
+Cancel button       buttonltem        4
+Scroll bar          scrollbarltem     5
+•!• Note: The Standard File dialog box only allows standard scroll bar operations;
+    it does not allow custom scroll bar routines.
+Path                userltem          6
+Files               userltem          7
+Prompt              userltem          8
+For more information and examples of dialog templates, see the section "Standard
+File Dialog Templates" in this chapter.
+The dialogHookPtr parameter is a pointer to the routine called by SFPGetFile every
+time ModalDialog returns an item hit. The routine is passed a pointer to the dialog
+port and a pointer to the item-hit word. If the dialogHook routine wants to handle
+the item hit, it should handle it and set the hit to 0. If it wants SFPGetFile to handle
+the item hit, it should leave it unchanged.
+The routine is called as follows :
+        PushLong #DialogPort
+
+        Pu s hL ong #ItemHit
+
+        j s l DialogHook
+
+        l d a ItemHit
+Your routine must be certain to strip the two longs (eight bytes) representing the
+DialogPort and ItemI-Iit pointers off the stack before returning to SFPGetFile.
+
+
+
+22-26       Standard File Operations Tool Set routines
+

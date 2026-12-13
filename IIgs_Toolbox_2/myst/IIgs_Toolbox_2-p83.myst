@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 83
+folio: "16-61"
+---
+
+You can of course call SetBufDims or ForceBufDims every time you change fonts or even every time you call SetCharExtra and SetTextFace. This is not recommended, however, because sizing (and clearing) buffers can be quite time-consuming. The routines should probably be called only once (if at all), with the maximum realistic values for each of the parameters, and never again.
+
+InflateTextBuffer takes two parameters: *newWidth*, a font width (that is, *fbrExtent* in pixels); and *newHeight*, a font height (in pixels). It then calculates whether the current dimensions of the text buffer are large enough to accommodate a font with that width and height and, if they are not, the routine enlarges the text buffer so that it can handle fonts of that size. The routine will never shrink the size of the text buffer. InflateTextBuffer always pads the value of *newWidth* to allow for style modifications and for reasonable values of *chExtra* and *spExtra*.
+
+:::{note} Note
+If the current text buffer size was set by a SetBufDims call, then when InflateTextBuffer enlarges the text buffer, it makes an internal call to SetBufDims, so the new width is also considered a "set" value. However, if the text buffer currently has a "forced" width, as set by ForceBufDims, InflateTextBuffer will enlarge the buffer by first padding the *newWidth* value and then calling ForceBufDims with this padded value as the "forced" font width.
+:::
+
+SaveBufDims and RestoreBufDims are included for orderly context-switching between subprograms. SaveBufDims saves the state of the clip buffer and text buffer sizes in the form of an eight-byte record:
+
+| maxWidth | INTEGER
+| textBufHeight | INTEGER
+| textBufWords | INTEGER
+| fontWidth | INTEGER
+
+The *maxWidth* value is the current value of the application-set maximum pixel image width in bytes. The *textBufHeight* value is the current text buffer height in pixels, and *textBufWords* is the current width of the text buffer in words. The *fontWidth* value serves two purposes: if it is 0, it means the buffer was set up with a call to SetBufDims; if it is nonzero, the buffer was set up with a call to ForceBufDims, and the value of *fontWidth* is equal to the *maxFBRExtent* parameter used in that call.
+
+RestoreBufDims restores the buffer dimensions on the basis of the record it is given.
+
+Regardless of which call—{call}`QDStartUp`, SetBufDims, ForceBufDims, or RestoreBufDims—sizes or resizes the text buffer, the application is not responsible for clearing it. The calls take care of clearing the text buffer automatically. Also note that SaveBufDims and RestoreBufDims do not save and restore the contents of the text buffer; they restore only the parameters related to its size.

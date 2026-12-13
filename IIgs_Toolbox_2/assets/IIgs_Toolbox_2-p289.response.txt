@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 289
+folio: "16-267"
+---
+
+::::{routine} $A904 StringWidth
+Returns the sum of all the character widths, in pixels (pen displacements), of a specified Pascal-type string. This would be the pen displacement if the string were to be drawn.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, stringPtr, "POINTER to Pascal-type string"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, stringWidth, "INTEGER; width of string in pixels"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Integer StringWidth(stringPtr)
+
+Pointer       stringPtr;
+```
+:::
+::::

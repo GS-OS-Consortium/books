@@ -1,0 +1,37 @@
+$3BOE              lnvalRgn
+                   Accumulates a specified region into the update region of the window whose GrafPort is
+                   the current port. This tells the Window Manager that the region has changed and
+                   must be updated. The region is given in local coordinates and is then clipped by the
+                   Window Manager to the window's content region.
+
+
+                   Important
+                   This routine changes the coord inates you give it. Sa ve the c o ord inates if you
+                   need to restore them later.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+- - badRgnHandle               Long-HANDLE to region to be added to update region
+
+                           f-SP
+
+Stack after call
+
+ previous contents
+- - - - -- - - f - S P
+                          I
+Errors             None
+
+C                  extern pascal void InvalRgn (bad Rgn Hand l e)
+
+                   RgnHandle      badRgnHandle ;
+
+
+
+
+                                                                    Window Ma nager routines      25-8 1
+

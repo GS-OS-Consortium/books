@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 418
+folio: "22-20"
+---
+
+::::{routine} $0D17 SFAllCaps
+Allows an application to decide if filenames will be displayed in all uppercase letters or in uppercase and lowercase letters. If *allCapsFlag* is set to FALSE, the initial letter of the filename will be uppercase and the first letter after a period will be uppercase; all other letters will be lowercase.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, allCapsFlag, "BOOLEAN; TRUE for uppercase filenames, FALSE for mixed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SFAllCaps(allCapsFlag)
+
+    Boolean       allCapsFlag;
+:::
+::::

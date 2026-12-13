@@ -1,0 +1,33 @@
+$6804              DisposeRgn
+                   Deallocates the memory for a specified region. For more information about how
+                   memory is allocated and deallocated, see Chapter 12, "Memory Manager," in
+                   Volume 1.
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHandle             Long-HANDLE of region being disposed
+
+                           <-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - --
+                          I
+                        -<-SP
+
+
+Errors             Memory Manager errors          Returned unchanged
+
+C                  e x tern pascal void DisposeRgn (rgnHandle )
+
+                   RgnHandle      rgnHandle ;
+
+
+
+
+                                                                    QuickDraw II routines     16-79
+

@@ -1,0 +1,59 @@
+---
+title: ""
+pdf_page: 410
+folio: "22-12"
+---
+
+```
+PathP320             dc      i'7'
+                     dc      i'00,10,12,265'
+                     dc      i'UserItem'
+                     dc      i4'0'
+                     dc      i'0'
+                     dc      i'0'
+                     dc      i4'0'
+
+FilesP320            dc      i'8'
+                     dc      i'26,10,88,145'
+                     dc      i'UserItem'
+                     dc      i4'0'
+                     dc      i'0'
+                     dc      i'0'
+                     dc      i4'0'
+
+PromptP320           dc      i'9'
+                     dc      i'88,10,100,170'
+                     dc      i'UserItem+$8000'
+                     dc      i4'0'
+                     dc      i'0'
+                     dc      i'0'
+                     dc      i4'0'
+
+EditP320             dc      i'10'
+                     dc      i'100,10,118,157'
+                     dc      i'EditLine'
+                     dc      i4'TitleWin'
+                     dc      i'15'
+                     dc      i'0'
+                     dc      i4'0'
+
+StatTextP320         dc      i'11'
+                     dc      i'12,10,22,160'
+                     dc      i'StatText+$8000'
+                     dc      i4'KbFreeStr'
+                     dc      i'0'
+                     dc      i'0'
+                     dc      i4'0'
+
+CreateButP320        dc      i'12'
+                     dc      i'33,165,45,265'
+                     dc      i'ButtonItem'
+                     dc      i4'FolderStr'
+                     dc      i'0'
+                     dc      i'0'
+                     dc      i4'0'
+```
+
+See Chapter 6, "Dialog Manager," in Volume 1 for further details.
+
+The bounding rectangle for the Files user item determines how many files may be displayed at one time. You should set the height of this rectangle to 2 plus 10 times the number of files to show. A height of 122 would allow 12 files to be seen.

@@ -1,0 +1,36 @@
+$2E04              SetPenMode
+                   Set.s the current pen mode to a specified pen mode, as shown in Table 16-9.
+
+Parameters
+
+Stack before call
+    previous contents
+        penMode                Word-INTEGER; new pen mode (see Table 16-9)
+                            f-SP
+
+
+Stack after call
+
+I   prevtous contents      If-   SP
+
+
+Errors             None
+
+C                   extern pascal void SetPenMod e (penMode )
+
+                    Word     penMode ;
+
+
+
+
+Pen mod~c;
+Table 16-9 shows the available pen modes. Each 1 and O is the value of a bit in a
+pixel.
+•:• Note: Special text modes are also available. See Table 16-10 in the section
+    "SetTextMode" in this chapter for those modes.
+
+
+
+
+16-234     QulckDraw II routines
+

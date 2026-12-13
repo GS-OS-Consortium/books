@@ -1,0 +1,37 @@
+$0F01              LoadOneTool
+                   Ensures that a specified system tool set is available (loading it from disk if necessary)
+                   and has at least a specified minimum version number. If the minimum version of the
+                   tool is not available in the TOOLS subdirectory of the SYSTEM directory in the boot
+                   volume, an error occurs.
+                   •!• Note: See the section "LoadTools" in this chapter for a list of tool set numbers.
+
+Parameters
+
+Stack before call
+    previous contents
+       too/Number                Word-INTEGER; tool set number of tool set to load
+        min Version              Word-Minimum version number of tool set needed
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                            I
+Errors             $0001        toolNotFoundErr Specified tool set not found
+                   $0010        tool VersionErr        Specified minimum version not found
+                   System Loader errors                Returned unchanged
+                   ProDOS errors                       Returned unchanged
+
+C                  e xtern pas c a l v oid Load On e Tool (toolNumber , mi nVersion )
+
+                   Wo r d       too lNumber;
+
+                   Word         mi nVe rsi on;
+
+
+
+
+24-1 0    Tool Locator routines
+

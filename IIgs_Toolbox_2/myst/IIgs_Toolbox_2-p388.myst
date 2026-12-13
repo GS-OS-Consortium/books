@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 388
+folio: "21-28"
+---
+
+::::{routine} $0908 WriteRamBlock
+Writes a specified number of bytes from system RAM into DOC RAM.
+
+:::{important}
+Interrupts must be disabled whenever your application accesses the DOC RAM. Your application must disable interrupts before it accesses the RAM and then reenable them afterward.
+:::
+
+If the sum of the starting address and the byte count is greater than 64K, an error will be returned.
+
+:::{important}
+Do not include the I/O space in banks $00, $01, $E0, and $E1 in the source-address range of bytes to be written to the DOC RAM. If you do, you will access soft switches that will cause the system to crash.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, srcPtr, "POINTER to data to be written from RAM"]
+- [word, docStart, "Starting address of DOC buffer to receive data"]
+- [word, byteCount, "Number of bytes to be written"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0810 | noDOCFndErr | No DOC or RAM found
+$0811 | docAddrRngErr | DOC address range error
+:::
+
+:::{c}
+extern pascal void WriteRamBlock(srcPtr, docStart, byteCount);
+
+Pointer         srcPtr;
+
+Word            docStart;
+
+Word            byteCount;
+:::
+::::

@@ -1,0 +1,40 @@
+$BE04              Erase Poly
+                   Erases the interior of a specified polygon by filling it with the background pattern.
+                   Because polygons are treated differently than other closed shapes, the frame of the
+                   polygon (if drawn) is not completely erased. See the section "Polygons" in this
+                   chapter for more information.
+
+
+                   Important
+                   Because this call allocates and deallocates some temporary memory space,
+                   Memory Manager errors can occur.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         polyHandle             Long-HANDLE to polygon
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - --
+                            I
+                            ~SP
+
+
+Errors             Memory Manage r errors           Returned unchanged
+
+C                  extern pascal void ErasePol y( pol y Handle )
+
+                   Handle       polyHandle ;
+
+
+
+
+16-90       QulckDraw II routines
+

@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 416
+folio: "22-18"
+---
+
+::::{routine} $0417 SFVersion
+Returns the version number of the Standard File Operations Tool Set.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of Standard File Operations Tool Set"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word SFVersion ()
+:::
+::::
+
+::::{routine} $0517 SFReset
+Resets the Standard File Operations Tool Set; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

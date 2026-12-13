@@ -1,0 +1,32 @@
+$3404                 SetBackPat
+                      Sets the background pattern to a specified pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         patternPtr               Long- POINTER to pattern
+
+                                ~SP
+
+
+Stack after call
+
+-
+    previous contents
+    -    -   - - - --
+                              I ~SP
+
+
+Errors                None
+
+C                     extern pascal void SetBackPat (patternPtr)
+
+                      Pattern       patternPtr ;
+
+
+
+
+16-214       QulckDraw II routines
+

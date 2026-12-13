@@ -1,0 +1,38 @@
+$2304              SetOrigin
+                   Adjusts the contents of the port rectangle and the bounds rectangle so the upper left
+                   corner of the port rectangle is set to the specified point.
+                   The visible region is also affected, but the clipping region is not. The pen position
+                   does not change.
+
+Parameters
+
+Stack before call
+    previous contents
+            h                    Word- INTEGER; horizontal coordinate of upper left corner
+            V                    Word- INTEGER; vertical coordinate of upper left corner
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- -- - - - - - f- SP
+                             I
+Errors             Memory Manager errors             Returned unchanged
+
+C                  extern pascal void SetOrigin (h,v)
+
+                   Integer         h;
+
+                   Integer         v;
+
+                   You can also use the following alternate form of the call:
+                   e xtern pasca l void SetOrigin (point )
+
+                   Point         point ;
+
+
+
+
+16-232    QulckDraw II routines
+

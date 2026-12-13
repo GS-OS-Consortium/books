@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 574
+folio: "25-70"
+---
+
+::::{routine} $2B0E GetWKind
+Indicates whether a specified window is a system window or an application window.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, windowKind, "Bit 15 is 0 for application window, 1 for system window"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetWKind(theWindowPtr)
+
+GrafPortPtr     theWindowPtr;
+:::
+::::

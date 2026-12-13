@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 559
+folio: "25-55"
+---
+
+::::{routine} $310E GetDefProc
+Returns a pointer to the routine that is called to draw, hit test, and otherwise define a window's frame and behavior.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wDefProcPtr, "POINTER to window's definition procedure"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongProcPtr GetDefProc(theWindowPtr)
+
+GrafPortPtr        theWindowPtr;
+:::
+<span></span>
+::::

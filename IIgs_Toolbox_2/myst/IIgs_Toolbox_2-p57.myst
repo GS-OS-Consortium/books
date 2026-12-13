@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 57
+folio: "16-35"
+---
+
+### Standard color palette in 320 mode
+
+The standard palette (the default color table) for 320 mode is shown in Table 16-4.
+
+:::{table} Standard palette in 320 mode
+| Offset | Color | Value | Offset | Color | Value
+| 0 | Black | 000 | 8 | Beige | FA9
+| 1 | Dark gray | 777 | 9 | Yellow | FF0
+| 2 | Brown | 841 | 10 | Green | 0E0
+| 3 | Purple | 72C | 11 | Light blue | 4DF
+| 4 | Blue | 00F | 12 | Lilac | DAF
+| 5 | Dark green | 080 | 13 | Periwinkle blue | 78F
+| 6 | Orange | F70 | 14 | Light gray | CCC
+| 7 | Red | D00 | 15 | White | FFF
+:::
+
+Note: "Offset" means position in the color table and "Value" means master color value, the hexadecimal value controlling the fundamental red-green-blue intensities.
+
+### Dithered colors in 640 mode
+
+Only four colors are available for each pixel in 640 mode. But when small pixels of different colors are next to each other on the screen, their colors blend. For example, a black pixel next to a white pixel appears to the eye as a larger gray pixel. By cleverly choosing the entries in the color table, we can make more colors appear on the screen. This process is called **dithering**.
+
+At the same time, to preserve the maximum resolution for displaying text, both black and white must be available for each pixel. This leaves only two remaining colors per pixel to choose from, which seems like a severe restriction. But with dithering, you can have 640-mode resolution for text and still display 16 or more colors if you are willing to resort to a few simple tricks.
+
+Consider the following byte with four pixels in it:
+
+:::{grid}
+Bit value | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1
+Pixel number | 1 | 2 | 3 | 4
+:::
+
+Each pixel has the value 1, which is an index into the second place in each of the color table's minipalettes (see Figure 16-21). So pixel 1's color is determined by entry 1 in minipalette 1, pixel 2's color is determined by entry 1 in minipalette 2, and so on.

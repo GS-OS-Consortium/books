@@ -1,0 +1,48 @@
+Table 16-1 (continued)
+QuickDraw II routines and their functions
+
+Routine                Description
+
+Oval drawing routines
+FrameOval                 Draws the frame of a specified oval using the current pen mode, pen pattern, and
+                          pen size
+PaintOval                 Paints the interior of a specified oval using the current pen mode and pen pattern
+Erase Oval                Erases the interior of a specified oval by filling it with the background pattern
+InvertOval                Inverts the pixels in the interior of a specified oval
+FillOval                  Fills the interior of a specified oval with a specified pen pattern
+Arc drawing routines
+FrameArc                  Draws the frame of a specified arc using the current pen mode, pen pattern, and
+                          pen size
+PaintArc                  Paints the interior of a specified arc using the current pen mode and pen pattern
+EraseArc                  Erases the interior of a specified arc by filling it with the background pattern
+InvertArc                 Inverts the pixels in the interior of a specified arc
+Fil!Arc                   Fills the interior of a specified arc with a specified pen pattern
+Pixel transfer routines
+ScrollRect                Shifts the pixels inside the intersection of a specified rectangle, visible region,
+                          clipping region, port rectangle, and bounds rectangle
+PaintPixels               Transfers a region of pixels
+PPToPort                  Transfers pixels from a source pixel map to the current port and clips the pixels to
+                          the current visible region and clipping region
+Text drawing and measuring routines
+DrawChar                  Draws a specified character at the current pen location and updates the pen
+                          location
+DrawText                  Draws specified text at the current pen location and updates the pen location
+DrawString                Draws a specified Pascal-type string at the current pen location and updates the
+                          pen location
+DrawCString               Draws a specified C string at the current pen location and updates the pen location
+CharWidth                 Returns the character width, in pixels (pen displacement), of a specified character
+TextWidth                 Returns the character width, in pixels (pen displacement), of specified text
+StringWidth               Returns the sum of all character widths, in pixels (pen displacements), of a
+                          specified Pascal-type string
+CStringWidth              Returns the sum of all the character widths, in pixels (pen displacements), of a
+                          specified C string
+Char Bounds               Puts the character bounds rectangle of a specified character into a specified buffer
+TextBounds                Puts the character bounds rectangle of specified text into a specified buffer
+StringBounds              Puts the character bounds rectangle of a specified Pascal-type string into a
+                          specified buffer
+CStringBounds             Puts the character bounds rectangle of a specified C string into a specified buffer
+
+
+
+16-6         Chapter 16: QuickDraw II
+

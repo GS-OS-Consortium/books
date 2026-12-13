@@ -1,0 +1,45 @@
+$190E               MoveWindow
+                    Moves a specified window to another part of the screen without affecting the window's
+                    size. The upper left corner of the window's port rectangle is moved to the screen
+                    point newY, newX. The local coordinates of the window's top left corner remain the
+                    same.
+
+Parameters
+
+Staclc before call
+    previous contents
+          newX                    Word-New X coordinate of content region's upper left corner (global)
+          newY                    Word-New Y coordinate of content region's upper left corner (global)
+
+-- theWindowPtr            --·    Long-POINTER to window's GrafFort
+
+                                 ~SP
+
+
+Staclc after call
+
+ previous contents
+--------~SP
+                              I
+Errors              None
+
+C                   extern pascal void MoveWindow(newX,newY , theWindowPtr)
+
+                    Integer         newX;
+
+                    Integer         newY;
+
+                    GrafPortPtr         theWindowPtr;
+
+                    You can also use the following alternate form of the call:
+                    extern pascal void MoveWindow (newPoint , theWindowPtr)
+
+                    Point         newPoint;
+
+                    GrafPortPtr         theWindowPtr;
+
+
+
+
+25-82      Window Manager routines
+

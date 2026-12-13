@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 62
+folio: "16-40"
+---
+
+You can redefine a GrafPort's clipping region with the {call}`SetClip` or {call}`ClipRect` routine.
+Just as {call}`GetPort` and {call}`SetPort` preserve the current GrafPort, {call}`GetClip` and {call}`SetClip` are
+useful for saving the GrafPort's clipping region while you temporarily perform other
+clipping functions. This is useful, for example, when you want to reset the clipping
+region to redraw the newly displayed portion of a document that's been scrolled.
+
+The {call}`LineTo` routine draws a line from the current pen location to a given point, and
+the {call}`Line` routine draws a line as an offset from the current position. You can set the
+pen location with the {call}`MoveTo` or {call}`Move` routine; you can set other pen characteristics
+with {call}`SetPenSize`, {call}`SetPenMode`, and {call}`SetPenPat`.
+
+In addition to drawing text and lines, you can use QuickDraw II to draw a variety of
+shapes. Most of them are defined by a rectangle that encloses the shape. The
+following require you to call a series of routines to define them:
+
+* To define a region, call the {call}`NewRgn` routine to allocate space for it, then call
+  {call}`OpenRgn`, and then specify the outline of the region by calling routines that draw
+  lines and shapes. End the region definition by calling {call}`CloseRgn`. When you're
+  completely done with the region, call {call}`DisposeRgn` to release the memory the
+  region occupies.
+* To define a polygon, call the {call}`OpenPoly` routine and then form the polygon by
+  calling procedures that draw lines. Call {call}`ClosePoly` when you're finished defining
+  the polygon; call {call}`KillPoly` when you're completely done with it.
+
+You can perform the following graphic operations on rectangles, rounded-corner
+rectangles, ovals, arcs and wedges, regions, and polygons: framing, painting,
+erasing, inverting, and filling. These operations are described in the section "Basic
+Drawing Functions" in this chapter.
+
+You'll use points, rectangles, and regions not only when drawing with QuickDraw II
+but also when using other parts of the toolbox. At times, you may find it useful to
+perform calculations on these entities. You can, for example, add and subtract
+points and perform a number of calculations on rectangles and regions, such as
+offsetting them, rescaling them, calculating their union or intersection, and so on.
+
+:::{note} When performing a calculation on entities in different GrafPorts, you need to adjust to a common coordinate system first by calling {call}`LocalToGlobal` to convert to global coordinates.
+:::
+
+## Warning
+
+QuickDraw II doesn't forgive certain kinds of programming errors. Results will be
+unpredictable if you make any QuickDraw II calls before initializing QuickDraw II,
+pass any bad handles to QuickDraw II, or make any QuickDraw calls with a bad
+port. Even an error code probably won't be returned if one of these kinds of
+errors is made, and your program may never get control again after one of these
+errors. Your application may not fail immediately; it may work for a while and
+then later fail for no apparent reason. You must be certain these types of errors
+can't occur in your program.

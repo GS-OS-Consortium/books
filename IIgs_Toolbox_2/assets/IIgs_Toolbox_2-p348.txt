@@ -1,0 +1,44 @@
+$0316              ScrapShutDown
+                   Shuts down the Scrap Manager.
+
+
+                   Important
+                   If your application has started up the Scrap Manager, the application must make
+                   this call before it quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  e xtern pascal v oid ScrapShutDown ()
+
+
+
+
+$0416              Scrap Version
+                   Returns the version number of the Scrap Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo             Word- Version number of the Scrap Manager
+                            f-SP
+
+Errors             None
+
+C                  e x ter n pascal Wo rd ScrapVe rsion ()
+
+
+
+
+20-8      Scrap Manager housekeeping routines
+

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 312
+folio: "17-12"
+---
+
+::::{routine} $BA04 DrawPicture
+Takes the drawing commands recorded in the picture definition, maps them from the picture frame into a specified rectangle, and draws them.
+
+:::{important}
+If you call DrawPicture with the initial, arbitrarily large clipping region, and the destination rectangle is either offset or larger than the picture frame, the clipping region might be set to empty and no drawing will be done.
+:::
+
+DrawPicture passes any picture comments to a low-level procedure accessed through the *grafProcs* field of the GrafPort. For more information, see the section "PicComment" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, picHandle, "HANDLE to picture"]
+- [long, destRect, "POINTER to RECT defining destination rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawPicture (picHandle, destRect)
+
+Handle picHandle;
+
+Rect *destRect;
+:::
+::::

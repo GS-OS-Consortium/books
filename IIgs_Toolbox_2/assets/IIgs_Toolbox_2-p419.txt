@@ -1,0 +1,51 @@
+$0917                SFGetFile
+                     Displays the standard Open File dialog box and returns information about the file
+                     selected by the user.
+
+Parameters
+
+Stack before call
+     previous contents
+          whereX                   Word-INTEGER; X coordinate of upper left corner of dialog box
+          whereY                   Word-INTEGER; Y coordinate of upper left corner of dialog box
+
+--       promptPtr          --·    Long-POINTER to string to display at top of dialog box
+
+
+--     filterProcPtr        --·    Long-POINTER to filter procedure; NIL for none
+
+
+--       typeListPtr        --·    Long-POINTER to typelist record; NIL to display all files
+
+
+--        replyPtr          --·    Long-POINTER to a reply record
+
+
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - f- SP
+                               I
+Errors               None
+
+C                    extern pascal void SFGetFile (w hereX,whereY ,promptPtr ,
+                     filterProcPtr,typeListPtr,replyPtr )
+                     Integer        whereX;
+
+                     Integer        whereY;
+
+                     Pointer        promptPtr;
+
+                     WordProcPtr         filterProcPtr;
+
+                     Pointer        typeListPtr ;
+
+                     SFReplyRecPtr         replyPtr ;
+
+
+
+
+                                                        Standard File Operations Tool Set routines   22-21
+

@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 232
+folio: "16-210"
+---
+
+::::{routine} $7104 SectRgn
+Calculates the intersection of two regions and places the intersection in a destination region. The destination region, which may be one of the source regions, must already exist; {call}`SectRgn` does not allocate it.
+
+If the regions do not intersect, or if one of the regions is empty, the destination is set to the empty region.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgn1Handle, "HANDLE to one source region"]
+- [long, rgn2Handle, "HANDLE to another source region"]
+- [long, destRgnHandle, "HANDLE to destination region"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void SectRgn(rgn1Handle,rgn2Handle,destRgnHandle)
+
+RgnHandle           rgn1Handle;
+
+RgnHandle           rgn2Handle;
+
+RgnHandle           destRgnHandle;
+:::
+::::

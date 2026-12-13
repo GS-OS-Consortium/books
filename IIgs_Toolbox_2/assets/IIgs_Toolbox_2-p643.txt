@@ -1,0 +1,38 @@
+Window Manager summary
+This section briefly summarizes the constants, data structures, and tool set error
+codes contained in the Window Manager.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 25-12
+Window Manager constants
+
+Name                  Value      Description
+
+Axis parameters
+wNoConstraint         $0000      No constraint on movement
+wHAxisOnly            $0001      Horizontal axis only
+wVAxisOnly            $0002      Vertical axis only
+Desktop commands
+FrornDesk             $00       Subtract region from desktop
+ToDesk                $01       Add region to desktop
+GetDesktop            $02       Get handle to desktop region
+SetDesktop            $03       Set handle to desktop region
+GetDeskPat            $04       Address of pattern or drawing routine
+SetDeskPat            $05       Change address of pattern or drawing routine
+GetVisDesktop         $06       Get desktop region minus visible windows
+BackGroundRgn         $07       For drawing directly on desktop
+SendBehind values
+toBottom              -2        Send window to bottom
+topMost               -1        Make window frontmost
+bottomMost            $0000     Make window bottom
+                                                                           (continued)
+
+
+
+
+                                                                 Window Manager summary   25-139
+

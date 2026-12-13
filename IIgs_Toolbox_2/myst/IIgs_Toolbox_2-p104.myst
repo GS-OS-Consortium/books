@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 104
+folio: "16-82"
+---
+
+::::{routine} $A504 DrawString
+Draws a specified Pascal-type string at the current pen location and updates the pen location.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, stringPtr, "POINTER to Pascal-type string to be drawn"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void DrawString(stringPtr)
+Pointer       stringPtr;
+```
+:::
+::::

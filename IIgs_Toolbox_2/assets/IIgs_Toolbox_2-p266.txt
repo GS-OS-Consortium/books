@@ -1,0 +1,35 @@
+$2104              Set PortSize
+                   Changes the size of the current GrafPort's port rectangle. The routine does not affect
+                   the pixel image; it just changes the active area of the GrafPort. Normally, the call is
+                   made only by the Window Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+        portWidth                Word-INTEGER; width of active area in pixels
+       portHeight                Word-INTEGER; height of active area in pixels
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - --          -   -
+                            I
+                            f- SP
+
+
+Errors             None
+
+C                  e xt er n pasc a l v oid SetPortSize (portWidth , portHeight )
+
+                   Wo rd        port Width ;
+
+                   Word         port Height ;
+
+
+
+
+16-244     QuickDraw II routines
+

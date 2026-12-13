@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 156
+folio: "16-134"
+---
+
+::::{routine} $3F04 GetPicSave
+Returns the value of the *picSave* field of the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, picSaveValue, "Current picSave value"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longint GetPicSave ()
+:::
+::::

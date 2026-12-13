@@ -1,0 +1,46 @@
+$D904                 GetFontlore
+                      Returns information, up to a specified number of bytes, about the current font in a
+                      specified buffer. The routine returns the same values as the GetFontGlobals call (see
+                      the section "Font Information Calls" in this chapter), except that GetFontLore will not
+                      return more bytes than are specified in the recordSize parameter. Thus, you can set
+                      aside a fixed amount of space for the record.
+
+
+                      Important
+                      This call Is available In Version 2.0 or later of QulckDraw II.
+
+                      You can specify the number of bytes as equal to the maximum number of bytes in the
+                      record for a particular version of QuickDraw II. Future versions of QuickDraw II may
+                      add more information at the end of this record, but the current fields and their order
+                      will be maintained.
+                      The numBytesXfer value may sometimes be less than recordSize-for example, if the
+                      recordStz e is larger than the number of bytes that GetFontLore has to return.
+
+Parameters
+Stack before call
+     previous contents
+        wordspace                    Word- Space for result
+
+--        recordPtr          --·     Long- POINTER to space for record
+
+          recordSiz e                Word- Maximum number of bytes to transfer
+                                   ~ SP
+
+
+
+Stack after call
+     previous contents
+       numBytesXJer                  Word- INTEGER; number of bytes transferred
+                                   ~SP
+
+Errors                None
+
+C                     exter n pasca l Word Get FontLore ( recor d Ptr , recordSize )
+
+                      FontGlobalsRecPtr              recordPtr ;
+
+                      Word          rec o rdSize ;
+
+
+16- 124      QulckDraw II routines
+

@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 221
+folio: "16-199"
+---
+
+::::{routine} $5004 Pt2Rect
+Copies a specified point to the upper left corner of a specified rectangle and another point to the lower right corner of the rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, point1Ptr, "POINTER to first source POINT"]
+- [long, point2Ptr, "POINTER to second source POINT"]
+- [long, rectPtr, "POINTER to destination rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void Pt2Rect (point1Ptr, point2Ptr, rectPtr)
+
+Point *point1Ptr;
+
+Point *point2Ptr;
+
+Rect *rectPtr;
+:::
+::::

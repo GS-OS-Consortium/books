@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 250
+folio: "16-228"
+---
+
+::::{routine} $A004 SetForeColor
+Sets the *fgColor* (foreground color) field in the GrafPort to a specified value. Foreground color has either a two- or four-bit value, depending on the port SCB. If the port SCB indicates 320 mode, the lower four bits of *foreColor* are used. If the port SCB indicates 640 mode, the lower two bits of *foreColor* are used.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, foreColor, "INTEGER; foreground color"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetForeColor(foreColor)
+
+    Word        foreColor;
+:::
+::::

@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 569
+folio: "25-65"
+---
+
+::::{routine} $2EOE GetStructRgn
+Returns a handle to a specified window's structure region. See the section "Window Regions" in this chapter for a definition of the structure region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wStructHandle, "HANDLE to window's structure region"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal RgnHandle GetStructRgn(theWindowPtr)
+    GrafPortPtr       theWindowPtr;
+```
+:::
+::::

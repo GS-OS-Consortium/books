@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 254
+folio: "16-232"
+---
+
+::::{routine} $2304 SetOrigin
+Adjusts the contents of the port rectangle and the bounds rectangle so the upper left corner of the port rectangle is set to the specified point.
+
+The visible region is also affected, but the clipping region is not. The pen position does not change.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, h, "INTEGER; horizontal coordinate of upper left corner"]
+- [word, v, "INTEGER; vertical coordinate of upper left corner"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void SetOrigin (h,v)
+
+Integer         h;
+
+Integer         v;
+
+You can also use the following alternate form of the call:
+extern pascal void SetOrigin (point)
+
+Point         point;
+:::
+::::

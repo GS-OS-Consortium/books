@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 651
+folio: "A-3"
+---
+
+## Tool set numbers and function numbers
+
+Each system tool is assigned a permanent tool number. Assignment starts at one and continues with each successive integer.
+
+Each function within a tool set is assigned a permanent function number. For the functions within each tool, assignment starts at 1 and continues with each successive integer. Thus, each function has a unique, permanent identifier of the form (*tsNum*,*funcNum*). Both *tsNum* and *funcNum* are 8-bit numbers. The tool set numbers assigned to the Apple tools are shown in Table 24-2 in Chapter 24, "Tool Locator."
+
+For each tool set, certain standard routines must be present. Each tool set must have a boot initialization routine that is executed at boot time either by the ROM startup code or when the tool set is installed in the system. In addition, each tool set has an application StartUp routine, an application ShutDown routine to allow an application to turn each tool on and off, a Version routine that returns information about the version of the tool, a Reset routine to be called when the system is reset, and a Status routine to indicate whether the tool set is active.
+
+All tools must return version information in the form of a word. The high byte of the word indicates the major release number (starting with 1). The low byte of the word indicates the minor release number (starting with 0). The most significant bit of the word indicates whether the code is an official release or a prototype (no distinction is made between alpha, beta, or other prototype releases).
+
+The standard routines are summarized in Table A-3.
+
+:::{table} Standard tool set routine numbers
+| FuncNum | Description
+| 1 | Boot initialization function for each tool set
+| 2 | Application startup function for each tool set
+| 3 | Application shutdown function for each tool set
+| 4 | Version information
+| 5 | Reset
+| 6 | Status
+| 7 | Reserved for future use
+| 8 | Reserved for future use
+:::

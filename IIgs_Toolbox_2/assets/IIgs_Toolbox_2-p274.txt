@@ -1,0 +1,30 @@
+$3704              SetSolidPenPat
+                   Sets the pen pattern to a solid pattern using the specified color. Only an appropriate
+                   number of bits in colorNum are used. If the port SCB indicates 320 mode, four bits
+                   are us<;!d; if it indicates 640 mode, two bits ~re used.
+
+Parameters
+
+
+Stack before call
+    previous contents
+        colorNum               Word-INTEGER; new color value
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - -- --           -   -
+                            If- SP
+Errors             None
+
+C                  extern pascal void SetSolidPenP a t (colorNum )
+
+                   Word      colorNum ;
+
+
+
+
+16-252    QuickDraw II routines
+

@@ -1,0 +1,46 @@
+---
+title: Standard File dialog templates
+pdf_page: 402
+folio: "22-4"
+---
+
+## Standard File dialog templates
+
+The Standard File Operations Tool Set allows you to provide custom dialog boxes for the Open File and Save File dialog boxes. To produce a custom dialog box, you use the {call}`SFPPutFile` and {call}`SFPGetFile` routines and provide a pointer to a dialog template in memory. A **dialog template** is a record passed to the Dialog Manager routine {call}`GetNewModalDialog`. The template contains information about the dialog to be created, including a bounds rectangle and a list of pointers to item templates.
+
+The following sections provide the templates that give the standard Open File and Save File dialog boxes. All of the templates depend on the following strings:
+
+```
+Strings               start
+SaveStr               str       'Save'
+OpenStr               str       'Open'
+CloseStr              str       'Close'
+DriveStr              str       'Next Drive'
+CancelStr             str       'Cancel'
+FolderStr             str       'New Folder'
+KbFreeStr             str       '^0 free of ^1 K.' ; Dialog Manager routine
+                                                   ; ParamText replaces ^0 and
+                                                   ; ^1 with real values from disk
+                      end
+```
+
+### Templates for the standard Open File dialog box
+
+For the Open File dialog box, the item part of the template must include the following items in this exact order:
+
+| Item | Item type | ID
+|---|---|---|
+Open button | buttonItem | 1
+Close button | buttonItem | 2
+Next button | buttonItem | 3
+Cancel button | buttonItem | 4
+Scroll bar | scrollBarItem | 5
+
+:::{note} The Standard File dialog box only allows standard scroll bar operations; it does not allow custom scroll bar routines.
+:::
+
+| Item | Item type | ID
+|---|---|---|
+Path | userItem | 6
+Files | userItem | 7
+Prompt | userItem | 8

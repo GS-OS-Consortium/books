@@ -1,0 +1,35 @@
+$AB04                TextWidth
+                     Returns the character width, in pixels (pen displacement), of specified text.
+
+Parameters
+
+Stack before call
+
+      previous contents
+         wordspace                  Word-Space for result
+
+ --        textPtr           --·    Long-POINTER to te xt
+
+         textlength                 Word-INTEGER; length of text in bytes
+                                   ~SP
+
+
+Stack after call
+
+      prev.ious contents
+           text Width               Word-INTEGER; width of text in pixels
+                                   ~SP
+
+Errors               None
+
+C                    e xt ern p ascal Integ er Te xtWidth (textPtr , textLength )
+
+                     Po i nter        te xtPtr ;
+
+                     Wo rd         te xt Length ;
+
+
+
+
+16-270      QulckDraw II routines
+

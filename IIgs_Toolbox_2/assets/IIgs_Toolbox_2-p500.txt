@@ -1,0 +1,41 @@
+Stack after call
+
+    previous contents
+       whichButton             Word-Button number chosen; Return= 1, Esc = 2
+                             ~SP
+
+Errors             None
+
+C                  extern pascal Word TLMountVolume(whereX , whereY , line1Ptr , line2Ptr ,
+                   but1Ptr , but2Ptr)
+
+                   Integer       where X;
+
+                   Integer       whereY ;
+
+                   Pointer       linelPtr ;
+
+                   Pointer       line2Ptr ;
+
+                   Pointer       butlPtr;
+
+                   Pointer       but2Ptr ;
+
+                   You can also use the following alternate form of the call:
+                   extern pascal Word TLMountVolume (where , line1Ptr , line2Ptr , but1Ptr , but2Ptr )
+
+                   Point         where ;
+
+                   Pointer       linelPtr ;
+
+                   Pointer       line2Ptr;
+
+                   Pointer       butlPtr ;
+
+                   Pointer       but2Ptr ;
+
+
+
+
+ 24-22      Tool Locator routines
+

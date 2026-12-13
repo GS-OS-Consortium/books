@@ -1,0 +1,33 @@
+---
+title: GetGrafProcs
+pdf_page: 148
+folio: "16-126"
+---
+
+::::{routine} $4504 GetGrafProcs
+Returns the pointer to the *grafProcs* record associated with the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, grafProcsPtr, "POINTER to grafProcs record"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal QDProcsPtr GetGrafProcs ()
+:::
+::::

@@ -1,0 +1,68 @@
+Offset                                            Field
+       ~-----.-------,
+    $0 1 - storoge_type I nome_length
+           -----~-------1
+                                                  1 byte
+     1
+     2:                   ~I·1e- name              15 bytes
+         -                                  -
+   OF
+   10                      file_type               1 byte
+    11
+    12   -               key_pointer        -     2 bytes
+
+    13
+    14    -              b/ocks_used        -     2 bytes
+
+    15
+    16    --                 EOF
+                                            -
+                                            -     3 bytes
+    17
+    18
+    19   --               creation
+                        dote and time
+                                            -
+                                            -     4 bytes
+   lA
+    18     -                                -
+
+   lC                      version                 1 byte
+   lD                    min_version               1 byte
+    lE                     access                  1 byte
+    1F 1 - -              oux_type          -      2 bytes
+   20
+   21
+   22    --              modification
+                        dote and time
+                                            -
+                                            -     4 bytes
+    23 1 - -                                -
+    24
+    25
+    26    -             heoder_pointer      -     2 bytes
+
+
+Figure 22-3
+File directory entry
+
+For more information on the fields of the directory entry, see the Apple !!GS
+ProDOS 16 Reference.
+The typeListPtr parameter points to a record containing a list of file types to display
+(set the pointer to NIL to display all file types). The list has the form shown in
+Figure 22-4.
+Offset          Field
+         ~----~
+   $0 1---n_u_m_En_tr_
+                     fes_-1 Byte-Total number of entries in list
+      1--_m_er_vP_e_1_-1 Byte-First file type to display
+    2        tifeType2      Byte-Second file type to display
+                              ''
+
+         1---,a-s-tt1-,e-Typ-e--1I Byte-Last file type to display
+
+
+Figure 22-4                                                                                 (continued)
+Typellst record
+                                                                    Standard File Operations Tool Set routines   22-23
+

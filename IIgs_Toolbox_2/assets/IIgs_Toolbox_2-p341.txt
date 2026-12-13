@@ -1,0 +1,37 @@
+                                    Chapter 20
+
+
+                                    Scrap Manager
+
+
+
+
+The Scrap Manager lets an application handle cutting and pasting. From the user's
+point of view, all data that is cut or copied resides in the Clipboard. The Cut
+command deletes data from a document and places it in the Clipboard. The Copy
+command copies data into the Clipboard without deleting it from the document. A
+subsequent Paste command will insert the contents of the Clipboard at a specified
+place, whether that place is in the same document or another or in the same
+application or another. An application that supports cutting and pasting may also
+provide a Clipboard window for displaying the current contents of the scrap; it may
+show the Clipboard window at all times or only when requested via the Show (or
+Hide) Clipboard command.
+•:• Note: The Scrap Manager is intended to transfer limited amounts of data;
+    attempts to transfer very large amounts of data may fail due to lack of memory.
+The nature of the data to be transferred varies according to the application. For
+example, in a word processor, the data is text; in a graphics application, it's a
+picture. The amount of information retained about the data being transferred also
+varies. Between two text applications, text can be cut and pasted without any loss of
+information; however, if the user of a graphics application cuts a picture consisting
+of text and then pastes it into a word processor document, the text in the picture may
+not be editable in the word processor, or it may be editable but not look exactly the
+same as in the graphics application. The Scrap Manager allows for a variety of data
+types and provides a mechanism whereby applications have some control over how
+much information is retained when data is transferred.
+The desk scrap is usually stored in memory, but can be stored on the disk (in the file
+CLIPBOARD in the SYSTEM subdirectory of the boot volume) if there's not enough
+room for it in memory.
+•:• Macintosh programmers: The scrap does not have to be in memory when an
+    application starts or stops.
+                                                                                         20-1
+

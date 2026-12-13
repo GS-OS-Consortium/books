@@ -1,0 +1,69 @@
+---
+title: ""
+pdf_page: 435
+folio: "23-5"
+---
+
+```
+C2 30    rep               #$30
+
+         longa             on
+
+         longi             on
+
+         _TextStartUp
+
+         bcc               NoErr0      ; If no error
+
+         jmp               ToolError   ; else
+
+NoErr0   anop
+
+         pea               $00FF       ; AND mask
+
+         pea               $0080       ; OR mask
+
+         _SetInGlobals
+
+         bcc               NoErr1      ; If no error
+
+         jmp               ToolError   ; else
+
+NoErr1   anop
+
+         pea               $00FF       ; AND mask
+
+         pea               $0080       ; OR mask
+
+         _SetOutGlobals
+
+         bcc               NoErr2      ; If no error
+
+         jmp               ToolError   ; else
+
+NoErr2   anop
+
+         pea               $00FF       ; AND mask
+
+         pea               $0080       ; OR mask
+
+         _SetErrGlobals
+
+         bcc               NoErr3      ; If no error
+
+         jmp               ToolError   ; else
+
+NoErr3   anop
+
+         pea               $0000       ; 0 = basic driver
+
+         pea               $0000       ; in slot #3
+
+         pea               $0003       ; 
+
+         _SetInputDevice
+
+         bcc               NoErr4      ; If no error
+
+         jmp               ToolError   ; else
+```

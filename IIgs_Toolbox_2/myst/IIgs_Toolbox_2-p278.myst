@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 278
+folio: "16-256"
+---
+
+::::{routine} $B204 SetSysFont
+Sets a specified font as the system font. The default system font is used unless this call is made. A handle to the system font is placed in the fontHandle field of each GrafPort when it is opened or initialized.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontHandle, "HANDLE to font that will be system font"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSysFont (fontHandle)
+
+    FontHndl       fontHandle;
+:::
+::::

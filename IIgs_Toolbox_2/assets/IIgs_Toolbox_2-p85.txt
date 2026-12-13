@@ -1,0 +1,20 @@
+$0104        QDBootlnit
+             Initializes QuickDraw II; called only by the Tool Locator.
+
+
+             Warning
+             An application must never make this call.
+
+             This routine puts the address of the cursor update routine into the bank $El vectors.
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+                                                 QuickDraw II housekeeping routines             16-63
+

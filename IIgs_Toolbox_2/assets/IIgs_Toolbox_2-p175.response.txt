@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 175
+folio: "16-153"
+---
+
+::::{routine} $B504 GetVisRgn
+Copies the contents of the visible region into a specified region. The region must have already been created with a {call}`NewRgn` call.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetVisRgn(rgnHandle)
+
+RgnHandle       rgnHandle;
+:::
+<span></span>
+::::

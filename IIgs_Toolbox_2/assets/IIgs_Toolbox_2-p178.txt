@@ -1,0 +1,28 @@
+$9004          HideCursor
+               Hides the cursor by decrementing the cursor level. A cursor level of O indicates the
+               cursor is visible; a cursor level less than O indicates the cursor is not visible.
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              extern pascal void HideCursor()
+
+
+
+
+$2704          HidePen
+               Decrements the pen level. A non-negative pen level indicates that drawing will
+               occur; a negative pen level indicates that drawing will not occur.
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              ext ern pasca l vo i d HidePen()
+
+
+
+
+16-156   QulckDraw II routines
+

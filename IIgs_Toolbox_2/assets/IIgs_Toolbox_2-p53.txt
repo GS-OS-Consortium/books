@@ -1,0 +1,47 @@
+Drawing in color
+The video display hardware of the Apple IIGS includes advanced color capabilities.
+Although tool calls make it unneccessary for you to manipulate the hardware directly,
+knowledge of a few background concepts will help you understand the way
+QuickDraw II manipulates the colors on the screen.
+The Apple IIGS offers two Super-Hi-Res graphics modes. Both modes have 200 scan
+lines, but the scan lines differ in horizontal resolution-one mode has 320 pixels (the
+color of each specified by four bits), and the other has 640 pixels (the color of each
+specified by two bits). In changing from 320 mode to 640 mode, the horizontal
+resolution is doubled at the expense of dividing the color resolution by 4.
+Both modes use a chunky pixel organization (in which the bits for a given pixel are
+contained in adjacent bits within one byte), as opposed to bit planes (in w hich
+adjacent bits in memory affect adjacent pixels on the screen). Therefore, the four
+bits of a pixel in 320 mode are in the same memory locations as the four bits of a pair
+of adjacent two-bit pixels in 640 mode.
+Colors on the Apple IIGS are determined from master color values, which are
+mathematical combinations of the primary red, blue , and green hues available on a
+color monitor. A master color value is a two-byte number, formatted as shown in
+Figure 16-19.
+
+
+
+
+                             T J
+             J1sJ14J13J12J11110191a17161 s 14 I 3 I 2 I 1Io I
+Rere,ved, not :,ed J     ,
+                  Red intensity
+
+                             Green intensity
+
+                                               Blue intensity
+Figure 16- 19
+Master color value
+
+A three-digit hexadecimal number can describe each master color, with one digit
+($0-$F) for each primary color. Thus, a master color value of $000 denotes black,
+$FFF is white, $00F is the brightest possible blue, $080 is a me dium-dark green, and
+so on. Because each primary color has 16 possible values, 4,096 colors are possible.
+At any one time, the Apple IIGS uses only a small subset of all possible colors. An
+application does so by constructing one or more color tables, short lists of the
+available colors for any one pixel.
+
+
+
+
+                                                            Drawf ng to the screen and elsewhere   16-3 l
+

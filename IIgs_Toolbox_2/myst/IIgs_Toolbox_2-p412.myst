@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 412
+folio: "22-14"
+---
+
+When the user makes a request to open a file, use the {call}`SFGetFile` routine in your
+application to present the standard Open File dialog box and retrieve the file name.
+{call}`SFGetFile` allows you to specify where the standard dialog box will be placed on the
+screen, specify the prompt at the top of the box, and filter the type of files to be
+displayed in the box. The routine does not allow you to modify the appearance of
+the box; if you wish to construct your own custom dialog box, use the {call}`SFPGetFile`
+routine.
+
+When the user makes a request to save a file, use the {call}`SFPutFile` routine to present the
+standard dialog Save File dialog box. {call}`SFPutFile` allows you to specify where the
+standard dialog box will be placed on the screen, the prompt at the top of the box,
+and the maximum number of characters the user may type.
+
+Like {call}`SFGetFile`, {call}`SFPutFile` does not allow you to modify the appearance of the box; if
+you wish to construct your own custom dialog box, use the {call}`SFPPutFile` routine.

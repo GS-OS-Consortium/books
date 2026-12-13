@@ -1,0 +1,38 @@
+$3004              Line
+                   Draws a line from the current pen location to a new point specified by the horizontal
+                   and vertical displacements.
+
+
+                   Important
+                   If a region is open, this command contributes to the region definition; this can
+                   cause Memory Manager errors to occur.
+
+
+Parameters
+
+Stack before call
+
+    previous contents
+           dH                    Word-INTEGER; horizontal displacement in points
+           dV                    Word-INTEGER; vertical displacement in points
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - -- - - f- SP
+                             I
+Errors             Memory Manager errors             Returned unchanged
+
+C                  extern pascal void Line (dH,dV)
+
+                   Integer        dH ;
+
+                   Integer        dV ;
+
+
+
+
+                                                                       QulckDraw II routines      16- 171
+

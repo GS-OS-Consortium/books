@@ -1,0 +1,35 @@
+$6904              CopyRgn
+                   Copies the region definition from one region to another. The srcRgnHandle and
+                   destRgnHandle must have already been created; in particular, this routine does not
+                   allocate the destRgnHandle.
+
+Parameters
+
+Stack before call
+    previous contents
+     srcRgnHandle              Long-HANDLE to source region
+
+
+-- destRgnHandle               Long-HANDLE to destination region
+
+
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - ~ SP
+                          I
+Errors             Memory Manager errors            Returned unchanged
+
+C                  extern pascal void CopyRgn ( srcRgnHandle , destRgnHan d l e)
+
+                   RgnHandle       srcRgnHandle ;
+
+                   RgnHandle      destRgnHandle ;
+
+
+
+
+                                                                      QulckDraw II routines     16-75
+

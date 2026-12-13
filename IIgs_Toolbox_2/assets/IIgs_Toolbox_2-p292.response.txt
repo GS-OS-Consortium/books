@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 292
+folio: "16-270"
+---
+
+::::{routine} $AB04 TextWidth
+Returns the character width, in pixels (pen displacement), of specified text.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, textPtr, "POINTER to text"]
+- [word, textLength, "INTEGER; length of text in bytes"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textWidth, "INTEGER; width of text in pixels"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Integer TextWidth(textPtr,textLength)
+
+Pointer textPtr;
+
+Word textLength;
+:::
+::::

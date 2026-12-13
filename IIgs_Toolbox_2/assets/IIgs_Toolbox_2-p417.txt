@@ -1,0 +1,29 @@
+$0617              SFStatus
+                   Indicates whether the Standard File Operations Tool Set is active.
+                   SFStatus returns TRUE if SFStartUp has been called and SFShutDown has not been
+                   called. The routine returns FALSE if SFStartUp has not been called at all or if
+                   SFShutDown has been called since the last time SFStartUp was called.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+         activeF/ag            Word-BOOLEAN; TRUE if Standard File active, FALSE if inactive
+                            f-SP
+
+Errors             None
+
+C                  e xtern pascal Boolean SFStatus()
+
+
+
+
+                                 Standard File Operations Tool Set housekeeping routines        22-19
+

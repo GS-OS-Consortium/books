@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 534
+folio: "25-30"
+---
+
+However, a window port has its own coordinates, called **local coordinates**. Figure 25-16 shows what really happens when a window is created. Although the window is still at 65,50 to 85,80 on the screen, the local coordinates of the window are 0,0 to 20,30. Notice that the window's height and width remain the same. Also notice that the window is now called the port rectangle and the screen the bounds rectangle.
+
+To draw the left wall of this house, you would pass the X coordinate of 10 to QuickDraw II to draw a single vertical line. QuickDraw II would then subtract the X origin of the boundsRect to determine where on the screen to actually draw the line. So, 10 minus -50 is 60. The global coordinate is 60; the local was 10. You will always work with local coordinates; that way, if the window is moved, its coordinate system remains the same. This explains what happens to the horizontal axis; the same thing happens with the vertical axis.
+
+The Window Manager changes the coordinates of the bounds rectangle when the window is moved. If the window is moved one pixel to the left, the boundsRect would become -65,-49. When the coordinate of 10 is passed to QuickDraw II, it computes the global coordinate of 59 (10 minus -49). Thus, even though the house is drawn on another place on the screen, it is drawn in the same place in the window, and the application doesn't have to make any changes.
+
+:::{figure} figures/window-moving-and-origins.png
+:label: fig-window-moving-and-origins
+Window moving and origins
+:::

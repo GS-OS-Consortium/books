@@ -1,0 +1,57 @@
+---
+title: ""
+pdf_page: 331
+folio: "18-15"
+---
+
+::::{routine} $0A0A SANEDecStr816
+Contains numeric scanners and formatter.
+
+:::{parameters}
+See the *Apple Numerics Manual* for details.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Void SANEDecStr816()
+:::
+::::
+
+::::{routine} $0B0A SANEElems816
+Contains elementary functions, financial functions, and a random-number generator.
+
+:::{parameters}
+See the *Apple Numerics Manual* for details.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Void SANEElems816()
+:::
+::::
+
+::::{routine} $090A SANEFP816
+Contains basic arithmetic operations, comparisons, conversions, environmental control, and IEEE auxiliary operations.
+
+:::{parameters}
+See the *Apple Numerics Manual* for details.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Void SANEFP816()
+:::
+::::
+
+## SANE Tool Set summary
+
+The constants and data structures for the SANE Tool Set are defined in the *Apple Numerics Manual*. The SANE Tool Set does not contain any tool set error codes.

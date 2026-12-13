@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 678
+folio: "D-8"
+---
+
+:::{table} Table D-1 (continued)
+Routines by tool set/routine number
+| Number | Routine | Number | Routine | Number | Routine
+|---|---|---|---|---|---
+| Loader (not documented in this manual; see {iigs}`Apple IIGS` ProDOS 16 Reference) | | Print Manager<br>(Chapter 15) | | LineEdit Tool Set<br>(Chapter 10) |
+| $0111 | LoaderInitialization | $0113 | PMBootInit | $0114 | LEBootInit
+| $0211 | LoaderStartUp | $0213 | PMStartUp | $0214 | LEStartUp
+| $0311 | LoaderShutDown | $0313 | PMShutDown | $0314 | LEShutDown
+| $0411 | LoaderVersion | $0413 | PMVersion | $0414 | LEVersion
+| $0511 | LoaderReset | $0513 | PMReset | $0514 | LEReset
+| $0611 | LoaderStatus | $0613 | PMStatus | $0614 | LEStatus
+| $0911 | InitialLoad | $0913 | PrDefault | $0914 | LENew
+| $0A11 | Restart | $0A13 | PrValidate | $0A14 | LEDispose
+| $0B11 | LoadSegNum | $0B13 | PrStlDialog | $0B14 | LESetText
+| $0C11 | UnloadSegNum | $0C13 | PrJobDialog | $0C14 | LEIdle
+| $0D11 | LoadSegName | $0D13 | PrPixelMap | $0D14 | LEClick
+| $0E11 | UnloadSeg | $0E13 | PrOpenDoc | $0E14 | LESetSelect
+| $0F11 | GetLoadSegInfo | $0F13 | PrCloseDoc | $0F14 | LEActivate
+| $1011 | GetUserID | $1013 | PrOpenPage | $1014 | LEDeactivate
+| $1111 | LGetPathname | $1113 | PrClosePage | $1114 | LEKey
+| $1211 | UserShutDown | $1213 | PrPicFile | $1214 | LECut
+| QuickDraw Auxiliary<br>(Chapter 17) | | $1413 | PrError | $1314 | LECopy
+| $0112 | QDAuxBootInit | $1513 | PrSetError | $1414 | LEPaste
+| $0212 | QDAuxStartUp | $1613 | PrChoosePrinter | $1514 | LEDelete
+| $0312 | QDAuxShutDown | $2313 | PrDriverVer | $1614 | LEInsert
+| $0412 | QDAuxVersion | $2413 | PrPortVer | $1714 | LEUpdate
+| $0512 | QDAuxReset | | | $1814 | LETextBox
+| $0612 | QDAuxStatus | | | $1914 | LEFromScrap
+| $0912 | CopyPixels | | | $1A14 | LEToScrap
+| $0A12 | WaitCursor | | | $1B14 | LEScrapHandle
+| $0B12 | DrawIcon | | | $1C14 | LEGetScrapLen
+| | | | | $1D14 | LESetScrapLen
+| | | | | $1E14 | LESetHilite
+| | | | | $1F14 | LESetCaret
+| | | | | $2014 | LETextBox2
+| | | | | $2114 | LESetJust
+| | | | | $2214 | LEGetTextHand
+| | | | | $2314 | LEGetTextLen
+:::

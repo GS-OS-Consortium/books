@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 190
+folio: "16-168"
+---
+
+::::{routine} $7C04 InvertRgn
+Inverts the pixels in the interior of a specified region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InvertRgn (rgnHandle)
+     RgnHandle      rgnHandle;
+:::
+::::

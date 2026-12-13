@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 566
+folio: "25-62"
+---
+
+::::{routine} $460E GetPage
+Returns the number of pixels by which TaskMaster will scroll the content region when the user selects the page regions on window frame scroll bars.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pageAmount, "Low word = vertical amount; high word = horizontal amount"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord GetPage (theWindowPtr)
+
+GrafPortPtr       theWindowPtr;
+:::
+::::

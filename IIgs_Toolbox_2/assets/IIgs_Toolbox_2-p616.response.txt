@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 616
+folio: "25-112"
+---
+
+::::{routine} $380E SetZoomRect
+Sets the rectangle to be used as the content's zoomed or unzoomed size for a specified window. If the window is currently in a zoomed state (that is, bit 2, the *fZoomed* bit, is set to 1 in the *wFrame* flag—see the section "NewWindow" in this chapter), *wZoomSizePtr* should point to a RECT data structure that specifies the window's unzoomed size and position.
+
+If the window is currently in an unzoomed state (that is, the *fZoomed* bit is set to 0), *wZoomSizePtr* should point to a RECT data structure that specifies the zoomed size and position of the window. The rectangle will be used as the window's content region (port) the next time the window is zoomed by a call to {call}`ZoomWindow`.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wZoomSizePtr, "POINTER to rectangle to be used as content's zoomed size"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SetZoomRect(wZoomSizePtr, theWindowPtr);
+
+Rect    *wZoomSizePtr;
+
+GrafPortPtr     theWindowPtr;
+```
+:::
+::::

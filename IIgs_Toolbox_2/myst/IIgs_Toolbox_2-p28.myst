@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 28
+folio: "16-6"
+---
+
+:::{table} Table 16-1 (continued)
+QuickDraw II routines and their functions
+| Routine | Description
+| Oval drawing routines | 
+| {call}`FrameOval` | Draws the frame of a specified oval using the current pen mode, pen pattern, and pen size
+| {call}`PaintOval` | Paints the interior of a specified oval using the current pen mode and pen pattern
+| {call}`EraseOval` | Erases the interior of a specified oval by filling it with the background pattern
+| {call}`InvertOval` | Inverts the pixels in the interior of a specified oval
+| {call}`FillOval` | Fills the interior of a specified oval with a specified pen pattern
+| Arc drawing routines | 
+| {call}`FrameArc` | Draws the frame of a specified arc using the current pen mode, pen pattern, and pen size
+| {call}`PaintArc` | Paints the interior of a specified arc using the current pen mode and pen pattern
+| {call}`EraseArc` | Erases the interior of a specified arc by filling it with the background pattern
+| {call}`InvertArc` | Inverts the pixels in the interior of a specified arc
+| {call}`FillArc` | Fills the interior of a specified arc with a specified pen pattern
+| Pixel transfer routines | 
+| {call}`ScrollRect` | Shifts the pixels inside the intersection of a specified rectangle, visible region, clipping region, port rectangle, and bounds rectangle
+| {call}`PaintPixels` | Transfers a region of pixels
+| {call}`PPToPort` | Transfers pixels from a source pixel map to the current port and clips the pixels to the current visible region and clipping region
+| Text drawing and measuring routines | 
+| {call}`DrawChar` | Draws a specified character at the current pen location and updates the pen location
+| {call}`DrawText` | Draws specified text at the current pen location and updates the pen location
+| {call}`DrawString` | Draws a specified Pascal-type string at the current pen location and updates the pen location
+| {call}`DrawCString` | Draws a specified C string at the current pen location and updates the pen location
+| {call}`CharWidth` | Returns the character width, in pixels (pen displacement), of a specified character
+| {call}`TextWidth` | Returns the character width, in pixels (pen displacement), of specified text
+| {call}`StringWidth` | Returns the sum of all character widths, in pixels (pen displacements), of a specified Pascal-type string
+| {call}`CStringWidth` | Returns the sum of all the character widths, in pixels (pen displacements), of a specified C string
+| {call}`CharBounds` | Puts the character bounds rectangle of a specified character into a specified buffer
+| {call}`TextBounds` | Puts the character bounds rectangle of specified text into a specified buffer
+| {call}`StringBounds` | Puts the character bounds rectangle of a specified Pascal-type string into a specified buffer
+| {call}`CStringBounds` | Puts the character bounds rectangle of a specified C string into a specified buffer
+:::

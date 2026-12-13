@@ -1,0 +1,66 @@
+font substitution: An option in the LaserWriter         generator control block (GCB): A 16-byte
+style dialog box in the Print Manager, font             block in the sound routines' work area that controls
+substitution tells the system to substitute one font    one generator.
+for another if the specified font is not available on
+                                                        GetNextEvent: The Event Manager call that an
+the LaserWriter.
+                                                        application can make on each cycle through its
+foreground color: The color of the foreground           main event loop. Compare TaskMaster.
+pixels in text; by default it is white.
+                                                        global coordinates: The coordinate system
+foreground pixels: In a character image, the            assigned to a pixel image (such as screen memory)
+pixels corresponding to the character itself; that      that QuickDraw II draws to. In global coordinates,
+is, the bits set to 1 in the image.                     the boundary rectangle's origin (top left corner)
+                                                        has the value (0,0). Compare local coordinates.
+FPT: See function pointer table.
+                                                        GLU (general logic unit): A class of custom
+Frac value: A 32-bit signed value with 30 bits of
+                                                        integrated circuits used as interfaces between
+fraction.
+                                                        different parts of the computer.
+fragmentation: A condition in which free
+                                                        go-away region: A region in a window frame,
+(unallocated) portions of memory are scattered
+                                                        corresponding to the close box. Clicking inside
+due to repeated allocation and deallocation of
+                                                        this region of the active window makes the window
+blocks by the Memory Manager.
+                                                        close or disappear.
+frame region: The part of a window that
+                                                        GratPort: A data structure (record) that specifies
+surrounds the window's content region and
+                                                        a complete drawing environment, including such
+contains standard window controls.
+                                                        elements as a pixel image, boundaries within
+framing: In QuickDraw II, using the current pen         which to draw, a character font, patterns for
+size, pen pattern, drawing mask, and pen mode to        drawing and erasing, and other pen
+draw an outline of a shape.                             characteristics .
+full native mode: See native mode.                      graphic port: A specification for how and where
+                                                        QuickDraw II draws. A graphic port is defined by
+full pathname: The complete name by which a
+                                                        its GrafPort record; an application may have more
+file is specified, starting with the volume directory
+                                                        that one graphic port open at one time, each
+name. A full pathname always begins with a slash
+                                                        defined by its own GrafFort. Same as drawing
+( /) because a volume directory name always
+                                                        environment.
+begins with a slash. See also pathname.
+                                                        grow image: A dotted outline of an entire
+function pointer table (FP'f): A table,
+                                                        window plus the lines delimiting the title bar, size
+maintained by the Tool Locator, that points to all
+                                                        box, and scroll bar areas. The image can be pulled
+routines in a given tool set.
+                                                        around to follow the movements of the mouse until
+GCB: See generator control block.                       the mouse button is released.
+general logic unit: See GLU.                            grow region: A window region in which dragging
+                                                        changes the size of the window.
+generator: In the swap mode of the DOC, a
+functional unit formed from a pair of oscillators.      handle: See memory handle.
+
+
+
+
+G-12       Glossary
+

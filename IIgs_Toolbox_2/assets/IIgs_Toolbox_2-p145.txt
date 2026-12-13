@@ -1,0 +1,35 @@
+$9604              GetFontlnfo
+                   Returns information about the current font in a specified buffer. The information in
+                   the fontinfo record does reflect current style modifications, but not the values of the
+                   chExtra and spExtra fields of the GrafPort. See the section "Font Information Calls"
+                   in this chapter for the definition of the font info record.
+                   Your application can use the information returned in the fontinfo record to
+                   determine the spacing between lines of text. Normal spacing is ascent plus descent
+                   plus leading.
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- fontlnfoRecPtr              Long-POINTER to space for fontinfo record
+
+                            ~SP
+
+
+Stack after call
+
+ previous contents '
+--------~SP
+
+Errors             None
+
+C                  extern pascal v oid Get Fontinfo ( f on tinfoRecPtr )
+
+                   FontinfoRecPtr        font i nfoRecPt r;
+
+
+
+
+                                                                        Q ulckDraw II routines     16-123
+

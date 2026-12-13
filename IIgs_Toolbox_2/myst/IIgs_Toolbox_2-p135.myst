@@ -1,0 +1,34 @@
+---
+title: GetClip
+pdf_page: 135
+folio: "16-113"
+---
+
+::::{routine} $2504 GetClip
+Copies the clipping region to a specified region. The destination region must have been created earlier with a {call}`NewRgn` call.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+```c
+extern pascal void GetClip(rgnHandle)
+
+    RgnHandle       rgnHandle;
+```
+:::
+::::

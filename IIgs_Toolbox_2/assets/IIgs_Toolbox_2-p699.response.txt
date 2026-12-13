@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 699
+folio: "G-19"
+---
+
+**paging region:** In a scroll bar, the area a user clicks to move the view of the data a page at a time.
+
+**painting:** In QuickDraw II, using the current pen pattern, drawing mask, and pen mode to fill the interior of a shape.
+
+**palette:** The full set of colors available for an individual screen pixel.
+
+**parameter:** A value passed to or from a function or other routine.
+
+**parameter RAM:** RAM on the {iigs}`Apple IIGS` clock chip. A battery preserves the clock settings and the RAM contents when the power is off. Control Panel settings are kept in battery RAM.
+
+**part code:** A number between 1 and 255 that stands for a particular part of a control. The Control Manager uses part codes to allow different parts of a control to respond in different ways.
+
+**partial pathname:** A pathname that includes the filename of the desired file but excludes the volume directory name (and possibly one or more of the subdirectories in the path). It is the part of a pathname following a prefix; a prefix and a partial pathname together constitute a full pathname. A partial pathname does not begin with a slash because it has no volume directory name.
+
+**Pascal:** A high-level programming language. Named for the philosopher and mathematician Blaise Pascal.
+
+**Pascal string:** An ASCII character string preceded by a single byte whose numerical value is the number of characters in the string. Compare C string.
+
+**Pascal-type string:** Same as *Pascal string*.
+
+**paste:** To place the desk scrap (contents of the Clipboard—whatever was last cut or copied) at the insertion point.
+
+**pathname:** A name that specifies a file. It is a sequence of one or more filenames separated by slashes, tracing the path through subdirectories that a program must follow to locate the file. See also **full pathname**, **partial pathname**, **prefix**.
+
+**pathname prefix:** See **prefix**.
+
+**pattern:** An 8-by-8 pixel image, used to define a repeating design (such as stripes) or color.
+
+**PB register:** See **program bank register**.
+
+**PC register:** A register within the 65816 microprocessor that keeps track of the memory address of the next instruction to be executed. PC stands for *program counter*.
+
+**pen:** The conceptual tool with which QuickDraw II draws shapes and characters. Each GrafPort has its own pen.
+
+**pen location:** The position (on the coordinate plane) at which the next character or line will be drawn.
+
+**pen mode:** One of several Boolean operations that determine how the pen pattern is to affect an existing image. Compare **text mode**.
+
+**pen pattern:** See **pattern**.
+
+**pen size:** The size of the rectangle that will be used as the drawing pen.
+
+**peripheral card:** A hardware device placed inside a computer and connected to one of the computer's peripheral expansion slots. Peripheral cards perform a variety of functions, from controlling a disk drive to providing a clock/calendar.
+
+**peripheral device:** See **device**.
+
+**picture:** A saved sequence of QuickDraw II drawing commands (and, optionally, picture comments) that you can play back later with a single procedure call; also, the image resulting from these commands.

@@ -1,0 +1,44 @@
+Errors                None
+
+C                     extern pascal Pointer GetAddress (t ab leID )
+
+                      Word       table ID ;
+
+
+
+
+Assembly-language example
+The byte containing $37 appears as follows in one-, two-, and four-bit-per-pixel
+mode :
+One -bit           Two - bit                    Four-bit
+%00110111          o/<DO 00 11 11 00 11 11 11   $00FF OFFF
+
+The two- and four-bit versions would be obtained from the table as follows:
+           l da On eBit                lda OneBit                Pick up the byte
+
+           and #$00FF                  and #$00FF                Mask off the high byte
+
+           asl a                       asl a                     Multiply by 2 or 4
+
+           tay                         asl a
+
+           lda [TwoBitTable) , y       tay                       Put result in y
+
+                                       lda [FourBitTable) , y    Load out of table through y
+
+                                       tax                       Save in x
+
+                                       iny                       Bumpy
+
+                                       iny
+
+                                       lda [FourBitTable] , y   ; Get the second word
+
+In both cases, the addresses obtained from GetAddress are already on the direct
+p age.
+
+
+
+
+16-108      QulckDraw II routines
+

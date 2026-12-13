@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 371
+folio: "21-11"
+---
+
+::::{routine} $1108 FFGeneratorStatus
+Reads the first two bytes of the generator control block that corresponds to a specified generator.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, genNumber, "Number of generator whose status will be returned"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genStatus, "Status of *genNumber* (see Figure 21-3)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word FFGeneratorStatus (genNumber)
+
+Word        genNumber;
+:::
+::::
+
+(continued)

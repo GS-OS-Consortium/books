@@ -1,0 +1,41 @@
+Polygons are not treated exactly the same as other closed shapes, such as rectangles.
+For example, when QuickDraw II draws (frames) a polygon, it draws outside the
+actual boundary of the polygon because the line-drawing r.outines draw below and to
+the right of the pen locations. When it paints, fills, inverts, or erases a polygon,
+however, the fill pattern stays within the boundary of the polygon. If the polygon's
+ending point isn't the same as its starting point, QuickDraw II adds a lipe between
+them to complete the shape.
+
+
+Regions
+A region is another fundamental element of QuickDraw II, one that can be
+considerably more complex than a line or a rectangle. A region (Figure 16-16) is
+defined as a collection of shapes or lines (or other regions) whose outline is one or
+more closed loops. Your application can draw, erase, move, or manipulate regions
+the way it does any other QuickDraw II shapes.
+You can define regions by drawing lines, framing shapes, manipulating existing
+regions, and equating regions to rectangles or other regions.
+Regions are particularly important to the Window Manager, which must keep track of
+often irregularly shaped, noncontiguous portions of windows in order to know when
+to activate the windows or what parts of them to update.
+
+
+
+
+Figure 16-16
+Region
+
+
+Pictures
+A picture is a collection of QuickDraw II drawing commands. Its data structure
+consists of little more than the stored commands. QuickDraw II plays the commands
+back when the picture is reconstructed with a DrawPicture call. A complex
+mechanical drawing produced from an Apple IIGS drafting program might be saved
+as a single QuickDraw II picture.
+Pictures can be used to transfer data between applications via the Clipboard. See
+Chapter 20, "Scrap Manager."
+
+
+
+                                                     Drawing to the screen and elsewhere   16-25
+

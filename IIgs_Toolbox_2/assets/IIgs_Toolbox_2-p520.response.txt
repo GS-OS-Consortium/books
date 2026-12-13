@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 520
+folio: "25-16"
+---
+
+Many Window Manager calls need as input a window pointer that is returned from NewWindow. That pointer points to the window's GrafPort.
+
+:::{record} Window record
+:label: fig-25-8
+- ["$0", long, wNext, "POINTER to next window in window list"]
+- ["4", "170 bytes", port, "Window's GrafPort; returned window pointers point to this"]
+- ["AD", word, wPadding, "16 bytes—Reserved for future use"]
+- ["BD", long, wStrucRgn, "HANDLE to window's entire region; frame plus content"]
+- ["C1", long, wContRgn, "HANDLE to window's content region"]
+- ["C5", long, wUpdateRgn, "HANDLE to region that needs redrawing"]
+- ["C9", long, wControls, "HANDLE to application's first control in content region"]
+- ["CD", long, wFrameCtrls, "HANDLE to frame's first control"]
+- ["D1", word, wFrame, "Bit flag that defines window"]
+:::
+
+The settings for the *wFrame* parameter are described in the section "NewWindow" in this chapter.

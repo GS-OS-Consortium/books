@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 285
+folio: "16-263"
+---
+
+::::{routine} $C804 SetVisHandle
+Sets the *visRgn* field in the GrafPort to a specified value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to visible region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetVisHandle (rgnHandle)
+
+RgnHandle rgnHandle;
+:::
+::::

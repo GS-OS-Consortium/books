@@ -1,0 +1,47 @@
+$7E04                ScrollRect
+                     Shifts the pixels inside the intersection of a specified rectangle, visible region,
+                     clipping region, port rectangle, and bounds rectangle. No other pixels are affected.
+                     The pixels are shifted a distance of dH horizontally and dV vertically (those shifted
+                     out of the scroll area are lost). Positive directions are to the right and down. The
+                     background pattern fills the space created by the scroll. In addition, the region for
+                     updateRgnHandle is changed to the area filled with the background pattern.
+                     •!• Note: The update region must be an existing region; ScrollRect does not create it.
+                         If you do not want the update region, you may pass NIL.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --        rectPtr        --·      Long- POINTER to RECT defining rectangle
+
+             dH                    Word- I NTEGER; horizontal distance to scroll in pixels
+             dV                    Word- INTEGER; vertical distance to scroll in pixels
+
+ --updateRgnHandle --·             Long- H ANDLE to region
+
+
+
+
+Stack after call
+
+      previous contents
+- - - - - - - - f- SP
+                               I
+Errors               Memory Manager e rrors            Returned unchanged
+
+C                    extern pascal void ScrollRect(rectPtr , dH , dV , updateRgnHandle )
+
+                     Rect *rectPtr ;
+
+                     Integer        dH ;
+
+                     Integer        dV;
+
+                     RgnHandle         updateRgnHandle ;
+
+
+
+
+16-208      QuickDraw II routines
+

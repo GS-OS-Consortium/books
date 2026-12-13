@@ -1,0 +1,31 @@
+$4COE              GetSysWFlag
+                   Indicates whether a specified window is a system window or an application window.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+
+     theWindowPtr             Long-POINTER to window's GrafPort
+
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+         sysFlag              Word-BOOLEAN; TRUE if system window, FALSE if application window
+                           f-SP
+
+Errors             None
+
+C                  extern pascal Boolean GetSysWFlag(theWindowPtr)
+
+                   GrafPortPtr       theWindowPtr;
+
+
+
+
+25-66     Window Manager routines
+

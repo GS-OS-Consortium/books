@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 613
+folio: "25-109"
+---
+
+::::{routine} $4E0E SetWindowIcons
+Sets the icon font for the Window Manager. See the section "Window Manager Icon Font" in this chapter for more information about the font.
+
+If you want to use the call to simply retrieve the handle of the current font, specify a negative value for *newFontHandle*.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, newFontHandle, "HANDLE to new icon font; negative to not replace font"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, oldFontHandle, "HANDLE to icon font before call"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal FontHndl SetWindowIcons (newFontHandle)
+
+    FontHndl        newFontHandle;
+:::
+::::

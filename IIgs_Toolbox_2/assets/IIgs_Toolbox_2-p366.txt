@@ -1,0 +1,47 @@
+The work area for the sound routines (specified in the SoundStartUp call) is broken
+down into 16 groups of 16 bytes each, with each 16-byte group comprising one
+generator control block (GCB). The first byte of each contains the synthesizer
+type being used by that generator. The high nibble is reserved for use by the system
+and must be zero. The low nibble of the byte (bits 3-0) contains the type. The
+remaining 15 bytes in the GCB are for use by the application, and their meaning and
+value may vary depending on the synthesizer type.
+
+
+
+
+Using the Sound Tool Set
+This section discusses how the Sound Tool Set routines fit into the general flow of an
+application and gives you an idea of which routines you'll need to use under normal
+circumstances. Each routine is described in detail later in this chapter.
+The Sound Tool Set depends on the presence of the tool sets shown in Table 21-4,
+and requires that at least the indicated version of the tool set be present.
+
+Table 21-4
+Sound Tool Set-other tool sets required
+Tool Set       Tool Set               Minimum version
+number         name                   needed
+
+$01    #01     Tool Locator           1.0
+$02    #02     Memory Manager         1.0
+
+Your application must make the SoundStartUp call before it makes any other Sound
+Tool Set calls. Conversely, when your application quits, it must make the
+SoundShutDown call.
+The Sound Tool Set gives you the ability to control the sound hardware without
+having to access the hardware registers directly. To provide this capability, the
+Sound Tool Set must be able to read and write to RAM, read and write to the DOC
+registers, and raise and lower the volume. This requires a set of low-level sound
+routines. Unlike the other Sound Tool Set routines, which use the stack to pass
+parameters in the normal tool call fashion, these routines use registers to pass
+parameters.
+•:• Note: Because the low-level sound routines have been designed and
+    implemented to increase performance, they may not be available in all
+    programming languages. At the time of publication, for example, the low-level
+    sound routines were not available from Apple IIGS Workshop C.
+The low-level routines are entered through a jump table. The table address can be
+obtained through a call to the GetTableAddress routine. The actual format of the
+jump table is shown in the section "GetTableAddress" in this chapter.
+
+
+21-6         Chapter 21: Sound Tool Set
+

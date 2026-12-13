@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 315
+folio: "17-15"
+---
+
+::::{routine} $B804 PicComment
+Inserts a specified comment into the currently open picture. An application that processes the comments must include a procedure to do the processing and store a pointer to that procedure in the *grafProcs* field of the GrafPort.
+
+:::{note} The standard low-level procedure for processing picture comments simply ignores all comments.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, commentKind, "Type of comment"]
+- [word, dataSize, "Size of additional data; 0 if none"]
+- [long, dataHandle, "HANDLE to additional data; NIL if none"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void PicComment (commentKind, dataSize, dataHandle)
+
+Integer commentKind;
+
+Integer dataSize;
+
+Handle dataHandle;
+:::
+::::

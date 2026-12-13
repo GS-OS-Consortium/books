@@ -1,0 +1,54 @@
+string bounds rectangle: The smallest                      synthesizer: (1) A hardware device capable of
+rectangle that would enclose all the foreground            creating sound digitally and converting it into an
+and background pixels of a string if the string were       analog waveform that you can hear. (2) By
+to be drawn.                                               analogy, any sound-making entity, such as the
+                                                           Free-Form Synthesizer in the Sound Tool Set.
+structure region: An entire window: its content
+region plus its frame region.                              system clock: See clock (1).
+style dialog box: A dialog box that allows the             system disk: A disk that contains the operating
+user to specify formatting information, page size,         system and other system software needed to run
+and printer options.                                       applications .
+styled variation: An italicized, bold,                     system event mask: A set of flags that controls
+underlined, or otherwise altered version of a              which event types get posted into the event queue
+plain-styled character or font.                            by the Event Manager.
+style subrecord: A data structure within the print         system failure: The unintentional termination
+record that contains information gathered from             of program execution due to a severe software
+the user via the style and job dialog boxes.               error .
+subdirectory: A file that contains information             System Failure Manager: A part of the
+about other files : In a hierarchical file system, files   Miscellaneous Tool Set that processes fatal errors
+are accessed through the subdirectories that               by displaying a message on the screen and halting
+reference them.                                            execution.
+subroutine: A part of a program that can be                system folder: The SYSTEM/subdirectory on a
+executed on request from another point in the              ProDOS 16 system disk.
+program and that, upon completion, returns
+                                                           system font: The font that QuickDraw II uses as
+control to the point of the request.
+                                                           the default current font when a new GrafPort is
+Super Hi-Res: Either of two high-resolution                opened.
+Apple IIGS display modes: 320 mode consists of an
+                                                           System Loader: The program that manages the
+array of pixels 320 wide by 200 high, with 16
+                                                           loading and relocation of load segments
+available colors; 640 mode is an array 640 wide by
+                                                           (programs) into the Apple IIGS memory. The
+200 high, with 16 available colors (with
+                                                           System Loader works closely with ProDOS 16 and
+restrictions).
+                                                           the Memory Manager.
+swap pair: A pair of oscillators that form a
+                                                           system menu bar: The menu bar that always
+functional unit (called a generator) when the
+                                                           appears at the top of the screen in desktop
+digital oscillator chip (DOC) is in swap mode.
+                                                           applications. It contains all of the commonly used
+switcher: A program that rapidly transfers                 functions such as File, Edit, and so on. Compare
+execution among several applications.                      window menu bar.
+switch event: An event that indicates the                  system software: The components of a
+application is being returned to after being               computer system that support application
+switched out of by a switcher-type application.            programs by managing system resources such as
+                                                           memory and I/ 0 devices.
+                                                           system window: A window in which a desk
+                                                           accessory is displayed.
+
+                                                                                         G lossary      G-25
+

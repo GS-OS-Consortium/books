@@ -1,0 +1,26 @@
+$060C              TextStatus
+                   Indicates whether the Text Tool Set is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+        activeFlag            Word-BOOLEAN; TRUE if Text Tool Set active, FALSE if inactive
+                            f- SP
+
+Errors             None
+
+C                   extern pascal Boolean Te x tStatus ()
+
+
+
+
+23-14     Text Tool Set housekeeping routines
+

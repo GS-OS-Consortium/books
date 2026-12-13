@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 614
+folio: "25-110"
+---
+
+::::{routine} $280E SetWRefCon
+Sets a value that is inside a specified window record and is reserved for the application's use.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wRefCon, "Value of wRefCon field"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetWRefCon(wRefCon, theWindowPtr);
+
+Longint wRefCon;
+
+GrafPortPtr theWindowPtr;
+:::
+::::

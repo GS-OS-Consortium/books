@@ -1,0 +1,38 @@
+$6004               lnvertRRect
+                    Inverts the pixels in the interior of a specified round rectangle.
+                    The corners of the round rectangle are sections of an oval defined by ova/Height and
+                    ova/Width. For more information, see Figure 16-12 in the section "Rectangles" in
+                    this chapte r.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        rectPtr          --·    Long- POINTER to RECT specifying enclosing rectangle
+
+         ova/Width                Word- INTEGER; width, in pixels, of oval defining rounded corners
+         ova/Height               Word-INTEGER; height, in pixels, of oval defining rounded corners
+                                 ~SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - ~SP
+                             I
+Errors              None
+
+C                   extern pascal void Invert RRect (rect Ptr , ova lWi dt h, ovalHe i g ht )
+
+                    Rect *rectPtr ;
+
+                    Word         ovalWidth ;
+
+                    Word         ovalHeight ;
+
+
+
+
+                                                                           QuickDraw II routines   16-169
+

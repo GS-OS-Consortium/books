@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 369
+folio: "21-9"
+---
+
+::::{routine} $0308 SoundShutDown
+Shuts down the Sound Tool Set.
+
+:::{important}
+If your application has started up the Sound Tool Set, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SoundShutDown ()
+:::
+::::
+
+::::{routine} $0408 SoundVersion
+Returns the version number of the Sound Tool Set.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of Sound Tool Set"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word SoundVersion ()
+:::
+::::

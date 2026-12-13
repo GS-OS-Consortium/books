@@ -1,0 +1,49 @@
+The character bounds rectangle determines the extent of the background pixels of
+a character. The character bounds rectangle, relative to a current pen position and
+starting from the character origin, extends as follows:
+• As far up as the font's ascent
+• As far down as the font's descent
+• As far left as the current (old) pen position, or as far as the character's leftmost
+  foreground pixel, whichever is farther left (it is the leftmost foreground pixel if the
+  character kerns to the left)
+• As far right as the subsequent (new) pen position, or as far as the character's
+   rightmost foreground pixel, whichever is farther right (it is the rightmost
+   foreground pixel if the character kerns to the right)
+Because pen positions are points, not pixels, the phrase as Jar left as the current pen
+position means that it includes the pixels immediately to the right of the current pen
+position. Similarly, as Jar right as the subsequent pen position means that it
+inclu des the pixels immediately to the left of the subsequent pen position.
+This defines the character bounds rectangle, as shown in Figure 16-18.
+
+              Character bounds width
+
+                                         Ascent line
+                                         Character bounds
+                                         rectangle
+                                         Character
+                                         rectangle
+
+
+
+                                         Base line
+
+Character                       " - Next character origin
+                      ______..___ Descent line
+    origin
+
+Figure 16-18
+Character bounds rectangle
+
+The character bounds rectangle contains all the foreground pixels of the character;
+that was the point of extending it as far as any kerning the character does in either
+direction. The background pixels of a character are defined to be all pixels in the
+character bounds rectangle that are not foreground pixels. Thus, the background
+pixels include all the pixels corresponding to O bits in the character image; in
+addition, they generally include tµose pixels extending from the old pen position to
+the new.
+
+
+
+
+16-28        Chapter 16: QuickDraw II
+

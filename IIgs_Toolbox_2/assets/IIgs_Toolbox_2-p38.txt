@@ -1,0 +1,36 @@
+Global and local coordinate systems
+In QuickDraw II's universe, everything is positioned in terms of coordinates on the
+plane. However, if you think of multiple open windows on the screen, you can see
+that there are at least two different ways in which you might want to locate objects:
+• You may want to specify where windows appear on the screen (when they are
+  moved, for example).
+• You may want to specify where objects appear within windows (when scrolling, for
+  example) independently of where on the screen the windows may be.
+The toolbox needs global coordinates whenever more than one GrafPort share the
+same pixel image; the global coordinates tell QuickDraw II exactly where every port
+rectangle is compared with every other one. The global coordinate system for each
+GrafPort is that in which the boundary rectangle for its pixel image has its origin at
+(0,0) on the coordinate plane. In QuickDraw II, the origin of a rectangle is its upper
+left corner. For drawing to the screen, you can think of global coordinates as screen
+coordinates, where the top left corner of the screen is the point (O,O).
+However, each port also has its own local coordinate system. For example, when
+drawing into a port, you can think in terms of distance from the port rectangle's
+origin rather than the boundary re ctangle's origin. By defining the port rectangle as
+starting at (0,0), you can base all your drawing commands on distance in from the
+left edge and down from the top of the port rectangle.
+That's convenient for drawing in a window, but local coordinates offer more
+convenience than that. They aren't constrained to a value of (0,0) for the port
+rectangle origin-you can set them to any coordinate-plane value. Why would you
+want to? Because of the way drawing commands work.
+Suppose you are using a window to display portions of a document that is larger than
+the port rectangle in size-a fairly common occurrence. You are using drawing
+commands that draw the entire document, and you know that's no problem because
+the drawing will be automatically clipped to the port rectangle. But how do you
+control which part of the document shows through in your window? You do it by
+adjusting local coordinates.
+
+
+
+
+16-16      Chapter 16: QuickDraw II
+

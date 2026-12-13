@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 642
+folio: "25-138"
+---
+
+::::{routine} $010E ZoomWindow
+Switches the size and position of a specified window between its current size and position and its maximum size. If the routine is called again before the specified window is moved or resized, the window will be resized and positioned to the size and position before the last ZoomWindow was performed. When a {call}`SizeWindow` or {call}`MoveWindow` is performed while a window is zoomed, the last size becomes the new size and position.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ZoomWindow(theWindowPtr)
+
+GrafPortPtr       theWindowPtr;
+:::
+::::

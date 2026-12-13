@@ -1,0 +1,36 @@
+$5304               FrameRect
+                    Draws the frame of a specified rectangle using the current pen mode, pen pattern,
+                    and pen size. Only pixels entirely within the rectangle are affected.
+
+
+                    Important
+                    If a region Is open, this command contributes to the region definition; this can
+                    cause Memory Manager errors to occur.
+
+
+Parameters
+
+Stack before call
+    previous contents
+          rectPtr                 Long-POINTER to RECT defining rectangle
+
+                                 ~SP
+
+
+Stack after call
+
+    previous contents        '
+ - - - - - --           -~SP
+
+
+Errors              Memory Manager errors                 Returned unchanged
+
+C                   e x tern p as c a l void Fra me Rect ( rectPtr )
+
+                    Rect *re c t Ptr ;
+
+
+
+
+16- 104    QulckDraw II routines
+

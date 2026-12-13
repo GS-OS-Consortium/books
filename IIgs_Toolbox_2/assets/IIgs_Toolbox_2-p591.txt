@@ -1,0 +1,45 @@
+wTitle: Pointer to window's title. If the window has no title bar, this value can be 0.
+The first byte in the string should be the length of the string followed by the ASCII
+characters of the title. The title string should always include a space as the first and last
+character of the string.
+wRefCon: Application-defined reference value. This value is reserved for
+application use and can be any value.
+wzoom: RECT data structure specifying size and position of the content region when
+the window is zoomed. If the bottom side of the rectangle is 0, a default RECT will be
+used. The default is set so the window uses the entire screen.
+wColor: Pointer to window's color table. This is the color table used to draw the
+window's frame. NIL uses the default color table.
+wYOrlgin: Vertical offset of content region from data area. This value is the vertical
+value passed to SetOrigin when TaskMaster is used to draw inside the content region. It
+is also used to compute the right (or vertical) scroll bar. Set wYOrigin to O if you are
+not using window frame scroll bars.
+wXOrlgin: Horizontal offset of content region from data area. This value is the
+horizontal value passed to SetOrgin when TaskMaster is used to draw inside the content
+region. It is also used to compute the bottom (or horizontal) scroll bar. Set wXOrigin
+to O if you are not using window frame scroll bars.
+wDataH: Height of entire data area. Used to compute the right scroll bar. Set it to 0
+if you are not using window frame scroll bars.
+wDataW: Width of entire data area. Used to compute the bottom scroll bar. Set it to
+0 if you are not using window frame scroll bars.
+wMaxH: Maximum content height allowed when growing the window. This value is
+passed to GrowWindow when called by TaskMaster. If set to 0, a default value will be
+used so the window will take up the height of the desktop. Set wMa:xHto O if your
+window frame does not have a size box.
+wMaxW.· Maximum content width allowed when growing the window. This value is
+passed to GrowWindow when called by TaskMaster. If set to 0, a default value will be
+used so the window will take up the width of the desktop. Set wMaxWto O if your
+window frame does not have a size box.
+wScrollVer: Number of pixels to scroll the content region when the up or down
+arrows are selected in the right scroll bar. Used only if the scroll bar is part of the
+frame and TaskMaster is used. Set wScrollVerto O if you are not using window frame
+scroll bars.
+wScrollHor: Number of pixels to scroll the content region when the left or right
+arrows are selected in the bottom scroll bar. Used only if the scroll bar is part of the
+frame and TaskMaster is used. Set wScrollHorto O if you are not using window frame
+scroll bars .
+                                                                                                (continued)
+
+
+
+                                                                      Window Manager routines        25-87
+

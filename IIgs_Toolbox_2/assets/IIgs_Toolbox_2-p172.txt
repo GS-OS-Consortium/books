@@ -1,0 +1,28 @@
+$D304              GetTextSize
+                   Returns the current value of the t.xSiz e field of the GrafPort. This value may not be the
+                   same as the point size of the current font; to obtain that value, use the GetFontLore or
+                   GetFontGlobals routines.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+         textSize             Word-Current value of t.xSiz e field
+                            f-SP
+
+Errors             None
+
+C                   e x tern pascal Integer GetTextSize ()
+
+
+
+
+16- 150    QuickDraw II routines
+

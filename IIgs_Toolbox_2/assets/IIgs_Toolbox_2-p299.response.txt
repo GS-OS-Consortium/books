@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 299
+folio: "16-277"
+---
+
+:::{table} Table 16-12 (continued)
+QuickDraw II data structures
+| Name | Offset | Type | Definition
+| _GrafPort_ | | |
+| portInfo | $00 | LocInfo | Location information
+| portRect | $10 | Rect | Port rectangle
+| clipRgn | $18 | RgnHandle | Handle to clipping region
+| visRgn | $1C | RgnHandle | Handle to visible region
+| bkPat | $20 | Pattern | Background pattern
+| pnLoc | $40 | Point | Pen location
+| pnSize | $44 | Point | Pen size
+| pnMode | $48 | Word | Pen mode
+| pnPat | $4A | Pattern | Pen pattern
+| pnMask | $6A | Mask | Pen mask
+| pnVis | $72 | Word | Pen visibility
+| fontHandle | $74 | FontHndl | Handle to font
+| fontID | $78 | FontID | Font ID
+| fontFlags | $7C | Word | Font flags
+| txSize | $7E | Integer | Text size
+| txFace | $80 | TextStyle | Text face
+| txMode | $82 | Word | Text mode
+| spExtra | $84 | Fixed | Value of space extra
+| chExtra | $88 | Fixed | Value of char extra
+| fgColor | $8C | Word | Foreground color
+| bgColor | $8E | Word | Background color
+| picSave | $90 | Handle | picSave
+| rgnSave | $94 | Handle | rgnSave
+| polySave | $98 | Handle | polySave
+| grafProcs | $9C | QdProcsPtr | Pointer to GrafProcs record
+| arcRot | $A0 | Integer | arcRot
+| userField | $A2 | Longint | userField
+| sysField | $A6 | Longint | sysField
+| _LocInfo_ | | |
+| portSCB | $00 | Word | SCB byte
+| ptrToPixImage | $02 | Pointer | Pointer to pixel image
+| width | $06 | Word | Width
+| boundsRect | $08 | Rect | Boundary rectangle
+| _PaintParam (PaintPixels parameter block)_ | | |
+| ptrToSourceLocInfo | $00 | LocInfoPtr | Pointer to source location information
+| ptrToDestLocInfo | $04 | LocInfoPtr | Pointer to destination location information
+| ptrToSourceRect | $08 | RectPtr | Pointer to source rectangle
+| ptrToDestPoint | $0C | PointPtr | Pointer to destination point
+| mode | $10 | Word | Mode
+| maskHandle | $12 | Handle | Handle to clipping region
+:::

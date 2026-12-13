@@ -1,0 +1,45 @@
+What QuickDraw II draws
+QuickDraw II can draw a number of graphic objects into a pixel image. It draws text
+characters in a variety of monospaced and proportional fonts, with styling variations
+that include italics, boldface, underlining, outlining, and shadowing. It draws
+straight lines of any length, width, and pattern. It draws hollow or pattern-filled
+rectangles, circles, and polygons. It draws elliptical arcs and filled wedges, irregular
+shapes, and collections of shapes. It also draws pictures-combinations of these
+simple shapes. Figure 16-9 summarizes QuickDraw II's graphic objects.
+
+
+
+
+       Lines          Rectangles and          Circles           Arcs and
+                      rounded -corner        and ovals          wedges
+                        rectangles
+
+
+
+
+                                           Normal
+                                           Bold
+                                           Italic
+                                           Underlined
+     Polygons             Regions             Text
+
+
+Figure 16-9
+What QuickDraw II draws
+
+
+
+Points and lines
+A point is represented mathematically by its Y and X coordinates-these are two
+integers.
+
+
+Important
+QulckDraw il's data structure that defines a point has the vertical coordinate
+first: (y,x) rather than (x,y).
+
+
+
+
+                                                         Drawing to the screen and elsewhere   16-21
+

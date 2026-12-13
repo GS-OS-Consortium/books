@@ -1,0 +1,40 @@
+$4F04               PtlnRect
+                    Detects whether the pixel below and to the right of a specified point is in a specified
+                    rectangle. The routine returns TRUE if the pixel is within the rectangle and FALSE if it
+                    is not. For example, PtlnRect((lO, 10)),((10,10,20,20)) is TRUE, but
+                    PtinRect((20,20)) ,((10,10,20,20)) is FALSE.
+
+Parameters
+
+Stack before call
+
+     prevtous contents
+         wordspace               Word-Space for result
+
+--       potntPtr        -- ·    Long-POINTER to POI NT
+
+
+--        rectPtr        --·     Long-POINTER to RECT defining rectangle
+
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+         pointFlag               Word-BOOLEAN; TRUE if pixel in rectangle, FALSE if not
+                                f-SP
+
+Errors              None
+
+C                   extern pascal Boo l ea n PtinRect (pointPtr , rectPtr )
+
+                    Point *pointPtr ;
+
+                    Rect *rectPtr ;
+
+
+
+
+16-200     QulckDraw II routines
+

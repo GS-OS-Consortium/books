@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 349
+folio: "20-9"
+---
+
+::::{routine} $0516 ScrapReset
+Resets the Scrap Manager; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0616 ScrapStatus
+Indicates whether the Scrap Manager is active.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Scrap Manager active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean ScrapStatus()
+:::
+::::

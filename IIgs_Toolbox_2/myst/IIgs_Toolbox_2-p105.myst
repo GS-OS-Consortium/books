@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 105
+folio: "16-83"
+---
+
+::::{routine} $A704 DrawText
+Draws specified text at the current pen location and updates the pen location.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textPtr, "POINTER to text to be drawn"]
+- [word, textLength, "INTEGER; number of bytes in text to be drawn"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawText(textPtr,textLength)
+
+Pointer textPtr;
+Word textLength;
+:::
+::::

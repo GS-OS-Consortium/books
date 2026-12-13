@@ -1,0 +1,31 @@
+$1216              GetScrapCount
+                   Returns the current scrap count. The count changes every time ZeroScrap is called.
+                   You can use this count for testing whether the contents of the desk scrap have
+                   changed; if ZeroScrap has been called, presumably PutScrap has also been called.
+                   This information may be useful if your application supports display of the Clipboard
+                   or has a private scrap.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                           (-SP
+
+
+Stack after call
+
+    previous contents
+       scrapCount              Word-INTEGER; current scrap count
+                            (-SP
+
+
+Errors             None
+
+C                  extern pascal unsigned int GetScrapCount ()
+
+
+
+
+                                                                    Scrap Manager routines        20-l l
+

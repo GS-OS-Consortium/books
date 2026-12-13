@@ -1,0 +1,46 @@
+Using the Tool Locator
+This section discusses how some of the Tool Locator routines fit into the general flow
+of an application and gives you an idea of which routines you'll need to use under
+normal circumstances. Each routine is described in detail later in this chapter.
+
+The Tool Locator does not depend on the presence of any of the other tool sets;
+rather, all other tool sets depend on the Tool Locator.
+The first Tool Locator call your application must make is TIStartUp. TIStartUp starts
+the Tool Locator mechanism that allows the other tool sets to be found. Conversely,
+when you quit your application, you must make the TLShutDown call just before the
+application quits.
+
+Your application ensures that the tool sets it needs are available-and that they meet
+specified minimum version requirements-by making a LoadTools call. If, for
+example, you wanted to use the LineEdit Tool Set routine LETextBox2, which is
+available only in versions 2.0 and later of the tool set, you would specify 2.0 as the
+minimum version for the LineEdit Tool Set in the LoadTools call. The LoadTools
+routine loads all the tool sets that meet the minimum version requirements of those
+specified in the routine, thus making them available for the life of the application.
+
+RAM-based tool sets are loaded only when the application requests they be loaded.
+Thus, if you want to load a tool set just before your application uses it, you can use the
+LoadOneTool routine (this routine also checks for the minimum tool set version).
+When you are finished with the tool set, you can unload it by using the
+UnloadOneTool routine .
+
+The routines TIMountVolume and TITextMountVolume can help if the boot disk
+containing the specified tool set (in the TOOLS subdirectory of the SYSTEM
+directory) is not available when the tool set is requested. TLMountVolume provides
+a mechanism your application can use to display a prompting message and OK and
+Cancel buttons on the Super Hi-Res display. TITextMountVolume performs the
+same function (with a message only, no buttons) for the 40-column text display.
+
+You can use the SaveTextState and RestoreTextState routines to save and restore the
+state of the text screen. You can use the MessageCenter call to communicate with
+other applications.
+
+Normally, your application won't need to use the GetWap, SetWap, GerfSPtr,
+SerfSPtr, and GetFuncPtr calls; those calls are used only when you are writing your
+own tool set (see Appendix A, "Writing Your Own Tool Set," for more details).
+
+
+
+
+                                                                         Using the Tool Locator   24-3
+

@@ -1,0 +1,41 @@
+---
+title: SetFrameColor
+pdf_page: 603
+folio: "25-99"
+---
+
+::::{routine} $0F0E SetFrameColor
+Sets the color of a specified window's frame. Does not redraw the window. Do a {call}`HideWindow` call before the {call}`SetFrameColor` call and a {call}`ShowWindow` call after the {call}`SetFrameColor` call to redraw the window in its new colors.
+
+The interaction between the *newColorPtr* and *theWindowPtr* parameters is shown in Figure 25-20. See the section "Window Frame Colors and Patterns" in this chapter for a definition of the color table.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newColorPtr, "POINTER to five-word pattern/color table; NIL for default table"]
+- [long, theWindowPtr, "POINTER to window's GrafPort; NIL for window default"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetFrameColor (newColorPtr, theWindowPtr)
+
+WindColorPtr newColorPtr;
+
+GrafPortPtr theWindowPtr;
+:::
+::::

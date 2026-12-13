@@ -1,0 +1,35 @@
+---
+title: GetPenMode
+pdf_page: 152
+folio: "16-130"
+---
+
+::::{routine} $2F04 GetPenMode
+Returns the pen mode from the current GrafPort. See Table 16-9 in the section "SetPenMode" in this chapter for the pen mode values.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, penMode, "INTEGER; pen mode value, as shown in Table 16-9"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetPenMode ()
+:::
+::::

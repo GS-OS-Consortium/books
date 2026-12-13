@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 113
+folio: "16-91"
+---
+
+::::{routine} $5504 EraseRect
+Erases the interior of a specified rectangle by filling it with the background pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void EraseRect(rectPtr);
+
+Rect *rectPtr;
+```
+:::
+::::

@@ -1,0 +1,27 @@
+$3004                 SetPenPat
+                      Sets the current pen pattern to a specified pen pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+         patternPtr               Long-POINTER to       pattern
+                                 ~SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - - - ~ SP
+                              I
+Errors                None
+
+C                     exter n pascal void SetPenPat (patt ernPtr )
+
+                      Pa ttern      patternPtr ;
+
+
+
+
+16-236      QuickDraw II routines
+

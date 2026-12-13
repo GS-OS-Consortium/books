@@ -1,0 +1,65 @@
+filter procedure: A procedure that allows the            font family: All fonts that share the same name
+application programmer to control the types of           but may vary in size or style. For example, all fonts
+events handled by the Dialog Manager.                    named Helvetica are in the same family, even
+                                                         though that family contains Helvetica, Helvetica
+firmware: Programs stored permanently in
+                                                         Narrow, and Helvetica Bold.
+ROM; most provide an interface to system
+hardware. Such programs (for example, the                font height: The vertical distance from a font's
+Monitor program) are built into the computer at          ascent line to its descent line.
+the factory. They can be executed at any time but
+                                                         font ID: A number that specifies a font by family,
+cannot be modified or erased. Compare
+                                                         style, and size.
+hardware, software.
+                                                         font ID record: A record containing the number
+fixed: Not movable in memory once allocated.
+                                                         that specifies a font by fimily, style, and size.
+Program segments that must not be moved are
+placed in fixed memory blocks. Also called               Font Manager: The Apple IIGS tool set that
+tmmovable. The opposite of movable.                      allows applications to use different fonts.
+fixed address: A memory block that must be at a          font rectangle: The smallest rectangle that
+specified address when allocated.                        would completely enclose all the foreground
+                                                         pixels of the characters of a font if the characters
+fixed bank: A block of memory that must start in
+                                                         were drawn so that their character origins
+a specified bank.
+                                                         coincided.
+Fixed value: A 32-bit signed value with 16 bits of
+                                                         font scaling: A process by which the Font
+fraction .
+                                                         Manager creates a font at one size by enlarging or
+flag: A variable whose value (usually 1 or 0,            reducing characters in an existing font of another
+standing for TRUE or FALSE) indicates whether            size .
+some condition holds or whether some event has
+                                                         font size: The size of a font in points, from 1 to
+occurred. A flag is used to control the program's
+                                                         255. The Font Manager defines the font size as a
+actions at some later time.
+                                                         byte; QuickDraw II and the Apple IIGS font record
+folder: The visual representation of a                   define the font size as a word.
+subdirectory. See also subdirectory.
+                                                         FontSpecBits: A bit flag in the Font Manager that
+font: In typography, a complete set of type in           restricts the range of fonts available to a calling
+one size and style of character. In computer usage,      routine.
+a collection of letters, numbers, punctuation
+                                                         FontStatBits: A bit flag in the Font Manager that
+marks, and other typographical symbols with a
+                                                         reports on the status of a font.
+consistent appearance; the size and style can be
+changed readily. See also font scaling.                  font strike: A 1-bit-per-pixel pixel image
+                                                         consisting of the character images of every defined
+font bounds rectangle: The smallest rectangle
+                                                         character in the font, placed sequentially in order
+that would enclose all the pixels of every character
+                                                         of increasing ASCII code.
+in a font; that is, the rectangle that is the union of
+all the character bounds rectangles of the               font style: The style in which a font was
+characters in the font.                                  designed. The Font Manager defines the style style
+                                                         as a byte; QuickDraw II and the Apple IIGS font
+                                                         record define the font style as a word.
+
+
+
+                                                                                         Glossary       G-11
+

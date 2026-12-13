@@ -1,0 +1,43 @@
+$030E              WindShutDown
+                   Shuts down the Window Manager down when an application quits.
+
+
+                   Important
+                   If your application has started up the Window Manager, the application must
+                   make this call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void WindShutDown ()
+
+
+
+
+$040E              WindVersion
+                   Returns the version number of the Window Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace             Word-Space for result
+                            ~SP
+
+
+Stack after call
+    previous contents
+       versionlnfo             Word-Version number of Window Manager
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Word WindVersion ()
+
+
+
+
+                                                  Window Manager housekeeping routines                25-33
+

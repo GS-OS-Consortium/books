@@ -1,0 +1,45 @@
+---
+title: SetPenState
+pdf_page: 260
+folio: "16-238"
+---
+
+::::{routine} $2A04 SetPenState
+Sets the pen state in the GrafPort to specified values.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, penStatePtr, "POINTER to pen state record (see Figure 16-38)"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPenState(penStatePtr)
+
+PenStatePtr penStatePtr;
+:::
+<span></span>
+::::
+
+### Pen state record
+
+The record pointed to by *penStatePtr* is formatted as shown in Figure 16-38.
+
+:::{record} Pen state record
+:label: fig-16-38
+- ["$0", long, psPnSize, "POINT specifying pen size"]
+- ["4", word, psPnMode, "Pen mode"]
+- ["6", "32 bytes", psPnPat, "Pen pattern"]
+- ["26", "8 bytes", psPnMask, "Pen mask"]
+:::

@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 313
+folio: "17-13"
+---
+
+::::{routine} $BB04 KillPicture
+Releases all memory occupied by a specified picture. Use this call only when your application is completely through with a picture.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, picHandle, "HANDLE to picture"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void KillPicture(pichandle)
+
+Handle	pichandle;
+:::
+::::

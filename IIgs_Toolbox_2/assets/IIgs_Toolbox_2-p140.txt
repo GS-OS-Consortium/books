@@ -1,0 +1,36 @@
+$CF04              GetFGSize
+                   Returns the size of the font globals record. The font globals record, which contains
+                   information about the font, may increase in length in future versions of QuickDraw II.
+                   The GetFGSize routine tells your application how much space to allocate for the
+                   record.
+                   This call is primarily intended to provide backward compatibility. Under normal
+                   circumstances, you'll probably prefer to use the GetFontLore routine. See the section
+                   "GetFontLore" in this chapter.
+                   •!• Note: The information in the record will only increase. Fields that have been
+                       defined will not disappear, but additional fields may be added at the end of the
+                       font globals record.
+
+Parameters
+
+Stack before call
+    prevtous contents
+       wordspace             Word-Space for result
+                            ~ SP
+
+
+
+Stack after call
+
+    previous contents
+          fgSize             Word-INTEGER; size of font globals record
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Word GetFGSize( )
+
+
+
+
+16-118    QuickDraw II routines
+

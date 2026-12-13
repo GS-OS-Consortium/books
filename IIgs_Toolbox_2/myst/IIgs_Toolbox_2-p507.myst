@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 507
+folio: "25-3"
+---
+
+:::{table} Table 25-1 (continued)
+Window Manager routines and their functions
+| Routine | Description
+| --- | ---
+| Window record and global access routines |
+| {call}`GetFirstWindow` | Returns a pointer to the first window in the window list (the window may not be the active window)
+| {call}`GetNextWindow` | Returns a pointer to the next window in the window list after a specified window; returns NIL if the specified window is the last window in the window list
+| {call}`GetWKind` | Indicates whether a specified window is a system window or an application window
+| {call}`SetWFrame` | Sets the bit flag that describes a specified window's frame type
+| {call}`GetWFrame` | Returns the bit flag that describes a specified window's frame type
+| {call}`GetStructRgn` | Returns a handle to a specified window's structure region
+| {call}`GetContentRgn` | Returns a handle to a specified window's content region
+| {call}`GetUpdateRgn` | Returns a handle to a specified window's update region
+| {call}`GetDefProc` | Returns a pointer to the routine that is called to draw, hit test, and otherwise define a window's frame and behavior
+| {call}`SetDefProc` | Sets the pointer to the routine that is called to draw, hit test, and otherwise define a window's frame and behavior
+| {call}`GetWControls` | Returns the handle to the first control in the window's control list
+| {call}`SetZoomRect` | Sets the rectangle to be used as the content's zoomed or unzoomed size for a specified window
+| {call}`GetZoomRect` | Returns a pointer to the rectangle to be used as the content's zoomed or unzoomed size for a specified window
+| {call}`GetSysWFlag` | Indicates whether a specified window is a system or an application window
+| {call}`SetSysWindow` | Marks a specified window as a system window
+| {call}`GetContentOrigin` | Returns the values used by TaskMaster to set the origin of the window's GrafPort when handling an update event
+| {call}`SetContentOrigin` | Sets the origin of the window's GrafPort when handling an update event
+| {call}`SetContentOrigin2` | Sets the origin of the window's GrafPort when handling an update event and allows the application to scroll or not scroll the window's content region
+| {call}`SetOriginMask` | Specifies the mask used to put the horizontal origin on a grid
+| {call}`StartDrawing` | Makes a specified window the current port and sets its origin
+| {call}`GetDataSize` | Returns the height and width of the data area of a specified window
+| {call}`SetDataSize` | Sets the height and width of the data area of a specified window
+| {call}`GetMaxGrow` | Returns the maximum values to which a specified window's content region can grow
+| {call}`SetMaxGrow` | Sets the maximum values to which a specified window's content region can grow
+| {call}`GetScroll` | Returns the number of pixels by which TaskMaster will scroll the content region when the user selects the arrows on window frame scroll bars
+| {call}`SetScroll` | Sets the number of pixels by which TaskMaster will scroll the content region when the user selects the arrows on window frame scroll bars
+:::

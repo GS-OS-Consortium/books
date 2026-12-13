@@ -1,0 +1,48 @@
+Table B-1 (continued)
+Too l set error codes
+Code          Name                       Description
+
+System fai lure codes
+$0022         packagelOErr               Can't load a package
+$0023         packagellErr               Can't load a package
+$0024         package12Err               Can't load a package
+$0025         outOfMemErr                Out of memory
+$0026         segLoader2Err              Segment Loader error
+$0027         fMapTrshdErr               File map destroyed
+$0028         stkOvrFlwErr               Stack overflow
+$0030         psinstDiskErr              Please insert disk (File Manager alert)
+$0032-53                                 Memory Manager errors
+$0100         stupVolMntErr              Can't mount system startup volume
+Tool Locator codes
+$0001         toolNotFoundErr            Specified tool set not found
+$0002         funcNotFoundErr            Specified routine not found
+$0110         toolVersionErr             Specified minimum version not found
+$0111         messNotFoundErr            Specified message not found
+Memory Manager codes
+$0201         memErr                     Unable to allocate block
+$0202         emptyErr                   Illegal operation on an empty handle
+$0203         notEmptyErr                Empty handle expected for this operation
+$0204         lockErr                    Illegal operation on a locked or
+                                         immovable block
+$0205         purgeErr                   Attempt to purge an unpurgeable block
+$0206         handleErr                  Invalid handle
+$0207         idErr                      Invalid user ID
+$0208         attrErr                    Illegal operation with specified attributes
+Miscellaneous Tool Set codes
+$0301         badinputErr                Bad input parameter
+$0302         noDevParamErr              No device for input parameter
+$0303         taskinstlErr               Specified task already in Heartbeat queue
+$0304         noSigTaskErr               No signature detected in task header
+$0305         queueDmgdErr               Damaged Heartbeat queue detected
+$0306         taskNtFdErr                Specified task not in queue
+$0307         firmTaskErr                Unsuccessful firmware task
+$0308         hbQueueBadErr              Damaged HeartBeat queue detected
+$0309         unCnctdDevErr              Dispatch attempted to unconnected
+                                         device
+$030B         idTagNtAvlErr              No ID tag available
+
+
+
+
+8-2        Append ix 8: Tool Set Error Codes
+

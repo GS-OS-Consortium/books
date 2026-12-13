@@ -1,0 +1,34 @@
+$0E04              SetColorTable
+                   Sets a specified color table to specified values. The 16 color tables are stored starting
+                   at $9EOO. Each table takes $20 bytes. Each word in the table represents one of 4,096
+                   colors. The high-order nibble of the high-order byte is ignored.
+
+Parameters
+
+Stack before call
+    previous contents
+      tableNumber               Word-INTEGER; numbe r of table whose color values will b e set
+
+         srcTablePtr            Long- POINTER to color table
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - -- - -- - ~ S P
+                           I
+Errors             $0450       badTableNum            Invalid table number; 0 to 15 are valid
+
+C                  extern p a scal void SetColorTable (tableNurnber , srcTablePtr )
+
+                   Word        tab leNumber ;
+
+                   ColorTable         srcTablePtr ;
+
+
+
+
+                                                                         QuickDraw II routines       16-221
+

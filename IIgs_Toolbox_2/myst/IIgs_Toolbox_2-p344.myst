@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 344
+folio: "20-4"
+---
+
+There are two public scrap types, as shown in Table 20-2.
+
+:::{table} Public scrap types
+| Value | Name | Scrap type
+| 0 | textScrap | Text
+| 1 | picScrap | Picture
+:::
+
+Applications must write at least one of these standard types of data to the desk scrap and must be able to read both types. Most applications will prefer one of these types over the other; for example, a word processor prefers text, whereas a graphics application prefers pictures. An application should write at least its preferred standard type of data to the desk scrap, and it may write both types (to pass the most information possible to the receiving application, which may prefer the other type).
+
+An application reading the desk scrap looks for its preferred data type. If the application's preferred type isn't there—or if it's there but it was written by an application having a different preferred type—the receiving application may or may not be able to convert the data to the type it needs. If it cannot, some information may be lost in the transfer process. For example, a graphics application can easily convert text to a picture, but the reverse isn't true.
+
+## Using the Scrap Manager
+
+This section discusses how the Scrap Manager routines fit into the general flow of an application and gives you an idea of which routines you'll need under normal circumstances. Each routine is described in detail later in this chapter.
+
+The Scrap Manager depends upon the presence of the tool sets shown in Table 20-3 and requires that at least the indicated version of the tool set be present.
+
+:::{table} Scrap Manager — other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+| $01 | #01 | Tool Locator | 1.0
+| $02 | #02 | Memory Manager | 1.0
+:::
+
+The first Scrap Manager call that your application must make is {call}`ScrapStartUp`. Conversely, when you quit your application, you must call {call}`ScrapShutDown`.

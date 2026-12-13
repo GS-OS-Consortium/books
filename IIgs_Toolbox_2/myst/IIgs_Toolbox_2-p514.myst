@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 514
+folio: "25-10"
+---
+
+:::{figure} figures/proportional-scroll-bars.png
+:label: fig-proportional-scroll-bars
+Proportional scroll bars
+:::
+
+The size and zoom boxes are used to increase or decrease the amount of the data area displayed at one time. When the window is moved, the data area is moved with it so the view in the content region remains the same.
+
+## Using the Window Manager
+
+This section discusses how the Window Manager routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+The Window Manager depends on the presence of the tool sets shown in Table 25-2 and requires that at least the indicated version of each tool set be present.
+
+:::{table} Window Manager—other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+| --- | --- | ---
+| $01 | #01 | Tool Locator | 1.2
+| $02 | #02 | Memory Manager | 1.2
+| $03 | #03 | Miscellaneous Tool Set | 1.2
+| $04 | #04 | QuickDraw II | 1.2
+| $06 | #06 | Event Manager | 1.0
+:::

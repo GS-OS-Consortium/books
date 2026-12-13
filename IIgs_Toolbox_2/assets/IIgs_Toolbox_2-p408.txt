@@ -1,0 +1,61 @@
+PromptP640          de      i I 9'
+                    de      i 1 88,10,100,200 '
+                    de      i ' Useritem+$8000'
+                    de      i4 ' 0 '
+                    de      i 0
+                              1   1
+
+
+                    de      i'O '
+                    de      i4 ' 0 '
+
+EditP640            de      i ' 10 '
+                    de      i'l00,10, 1 18 , 194 '
+                    de      i'EditLine '
+                    de      i4'00'
+                    de      i ' 15 '
+                    de      i ' O'
+                    de      i4'0 '
+
+StatTextP640        de      i ' ll'
+                    de      i ' 12 , 10,22 , 200 '
+                    de      i ' StatText+$8000 '
+                    de      i4 ' KbFreeStr '
+                    de      i ' O'
+                    de      i I OI
+                    de      i4 ' 0 '
+
+CreateButP640       de      i'12 '
+                    de      i ' 29,204,41 , 310 '
+                    de      i ' Buttonitem '
+                    de      i4'FolderStr '
+                    de      i ' O'
+                    de      i 101
+                    de      i4'0 '
+
+                    end
+
+320 mode
+PutDialog320        start
+                    using   Strings
+
+                   de       i ' 0 , 0 , 128,270 '
+                   de       i ' -1 '
+                   de       i4 ' 0 '
+                   de       i4 ' SaveButP320 '
+                   de       i4 ' 0penButP320 '
+                   de       i4 ' CloseButP320 '
+                   de       i4'NextButP320 '
+                   de       i4 ' Canee1ButP320 '
+                   de       i4 ' SerollP320 '
+                   de       i4 ' PathP320 '
+                   de       i4 ' FilesP320 '
+                   de       i4 ' PromptP320 '
+                   de       i4'EditP320 '
+                   de       i4 ' StatTextP320 '
+                   de       i4 ' CreateButP320 '
+                   de       i4 1 0 1
+
+
+22-10      Chapter 22: Standard FIie Operations Tool Set
+

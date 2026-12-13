@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 351
+folio: "20-11"
+---
+
+::::{routine} $1216 GetScrapCount
+Returns the current scrap count. The count changes every time {call}`ZeroScrap` is called. You can use this count for testing whether the contents of the desk scrap have changed; if {call}`ZeroScrap` has been called, presumably {call}`PutScrap` has also been called. This information may be useful if your application supports display of the Clipboard or has a private scrap.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, scrapCount, "INTEGER; current scrap count"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal unsigned int GetScrapCount ()
+:::
+::::

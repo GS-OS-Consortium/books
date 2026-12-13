@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 362
+folio: "21-2"
+---
+
+:::{table} Sound Tool Set routines and their functions
+| Routine | Description
+| Housekeeping routines |
+| {call}`SoundBootInit` | Initializes the Sound Tool Set; called only by the Tool Locator—must not be called by an application
+| {call}`SoundStartUp` | Starts up the Sound Tool Set for use by an application
+| {call}`SoundShutDown` | Shuts down the Sound Tool Set
+| {call}`SoundVersion` | Returns the version number of the Sound Tool Set
+| {call}`SoundReset` | Resets the Sound Tool Set; called only when the system is reset—must not be made by an application
+| {call}`SoundToolStatus` | Indicates whether the Sound Tool Set is active
+| RAM and volume routines |
+| {call}`WriteRamBlock` | Writes a specified number of bytes from system RAM into DOC RAM
+| {call}`ReadRamBlock` | Reads a specified number of bytes from from DOC RAM into system RAM
+| {call}`GetSoundVolume` | Reads the volume setting for a generator
+| {call}`SetSoundVolume` | Changes the volume setting for the volume registers in the DOC or changes the system volume
+| {call}`GetTableAddress` | Returns the jump table address for the low-level routines
+| Free-Form Synthesizer routines |
+| {call}`FFStartSound` | Enables the DOC to start generating sound on a particular generator
+| {call}`FFStopSound` | Halts any specified sound generators that are generating sound
+| {call}`FFSoundStatus` | Returns the status of all 15 sound generators
+| {call}`FFGeneratorStatus` | Reads the first two bytes of the generator control block corresponding to a specified generator
+| {call}`SetSoundMIRQV` | Sets up the entry point into the sound-interrupt handler
+| {call}`SetUserSoundIRQV` | Sets up the entry point for an application-defined synthesizer interrupt handler
+| {call}`FFSoundDoneStatus` | Returns the current Free-Form Synthesizer playing status
+| Low-level routines |
+| Read Register | Reads any register in the DOC
+| Write Register | Writes a onebyte parameter to any register in the DOC
+| Read RAM | Reads any specified DOC RAM location
+| Write RAM | Writes a one-byte value to any specified DOC RAM location
+| Read Next | Reads the next location pointed to by the Sound GLU address register
+| Write Next | Writes one byte of data to the next DOC register or RAM location, depending on the setting of the Sound GLU control register
+| Disable Increment | Disables the auto-increment mode set up by a Read Register, Write Register, Read RAM, or Write RAM low-level sound routine, thus allowing your application to read a DOC register or memory location continuously
+:::

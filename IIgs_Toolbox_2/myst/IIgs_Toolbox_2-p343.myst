@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 343
+folio: "20-3"
+---
+
+## Memory and the desk scrap
+
+A large desk scrap can prevent an application from being loaded. If your application needs to know about whether there's enough room for the desk scrap in memory, you can set up your application so that a small initial segment of it is loaded. That segment can contain a Scrap Manager call to get the scrap size.
+
+After a decision is made about whether to keep the scrap in memory or on disk, the remaining segments of the application can be loaded as needed. Of course, if there isn't enough room for the scrap at application load time, there probably won't be room for it later when a user tries to paste its contents into a document.
+
+There are other disadvantages to keeping the desk scrap on disk: The disk may be locked, it may not have enough room for the scrap, or it may be removed during use of the application.
+
+:::{important}
+If the application can't write the scrap to disk, it should put up an alert box informing the user, who may want to cancel the operation at that point.
+:::
+
+## Desk scrap data types
+
+From the user's point of view there can be only one item on the Clipboard at a time, but the application may store more than one version of the information in the scrap, each representing the same Clipboard contents in a different form. For example, text cut from a word processor document may be stored in the desk scrap both as text and as a QuickDraw II picture.
+
+Why would you want to do this? You might want your application to keep information in its own internal format, but you may also want it to be able to communicate via the Clipboard with other applications. When a user cuts or copies something to the Clipboard, the application can put it there in two different ways:
+
+1. It can put it there internally so that a subsequent paste operation can be easily handled.
+2. It can put it there publicly so that if the user tries to paste it into another application or desk accessory, the other application can handle it.

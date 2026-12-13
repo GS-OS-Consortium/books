@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 194
+folio: "16-172"
+---
+
+::::{routine} $3C04 LineTo
+Draws a line from the current pen location to a specified point. The point must be expressed in local coordinates.
+
+:::{important}
+If a region is open, this command contributes to the region definition; this can cause Memory Manager errors to occur.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, h, "Word-INTEGER; horizontal point to which line will be drawn"]
+- [word, v, "Word-INTEGER; vertical point to which line will be drawn"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LineTo(h,v)
+
+    Integer     h;
+
+    Integer     v;
+
+You can also use the following alternate form of the call:
+extern pascal void LineTo(point)
+
+    Point       point;
+:::
+::::

@@ -1,0 +1,47 @@
+When QuickDraw II draws a character-say, using the pen mode modeCopy, with a
+foreground color of red and a background color of green- the foreground pixels are
+colored red and the background pixels are colored green. Our definition ensures
+that the background will at least go from pen position to pen position and that it will
+go far enough so no kerning foreground pixels will extend beyond the background.
+The QuickDraw II routine CharBounds calculates the character bounds rectangle of a
+specified character in local coordinates based on the current pen position. Every
+pixel that could be affected by drawing the character is located inside the character
+bounds rectangle. This is different from the QuickDraw II call CharWidth, which
+simply returns the character width of a specified character-that is, the amount by
+which the pen position would be advanced if the character were drawn. The width of
+the character bounds rectangle is not the same thing as the character width; either
+one may be larger than the other, or one may even be O and the other nonzero. It is
+not necessary, however, that the widths be different, and for some characters, they
+may be the same.
+•:• Note: Neither CharBounds nor CharWidth actually draws the character.
+When QuickDraw II draws a string (whether a Pascal-type string, a C-type string, or a
+text block), it draws the individual characters of the string into an internal text buffer,
+advancing the position in the text buffer by the character width after each character
+and ORing the character images together whenever they overlap (as they may with
+kerning). Then the entire string is drawn into the destination pixel image, using the
+current text mode, foreground and background colors, and so on. The pen position
+is advanced by the sum of the character widths of all the characters in the string.
+The QuickDraw II routines StringWidth, CStringWidth, and TextWidth return the
+amount the pen would be advanced if the specified string or text were to be drawn;
+that is, they return the sum of the character widths of all the characters in the string or
+text.
+The QuickDraw II routines StringBounds, CStringBounds, and TextBounds return the
+smallest rectangle that would enclose all the foreground and background pixels of the
+string if it were drawn; in effect, they return the string bounds rectangle. This is
+the same as the UnionRect of all the individual character bounds rectangles (if the
+characters were drawn one after another).
+
+
+Important
+The rectangle is not necessarily the same as the rectang le you would get If you
+strung out the character bounds rectangles one after another, with the right
+edge of each touching the left edge of the next. Because of kerning, the
+character bounds rectang les of characters In a string may overlap.
+
+•:• Note: Neither the bounds calls nor the width calls actually draw anything.
+
+
+
+
+                                                        Drawing to the screen and elsewhere   16-29
+

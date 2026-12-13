@@ -1,0 +1,33 @@
+$270E              Zoom Window
+                   Switches the size and position of a specified window between its current size and
+                   position and its maximum size. If the routine is called again before the specified
+                   window is moved or resized, the window will be resized and positioned to the size and
+                   position before the last ZoomWindow was performed. When a SizeWindow or
+                   Move Window is performed while a window is zoomed, the last size becomes the new
+                   size and position.
+
+Parameters
+
+Stack before call
+    previous contents
+ -- theWindowPtr               Long-POINTER to window's GrafPort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                           I
+Errors             None
+
+C                  extern pascal void ZoomWindow(theWindowPtr)
+
+                   GrafPortPtr       theWindowPtr;
+
+
+
+
+25-138    Window Manager routines
+

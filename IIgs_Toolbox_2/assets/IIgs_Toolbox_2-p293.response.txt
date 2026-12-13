@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 293
+folio: "16-271"
+---
+
+::::{routine} $4E04 UnionRect
+Calculates the smallest rectangle that contains both source rectangles and places the result in a destination rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rect1Ptr, "POINTER to first source rectangle"]
+- [long, rect2Ptr, "POINTER to second source rectangle"]
+- [long, unionRectPtr, "POINTER to destination rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void UnionRect (rect1Ptr , rect2Ptr , unionRectPtr)
+
+Rect *rect1Ptr;
+
+Rect *rect2Ptr ;
+
+Rect *unionRectPtr ;
+:::
+::::

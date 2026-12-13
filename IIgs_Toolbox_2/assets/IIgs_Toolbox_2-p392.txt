@@ -1,0 +1,40 @@
+(None)           Write RAM
+                 Writes a one-byte value to any specified DOC RAM location.
+
+
+                 Warning
+                 Interrupts must be d isabled whenever your application accesses the DOC RAM.
+                 Your application must disable interrupts before it accesses the RAM and then
+                 reenable them afterward.
+
+                 This call is made through the appropriate jump table address provided by a
+                 GetTableAddress call. See the section "GetTableAddress" in this chapter. This
+                 routine leaves the sound GLU in auto-increment and RAM access modes.
+
+
+                 Important
+                 This routine does not do any type of error checking on the address or data.
+
+
+Parameters       The stack is not affected by this call.   Instead, the following registers are used:
+
+Relevant registers before call
+e = O; native mode
+m = 1; 8-bit accumulator
+x = O; 16-bit index registers
+Accumulator (8-bit) = data to write
+X = DOC RAM address to write to
+
+Relevant registers after call
+
+None
+
+Errors           None
+
+C                Call cannot be made from C.
+
+
+
+
+21-32     Sound Tool Set low-level routines
+

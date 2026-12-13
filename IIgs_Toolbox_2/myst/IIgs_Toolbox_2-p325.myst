@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 325
+folio: "18-9"
+---
+
+Figure 18-2 illustrates how X and Y return the halt vector.
+
+:::{record} SANE direct page on halt
+:label: fig-18-2
+- ["$0", three bytes, 2 return addresses, ""]
+- ["3", byte, "", ""]
+- ["4", word, "", ""]
+- ["6", word, Caller's direct page, ""]
+- ["8", word, Caller's data bank, ""]
+- ["0A", word, Opword, ""]
+- ["0C", three bytes, "C" address, ""]
+- ["0F", byte, "", ""]
+- ["10", four words, "B" address, ""]
+- ["14", four words, "A" address, ""]
+- ["18", word, Halt vector, ""]
+- ["1A", word, Environment, ""]
+- ["1C", word, Pending exceptions, ""]
+- ["1E", word, "", ""]
+- ["20", byte, Pending X-lo, ""]
+- ["21", byte, Pending X-hi, Y-lo, ""]
+- ["22", byte, Pending Y-hi, ""]
+:::

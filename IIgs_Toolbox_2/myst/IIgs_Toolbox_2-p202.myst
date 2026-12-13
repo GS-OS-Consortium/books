@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 202
+folio: "16-180"
+---
+
+::::{routine} $3A04 MoveTo
+Moves the current pen location to a specified point. The point is specified in local coordinates.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, h, "INTEGER; horizontal point in local coordinates"]
+- [word, v, "INTEGER; vertical point in local coordinates"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MoveTo(h, v)
+
+Integer          h;
+
+Integer          v;
+
+You can also use the following alternate form of the call:
+extern pascal void MoveTo(point)
+Point           point;
+:::
+::::

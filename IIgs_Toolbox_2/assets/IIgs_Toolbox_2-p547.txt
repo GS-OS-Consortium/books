@@ -1,0 +1,48 @@
+Table 25-5 (continued)
+Window Manager Desktop routine operations and parameters
+
+                        Operation
+Operation               number        Description and dtPa ram and refPa ram values
+
+                                      After this code is executed, the routine MyDeskDraw will be called
+                                      by the Window Manager whenever the desktop needs to be drawn.
+                                      The preceding code passed the value of the visRgn field of a port to
+                                      the Window Manager. The Window Manager will use that value to
+                                      compute the visible desktop. Then, when an application wants to
+                                      draw an object on the desktop, it can switch to MyDeskPort and
+                                      draw. All drawing will be clipped to the current visible desktop.
+                                      •!• Note: The address of the routine passed to the Desktop routine
+                                          for operation SetDeskPat (operation 5) is still a routine that is
+                                          called with the current port being the Window Manager's with its
+                                          clip region set to the visible desktop. To draw whenever you want,
+                                          you'll have to use your own port and your own visible region.
+
+
+Desktop patterns
+There are no inputs to or outputs from the routine called to draw the desktop. The
+current port will be the Window Manager's, and the clipping region will be set to the
+area needing to be drawn. Your routine should exit via an RTL.
+
+
+Warning
+The current direct page and data bank are not defined on entry to your routine.
+When you exit your routine, the direct page and data bank must be the same
+as they were on entry.
+
+The desktop pattern is determined by a long value, as shown in Table 25-6.
+
+Table 25-6
+Desktop patterns
+
+Byte 1      Byte 2    Byte 3                             Byte 4
+
+$00         Address of routine that will be called to draw desktop
+$80         Address of pattern to be used for desktop (see Chapter 16, "QuickDraw II")
+$40         00        00 = Solid desktop pattern         High nibble = Pattern's foreground color
+                      01 = Dithered desktop pattern      Low nibble = Pattern's background color
+                      02 = Horizontally striped
+                           desktop pattern
+
+
+                                                                     Window Manager routines          25-43
+

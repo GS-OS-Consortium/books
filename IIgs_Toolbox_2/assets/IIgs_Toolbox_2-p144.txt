@@ -1,0 +1,34 @@
+$Dl04                GetFontlD
+                     Returns the Jont!D field of the GrafFort.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              f-SP
+
+
+Stack after call
+    previous contents
+
+          Jont!D                 Long-Value of Jont!D field in GrafPort
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Lon gwo r d Ge t Fon t ID()
+
+                     •:• Note: C Pascal-type functions do not deal properly with data structures returned
+                        on the stack. The Long result returned by this call can be passed to any calls
+                        requiring a font ID as a parameter. You cannot use the C dot operator to access the
+                        individual font ID fields within the value returned by this call.
+
+
+
+
+16-122      QulckDraw II routines
+

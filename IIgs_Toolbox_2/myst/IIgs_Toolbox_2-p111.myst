@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 111
+folio: "16-89"
+---
+
+::::{routine} $5A04 EraseOval
+Erases the interior of a specified oval by filling it with the background pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EraseOval ( rectPtr )
+
+Rect *rectPtr ;
+:::
+::::

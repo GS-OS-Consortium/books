@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 641
+folio: "25-137"
+---
+
+### Stopping window highlighting
+
+The only valid values for the window global mask at the time of publication are used to change the Window Manager's normal highlighting procedure, as shown in Table 25-10.
+
+:::{table} Window global mask values
+| Value | Description
+| --- | ---
+| $0000 | Flag does not change (used to retrieve current state of flag)
+| $0001 | Stop the Window Manager from highlighting and unhighlighting windows when NewWindow and CloseWindow calls are made
+| $FFFE | Return the Window Manager to normal highlighting operation
+:::
+
+Under normal circumstances, the Window Manager highlights and unhighlights windows appropriately when they become active or inactive. However, you may wish to suppress that highlighting in order to speed up window redrawing. For example, the following pseudocode sequence demonstrates one use of WindowGlobal:
+
+```
+NewWindow(appropriate parameters) ; Put up a new window, which is
+                                  ; automatically highlighted.
+WindowGlobal($0001)               ; Turn highlighting off.
+doAlert()                         ; Put up an alert window, allow the user
+                                  ; to choose something, and close the
+                                  ; alert. Although the alert window is
+                                  ; on top of the document window, the
+                                  ; document window remains highlighted.
+WindowGlobal($FFFE)               ; Return the Window Manager to normal
+                                  ; highlighting operations.
+```
+
+The value returned in *windowGlobalFlag* indicates the state of the flag after any changes have been made. The values at the time of publication are shown in Table 25-11.
+
+:::{table} Window global flag values
+| Value | Description
+| --- | ---
+| $0000 | Normal highlighting off
+| $0001 | Normal highlighting on
+:::

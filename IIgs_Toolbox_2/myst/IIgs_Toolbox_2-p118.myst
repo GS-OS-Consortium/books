@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 118
+folio: "16-96"
+---
+
+::::{routine} $C004 FillPoly
+Fills the interior of a specified polygon with a specified pen pattern. Because polygons are treated differently than other closed shapes, the frame of the polygon (if drawn) is not completely filled. See the section "Polygons" in this chapter for more information.
+
+:::{important}
+Because this call allocates and deallocates some temporary memory space, Memory Manager errors can occur.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon"]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void FillPoly (polyHandle, patternPtr)
+
+    Handle    polyHandle;
+
+    Pattern   patternPtr;
+:::
+::::

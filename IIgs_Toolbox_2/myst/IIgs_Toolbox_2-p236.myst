@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 236
+folio: "16-214"
+---
+
+::::{routine} $3404 SetBackPat
+Sets the background pattern to a specified pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetBackPat (patternPtr)
+
+      Pattern       patternPtr ;
+:::
+::::

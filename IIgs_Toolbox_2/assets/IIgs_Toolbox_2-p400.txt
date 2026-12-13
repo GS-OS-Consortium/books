@@ -1,0 +1,33 @@
+Table 22-1
+Standard File Operations Tool Set routines and their functions
+
+Routine             Description
+
+
+Housekeeping routines
+SFBootinit          Initializes the Standard File Operations Tool Set; called only by the Tool
+                    Locator-must not be called by an application
+SFStartUp           Starts up the Standard File Operations Tool Set for use by an application
+SFShutDown          Shuts down the Standard File Operations Tool Set
+SFVersion           Returns the version number of the Standard File Operations Tool Set
+SFReset             Resets the Standard File Operations Tool Set; called only when the system is
+                    reset-must not be called by an application
+SFStatus            Indicates whether the Standard File Operations Tool Set is active
+
+Other Standard File routines
+SFGetFile           Displays the standard Open File dialog box and returns information about the file
+                    selected by the user
+SFPutFile           Displays the standard Save File dialog box and returns information about the name
+                    of the file to be saved
+SFPGetFile          Displays a custom Open File dialog box and returns information about the file
+                    selected by the user
+SFPPutFile          Displays a custom Save File dialog box and returns information about the name of
+                    the file to be saved
+SFAl!Caps           Allows the application to decide if filenames will be displayed in all uppercase letters
+                    or in uppercase and lowercase letters
+
+
+
+
+22-2         Chapter 22: Standard FIie Operations Tool Set
+

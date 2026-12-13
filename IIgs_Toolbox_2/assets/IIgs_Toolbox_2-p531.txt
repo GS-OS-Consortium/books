@@ -1,0 +1,56 @@
+init wind       START
+
+
+
+                (code that performs additional initialization )
+
+                jmp     exit
+
+                END
+kill wind       START
+
+                (code that performs additional disposal )
+
+                jmp     exit
+
+                END
+exit            START
+
+                lda     2, s                      Move return address
+
+                sta     12,s
+
+                lda     l,s
+
+                sta     11,s
+
+                tsc                               Strip off input parameters
+
+                sec
+
+                sbc     #10
+
+                tcs
+
+                rtl                               Return to Window Manager
+
+                END
+
+wDraw: draw a window frame
+Your routine should draw in the current GrafPort, which will be the Window Manager
+port. The Window Manager will request this operation only if the window is visible.
+The structure of the params parameter is as follows:
+wDrawFrame         $00   Draw window's entire frame.
+winGoAway          $01   Draw go-away region.
+winZoom            $02   Draw zoom region.
+Bit 31             1     Draw frame or region as highlighted.
+                   0     Draw frame or region as unhighlighted.
+Thus, valid params values are as follows:
+$00000000      Draw entire window frame as an inactive window.
+$80000000      Draw entire window frame as an active window.
+$00000001      Draw go-away region as unhighlighted.
+$80000001      Draw go-away region as highlighted.
+$00000002      Draw zoom region as unhighlighted.
+$80000002      Draw zoom region as highlighted.
+                                                              Defining your own windows   25-27
+

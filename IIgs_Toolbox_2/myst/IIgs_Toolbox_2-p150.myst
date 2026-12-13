@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 150
+folio: "16-128"
+---
+
+::::{routine} $2904 GetPen
+Returns the pen location.
+
+:::{note} Macintosh programmers
+This routine does not pass the point on the stack; instead, it passes a pointer to the point.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pointPtr, "POINTER to POINT"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetPen(pointPtr)
+
+Point *pointPtr;
+:::
+::::

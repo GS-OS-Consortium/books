@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 302
+folio: "17-2"
+---
+
+:::{table} QuickDraw II Auxiliary routines and their functions
+| Routine | Description
+|---|---
+| **Housekeeping routines** |
+| {call}`QDAuxBootInit` | Initializes QuickDraw II Auxiliary; called only by the Tool Locator—must not be called by an application
+| {call}`QDAuxStartup` | Starts up QuickDraw II Auxiliary for use by an application
+| {call}`QDAuxShutDown` | Shuts down QuickDraw II Auxiliary when an application quits
+| {call}`QDAuxVersion` | Returns the version number of QuickDraw II Auxiliary
+| {call}`QDAuxReset` | Resets QuickDraw II Auxiliary; called only when the system is reset—must not be called by an application
+| {call}`QDAuxStatus` | Indicates whether QuickDraw II Auxiliary is active
+| **Auxiliary routines** |
+| {call}`OpenPicture` | Allocates memory for the recording of drawing commands into a picture definition and returns a handle to the picture
+| {call}`PicComment` | Inserts a specified comment into the currently open picture
+| {call}`ClosePicture` | Completes the picture definition process begun by an OpenPicture call
+| {call}`DrawPicture` | Takes the drawing commands recorded in the picture definition, maps them from the picture frame into a specified destination rectangle, and draws them
+| {call}`KillPicture` | Releases all memory occupied by a specified picture
+| {call}`CopyPixels` | Copies a pixel image from one place to another, stretching or compressing it as necessary to make the source pixels fit the destination rectangle
+| {call}`DrawIcon` | Draws a specified icon in a specified mode at a specified location and clips to the current visible and clipping regions
+| {call}`WaitCursor` | Changes the cursor to a predefined cursor that looks like a watch
+:::
+
+## About pictures
+
+A **picture**, as defined by QuickDraw II, is a record of drawing commands. The {call}`OpenPicture` call establishes the picture frame that is used in conjunction with the destination rectangle to map objects from one space to another when the picture is drawn.
+
+The mapping occurs as follows: If the picture frame is (0,0,100,100) and the destination rectangle is (50,50,60,60), a line recorded from (10,10) to (90,90) would appear from (51,51) to (59,59) when the picture is drawn.
+
+Any text drawn is also scaled by using the picture frame and the destination rectangle. Using the previous example, a text size of 60 would appear as 6 when the picture is drawn. If the horizontal and vertical coordinates are not scaled by an equal amount, the vertical change is used to select the correct size for the font. The actual scaling of the font is handled by the Font Manager.

@@ -1,0 +1,47 @@
+$0904              Get Address
+                   Returns a pointer to a specified table. Quick.Draw II contains a number of tables that
+                   may be useful. The GetAddress call allows you to access these tables.
+                   The current table!Ds are as follows:
+                   $0001     scree n Table
+                   $0002     conTable320
+                   $0003     conTable640
+
+
+                   Important
+                   If your application Is using one of these tables, make sure the application obtains
+                   the correct pointer eve ry time it runs. These tables will move as the ROM
+                   version changes .
+
+                   The screen table has 200 two-byte entries. Each entry is the address of the start of a
+                   scan line in the display buffer. The zeroth entry is $2000, which is the address of scan
+                   line O; entry 1 is $20AO, which is the address of scan line 1; and so on.
+                   The conTable320 and conTable640 tables are used to convert from bytes that are
+                   one bit per pixel to bytes that are four and two bits per pixel respectively. The
+                   conTable320 table has 256 four-byte entries; the conTable64 0 table has 256 two-
+                   byte entries. These entries are the two- and four-bit-per-pixe l representations of one-
+                   bit-per-pixel bytes .
+
+Parameters
+
+Stack before call
+   previous contents
+
+       longspace               Long-Space for result
+
+        table!D                Word-INTEGER; ID of table whose pointer will be retrieved
+                            ~SP
+
+
+Stack after call
+
+   previous contents
+
+        tablePtr               Long-POINTER to table in ROM
+
+                           ~ SP
+
+
+
+
+                                                                        QulckDraw II routines       16- 107
+

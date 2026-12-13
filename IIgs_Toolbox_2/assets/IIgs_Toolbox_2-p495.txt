@@ -1,0 +1,40 @@
+$1301                 SaveTextState
+                      Saves the state of the text screen and forces the hardware to display the text screen
+                      regardless of the display mode in use. The routine does not initialize the Text Tool
+                      Set.
+
+
+                      Important
+                      This routine Is available only In Version 2.1 or later of the Tool Locator.
+
+
+Parameters
+
+
+Stack before call
+    previous contents
+
+          longspace               Long-Space for result
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents
+
+         stateHandle              Long-HANDLE to state record (see Table 24-4)
+
+                               f-SP
+
+Errors                No ne
+
+C                     e xtern pascal Ha n dle Save TextState()
+
+                                                                                                    (continued)
+
+
+
+
+                                                                             Tool Locator routines       24- 17
+

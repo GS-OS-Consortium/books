@@ -1,0 +1,36 @@
+$AE04                 CStringBounds
+                      Places the character bounds rectangle of a specified C string into a specified buffer.
+
+Parameters
+
+Stack before call
+     previous contents
+
+         cStringPtr               Long- POINTER to C string
+
+
+         resultPtr                Long-POINTER to space for rectangle
+
+                                f-SP
+
+
+Stack after call
+
+
+ -
+     previous contents
+     -   - -- - - - <-SP
+                              I
+Errors                None
+
+C                     extern pascal void CStringBo und s (c St r ingPtr , result Pt r )
+
+                      Pointer       cStringPtr ;
+
+                      Rect *resultPt r;
+
+
+
+
+16-76       QulckDraw II routines
+

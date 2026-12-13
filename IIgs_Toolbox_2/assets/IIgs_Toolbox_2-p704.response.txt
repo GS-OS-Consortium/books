@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 704
+folio: "G-24"
+---
+
+**Sound Tool Set:** The {iigs}`Apple IIGS` tool set that provides low-level access to the sound hardware.
+
+**source location:** The location (memory buffer or portion of the QuickDraw II coordinate plane) from which data such as text or graphics are copied. See also **destination rectangle**.
+
+**source rectangle:** The rectangle (on the QuickDraw II coordinate plane) where text or graphics are drawn when transferred from somewhere else. Compare **destination rectangle**.
+
+**special memory:** On an {iigs}`Apple IIGS`, all of banks $00 and $01 and all display memory in banks $E0 and $E1. It is the memory directly accessed by standard Apple II programs running on the {iigs}`Apple IIGS`.
+
+**spool printing:** A two-step printing method used to print graphics on the ImageWriter. In the first step, it writes out (spools) a representation of your document's printed image to a disk file or to memory. The second step consists of this information being converted into a bit image and printed. Compare **draft printing**.
+
+**S register:** See **stack register**.
+
+**SRQ list:** A special tool mechanism that can be used to poll the Apple Desktop Bus for data from specific devices.
+
+**SRQ list completion routine:** Used in conjunction with the ADB Tool Set routine {call}`AsyncADBReceive`, this completion routine obtains ADB data from a buffer. The only major difference between this routine and the {call}`AsyncADBReceive` completion routine is that the SRQ list routine has an extra return address on the stack when it is called. Compare {call}`AsyncADBReceive` completion routine.
+
+**stack:** A list in which entries are added (pushed) and removed (pulled) at one end only (the top of the stack), causing entries to be removed in last-in, first-out (LIFO) order. The stack usually refers to the particular stack pointed to by the 65C816's stack register. Compare **queue**.
+
+**stack pointer:** See **stack register**.
+
+**stack register:** A register in the 65816 processor that indicates the next available memory address in the stack. Also called *S register*.
+
+**stage byte:** Determines the actions taken by an alert. See also **alert stage**.
+
+**Standard Apple Numerics Environment:** See **SANE**.
+
+**standard Apple II:** Any computer in the Apple II family except the {iigs}`Apple IIGS`. That includes the original Apple II, the Apple II Plus, the Apple IIe, and the Apple IIc. Compare **Apple II**.
+
+**Standard File Operations Tool Set:** The {iigs}`Apple IIGS` tool set that creates a standard user interface for opening and closing files.
+
+**standard window controls:** The window controls that allow the user to scroll through the data in the window, change the window's shape, or close the window. They also provide information about the document currently displayed in the window.
+
+**start up:** To get the system, application program, or tool set running.
+
+**static segment:** A program segment that must be loaded when the program is started and cannot be removed from memory until execution terminates. Compare **dynamic segment**.
+
+**static text:** Text on the screen that cannot be altered by the user.
+
+**string:** A sequence of characters. See also **C string**, **Pascal string**.

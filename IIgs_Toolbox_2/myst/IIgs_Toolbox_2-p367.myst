@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 367
+folio: "21-7"
+---
+
+::::{routine} $0108 SoundBootInit
+Initializes the Sound Tool Set; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+This routine performs the following:
+- Resets all of the DOC RAM
+- Resets the Sound Tool Set's work area
+- Resets the oscillators to an uninitialized state
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

@@ -1,0 +1,29 @@
+---
+title: SANE Tool Set
+pdf_page: 317
+folio: "18-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 18
+:::
+
+# SANE Tool Set
+
+The **Standard Apple Numeric Environment (SANE)** is extended-precision IEEE arithmetic, with elementary functions. It scrupulously conforms to the IEEE standard 754 for binary floating-point arithmetic and to the proposed IEEE standard 854, which is a radix-independent and word-length-independent standard for floating-point arithmetic.
+
+SANE provides sufficient numeric support for most applications. It includes
+- IEEE types single (32-bit), double (64-bit), and extended (80-bit)
+- A 64-bit type for large integer computations, such as those used in accounting
+- Fundamental floating-point operations (+ - * / $\sqrt{}$ rem)
+- Comparisons
+- Binary-decimal and float-integer conversions
+- Scanning and formatting for ASCII numeric strings
+- Logs, trigs, and exponentials
+- Compound and annuity functions for financial computations
+- A random-number generator
+- Functions for management of the floating-point environment
+- Other functions required or recommended by the IEEE standard
+
+The SANE Tool Set fully supports the Standard Apple Numeric Environment, matching the functions of the Macintosh SANE packages, as well as those of the 6502 assembly language SANE software from which it is derived.

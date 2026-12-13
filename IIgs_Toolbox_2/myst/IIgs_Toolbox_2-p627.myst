@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 627
+folio: "25-123"
+---
+
+If low word of *wmTaskData* (menu item ID) = 250, 251, 252,
+253, or 254 (edit item):
+{
+        Calls Desk Manager routine {call}`SystemEdit` with ID of
+        special edit menu item.
+        If {call}`SystemEdit` returns FALSE:
+        {
+                Low word of *wmTaskData* = ID of selected
+                menu item.
+                High word of *wmTaskData* = ID of menu
+                from which selection was made.
+                Returns `wInSpecial` ($0019).
+        }
+        (Top system window handled the special menu item
+        selection.)
+        Calls the Menu Manager routine {call}`HiliteMenu` to
+        unhighlight the selected menu.
+        Low word of *TaskData* = `wCalledSysEdit`
+        ($001E).
+        Returns `nullEvt` ($0000).
+}
+(Low word of *wmTaskData* (menu item ID) > 255.)
+Low word of *wmTaskData* = ID of selected menu item.
+High word of *wmTaskData* = ID of menu from which
+selection was made.
+Returns `wInMenuBar` ($0011).
+} (end menu selection)
+} (end FindWindow `winMenuBar`)
+
+If `FindWindow` returns a negative value:
+{
+        If `wmTaskMask` bit `tmSysClick` (bit 5) = 0:
+        {
+                *wmTaskData* = window pointer returned from `FindWindow`.
+                Returns result from `FindWindow`.
+        }
+        Calls Desk Manager routine {call}`SystemClick` with result from
+        `FindWindow`.
+        *wmTaskData* low word = `wClickCalled` ($0012).
+        Returns `nullEvt` ($0000).
+}
+
+(continued)

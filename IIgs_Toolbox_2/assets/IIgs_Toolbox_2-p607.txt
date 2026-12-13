@@ -1,0 +1,35 @@
+$430E              SetMaxGrow
+                   Sets the maximum values to which a specified window's content region can grow.
+
+Parameters
+
+Stack before call
+     previous contents
+         maxWidth                Word-Maximum content width in pixels
+        maxHeight                Word-Maximum content height in pixels
+
+--    theWindowPtr        --·    Long-POINTER to window's GrafPort
+
+                                ~SP
+
+
+Stack after call
+
+ previous contents
+--------~SP
+                            I
+Errors             None
+
+C                  extern pascal void SetMaxGrow (maxWidth , maxHeight , theWindowPtr )
+
+                   Word         maxWidth;
+
+                   Word         maxHeight;
+
+                   GrafPortPtr         theWindowPtr ;
+
+
+
+
+                                                                Window Manager routines        25-103
+

@@ -1,0 +1,36 @@
+$0901                GetTSPtr
+                     Returns the pointer to the function pointer table of a specified tool set.
+                     •!• Note: This call is normally used only if you are writing your own tool set. See
+                         Appendix A, "Writing Your Own Tool Set," for more information.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace          --     Long-Space for result
+
+       userOrSystem                Word-$0000 = system tool set; $8000 = user tool set
+          tsNum                    Word-Tool set number of tool set whose pointer is to be returned
+                                 f-SP
+
+
+Stack after call
+     previous contents
+          fptPtr                   Long- POINTER to function pointer table of tool set
+
+                                 f-SP
+
+Errors               $0001        toolNotFoundErr Specified tool set not found
+
+C                    extern pascal Pointer GetTSPtr (userOrSy s te m, t s Num )
+
+                     Word         userOrSystem ;
+
+                     Word        tsNum ;
+
+
+
+
+24-8        Tool Locator routines
+

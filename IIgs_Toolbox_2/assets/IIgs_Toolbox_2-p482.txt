@@ -1,0 +1,37 @@
+$0101          TLBootlnit
+               Initializes the Tool Locator and all other ROM-based tool sets; called only by the
+               system startup firmware.
+
+
+               Warning
+               An application must never make this call .
+
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              Call must not be made by an application.
+
+
+
+
+$0201          TLStartUp
+               Starts up the Tool Locator for use by an application.
+
+
+               Important
+               Your application must make this call before it makes any other tool calls.
+
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              e xtern pascal voi d TLSt a rtUp ()
+
+
+
+
+24-4     Tool Locator housekeeping routines
+

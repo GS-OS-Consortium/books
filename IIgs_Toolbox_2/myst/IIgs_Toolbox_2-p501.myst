@@ -1,0 +1,39 @@
+---
+title: TLTextMountVolume
+pdf_page: 501
+folio: "24-23"
+---
+
+::::{routine} $1201 TLTextMountVolume
+Displays on the 40-column text screen a simulated dialog box that your application can use to ask the user to mount a volume. The routine also displays two buttons.
+
+:::{note} Note
+The box is not really a dialog box because it is not under the control of the Dialog Manager (a RAM-based tool set that might not be active).
+:::
+
+The text displayed must be supplied by the application (and can therefore be easily translated into other languages). The contents of the screen under the box are saved before the box is drawn and restored after the user responds. The button is chosen by the user pressing the Return key for button 1 or the Esc (escape) key for button 2.
+
+:::{important}
+Your application must make sure that the text passed in the strings fits in the area provided.
+:::
+
+## Parameters
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, line1Ptr, "POINTER to Pascal-type string to appear at top of box"]
+- [long, line2Ptr, "POINTER to Pascal-type string to appear just below line 2"]
+- [long, button1Ptr, "POINTER to Pascal-type string to appear inside button 1"]
+- [long, button2Ptr, "POINTER to Pascal-type string to appear inside button 2"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whichButton, "Button number chosen; Return = 1, Esc = 2"]
+- sp
+:::
+::::

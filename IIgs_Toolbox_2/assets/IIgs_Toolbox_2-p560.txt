@@ -1,0 +1,33 @@
+$520E                GetFirstWindow
+                     Returns a pointer to the first window in the Window Manger's window list. The
+                     returned window may not be the active window (see the section "FrontWindow" in this
+                     chapter). Every window in the window list, whether visible or not, can be accessed if
+                     you call GetFirstWindow and then call the GetNextWindow routine to run down the
+                     remainder of the window list.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace              Long-Space for result
+
+                             f-SP
+
+
+Stack after call
+    previous contents
+
+- - firstWindowPtr              Long- POINTER to first window, or NIL
+
+                             f-SP
+
+Errors               None
+
+C                    extern pascal GrafPortPtr GetFirst Windo w()
+
+
+
+
+25-56       Window Manager routines
+

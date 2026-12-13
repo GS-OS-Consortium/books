@@ -1,0 +1,39 @@
+$7204              UnionRgn
+                   Calculates the smallest region that contains every point that is in either source region
+                   and places the result in a destination region. The destination region (which may be
+                   one of the source regions) must already exist; UnionRgn does not allocate it.
+                   If both regions are empty, the destination is set to an empty region.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --      rgn1Handle       --       Long- HANDLE to one source region
+
+ --      rgn2Handle       --·      Long- HANDLE to another source region
+
+ - - unionRgnHandle --·            Long-HANDLE to destination region
+                                ~SP
+
+
+Stack after call
+
+      previous contents
+ - - -- -- - - ~SP
+                               I
+Errors             Memory Manage r errors                Returned unchanged
+
+C                  extern pascal void UnionRgn (rgnlHandle , rgn2Handle , unionRgnHandle )
+
+                   RgnHandle          rgnlHandle ;
+
+                   RgnHandle          rgn2Handle ;
+
+                   RgnHandle          unionRgnHandle ;
+
+
+
+
+16-272      QuickDraw II routines
+

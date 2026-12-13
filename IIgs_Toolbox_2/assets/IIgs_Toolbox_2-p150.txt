@@ -1,0 +1,31 @@
+$2904               GetPen
+                    Returns the pen location.
+                    •:• Macintosh programmers: This routine does not pass the point on the stack;
+                        instead, it passes a pointer to the point.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         pointPtr              Long-POINTER to POINT
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors              None
+
+C                   extern pascal void GetPen(pointPtr)
+
+                    Point *pointPtr ;
+
+
+
+
+16-128     QulckDraw II routines
+

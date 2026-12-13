@@ -1,0 +1,40 @@
+---
+title: CheckUpdate
+pdf_page: 541
+folio: "25-37"
+---
+
+::::{routine} $0A0E CheckUpdate
+Looks from top to bottom in the window list for a visible window that needs updating (that is, for a window whose update region is not empty). CheckUpdate is normally called only by the Event Manager, and doesn't need to be called by an application.
+
+If a window with something in its update region is found, an update event for that window is stored in the event and the routine returns TRUE. If it doesn't find such a window, it returns FALSE.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theEventPtr, "POINTER to an event record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, updateFlag, "BOOLEAN; TRUE if update event found, otherwise FALSE"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean CheckUpdate(theEventPtr )
+
+EventRecordPtr        theEventPtr;
+:::
+::::

@@ -1,0 +1,28 @@
+$4104                GetRgnSave
+                     Returns the value of the rgnSave field of the GrafFort.
+
+Parameters
+
+Stack before call
+     previous contents
+
+         longspace               Long- Space for result
+                              f-SP
+
+
+Stack after call
+     previous contents
+
+--    rgnSaveValue               Long- Current rgnSave value
+
+                              f-SP
+
+Errors               None
+
+C                    extern pasca l Longword GetRgnSav e ()
+
+
+
+
+16-140      QulckDraw II routines
+

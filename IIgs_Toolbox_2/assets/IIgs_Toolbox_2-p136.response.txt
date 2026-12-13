@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 136
+folio: "16-114"
+---
+
+::::{routine} $C704 GetClipHandle
+Returns a copy of the handle to the clipping region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to clipping region"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+`extern pascal RgnHandle GetClipHandle ()`
+:::
+::::

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 142
+folio: "16-120"
+---
+
+::::{routine} $9904 GetFontFlags
+Returns the current font flags word. See Figure 16-37 in the section "SetFontFlags" in this chapter for the possible *fontFlags* values.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fontFlags, "INTEGER; current font flags word (see Figure 16-37)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetFontFlags()
+:::
+::::

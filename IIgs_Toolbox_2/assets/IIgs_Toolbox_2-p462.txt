@@ -1,0 +1,35 @@
+$0BOC              SetErrGlobals
+                   Sets the global parameters for the error output device.
+
+Parameters
+
+Stack before call
+    previous contents
+        andMask                 Word-Global AND mask for error output device Oow-order byte only)
+         orMask                 Word-Global OR mask for error output device Oow-order byte only)
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void SetErrGlobals(andMask , orMask)
+
+                   Word        andMask ;
+
+                   Word        orMask ;
+
+                   You can also use the following alternate form of the call:
+                   extern pascal void SetErrGlobals (mask)
+
+                   TxtMaskRec         ma s k;
+
+
+
+
+23-32     Text Tool Set routines
+

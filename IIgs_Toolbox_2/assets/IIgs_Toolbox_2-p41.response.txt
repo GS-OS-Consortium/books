@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 41
+folio: "16-19"
+---
+
+:::{figure} figures/drawing-with-pattern-and-mask.png
+:label: fig-drawing-with-pattern-and-mask
+Drawing with pattern and mask
+:::
+
+Note that drawing with a mask in which every bit has the value 1 is like drawing with no mask at all—all pen pixels are passed through to the image. Likewise, drawing with a mask that is all 0's is like not drawing at all—all pen pixels are blocked.
+
+**Pen mode:** The pen mode specifies one of eight Boolean operations (modeCopy, notCopy, modeOr, notOR, modeXOR, notXOR, modeBIC, and notBIC) that determine how the pen pattern is to affect an existing image. When the pen draws, QuickDraw II compares pixels in the existing image with their corresponding pixels in the pattern and then uses the pen mode to determine the value of the resulting pixels. For example, with a pen mode of modeCopy, the existing pixels' values are ignored—a solid black line is black regardless of the image already on the plane. With a pen mode of notXOR, the bits in each pen pixel are inverted, then combined in an exclusive-OR operation with the bits in each corresponding existing pixel. Figure 16-8 shows a filled rectangle drawn over an existing circle, in both modeCopy and notXOR mode.
+
+:::{figure} figures/how-pen-mode-affects-drawing.png
+:label: fig-how-pen-mode-affects-drawing
+How pen mode affects drawing
+:::

@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 422
+folio: "22-24"
+---
+
+If you specify both a *filterProcPtr* and a *typeListPtr*, only files of the right file type or types are passed on to the *filterProc* procedure.
+
+The *replyPtr* parameter points to a reply record that has the form shown in Figure 22-5.
+
+:::{record} Reply record
+:label: fig-22-5
+- ["$0", word, good, "BOOLEAN; TRUE for open, FALSE for cancel"]
+- ["2", word, fileType, "ProDOS file type"]
+- ["4", word, auxFiletype, "ProDOS auxiliary file type"]
+- ["6", [byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte], fileName, "16 bytes—Name of file in prefix 0"]
+- ["..."...]
+- ["$16", [byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte, byte], fullPathname, "129 bytes—Full pathname of file in prefix 0"]
+:::
+
+When the dialog box is displayed, the files from prefix 0 are shown. When the file is selected, the name of the file is returned in the record pointed to by *replyPtr* and prefix 0 is set to the directory containing the selected file. If the user cancels the operation, prefix 0 is left at whatever directory is being shown at the time.
+
+:::{note} Macintosh programmers
+The Disk button works differently from the Drive button in the Macintosh. When a user clicks on the Disk button, Standard File first looks at the disk in the drive the current disk is expected to be in. If the current disk is no longer in that drive, the disk in that drive becomes the current disk. If the current disk is still there, the Disk button moves to the next disk in the ProDOS chain. The Disk button works this way because a user can change disks without the system knowing about it.
+:::

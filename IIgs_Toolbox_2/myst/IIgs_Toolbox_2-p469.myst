@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 469
+folio: "23-39"
+---
+
+::::{routine} $170C StatusTextDev
+Executes a status call to a specified text device. The routine returns an error if the device is not ready.
+
+:::{important}
+BASIC devices do not support this routine.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, deviceNum, "Device for inquiry (0 = input, 1 = output, 2 = error output)"]
+- [word, requestCode, "Request code (in low-order byte) to pass to deviceNum"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+
+:::{c}
+extern pascal void StatusTextDev(deviceNum,requestCode)
+
+Word        deviceNum;
+
+Word        requestCode;
+:::
+<span></span>
+::::

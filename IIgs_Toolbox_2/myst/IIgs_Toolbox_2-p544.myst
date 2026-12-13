@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 544
+folio: "25-40"
+---
+
+:::{table} Window Manager Desktop routine operations and parameters
+| Operation | Operation number | Description and dtParam and retParam values
+| FromDesk | 0 | Subtract region from desktop region.<br>dtParam—HANDLE to region to be subtracted<br>retParam—Not used<br>The region passed in dtParam will be subtracted from the current desktop region. When the Window Manager redraws the desktop, it will not draw the region subtracted. Windows will not cover the subtracted region and will appear to move underneath the region. For example, the Menu Manager subtracts a region from the desktop for the system menu bar, which is why windows move under the system menu bar.<br>FromDesk can be called repeatedly to remove additional areas from the desktop.
+| ToDesk | 1 | Add region to current desktop region.<br>dtParam—HANDLE to region to be added<br>retParam—Not used<br>When the Window Manager redraws the desktop, it will also draw the region added. ToDesk can be called repeatedly to add additional areas to the desktop.
+| GetDesktop | 2 | Return handle to current desktop region.<br>dtParam—Not used<br>retParam—HANDLE to desktop region<br>The handle returned is the actual handle to the desktop region; any modifications to this region will change the desktop. Using the handle, you can add, subtract, or XOR a region; find intersections; and perform other region operations. This call can also be used for restoring the desktop to its original shape after modifying it for some temporary use (see SetDesktop for restoring the desktop).
+:::
+
+:::{important}
+Do not free the handle of the desktop region; that will cause the Window Manager to crash.
+:::

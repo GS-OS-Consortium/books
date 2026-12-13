@@ -1,0 +1,42 @@
+Tool Locator summary
+This section briefly summarizes the constants and tool set error codes contained in
+the Tool Locator. There are no predefined data structures for the Tool Locator.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 24-5
+Tool Locator constants
+
+Name                     Value   Description
+
+Message center action codes
+add.Message              $0001   Add message
+getMessage               $0002   Get message
+deleteMessage            $0003   Delete message
+Message center type values
+fileinfoType             $0001
+TLMountVolume button values
+mvReturn                 $0001   Equivalent of dialog OK button
+mvEscape                 $0002   Equivalent of dialog Cancel button
+Tool set specification
+sysTool                  $0000   System tool set
+userTool                 $8000   User tool set
+
+Table 24-6
+Tool Locator error codes
+
+Code       Name                    Description
+
+$0001      toolNotFoundErr         Specified tool set not found
+$0002      funcNotFoundErr         Specified routine not found
+$0110      toolVersionErr          Specified minimum version not found
+$0111      messNotFoundErr         Specified message not found
+
+
+
+
+24-26       Chapter 24: Tool Locator
+

@@ -1,0 +1,29 @@
+$2504              GetClip
+                   Copies the clipping region to a specified region. The destination region must have
+                   been created earlier with a NewRgn call.
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHandle             Long-HANDLE to region
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - -- - - - f- SP
+                           I
+Errors             Memory Manager errors             Returned unchanged
+
+C                  e x tern pascal voi d GetClip (r gn Handle )
+
+                   RgnHandle       rgnHandle ;
+
+
+
+
+                                                                      QulckDraw II routines     16-113
+

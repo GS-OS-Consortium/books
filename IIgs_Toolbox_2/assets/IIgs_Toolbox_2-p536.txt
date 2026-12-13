@@ -1,0 +1,47 @@
+$010E              WindBootlnit
+                   Initializes the Window Manager; called only by the Tool Locator.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+$020E              WindStartUp
+                   Starts up the Window Manager for use by an application.
+
+
+                   Important
+                   Your application must make this call before it makes any other Window Manager
+                   calls.
+
+
+Parameters
+
+Stack before call
+    previous contents
+          userID                 Word-ID number of application
+                            f- SP
+
+
+Stack after call
+
+I   previous contents      If-   SP
+
+
+Errors             None
+C                   extern pascal void WindStartUp (userID)
+
+                    Word       user ID;
+
+
+
+
+25-32     Window Manager housekeeping routines
+

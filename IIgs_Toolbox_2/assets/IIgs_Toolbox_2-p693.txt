@@ -1,0 +1,67 @@
+hardware: In computer terminology, the                  image pointer: In QuickDraw II, the pointer to
+machinery that makes up a computer system.              the first byte of a pixel image.
+Compare firmware, software.
+                                                        image width: (1) Part of the QuickDraw II
+Heartbeat routines: Routines that execute at the        locinfo record that specifies the width of each line
+heartbeat interrupt signal, during the vertical         of a pixel image; the width must be an even
+blanking interval (every 1/ 60 of a second).            multiple of 8 bytes. (2) For characters, same as
+                                                        character image width.
+hex: See hexadecimal.
+                                                        immovable: See fixed.
+hexadecimal, hex: The representation of
+numbers in the base-16 system, using the ten digits     inactive: Said of controls that have no meaning
+0 through 9 and the six letters A through F. Each       or effect in the current context, such as an Open
+hexadecimal digit corresponds to a sequence of          button when no document has been selected to be
+four binary digits, or bits. Hexadecimal numbers        opened. These inactive controls are not affected
+are usually preceded by a dollar sign ($).              by the user's mouse action and are dimmed on the
+                                                        screen. Compare disable.
+hide: To make invisible on the screen (but not
+necessarily to discard).                                index register: A register in a computer
+                                                        processor that holds an index for use in indexed
+highlight: To make something visually distinct.
+                                                        addressing. The 6502 and 6SC816
+For example, when a button on a dialog box is
+                                                        microprocessors used in the Apple II family of
+selected, it appears as light letters on a dark
+                                                        computers have two index registers, called the
+background, rather than dark on light. An active
+                                                        X regtster and the Y register.
+window or control is highlighted differently than
+an inactive one.                                        indicator: On a dial type of control, the moving
+                                                        part that displays the current setting.
+horizontal blanking: The interval between the
+drawing of each scan line on a video display.           information bar: An optional component of a
+                                                        window. If present, the information bar appears
+hot spot: The interval between the drawing of
+                                                        just below the title bar. It may contain any
+each scan line on a video display.
+                                                        application-defined information.
+Human Interface Guidelines: Apple
+                                                        initialization segment: A segment in an initial
+Computer's set of conventions and suggestions for
+                                                        load file that is loaded and executed
+writing desktop programs. Programs that follow
+                                                        independently of the rest of the program. It is
+the Human Interface Guidelines: The Apple
+                                                        commonly executed first, to perform any
+Desktop Interface present a consistent and
+                                                        initialization that the program may require.
+friendly interface to users.
+                                                        input/output: See 1/0.
+icon: An image that graphically represents an
+object, a concept, or a message.                        insertion point: The place in a document where
+                                                        something will be added; it is selected by clicking
+i flag: A bit in the 6SC816 microprocessor's
+                                                        and is normally represented by a blinking vertical
+Processor Status register that disables interrupts if
+                                                        bar.
+set to 1.
+                                                        Integer value: A 16-bit signed or unsigned
+image: A representation of the contents of
+                                                        value.
+memory. A code image consists of machine-
+language instructions or data that may be loaded        Integer Math String: An ASCII string with no
+unchanged into memory. See also pixel image.            length indication supplied by the string itself.
+
+                                                                                      Glossary       G- 13
+

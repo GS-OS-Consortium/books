@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 306
+folio: "17-6"
+---
+
+::::{routine} $0112 QDAuxBootInit
+Initializes QuickDraw II Auxiliary; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0212 QDAuxStartUp
+Starts up QuickDraw II Auxiliary for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other QuickDraw II Auxiliary calls.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void QDAuxStartUp()
+:::
+::::

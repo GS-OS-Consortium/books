@@ -1,0 +1,45 @@
+Cursors
+A cursor is a small image that appears on the screen and is controlled by a mouse.
+(The cursor appears only on the screen, never in an off-screen pixel image.) The
+cursor record contains the height and width of the cursor, the cursor image of the
+cursor, the mask controlling the appearance of the cursor, and a hot spot defining
+where the image of the cursor will be placed by the mouse, as shown in Figure 16-24.
+
+Offset      Field
+   so    cursorHelght   Word-INTEGER; total number of horizontal slices in cursor
+
+    2
+         cursorWidth    Word-INTEGER; number of words w ide in single horizontal slice of cursor
+    3
+    4
+         c ursorlmage   x Bytes-Array of words; cursor image (last word in each slice m ust be 0)
+
+
+         cursorMask     x Bytes-Array of words; cursor mask (last word in each slice must be 0)
+
+
+          hotSpotY      Word-INTEGER; Y coordinate of hot spot
+
+          hotSpotX      Word- INTEGER; X coordinate of hot spot
+
+
+Figure 16-24
+Cursor record
+
+•:• Note: Because of its variable size, the cursor record is not provided in the APW
+    interface file .
+The cursor appears on the screen as the size defined by the cursorHeight and
+cursorWidth fields in the cursor record. The appearance of each pixel is determined
+by the corresponding bits in the data mask and by the pixel under the cursor (that is,
+by the pixel already on the screen in the same position as this bit of the cursor). The
+image on the screen is obtained by ORing the mask with the destination and XORing
+that result with the cursor image.
+The hot spot aligns a pixel in the cursor image with the mouse location. Thus, a hot
+spot of (O,o) is at the top left of the image, and a hot spot of (8,8) would be in the
+center of a cursor defined as 16 pixels wide and 16 pixels high.
+
+
+
+
+                                                           Drawing to the screen a nd e lsewhere    16-37
+

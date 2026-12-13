@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 240
+folio: "16-218"
+---
+
+::::{routine} $2404 SetClip
+Copies a specified region into the clipping region. The handle to the clipping region is not changed.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void SetClip(rgnHandle)
+
+    RgnHandle         rgnHandle;
+:::
+::::

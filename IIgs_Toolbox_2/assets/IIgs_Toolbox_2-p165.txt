@@ -1,0 +1,30 @@
+$1304              GetSCB
+                   Returns the value of a specified SCB (scan line control byte) .
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+         scanline              Word-INTEGER; scan line whose SCB is to be examined
+                            ~ SP
+
+
+
+Stack after call
+
+    previous contents
+           scb                 Word-Value of SCB
+                            ~SP
+
+Errors              $0452     badScanLine            Invalid scan line number; 0 to 199 are valid
+
+C                   e xtern pascal Word GetSCB(scanLine )
+
+                    Word      scan Line ;
+
+
+
+
+                                                                         QuickDraw II routines      16-143
+

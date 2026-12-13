@@ -1,0 +1,43 @@
+---
+title: "NewWindow parameter list"
+pdf_page: 588
+folio: "25-84"
+---
+
+### NewWindow parameter list
+
+The NewWindow parameter list is shown, and each parameter is briefly described, in Table 25-9.
+
+:::{table} NewWindow parameter list
+| Parameter | Length | Description
+| paramLength | Word | Total number of bytes in parameter table, including the paramLength parameter itself
+| wFrameBits | Word | Bit flag that describes window frame type
+| wTitle | Long | Pointer to window's title
+| wRefCon | Long | Reserved for application use
+| wZoom | 4 words | RECT specifying size and position of content when zoomed
+| wColor | Long | Pointer to window's color table
+| wYOrigin | Word | Vertical offset of content region from data area
+| wXOrigin | Word | Horizontal offset of content region from data area
+| wDataH | Word | Height of entire document
+| wDataW | Word | Width of entire document
+| wMaxH | Word | Maximum height of content allowed by GrowWindow
+| wMaxW | Word | Maximum width of content allowed by GrowWindow
+| wScrollVer | Word | Number of pixels to scroll content vertically when user clicks arrow
+| wScrollHor | Word | Number of pixels to scroll content horizontally when user clicks arrow
+| wPageVer | Word | Number of pixels to scroll content vertically for page
+| wPageHor | Word | Number of pixels to scroll content horizontally for page
+| wInfoRefCon | Long | Value passed to draw information bar routine
+| wInfoHeight | Word | Height of information bar
+| wFrameDefProc | Long | Pointer to window definition procedure; NIL for standard
+| wInfoDefProc | Long | Pointer to routine that draws the interior of the information bar
+| wContDefProc | Long | Pointer to routine that draws the interior of the content region
+| wPosition | 4 words | RECT specifying window's starting position and size
+| wPlane | Long | Window's starting plane
+| wStorage | Long | Pointer to memory to use for window record
+:::
+
+Each of these parameters is described in more detail in the following paragraphs.
+
+**paramLength:** Total number of bytes in parameter table, including the paramLength parameter itself. Use labels in code to calculate the values, which are used mainly for error checking. Most errors with NewWindow occur because of typing errors occurring when the parameter list is being created. The problem can be compounded if the assembler or compiler skips fields because of the typing errors but does not generate an error.
+
+**wFrameBits:** Window frame type, as shown in Figure 25-19 (each bit flag is described in more detail after the illustration).

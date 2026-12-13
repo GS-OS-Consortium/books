@@ -1,0 +1,49 @@
+Table 16-12 (continued)
+QulckDraw II data structures
+Name                      Offset      Type         Definition
+
+Graf Port
+portlnfo                  $00         Loclnfo      Location information
+portRect                  $10         Rect         Port rectangle
+clipRgn                   $18         RgnHandle    Handle to clipping region
+visRgn                    $1C         RgnHandle    Handle to visible region
+bkPat                     $20         Pattern      Background pattern
+pnLoc                     $40         Point        Pen location
+pnSize                    $44         Point        Pen size
+pnMode                    $48         Word         Pen mode
+pnPat                     $4A         Pattern      Pen pattern
+pnMask                    $6A         Mask         Pen mask
+pnVis                     $72         Word         Pen visiblility
+fontHandle                $74         FontHndl     Handle to font
+fontID                    $78         FontID       Font ID
+fontFlags                 $7C         Word         Font flags
+tx:Size                   $7E         Integer      Text size
+tx:Face                   $80         TextStyle    Text face
+txMode                    $82         Word         Text mode
+spExtra                   $84         Fixed        Value of space extra
+chExtra                   $88         Fixed        Value of char extra
+fgColor                   $8C         Word         Foreground color
+bgColor                   $8E         Word         Background color
+picSave                   $90         Handle       picSave
+rgnSave                   $94         Handle       rgnSave
+polySave                  $98         Handle       polySave
+grafFrocs                 $9C         QdProcsPtr   Pointer to GrafFrocs record
+arcRot                    $AO         Integer      arcRot
+user Field                $A2         Longint      user Field
+sysField                  $A6         Longint      sysField
+Loclnfo
+portSCB                   $00         Word         SCB byte
+ptrToP iximage            $02         Pointer      Pointer to pixel image
+width                     $06         Word         Width
+boundsRect                $08         Rect         Boundary rectangle
+Pa lntParam (Pa ln!Plxe ls parameter block)
+ptrToSourceLoclnfo        $00         LocinfoPtr   Pointer to source location information
+ptrToDestLocinfo          $04         LocinfoPtr   Pointer to destination location information
+ptrToSourceRect           $08         RectPtr      Pointer to source rectangle
+ptrToDestPoint            $0C         PointPtr     Pointer to destination point
+mode                      $10         Word         Mode
+maskHandle                $12         Handle       Handle to clipping region
+                                                                                           (continued)
+
+                                                                    QuickDraw II summary         16-277
+

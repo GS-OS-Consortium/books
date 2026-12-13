@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 467
+folio: "23-37"
+---
+
+::::{routine} $0A0C SetOutGlobals
+Sets the global parameters for the output device.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, andMask, "Global AND mask for output device (low-order byte only)"]
+- [word, orMask, "Global OR mask for output device (low-order byte only)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetOutGlobals(andMask,orMask);
+
+Word        andMask;
+
+Word        orMask;
+
+You can also use the following alternate form of the call:
+
+extern pascal void SetOutGlobals(mask);
+
+TxtMaskRec        mask;
+:::
+::::

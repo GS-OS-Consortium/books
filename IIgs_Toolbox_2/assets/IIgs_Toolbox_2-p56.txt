@@ -1,0 +1,50 @@
+Scan line control bytes
+An application may construct as many as 16 different color tables to choose from.
+Each of the 200 scan lines in Super Hi-Res graphics can use any one of the 16 tables.
+For each scan line, a scan line control byte (SCB) decides which color table is
+active, as shown in Figure 16-22.
+
+                                                17 161s14l3l2 I 1 101
+                                scbColorMode
+                                   640 mode= l
+                                                J     J
+                                   320 mode=      0
+                                    scblnterrupt
+   Interrupt generated when scan line refreshed = l
+No interrupt generated when scan line refreshed = 0
+
+                                                 scbFi/1
+                                         Fill mode on = l
+                                         Fill mode off = O
+
+                                           scbReserved
+                           Reserved for future use; set to 0
+
+                                                       colorTable
+                                         Color table number: l of 16
+Figure 16-22
+Scan line control byte
+
+The SCB also controls screen display mode (320 or 640), interrupt mode, and fill
+mode.
+Interrupt mode: Interrupts can be used to synchronize drawing with vertical
+blanking so pixels are not changed as they are being drawn (a pixel is drawn once
+every 1/ 60 of a second). Interrupts can also be used to change the color table before
+a screen is completely drawn. This allows a program to show more than 256 colors
+on the screen at once but costs the overhead of servicing the interrupt.
+Fill mode: When fill mode is active, pixel values of O can be used to fill areas of
+color in 320 mode.
+•:• Note: Fill mode works only in 320 mode.
+A pixel with a numeric value of O serves as a placeholder indicating that the pixel
+should be displayed as the same color last displayed, as shown in Figure 16-23.
+
+Scan-line values   ! 1 IO IO IO IO I2 IO IO IO IO IO I l IO IO IO IO I
+
+   Colors shown
+                        Black     ••••••  White              Black
+
+Figure 16-23
+Fill mode example
+
+16-34      Chapter 16: QuickDraw II
+

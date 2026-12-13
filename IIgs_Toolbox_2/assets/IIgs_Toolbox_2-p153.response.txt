@@ -1,0 +1,32 @@
+---
+title: GetPenPat
+pdf_page: 153
+folio: "16-131"
+---
+
+::::{routine} $3104 GetPenPat
+Copies the current pen pattern from the current GrafPort to a specified location.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, patternPtr, "POINTER to space for pattern"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetPenPat(patternPtr)
+
+Pattern       patternPtr;
+:::
+::::

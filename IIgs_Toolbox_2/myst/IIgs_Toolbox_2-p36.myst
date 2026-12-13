@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 36
+folio: "16-14"
+---
+
+The image pointer, the image width, and the boundary rectangle defined by the *boundsRect* are shown in Figure 16-4.
+
+:::{figure} figures/figure-16-4.png
+:label: fig-16-4
+Pixel image and boundary rectangle
+:::
+
+:::{note} Remember
+that what separates one pixel image from another is where in memory it is stored, not where on the {iigs}`Apple IIGS` coordinate plane its boundary rectangle happens to be. You can think of each pixel image as having its own private copy of the entire coordinate plane to play with, so even if two pixel images have overlapping coordinate plane locations, there won't be any conflict between them if they occupy completely different parts of computer memory.
+:::
+
+## GrafPort, port rectangle, and clipping
+
+Most drawing takes place in conjunction with a data structure called a **GrafPort** (for **graphic port**). Each **GrafPort** contains a complete specification of a drawing environment, including the location information (*locInfo* record) described earlier. In addition to the location information, a **GrafPort** contains three other fields that restrict where drawing in a pixel image can take place: the port rectangle, clipping region, and visible region.
+
+The **port rectangle** (as specified by the *portRect* field in the **GrafPort**) is a rectangle on the coordinate plane. Any drawing through a **GrafPort** occurs only inside its port rectangle. When you look at a window on the screen in a desktop application, its interior (everything but its frame) corresponds to a port rectangle. Windows are described further in Chapter 25, "Window Manager."

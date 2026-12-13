@@ -1,0 +1,35 @@
+Channel-generator-type word
+The values for the channel-generator-type word are shown in Figure 21-4.
+
+
+
+
+                                          TT
+                     11s114113112111 110 I9 1s 11 I6 I 5 I 4 I 312 111a I
+DOC channel numbe, ($0-~F)   'J
+                                  1
+
+
+
+              Generator number ($0-SE)
+                                      1
+
+
+
+
+                    Reserved for future use; must be 0
+
+                                          Free-Form Synthesizer = SO l
+                                               Note Synthesizer = $02
+                                                     Reserved = $03-$07
+                                           Application-defined = $08-SOF
+
+
+Figure 21 -4
+Channel-generator-type word
+
+
+
+
+21- 16     Sound Tool Set routines
+

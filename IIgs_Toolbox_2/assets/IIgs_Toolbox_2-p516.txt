@@ -1,0 +1,36 @@
+Using TaskMaster
+TaskMaster is a procedure that can handle many standard functions. When
+TaskMaster is called instead of GetNextEvent; the sequence of events is as follows:
+1 . TaskMaster calls GetNextEvent.
+2. If there isn't an event ready, TaskMaster returns 0.
+   If an event is ready, TaskMaster looks at it and tries to handle it.
+3 . If Taskmaster can't handle the event that is ready, it returns the event code to the
+    application. The application can handle the event as if it had come from
+    GetNextEvent.
+   If TaskMaster can handle the event, it calls standard routines to try to complete the
+   task. For example, if the user presses the mouse button in an active window's zoom
+   region, TaskMaster detects it, calls TrackZoom, calls ZoomWindow (if the user
+   actually selects the zoom region), and returns no event.
+Sometimes TaskMaster can handle an event only up to a point. If the user presses the
+mouse in the active window's content region, TaskMaster detects it but won't be able
+to go any further, so it returns winContent, which tells the application the mouse
+button is down in the active window's content region.
+We provide TaskMaster for two reasons. First, it should help you get an application
+running as quickly as possible and still allow you to take advantage of the standard
+user interface. TaskMaster should be usable by even the most advanced
+applications, although some alternate algorithms may have to be used to get the
+desired results.
+Second, TaskMaster provides upward compatiblity in the years to come. If an
+application is using TaskMaster, a modification to TaskMaster to take advantage of
+some new feature will not adversely affect the application; in fact, your application
+may be using the new feature without any modification on your part!
+When calling TaskMaster, you pass a pointer to a TaskMaster record, TaskRec. The
+beginning of the record is the same as an event record. When TaskMaster calls
+GetNextEvent, it passes the provided pointer so that the event record part of TaskRec
+is set by GetNextEvent. The structure of the task record is shown in Figure 25-6.
+
+
+
+
+25-12      Chapter 25: Window Manager
+

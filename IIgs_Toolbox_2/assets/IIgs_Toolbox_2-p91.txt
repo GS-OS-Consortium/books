@@ -1,0 +1,32 @@
+$AC04                CharBounds
+                     Places the character bounds rectangle of a specified character into a specified buffer.
+
+Parameters
+
+Stack before call
+    previous contents
+         theChar                  Word-Character to use to set bounds
+
+         resultPtr                Long-POINTER to space for rectangle
+
+                              f- SP
+
+
+Stack after call
+
+ previous contents
+- - - - -- - - f- SP
+                             I
+Errors               None
+
+C                    ext ern pascal void CharBounds (theChar , resultPtr )
+
+                     Word        theChar;
+
+                     Rect *resultPtr;
+
+
+
+
+                                                                          QulckDraw II routines       16-69
+

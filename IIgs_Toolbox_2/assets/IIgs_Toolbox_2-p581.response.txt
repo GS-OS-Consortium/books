@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 581
+folio: "25-77"
+---
+
+Your application should subsequently call the {call}`SizeWindow` routine to change the port rectangle of the window's `GrafPort` to the new one outlined by the grow image. The *sizeRect* parameter specifies limits, in pixels, on the height (vertical measurement) and width (horizontal measurement) of what will be the new port rectangle. The top coordinate of *sizeRect* is the minimum vertical measurement, the left coordinate is the minimum horizontal measurement, the bottom coordinate is the maximum vertical measurement, and the right coordinate is the maximum horizontal measurement.
+
+{call}`GrowWindow` returns the actual size for the new port rectangle as outlined by the grow image when the mouse button is released. The high-order word of the long is the horizontal measurement in pixels; the low-order word is the vertical measurement. A return value of 0 indicates that the size is the same as that of the current port rectangle.

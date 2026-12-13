@@ -1,0 +1,35 @@
+$8104                SubPt
+                     Subtracts the source point from the destination point and leaves the result in the
+                     destination point. For example, a source point of (1,2) and a destination point of
+                     (10,20) result in a destination point of (9, 18).
+
+Parameters
+
+Stack before call
+    previous contents
+         srcPtPtr                Long- POI NTER to POI NT
+
+
+         destPtPtr               Long- POINTER to POINT used as source and destination
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - ~SP
+                             I
+Errors               None
+
+C                    extern pascal void SubPt ( srcPtPtr , destPtPtr )
+
+                     Point *srcPtPtr ;
+
+                     Point *destPtPtr ;
+
+
+
+
+16-268     QuickDraw II routines
+

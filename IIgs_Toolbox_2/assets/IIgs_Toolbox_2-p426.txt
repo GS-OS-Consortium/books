@@ -1,0 +1,41 @@
+C            extern pascal void SFPPutFile(whereX,whereY,promptPtr , origNamePtr , maxLen,
+             dlgTempPt r , dialogHookPtr , replyPtr)
+
+              I nt eger      whereX;
+
+              Integer        whereY;
+
+             Pointer         promptPtr ;
+
+             Pointer         origNamePtr;
+
+             unsig ned int           maxLen ;
+
+             DlgTempPtr         dlgTempPtr ;
+
+             VoidProcPtr            dialogHookPtr ;
+              SFReplyRecPtr           replyPtr ;
+
+             You can also use the following alternate form of the call:
+              e xtern pasca l void SFPPutFile(where,promptPtr,origNamePtr , maxLen , dlgTempPtr ,
+              dial ogHookPtr , replyPtr)
+
+              Point        where;
+
+              Pointer        promptPtr ;
+
+              Pointer        origNamePtr;
+
+              unsigned int           maxLen;
+
+              DlgTempPtr        dlgTempPtr ;
+
+              VoidProcPt r          dialogHookPtr ;
+
+              SFReplyRecPtr           replyPtr;
+
+
+
+
+22-28   Standard File Operations Tool Set routines
+

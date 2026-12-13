@@ -1,0 +1,44 @@
+Apple IIGS font header fields
+Some information about the font is contained in the header. Because fonts designed
+at a later time may include additional information that could be utilized by later
+versions of QuickDraw II, the header is of variable length. For upward and downward
+compatibility of QuickDraw II and IIGS fonts, the following two fields are particularly
+useful:
+offseToMF: Offset, in words, from this field to the Macintosh font (MP) part
+included in the IIGS font (specifically, to the JontType field). The header is therefore
+2 x offseToMF bytes long. In the version of QuickDraw II current at the time of this
+manual's publication, o.ffseToMF = 6; thus, the header is 12 bytes. Future fonts may
+have longer headers that contain font information that can be utilized by future
+versions of QuickDraw II. To ensure that these improved fonts can be used by older
+versions of QuickDraw II, the ojfseToMF field provides a reliable jump over this
+extra font information to the start of the Macintosh part of the font. An older
+QuickDraw II will not be able to make use of new header fields added since it was
+implemented, but at least it will be able to find the information it can use.
+version: Version number of the font definition under which the font was designed.
+By checking this field, later versions of QuickDraw II can avoid trying to find and use
+information not included in an older font. (Presumably a newer QuickDraw II,
+alerted by the version number to the lack of such information, would use some
+default or calculated values.) The font definition described in this manual is 1.1
+($0101).
+Examples of extra information that may be included in later fonts and used by later
+versions of QuickDraw II include thickness of underline, slope of italicized letters,
+smearing extent of boldface, and the like (on the Macintosh, these are determined
+by the Font Manager).
+The other header fields are
+f amity: Integer identifying the font, regardless of size or style. This can be thought
+of as corresponding to the font's name-Courier or Geneva, for example.
+style: Style in which the font was designed. For example, application writers and
+graphic designers may design italic or bold fonts for reasons of aesthetics or time
+performance. When QuickDraw II is asked to apply a certain style when drawing a
+character or string, it first checks this field . If the field indicates that the requested
+style is already part of the font, the drawing call will not apply the styling algorithm.
+This would, for example, prevent a preitalicized font from being reitalicized.
+size: Relative measure of the size of fonts. The measure is analogous to the
+Macintosh point size; however, the actual font size is different from the true point size
+in a typographic sense.
+jbrExtent: Maximum horizontal distance, in pixels, from the character origin to
+ the far edge of any foreground or background pixel of any character in the font. (See
+ the section "Font Bounds Rectangle" in this chapter for a more precise definition.)
+
+                                                                 Fonts and text In QulckDraw II   16-43
+

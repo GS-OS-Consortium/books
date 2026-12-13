@@ -1,0 +1,46 @@
+Table C-1 (continued)
+Tool set dependencies
+Tool set       Tool set                     Minimum version
+number         name                         needed
+
+
+Standard File Tool Set (tool set number $17) depends on
+$01    #01     Tool Locator                 1.0
+$02    #02     Memory Manager               1.0
+$03    #03     Miscellaneous Tool Set       1.0
+$ 04   #04     QuickDraw II                 1. 0
+$06    #06     Event Manager                1.0
+$OE    #14     Window Manager               1.3
+$10    #16     Control Manager              1. 3
+$OF    #15     Menu Manager                 1.3
+$14    #20     LineEdit Tool Set            1. 0
+$15    #21     Dialog Manager               1.1
+Font Manager (tool set number $1 B) depends on
+$01    #01     Tool Locator                 1.0
+$02    #02     Memory Manager               1. 0
+$04    #04     QuickDraw II                 1. 1
+•:• Note: In addition to these tool sets, the ChooseFont
+routine requires
+$03    #03     Miscellaneous Tool Set       1.2
+$OB    #ll     Integer Math Tool Set        1.0
+$OE    #14     Window Manager               1.3
+$10    #16     Control Manager              1.3
+$14    #20     LineEdit Tool Set            1.0
+$15    #21     Dialog Manager               1.0
+$1C    #28     List Manager                 1.0
+and the FixFontMenu routine requires
+$OF    #15     Menu Manager                 1.3
+$ lC   #28     List Manager                 1.0
+If you are using the shadowed, outlined, or underlined
+text styles, QuickDraw II Auxiliary (tool set number $12)
+must be loaded and started up.
+list Manager (tool set number $1 C) depends on
+$01    #01     Tool Locator                 1.0
+$02    #02     Memory Manager               1. 0
+$03    #03     Miscellaneous Tool Set       1.0
+$04    #04     QuickDraw II                 1.0
+$06    #06     Event Manager                1.0
+$OE    #14     Window Manager               1.3
+$10    #16     Control Manager              1. 3
+                                                              Tool set dependencies   C-5
+

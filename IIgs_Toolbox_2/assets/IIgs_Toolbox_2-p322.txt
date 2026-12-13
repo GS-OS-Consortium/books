@@ -1,0 +1,36 @@
+Performance characteristics and limitations
+Your application must preserve bytes 24 to 29 (decimal) of the SANE direct page
+between calls to SANE. Those 6 bytes hold the floating-point environment and halt
+vector. The remainder of the SANE direct page is scratch space used only during
+SANE execution and does not need to be preserved across calls to SANE. The space
+is thus available to the application.
+
+
+Warning
+Future implementations of SANE on the IIGS may not store the floati ng-point
+environment and halt vector on the direct page. If you access these variables
+directly, you may forfeit upward compatibility. Always access these variables
+only through SANE calls.
+
+Except for the SANEVersion routine, SANE Tool Set routines remove all arguments
+from the stack and return no results on the stack. Temporary stack growth during calls
+does not exceed 40 bytes (50 for elementary function calls).
+The SANE Tool Set conforms to the general tool set rules for management of the CPU
+registers, modes, and busy flag. However, SANE never returns tool set error codes;
+all floating-point errors are handled internally by setting exception fl ags (see the
+Apple Numerics Manual) .
+Typical timings, based on a few sample values, are as follows:
+0.5 - 1.2 ms    Add, subtract
+1.0 - 5.0 ms    Multiply
+1.9 - 5.2 ms    Divide
+0.7 - 1.4 ms    Scanner
+0.8- 1.0 ms     Formatter
+2.4 - 5.8 ms    Extended-to-decimal
+0.8 - 3.5 ms    Decimal-to-extended
+50-100 ms       Trigonometric, exponential, logarithmic
+
+
+
+
+18-6      Chapter 18: SANE Tool Set
+

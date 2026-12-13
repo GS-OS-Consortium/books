@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 606
+folio: "25-102"
+---
+
+::::{routine} $360E SetInfoRefCon
+Sets the value associated with the draw information bar routine for a specified window. That value is reserved for use by the application.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoRefCon, "Value to pass to draw information bar routine"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetInfoRefCon(infoRefCon, theWindowPtr);
+
+LongWord       infoRefCon;
+
+GrafPortPtr    theWindowPtr;
+:::
+::::

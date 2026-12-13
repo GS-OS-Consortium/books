@@ -1,0 +1,42 @@
+$210E               PinRect
+                    Pins a specified point inside a specified rectangle. If the point is inside the rectangle,
+                    the point is returned; otherwise, the point associated with the nearest pixel within the
+                    rectangle is returned. (The high-order word of the pinned point is the X coordinate;
+                    the low-order word is the Y coordinate.)
+                    More precisely, for a specified rectangle (lejt,top, right, bottom) and a specified
+                    point (h,v), PinRect does the following:
+                    • If h < left, it returns left.
+                    • If v < top, it returns top.
+                    • If h > right, it returns right -1.
+                    • If v > bottom, it returns bottom -1.
+                    •!• Note: The 1 is subtracted when the specified point is below or to the right of the
+                        specified rectangle so that a pixel drawn at that point will lie within theRect.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--      longspace         --·     Long-Space for result
+
+          theXPt                  Word-X coordinate of point to be pinned
+          theYPt                  Word-Y coordinate of point to be pinned
+
+--      theRectPtr        -- ·    Long-POINTER to RECT data structure defining boundary of point
+
+                                 ~SP
+
+
+Stack after call
+
+     previous contents
+
+        pinnedPt                  Long-POINT; high word = X coordinate, low word = Y coordinate
+
+                                 ~SP
+
+
+
+
+                                                                     Window Ma nager routines           25-89
+

@@ -1,0 +1,29 @@
+$0317        SFShutDown
+             Shuts down the Standard File Operations Tool Set. Your application may call
+             SFShutDown immediately after Standard File Operations are completed, thus freeing
+             memory for other uses.
+
+
+             Important
+             If your application has started up Standard FIie Operations, the application must
+             make this ca ll before it quits.
+
+             The number of the Standard File Operations Tool Set is $17, so a typical sequence of
+             calls (in a pseudocode format) might be
+             LoadOneTool ($17,$0101)
+             SFStartUp (appropriate parameters)
+             SFGetFile (appropriate parameters)
+             SFShutDown
+             UnloadOneTool ($17)
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            e x tern pascal void SFShutDown ()
+
+
+
+
+                            Standard File Opera tio ns Tool Set housekeep ing routines          22- 17
+

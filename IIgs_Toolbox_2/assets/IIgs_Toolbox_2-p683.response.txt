@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 683
+folio: "G-3"
+---
+
+**ASCII:** Acronym for *American Standard Code for Information Interchange*, pronounced "ASK-ee." A code in which the numbers from 0 to 127 stand for text characters. ASCII code is used to represent text inside a computer and to transmit text between computers or between a computer and a peripheral device.
+
+**assembler:** A language translator that converts a program written in assembly language into an equivalent program in machine language.
+
+**AsyncADBReceive completion routine:** Used in conjunction with the ADB Tool Set routine AsyncADBReceive, the completion routine obtains ADB data from a buffer. Compare **SRQ list completion routine**.
+
+**attributes word:** Determines how memory blocks are allocated and maintained. Most of the attributes are defined at allocation time and can't be changed after that; other attributes can be modified after allocation.
+
+**auto-key:** A keyboard feature and an event type, in which a key being held down continuously is interpreted as a rapid series of identical keystrokes.
+
+***auxID:*** A subfield of the user ID. An application may place any value it wishes into the *auxID* field.
+
+**auxiliary type:** A secondary classification of ProDOS files. A file's auxiliary-type field may contain information of use to the applications that read it. Compare **file type**.
+
+**available font:** A font that the Font Manager can use because the font is the ROM font, or a font in the FONTS subdirectory, or a font that the application has added with the Font Manager routine {call}`AddFontVar`.
+
+**background:** The pixels within a character or other screen object that are not part of the object itself.
+
+**background color:** The color of background pixels in text; by default it is black.
+
+**background pattern:** The pattern QuickDraw II uses to erase objects on the screen.
+
+**background pixels:** In a character image, the pixels that are not part of the character itself; that is, all pixels in the character bounds rectangle that are not foreground pixels.
+
+**background procedure:** A procedure run by the Print Manager whenever the Print Manager has directed output to the printer and is waiting for the printer to finish.
+
+**bank:** A 64K (65,536-byte) portion of the {iigs}`Apple IIGS` internal memory. An individual bank is specified by the value of the 65C816 microprocessor's bank register.
+
+**bank $00:** The first bank of memory in the {iigs}`Apple IIGS`. In emulation mode, it is equivalent to *main memory* in an Apple IIe or Apple IIc computer.
+
+**base family:** A font family is a base family if it is the ROM font or if a plain-styled example of the family can be found among the fonts in the FONTS subdirectory.
+
+**base height:** In the LineEdit Tool Set, the distance between the top of the destination rectangle and the base line. This controls where the text is drawn.
+
+**base line:** A horizontal line that coincides with the bottom of the main body of each character in a font. Character descenders extend below the base line.
+
+**BASIC:** Acronym for *Beginners All-purpose Symbolic Instruction Code*. BASIC is a high-level programming language designed to be easy to learn.
+
+**best-fit font algorithm:** The algorithm that the Font Manager routine {call}`InstallFont` uses to look for a font that matches a given set of specifications.
+
+**bit:** A contraction of *binary digit*, the smallest representation of data in a digital computer.

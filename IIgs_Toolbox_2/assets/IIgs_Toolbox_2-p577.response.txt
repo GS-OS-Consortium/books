@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 577
+folio: "25-73"
+---
+
+::::{routine} $0E0E GetWTitle
+Returns the pointer to a specified window's title. The string pointed to by *titlePtr* is a Pascal-type string.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, titlePtr, "POINTER to window's title string"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Pointer GetWTitle(theWindowPtr)
+
+    GrafPortPtr     theWindowPtr;
+```
+:::
+::::

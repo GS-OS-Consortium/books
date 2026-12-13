@@ -1,0 +1,36 @@
+The newColorPtr and theWindowPtr parameters
+The precise results of the four possible combinations of the newColorPtr and
+theWindowPtr parameters are shown in Figure 25-20.
+
+
+1 SetFrameColor parameters 1
+I newColorPfr    theWindowPtr I   Result
+
+                                  Cha nges a specified window
+ I Pointer I       I Pointer I    to a specified color table
+
+
+                                  Makes a specified color table
+ I Pointer I       0              the default table for
+                                  all future windows
+
+
+                                  Changes the specified window
+ 0                 I Pointer I    to th e Window Manager' s
+                                  startup color table
+
+
+                                  Replaces the default color table
+                                  for all future windows with the
+                                  Window Manager's startup
+                                  color table
+
+
+Figure 25-20
+SetFrameColor newColorPtr and theWindowPtr values
+
+
+
+
+25-100         Window Manager routines
+

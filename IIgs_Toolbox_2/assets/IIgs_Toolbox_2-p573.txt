@@ -1,0 +1,33 @@
+$2COE              GetWFrame
+                   Returns the bit flag that describes a specified window's frame type. See the discussion
+                   of the wFrame field in the section "NewWindow" in this chapter for the definition of
+                   the bits in the flag.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+
+     theWindowPtr              Long-POINTER to window's GrafPort
+
+
+
+
+Stack after call
+
+    previous contents
+         wFrame                Word-Bit flag with window's frame type
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Word GetWFrame(theWindowPtr )
+
+                   GrafPortPtr        theWindowPtr ;
+
+
+
+
+                                                                  Window Manager routines           25-69
+

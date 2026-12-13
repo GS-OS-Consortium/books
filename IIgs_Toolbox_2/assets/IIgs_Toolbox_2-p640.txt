@@ -1,0 +1,38 @@
+$560E              WindowGlobal
+                   Specifies a mask that determines how the Window Manager performs tasks. If
+                   windowGlobalMask has bit 15 set to 1, the mask will be ANDed with the global flag.
+                   If windowGlobalMaskhas bit 15 set to 0, the mask will be ORed with the global flag.
+                   WindowGlobal also returns the current state of the global flag in windowGlobalFlag.
+
+
+                   Important
+                   At the time of publication, all bits except 15 and Oare reserved for future use.
+
+
+Parameters
+
+
+Stack before call
+    previous contents
+         wordspace             Word-Space for result
+    windowGlobalMask         Word-Global mask (see Table 25-11)
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+    windowGlobalFlag         Word-Current state of window global flag (see Table 25-11)
+                           f-SP
+
+Errors             None
+
+C                  extern pascal Word WindowGlobal(windowGlobalMask)
+
+                   Word      wi ndowGlobalMask ;
+
+
+
+
+25-136     Window Manager routines
+

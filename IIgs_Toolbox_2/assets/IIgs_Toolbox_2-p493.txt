@@ -1,0 +1,45 @@
+More about messages
+The action codes the routine will recognize are shown in Table 24-3.
+
+Table 24-3
+MessageCenter oction codes
+Type    Name                    Description
+
+
+1       add.Message             Adds the specified message to the message center data.
+                                The type is the ID of the message being added; any
+                                message already in the message center with this type is
+                                delete d. This message does not alter the
+                                messageHandle.
+2       getMessage              Returns the specified message from the message center.
+                                If there is no message with the specified ID, an error
+                                occurs and the messageHandle is not altered. The
+                                messageHandle block can be of any size; the routine will
+                                resize the block to fit the data being returned.
+3       deleteMessage           Deletes a specified message from the message center. If
+                                the message does not appear in the message center, an
+                                error occurs. The messageHandle is not used for this
+                                call, and any value may be passed.
+
+The actual data in the message must begin with six bytes of reserved space, as follows:
+MessNext       LONG       Handle of next message
+MessType       WORD       Type of this message
+MessData       block      Message-specific data
+The only message defined at the time of publication is type 1. That message type is
+used to pass file information from one application to another. For example, a
+Finder-type application needs to tell other applications what documents it should
+open or print. In this case, the message data is set up as follows:
+MessNext       LONG
+MessType       WORD       1; file info type
+MessData       block      0 = open the following files
+                          1 = print the following files
+               str 'namel'
+               str 'full pathname 2'
+
+               BYTE       0
+
+
+
+
+                                                                       Tool Locator routines   24-15
+

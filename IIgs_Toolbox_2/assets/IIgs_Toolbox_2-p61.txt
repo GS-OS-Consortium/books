@@ -1,0 +1,46 @@
+Using QuickDraw II
+This section discusses how the QuickDraw II routines fit into the general flow of an
+application and gives you an idea of which routines you'll need to use under normal
+circumstances. Each routine is described in detail later in this chapter.
+QuickDraw II depends on the presence of the tool sets shown in Table 16-6 and
+requires that at least the indicated version of the tool set be present.
+
+Table 16-6
+QuickDraw II -other tool sets required
+Tool set      Tool set                    Minimum version
+number        name                        needed
+
+
+$01    #01    Tool Locator                 1.0
+$02    #02    Memory Manager               1.0
+$03    #03    Miscellaneous Tool Set       1.0
+
+The first QuickDraw II call your application must make is QDStartUp. Conversely,
+when you quit your application, you must make the QDShutDown call.
+All graphic operations are performed in Gra£Ports. Before a Grafl>ort can be used, it
+must be opened with the OpenPort routine. Normally, you don't call OpenPort
+yourself-in most cases, your application will draw into a window you've created with
+Window Manager routines, and these routines call OpenPort to create the window's
+Gra£Port. Similarly, a Grafl>ort's regions can be disposed of by the ClosePort
+routine. When you call the Window Manager to close or dispose of a window, it calls
+these routines for you.
+In an application that uses multiple windows, each is a separate Grafl>ort. If your
+application draws into more than one Grafl>ort, you can call SetPort to set the
+Gra£Port you want to draw in. At times, you may need to preserve the current
+Gra£Port; you can do this by calling GetPort to save the current port, SetPort to set
+the port you want to draw in, and then SetPort again when you need to restore the
+previous port.
+Some toolbox routines return or expect points that are expressed in a common,
+global coordinate system; others use local coordinates. For example, when the
+Event Manager reports an event, it gives the mouse location in global coordinates,
+but your application may need to know where the mouse location is in the window's
+local coordinates. The GlobalToLocal routine lets you convert global coordinates to
+local coordinates, and the LocalToGlobal routine lets you do the reverse.
+The SetOrigin routine w ill adjust a Gra£Port's local coordinate system. If your
+application performs scrolling, you'll use ScrollRect to shift the pixels of the image
+and then use SetOrigin to readjust the coordinate system after the shift.
+
+
+
+                                                                           Using QuickDraw II   16-39
+

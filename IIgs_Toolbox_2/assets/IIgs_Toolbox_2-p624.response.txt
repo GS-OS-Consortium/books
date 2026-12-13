@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 624
+folio: "25-120"
+---
+
+If *wmWhat* field of *TaskRec* = *activateEvt* ($0008):
+{
+         If *wmTaskMask* bit *tmCRedraw* (bit 13) = 1:
+         {
+                 If *wframe* bit *fCtlTitle* (bit 3) = 1:
+                 {
+                          Calls the Control Manager routine {call}`DrawControls` to draw
+                          controls in proper state.
+                 }
+         }
+
+         *wmTaskData* = pointer to window that was activated or deactivated (check
+         modifier field).
+         Returns *activateEvt* ($0008).
+}
+
+If *wmWhat* field of *TaskRec* = *keyDownEvt* ($0003) OR *autoKeyEvt* ($0005):
+{
+         If *wmTaskMask* bit *tmMenuKey* (bit 0) = 0:
+         {
+                 *wmTaskData* = *message* field as returned by {call}`GetNextEvent`.
+                 Returns *keyDownEvt* ($0003).
+         }
+
+         Calls the Menu Manager routine {call}`MenuKey` with the given *TaskRec* for the
+         system menu bar.
+         Go to Menu Selection.
+         (The remainder of *TaskMaster* from this point is the same as when the Menu
+         Manager routine {call}`MenuSelect` is called.)
+}
+
+If *wmWhat* field of *TaskRec* does not equal *mouseDownEvt* ($0001):
+{
+         Returns *what* field from *TaskRec*.
+}

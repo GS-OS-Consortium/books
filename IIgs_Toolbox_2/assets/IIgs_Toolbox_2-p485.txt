@@ -1,0 +1,40 @@
+$0801                GetFuncPtr
+                     Returns an entry in the function pointer table for a specified function in a specified
+                     tool set.
+                     •:• Note: The word containing JuncNum and tsNum is the same as the number the
+                       Tool Locator normally uses to locate the routine. For example, the appropriate
+                       number for GetFuncPtr is $0B01.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       longspace          --·    Long-Space for result
+
+       userOrSystem                Word-$0000 = system tool set; $8000 = user tool set
+  JuncNum     I tsNum              Byte-Function number I Byte-Tool set number
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+         fptEntry                  Long-Entry in function pointer table
+
+                                  ~SP
+
+Errors               $0001        t oolNot FoundErr Specified tool set not found
+                     $0002        funcNotFoundErr Specified routine not found
+
+C                    extern pascal Pointer GetFuncPtr (userOrSystem , funcTSNum )
+
+                     Word         userOrSystem ;
+
+                     Word         funcTSNum ;
+
+
+
+
+                                                                           Tool Locator routines         24-7
+

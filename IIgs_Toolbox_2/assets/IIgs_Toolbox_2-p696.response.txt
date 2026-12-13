@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 696
+folio: "G-16"
+---
+
+**lock:** To prevent a memory block from being moved or purged. A block may be locked or unlocked by a call to the Memory Manager. Compare **unlock**.
+
+**long, long word:** On the {iigs}`Apple IIGS`, a 32-bit (4-byte) data type.
+
+**Longint value:** A 32-bit signed or unsigned value.
+
+**Macintosh:** A family of Apple computers; for example, the Macintosh 512K and the Macintosh Plus. Macintosh computers have high-resolution screens and use mouse devices for choosing commands and for drawing pictures.
+
+**macro:** A single keystroke or command that a program replaces with several keystrokes or commands. For example, the APW Editor allows you to define macros that execute several editor keystroke commands; the APW Assembler allows you to define macros that execute instructions and directives. Macros are almost like higher-level language instructions, making assembly-language programs easier to write and complex keystrokes easier to execute.
+
+**macro library:** A file of related macros.
+
+**main event loop:** The central routine of an event-driven program. During execution, the program continually cycles through the main event loop, branching off to handle events as they occur and then returning to the event loop.
+
+**mainID:** A subfield of the user ID. Each running program is assigned a unique *mainID* field.
+
+**manager:** See **tool set**.
+
+**mask:** A parameter, typically one or more bytes long, whose individual bits are used to set or block particular features. See, for example, **event mask**.
+
+**master color value:** A 2-byte number that specifies the relative intensities of the red, green, and blue signals output by the {iigs}`Apple IIGS` video hardware.
+
+**master pointer:** A fixed location that always contains the address of a specified block, regardless of whether the block is moved. See also **memory handle**.
+
+**master user ID:** The value of a user ID disregarding the contents of the *auxID* field. If an application allocates various memory blocks and assigns them unique IDs consisting of *auxID* values added to its own user ID, then all will share the same master user ID and all can be purged or disposed with a single call.
+
+**Mb:** See **megabyte**.
+
+**megabyte (Mb):** A unit of computer memory or disk drive capacity equaling 1,048,576 bytes.
+
+**megahertz (MHz):** A unit of measurement of frequency, equal to 1,000,000 hertz (cycles per second).
+
+**memory attributes word:** A word that determines how a specified memory block is allocated and maintained.
+
+**memory block:** See **block** (2).
+
+**memory expansion card:** A memory card that increases {iigs}`Apple IIGS` internal memory capacity beyond 256K, up to 8 megabytes
+
+**memory fragmentation:** See **fragmentation**.
+
+**memory handle:** A number that identifies a memory block. A handle is a pointer to a pointer; it is the address of a master pointer, which in turn contains the address of the block. Also called simply **handle**.
+
+**Memory Manager:** The {iigs}`Apple IIGS` Tool set that manages memory use. The Memory Manager keeps track of how much memory is available and allocates memory blocks to hold program segments or data.
+
+**menu:** A list of choices presented by a program, from which the user can select an action. See also **pull-down menu**.

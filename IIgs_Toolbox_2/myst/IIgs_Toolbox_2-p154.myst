@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 154
+folio: "16-132"
+---
+
+::::{routine} $2D04 GetPenSize
+Returns the current pen size to a specified location.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pointPtr, "POINTER to space for POINT"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void GetPenSize(pointPtr)
+    Point *pointPtr;
+```
+:::
+::::

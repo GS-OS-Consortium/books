@@ -1,0 +1,32 @@
+$1108              FFGeneratorStatus
+                   Reads the first two bytes of the generator control block that corresponds to a specified
+                   ge nerator.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+       genNumber               Word-Number of generator whose status will be returned
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+        genStatus              Word-Status of genNumber (see Figure 21-3)
+                            f-SP
+
+Errors             None
+
+C                  extern pasca l Word FFGeneratorStatus (genNumber )
+
+                   Word      ge n Numbe r ;
+
+                                                                                                (continued)
+
+
+
+
+                                                                      Sound Tool Set routines        21 -11
+

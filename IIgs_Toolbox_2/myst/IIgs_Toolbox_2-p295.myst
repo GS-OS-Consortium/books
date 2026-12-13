@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 295
+folio: "16-273"
+---
+
+::::{routine} $7404 XorRgn
+Calculates the difference between the union and the intersection of two regions and places the result in a destination region. The destination region (which may be one of the source regions) must already exist; this routine does not allocate it.
+
+If the regions are not coincident, the destination is set to an empty region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgn1Handle, "HANDLE to one source region"]
+- [long, rgn2Handle, "HANDLE to another source region"]
+- [long, xorRgnHandle, "HANDLE to destination region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void XorRgn (RgnHandle rgn1Handle, RgnHandle rgn2Handle, RgnHandle xorRgnHandle);
+
+RgnHandle rgn1Handle;
+RgnHandle rgn2Handle;
+RgnHandle xorRgnHandle;
+:::
+::::

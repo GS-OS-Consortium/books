@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 503
+folio: "24-25"
+---
+
+::::{routine} $1001 UnloadOneTool
+Unloads a specified tool set from memory. See Table 24-2 in the section "LoadTools" in this chapter for the tool set numbers.
+
+The tool set is left in a restartable state; that is, the purge level of all of the tool set's memory blocks is set to 3 so that the tool set may be restarted quickly. See Chapter 12, "Memory Manager," in Volume 1 for more information on purge levels.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, toolNumber, "INTEGER; tool set number of tool set to unload"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | Specified tool set not found
+:::
+
+:::{c}
+extern pascal void UnloadOneTool (toolNumber);
+
+Word        toolNumber;
+:::
+::::

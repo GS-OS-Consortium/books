@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 688
+folio: "G-8"
+---
+
+**dialog template:** A record that contains information about a dialog to be created.
+
+**dialog window:** The window in which a dialog box appears.
+
+**digital oscillator chip (DOC):** An integrated circuit in the {iigs}`Apple IIGS` that contains 32 digital oscillators, each of which can generate a sound from stored digital waveform data.
+
+**dim:** On the {iigs}`Apple IIGS` desktop, to display a control or menu item in gray rather than black, to notify the user that the item is inactive.
+
+**direct page:** A page (256 bytes) of bank $00 of {iigs}`Apple IIGS` memory, any part of which can be addressed with a short (1-byte) address because its high-order address byte is always $00 and its middle address byte is the value of the 65C816 direct register. Co-resident programs or routines can have their own direct pages at different locations. The direct page corresponds to the 6502 processor's zero page. The term *direct page* is often used informally to refer to any part of the direct-page/stack space. Compare **zero page**.
+
+**direct-page/stack segment:** A program segment that is used to initialize the size and contents of an application's stack and direct page.
+
+**direct-page/stack space:** A single block of memory that contains an application's stack and direct page.
+
+**direct register:** A hardware register in the 65C816 processor that specifies the start of the direct page.
+
+**disable:** To make unresponsive to user actions. A dialog box control that is disabled does nothing when selected or manipulated by the user. In appearance, however, it is identical to an enabled control. Compare **inactive**.
+
+**disabled menu:** A menu that can be pulled down, but in which items are dimmed and not selectable.
+
+**display mode:** A specification for the way in which a video display functions, including such parameters as text or graphics display, available colors, and number of pixels. The {iigs}`Apple IIGS` has two text display modes (40 column and 80 column), two standard Apple II graphics display modes (320 mode and 640 mode), and two new Super Hi-Res graphics display modes.
+
+**display rectangle:** A rectangle that determines where an item is displayed within a dialog box.
+
+**dispose:** To permanently deallocate (a memory block). The Memory Manager disposes of a memory block by removing its master pointer. Any handle to that pointer will then be invalid. Compare **purge**.
+
+**dithering:** A technique for alternating the values of adjacent pixels to create the optical effect of intermediate values. Dithering can give the effect of shades of gray on a black-and-white display, or more colors on a color display.
+
+**dividing line:** A line that divides groups of items in a menu; such a line uses the space of an entire item and requires an item record. Compare **underline**.
+
+**DOC:** See **digital oscillator chip**.
+
+**document:** A file created by an application.
+
+**document window:** A window that displays a document. One of the two predefined window formats. Compare **alert window**.
+
+**double-click:** To position the pointer where you want an action to take place, and then press and release the mouse button twice in quick succession without moving the mouse.
+
+**draft printing:** The print method that the LaserWriter uses. QuickDraw II calls are converted directly into command codes the printer understands, which are then immediately used to drive the printer. Compare **spool printing**.

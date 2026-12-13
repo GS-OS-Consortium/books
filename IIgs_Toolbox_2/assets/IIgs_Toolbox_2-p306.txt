@@ -1,0 +1,37 @@
+$0112          QDAuxBootlnit
+               Initializes QuickDraw II Auxiliary; called only by the Tool Locator.
+
+
+               Warning
+               An application must never make this call.
+
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              Call must not be made by an application.
+
+
+
+
+$0212          QDAuxStartUp
+               Starts up QuickDraw II Auxiliary for use by an application.
+
+
+               Important
+               Your application must make this call before it makes any other QuickDraw II
+               Auxiliary calls.
+
+
+Parameters     The stack is not affected by this call. There are no input or output parameters.
+
+Errors         None
+
+C              extern pascal void QDAuxStartUp()
+
+
+
+
+17-6     QulckDraw II Auxiliary housekeeping routines
+

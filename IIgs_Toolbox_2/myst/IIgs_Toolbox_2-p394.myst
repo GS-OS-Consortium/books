@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 394
+folio: "21-34"
+---
+
+::::{routine} (None) Write Next
+Writes one byte of data to the next DOC register or RAM location, depending on the setting of the sound GLU control register.
+
+:::{important}
+Warning
+Interrupts must be disabled whenever your application accesses the DOC RAM. Your application must disable interrupts before it accesses the RAM and then reenable them afterward.
+:::
+
+:::{important}
+Before making the first Write Next call in a sequence, you must make a Read Register or Read RAM call with the register or address desired minus 2. This leaves the sound GLU control register set to auto-increment mode and the sound GLU address register pointing to the correct DOC register or address.
+:::
+
+:::{parameters}
+The stack is not affected by this call. Instead, the following registers are used:
+
+**Relevant registers before call**
+Accumulator (8-bit) = Data byte to write
+All others will have been set properly by the previous Read Register or Read RAM call
+
+**Relevant registers after call**
+None
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call cannot be made from C.
+:::
+::::

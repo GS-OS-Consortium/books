@@ -1,0 +1,42 @@
+$OBOE              Close Window
+                   Removes a specified window from the screen, disposes of all controls associated with
+                   that window, and deletes the window from the window list. The routine releases the
+                   memory occupied by all data structures associated with the window, including the
+                   memory taken up by the window record if it was allocated by NewWindow. Call this
+                   routine when you're done with a window.
+                   Any update events for the window are discarded. If the deleted window was the
+                   frontmost window, the window behind it (if any) is highlighted and an appropriate
+                   activate event is generated.
+
+
+                   Warning
+                   If you allocated memory yourself and stored a handle to it In the wRefCon field,
+                   CloseWlndow won't know about It- you must release the memory before ca lling
+                   CloseWlndow.
+
+
+Parameters
+
+Stack before call
+    prevtous contents
+-- theWindowPtr                Long-POINTER to window's GrafPort
+
+                           ~SP
+
+
+Stack after call
+
+    prevtous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void CloseWindow (theWindowPtr)
+
+                   GrafPortPtr       theWindowPtr ;
+
+
+
+
+25-38     Window Manager routines
+

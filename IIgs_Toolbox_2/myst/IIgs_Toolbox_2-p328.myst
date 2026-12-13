@@ -1,0 +1,40 @@
+---
+title: SANEStartUp
+pdf_page: 328
+folio: "18-12"
+---
+
+::::{routine} $020A SANEStartUp
+Starts up the SANE Tool Set for use by an application. This routine clears the SANE environment word, installing the default settings of round-to-nearest, round-to-extended-precision, all exceptions clear, and all halts disabled (these terms are defined in the *Apple Numerics Manual*).
+
+:::{important}
+If you are using assembly language, your application must make this call before making any other SANE calls. If you are using APW C, the call is made automatically.
+:::
+
+SANEStartUp also sets the halt vector to 0. As with 6502 SANE, halts remain inoperative until the application both enables halts and also gives the halt vector a nonzero address.
+
+The `dPageAddr` parameter is the address of one page (256 bytes) in bank $0 that your application makes available to the SANE Tool Set for its use.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dPageAddr, "Bank $0 starting address of one page of direct-page space"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+The call is made automatically in APW C.
+:::
+::::

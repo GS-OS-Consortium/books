@@ -1,0 +1,29 @@
+$A804              CharWidth
+                   Returns the character width, in pixels (pen displacement), of a specified character.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+         theChar               Word-Character to be measured
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+        charWidth              Word-INTEGER; width of character in pixels
+                            f-SP
+
+Errors             None
+
+C                   extern pasca l Integer CharWidth (theChar)
+
+                    Word     theChar ;
+
+
+
+
+16-70     QuickDraw II routines
+

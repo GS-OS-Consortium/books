@@ -1,0 +1,36 @@
+$1A04              Close Port
+                   Deallocates the clipping and visible regions in a port. If the application disposes of
+                   the memory containing the port without first calling ClosePort, the memory
+                   associated with the handles is lost and cannot be reclaimed.
+
+
+                   Warning
+                   Never close the current port.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+         portPtr               Long-POINTER to port
+
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - --          --~SP
+                           I
+Errors             Memory Manager errors            Returned unchanged
+
+C                  extern pascal void ClosePort (po r t Ptr )
+
+                   GrafPortPtr       portPtr ;
+
+
+
+
+                                                                       QuickDraw II ro utines       16-73
+

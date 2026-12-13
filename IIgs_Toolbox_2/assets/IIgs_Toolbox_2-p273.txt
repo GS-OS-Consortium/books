@@ -1,0 +1,31 @@
+$3804              SetSolidBackPat
+                   Sets the background pattern to a solid pattern using a specified color. Only an
+                   appropriate number of bits in colorNum are used. If the port SCB indicates 320
+                   mode, four bits are used; if it indicates 640 mode, two bits are used.
+
+Parameters
+
+Stack before call
+    previous contents
+        colorNum               Word-INTEGER; new color value
+                           ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - --
+                          I~SP
+
+
+Errors             None
+
+C                  extern pascal void SetSolidBackPat (colorNum )
+
+                   Word       colorNum ;
+
+
+
+
+                                                                      QulckDraw II routines     16-25 1
+

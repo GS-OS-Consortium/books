@@ -1,0 +1,57 @@
+mouse button: A button on a mouse device with             offset: The number of character positions or
+which the user selects objects on the screen.             memory locations away from a point of reference.
+mouse clamps: Values that establish the                   OK: One of two predefined item ID numbers for
+minimum and maximum X and Y coordinates for               dialog box buttons (OK = 1). Compare Cancel
+the mouse.
+                                                          OMF: See object module format.
+mouse-down: An action or an event, signifying
+                                                          operating environment: The overall hardware
+that the user has pressed the mouse button.
+                                                          and software setting within which a program runs.
+mouse-up: An action or an event, signifying that          Also called execution environment.
+the user has released the mouse button.
+                                                          operating system: A general-purpose program
+movable: Able to be moved to different memory             that organizes the actions of the various parts of
+locations during program execution (a memory              the computer and its peripheral devices. See also
+block attribute). The opposite of fixed.                  disk operating system.
+native mode: The 16-bit operating configuration           origin: (1) The first memory address of a
+of the 65C816 microprocessor.                             program or of a portion of one. The first
+                                                          instruction to be executed. (2) The location (O,o)
+NDA: See new desk accessory.
+                                                          on the QuickDraw II coordinate plane, in either
+new desk accessory (NDA): A desk accessory                global coordinates or local coordinates. (3) The
+designed .to execute in a desktop, event-driven           top left corner of any rectangle (such as a
+environment. Compare classic desk accessory.              boundary rectangle or a port rectangle) in
+                                                          QuickDraw IL (4) See character origin.
+NIL: A value of 0. A pointer is NIL if its value is all
+zeros. A memory handle is NIL if the address it           oscillator: A device that generates a vibration. In
+points to is filled with zeros. Handles to purged         the Apple IIGS digital oscillator chip, an oscillator
+memory blocks are NIL.                                    is an address generator that points to the next data
+                                                          byte in memory that represents part of a particular
+nonspecial, normal memory: Memory that
+                                                          sound wave.
+has no special restrictions on it. On the
+Apple IIGS, such memory includes banks $2-$DF             oval: A circle or an ellipse, one of the
+and parts of banks $EO and $El.                           fundamental classes of objects drawn by
+                                                          QuickDraw II.
+Note Sequencer: The Apple IIGS tool set that
+makes it possible to play music asynchronously in         pack: To compress data into a smaller space to
+programs.                                                 conserve storage space.
+Note Synthesizer: An Apple IIGS tool set that             page: (1) A portion of memory 256 bytes long
+facilitates creation and manipulation of musical          and beginning at an address that is an even
+notes.                                                    multiple of 256. Memory blocks whose starting
+                                                          addresses are an even multiple of 256 are said to be
+null event: An event reported when there are no
+                                                          page aligned. (2) An area of main memory
+other events to report.
+                                                          containing text or graphic information being
+object module format (OMF): The file format               displayed on the screen.
+used in Apple IIGS object files, library files, and
+                                                          page-aligned: Said of a memory block that starts
+load files. Compare text file format.
+                                                          at a memory address that is an even multiple of 256
+                                                          (a memory block attribute). See also page (1).
+
+
+G-18       Glossary
+

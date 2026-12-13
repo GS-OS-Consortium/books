@@ -1,0 +1,29 @@
+$C604              SetClipHandle
+                   Sets the clipRgn handle field in the GrafPort to a specified value.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rgnHandle             Long-HANDLE to clipping region
+
+                            f- SP
+
+
+Stack after call
+
+I   previous contents      If-   SP
+
+
+Errors             None
+
+C                  extern pascal void SetClipHandle (rgnHandle )
+
+                   RgnHandle          rgnHandle ;
+
+
+
+
+                                                                         QulckDraw II routines   16-219
+

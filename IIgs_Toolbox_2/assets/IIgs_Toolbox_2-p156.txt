@@ -1,0 +1,30 @@
+$3F04                GetPicSave
+                     Returns the value of the picSave field of the GrafPort.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+
+-- picSaveValue                  Long-Current picSave value
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal Longint GetPicSave ()
+
+
+
+
+16-134      QuickDraw II routines
+

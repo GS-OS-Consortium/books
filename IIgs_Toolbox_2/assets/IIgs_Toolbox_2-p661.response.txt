@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 661
+folio: "B-3"
+---
+
+:::{table} Tool set error codes
+| Code | Name | Description
+| QuickDraw II codes | |
+| $0401 | alreadyInitialized | QuickDraw II already initialized
+| $0402 | cannotReset | Never used
+| $0403 | notInitialized | QuickDraw II not initialized
+| $0410 | screenReserved | Screen reserved
+| $0411 | badRect | Invalid rectangle specified
+| $0420 | notEqualChunkiness | Chunkiness not equal
+| $0430 | rgnAlreadyOpen | Region already open
+| $0431 | rgnNotOpen | Region not open
+| $0432 | rgnScanOverflow | Region scan overflow
+| $0433 | rgnFull | Region full
+| $0440 | polyAlreadyOpen | Polygon already open
+| $0441 | polyNotOpen | Polygon not open
+| $0442 | polyTooBig | Polygon too big
+| $0450 | badTableNum | Invalid color table number
+| $0451 | badColorNum | Invalid color number
+| $0452 | badScanLine | Invalid scan line number
+| $04FF | Not implemented | 
+| Desk Manager codes | |
+| $0510 | daNotFound | Specified DA not available
+| $0511 | notSysWindow | Window pointer is not a pointer to a window owned by an NDA
+| Event Manager codes | |
+| $0601 | emDupStrtUpErr | EMStartUp already called
+| $0602 | emResetErr | Can't reset Event Manager
+| $0603 | emNotActErr | Event Manager not active
+| $0604 | emBadEvtCodeErr | Event code is greater than 15
+| $0605 | emBadBttnNoErr | Button number specified is not 0 or 1
+| $0606 | emQSiz2LrgErr | Size of event queue is greater than 3639
+| $0607 | emNoMemQueueErr | Insufficient memory available for queue
+| $0681 | emBadEvtQErr | Event queue damaged—fatal system error
+| $0682 | emBadQHndlErr | Queue handle damaged—fatal system error
+| Sound Tool Set codes | |
+| $0810 | noDOCFndErr | No DOC or RAM found
+| $0811 | docAddrRngErr | DOC address range error
+| $0812 | noSAppinitErr | No SoundStartUp call made
+| $0813 | invalGenNumErr | Invalid generator number
+| $0814 | synthModeErr | Synthesizer mode error
+| $0815 | genBusyErr | Generator already in use
+| $0817 | mstrIRQNotAssgnErr | Master IRQ not assigned
+| $0818 | sndAlreadyStrtErr | Sound Tool Set already started
+| $08FF | unclaimedSndIntErr | Unclaimed sound interrupt error (reported through System Failure Manager)
+:::

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 29
+folio: "16-7"
+---
+
+:::{table} QuickDraw II routines and their functions (continued)
+| Routine | Description
+| --- | ---
+| **Calculations with rectangles** |
+| {call}`SetRect` | Sets a specified rectangle to specified values
+| {call}`OffsetRect` | Offsets a specified rectangle by specified displacements
+| {call}`InsetRect` | Insets a specified rectangle by specified displacements
+| {call}`SectRect` | Calculates the intersection of two rectangles and places the intersection in a destination rectangle
+| {call}`UnionRect` | Calculates the smallest rectangle that contains both source rectangles and places the result in a destination rectangle
+| {call}`PtInRect` | Detects whether the pixel below and to the right of a specified point is in a specified rectangle
+| {call}`Pt2Rect` | Copies a specified point to the upper left corner of a specified rectangle and another point to the lower right corner of the rectangle
+| {call}`EqualRect` | Indicates whether two rectangles are equal
+| {call}`NotEmptyRect` | Indicates whether a specified rectangle is not empty
+| **Calculations with points** |
+| {call}`AddPt` | Adds two specified points together and leaves the result in the destination point
+| {call}`SubPt` | Subtracts the source point from the destination point and leaves the result in the destination point
+| {call}`SetPt` | Sets a point to specified horizontal and vertical values
+| {call}`EqualPt` | Indicates whether two points are equal
+| {call}`LocalToGlobal` | Converts a point from local coordinates to global coordinates
+| {call}`GlobalToLocal` | Converts a point from global coordinates to local coordinates
+| **Calculations with regions** |
+| {call}`NewRgn` | Allocates space for a new region and initializes it to an empty region—this is the only way to create a new region
+| {call}`DisposeRgn` | Deallocates the memory for a specified region
+| {call}`CopyRgn` | Copies the region definition from one region to another
+| {call}`SetEmptyRgn` | Destroys previous region information by setting a specified region to an empty region
+| {call}`SetRectRgn` | Destroys previous region information by setting a specified region to a specified rectangle
+| {call}`RectRgn` | Destroys previous region information by setting a specified region to a specified rectangle
+| {call}`OpenRgn` | Allocates temporary space and starts saving lines and framed shapes for later processing as a region definition
+| {call}`CloseRgn` | Completes the region definition process started by an OpenRgn call
+| {call}`OffsetRgn` | Moves a region on the coordinate plane a specified distance
+| {call}`InsetRgn` | Shrinks or expands a specified region
+| {call}`SectRgn` | Calculates the intersection of two regions and places the intersection in a destination region
+:::

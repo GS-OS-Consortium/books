@@ -1,0 +1,41 @@
+QuickDraw defines the pixel corresponding to each point on the plane as the pixel
+immediately below and to the right of the point, as shown in Figure 16-2.
+
+
+
+ (0,0)     1    2     3    4
+
+                            ~I       Grid lines
+     1
+
+    2
+
+    3                                Point (3,3)
+                                     Pixel
+    4
+
+
+
+Figure 16-2
+Grid lines, a point, a nd a p ixel on the coordina te plane
+
+
+Pixel images and the coordinate plane
+A pixel image is an area of memory that contains a graphic image. The image is
+organized as a rectangular grid of pixels occupying contiguous memory locations.
+Each pixel has a value that determines what co:lor in the graphic image is associated
+with that pixel.
+•!• Macintosh programmers: QuickDraw II's pixel images are similar to Macintosh
+   QuickDraw's bit images. The major difference is that a pixel is described by
+   more than a single bit.
+QuickDraw II draws to the coordinate plane. However, the coordinate plane is really
+just an abstract concept. Inside the Apple IIGS, drawing actu:1.lly occurs by modifying
+pixel images-that is, by modifying the contents of certain memory locations. In
+particular, drawing something visible on the screen involves modifying the pixel
+image corresponding to screen memory.
+
+
+
+
+16-12     Chapter 16: QuickDraw II
+

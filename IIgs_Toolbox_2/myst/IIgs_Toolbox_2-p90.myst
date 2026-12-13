@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 90
+folio: "16-68"
+---
+
+::::{routine} $8004 AddPt
+Adds two specified points together and leaves the result in the destination point. For example, two source points of (10,20) and (1,2) result in a destination point of (11,22).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, srcPtPtr, "POINTER to POINT"]
+- [long, destPtPtr, "POINTER to POINT used as source and destination"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void AddPt (srcPtPtr, destPtPtr)
+
+Point *srcPtPtr;
+
+Point *destPtPtr;
+```
+:::
+::::

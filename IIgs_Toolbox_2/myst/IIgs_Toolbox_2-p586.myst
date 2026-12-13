@@ -1,0 +1,49 @@
+---
+title: MoveWindow
+pdf_page: 586
+folio: "25-82"
+---
+
+::::{routine} $190E MoveWindow
+Moves a specified window to another part of the screen without affecting the window's size. The upper left corner of the window's port rectangle is moved to the screen point *newY*, *newX*. The local coordinates of the window's top left corner remain the same.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newX, "New X coordinate of content region's upper left corner (global)"]
+- [word, newY, "New Y coordinate of content region's upper left corner (global)"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MoveWindow(newX,newY,theWindowPtr)
+
+Integer         newX;
+
+Integer         newY;
+
+GrafPortPtr         theWindowPtr;
+
+You can also use the following alternate form of the call:
+extern pascal void MoveWindow(newPoint,theWindowPtr)
+
+Point         newPoint;
+
+GrafPortPtr         theWindowPtr;
+:::
+::::

@@ -1,0 +1,36 @@
+---
+title: GetUpdateRgn
+pdf_page: 571
+folio: "25-67"
+---
+
+::::{routine} $300E GetUpdateRgn
+Returns a handle to a specified window's update region. See the section "BeginUpdate" in this chapter for an explanation of how the update region is used.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wUpdateHandle, "HANDLE to window's update region"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal RgnHandle GetUpdateRgn (theWindowPtr)
+
+GrafPortPtr        theWindowPtr;
+:::
+::::

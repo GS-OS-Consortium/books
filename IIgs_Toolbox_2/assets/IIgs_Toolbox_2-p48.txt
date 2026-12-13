@@ -1,0 +1,44 @@
+Drawing text
+QuickDraw II doesn't draw only graphic images-it also does all text drawing for
+desktop applications. As an application writer, you can easily control the
+placement, size, style, font, and color of display text with QuickDraw II calls.
+Your program can provide QuickDraw II with text in the following formats:
+• Character: A single ASCII character at a time
+• Pascal string: A length byte followed by a sequence of ASCII characters
+• C string: A sequence of ASCII characters terminated by a O byte ($00)
+• Text block: A number of ASCII characters in a buffer, with the number specified
+  separately
+QuickDraw II draws the text in the same format in which it receives it. It draws each
+character at the current pen location, with the current font, using the current text
+mode, with the current character style, and using the current foreground and
+background colors. After text is drawn, the pen position is updated.
+
+Simple text manipulation
+This section introduces the text concepts you will need to know about for most
+applications. For most applications, you won't need to know anything more about
+fonts than is presented in this section. If you're writing an application that lets the
+user choose from a selection of fonts, or if you're developing an application that
+requires a specific font, you'll also need to know about the Font Manager. See
+Chapter 8, "Font Manager," in Volume 1.
+A font is a collection of graphical and numerical information representing a set of
+characters. The graphical part of the font is called the font strike and consists of all
+the images of the characters, placed one after another. (The font strike in a IIGS font
+is stored in a one-bit-per-pixel format.) By convention, no blank space is left
+between the character images in the font strike; when text is drawn, both the space left
+between characters and the positioning of characters are determined by several
+tables of numerical information that are also part of the font. For the precise format
+of a IIGS font, see the section "Font Definition" in this chapter.
+QuickDraw II always displays and measures text using the current font (whose handle
+is found in the fontHandle field of the current GrafPort).
+
+A font has a base line (a horizontal line that runs throught the font strike), an ascent
+(the number of rows of pixels of the font above the base line), and a descent (the
+number of rows below). Each character in a font has a character image (the piece
+of the font strike that represents the character, using a bit set to 1 to represent the
+character's foreground pixels), a character origin (a point on the base line used to
+position the character with respect to the current pen position), and a character
+width (the number of pixels QuickDraw II will advance the pen position after it draws
+the character).
+
+16-26      Chapter 16: QuickDraw II
+

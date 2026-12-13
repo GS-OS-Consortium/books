@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 396
+folio: "21-36"
+---
+
+## Sound Tool Set summary
+
+This section briefly summarizes the constants, data structures, and tool set errors contained in the Sound Tool Set.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} Sound Tool Set constants
+| Name | Value | Description
+|---|---|---|
+| **Jump table offsets** | |
+| readRegister | $00 | Read Register routine
+| writeRegister | $04 | Write Register routine
+| readRam | $08 | Read RAM routine
+| writeRam | $0C | Write RAM routine
+| readNext | $10 | Read Next routine
+| writeNext | $14 | Write Next routine
+| oscTable | $18 | Pointer to oscillator table
+| genTable | $1C | Pointer to generator table
+| gcbAddrTable | $20 | Pointer to GCB address table
+| disableInc | $24 | Disable Increment routine
+| **Channel-generator-type word** | |
+| ffSynthMode | $0001 | Free-Form Synthesizer mode
+| noteSynthMode | $0002 | Note Synthesizer mode
+| **Stop-sound mask** | |
+| gen0off | $0001 | Generator 0 off
+| gen1off | $0002 | Generator 1 off
+| gen2off | $0004 | Generator 2 off
+| gen3off | $0008 | Generator 3 off
+| gen4off | $0010 | Generator 4 off
+| gen5off | $0020 | Generator 5 off
+| gen6off | $0040 | Generator 6 off
+| gen7off | $0080 | Generator 7 off
+| gen8off | $0100 | Generator 8 off
+| gen9off | $0200 | Generator 9 off
+| gen10off | $0400 | Generator 10 off
+| gen11off | $0800 | Generator 11 off
+| gen12off | $1000 | Generator 12 off
+| gen13off | $2000 | Generator 13 off
+| gen14off | $4000 | Generator 14 off
+:::

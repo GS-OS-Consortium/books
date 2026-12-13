@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 423
+folio: "22-25"
+---
+
+::::{routine} $0B17 SFPGetFile
+Displays a custom Open File dialog box and returns information about the file selected by the user.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whereX, "INTEGER; X coordinate of upper left corner of dialog box"]
+- [word, whereY, "INTEGER; Y coordinate of upper left corner of dialog box"]
+- [long, promptPtr, "POINTER to string to display at top of dialog box"]
+- [long, filterProcPtr, "POINTER to filter procedure; NIL for none"]
+- [long, typeListPtr, "POINTER to a typelist record; NIL to display all files"]
+- [long, dlgTempPtr, "POINTER to a dialog template in memory"]
+- [long, dialogHookPtr, "POINTER to a routine called every time ModalDialog returns a hit"]
+- [long, replyPtr, "POINTER to a reply record"]
+- sp
+:::
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SFPGetFile(whereX,whereY,promptPtr,filterProcPtr,
+typeListPtr,dlgTempPtr,dialogHookPtr,replyPtr)
+
+Integer            whereX;
+
+Integer            whereY;
+
+Pointer            promptPtr;
+
+WordProcPtr        filterProcPtr;
+
+Pointer            typeListPtr;
+
+DlgTempPtr         dlgTempPtr;
+```
+:::
+::::

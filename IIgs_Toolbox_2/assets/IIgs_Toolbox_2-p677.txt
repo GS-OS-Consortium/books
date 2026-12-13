@@ -1,0 +1,49 @@
+Table D-1 (continued)
+Routines by tool set/routine number
+Number   Routine                  Number    Routine               Number    Routine
+
+Window Manager                   $160F     GetMHandle             Control Manager
+(Chapter 25)                     $170F     SetBarColors           (Chapter 4)
+$480E    GetContentDra w         $180F     GetBarColors           $0110     Ct!Bootlnit
+$490E    SetContentDraw          $190F     SetMTitleStart         $0210     Ct!StartUp
+$4AOE    GetinfoDraw             $1AOF     GetMTitleStart         $0310     Ct!ShutDown
+$4BOE    SetSysWindow            $1BOF     Ge tMenuMgrPort        $0410     Ct!Version
+$4COE    GetSysWFlag             $1COF     CalcMenuSize           $0510     Ct!Reset
+$4DOE    StartDrawing            $1DOF     SetMTitleWidth         $0610     Ct!Status
+$4EOE    SetWindowlcons          $1EOF     GetMTitle Width        $0910     NewControl
+$4FOE    GetRectinfo             $1FOF     SetMenuFlag            $0A10     DisposeControl
+$500E    StartlnfoD ra wing      $200F     GetMenuFlag            $0B10     Kill Controls
+$510E    EndinfoDrawing          $210F     SetMenuTitle           $0C10     SetCtlTitle
+$520E    GetFirstWindow          $220F     GetMenuTitle           $0D10     GetCtlTitle
+$530E    WindDragRect            $230F     MenuGlobal             $0E10     HideControl
+$560E    WindowGlobal            $240F     SetMitem               $0F10     ShowControl
+$570E    SetContent0rigin2       $250F     GetMitem               $1010     DrawControls
+                                 $260F     SetMitemFlag           $1110     HiliteControl
+Menu Manager
+(Chapter 13)                     $270F     GetMitemFlag           $1210     Ct!NewRes
+$010F    MenuBootinit            $280F     SetMitemB!ink          $1310     Find Control
+$020F    MenuStartU p            $290F     MenuNewRes             $1410     TestControl
+$030F    MenuShutDown            $2AOF     DrawMenuBar            $1510     TrackControl
+$040F    Menu Version            $2BOF     Menu Select            $1610     MoveControl
+$050F    MenuReset               $2COF     HiliteMenu             $1710     DragControl
+$060F    MenuStatus              $2DOF     NewMenu                $1810     SetCtlicons
+$090F    MenuKey                 $2EOF     DisposeMenu            $1910     SetCt!Value
+$0AOF    GetMenuBar              $2FOF     InitPalette            $1A10     GetCtlValue
+$0BOF    MenuRefresh             $300F     EnableMitem            $1B10     SetCt!Params
+$0COF    FlashMenuBar            $310F     DisableMitem           $1C10     GetCt!Params
+$0DOF    InsertMenu              $320F     CheckMitem             $1D10     DragRect
+$0EOF    DeleteMenu              $330F     SetMitemMark           $1E10     GrowSize
+$0FOF    InsertMitem             $340F     GetMitemMark           $1F10     GetCtlDPage
+$100F    DeleteMitem             $350F     SetMitemStyle          $2010     SetCtlAction
+$110F    GetSysBar               $360F     GetMitemStyle          $2110     GetCtlAction
+$120F    SetSysBar               $370F     SetMenuID              $2210     SetCt!RefCon
+$130F    FixMenuBar              $380F     Se tMitemID            $2310     GetCt!RefCon
+$140F    CountMitems             $390F     SetMenuBar             $2410     EraseControl
+$150F    NewMenuBar              $3AOF     SetMitemName           $2510     DrawOneCtl
+                                                                                        (continued)
+
+
+
+
+                   Appendix D: List of Routines by Tool Set Number and Routine Number         D-7
+

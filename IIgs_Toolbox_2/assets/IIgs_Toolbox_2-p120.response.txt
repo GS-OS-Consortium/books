@@ -1,0 +1,36 @@
+---
+pdf_page: 120
+folio: "16-98"
+---
+
+::::{routine} $7D04 FillRgn
+Fills the interior of a specified region with a specified pen pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region"]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void FillRgn(rgnHandle,patternPtr)
+
+RgnHandle rgnHandle;
+
+Pattern patternPtr;
+:::
+::::

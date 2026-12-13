@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 183
+folio: "16-161"
+---
+
+::::{routine} $1904 InitPort
+Initializes specified memory locations as a standard port.
+
+{call}`InitPort`, unlike the {call}`OpenPort` routine, assumes that the region handles are valid and does not allocate new handles. Otherwise, {call}`InitPort` performs the same functions as {call}`OpenPort`.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, portPtr, "POINTER to port"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void InitPort(portPtr)
+
+GrafPortPtr       portPtr;
+:::
+::::

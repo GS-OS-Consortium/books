@@ -1,0 +1,53 @@
+$0912                CopyPixels
+                     Copies a pixel image from one place to another, stretching or compressing it as
+                     necessary to make the source pixels fit the destination rectangle.
+                     If the destination loclnfo record is the same as the loclnfo record of the current
+                     Grafport, the pixels are also clipped to the Grafport's visible and clipping regions.
+Parameters
+
+Stack before call
+     previous contents
+--       srcLocPtr           --·       Long-POINTER to loclnfo record of source rectangle
+
+
+--       destLocPtr          -- ·      Long-POINTER to loclnfo record of destination rectangle
+
+
+--        srcRect            --·       Long-POINTER to RECT defining source rectangle
+
+
+--        destRect           --·       Long-POINTER to RECT defining destination rectangle
+
+         xferMode                      Word-Pen mode
+
+--       maskRgn             --·       Long-HANDLE to mask region
+
+                                    f-- SP
+
+Stack after call
+
+ previous contents
+- - - - - - --
+                                If--   SP
+
+
+Errors               None
+
+C                     e xtern pascal void CopyPi xel s(sr cLoc Ptr , destLocPtr , srcRect , destRect ,
+                      x ferMode , maskRgn )
+
+                      LoclnfoPtr              srcLocPtr ;
+
+                      LoclnfoPtr              destLocPtr ;
+
+                      Rect *s r cRect ;
+
+                      Rect *destRect ;
+
+                      Word           x ferMode ;
+
+                      RgnHandle              maskRgn ;
+
+
+17-10       QuickDraw II Auxiliary routines
+

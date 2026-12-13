@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 500
+folio: "24-22"
+---
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whichButton, "Button number chosen; Return = 1, Esc = 2"]
+- sp
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word TLMountVolume(whereX, whereY, line1Ptr, line2Ptr,
+but1Ptr, but2Ptr)
+
+Integer       whereX;
+
+Integer       whereY;
+
+Pointer       line1Ptr;
+
+Pointer       line2Ptr;
+
+Pointer       but1Ptr;
+
+Pointer       but2Ptr;
+
+You can also use the following alternate form of the call:
+
+extern pascal Word TLMountVolume(where, line1Ptr, line2Ptr, but1Ptr, but2Ptr)
+
+Point         where;
+
+Pointer       line1Ptr;
+
+Pointer       line2Ptr;
+
+Pointer       but1Ptr;
+
+Pointer       but2Ptr;
+:::

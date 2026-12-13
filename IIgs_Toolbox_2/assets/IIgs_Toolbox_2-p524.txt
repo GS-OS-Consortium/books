@@ -1,0 +1,47 @@
+ =
+
+                                       I1s 114113112I11I101 9 1a 11 I 6 Is 14 13 12 11 1o 1
+                                         I      I
+                                                    I I    I
+                                                                I I        I
+                                                                                  I I   I
+                                                                                            I
+                                         Color of          O           Interior         O
+                                         a lert frame 's               color
+                                         inside outlin e
+
+
+
+
+                                        Alert window
+Fi~ure 25-14
+Window Information bar and a lert window's inside outline color (infoColor)
+
+Use the SetFrameColor routine to set the color table a window should use and the
+GetFrameColor routine to get a pointer to the window's current color table.
+
+
+
+
+How a window is drawn
+When a window is drawn or redrawn, the window frame is drawn first, followed by the
+window contents.
+To draw the window frame, the Window Manager manipulates regions of the Window
+Manager port as necessary to ensure that only what should be drawn is drawn. It then
+calls the window definition procedure with a request that the window frame be drawn.
+The window definition procedure is either within the Window Manager or in the
+application for custom windows (see the section "Defining Your Own Windows" in
+this chapter).
+To draw the window contents, the Window Manager generates an update event.
+Whenever your application receives an update event, the application should
+respond as follows:
+1. Call the BeginUpdate routine. This routine temporarily replaces the visible
+   region of the window's GrafPort with the intersection of the visible region and the
+   update region. It then clears the update region for that window.
+2. Draw the window contents.
+3 . Call the EndUpdate routine to restore the actual visible region.
+Update events are issued for the frontmost window first and the hindmost last.
+
+
+25-20      Chapter 25: Window Manager
+

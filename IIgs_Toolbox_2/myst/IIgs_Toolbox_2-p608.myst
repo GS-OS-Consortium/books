@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 608
+folio: "25-104"
+---
+
+::::{routine} $340E SetOriginMask
+Specifies the mask used to put the horizontal origin on a grid.
+
+{call}`SetOriginMask` is useful when you are using a scrollable window in 640 mode with dithered colors. In that mode, pixels must keep the same horizontal position to remain the same color. Scrolling windows can change the color by putting the pixels in the wrong horizontal position. {call}`SetOriginMask` prevents this problem by providing an *originMask* that will be ANDed by Task.Master with any new horizontal origin to force the origin to certain boundaries. The default is $FFFF, single pixel.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, originMask, "Mask used to place horizontal origin on a grid"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetOriginMask (originMask, theWindowPtr);
+
+Word        originMask;
+
+GrafPortPtr        theWindowPtr;
+:::
+::::

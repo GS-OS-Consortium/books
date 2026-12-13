@@ -1,0 +1,33 @@
+---
+title: GetWMgrPort
+pdf_page: 575
+folio: "25-71"
+---
+
+::::{routine} $200E GetWMgrPort
+Returns a pointer to the Window Manager's port.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wPortPtr, "POINTER to Window Manager's GrafPort"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal GrafPortPtr GetWMgrPort ()
+:::
+::::

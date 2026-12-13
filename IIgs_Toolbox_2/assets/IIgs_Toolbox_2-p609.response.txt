@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 609
+folio: "25-105"
+---
+
+::::{routine} $470E SetPage
+Sets the number of pixels by which TaskMaster will scroll the content region when the user selects the page regions on window frame scroll bars.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, hPage, "Number of pixels to page horizontally"]
+- [word, vPage, "Number of pixels to page vertically"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPop (hPage, vPage, theWindowPtr);
+
+    Word            hPage;
+
+    Word            vPage;
+
+    GrafPortPtr     theWindowPtr;
+:::
+::::

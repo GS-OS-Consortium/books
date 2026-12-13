@@ -1,0 +1,24 @@
+---
+title: QuickDraw II
+pdf_page: 23
+folio: "16-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 16
+:::
+
+# QuickDraw II
+
+Any time your desktop application needs to draw something, it uses **QuickDraw II** (and its extension, QuickDraw II Auxiliary). QuickDraw II is an adaptation and extension of the Macintosh toolbox component QuickDraw—it performs similar operations but has been enhanced to support {iigs}`Apple IIGS` color.
+
+QuickDraw II allows your application to
+* Perform graphic operations easily and quickly
+* Draw lines and shapes of various sizes and patterns
+* Draw items in a variety of colors or gray scales
+* Draw text in different fonts and with styling variations, such as italics and boldface
+
+### A preview of the QuickDraw II routines
+
+To introduce you to the capabilities of QuickDraw II, all QuickDraw II routines are grouped by function and briefly described in Table 16-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the QuickDraw II routines (discussed in alphabetical order).

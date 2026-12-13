@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 587
+folio: "25-83"
+---
+
+::::{routine} $090E NewWindow
+Creates a specified window as specified by its parameters, adds it to the window list, and returns a pointer to the new window's GrafPort. NewWindow allocates space for the structure and content regions of the window and asks the window definition function to calculate those regions.
+
+:::{important}
+NewWindow does not set the current port, but many routines require that a current port exist. Use the QuickDraw II routine SetPort to set the current port.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, paramListPtr, "POINTER to parameter list (see Table 25-9)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindow, "POINTER to window's GrafPort; NIL if error"]
+- sp
+:::
+:::
+
+:::{errors}
+$0E01 | paramLenErr | First word of parameter list is the wrong size
+$0E02 | allocateErr | Unable to allocate memory for window record
+:::
+
+:::{c}
+extern pascal GrafPortPtr NewWindow(paramListPtr)
+
+ParamListPtr        paramListPtr;
+:::
+::::
+
+(continued)

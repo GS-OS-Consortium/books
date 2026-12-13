@@ -1,0 +1,29 @@
+$9F04                GetSpaceExtra
+                     Returns the value of the spExtra field from the GrafPort.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              f- SP
+
+
+Stack after call
+    previous contents
+
+         spaceExtra              Long-FIXED; value of spF.xtra field
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Fixed GetSpaceE xtr a()
+
+
+
+
+16-144       QuickDraw II routines
+

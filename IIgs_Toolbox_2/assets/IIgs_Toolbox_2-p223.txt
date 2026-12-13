@@ -1,0 +1,38 @@
+$7504               PtlnRgn
+                    Checks to see whether the pixel below and to the right of a specified point is within a
+                    specified region. The routine returns TRUE if the pixel is within the region and FALSE
+                    if it is not.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace               Word-Space for result
+
+--       pointPtr        --·    Long-POINTER to POINT
+
+
+--       rgnHandle       --·    Long-HANDLE to region
+
+                               f-SP
+
+
+Stack after call
+
+     previous contents
+         pixelFlag              Word-BOOLEAN; TRUE if pixel is within region, FALSE if not
+                               f-SP
+
+Errors              Memory Manager e rrors           Returned unchanged
+
+C                   extern pascal Boolean PtlnRgn(pointPtr , rgnHandle )
+
+                    Point *pointPtr ;
+
+                    RgnHandle         rgnHandle ;
+
+
+
+
+                                                                         QulckDraw II routines      16-201
+

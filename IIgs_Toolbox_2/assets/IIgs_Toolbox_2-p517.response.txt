@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 517
+folio: "25-13"
+---
+
+:::{record} TaskMaster's TaskRec (task record)
+:label: fig-25-6
+- ["$0", word, wmWhat, "From event record, unchanged from GetNextEvent"]
+- ["2", long, wmMessage, "From event record, unchanged from GetNextEvent"]
+- ["6", long, wmWhen, "From event record, unchanged from GetNextEvent"]
+- ["$0A", long, wmWhere, "From event record, unchanged from GetNextEvent"]
+- ["$0E", word, wmModifiers, "From event record, unchanged from GetNextEvent"]
+- ["10", long, wmTaskData, "Extended portion for TaskMaster"]
+- ["14", long, wmTaskMask, "Mask that tells TaskMaster which functions to ignore (see Figure 25-7)"]
+:::
+
+The *wmTaskMask* is used by your application to tell TaskMaster about functions you would like it to ignore. The *wmTaskMask* is defined as shown in Figure 25-7.

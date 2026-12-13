@@ -1,0 +1,48 @@
+Important
+At the time of publication, bits 31-16 must be set to 0. In fact, TaskMaster will
+return an error If they are not. Because these bits will mask off as yet unknown
+features, applications wi ll continue to run even when the new features are
+added.
+
+
+
+
+Window Manager icon font
+The standard document window definition uses a font to draw the close and zoom
+boxes, and their highlighted states, in a window's title. If you would like to use
+different icons, you can replace the default font. To replace the icon font, or just to
+get the handle to the current font, call SetWindowlcons. The format of the font is
+shown in Table 25-3.
+
+Table 25-3
+Window Manager Icon font
+
+Character     Icon
+
+0             Close box
+1             Highlighted close
+              and zoom boxes
+              (same character for both)
+2             Zoom box
+
+
+
+
+Window record
+The Window Manager keeps all the information it requires for its operations on a
+particular window in a window record. The record contains the information the
+Window Manager needs to manage windows. The complete window record is
+accessed directly only by the Window Manager. Your application can directly access
+only the part of the window record illustrated in Figure 25-8.
+Not allowing direct access to the entire window record has advantages and
+disadvantages. Access to window information is slower if calls have to be made to the
+Window Manager. However, the delay could only be measured in milliseconds and
+can't be seen on the screen. On the plus side, future Window Managers won't be tied
+to an older, possibly inadequate, record structure. The chances of improving the
+current Window Manager without affecting existing applications and of maintaining
+compatibility across future hardware are greatly improved by allowing the window
+record to change.
+
+
+                                                                               Window record   25- 15
+

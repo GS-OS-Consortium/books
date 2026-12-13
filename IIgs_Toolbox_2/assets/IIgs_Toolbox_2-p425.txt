@@ -1,0 +1,41 @@
+$0C17                SFPPutFile
+                     Displays a custom Save File dialog box and returns information about the name of the
+                     file to be saved.
+
+Parameters
+
+Stack before call
+     previous contents
+          whereX                     Word-INTEGER; X coordinate of upper left corner of dialog box
+          whereY                     Word-INTEGER; Y coordinate of upper left corner of dialog box
+
+--       promptPtr          --·      Long-POINTER to string to display at top of dialog box
+
+
+--     origNamePtr          --·      Long-POINTER to string holding name that appears as default
+
+          maxlen                     Word-INTEGER; maximum number of characters user may type
+
+--       dlgTempPtr         --·      Long-POINTER to a dialog template in memory
+
+
+-- dia logHookPtr           --·      Long-POINTER to a routine called every time ModalDialog returns a hit
+
+
+--        replyPtr          --       Long-POINTER to a reply record
+
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+i - -- - - - - - ~ SP
+                                 I
+Errors               None
+
+
+
+
+                                                      Standard File Operations Tool Set routines     22-27
+

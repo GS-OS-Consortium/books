@@ -1,0 +1,43 @@
+                                    Chapter 21
+
+
+                                    Sound Tool Set
+
+
+
+
+The Sound Tool Set gives you the ability to access the sound hardware without
+having to know specific hardware input/ output addresses.   ·
+Sound Tool Set calls (other than the standard housekeeping routines) can be broken
+down into two groups. The first group is made through the normal tool call
+mechanism, with parameters being passed to and from the called routines on the
+stack. The second group is composed of low-level routines that, unlike most tool
+calls, use an eight-bit accumulator, pass their parameters in registers, and are
+accessed through a jump table.
+There are two other tool sets dealing with sound-the Note Synthesizer and the Note
+Sequencer. These tool sets are not documented in the Apple JIGS Toolbox
+Reference. At the time of publication, documentation of these tool sets is planned
+for another, as yet unnamed, book.
+•:• Note : This chapter uses the terms Note Synthesizer and Free-Form
+    Synthesizer. In the world of Apple sound, these terms refer to specific tool sets
+    and not to electronic musical instruments.
+
+
+
+
+A preview of the Sound Tool Set routines
+To introduce you to the capabilities of the Sound Tool Set, all Sound Tool Set
+routines are grouped by function and briefly described in Table 21-1. These routines
+are described in detail later in this chapter, where they are separated into
+housekeeping routines (discussed in routine number order), the rest of the numbered
+routines (discussed in alphabetical order), and the low-level routines.
+
+
+Important
+The low-level routines do not have tool set routine names and thus do not fit
+the alphabetical order organization; instead, they are organized In Jump table
+offset order. Also note that the low-level routines do not have routine numbers.
+
+
+                                                                                        21-1
+

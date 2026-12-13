@@ -1,0 +1,46 @@
+$510E              EndlnfoDrawing
+                   Puts the Window Manager back into a global coordinate system. Call this routine after
+                   a StartinfoDrawing call and before any other calls to the Window Manager.
+
+
+                   Warning
+                   Calling any Window Manager routine between a StartlnfoDrawlng call and an
+                   EndlnfoDrawlng call may result In system failure.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  e x tern pascal voi d EndinfoDr aw i ng()
+
+
+
+
+$1FOE              End Update
+                   Restores the normal visible region of a specifed window's GrafPort that was changed
+                   by a BeginUpdate call.
+
+Parameters
+
+Stack before call
+    previous contents
+ -- theWindowPtr               Long-POINTER to window's GrafPort
+
+                             f-SP
+
+Stack after call
+
+  previous contents
+ --------f-SP
+                           I
+Errors             None
+
+C                  e xtern pascal void EndUpdate (th eWindo wPtr )
+
+                    GrafPortPtr       theWindowPtr ;
+
+
+
+                                                                   Window Manager routines            25-47
+

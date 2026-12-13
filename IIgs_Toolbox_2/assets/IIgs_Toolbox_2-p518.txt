@@ -1,0 +1,57 @@
+               Reserved at the time of publication; set to O !31!30!2912al2712612sl241 231 22121 1201 1911al 11l 16!
+                                                             l1s l1 4l13 l12 l111 1019 I aI 7 I 6 IsI 4I 3I 2 I 1IoI
+                                                       tmlnfo J
+         Don't activate inactive window on click in info bar= 1
+                                                                   J
+               Activate inactive window on click in info bar = 0
+                                                tmlnactive
+Return wi nact Menu when user selects inactive menu item= l
+                            Never return wi nact Me n u = 0
+                                                      tmCRedraw -
+                            Redraw controls upon activate event = l
+                       Don't redraw controls upon activate event = 0
+                                                            tmSpecia/ -
+                                           Handle special menu items = l
+                                     Don't handle special menu items= 0
+                                                                 tmScro// -
+    Enable scrolling and activate inactive window on click in scroll bar = l
+      Disable scrolling and don't activate window on click in scroll bar= 0
+                                                                  tmGrow -
+                                                       GrowWindow ca lled = l
+                                                    GrowWindow not ca lled = 0
+                                                                       tmZoom -
+                                                              TrackZoom called = l
+                                                          TrackZoom not called= O
+                                                                           tmClose -
+                                                              TrackGoAway called = l
+                                                          TrackGoAway not called = 0
+                                                                             tmContent -
+                                   Activate inactive window on click in content region = l
+                             Don't activate inactive window on click in content region = 0
+                                                                                  tmOragW -
+                                                                      DragWindow ca lled = 1
+                                                                 DragWindow not ca lled = 0
+                                                                                    tmSysC/ick -
+                                                                           SystemClick called = l
+                                                                       SystemClick not called = 0
+                                                                                    tmOpenOA -
+                                                                               OpenNDA called = 1
+                                                                            OpenNDA not ca lled = O
+                                                                                          tmMenuSe/ -
+                                                                                  MenuSelect called = 1
+                                                                               MenuSelect not"called = 0
+                                                                                                tmFindW -
+                                                                                     FindWindow called = 1
+                                                                                 FindWindow not called = 0
+                                                                                                 tmUpdote -
+                                                                                   Update events handled = l
+                                                                                Update events not handled = 0
+                                                                                                 tmMenuKey -
+                                                                                             MenuKey called = 1
+                                                                                          MenuKey not c alled = O
+
+Figure 25-7
+The wmtaskMask bit flag
+
+25- 14        Chapter 25: Window Manager
+

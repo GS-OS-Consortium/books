@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 417
+folio: "22-19"
+---
+
+::::{routine} $0617 SFStatus
+Indicates whether the Standard File Operations Tool Set is active.
+
+{call}`SFStatus` returns TRUE if {call}`SFStartUp` has been called and {call}`SFShutDown` has not been called. The routine returns FALSE if {call}`SFStartUp` has not been called at all or if {call}`SFShutDown` has been called since the last time {call}`SFStartUp` was called.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Standard File active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean SFStatus()
+:::
+::::

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 277
+folio: "16-255"
+---
+
+::::{routine} $4804 SetSysField
+Sets the *sysField* field in the GrafPort to a specified value.
+
+:::{important}
+This is an internal routine that should not be used by application programs.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, sysFieldValue, "New value for sysField field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSysField (sysFieldValue)
+
+Longint        sysFieldValue;
+:::
+<span></span>
+::::

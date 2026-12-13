@@ -1,0 +1,61 @@
+ProDOS 8: A disk operating system developed             purge level: A memory block attribute,
+for standard Apple II computers. It runs on 6502-       indicating that the Memory Manager may purge
+series microprocessors and on the Apple IIGS            the block if it needs additional memory space.
+when the 65C816 processor is in 6502 emulation          Purgeable blocks have different purge levels, or
+mode .                                                  priorities for purging; these levels are set by
+                                                        Memory Manager calls.
+ProDOS 16: A disk operating system developed
+for 65C816 native-mode operation on the                 queue: A list in which entries are added (pushed)
+Apple IIGS. It is functionally similar to ProDOS 8      at one end and removed (pulled) at the other end,
+but more powerful.                                      causing entries to be removed in first-in, first-out
+                                                        (FIFO) order. Compare stack.
+program bank register: The 65C816 register
+whose contents form the high-order byte of all          QuickDraw Il: The Apple IIGS tool set that
+3-byte code address operands. Also called               controls the graphics environment and draws
+PB register.                                            simple objects and text. Other tools call
+                                                        QuickDraw II to draw such things as windows.
+program counter: See PC register.
+                                                        QuickDraw II Auxiliary: The Apple IIGS tool set
+program status register: A register in the
+                                                        that provides extensions to the capabilities of
+65C816 microprocessor that contains flags
+                                                        QuickDraw II.
+reflecting the various aspects of machine state and
+operation results.                                      QuickDraw II Auxiliary icon record: A data
+                                                        structure that defines the appearance of an icon.
+proportionally spaced: Said of a font whose
+characters vary in width, so the amount of              quit: To terminate execution in an orderly
+horizontal space needed for each character is           manner. Apple IIGS applications quit by making a
+proportional to its width. Compare                      ProDOS 16 QUIT call or the equivalent.
+monos paced.
+                                                        radio button: A common type of control in
+pseudo-type: A type that provides some                  dialog boxes. Radio buttons are small circles
+additional information about a parameter of a           organized into families; clicking any button on
+toolbox routine.                                        turns off all the others in the family, like the
+                                                        buttons on a car radio. See also check box.
+pull-down menu: A set of choices for actions
+that appears near the top of the display screen in a    RAM: See random-access memory.
+desktop application, usually overlaying the
+                                                        random-access memory (RAM): Memory in
+present contents of the screen without disrupting
+                                                        which information can be referred to in an
+them. Dragging through the menu and releasing
+                                                        arbitrary or random order. Programs and other
+the mouse button while a command is highlighted
+                                                        data in RAM are lost when the computer is turned
+chooses that command.
+                                                        off. Technically, the read-only memory (ROM) is
+purge: To temporarily deallocate a memory               also random access, and what's called RAM
+block. The Memory Manager purges a block by             should correctly be termed read-write memory.
+setting its master pointer to NIL (0). All handles to   Compare read-only memory.
+the pointer are still valid, so the block can be
+                                                        range mode: In the List Manager, a selection
+reconstructed quickly. Compare dispose.
+                                                        mode that allows the user to select a range of
+                                                        members in a list.
+
+
+
+
+                                                                                      Glossary       G-21
+

@@ -1,0 +1,43 @@
+$7304              DiffRgn
+                   Calculates the difference of the areas enclosed by two regions and places the region
+                   definition of the enclosing area in a destination region. The destination region,
+                   which may be one of the source regions, must already exist; this routine does not
+                   allocate it.
+                   If the rgnlHandle is empty, the destination is set to an empty region.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --      rgnlHandle       --·       Long-HANDLE to one source region
+
+
+ --      rgn2Handle       --·       Long-HANDLE to another source region
+
+
+ -- diffRgnHandle         --·       Long-HANDLE to destination region
+
+                                f-SP
+
+
+Stack after call
+
+      previous contents
+ - - - - - - - - - f- SP
+                                I
+Errors             Memory Manager errors                 Returned unchanged
+
+C                  extern pascal void DiffRgn (rgnlHandle , rgn2Handle , dif f RgnHandle )
+
+                   RgnHandle           rgnlHandle ;
+
+                   RgnHandle           rgn2Handle ;
+
+                   RgnHandle           diffRgnHandle ;
+
+
+
+
+16-78       QuickDraw II routines
+

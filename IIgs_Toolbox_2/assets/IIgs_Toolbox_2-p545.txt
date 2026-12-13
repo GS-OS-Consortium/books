@@ -1,0 +1,47 @@
+Table 25-5 (continued)
+Window Manager Desktop routine operations and parameters
+
+                  Operation
+Operation         number      Description and dtParam and retParam values
+
+SetDesktop        3           Set handle to desktop region.
+                              dtParam-HANDLE to new desktop region
+                              retParam-Same as param
+                              After SetDesktop is called, the new handle will be used by the
+                              Window Manager for the handle of the desktop region. It is not
+                              necessary to call SetDesktop if you have called GetDesktop and
+                              modified the region because GetDesktop returns the actual
+                              desktop handle.
+
+
+                              Warning
+                              SetDesktop overwrites the c urre nt desktop region handle.
+                              Therefore, it is up to the application to free the original handle
+                              or save It and restore it later.
+
+GetDeskPat        4           Return current desktop pattern.
+                              dtParam-Not used
+                              retParam-Current desktop pattern (see Table 25-6)
+
+                              GetDeskPat returns information about how the desktop is being
+                              drawn. There are several ways the desktop can be drawn, as shown
+                              in Table 25-6.
+SetDeskPat        5           Set new desktop pattern. The desktop is redrawn with the new
+                              pattern.
+                              dtParam-New desktop pattern (see Table 25-6)
+                              retParam-Not used
+
+                              SetDeskPat changes how the desktop is drawn. There are several
+                              ways the desktop can be drawn, as specified in Table 25-6.
+GetVisDesktop     6           Return desktop, less any windows.
+                              dtParam-Handle to region that will be set to the visible desktop
+                              retParam-Not used
+
+                              The current desktop region minus any visible windows is copied into
+                              the given region. The visible desktop can be used for drawing on the
+                              desktop. See the following discussion of BackGround.Rgn for an
+                              extension to GetVisDesktop.
+                                                                                      (continued)
+
+                                                              Window Manager routines        25-41
+

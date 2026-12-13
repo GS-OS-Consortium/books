@@ -1,0 +1,38 @@
+$370E                GetZoomRect
+                     Returns a pointer to the rectangle to be used as the content's zoomed or unzoomed
+                     size for a specified window. If the zoom flag is set in the frame flag (see the section
+                     "GetWFrame" in this chapter), then wZoomSizePtr points to a RECT data structure
+                     that contains the window's last size and position. Otherwise, wZoomSizePtr points to
+                     a RECT data structure that contains the size and position of the window's content
+                     region (port) the next time the window is zoomed by a call to ZoomWindow.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+
+-- theWindowPtr                  Long-POINTER to window's GrafPort
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+-- wzoomSizePtr                  Long-POINTER to RECT data structure used as content's zoomed size
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Rect    * GetZoomRect (theWindowPtr )
+                     GrafPortPtr       theWindowPtr ;
+
+
+
+
+25-74       Window Manager routines
+

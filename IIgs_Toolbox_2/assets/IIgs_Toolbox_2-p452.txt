@@ -1,0 +1,28 @@
+$0EOC              GetErrGlobals
+                   Returns the current values for the error output device global parameters.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+       wordspace             Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+        andMask                Word-Global AND mask for error output device (low-order byte only)
+         orMask              Word-Global OR mask for error output device (low-order byte only)
+                            ~SP
+
+Errors             None
+
+C                  extern pascal TxtMaskRec GetErrGlobals()
+
+
+
+
+23-22     Text Tool Set routines
+

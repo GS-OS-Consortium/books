@@ -1,0 +1,30 @@
+$390E              Refresh Desktop
+                   Redraws the entire desktop and all the windows. This routine can be useful when the
+                   entire screen is clobbered by some application-specific, non-Window Manager
+                   operation.
+
+Parameters
+
+Stack before call
+    previous contents
+         redrawRect            Long-POINTER to RECT of rectangle to redraw; NIL for entire screen
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - -- - f- SP
+                           I
+Errors             None
+
+C                   ext ern pascal void RefreshDesktop (redrawRect)
+
+                    Rect *redrawRect;
+
+
+
+
+                                                                  Window Manager routines          25-9 1
+

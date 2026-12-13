@@ -1,0 +1,27 @@
+$5504              EraseRect
+                   Erases the interior of a specified rectangle by filling it with the background pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+         rectPtr               Long-POINTER to RECT defining rectangle
+
+                            f- SP
+
+Stack after call
+
+ previous contents
+--------f-SP
+                           I
+Errors             None
+
+C                  extern pascal void EraseRect(rectPtr)
+
+                   Rect *rectPtr ;
+
+
+
+
+                                                                         QulckDraw II routines        16-91
+

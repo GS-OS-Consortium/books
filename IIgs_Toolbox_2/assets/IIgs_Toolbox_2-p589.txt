@@ -1,0 +1,60 @@
+                                               l1 sl1 4l 13l12 l111101 9IaI 7 I 61sI 4131 2I Io I
+                                          fTitle
+                                    Title bar= 1
+                                                J
+                                 No title bar = 0
+                                                    J
+                                           fC/ose
+                                    Close box= 1
+                                  No c lose box = 0
+                                                  fAlert -
+          Alert-type frame (no size and close boxes,
+                       no info, title, or scroll bars)= 1
+                             No a lert-type frame = 0
+                                                  fRScro/1 -
+                                     Vertica l scroll bar= 1
+                                  No vertical scroll bar = 0
+At the time of publication,
+these fields should                                 fBScro /1 -
+be 11 1 or CXXJ;                      Horizontal scroll bar = 1
+see text describing                No horizontal scroll bar = O
+ fGrow.
+                                                           fGrow -
+                                                       Size box= 1
+                                                    No size box = 0
+                                                    fF/ex -
+          GrowWindow and ZoomWindow don't change origin = 1
+                                        Origin c hanges = 0
+                                                                floom
+                                                Zoom box on title bar = 1
+                                                      No zoom box = 0
+                                                                      fMove -
+                                                 Title bar is a drag region = 1
+                                                            No drag region = 0
+                                                               fQContent-
+                                 Activate window and return wlnContent = 1
+                            Activate window and don't return wlnContent= 0
+                                                                                  Ms -
+                                                                 Currently visible = 1
+                                                               Window is invisible = O
+                                                                                 flnfo -
+                                                                     Information bar = 1
+                                                                  No information bar = 0
+                                                                                   fCt/Tie -
+                                      Control's state is independent of window's state = l
+                                         Control's sta te is the same as w indow's state = 0
+                                                                               fA l/ocoted -
+                                                                   Record was allocated = 1
+                                                      Record was provided by application = O
+                                                                                        fZoomed -
+                                                                             Currently zoomed = 1
+                                                                                  Not zoomed = O
+                                                                                               fHilited -
+                                                                              Frame is highlighted = 1
+                                                                           Frame is not highlighted = 0
+Figure 25-19
+NewWindow window fram e type                                                                                (continued)
+
+
+                                                                                     Window Manager routines     25-85
+

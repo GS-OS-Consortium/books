@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 389
+folio: "21-29"
+---
+
+::::{routine} Read register
+Reads any register within the DOC. This call is made through the appropriate jump table address provided by a GetTableAddress call. (See the section "GetTableAddress" in this chapter.) The table provided by GetTableAddress includes a table of generator-to-oscillator translations. This table gives the number of the first oscillator in the pair for a generator. The number of the second oscillator equals the number of the first oscillator plus 1.
+
+By getting the oscillator number that corresponds to a particular generator and adding it to the base register number of a register group, an application can find out the settings for an oscillator. A table of the DOC registers has been provided in the section "Sound Hardware" in this chapter.
+
+This routine leaves the sound GLU in auto-increment and register access modes.
+
+:::{parameters}
+The stack is not affected by this call. Instead, the following registers are used:
+
+Relevant registers before call
+e = 0; native mode
+m = 1; 8-bit accumulator
+x = 0; 16-bit index registers
+X = DOC register to read
+
+Relevant registers after call
+
+Accumulator (8-bit) = Contents of specified DOC register
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call cannot be made from C.
+:::
+::::

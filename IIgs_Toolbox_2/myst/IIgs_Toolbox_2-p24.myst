@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 24
+folio: "16-2"
+---
+
+:::{table} QuickDraw II routines and their functions
+| Routine | Description
+| Housekeeping routines |
+| {call}`QDBootInit` | Initializes QuickDraw II; called only by the Tool Locator—must not be called by an application
+| {call}`QDStartUp` | Starts up QuickDraw II for use by an application
+| {call}`QDShutDown` | Shuts down QuickDraw II when an application quits
+| {call}`QDVersion` | Returns the version number of QuickDraw II
+| {call}`QDReset` | Resets QuickDraw II; called only when the system is reset—must not be called by an application
+| {call}`QDStatus` | Indicates whether QuickDraw II is active
+| Global environment routines |
+| {call}`GetStandardSCB` | Returns a copy of the standard scan line control byte (SCB)
+| {call}`SetMasterSCB` | Sets the master SCB to a specified value
+| {call}`GetMasterSCB` | Returns a copy of the master SCB
+| {call}`InitColorTable` | Returns a copy of the standard color table for the current mode
+| {call}`SetColorTable` | Sets a specified color table to specified values
+| {call}`GetColorTable` | Fills a specified color table with the contents of another color table
+| {call}`SetColorEntry` | Sets the value of a color in a specified color table
+| {call}`GetColorEntry` | Returns the value of a specified color in a specified color table
+| {call}`SetSCB` | Sets the SCB to a specified value
+| {call}`GetSCB` | Returns the value of a specified SCB
+| {call}`SetAllSCBs` | Sets all SCBs to a specified value
+| {call}`SetSysFont` | Sets a specified font as the system font
+| {call}`GetSysFont` | Returns a handle to the current system font
+| {call}`ClearScreen` | Sets the words in screen memory to a specified value
+| {call}`GrafOn` | Turns on Super Hi-Res graphics mode
+| {call}`GrafOff` | Turns off Super Hi-Res graphics mode
+| {call}`SetBufDims` | Sets the size of the QuickDraw II clipping and text buffers, padding the values to permit large values of *chExtra* and *spExtra* and to allow for style modifications
+| {call}`ForceBufDims` | Sets the size of the QuickDraw II clipping and text buffers, but doesn't pad the values in any way
+| {call}`SaveBufDims` | Saves QuickDraw II's buffer-sizing information in an eight-byte record
+| {call}`RestoreBufDims` | Restores QuickDraw II's internal buffers to the sizes described in the eight-byte record created by the SaveBufDims routine
+:::

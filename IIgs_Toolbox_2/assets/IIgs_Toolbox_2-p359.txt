@@ -1,0 +1,30 @@
+Scrap Manager summary
+This section briefly summarizes the constants and tool set error codes contained in
+the Scrap Manager. There are no predefined data structures for the Scrap Manager.
+
+
+Important
+These definitions are provided In the appropriate Interface file .
+
+
+Table 20-4
+Scrap Manager constants
+
+Name                Value   Description
+
+Public scrap type
+text Scrap          $0000   Text scrap
+picScrap            $0001   Picture scrap
+
+Table 20-5
+Scrap Manager error codes
+
+Code      Name                 Desc ription
+
+$1610     badSc rap Type       No scrap of this type found
+
+
+
+
+                                                                     Scrap Manager summary   20-19
+

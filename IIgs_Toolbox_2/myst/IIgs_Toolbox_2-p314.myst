@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 314
+folio: "17-14"
+---
+
+::::{routine} $B704 OpenPicture
+Allocates memory for the recording of drawing commands into a picture definition, and returns a handle to the picture.
+
+:::{important}
+A GrafPort's clipping region is initialized to an arbitrarily large region. To ensure that the clipping region is still valid when drawing occurs and the region is mapped from the picFrame to the destRect, you should always change the clipping region to a smaller region before calling OpenPicture.
+
+OpenPicture also calls the QuickDraw II routine HidePen, so no drawing will occur on the screen while the picture is open.
+:::
+
+:::{note}
+No drawing will occur unless you call ShowPen just after OpenPicture, or you call ShowPen without previously balancing it by a call to HidePen.
+:::
+
+When a picture is open, the GrafPort's *picSave* field contains a handle to information related to the picture definition. If you want to temporarily disable the collection of routine calls and picture comments, save the current value of *picSave* and set the field to NIL; then restore the value when you want to resume the picture definition.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, picFrame, "POINTER to RECT defining picture frame"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, picHandle, "HANDLE to picture"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Handle OpenPicture(picFrame)
+
+    Pointer     picFrame;
+```
+:::
+::::

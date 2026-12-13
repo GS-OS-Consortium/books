@@ -1,0 +1,56 @@
+The image pointer, the image width, and the boundary rectangle defined by the
+boundsRect are shown in Figure 16-4.
+
+
+
+Image po inter
+                      r
+                      ;,
+                               . = (0 0)
+                           0.ng1n                    Boun d ary rec ang le
+
+             ~ v•     '/
+
+
+
+
+         I       I/
+         l byte
+         = 2 pixels                                                          Entire grid represents
+           in 320                                                            pixel image in memory.
+           mode
+                                                                             Lower right
+                                                                             =(29,15)
+
+                                                                        J
+                                           Image width
+Figure 16-4
+Pixel image and boundary rectangle
+
+•:• Note: Remember that what separates one pixel image from another is where in
+    memory it is stored, not where on the QuickDraw II coordinate plane its
+    boundary rectangle happens to be. You can think of each pixel image as having
+    its own private copy of the entire coordinate plane to play with, so even if two
+    pixel images have overlapping coordinate plane locations, there won't be any
+    conflict between them if they occupy completely different parts of computer
+    memory.
+
+
+Graf Port, port rectangle, and clipping
+Most drawing takes place in conjunction with a data structure called a GrafPort (for
+graphic port). Each GrafPort contains a complete specification of a drawing
+environment, including the location information (loc!nfo record) described
+earlier. In addition to the location information, a GrafPort contains three other
+fields that restrict where drawing in a pixel image can take place: the port rectangle,
+clipping region, and visible region.
+The port rectangle (as specified by the portRect field in the GrafPort) is a rectangle
+on the coordinate plane. Any drawing through a GrafPort occurs only inside its port
+rectangle. When you look at a window on the screen in a desktop application, its
+interior (everything but its frame) corresponds to a port rectangle. Windows are
+described further in Chapter 25, "Window Manager."
+
+
+
+
+16-14        Chapter 16: QuickDraw II
+

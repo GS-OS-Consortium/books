@@ -1,0 +1,30 @@
+$3804              Move
+                   Moves the current pen location by specified horizontal and vertical displacements.
+
+Parameters
+
+Stack before call
+    previous contents
+           dH                      Word-INTEGER; horizontal displacement
+           dV                      Word-INTEGER; vertical displacement
+                               <-SP
+
+
+Stack after call
+
+    previous contents
+ --------<-SP
+                               I
+Errors             None
+
+C                  extern pascal void Move(dH,dV)
+
+                    Intege r        dH;
+
+                    Integer         dV;
+
+
+
+
+16- 178   QuickDraw II rou tines
+

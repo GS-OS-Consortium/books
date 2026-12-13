@@ -1,0 +1,36 @@
+$450E              SetScroll
+                   Sets the number of pixels by which TaskMaster will scroll the content region when the
+                   user selects the arrows on window frame scroll bars.
+
+Parameters
+
+Stack before call
+      previous contents
+           hScroll                  Word-Number of pixels to scroll horizontally
+            vScroll                 Word-Number of pixels to scroll vertically
+
+ --    theWindowPtr       --        Long-POINTER to window's GrafFort
+
+                               ~SP
+
+
+Stack after call
+
+      previous contents
+- - - - - - - - ~SP
+                               I
+Errors             None
+
+C                  extern pascal void SetScroll (hScroll , vScroll , theWindowPtr )
+
+                   Word            hScroll ;
+
+                   Word            vScroll ;
+
+                   GrafPortPtr             theWindowPtr ;
+
+
+
+
+25- 106     Window Manager routines
+

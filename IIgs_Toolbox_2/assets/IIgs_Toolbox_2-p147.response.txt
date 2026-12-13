@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 147
+folio: "16-125"
+---
+
+::::{routine} $A104 GetForeColor
+Returns the value of the current *fgColor* field from the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, foreColor, "INTEGER; value of fgColor field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetForeColor( )
+:::
+::::

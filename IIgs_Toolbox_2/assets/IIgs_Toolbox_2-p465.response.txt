@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 465
+folio: "23-35"
+---
+
+::::{routine} $0F0C SetInputDevice
+Sets the input device to a specified type and location. The routine returns an error if the *deviceType* is greater than 2.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, deviceType, "Input device type (0 = BASIC, 1 = Pascal, 2 = RAM based)"]
+- [long, ptrOrSlot, "Slot number for BASIC or Pascal driver, or POINTER to jump table for RAM-based driver"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0C01 | badDevType | Illegal device type
+:::
+
+:::{c}
+extern pascal void SetInputDevice (deviceType, ptrOrSlot);
+
+Word deviceType;
+
+LongWord ptrOrSlot;
+
+You can also use the following alternate form of the call:
+extern pascal void SetInputDevice (deviceRec);
+
+DeviceRec deviceRec;
+:::
+::::
+
+(continued)

@@ -1,0 +1,29 @@
+$5404              PaintRect
+                   Paints the interior of a specified rectangle using the current pen mode and pen
+                   pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+         rectPtr               Long-POINTER to RECT defining enclosing rectangle
+
+                           (-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - (- SP
+                           I
+Errors             None
+
+C                  e xtern pascal void Pai ntRect (re ct Ptr )
+
+                   Rect *rectPtr ;
+
+
+
+
+                                                                       QuickDraw II routines         16-193
+

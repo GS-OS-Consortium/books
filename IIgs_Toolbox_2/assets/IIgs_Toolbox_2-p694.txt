@@ -1,0 +1,62 @@
+Integer Math Tool Set: The Apple IIGS tool set          item list: A list of information about all the items
+that performs simple mathematical functions on          in a dialog box or an alert box.
+integers and other fixed-point numbers and
+                                                        item template: A record that contains
+converts numb~rs to their ASCII string-
+                                                        information about the items in a dialog box.
+equivalents.
+                                                        item type: Identifies the type of dialog item,
+interface library: A set of variable- and data-
+                                                        usually represented by a predefined constant (such
+structure definitions that link a program (such as a
+                                                        as stat Text) or a series of constants.
+C application) with software written in another
+language (such as the Apple IIGS Toolbox).              item value: In a dialog box, additional
+                                                        information concerning a dialog item.
+interrupt: A temporary suspension in the
+execution of a main program that allows the             job dialog box: A dialog box presented when the
+computer to perform some other task, typically in       user selects Print from the File menu.
+response to a signal from a peripheral device or
+                                                        job subrecord: A field in the print record that
+other source external to the computer.
+                                                        contains information about a particular printing
+interrupt environment: The machine state,               job. See also print record.
+including register length and contents, that the
+                                                        journaling mechanism: A mechanism that can
+interrupt handler executes within.
+                                                        separate the Event Manager from the user and feed
+interrupt mode: A mode in which interrupts are          the manager events from a file.
+used to synchronize drawing with vertical
+                                                        JSL Oump to Subroutine Long): A 65816
+blanking.
+                                                        assembly-language instruction that requires a long
+inverting: In QuickDraw II, using the drawing           (3-byte) address. JSL can be used to transfer
+mask to invert the pixels in the interior of a shape.   execution to code in another memory bank.
+1/0 (input/output): A general term that                 JSR Oump to Subroutine): A 6502 and 65816
+encompasses input/output activity, the devices          assembly-language instruction that requires a
+that accomplish it, and the data involved.              2-byte address.
+1/0 space: The portion of the memory map in a           Jump Table: (1) A table constructed in memory
+standard Apple II (and in banks $EO and $E 1 of an      by the System Loader from all Jump Table
+Apple IIGS) with addresses between $COOO and            segments encountered during a load. The Jump
+$CFFF. Programs perform I/0 by writing to or            Table contains all references to dynamic segments
+reading from locations in this I/0 space.               that may be called during execution of the
+                                                        program. (2) The mechanism the Sound Tool Set
+item: A component of a dialog box, such as a
+                                                        uses to find a low-level sound routine.
+button, a text field, or an icon.
+                                                        Jump Table segment: A segment in a load file
+item descriptor: In a dialog box, a pointer or a
+                                                        that contains all references to dynamic segments
+handle to additional information concerning a
+                                                        that may be called during execution of that load
+dialog item.
+                                                        file. The Jump Table segment is created by the
+item ID: A unique number that defines an item           linker. In memory, the loader combines all Jump
+in a dialog box and allows further reference to it.     Table segments it encounters into the Jump Table.
+item line: The line of text that defines a menu
+item's name and appearance.
+
+
+
+G- 14      Glossary
+

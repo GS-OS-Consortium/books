@@ -1,0 +1,43 @@
+$0307              SchShutDown
+                   Shuts down the Scheduler when an application quits.
+
+
+                   Important
+                   If your application has started up the Scheduler, the application must make this
+                   call before it quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  ext ern pascal void SchShutDown()
+
+
+
+
+$0407              Sch Version
+                   Returns the version number of the Scheduler.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f-SP
+
+
+Stack after call
+    previous contents
+       versionlnfo             Word-Version number of Scheduler
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word SchVersion()
+
+
+
+
+                                                           Scheduler housekeeping routines            19-5
+

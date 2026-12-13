@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 173
+folio: "16-151"
+---
+
+::::{routine} $4704 GetUserField
+Returns the value of the *userField* field of the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, userField, "Current *userField* value"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longint GetUserField()
+:::
+::::

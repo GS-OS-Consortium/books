@@ -1,0 +1,43 @@
+Controlling text display
+Various QuickDraw II calls affect text display. Generally, the calls set some field of
+the current GrafPort that is used in the text-drawing process. Matching the calls that
+set the fields are corresponding calls that return the value of the fields.
+SetForeColor, GetForeColor, SetBackColor, GetBackColor, SetTextMode, and
+GetTextMode deal with the GrafPort fields fgColor, bgColor, and t:xMode, -whose
+effects were described earlier. The other display control calls deal with character
+spacing, style modifications, boldfacing, underlining, and font flag options, as
+described in the following sections.
+
+
+Character spacing calls
+SetCharExtra, GetCharExtra, SetSpaceExtra, GetSpaceExtra: These calls set
+and/or get the chExtra and spExtra fields in the GrafPort; those fields can alter the
+character widths (pen displacement) when characters are drawn. Each is a fixed
+number with a one-word integer part and a one-word fractional part.
+The chExtra field was included because some fonts that look fine in 320 mode appear
+too closely spaced in 640 mode. Putting an extra pixel between letters seems to help
+in these cases.
+The chExtra value is added to the character width of each character, except a dead
+character, as it is drawn. The chExtra value is not added to dead characters, which
+have a character width of 0.
+Adding chExtra to a character width will give us character origin positions that have a
+fractional part. During any text-drawing call, QuickDraw II keeps track of this
+fractional part and, when drawing a character, rounds its character-origin position
+to the nearest integer (1/ 2- that is, $8000- is rounded up). The fractional part is not
+remembered after the call has been completed.
+Commonly used to help in justifying text, spExtra works the same way as chExtra
+except that it is only applied to the space character. Note that here "space character"
+means ASCII $20 and nothing else. In particular, the nonbreaking space included in
+many fonts is unaffected by the spExtra field. The spExtra value is cumulative with
+chExtra.
+These values are set by the QuickDraw II routines SetCharExtra and SetSpaceExtra
+(and can be fetched by GetCharExtra and GetSpaceExtra). In theory, the application
+can set chExtra and spExtra to any fixed value, even a negative one. However, any
+values that cause a character to have a character width of less than O or greater than
+255 pixels will cause no end of trouble.
+
+
+
+
+                                                             Fonts and text In QulckDraw II   16-55
+

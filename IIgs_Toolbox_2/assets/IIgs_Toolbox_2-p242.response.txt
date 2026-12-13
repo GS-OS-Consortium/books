@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 242
+folio: "16-220"
+---
+
+::::{routine} $1004 SetColorEntry
+Sets the value of a color in a specified color table.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, tableNumber, "number of color table"]
+- [word, entryNumber, "number of color to be changed"]
+- [word, newColor, "master color value for color"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0450 | badTableNum | Invalid table number; 0 to 15 are valid
+$0451 | badColorNum | Invalid color number; 0 to 15 are valid
+:::
+
+:::{c}
+extern pascal void SetColorEntry(tableNumber,entryNumber,newColor)
+
+Word        tableNumber;
+
+Word        entryNumber;
+
+ColorValue        newColor;
+:::
+::::

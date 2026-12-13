@@ -1,0 +1,26 @@
+$A104              GetForeColor
+                   Returns the value of the current fgColor field from the GrafPort.
+
+Parameters
+
+Stack before call
+    previous contents
+         wordspace             Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+         Jore Color            Word-INTEGER; value of fgColor field
+                            f-SP
+
+Errors             None
+
+C                  extern pascal Word GetForeColor( )
+
+
+
+
+                                                                        QuickDraw II routines   16-125
+

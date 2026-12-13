@@ -1,0 +1,36 @@
+$9C04              SetTextMode
+                   Sets the text mode to a specified value. There are eight text-only modes (four modes
+                   and their opposites), as shown in Table 16-10. The fastest modes are the modes that
+                   only transfer the foreground to the destination. The fastest of the foreground modes
+                   are modeForeOR and modeForeXOR; modeForeBIC is almost as fast, and
+                   modeForeCOPY is the slowest.
+
+                   In addition to the text-only modes, the pen modes apply to text. See the section
+                   "SetPenMode" in this chapter.
+
+Parameters
+
+Stack before call
+    prevtous contents
+        textMode                Word-INTEGER; text mode (see Table 16-10)
+                           ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetTextMode (textMode)
+
+                   Word        textMode ;
+
+                                                                                              (continued)
+
+
+
+
+                                                                      QulckDraw II routines      16-259
+

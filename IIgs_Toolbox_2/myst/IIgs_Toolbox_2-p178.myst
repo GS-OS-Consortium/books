@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 178
+folio: "16-156"
+---
+
+::::{routine} $9004 HideCursor
+Hides the cursor by decrementing the cursor level. A cursor level of 0 indicates the cursor is visible; a cursor level less than 0 indicates the cursor is not visible.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void HideCursor()
+:::
+::::
+
+::::{routine} $2704 HidePen
+Decrements the pen level. A non-negative pen level indicates that drawing will occur; a negative pen level indicates that drawing will not occur.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void HidePen()
+:::
+::::

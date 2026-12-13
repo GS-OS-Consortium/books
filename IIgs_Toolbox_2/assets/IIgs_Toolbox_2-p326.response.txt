@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 326
+folio: "18-10"
+---
+
+When a halt occurs, the 65816 SANE executes a JSL to HaltVector. The halt handler can continue execution as if no halt had occurred by executing RTI.
+
+:::{important}
+SANE is not reentrant! Your application can't call SANE within the halt handler. During the halt, the direct page can't be altered, and making a SANE call would alter the direct page.
+:::
+
+After return to the SANEFP816 code, SANE uses the A register, not *pending exceptions*, to set the final floating-point exceptions. Execute `LDA PendingExceptions` at the end of the halt handler to ensure that the exceptions from the current call are handled correctly.
+
+:::{important}
+*Pending exceptions* is a sum of the five exception constants, represented as an integer from 0 to 31. Unpredictable results occur if the A register contains a value outside this range when your application exits the halt handler.
+:::

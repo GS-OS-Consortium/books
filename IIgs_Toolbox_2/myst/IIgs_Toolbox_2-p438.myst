@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 438
+folio: "23-8"
+---
+
+```
+ToolError anop
+          pha                                     ; Error code for display
+          pushlong      #FailMsg                  ; Pointer to error message
+          _SysFailMgr
+          outstring     anop
+          dc            c'This string should go on the screen'
+          dc            h'0D'                     ; A carriage return (basic = auto lf)
+          dc            h'00'
+          errstring     anop
+          dc            c'This string should go on the paper'
+          dc            h'0D'                     ; A carriage return (basic = auto lf)
+          dc            h'00'
+          msb           off
+FailMsg   anop
+          dc            h'22'                     ; Character count
+          dc            c'A tool call returned with error = '
+          end
+```

@@ -1,0 +1,28 @@
+$7B04              EraseRgn
+                   Erases the interior of a specified region by filling it with the background pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHandle               Long-HANDLE to region
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                            I
+Errors               None
+
+C                    extern pascal void EraseRgn(rgnHandle)
+
+                     RgnHandle      rgnHandle ;
+
+
+
+
+16-92       QulckDraw II routines
+

@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 75
+folio: "16-53"
+---
+
+### Font bounds rectangle
+
+To get some new, useful measures for the width of a font, we define the font bounds rectangle. Imagine that, for all of a font's characters, the characters' bounds rectangles were drawn so all the character origins coincided. The resulting rectangle (more precisely, the rectangle that is the union of all these rectangles) is called the **font bounds rectangle**. This rectangle, illustrated in Figure 16-32, includes all pixels, foreground and background, of every character in the font. (Consequently, it may be bigger than the font rectangle, which is only guaranteed to include all the foreground pixels.)
+
+We define *fbrWidth* to be the width of the font bounds rectangle, *fbrRightExtent* to be the distance from the common character origin to the right edge of the font bounds rectangle, and *fbrLeftExtent* to be the distance from the origin to the left edge (all distances measured in pixels and as positive numbers). Finally, we define *fbrExtent* to be the maximum of *fbrLeftExtent* and *fbrRightExtent*.
+
+:::{figure} figures/figure-16-32.png
+:label: fig-16-32
+Font bounds rectangle
+:::
+
+The *fbrExtent* value is the farthest possible horizontal distance from the pen location to the far edge of any pixel that can be altered by drawing any character in the font. In many ways, this is a more precise measure of the width of a font than *widMax* or *fRectWidth*.
+
+It would seem from Figure 16-32 that *fbrLeftExtent* and *kernMax* are the same, or rather that *fbrLeftExtent* = -*kernMax*. This is true if, and only if, *kernMax* is 0 or negative; if *kernMax* is positive (that is, if every character image starts at least 1 pixel to the right of the character origin) then *fbrLeftExtent* is 0. This makes *fbrLeftExtent* easy to calculate. It would also seem as if *fbrRightExtent* is the same as *widMax*, but if any character kerns to the right beyond the reach of *widMax*, *fbrRightExtent* will be bigger than *widMax*.

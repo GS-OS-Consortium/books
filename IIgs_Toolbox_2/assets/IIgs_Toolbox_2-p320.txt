@@ -1,0 +1,67 @@
+  Somewhere early in the program , initialize SANE
+
+  Call the Memory Manager to reserve 256 bytes of bank $0 for use
+
+       as SANE direct page. #SANEdirectpg is the address of this memory in this example
+
+               PUSHWORD    #SANEdirectpg
+
+                SANEStartUp
+
+  Near the end of the program , shut down SANE .
+
+                SANEShutDown
+
+  Call the Memory Manager to release the memory reserved for the
+
+       SANE direct page (often by releasing ALL reserved memory )
+
+  Procedure SINE (vars : DecStr )
+
+       s   :           I/0 string
+
+       index           16-bit integer index
+
+       theDec          Decimal record
+
+       vp :            Boolean for validprefix
+
+       theForm         decform record
+
+       X   :           Extended temporary
+
+       const           Extended constant= pi/180
+
+
+
+SINE           ENTRY
+
+               PLA
+
+               STA         return                  Save return address
+
+               PLA
+
+               STA         sAdr                    Address of s - > sAdr
+
+               PLA
+
+               STA         sAdr+2
+
+               LDA         #1
+               STA         index                   1 - > index
+
+               PUSHLONG    sAdr
+
+               PUSHLONG    #index
+
+               PUSHLONG    #theDec
+
+               PUSHLONG    #vp
+
+               FPSTR2DEC                           s - > theDec
+
+
+
+18-4           Chapter 18: SANE Tool Set
+

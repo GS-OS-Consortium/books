@@ -1,0 +1,39 @@
+$5104               EqualRect
+                    Indicates whether two rectangles are equal. The two rectangles must have identical
+                    sizes and locations to be considered equal. Any two empty rectangles are always
+                    equal.
+
+Parameters
+
+Stack before call
+
+     previous contents
+        wordspace               Word-Space for result
+
+--       rectlPtr        --·    Long-POINTER to RECT defining one rectangle
+
+
+--       rect2Ptr        --·    Long-POINTER to RECT defining other rectangle
+
+
+
+
+Stack after call
+
+     previous contents
+         equalFlag              Word-BOOLEAN; TRUE if rectangles are equal, FALSE if not
+                               f-SP
+
+Errors              None
+
+C                   extern pascal Boolean Equa1Rect ( rect1Ptr , rect2Ptr )
+
+                    Rect *rect lPtr;
+
+                    Rect *rect2Ptr ;
+
+
+
+
+16-86       QulckDraw II routines
+

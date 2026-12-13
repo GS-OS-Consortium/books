@@ -1,0 +1,31 @@
+If we use the standard 640-mode color table (shown in Table 16-5), pixels 1 and 3 will
+appear blue ($00F) and pixels 2 and 4 will appear red ($DOO). The eye will average
+these colors and see violet.
+
+Table 16-5
+Standard palette in 640 mode
+Offset     Color       Value     Mini palette    Offset     Color       Value     Mini palette
+                                 offset                                           offset
+
+0          Black       000       0                8         Black       000       0
+1          Blue        OOF       1                9         Blue        OOF       1
+2          Yellow      FFO       2               10         Yellow      FFO       2
+3          White       FFF       3               11         White       FFF       3
+4          Black       000       0               12         Black       000       0
+5          Red         DOO       1               13         Red         DOO       1
+6          Green       OEO       2               14         Green       OEO       2
+7          White       FFF       3               15         White       FFF       3
+Note: The entries in the minipalettes for the standard 640-mode color table are set up so
+black and white appear in the same positions in each palette. This provides pure black and
+white at full 640 resolution, allowing crisper text display.
+
+There are 16 different combinations of values a pair of pixels can assume in 640
+mode, meaning that you can obtain 16 colors by dithering. To implement it, just
+make sure that the pattern you use for drawing or filling consists of a repeating array
+of four-bit (two-pixel) values.
+
+
+
+
+16-36      Chapter 16: QuickDraw II
+

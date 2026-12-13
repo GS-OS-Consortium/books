@@ -1,0 +1,26 @@
+$0A07            Schflush
+                 Flushes all tasks in the Scheduler's queue.
+
+
+                 Important
+                 An application must never make this call.
+
+
+Parameters       The stack is not affected by this call. There are no input or output parameters.
+
+Errors           None
+
+C                Call must not be made by an application.
+
+
+
+
+Scheduler summary
+The Scheduler does not contain any predefined constants, data structures, or tool set
+error codes.
+
+
+
+
+19-8      Scheduler routines
+

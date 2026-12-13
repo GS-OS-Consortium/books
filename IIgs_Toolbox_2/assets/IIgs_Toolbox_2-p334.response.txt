@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 334
+folio: "19-2"
+---
+
+:::{table} Scheduler routines and their functions
+| Routine | Description
+| Housekeeping routines |
+| {call}`SchBootInit` | Initializes the Scheduler; called only by the Tool Locator—must not be called by an application
+| {call}`SchStartUp` | Starts up the Scheduler for use by an application
+| {call}`SchShutDown` | Shuts down the Scheduler when an application quits
+| {call}`SchVersion` | Returns the version number of the Scheduler
+| {call}`SchReset` | Resets the Scheduler; called only when the system is reset—must not be called by an application
+| {call}`SchStatus` | Indicates whether the Scheduler is active
+| Scheduler queue routines |
+| {call}`SchAddTask` | Adds a task to the Scheduler queue
+| {call}`SchFlush` | Flushes all tasks in the Scheduler queue—must not be called by an application
+:::
+
+## Using the Scheduler
+
+This section discusses how the Scheduler routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+The Scheduler depends upon the presence of the tool sets shown in Table 19-2 and requires that at least the indicated version of the tool set be present.
+
+:::{table} Scheduler—other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+| $01 | #01 | Tool Locator | 1.0
+:::
+
+Your application should make a {call}`SchStartUp` call before making any other Scheduler calls.
+
+:::{note} At the time of publication
+the {call}`SchStartUp` call was not an absolute requirement, because the Tool Locator automatically started up the Scheduler at boot time. However, you should make the call anyway to guarantee that your application remains compatible with all future versions of the system.
+:::
+
+Your application should also call {call}`SchShutDown` when the application quits.

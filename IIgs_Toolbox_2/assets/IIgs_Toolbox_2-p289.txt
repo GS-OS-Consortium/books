@@ -1,0 +1,32 @@
+$A904                StringWidth
+                     Returns the sum of all the character widths, in pixels (pen displacements), of a
+                     specified Pascal-type string. This would be the pen displacement if the string were to
+                     be drawn.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                 Word-Space for result
+
+         stringPtr               Long-POINTER to Pascal-type string
+
+                               f- SP
+
+
+Stack after call
+    previous contents
+       string Width              Word-INTEGER; width of string in pixels
+                               f-SP
+
+Errors               None
+
+C                    e x tern pascal Integer StringWidth ( stringPtr )
+
+                     Pointer       stringPtr ;
+
+
+
+
+                                                                         Quic kDraw II routines     16-267
+

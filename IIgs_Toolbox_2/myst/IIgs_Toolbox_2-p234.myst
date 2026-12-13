@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 234
+folio: "16-212"
+---
+
+::::{routine} $B004 SetArcRot
+Sets the *arcRot* field in the GrafPort to a specified value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, arcRotValue, "INTEGER; new value of *arcRot* field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetArcRot(arcRotValue)
+
+Integer        arcRotValue;
+:::
+::::

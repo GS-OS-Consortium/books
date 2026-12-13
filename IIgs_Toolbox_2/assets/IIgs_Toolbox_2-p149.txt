@@ -1,0 +1,26 @@
+$1704              GetMasterSCB
+                   Returns a copy of the master SCB.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+        masterSCB              Word-Master SCB value
+                            ~SP
+
+Errors             None
+
+C                  e xte rn pa scal Word Get Ma sterSCB ()
+
+
+
+
+                                                             QuickDraw II routines   16-127
+

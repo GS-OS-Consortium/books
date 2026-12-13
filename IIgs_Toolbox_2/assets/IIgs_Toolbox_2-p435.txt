@@ -1,0 +1,67 @@
+C2 30    rep               #$30
+
+         longa             on
+
+         longi             on
+
+          Text St art Up
+
+         bee               NoErrO      If no error
+
+         jmp               ToolError   else
+
+NoErrO   anop
+
+         pea               $00FF       AND mask
+
+         pea               $0080       OR mask
+
+          SetinGlobals
+
+         bee               NoErrl      If no error
+
+         jmp               ToolError   else
+
+NoErrl   anop
+
+         pea               $00FF       AND mask
+
+         pea               $0080       OR mask
+
+          SetOutGlobals
+
+         bee               NoErr2      If no error
+
+         jmp               ToolError   else
+
+NoErr2   anop
+
+         pea               $00FF       AND mask
+
+         pea               $0080       OR mask
+
+          SetErrGlobals
+
+         bee               NoErr3      If no error
+
+         jmp               ToolError   else
+
+NoErr3   anop
+
+         pea               $0000       0 = basic driver
+
+         pea               $0000       in slot #3
+
+         pea               $0003
+
+          SetinputDevice
+
+         bee               NoErr4      If no error
+
+         jmp               ToolError   else
+
+
+
+
+                                                     Using the text routines   23-5
+

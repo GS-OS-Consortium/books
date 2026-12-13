@@ -1,0 +1,45 @@
+Table 16-9
+Pen modes
+
+Integer   Name       Description
+
+$0000     modeCopy   Copy source (or not source ) to destination. modeCopy is the typical
+$8000     notCopy    drawing mode. For text, the fully colored text pixels (both foreground and
+                     background) are copied into the destination.
+                                             Pen                                    Pen
+                     modeCopy                0 1           notCopy                  0 1
+
+                     Destination    0        0 1           Destination    0         1 0
+                                    1        0 1                          1         1 0
+$0001     modeOR     Overlay (OR) source (or not source ) and destination. Use modeOR to
+$8001     notOR      nondestructively overlay new images on top of existing images; use notOR to
+                     overlay inverted images. For text, the fully colored text pixels (both
+                     foreground and background) are ORed with the destination.
+                                             Pen                                    Pen
+                     modeOR                  0 1            notOR                   0 1
+
+                     Destination    0        0 1            Destination    0        1 0
+                                    1        1 1                           1        1 1
+$0002     modeXOR    Exclusive or (XOR) pen with destination. Use these modes for cursor drawing
+$8002     notXOR     and rubber-banding. If an image is drawn in XOR mode, the appearance of
+                     the destination at the image location can be restored by drawing the image
+                     again in XOR mode. For text, the fully colored text pixels (both foreground
+                     and background) are XORed with the destination.
+                                             Pen                                    Pen
+                     modeXOR                 0 1            notXOR                  0 1
+
+                     Destination    0        0 1           Destination    0         1 0
+                                    1        1 0                           1        0 1
+$0003     modeBIC    Bit Clear (BIC) pen with destination ((NOT pen) AND destination). Use this
+$8003     notBIC     mode to explicitly erase (turn ofO pixels, often prior to overlaying another
+                     image. You can use notBIC to display the intersection of two images. For
+                     text, the fully colored text pixels (both foreground and background) are
+                     BICed with the destination.
+                                             Pen                                    Pen
+                     modeBIC                 0 1           notBIC                   0 1
+
+                     Destination    0        0 0           Destination    0         0 0
+                                    1        1 0                          1         0 1
+
+                                                                QulckDraw II routines     16-235
+

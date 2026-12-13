@@ -1,0 +1,44 @@
+                                   Chapter 23
+
+
+                                   Text Tool Set
+
+
+
+The Text Tool Set provides an interface between Apple II character device drivers,
+which must be executed in emulation mode, and new applications running in native
+mode. It also provides a means of redirection of I/0 through RAM-based drivers.
+The Text Tool Set makes it possible to deal with the text screen without switching
+65816 processor modes and moving to bank zero. Dispatches to RAM-based drivers
+will occur in full native mode.
+
+
+A preview of the Text Tool Set routines
+To introduce you to the capabilities of the Text Tool Set, all of its routines are
+grouped by function and briefly described in Table 23-1. These routines are
+described in detail later in this chapter, where they are separated into housekeeping
+routines (discussed in routine number order) and the rest of the Text Tool Set
+routines (discussed in alphabetical order).
+
+Table 23-1
+Text Tool Set routines and their functions
+
+Routine            Description
+
+
+Housekeeping routines
+TextBootlnit       Initializes the Text Tool Set; called only by the Tool Locator-must not be called by
+                   an application
+TextStartUp        Starts up the Text Tool Set for use by an application
+TextShutDown       Shuts down the Text Tool Set when an application quits
+TextVersion        Returns the version number of the Text Tool Set
+TextReset          Resets the Text Tool Set; called only when the system is reset-must not be called by
+                   an application
+TextStatus         Indicates whether the Text Tool Set is active
+                                                                                        (continued)
+
+
+
+
+                                                                                                      23-1
+

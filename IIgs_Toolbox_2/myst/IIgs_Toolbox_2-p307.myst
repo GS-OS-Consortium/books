@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 307
+folio: "17-7"
+---
+
+::::{routine} $0312 QDAuxShutDown
+Shuts down QuickDraw II Auxiliary when an application quits.
+
+:::{important}
+If your application has started up QuickDraw II Auxiliary, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void QDAuxShutDown()
+:::
+::::
+
+::::{routine} $0412 QDAuxVersion
+Returns the version number of QuickDraw II Auxiliary.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of QuickDraw II Auxiliary"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word QDAuxVersion()
+:::
+::::

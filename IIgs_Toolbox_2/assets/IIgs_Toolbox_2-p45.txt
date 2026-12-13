@@ -1,0 +1,66 @@
+    0                    2
+                     . . . . . . . .
+                                       3. .   4       5     6       7   8
+
+
+    1 : .. . . . ·.. -       - -- - - - -- - - -- - - - - - -
+
+
+    2
+                                                                - - - - --   The rectang le is
+    3:                                                                       defined by th e points
+                                                                             (1,2) a nd (7,6).
+    4                                                                        It encloses 24 pixels.
+
+    5 .
+
+
+    6
+
+
+
+
+    8
+
+Figure 16-11
+Rectangle
+Rectangles may have square or rounded corners. The corners of rounded-corner
+rectangles (Figure 16-12) are sections of ovals (discussed next); they are specified
+by an oval height and an oval width.
+
+
+                                                      Oval height
+
+                                                      Oval width
+
+
+
+
+Figure 16-12
+Rounded-corner rectangle
+
+Circles, ovals, arcs, and wedges
+Ellipses and portions of ellipses form another class of shapes drawn by QuickDraw II.
+An oval (Figure 16-13) is an ellipse; it is defined in the same way as a rectangle, with
+the exception that QuickDraw II is told to draw the ellipse enscribed within the
+rectangle rather than the rectangle itself. If the enclosing rectangle is a square, the
+resulting oval is a circle.
+,---------- - ------ - ----- -
+'                                                 I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+_____ _ ______________ _ ___ J
+I            ~~'!11!!1!!!1!!1!~~                  I
+
+
+Figure 16-13
+Ova l                                                                         Drawing to the screen a nd elsewhere   16-23
+

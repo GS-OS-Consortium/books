@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 208
+folio: "16-186"
+---
+
+::::{routine} $C104 OpenPoly
+Returns a handle to a polygon data structure that will be updated by future {call}`LineTo` calls.
+
+The polygon is completed by making a {call}`ClosePoly` call.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon"]
+- sp
+:::
+:::
+
+:::{errors}
+$0440 | polyAlreadyOpen | Polygon already open and being saved in current GrafPort
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Handle OpenPoly ()
+:::
+::::

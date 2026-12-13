@@ -1,0 +1,37 @@
+$9704               GetFontGlobols
+                    Returns information about the font globals record into a specified buffer. The size of
+                    the font globals record is returned by the GetFGSize routine, as described in the
+                    section "GetFGSize" in this chapter. The information represents the GrafPort's
+                    current font and does not reflect style modifications, chExtra or spExtra fields, and
+                    so on. Future versions of QuickDraw II may add more information at the end of this
+                    record, but the current fields and their order will be maintained.
+                    This call is primarily intended to provide backward compatibility. Under normal
+                    circumstances, you'll probably prefer to use the GetFontLore routine. See the section
+                    "GetFontLore" in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         fgRecPtr               Long-POINTER to space for font globals record
+
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+- - --       - - -- - ~SP
+                            I
+Errors              None
+
+C                   e xtern pascal void GetFo nt Gl ob als ( f g RecPtr )
+
+                    FontGlobalsRecPt r         fgRecPtr ;
+
+
+
+
+                                                                            QuickDraw II routiries   16-121
+

@@ -1,0 +1,38 @@
+---
+title: GetWControls
+pdf_page: 572
+folio: "25-68"
+---
+
+::::{routine} $330E GetWControls
+Returns the handle to the first control in the window's control list. The window's control list is the list of controls created by the application with calls to NewControl in the Control Manager.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, controlHandle, "HANDLE to first control in window's control list; NIL if none"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal CtlRecHndl GetWControls(theWindowPtr)
+
+    GrafPortPtr     theWindowPtr;
+```
+:::
+::::

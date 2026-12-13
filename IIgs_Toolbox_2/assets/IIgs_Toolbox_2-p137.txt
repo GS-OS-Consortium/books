@@ -1,0 +1,33 @@
+$1104              GetColorEntry
+                   Returns the value of a specified color in a specified color table.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+      tableNumber              Word-INTEGER; number of color table
+      entryNumber              Word-INTEGER; number of color to be examined
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+          color                Word-Color of entry
+                            ~SP
+
+Errors             $0450      badTableNum            Invalid table number; 0 to 15 are valid
+                   $0451      badColorNum            Invalid color number; 0 to 15 are valid
+
+C                  extern pascal Word GetColorEntry (tableNurnber , entryNumber)
+
+                   Word       tableNumber ;
+
+                   Word       entryNumber ;
+
+
+
+
+                                                                         QulckDraw II routines   16-115
+

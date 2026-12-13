@@ -1,0 +1,22 @@
+---
+title: Tool Set Dependencies and Startup Order
+pdf_page: 665
+folio: "C-1"
+---
+
+:::{div}
+:class: chapter-banner
+Appendix C
+:::
+
+# Tool Set Dependencies and Startup Order
+
+In Appendix C, the interdependencies of the tool sets are listed, and the order in which the tool sets must be started up is given.
+
+## Tool set dependencies
+
+The Tool Locator (tool set number $01) does not depend on the presence of any of the other tool sets; rather, all of the other tool sets depend on the Tool Locator. Thus, Table C-1 begins with the Memory Manager (tool set number $02) and continues in tool set number order.
+
+:::{note} Note
+The dependencies given in Table C-1 differ in some minor respects from those given in the individual tool set chapters. Those in Table C-1 are the most current at the time of publication; they were up to date as of October 1, 1987. For any further updates on the dependencies between the tool sets, check {iigs}`Apple IIGS` Technical Note #12.
+:::

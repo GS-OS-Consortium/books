@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 382
+folio: "21-22"
+---
+
+::::{routine} $0B08 GetTableAddress
+Returns the jump table address for the low-level routines (see Table 21-5).
+
+Besides the offsets to the low-level routines, the jump table contains the following three additional functions:
+
+• The oscillator table translates from generator number to oscillator number and returns the even number of the pair of oscillators.
+
+• The GCB address table points to the first location of the GCB corresponding to a generator.
+
+• The generator table translates from oscillator number to generator number.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, jumpTableAddr, "Jump table address for low-level routines"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetTableAddress()
+:::
+::::

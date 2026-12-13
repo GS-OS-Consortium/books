@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 444
+folio: "23-14"
+---
+
+::::{routine} $060C TextStatus
+Indicates whether the Text Tool Set is active.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Text Tool Set active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean TextStatus ()
+:::
+::::

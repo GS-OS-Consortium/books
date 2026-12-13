@@ -1,0 +1,31 @@
+$2BOE              GetWKind
+                   Indicates whether a specified window is a system window or an application window.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+
+     theWindowPtr              Long-POINTER to window's GrafPort
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+      windowKind               Word-Bit 15 is O for appli cation window, 1 for system window
+                            f-SP
+
+Errors             None
+
+C                  e x tern pascal Word Get WKind(theWindowPtr )
+
+                   GrafPor t Ptr     theWindowPtr ;
+
+
+
+
+25-70     Window Manager routines
+

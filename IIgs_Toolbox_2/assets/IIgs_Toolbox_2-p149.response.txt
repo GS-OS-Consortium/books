@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 149
+folio: "16-127"
+---
+
+::::{routine} $1704 GetMasterSCB
+Returns a copy of the master SCB.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, masterSCB, "Master SCB value"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+`extern pascal Word GetMasterSCB()`
+:::
+::::

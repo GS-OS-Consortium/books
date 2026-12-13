@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 300
+folio: "16-278"
+---
+
+:::{table} Table 16-12 (continued)
+QuickDraw II data structures
+| Name | Offset | Type | Definition
+|---|---|---|---
+| *PenState record* | | |
+| psPnSize | $00 | Point | Pen size
+| psPnMode | $04 | Word | Pen mode
+| psPnPat | $06 | Pattern | Pen pattern
+| psPnMask | $26 | Mask | Pen mask
+| *ROMFontRecord* | | |
+| rfFamNum | $00 | Word | Font family number of ROM font
+| rfFamStyle | $02 | Word | Style of ROM font
+| rfSize | $04 | Word | Point size of ROM font
+| rfFontHandle | $06 | FontHndl | Handle to font
+| rfNamePtr | $0A | Pointer | Pointer to font name
+| rfFBRExtent | $0E | Word | *fbrExtent* for ROM font
+:::
+
+Note: The actual assembly-language equates have a lowercase letter o in front of all of the names given in this table.
+
+:::{table} Table 16-13
+QuickDraw II error codes
+| Code | Name | Description
+|---|---|---
+| $0401 | alreadyInitialized | Attempt made to start up QuickDraw II without first shutting it down
+| $0402 | cannotReset | Never used
+| $0403 | notInitialized | Quickdraw II not initialized
+| $0410 | screenReserved | Memory Manager reported that screen memory (bank $E1 from $2000 to $9FFF) is already owned by someone else
+| $0411 | badRect | Invalid rectangle specified
+| $0420 | notEqualChunkiness | Source and destination pixels not the same type
+| $0430 | rgnAlreadyOpen | Region already being saved in current GrafPort
+| $0431 | rgnNotOpen | No region open in current GrafPort
+| $0432 | rgnScanOverflow | Region scan overflow
+| $0433 | rgnFull | Region full
+| $0440 | polyAlreadyOpen | Polygon already open
+| $0441 | polyNotOpen | Polygon not open
+| $0442 | polyTooBig | Polygon too big
+| $0450 | badTableNum | Invalid table number; 0 to 15 are valid
+| $0451 | badColorNum | Invalid color number; 0 to 15 are valid
+| $0452 | badScanLine | Invalid scan line number; 0 to 199 are valid
+| $04FF | notImplemented | Call not implemented
+:::

@@ -1,0 +1,38 @@
+---
+title: GetMaxGrow
+pdf_page: 564
+folio: "25-60"
+---
+
+::::{routine} $420E GetMaxGrow
+Returns the maximum values to which a specified window's content region can grow.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, maxGrow, "Low word = maxHeight; high word = maxWidth"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Longword GetMaxGrow (theWindowPtr)
+
+GrafPortPtr      theWindowPtr;
+```
+:::
+::::

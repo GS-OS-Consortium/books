@@ -1,0 +1,44 @@
+---
+title: StartDrawing
+pdf_page: 620
+folio: "25-116"
+---
+
+::::{routine} $4D0E StartDrawing
+Makes a specified window the current port and sets its origin. After the call, any drawing occurs inside the specified window's content area and in the proper coordinate system.
+
+:::{important}
+Do not call {call}`StartDrawing` between a {call}`BeginUpdate` and an {call}`EndUpdate` call. Also, when you have finished drawing, call the QuickDraw II routine `SetOrigin(0,0)`.
+:::
+
+{call}`StartDrawing` can be used for drawing in a window's content region outside of update events.
+
+:::{note} StartDrawing is useful only
+with standard document windows with frame scroll bars. Otherwise, only a {call}`SetPort` call is needed to make the correct port current.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void StartDrawing(theWindowPtr)
+
+GrafPortPtr        theWindowPtr;
+:::
+::::

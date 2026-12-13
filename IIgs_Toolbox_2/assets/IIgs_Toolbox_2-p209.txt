@@ -1,0 +1,44 @@
+$1804              Open Port
+                   Initializes specified memory locations as a standard GrafPort, allocates a new visible
+                   region and a new clipping region, and makes the GrafPort the current port.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         portPtr                Long-POINTER to space for GrafPort record
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             Memory Manager errors                  Returned unchanged
+
+C                  e xtern pascal v oid OpenPort (portPtr )
+
+                   GrafPortPtr          portPtr ;
+
+
+
+
+$6D04              OpenRgn
+                   Allocates temporary space and starts saving lines and framed shapes for later
+                   processing as a region definition. The routine takes no inputs; instead, it allocates
+                   memory to hold information about the region being created. When the CloseRgn
+                   routine is called, the region is created and this memory is freed.
+                   While the region is open, all calls to Line, LineTo, FrameRect, FrameOval,
+                   FrameRRect, FrameRgn, and FramePoly contribute to the region definition.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             $0430       rgnAlreadyOpen             Region already being saved in current GrafFort
+                   Memory Manager errors                  Returned unchanged
+
+C                  extern p a scal voi d Op e n Rg n ()
+                                                                            QuickDraw II routines     16-1 87
+

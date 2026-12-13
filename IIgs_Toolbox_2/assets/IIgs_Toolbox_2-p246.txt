@@ -1,0 +1,38 @@
+$9404              SetFont
+                   Sets the current font to a specified font. The call also zeros out the Grafport's Jont!D
+                   field. After the call, you can set the font ID to anything desired by using the
+                   QuickDraw II routine SetFontID (see the section "SetFontID" in this chapter).
+
+
+                   Important
+                   Under most circumstances, your application should work with the Font Manager
+                   to set the font It needs. Use this call only If your application Is handling all font
+                   manipulation by Itself.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- newFontHandle --            Long-HANDLE to font
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetFont(newFontHandle )
+
+                   FontHndl       newFontHandle ;
+
+
+
+
+16-224     QulckDraw II routines
+

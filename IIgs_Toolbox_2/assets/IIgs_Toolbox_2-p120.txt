@@ -1,0 +1,35 @@
+$7D04                 FillRgn
+                      Fills the interior of a specified region with a specified pen pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHandle                    Long- HANDLE to region
+
+
+         patternPtr                   Long-POINTER to      pattern
+
+                                 ~SP
+
+
+Stack after call
+
+    prevtous contents
+- - - - - - --
+                                I~    SP
+
+
+Errors                None
+
+C                     e xte r n pasca l v oi d Fi llRgn( rgnH a nd l e , patternPtr )
+
+                      Rgn Ha nd l e        r gnHandl e;
+
+                      Pat tern         p a tter nP tr ;
+
+
+
+
+16-98       QulckDraw II routines
+

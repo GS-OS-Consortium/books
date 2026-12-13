@@ -1,0 +1,33 @@
+$1 lOE             SelectWindow
+                   Makes a specified window the active window. This routine unhighlights the previously
+                   active window, brings the specified window in front of all other windows, highlights it,
+                   and generates appropriate activate events. Call this routine if you are not using
+                   TaskMaster and there's a mouse-down event in the content region of an inactive
+                   window.
+
+Parameters
+
+Stack before call
+    previous contents
+
+- - theWindowPtr               Long-POINTER to window's GrafFort
+
+                            f-- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f-- SP
+                           I
+Errors             None
+
+C                  e xtern pascal void SelectWindow( theWindowPtr )
+
+                   GrafPortPtr        theWindowPtr ;
+
+
+
+
+25-92      Window Manager routines
+

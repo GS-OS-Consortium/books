@@ -1,0 +1,32 @@
+---
+title: TrackZoom
+pdf_page: 633
+folio: "25-129"
+---
+
+::::{routine} $260E TrackZoom
+Tracks the mouse until the mouse button is released, highlighting the zoom region as long as the mouse location remains inside it and unhighlighting it when the mouse moves outside it.
+
+When there's a mouse-down event in the zoom region of the specified window and the application is not using TaskMaster, the application should call TrackZoom with *startX* and *startY* equal to the point where the mouse button was pressed (in global coordinates, as stored in the *where* field of the event record).
+
+The exact way a window's zoom region is highlighted depends on its window definition procedure. If the mouse button is released inside the zoom region, TrackZoom unhighlights the zoom region and returns TRUE (following which the application should eventually perform a {call}`ZoomWindow`). If the mouse button is released outside the zoom region, TrackZoom returns FALSE (in which case the application should do nothing).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, startX, "Starting X coordinate of cursor, in global coordinates"]
+- [word, startY, "Starting Y coordinate of cursor, in global coordinates"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, zoom, "BOOLEAN; TRUE if zoom region was selected, FALSE if not"]
+- sp
+:::
+:::
+::::

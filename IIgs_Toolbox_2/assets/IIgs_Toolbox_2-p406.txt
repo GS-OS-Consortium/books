@@ -1,0 +1,55 @@
+Templates for the standard Save File dialog box
+For the Save File dialog box, the item part of the template must include the following
+items in this exact orde r:
+Item               Item type                    ID
+Save button        button It e m                1
+Open button        button It e m                2
+Close button       button Item                  3
+Next button        button Item                  4
+Cancel button      button Item                  5
+Scroll bar         scrollBaritem                6
+Path               userit e m                   7
+Files              useritem                     8
+Prompt             userit e m                   9
+Filename           edi tit e m                  10
+Free sp ace        statText                     11
+Create button      button                       12
+
+
+640 mode
+Pu tDialog640        start
+                     using     Strings
+
+                     de        i ' 0 , 0 , 120 , 320 '
+                     de        i '-1'
+                     de        i4 ' 0 '
+                     de        i4 ' SaveButP640 '
+                     de        i4 ' 0penButP640 '
+                     de        i4 ' CloseButP640 '
+                     de        i4 ' NextButP640 '
+                     de        i4 ' CaneelButP640 '
+                     de        i4 ' SerollP640 '
+                     de        i4 ' PathP640 '
+                     de        i4 ' FilesP640 '
+                     de        i4 ' PromptP640 '
+                     de        i4 ' EditP640 '
+                     de        i4 ' StatTextP640 '
+                     de        i4 ' CreateButP640 '
+                     de        i4 ' 0 '
+
+Save ButP 64 0       de        i 1l 1
+                     de        i ' 87 , 204 , 99 , 310 '
+                     de        i ' Buttonitem '
+                     de        i4 ' SaveStr '
+                     de        i ' O'
+                     de        i 0'
+                                 1
+
+
+                     de        i4 ' 0 '
+
+
+
+
+22-8        Chapter 22 : Standard File Operations Tool Set
+

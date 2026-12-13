@@ -1,0 +1,44 @@
+$530E               WindDragRect
+                    Pulls a dotted outline of a specified rectangle around the screen, following the
+                    movements of the mouse until the mouse button is released. WindDragRect is a way
+                    of accessing the Control Manager DragRect routine. See the section "DragRect" in
+                    Chapter 4, "Control Manager," in Volume 1 for more information.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--      longspace        --·     Long-Space for result
+
+
+--    actionProcPtr      --·     Long-POINTER to routine; NIL for default
+
+
+--    dragPatternPtr     --·     Long-POINTER to pattern to use for drag outline
+
+          star-tX                Word-X coordinate of starting point, in global coordinates
+          startY                 Word-Y coordinate of starting point, in global coordinates
+
+--     dragRectPtr       --·     Long-POINTER to RECT data structure of rectangle to be dragged
+
+
+--     limitRectPtr      --·     Long-POINTER to RECT of limit rectangle
+
+
+--     slopRectPtr       -- ·    Long-POINTER to RECT of slop rectangle
+
+         dragFlag                Word-Bit flag customizing drag rectangle (see Figure 4-25 in Volume 1)
+                                ~SP
+
+
+Stack after call
+     previous contents
+
+        moveDelta                Long-High word = amount X changed; low word = amount Y changed
+
+
+
+
+                                                                  Window Manager routines        25- 133
+

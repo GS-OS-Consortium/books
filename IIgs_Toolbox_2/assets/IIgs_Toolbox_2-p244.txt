@@ -1,0 +1,31 @@
+$8E04                SetCursor
+                     Sets the cursor to an image passed in a specified cursor record. If the cursor is
+                     hidden, it remains hidden and appears in the new form when it becomes visible
+                     again. If the cursor is visible, it appears in the new form immediately. See the section
+                     "Cursors" in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+         cursorPtr               Long-POINTER to cursor record
+
+                               f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors               Memory Manager errors             Returned unchanged
+
+C                    extern pascal void SetCursor( c ur sorPtr )
+
+                     Pointer       cursorPtr;
+
+
+
+
+16-222      QulckDraw II routines
+

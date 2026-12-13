@@ -1,0 +1,58 @@
+close box: The small white box on the left side of      copy: To duplicate something by selecting it and
+the title bar of an active window. Clicking it closes   choosing Copy from the Edit menu. A copy of the
+the window.                                             selected portion is placed on the Clipboard,
+                                                        without affecting the original selection.
+color table: One table of 16 lookup tables in
+Apple IIGS memory. The table lists the available        C string: An ASCII character string terminated
+color values for a scan line.                           by a null character (ASCII value = 0). Compare
+                                                        Pascal string.
+compaction: The rearrangement of allocated
+blocks in memory to open up larger contiguous           C-type string: Same as C string.
+areas of free space.
+                                                        current font: The font currently being used by
+compiler: A program that produces object files          QuickDraw II to draw text.
+(containing machine-language code) from source
+                                                        cursor: A symbol displayed on the screen,
+files written in a high-level language such as C.
+                                                        marking where the user's next action will take effect
+Compare assembler.
+                                                        or where the next character typed from the
+content region: The area in a window in which           keyboard will appear.
+your application presents information to the user.
+                                                        cursor record: The data structure that defines
+control: An object in a window with which the           the height and width of the cursor, the image of the
+user, using the mouse, can cause instant action         cursor, the mask controlling the appearance of the
+with visible results or change settings to modify a     cursor, and the hot spot defining where the image
+future action.                                          of the cursor will be placed by the mouse.
+control definition procedure: A procedure               cut: To remove something by selecting it and
+used to define the appearance and behavior of a         choosing Cut from the Edit menu. The cut portion
+custom control.                                         is placed on the Clipboard.
+Control Manager: The Apple IIGS tool set that           data area: The name for a document as viewed in
+manages controls, which are objects on the screen       a window. The data area is the entire document,
+that the user can manipulate with the mouse to          only a portion of which (the visible region) may be
+cause instant action or change settings.                seen in the window at any one time.
+Control Panel: A desk accessory that lets the user      data bank register: A register in the 65C816
+change certain system parameters, such as speaker       processor that contains the high-order byte of the
+volume, display colors, and configuration of slots      24-bit address that references data in memory.
+and ports.
+                                                        data structure: A specifically formatted item of
+control record: A data structure that defines the       data or a form into which data may be placed.
+appearance and behavior of a control.
+                                                        DB register: See data bank register.
+coordinate plane: A two-dimensional grid
+                                                        dead character: A character with a character
+defined by QuickDraw II. All drawing commands
+                                                        width of 0.
+are located in terms of coordinates on the grid.
+                                                        default button: The button in a dialog box whose
+coordinates: X and Y locations on the
+                                                        action will be executed if the user presses the
+QuickDraw II coordinate plane. Most QuickDraw II
+                                                        Return key.
+routines accept and return coordinates in the
+order (Y,X).
+
+
+
+G-6        Glossary
+

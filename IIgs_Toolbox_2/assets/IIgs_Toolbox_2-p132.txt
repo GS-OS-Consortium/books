@@ -1,0 +1,26 @@
+$A304              GetBackColor
+                   Returns the value of the bgColor field from the GrafPort.
+
+Parameters
+
+Stack before call
+    previous contents
+         wordspace           Word- Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+        backColor            Word-INTEGER; value of bgColor field
+                            ~SP
+
+Errors             None
+
+C                  extern p a scal Word GetBackColor ()
+
+
+
+
+16-110     QulckDraw II routines
+

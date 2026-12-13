@@ -1,0 +1,65 @@
+bit plane: A method of representing images in         busy flag: A feature that informs the Scheduler
+computer memory. In a bit plane, consecutive bits     whether a currently needed resource is busy or
+in memory specify adjacent pixels in the image; if    available .
+more than one bit is required to completely
+                                                      button: (1) A pushbutton-like image in dialog
+specify the state of a pixel, more than one bit
+                                                      boxes where the user clicks to designate, confirm,
+plane is used for the image. Compare chunky
+                                                      or cancel an action. See also check box, radio
+pixels.
+                                                      button. (2) A button on a mouse or other pointing
+block: (1) A unit of data storage or transfer,        device. See also mouse button.
+typically 512 bytes. (2) A contiguous region of
+                                                      byte: A unit of information consisting of 8 bits. A
+computer memory of arbitrary size, allocated by
+                                                      byte can have any value between O and 255, which
+the Memory Manager. Also called memory
+                                                      may represent an instruction, a letter, a number, a
+block.                                                punctuation mark, or another character. See also
+block device: A device that transfers data to or      bit, kilobyte, megabyte.
+from a computer in multiples of 1 block (512 bytes)
+                                                      C: A high-level programming language. One of
+of characters at a time. Disk drives are block
+                                                      the languages available for the Apple IIGS
+devices. Also called block J/0 device.
+                                                      Programmer's Workshop.
+block 1/0 device: See block device.
+                                                      cancel: To stop an operation, such as the setting
+Boolean logic: A mathematical system in which         of page-setup values in a dialog box, without
+every expression evaluates to one of two values,      saving any results produced up to that point.
+usually referred to as 'TRUE or FALSE.
+                                                      Cancel: One of two predefined item ID numbers
+Boolean variable: A variable that can have one        for dialog box buttons (Cancel= 2). Compare OK.
+of two values, usually referred to as 'TRUE or
+                                                      caret: A symbol that indicates where something
+FALSE .
+                                                      should or will be inserted in text. On the screen it
+bottom scroll bar: The scroll bar the user selects    designates the insertion point, and is usually a
+to scroll horizontally through the data in a          vertical bar (I).
+window.
+                                                      carry flag: A status bit in the microprocessor
+boundary rectangle: A rectangle, defined as           indicating whether an accumulator calculation has
+part of a QuickDraw II loclnjo record, that           resulted in a carry out of the register. Also called
+encloses the active area of the pixel image and       cjlag.
+imposes a coordinate system on it. Its top left
+                                                      CDA: See classic desk accessory.
+corner is always aligned on the first pixel in the
+pixel map.                                            CDA menu: The menu on which classic desk
+                                                      accessories are listed; the user selects the menu by
+boundsRect: The GrafPort field that defines the
+                                                      pressing Control-Apple-Escape. See also classic
+port's boundary rectangle.
+                                                      desk accessory.
+buffer: A holding area of the computer's
+                                                      c flag: See carry flag.
+memory where information can be stored by one
+program or device and then read, perhaps at a
+different rate, by another; for example, a print
+buffer.
+
+
+
+
+G-4        Glossary
+

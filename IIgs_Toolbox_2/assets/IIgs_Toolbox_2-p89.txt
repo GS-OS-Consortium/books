@@ -1,0 +1,44 @@
+$0504              QDReset
+                   Resets QuickDraw II; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0604              QDStatus
+                   Indicates whether QuickDraw II is active.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace               Word- Space for result
+                            ~SP
+
+
+Stack ofter call
+
+    previous contents
+        activeFlag             Word-BOOLEAN; TRUE if QuickDraw II active, FALSE if inactive
+                           ~SP
+
+Errors             None
+
+C                  e xt ern pascal Boolean QD St atus()
+
+
+
+
+                                                          QulckDraw II housekeeping routines          16-67
+

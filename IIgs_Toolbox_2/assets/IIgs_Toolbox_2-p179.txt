@@ -1,0 +1,32 @@
+$0704              lnflateTextBuffer
+                   Ensures that the text buffer is big enough to handle a font with the specified width and
+                   height, increasing it if necessary.
+                   This routine is usually used only by the Font Manager, but you may need it if your
+                   application is dealing with fonts without the Font Manager's help.
+
+Parameters
+
+Stack before call
+    previous contents
+        newWidth                Word-INTEGER; width of font
+       newHeight                Word-INTEGER; height of font
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void InflateTextBuffer (newWidth ,newHeight)
+
+                   Word        newWidth;
+                   Word        newHeight;
+
+
+
+
+                                                                        QuickDraw II routines       16-157
+

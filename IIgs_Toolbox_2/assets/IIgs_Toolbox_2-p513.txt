@@ -1,0 +1,44 @@
+Window regions
+Every window has a content region-the area in which your application draws-
+and a frame region-the outline of the entire window plus any standard window
+controls. Together, the content and frame regions make up the structure region.
+The content region is bounded by the rectangle you specify when you create the
+window (that is, the rectangle specified in the portRect field of the window's
+GrafPort). This region is where your application presents information to the user.
+A window may also have any of the following regions within the window frame:
+• Go-away region, a close box in the active window. Clicking in this region closes
+  the window.
+• Drag region, the title bar. Dragging in this region pulls an outline of the window
+  across the screen, moves the window to a new location, and makes it the active
+  window (unless it was already the active window or unless the Apple key was held
+  down).
+• Grow region, the size box. Dragging in this region pulls the lower right corner of
+  an outline of the window across the screen with the window's origin fixed, resizes
+  the window, and makes it the active window (unless it was already the active window
+  or unless the Apple key was held down).
+• Zoom region, the zoom box in the active window. Clicking in this region toggles
+  from the current position and size to a maximum size and back again.
+Clicking in any region of an inactive window makes it the active window.
+
+
+
+
+Data and content areas and scroll bars
+Windows act like a microfiche machine. What is seen in the window's content region
+is like what is seen on the viewer. Similarly, the window's data area is what the
+microfiche is to the viewer. Through the content region, the user can see part of the
+data area unless the content region is large enough to view the entire data area.
+Scroll bars are the devices used for scrolling the data area through the content region
+and showing the relationship between the data area and content region. Because
+scroll bars are handled by the Control Manager, the Control Manager must be
+loaded and started up before scroll bars can be used in windows. The following
+paragraphs explain how standard window scroll bars act in relationship to windows.
+The scroll bar is like a reduced cross section of the work area. The scroll thumb has
+the same ratio to the page region as the content region has to the data area, as
+illustrated in Figure 25-5.
+
+
+
+
+                                                    Data and content areas and scroll bars   25-9
+

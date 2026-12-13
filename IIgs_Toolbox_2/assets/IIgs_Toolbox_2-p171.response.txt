@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 171
+folio: "16-149"
+---
+
+::::{routine} $9D04 GetTextMode
+Returns the current text mode. See Table 16-10 in the section "SetTextMode" in this chapter for the modes used only for text.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textMode, "INTEGER; text mode (see Table 16-10 in \"SetTextMode\")"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetTextMode ()
+:::
+::::

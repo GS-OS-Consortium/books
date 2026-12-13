@@ -1,0 +1,50 @@
+Table 25-1 (continued)
+Window Manager routines and their functions
+
+Ro utine               Description
+
+Window record and global access routines
+GetFirstWindow         Returns a pointer to the first window in the window list (the window may not be the
+                       active window)
+GetNextWindow          Returns a pointer to the next window in the window list after a specified window;
+                       returns NIL if the specified window is the last window in the window list
+GetWKind               Indicates whether a specified window is a system window or an application
+                       window
+SetWFrame              Sets the bit flag that describes a specified window's frame type
+GetWFrame              Returns the bit flag that describes a specified window's frame type
+GetStructRgn           Returns a handle to a specified window's structure region
+GetContentRgn          Returns a handle to a specified window's content region
+GetUpdateRgn           Returns a handle to a specified window's update region
+GetDefFroc             Returns a pointer to the routine that is called to draw, hit test, and otherwise
+                       define a window's frame and behavior
+SetDefFroc             Sets the pointer to the routine that is called to draw, hit test, and otherwise define
+                       a window's frame and behavior
+GetWControls           Returns the handle to the first control in the window's control list
+SetZoomRect            Sets the rectangle to be used as the content's zoomed or unzoomed size for a
+                       specified window
+GetZoomRect            Returns a pointer to the rectangle to be used as the content's zoomed or
+                       unzoomed size for a specified window
+GetSysWFlag            Indicates whether a specified window is a system or an application window
+SetSysWindow           Marks a specified window as a system window
+Ge tContentOrigin      Returns the values used by TaskMaster to set the origin of the window's GrafFort
+                       when handling an update event
+SetContentOrigin       Sets the origin of the window's GrafFort when handling an update event
+SetContentOrigin2      Sets the origin of the window's GrafPort when handling an update event and
+                       allows the application to scroll or not scroll the window's content region
+SetOriginMask          Specifies the mask used to put the horizontal origin on a grid
+StartDrawing           Makes a specified window the current port and sets its origin
+GetDataSize            Returns the height and width of the data area of a specified window
+SetDataSize            Sets the height and width of the data area of a specifed window
+GetMaxGrow             Returns the maximum values to which a specified window's content region can
+                       grow
+SetMaxGrow             Sets the maximum values to which a specified window's content region can grow
+GetScroll              Returns the number of pixels by which TaskMaster will scroll the content region
+                       when the user selects the arrows on window frame scroll bars
+Se tScroll             Sets the number of pixels by which TaskMaster will scroll the content region when
+                       the user selects the arrows on window frame scroll bars
+                                                                                                 (c ontinu ed)
+
+
+
+                                                A preview of the Window Manager ro utines               25-3
+

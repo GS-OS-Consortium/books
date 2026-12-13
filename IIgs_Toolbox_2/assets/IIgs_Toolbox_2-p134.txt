@@ -1,0 +1,31 @@
+$D504                GetCharExtra
+                     Returns the chExtra field from the Grafport.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace              Long-Space for result
+
+                             ~ SP
+
+
+
+Stack after call
+
+    previous contents
+
+         charExtra               Long-FIXED; value of chExtra field
+
+                             ~SP
+
+Errors               None
+
+C                    extern pascal Fixed GetCharExtra ()
+
+
+
+
+16-112     QulckDraw II routines
+

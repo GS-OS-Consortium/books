@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 211
+folio: "16-189"
+---
+
+::::{routine} $5904 PaintOval
+Paints the interior of a specified oval using the current pen mode and pen pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void PaintOval(rectPtr)
+
+Rect *rectPtr;
+:::
+::::

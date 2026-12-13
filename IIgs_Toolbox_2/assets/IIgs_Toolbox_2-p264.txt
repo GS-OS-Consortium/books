@@ -1,0 +1,28 @@
+$1D04              SetPortloc
+                   Sets the current port's loclnjo record to specified location information.
+
+Parameters
+
+Stack before call
+    previous contents
+         loclnjoPtr              Long-POINTER to    location information
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+- - -- - - - - ~ S P
+                           I
+Errors                    None
+
+C                  extern pascal vo i d SetPortLoc (locinfoPtr )
+
+                    LocinfoPtr       locinfoPtr ;
+
+
+
+
+16-242      QuickDraw II routines
+

@@ -1,0 +1,25 @@
+---
+title: Function execution environment
+pdf_page: 658
+folio: "A-10"
+---
+
+## Function execution environment
+
+When your function is called, the machine is in full native mode and the following three registers are set with specific information to make the function's job easier:
+
+- A register = low-order word of entry in WAPT for tool
+- Y register = high-order word of entry in WAPT for tool
+- X register = function number and tool set number
+
+When the function is called, the stack looks like this:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, outputSpace, "Space for output"]
+- [word, input1, "First input"]
+- [word, input2, "Second input"]
+- [word, inputLast, "Last input"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::

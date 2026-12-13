@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 567
+folio: "25-63"
+---
+
+::::{routine} $4F0E GetRectInfo
+Sets the information rectangle to the coordinates of the information bar rectangle. If there is no information bar in the specified window, the coordinates of the RECT data structure pointed to by *infoRectPtr* will all be 0. The coordinate system will be local to the window's frame; that is, 0,0 will be the upper left corner of the window. The coordinates can be used to set the position of objects that will be drawn in the information bar.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoRectPtr, "POINTER to destination RECT where rectangle will be stored"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetRectInfo ( infoRectPtr , theWindowPtr )
+
+    Rect *infoRectPtr ;
+
+    GrafPortPtr theWindowPtr ;
+:::
+::::

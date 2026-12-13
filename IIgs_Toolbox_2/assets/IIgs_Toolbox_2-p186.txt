@@ -1,0 +1,35 @@
+$6504                lnvertArc
+                     Inverts the pixels in the interior of a specified arc.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--         rectPtr          --·      Long-POINTER to RECT specifying enclosing rectangle
+
+          startAngle                 Word-INTEGER; starting angle in degrees
+           arcAngle                  Word-INTEGER; arc angle in degrees
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+ --------~SP
+                                 I
+Errors               None
+
+C                    extern pascal void InvertArc (rectPtr ,s tartAngle , arcAngle )
+
+                       Rect *rectPtr ;
+
+                       Integer        startAngle ;
+
+                       Integer        arcAngle ;
+
+
+
+
+16- 164     QulckDraw II routines
+

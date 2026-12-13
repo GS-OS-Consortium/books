@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 107
+folio: "16-85"
+---
+
+::::{routine} $8304 EqualPt
+Indicates whether two points are equal (two equal points have the same Y and X coordinates).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, point1Ptr, "POINTER to first POINT"]
+- [long, point2Ptr, "POINTER to second POINT"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, equalFlag, "BOOLEAN; TRUE if points are equal, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean EqualPt(point1Ptr,point2Ptr)
+
+Point *point1Ptr;
+
+Point *point2Ptr;
+:::
+::::

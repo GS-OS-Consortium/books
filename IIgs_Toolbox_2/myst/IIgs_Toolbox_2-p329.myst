@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 329
+folio: "18-13"
+---
+
+::::{routine} $030A SANEShutDown
+Shuts down the SANE Tool Set.
+
+:::{important}
+If your application has started up the SANE Tool Set, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SANEShutDown ()
+:::
+::::
+
+::::{routine} $040A SANEVersion
+Returns the version number of the SANE Tool Set.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of SANE Tool Set"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word SANEVersion ()
+:::
+::::

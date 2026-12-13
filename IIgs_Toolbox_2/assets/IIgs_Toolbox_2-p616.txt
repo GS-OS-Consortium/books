@@ -1,0 +1,43 @@
+$380E              SetZoom Rect
+                   Sets the rectangle to be used as the content's zoomed or unzoomed size for a specified
+                   window. If the window is currently in a zoomed state (that is, bit 2, the jZoomed bit,
+                   is set to 1 in the wFrame flag-see the section "NewWindow" in this chapter),
+                   wZoomSizePtr should point to a RECT data structure that specifies the window's
+                   unzoomed size and position.
+                   If the window is currently in an unzoomed state (that is, the jZoomed bit is set to 0),
+                   wZoomSizePtr should point to a RECT data structure that specifies the zoomed size
+                   and position of the window. The rectangle will be used as the window's content region
+                   (port) the next time the window is zoomed by a call to ZoomWindow.
+
+Parameters
+
+Stack before call
+    previous contents
+
+     wZoomSizePtr              Long-POINTER to rectangle to be used as content's zoomed size
+
+
+-- theWindowPtr                Long-POINTER to window's GrafFort
+
+                            ~SP
+
+Stack after call
+
+ previous contents
+- - - - - - --
+                           I~SP
+
+
+Errors             None
+
+C                  e xtern pascal v oid SetZoomRect(wZoomSizePtr , theWindowPtr )
+
+                   Rect *wZoomSiz e Ptr ;
+
+                   Gra f PortPtr      the Wind o wPtr ;
+
+
+
+
+25- 11 2   Window Manager routines
+

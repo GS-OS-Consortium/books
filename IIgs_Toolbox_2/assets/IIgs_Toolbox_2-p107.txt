@@ -1,0 +1,37 @@
+$8304                EqualPt
+                     Indicates whether two points are equal (two equal points have the same Y and X
+                     coordinates).
+
+Parameters
+
+Stack before call
+      previous contents
+         wordspace                  Word-Space for result
+
+ --      potnt1Ptr          --·     Long-POI NTER to first POI NT
+
+
+ --      point2Ptr          --·     Long-POINTER to second POINT
+
+                                  ~SP
+
+
+Stack after call
+
+      previous contents
+          equa!Flag                Word-BOOLEAN; 1RUE if points are equal, FALSE if not
+                                  ~SP
+
+Errors               None
+
+C                    extern pascal Boolean Equa1Pt(point1Ptr , point2Ptr )
+
+                     Point *pointlPtr ;
+
+                     Point *point2Ptr ;
+
+
+
+
+                                                                       QuickDraw II routines      16-85
+

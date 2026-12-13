@@ -1,0 +1,52 @@
+Table D-1 (continued)
+Routines by tool set/routine number
+Number     Routine               Number   Routine                Number    Routine
+
+Integer Math Tool Set            $1AOC    WriteLine              $1FOE     End Update
+(Chapter 9)                      $1BOC    ErrWriteLine           $200E     GetWMgrPort
+$1DOB      Frac2Fix              $1COC    WriteString            $210E     PinRect
+$1EOB      Fix2X                 $1DOC    ErrWriteString         $220E     Hilite Window
+$1FOB      Frac2X                $1EOC    TextWriteBlock         $230E     ShowHide
+$200B      X2Fix                 $1FOC    ErrWriteBlock          $240E     BringToFront
+$210B      X2Frac                $200C    WriteCString           $250E     Wind.NewRes
+$220B      Int2Hex               $210C    ErrWriteCString        $260E     TrackZoom
+$230B      Long2Hex              $220C    ReadChar               $270E     ZoomWindow
+$240B      Hex2Int               $230C    TextReadBlock          $280E     SetWRefCon
+$250B      Hex2Long              $240C    ReadLine               $290E     GetWRefCon
+$260B      Int2Dec                                               $2AOE     GetNextWindow
+$270B      Long2Dec              Window Manager
+                                 (Chapter 25)
+                                                                 $2BOE     GetWKind
+$280B      Dec2Int                                               $2COE     GetWFrame
+$290B      Dec2Long              $010E     WindBootinit
+                                 $020E     WindStartUp           $2DOE     SetWFrame
+$2AOB      Hexit                                                 $2EOE     GetStructRgn
+                                 $030E     WindShutDown
+Text Tool Set                    $040E     WindVersion           $2FOE     GetContentRgn
+(Chapter 23)                     $050E     WindReset             $300E     GetU pdateRgn
+$010C      TextBootinit          $060E     WindStatus            $310E     GetDefFroc
+$020C      TextStartUp           $090E     NewWindow             $320E     SetDefFroc
+$030C      TextShutDown          $0AOE     CheckUpdate           $330E     GetWControls
+$040C      TextVersion           $OBOE     CloseWindow           $340E     SetOriginMask
+$050C      TextReset             $0COE     Desktop               $350E     GetinfoRefCon
+$060C      TextStatus            $0DOE     SetWTitle             $360E     SetinfoRefCon
+$090C      SetinGlobals          $0EOE     GetWTitle             $370E     GetZoomRect
+$0AOC      SetOutGlobals         $0FOE     SetFrameColor         $380E     SetZoomRect
+$0BOC      SetErrGlobals         $100E     GetFrameColor         $390E     RefreshDesktop
+$0COC      GetinGlobals          $110E     SelectWindow          $3AOE     InvalRect
+$0DOC      GetOutGlobals         $120E     Hide Window           $3BOE     InvalRgn
+$0EOC      GetErrGlobals         $130E     ShowWindow            $3COE     ValidRect
+$0FOC      SetinputDevice        $140E     SendBehind            $3DOE     ValidRgn
+$100C      SetOutputDevice       $150E     FrontWindow           $3EOE     GetContentOrigin
+$110C      SetErrorDevice        $160E     SetinfoDraw           $3FOE     SetContentOrigin
+$120C      GetinputDevice        $170E     FindWindow            $400E     GetDataSize
+$130C      GetOutputDevice       $180E     TrackGoAway           $410E     SetDataSize
+$140C      GetErrorDevice        $190E     MoveWindow            $420E     GetMaxGrow
+$150C      InitTextDev           $1AOE     DragWindow            $430E     SetMaxGrow
+$160C      CtlTextDev            $1BOE     GrowWindow            $440E     GetScroll
+$170C      StatusTextDev         $1COE     SizeWindow            $450E     SetScroll
+$180C      WriteChar             $1DOE     TaskMaster            $460E     GetPage
+$190C      ErrWriteChar          $1EOE     Begin Update          $470E     SetPage
+
+0-6        Appendix D: List of Routines by Tool Set Number and Routine Number
+

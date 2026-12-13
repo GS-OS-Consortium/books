@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 645
+folio: "25-141"
+---
+
+:::{table} Table 25-12 (continued)
+Window Manager constants
+| Name | Value | Description
+|---|---|---
+| varCode values | |
+| wDraw | $00 | Draw window frame command
+| wHit | $01 | Hit test command
+| wCalcRgns | $02 | Compute regions command
+| wNew | $03 | Initialization command
+| wDispose | $04 | Dispose command
+| wFrame values | |
+| fHilited | $0001 | Window is highlighted
+| fZoomed | $0002 | Window is zoomed
+| fAllocated | $0004 | Window record was allocated
+| fCtlTie | $0008 | State of window's controls tied to state of window
+| fInfo | $0010 | Window has an information bar
+| fVis | $0020 | Window is visible
+| fQContent | $0040 | Select window if mouseDownEvt in inactive<br>window's content
+| fMove | $0080 | Window can be dragged
+| fZoom | $0100 | Window has a zoom box
+| fFlex | $0200 | Data height and width are flexible
+| fGrow | $0400 | Window has a size box
+| fBScroll | $0800 | Window has a horizontal scroll bar
+| fRScroll | $1000 | Window has a vertical scroll bar
+| fAlert | $2000 | Alert-type window frame
+| fClose | $4000 | Window has a close box
+| fTitle | $8000 | Window has a title bar
+| Record sizes | |
+| windSize | $145 | Size of window record
+| wmTaskRecSize | $16 | Size of task record
+:::

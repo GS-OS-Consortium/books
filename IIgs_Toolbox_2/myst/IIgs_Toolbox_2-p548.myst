@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 548
+folio: "25-44"
+---
+
+::::{routine} $1A0E DragWindow
+Pulls around a dotted outline of a specified window, following the movements of the mouse until the mouse button is released. When the button is released, DragWindow calls MoveWindow to move the specified window to the location to which it was dragged. The window will be dragged and moved in its current plane.
+
+When there is a mouse-down event in the drag region of the specified window and TaskMaster is not being used, the application should call DragWindow with *startY*, *startX* equal to the point where the mouse button was pressed (in global coordinates, as stored in the *where* field of the event record).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, grid, "Drag resolution, zero for default (see Table 25-7)"]
+- [word, startX, "Starting X coordinate of cursor, in global coordinates"]
+- [word, startY, "Starting Y coordinate of cursor, in global coordinates"]
+- [word, grace, "Grace buffer around bounds"]
+- [long, boundsRectPtr, "POINTER to RECT structure for cursor boundary, NIL for default"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DragWindow(grid, startX, startY, grace, boundsRectPtr, theWindowPtr)
+
+    Word        grid;
+
+    Integer     startX;
+
+    Integer     startY;
+
+    Word        grace;
+
+    Rect        *boundsRectPtr;
+
+    GrafPortPtr theWindowPtr;
+:::
+::::

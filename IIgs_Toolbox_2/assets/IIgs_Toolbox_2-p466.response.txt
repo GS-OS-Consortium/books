@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 466
+folio: "23-36"
+---
+
+## Assembly-language examples
+
+### BASIC example
+
+```
+        PEA    0000                ; BASIC type
+
+        PEA    000                 ; in slot 3
+
+        PEA    003
+
+        _SetInputDevice
+```
+
+### RAM-based example
+
+```
+        PEA    002                 ; RAM-based type
+
+        PEA    label/256           ; RAM driver location
+
+        PEA    label
+
+        _SetInputDevice
+```

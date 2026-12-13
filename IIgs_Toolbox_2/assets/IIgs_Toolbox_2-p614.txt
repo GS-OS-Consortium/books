@@ -1,0 +1,38 @@
+$280E              SetWRefCon
+                   Sets a value that is inside a specified window record and is reserved for the
+                   application's use.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         wRefCon                  Long-Value of wRefCon field
+
+
+ -- theWindowPtr                  Long-POINTER to window's Grafport
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+ - - - - -- --
+                              I
+                              f- SP
+
+
+Errors             None
+
+C                  extern pascal void SetWRefCon (wRefCon , theWindowPtr )
+
+                   Long int        wRefCon ;
+
+                   GrafPortPtr         theWindowPtr ;
+
+
+
+
+25-110     Window Manager routines
+

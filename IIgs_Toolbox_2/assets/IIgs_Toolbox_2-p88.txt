@@ -1,0 +1,46 @@
+$0304              QDShutDown
+                   Shuts down QuickDraw II when an application quits.
+
+
+                   Important
+                   If your application has started up QulckDraw II, the application must make this
+                   call before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             Memory Manager errors             Returned unchanged
+
+C                  ext ern pascal voi d QDSh utDown()
+
+
+
+
+$0404              QDVersion
+                   Returns the version number of QuickDraw II.
+
+Parameters
+
+
+Stack before call
+
+    previous contents
+       wordspace               Word- Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo             Word- Version number of QuickDraw II
+                            ~SP
+
+Errors             None
+
+C                  extern pa s cal Wo rd QDVer s ion ()
+
+
+
+
+16-66      QulckDraw II housekeeping routines
+

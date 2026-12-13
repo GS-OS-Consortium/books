@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 602
+folio: "25-98"
+---
+
+::::{routine} $320E SetDefProc
+Sets the pointer to the routine that defines a window's frame and behavior. See the section "Defining Your Own Windows" in this chapter for an explanation of what a definition procedure does.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wDefProcPtr, "POINTER to window's definition procedure"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetDefProc (wDefProcPtr, theWindowPtr);
+
+LongProcPtr     wDefProcPtr;
+GrafPortPtr     theWindowPtr;
+:::
+::::

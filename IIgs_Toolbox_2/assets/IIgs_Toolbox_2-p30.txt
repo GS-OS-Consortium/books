@@ -1,0 +1,48 @@
+Table 16-1 (continued)
+QuickDraw II routines and their functions
+
+Routine              Description
+
+Calculations with regions
+UnionRgn               Calculates the smallest region that contains every point that is in either source
+                       region and places the result in a destination region
+DiffRgn                Calculates the difference of two regions and places the difference in a destination
+                       region
+XorRgn                 Calculates the difference between the union and the intersection of two regions and
+                       places the result in a destination region
+PtlnRgn                Checks to see whether the pixel below and to the right of a specified point is within a
+                       specified region
+RectlnRgn              Checks whether a specified rectangle intersects a specified region
+EqualRgn               Indicates whether two regions are equal
+EmptyRgn               Indicates whether a specified region is empty
+Calculations with polygons
+OpenPoly               Returns a handle to a polygon data structure that will be updated by future LineTo
+                       calls
+ClosePoly              Completes the polygon definition process started with an OpenPoly call
+Kil!Poly               Disposes of a specified polygon
+OffsetPoly             Offsets a specified polygon by specified horizontal and vertical displacements
+Mapping and scaling utllltles
+MapPt                  Maps a specified point from a source rectangle to a destination rectangle
+MapRect                Maps a specified rectangle from a source rectangle to a destination rectangle
+MapRgn                 Maps a specified region from a source rectangle to a destination rectangle
+MapPoly                Maps a specified polygon from a source rectangle to a destination rectangle
+ScalePt                Scales a specified point from a source rectangle to a destination rectangle
+Cursor-handling routines
+SetCursor              Sets the cursor to an image passed in a specified cursor record
+GetCursorAdr           Returns a pointer to the current cursor record
+HideCursor             Hides the cursor by decrementing the cursor level
+ShowCursor             Shows the cursor by incrementing the cursor level
+ObscureCursor          Hides the cursor until the mouse moves
+InitCursor             Reinitializes the cursor
+Misce ll aneous QulckDraw II utilities
+Random                 Returns a pseudorandom number in the range -32768 to 32767
+SetRandSeed            Sets the seed value for the random number generator
+GetPixel               Returns the pixel below and to the right of a specified point
+GetAddress             Returns a pointer to a specified table
+SetintUse              Indicates to the cursor drawing code whether the code should use scan line
+                       interrupts
+SetStdProcs            Sets up a specified record of pointers for customizing QuickDraw II operations
+
+
+16-8         Chapter 16: QuickDraw II
+

@@ -1,0 +1,57 @@
+---
+title: ""
+pdf_page: 406
+folio: "22-8"
+---
+
+### Templates for the standard Save File dialog box
+
+For the Save File dialog box, the item part of the template must include the following items in this exact order:
+
+:::{table}
+| Item | Item type | ID
+| Save button | buttonItem | 1
+| Open button | buttonItem | 2
+| Close button | buttonItem | 3
+| Next button | buttonItem | 4
+| Cancel button | buttonItem | 5
+| Scroll bar | scrollBarItem | 6
+| Path | userItem | 7
+| Files | userItem | 8
+| Prompt | userItem | 9
+| Filename | editItem | 10
+| Free space | statText | 11
+| Create button | button | 12
+:::
+
+#### 640 mode
+
+```
+PutDialog640        start
+                    using     Strings
+
+                    dc        i'0,0,120,320'
+                    dc        i'-1'
+                    dc        i4'0'
+                    dc        i4'SaveButP640'
+                    dc        i4'OpenButP640'
+                    dc        i4'CloseButP640'
+                    dc        i4'NextButP640'
+                    dc        i4'CancelButP640'
+                    dc        i4'ScrollP640'
+                    dc        i4'PathP640'
+                    dc        i4'FilesP640'
+                    dc        i4'PromptP640'
+                    dc        i4'EditP640'
+                    dc        i4'StatTextP640'
+                    dc        i4'CreateButP640'
+                    dc        i4'0'
+
+SaveButP640         dc        i'1'
+                    dc        i'87,204,99,310'
+                    dc        i'ButtonItem'
+                    dc        i4'SaveStr'
+                    dc        i'0'
+                    dc        i'0'
+                    dc        i4'0'
+```

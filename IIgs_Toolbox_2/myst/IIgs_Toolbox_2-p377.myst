@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 377
+folio: "21-17"
+---
+
+### Parameter block
+
+The values for the parameter block are shown in Figure 21-5. The effective output sample rate can be calculated as follows:
+
+*freqOffset* = ((32 x Output sample rate in hertz)/1645)
+
+For more detailed information on these settings, refer to the {iigs}`Apple IIGS Hardware Reference`.
+
+:::{record} Sound parameter block
+:label: fig-sound-parameter-block
+- ["$0", long, waveStart, "Starting address of wave"]
+- [word, waveSize, "Waveform size in pages"]
+- [word, freqOffset, "Output sample rate"]
+- [word, docBuffer, "DOC buffer start address;<br>high-order byte significant, low-order byte = 0"]
+- [word, bufferSize, "DOC buffer size;<br>high-order byte = 0, low-order byte significant"]
+- [long, nextWavePtr, "POINTER to start of next wave's parameter block"]
+- [word, volSetting, "DOC volume setting;<br>high-order byte = 0, low-order byte significant"]
+:::

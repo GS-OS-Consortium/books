@@ -1,0 +1,29 @@
+---
+title: "Using QuickDraw II"
+pdf_page: 61
+folio: "16-39"
+---
+
+## Using QuickDraw II
+
+This section discusses how the QuickDraw II routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+QuickDraw II depends on the presence of the tool sets shown in Table 16-6 and requires that at least the indicated version of the tool set be present.
+
+:::{table} QuickDraw II—other tool sets required
+| Tool set number | | Tool set name | Minimum version needed
+| --- | --- | --- | ---
+| $01 | #01 | Tool Locator | 1.0
+| $02 | #02 | Memory Manager | 1.0
+| $03 | #03 | Miscellaneous Tool Set | 1.0
+:::
+
+The first QuickDraw II call your application must make is {call}`QDStartUp`. Conversely, when you quit your application, you must make the {call}`QDShutDown` call.
+
+All graphic operations are performed in *GrafPorts*. Before a *GrafPort* can be used, it must be opened with the {call}`OpenPort` routine. Normally, you don't call {call}`OpenPort` yourself—in most cases, your application will draw into a window you've created with Window Manager routines, and these routines call {call}`OpenPort` to create the window's *GrafPort*. Similarly, a *GrafPort*'s regions can be disposed of by the {call}`ClosePort` routine. When you call the Window Manager to close or dispose of a window, it calls these routines for you.
+
+In an application that uses multiple windows, each is a separate *GrafPort*. If your application draws into more than one *GrafPort*, you can call {call}`SetPort` to set the *GrafPort* you want to draw in. At times, you may need to preserve the current *GrafPort*; you can do this by calling {call}`GetPort` to save the current port, {call}`SetPort` to set the port you want to draw in, and then {call}`SetPort` again when you need to restore the previous port.
+
+Some toolbox routines return or expect points that are expressed in a common, global coordinate system; others use local coordinates. For example, when the Event Manager reports an event, it gives the mouse location in global coordinates, but your application may need to know where the mouse location is in the window's local coordinates. The {call}`GlobalToLocal` routine lets you convert global coordinates to local coordinates, and the {call}`LocalToGlobal` routine lets you do the reverse.
+
+The {call}`SetOrigin` routine will adjust a *GrafPort*'s local coordinate system. If your application performs scrolling, you'll use {call}`ScrollRect` to shift the pixels of the image and then use {call}`SetOrigin` to readjust the coordinate system after the shift.

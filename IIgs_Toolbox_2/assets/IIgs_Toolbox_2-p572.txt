@@ -1,0 +1,34 @@
+$330E                GetWControls
+                     Returns the handle to the first control in the window's control list. The window's
+                     control list is the list of controls created by the application with calls to NewControl in
+                     the Control Manager.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+
+     theWindowPtr                Long- POINTER to window's GrafPort
+
+                              f-SP
+
+
+Stack after call
+    previous contents
+-- contra/Handle                 Long-HANDLE to first control in window's control list; NIL if none
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal CtlRecHndl Ge tWCo ntrols (theWindo wPtr )
+
+                     GrafPortPtr        theWindowPtr ;
+
+
+
+
+25-68       Window Manager routines
+

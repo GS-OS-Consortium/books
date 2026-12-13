@@ -1,0 +1,37 @@
+$020C        TextStartUp
+             Starts up the Text Tool Set for use by an application. Your application should make a
+             TextStartUp call before making any other Text Tool Set calls.
+             •!• Note : At the time of publication, the TextStartUp call was not an absolute
+                 requirement because the Tool Locator was automatically starting up the Text Tool
+                 Set at boot time. However, you should make the call anyway to guarantee that your
+                 application remains compatible with all future versions of the system.
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            extern pascal void TextStartUp ()
+
+
+
+
+$030C        TextShutDown
+             Shuts down the Text Tool Set when an application quits.
+
+
+             Important
+             If your application has started up the Text Tool Set, the application must make
+             this call before it quits.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            extern pascal void TextShutDown ()
+
+
+
+
+                                                  Text Tool Set housekeeping routines           23-11
+

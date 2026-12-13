@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 535
+folio: "25-31"
+---
+
+In the previous simple examples, everything had origins of 0,0. However, one of the powerful features of windows is their ability to scroll to show more data than the screen allows. In the next example, the window has not moved, but the user has scrolled the picture using the bottom scroll bar (see Figure 25-17). When the user moved the thumb on the scroll bar, the rectangle (0,10,20,30) was scrolled (moved) to (0,0,20,20). Then the origin of the window was changed to 0,10, and the exposed rectangle on the right side was redrawn in an update event.
+
+After the scrolling occurred, the application would pass the coordinate of 10 to draw the left side of the house and {call}`QuickDraw II` would compute 10 minus -40 to get the global coordinate of 50. Now, a minor problem arises: the Window Manager needs every window to have an origin of 0,0 for it to move, grow, and overlap windows. This feature may eventually change, but for now, whenever the Window Manager is called, the origin of every window must be 0,0.
+
+:::{figure} figures/25-17.png
+:label: fig-25-17
+Scrolling and window origins
+:::
+
+For example, whenever {call}`TaskMaster` calls your update routine, it switches to the window's port and sets its origin; in this example it would be {call}`SetOrigin`(0,10). Then you can draw in the window's local coordinates. When you have finished drawing and return to {call}`TaskMaster` it performs a {call}`SetOrigin`(0,0).
+
+Even though changing the origin does not change the screen, any drawing outside of your update routine without setting the origin would have undesirable results. Drawing your house with the origin still at 0,0 would produce two houses, one shifted 10 pixels to the right of the other. To draw outside of your update routine, you need to first set the origin either yourself or through a {call}`StartDrawing` call and then perform a {call}`SetOrigin`(0,0) to put it back.
+
+In short, when drawing outside of your update routine, you must perform a {call}`StartDrawing` call before drawing and a {call}`SetOrigin`(0,0) when you are finished drawing. This is also true when you are performing a hit test in your content region; the event position must be converted to local coordinates.

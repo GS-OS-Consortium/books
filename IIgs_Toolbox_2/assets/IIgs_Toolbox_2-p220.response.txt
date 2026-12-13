@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 220
+folio: "16-198"
+---
+
+You can also use the following alternate form of the call:
+
+```c
+extern pascal void PPToPort (srcLocPtr, srcRectPtr, dest, transferMode)
+
+LocInfoPtr      srcLocPtr;
+
+Rect            *srcRectPtr;
+
+Point           dest;
+
+Word            transferMode;
+```

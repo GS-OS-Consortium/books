@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 70
+folio: "16-48"
+---
+
+**ascent:** Number of pixel rows above the common base line in the font rectangle.
+
+**descent:** Number of pixel rows below the base line in the font rectangle. Note that *fRectHeight* = *ascent* + *descent*.
+
+**nDescent:** Negative of descent.
+
+:::{note} Typical fonts
+For typical fonts—those in which the font rectangle at least touches its character origin—*ascent* and *descent* will be non-negative, and *kernMax* and *nDescent* will be nonpositive. However, fonts can be designed without these restrictions.
+:::
+
+**fontType:** QuickDraw II ignores this field.
+
+**firstChar:** ASCII code of the first defined character in the font.
+
+**lastChar:** ASCII code of the last defined character of the font.
+
+**widMax:** Maximum character width (pen displacement) of any character in the font, measured in pixels.
+
+**owTLoc:** Offset, in words, from this field to the font offset/width table (*owTable*). By adding $2 \times$ *owTLoc* to the memory address of this field, you get a pointer to the *owTable*. There is no corresponding field for the location table in the font record; to get a pointer to the *locTable*, you must subtract $2 \times$ (*lastChar* - *firstChar* + 3) from the *owTable* pointer.
+
+**leading:** Recommended number of blank pixel rows between the descent row of one line of text and the ascent row of the next. Applications may use this or not, as they please.
+
+**rowWords:** Width of the font strike, in words. This is discussed further in the next section, "Font Strike."
+
+### Font strike
+
+The **font strike** (called *bitImage* in the font definition) is a one-bit-per-pixel pixel image consisting of the character images of every defined character in the font, placed sequentially in order of increasing ASCII code from *firstChar* to *lastChar* + 1. The character images in the font strike abut each other; no blank columns are left between them; see Figure 16-29.
+
+:::{figure} figures/fig-16-29.png
+:label: fig-16-29
+Part of a font strike
+:::

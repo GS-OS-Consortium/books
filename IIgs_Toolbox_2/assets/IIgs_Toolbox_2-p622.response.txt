@@ -1,0 +1,41 @@
+---
+title: TaskMaster
+pdf_page: 622
+folio: "25-118"
+---
+
+::::{routine} $1D0E TaskMaster
+Calls {call}`GetNextEvent` and looks in the event part of the task record to see if it can handle the event. If no event is returned by {call}`GetNextEvent`, 0 is returned in *taskCode*. For further description of TaskMaster’s activities, see the following section “TaskMaster Pseudocode.”
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, taskMask, "Mask used by TaskMaster to call GetNextEvent"]
+- [long, taskRecPtr, "POINTER to Window Manager task record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, taskCode, "Code indicating action to be taken; 0 = no further task to perform"]
+- sp
+:::
+:::
+
+:::{errors}
+$0E03 | taskMaskErr | Reserved bits not clear in *wmTaskMask* field of task record
+:::
+
+:::{c}
+extern pascal Word TaskMaster (taskMask, taskRecPtr);
+
+Word          taskMask;
+
+WmTaskRecPtr  taskRecPtr;
+:::
+::::

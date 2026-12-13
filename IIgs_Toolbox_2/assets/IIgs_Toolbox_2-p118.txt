@@ -1,0 +1,42 @@
+$C004                 FillPoly
+                      Fills the interior of a specified polygon with a specified pen pattern. Because
+                      polygons are treated differently than other closed shapes, the frame of the polygon (if
+                      drawn) is not completely filled. See the section "Polygons" in this chapter for more
+                      information .
+
+
+                      Important
+                      Because this call allocates and deallocates some temporary memory space,
+                      Memory Manager errors can occur.
+
+
+Parameters
+
+Stack before call
+    prevtous contents
+         polyHandle                   Long-HANDLE to polygon
+
+
+         patternPtr                   Long-POINTER to pattern
+
+                                  ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - -- -- ~ S P
+                                  I
+Errors                Memory Manager errors                Returned unchanged
+
+C                     e x tern p a sc al void Fi llPoly (pol y Ha ndle , patte r nPtr )
+
+                      Ha nd le        pol yHan d l e;
+
+                      Patt e rn        patter n Ptr ;
+
+
+
+
+16-96       QulckDraw II routines
+

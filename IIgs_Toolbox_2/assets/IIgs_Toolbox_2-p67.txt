@@ -1,0 +1,46 @@
+Each character has a number associated with it. This number, called the character
+width and found in the offset/width table, is the number of pixels the pen position is
+to be advanced after the character is drawn. This is different from the image width,
+and the distinction between the two is important. For example, the space character
+has O image width but does have some positive character width, which determines the
+size of the space. Some characters have a nonzero image width but a O character
+width; an example of this is an umlaut, which is meant to be typed over a vowel. The
+umlaut is drawn first, and then the vowel is drawn with the same pen location.
+Characters with O character width are called dead characters.
+Also associated with every character in a font are its base line and its character
+origin. The base line is a horizontal line that separates the image into two sets of
+rows, one set above and one below. (Remember that in QuickDraw II, as in
+QuickDraw, horizontal and vertical lines fall between pixels rather than running
+through them.) The position of the base line depends on the font's ascent and
+descent fields; it is chosen so there are ascent rows above it and descent rows below.
+The base line will be in the same horizontal position for every character in the font.
+Any foreground pixels of a character image that lie below the base line are
+collectively called the character's descender. Most characters don't have a
+descender, but in an average font, characters like q and y do.
+The ascent line is the horizontal line just above the top row of a character; the
+descent line is the line just below the bottom row. These will be the same for every
+character in the font.
+The character origin of a character is a point on the base line used to position the
+character for drawing. This point may be between pixels of the character image, to
+the right of them, or to the left. (Here, note that points lie between pixels, not on
+them.) Its location relative to the character image can be calculated by the character
+offset in the offset/width table, as detailed in later sections of this chapter. When the
+character is drawn, it is placed in the destination pixel image so that its character
+origin coincides with the current pen location.
+For many letters, the character origin is located on the left edge of the character
+image so that, when the character is drawn, its leftmost foreground pixels fall just to
+the right of the pen. Sometimes the character origin is between pixels of the
+character image (or, rarely, entirely to the right of the image). When such a
+character is drawn, some of its pixels will fall to the left of the pen position. This is
+called kerning to the left. In such a case, the distance, in pixels, from the character
+origin to the left edge of the character is called the character's leftward kern.
+When character-image pixels fall to the right of the new pen position after the
+character is drawn, the character is said to kern to the right. The kernMax field in a
+font is concerned only with kerning to the left. Kerning in either direction can cause
+letters to overlap each other. See Figures 16-26 and 16-27.
+
+
+
+
+                                                                Fonts and text In QulckDraw II   16-45
+

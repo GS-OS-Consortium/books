@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 243
+folio: "16-221"
+---
+
+::::{routine} $0E04 SetColorTable
+Sets a specified color table to specified values. The 16 color tables are stored starting at $9E00. Each table takes $20 bytes. Each word in the table represents one of 4,096 colors. The high-order nibble of the high-order byte is ignored.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, tableNumber, "Word—INTEGER; number of table whose color values will be set"]
+- [long, srcTablePtr, "Long—POINTER to color table"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0450 | badTableNum | Invalid table number; 0 to 15 are valid
+:::
+
+:::{c}
+extern pascal void SetColorTable(tableNumber, srcTablePtr)
+
+Word        tableNumber;
+
+ColorTable  srcTablePtr;
+:::
+::::

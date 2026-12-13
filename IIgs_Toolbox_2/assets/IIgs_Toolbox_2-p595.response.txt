@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 595
+folio: "25-91"
+---
+
+::::{routine} $390E RefreshDesktop
+Redraws the entire desktop and all the windows. This routine can be useful when the entire screen is clobbered by some application-specific, non-Window Manager operation.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, redrawRect, "POINTER to RECT of rectangle to redraw; NIL for entire screen"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void RefreshDesktop (redrawRect)
+
+Rect *redrawRect;
+:::
+<span></span>
+::::

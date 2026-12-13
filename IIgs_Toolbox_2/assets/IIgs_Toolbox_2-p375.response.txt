@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 375
+folio: "21-15"
+---
+
+::::{routine} $0E08 FFStartSound
+Enables the DOC to start generating sound on a particular generator. If this call is made to a generator that is already active, the previous sound-generation process is terminated and the new sound process is started.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genNumFFSynth, "Channel, generator, and type (see Figure 21-4)"]
+- [long, pBlockPtr, "POINTER to parameter block for sound (see Figure 21-5)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0812 | noSAppinitErr | No SoundStartUp call made
+$0813 | invalGenNumErr | Invalid generator number
+$0814 | synthModeErr | Synthesizer mode error
+$0815 | genBusyErr | Generator already in use
+:::
+
+:::{c}
+extern pascal void FFStartSound(genNumFFSynth,pBlockPtr)
+
+Word genNumFFSynth;
+
+Pointer pBlockPtr;
+:::
+::::
+
+(continued)

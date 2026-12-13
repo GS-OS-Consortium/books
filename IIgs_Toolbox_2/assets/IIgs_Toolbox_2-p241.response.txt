@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 241
+folio: "16-219"
+---
+
+::::{routine} $C604 SetClipHandle
+Sets the *clipRgn* handle field in the GrafPort to a specified value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to clipping region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetClipHandle (rgnHandle)
+
+RgnHandle          rgnHandle;
+:::
+<span></span>
+::::

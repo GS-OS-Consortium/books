@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 228
+folio: "16-206"
+---
+
+::::{routine} $CD04 SaveBufDims
+Saves QuickDraw II's buffer-sizing information in an eight-byte record. You can use this routine when you want your application to change temporarily (but be able to restore) the size of the QuickDraw II buffers. The buffer-sizing record is shown in Figure 16-36.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, sizeInfoPtr, "POINTER to space for record (see Figure 16-36)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SaveBufDims(sizeInfoPtr)
+
+    BufDimRecPtr          sizeInfoPtr;
+:::
+::::
+
+### Buffer-sizing record
+
+The eight-byte record created by {call}`SaveBufDims` is shown in Figure 16-36.
+
+:::{record} BufDimRec
+:label: fig-16-36
+- ["$0", word, maxWidth, "Application-defined maximum pixel image width"]
+- ["2", word, textBufHeight, "Current text buffer height, in pixels"]
+- ["4", word, textBufferWords, "Current text buffer width, in words"]
+- ["6", word, fontWidth, "Equal to maxFBR Extent"]
+:::

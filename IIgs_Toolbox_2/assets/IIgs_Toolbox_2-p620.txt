@@ -1,0 +1,42 @@
+$4DOE              Start Drawing
+                   Makes a specified window the current port and sets its origin. After the call, any
+                   drawing occurs inside the specified window's content area and in the proper
+                   coordinate sys tem.
+
+
+                   Important
+                   Do not ca ll StartDrawing between a BeginUpdate and an EndUpdate call. Also ,
+                   when you have finished drawing, call the QuickDraw II routine SetOrigin(O,O).
+
+                   StartDrawing can be used for drawing in a window's content region outside of update
+                   events .
+                   •:• Note: StartDrawing is useful only with standard document windows with frame
+                     scroll bars. Otherwise, only a SetPort call is needed to make the correct port
+                     current.
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- theWindowPtr                Long-POINTER to window's GrafFort
+
+                            f-- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f-- SP
+                           I
+Errors             None
+
+C                  extern pascal void StartDrawing(theWindowPtr)
+
+                   GrafPortPtr        theWindowPtr ;
+
+
+
+
+25-116     Window Manager routines
+

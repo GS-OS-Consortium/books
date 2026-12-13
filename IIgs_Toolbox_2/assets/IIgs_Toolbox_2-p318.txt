@@ -1,0 +1,47 @@
+The SANE Tool Set comprises the usual tool set housekeeping routines and the
+routines SANEFP816, SANEElems816, and SANEDecStr816 that serve as entry points
+for the major pieces of SANE code. Each call to SANEFP816, SANEElems816, or
+SANEDecStr816 passes an opword parameter specifying the operation to be
+performed. For example, the opword $0206 passed to SANEFP816 indicates "divide
+by a value of type single."
+This chapter describes only the basic functions of the SANE routines and the
+differences between the 6SC816 version and the 6502 version. SANE functions are
+completely documented in the Apple Numerics Manual, which you will need if you
+use SANE routines in your application.
+
+
+
+
+A preview of the SANE Tool Set routines
+To introduce you to the capabilities of the SANE Tool Set, all SANE Tool Set routines
+are grouped by function and briefly described in Table 18-1. These routines are
+described in detail later in this chapter, where they are separated into housekeeping
+routines (discussed in routine number order) and the rest of the SANE Tool Set
+routines (discussed in alphabetical order).
+
+Table 18-1
+SANE Tool Set routines and their functions
+Routine             Description
+
+
+Housekeeping routines
+SANEBootlnit        Initializes the SANE Tool Set; called only by the Tool Locator-must not be called
+                    by an application
+SANEStartup         Starts up the SANE Tool Set for use by an application
+SANEShutDown        Shuts down the SANE Tool Set when an application quits
+SANEVersion         Returns the version number of the SANE Tool Set
+SANEReset           Resets the SANE Tool Set; called only when the system is reset-must not be called
+                    by an application
+SANEStatus          Indicates whether the SANE tool set is active
+SANE routines
+SANEDecStr816       Contains numeric scanners and formatter
+SANEElems816        Contains elementary functions, financial functions, and a random-number
+                    generator
+SANEFP816           Contains basic arithmetic operations, comparsions, conversions, environmental
+                    control, and IEEE auxiliary operations
+
+
+
+
+18-2       Chapter 18: SANE Tool Set
+

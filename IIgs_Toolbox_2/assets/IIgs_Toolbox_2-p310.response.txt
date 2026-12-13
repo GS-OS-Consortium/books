@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 310
+folio: "17-10"
+---
+
+::::{routine} $0912 CopyPixels
+Copies a pixel image from one place to another, stretching or compressing it as necessary to make the source pixels fit the destination rectangle.
+
+If the destination *locInfo* record is the same as the *locInfo* record of the current GrafPort, the pixels are also clipped to the GrafPort's visible and clipping regions.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, srcLocPtr, "POINTER to locInfo record of source rectangle"]
+- [long, destLocPtr, "POINTER to locInfo record of destination rectangle"]
+- [long, srcRect, "POINTER to RECT defining source rectangle"]
+- [long, destRect, "POINTER to RECT defining destination rectangle"]
+- [word, xferMode, "Pen mode"]
+- [long, maskRgn, "HANDLE to mask region"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CopyPixels(srcLocPtr, destLocPtr, srcRect, destRect, xferMode, maskRgn)
+
+LocInfoPtr srcLocPtr;
+
+LocInfoPtr destLocPtr;
+
+Rect *srcRect;
+
+Rect *destRect;
+
+Word xferMode;
+
+RgnHandle maskRgn;
+:::
+::::

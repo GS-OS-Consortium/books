@@ -1,0 +1,35 @@
+(None)           Write register
+                  Writes a one-byte parameter to any register in the DOC. The call is made through the
+                  appropriate jump table address provided by a GetTableAddress call. To write to an
+                  oscillator register that corresponds to a generator, take the following steps:
+                  1 . Take the oscillator number from the oscillator table.
+                  2. Add 1 to access the odd oscillator of the pair.
+                  3. Add the base register of the specific register.
+                  4. Make the Write Register call through the Write Register routine's address in the
+                     jump table.
+                  This routine leaves the sound GLU in auto-increment and register access modes.
+
+Parameters        The stack is not affected by this call. Instead, the following registers are used:
+
+
+Relevant registers before call
+e = O; native mode
+m = 1; 8-bit accumulator
+x = O; 16-bit index registers
+Accumulator (8-bit) = data to write
+X = DOC register number
+
+
+Relevant registers after call
+
+None
+
+Errors            None
+
+C                 Call cannot be made from C.
+
+
+
+
+21-30     Sound Tool Set low-level routines
+

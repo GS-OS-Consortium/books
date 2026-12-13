@@ -1,0 +1,38 @@
+---
+title: TrackGoAway
+pdf_page: 631
+folio: "25-127"
+---
+
+::::{routine} $180E TrackGoAway
+Tracks the mouse until the mouse button is released, highlighting the go-away region as long as the mouse location remains inside it and unhighlighting it when the mouse moves outside it.
+
+When there's a mouse-down event in the go-away region of the specified window and the application is not using TaskMaster, the application should call {call}`TrackGoAway` with *startX* and *startY* equal to the point where the mouse button was pressed (in global coordinates, as stored in the *where* field of the event record).
+
+The exact way a window's go-away region is highlighted depends on its window definition procedure. If the user releases the mouse button while the cursor is inside the go-away region, {call}`TrackGoAway` unhighlights the go-away region and returns TRUE (following which the application should eventually perform a {call}`CloseWindow`). If the user releases the mouse button while the cursor is outside the go-away region, {call}`TrackGoAway` returns FALSE (in which case the application should do nothing).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, startX, "Starting X coordinate of cursor, in global coordinates"]
+- [word, startY, "Starting Y coordinate of cursor, in global coordinates"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, goAway, "BOOLEAN; TRUE if go-away selected when button released, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

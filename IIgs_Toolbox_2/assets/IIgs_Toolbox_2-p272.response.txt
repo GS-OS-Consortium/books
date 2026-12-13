@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 272
+folio: "16-250"
+---
+
+::::{routine} $1204 SetSCB
+Sets the SCB (scan line control byte) to a specified value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, scanLine, "Word—INTEGER; scan line whose SCB is to be set"]
+- [word, newSCB, "Word—INTEGER; new value for SCB"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0452 | badScanLine | Invalid scan line number; 0 to 199 are valid
+:::
+
+:::{c}
+extern pascal void SetSCB(scanLine,newSCB)
+
+Word scanLine;
+
+Word newSCB;
+:::
+::::

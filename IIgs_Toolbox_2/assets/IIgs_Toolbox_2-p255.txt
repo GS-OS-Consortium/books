@@ -1,0 +1,28 @@
+$3204              SetPenMask
+                   Sets the pen mask to a specified mask.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         maskPtr               Long-POINTER to pen mask
+
+                            f-SP
+
+
+Stack after call
+
+I   prevtous contents      If-   SP
+
+
+Errors             None
+
+C                  extern pascal void SetPenMask(maskPtr)
+
+                   Mask      maskPtr ;
+
+
+
+
+                                                            QulckDraw II routines   16-233
+

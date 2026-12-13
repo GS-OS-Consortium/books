@@ -1,0 +1,41 @@
+                                     Appendix B
+
+
+                                      Tool Set
+                                      Error Codes
+
+
+
+In Appendix B, the tool set error codes are listed and summarized in error number
+order. If a tool set error has not occurred, the carry flag (c flag) will not be set and
+the accumulator will contain $0000.
+
+Table 8-1
+Tool set error codes
+Code          Name                           Description
+
+System failure codes
+$0001         pdosUnClrndintE rr             Unclaimed interrupt (ProDOS 16)
+$0004         divByZeroErr                   Division by 0
+$000A         pdosVCBErr                     Volume control block unusable (ProDOS 16)
+$000B         pdosFCBErr                     File control block unusable (ProDOS 16)
+$000C         pdosBlkOErr                    Block zero allocated illegally (ProDOS 16)
+$000D         pdosintShdwErr                 Interrupt with I/0 shadowing off (ProDOS 16)
+$0015         segLoaderlErr                  Segment Loader error
+$0017         sPackageOErr                   Can't load a package
+$0018         packagelErr                    Can't load a package
+$0019         package2Err                    Can't load a package
+$00 1A        package3Err                    Can't load a package
+$001B         package4Err                    Can't load a package
+$001C         packageSErr                    Can't load a package
+$00 1D        package6Err                    Can't load a package
+$001E         package7Err                    Can't load a package
+$0020         package8Err                    Can't load a package
+$0021         package9Err                    Can't load a package
+                                                                                (continued)
+
+
+
+
+                                                                                              B-1
+

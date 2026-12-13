@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 615
+folio: "25-111"
+---
+
+::::{routine} $0D0E SetWTitle
+Changes the title of a specified window to a specifed title and redraws the window. The string pointed to by *titlePtr* must be a Pascal-type string.
+
+:::{important}
+The string pointed to by *titlePtr* must not be changed or moved.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, titlePtr, "POINTER to new title"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetWTitle (titlePtr, theWindowPtr);
+
+Pointer        titlePtr;
+
+GrafPortPtr        theWindowPtr;
+:::
+::::

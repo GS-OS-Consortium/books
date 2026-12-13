@@ -1,0 +1,41 @@
+Standard File Operations Tool Set summary
+This section briefly summarizes the constants and data structures contained in the
+Standard File Operations Tool Set. There are no tool set error codes for the Standard
+File Operations Tool Set.
+
+
+Important
+These definitions are provided in the appropriate Interface file.
+
+
+Table 22-4
+Standard File Operations Tool Set constants
+
+Name                       Value     Description
+
+
+Filter procedure results
+noDisplay                  $0000     Don't display file
+no Select                  $0001     Display file, but don't allow user to select it
+displaySelect              $0002     Display file and allow user to select it
+
+Table 22-5
+Standard File Operations Tool Set data structures
+
+Name                Offset         Type            Definition
+
+
+Reply record
+good                $00            Boolean         TRUE for Open, FALSE for Cancel
+fileType            $02            Word            ProDOS file type
+auxFileType         $04            Word            ProDOS aux file type
+fileName            $06            16 bytes        Name of the file in prefix .0
+ful!Pathname        $16            129 bytes       Full pathname of selected file
+Note: The actual assembly-language equates have a lowercase letter o in front of all of the
+names given in this table .
+
+
+
+
+22-32        Chapter 22: Standard Fi le Operations Tool Set summary
+

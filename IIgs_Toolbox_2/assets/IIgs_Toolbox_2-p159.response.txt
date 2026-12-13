@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 159
+folio: "16-137"
+---
+
+::::{routine} $1C04 GetPort
+Returns a pointer to the current GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resultPtr, "POINTER to GrafPort"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal GrafPortPtr GetPort()
+:::
+::::

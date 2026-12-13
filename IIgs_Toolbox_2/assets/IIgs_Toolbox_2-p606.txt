@@ -1,0 +1,33 @@
+$360E              SetlnfoRefCon
+                   Sets the value associated with the draw information bar routine for a specified window.
+                   That value is reserved for use by the applicaton.
+
+Parameters
+
+Stack before call
+    previous contents
+         infoRefCon            Long-Value to pass to draw information bar routine
+
+-- theWindowPtr                Long-POINTER to window's GrafFort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents ·
+---------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetinfoRefCon(in foRefCon , theWindowPtr )
+
+                   Longword       infoRefCon ;
+
+                   GrafPortPtr       theWindowPtr ;
+
+
+
+
+25- 102     Window Ma nager routines
+

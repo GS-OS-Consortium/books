@@ -1,0 +1,45 @@
+These concepts are illustrated in Figure 16-17.
+
+
+                   Character width
+
+                                         Ascent line
+
+
+
+
+                                                         Font
+                                         Character       height
+                                         rectangle
+                                         Base line
+                                     ' - Next character origin
+                                         Descent line _)
+
+                 Image width
+
+Figure 16-17
+Character
+
+When a character is drawn, it's placed so its character origin coincides with the
+current pen position. The character image's 1 bits, as mentioned, determine the
+foreground pixels. (The O bits of the character image are background pixels, but
+they are not the character's only background pixels. The precise definition of
+background pixels is provided later in this section.)
+After the character is drawn, the pen is automatically advanced by the character
+width. The next character drawn will have its character origin at this new pen
+position (if the pen hasn't been moved first). Characters drawn one after the other
+are thus strung out horizontally in the expected manner.
+For most characters in most fonts, the character image will lie between the old pen
+position and the new one. In fact, the new pen position will usually be several pixels
+to the right of the rightmost pixels of the character image; this supplies the small
+amount of blank space between characters. However, some characters in some fonts
+may have foreground pixels that lie to the left of the old pen position or to the right of
+the new pen position (or both). This is called kerning. When kerning occurs, the
+character images of adjacent characters (that is, characters drawn one after another)
+may possibly overlap.
+
+
+
+
+                                                        Drawing to the screen and elsewhere   16-27
+

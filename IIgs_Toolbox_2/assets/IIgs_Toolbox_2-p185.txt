@@ -1,0 +1,41 @@
+$7004              lnsetRgn
+                   Shrinks or expands a specified region. All points on the region boundary are moved
+                   inward a distance of dHhorizontally and dVvertically. If dHor dVis negative, the
+                   points are moved outward in that direction. InsetRgn leaves the region centered on
+                   the same position but moves the outline. InsetRgn of a rectangular region works just
+                   like InsetRect.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       rgnHandle       --·      Long-HANDLE to region being inset
+
+            dH                    Word-INTEGER; horizontal displacement
+            dV                    Word-INTEGER; vertical displacement
+                               f-SP
+
+
+Stack after call
+
+     previous contents
+- - -- - -- -
+                              If- SP
+
+
+Errors             Memory Manager errors                Returned unchanged
+
+C                  e x tern pascal v oid Inse tRgn (rgnHandle,dH,dV)
+
+                   RgnHa ndle          r gn Ha ndle ;
+
+                   I nteger        d H;
+
+                   Integer         d V;
+
+
+
+
+                                                                        QulckDraw II routines    16-163
+

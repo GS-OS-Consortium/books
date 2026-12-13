@@ -1,0 +1,42 @@
+Installing your tool set
+Before you make any calls to a user tool set, you must install it into the system. You
+do this by calling the Tool Locator routine SetTSPtr. SetTSPtr takes three inputs on
+the stack as follows:
+
+Stack before SetTSPtr
+
+     previous contents
+       userOrSystem                Word-$0000 = system tool set, $8000 = user tool set
+          tsNum                    Word-Tool set number of the tool set
+
+--        j)JtPtr           - ·    Long-POINTER to function pointer table for tool set
+
+                                  f-SP
+When SetTSPtr is called, your tool is installed in the system and its boot initialization
+function call is executed. The following example illustrates installation of a sample
+user tool:
+
+,---------------------------------------------------------------------------------
+Install             START
+
+                    clc                           Switch to full native mode and
+                    xce                           save initial state
+                    php
+
+                    rep #$30                      16- bit re gisters
+
+                    PushWord $8000                Signal a user tool
+                    PushWord #$23                 Put the tool number on the stack
+                    PushLong #CallTable           Point to call table
+                     SetTSPtr
+
+                    plp                           Restore machine state
+                    xce
+                    rts
+                    END
+
+
+
+
+A-6         Appendix A: Writing Your Own Tool Set
+

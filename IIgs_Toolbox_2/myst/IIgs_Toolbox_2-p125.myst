@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 125
+folio: "16-103"
+---
+
+::::{routine} $BC04 FramePoly
+Draws the frame of a specified polygon using the current pen mode, pen pattern, and pen size. The polygon is framed with a series of {call}`LineTo` calls.
+
+:::{important}
+If this call is used, parts of the frame are not affected by {call}`ErasePoly` and {call}`FillPoly` calls. You can, for example, erase the frame by using another {call}`FramePoly` call using the background pattern. In addition, if a region is open, this command contributes to the region definition; this can cause Memory Manager errors to occur.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "LONG—HANDLE to polygon"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void FramePoly(polyHandle)
+
+Handle          polyHandle;
+:::
+::::

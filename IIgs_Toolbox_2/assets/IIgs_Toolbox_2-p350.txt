@@ -1,0 +1,37 @@
+$0D16              GetScrap
+                   Copies scrap information of the appropriate type to a specified handle, setting the
+                   handle to the correct size.
+                   •:• Note: To copy the desk scrap to the LineEdit scrap, use the LineEdit routi ne
+                       LEFromScrap .
+
+Parameters
+
+Stack before call
+     previous contents
+
+         destHandle                 Long-HANDLE to scrap destination
+
+         scrap Type              Word-Scrap type; picScrap, tex tS c rap, or application defined
+                               f-SP
+
+
+Stack after call
+
+ -
+     previous contents
+     -   - - - - - - f- SP
+                               I
+Errors                $1610        badS c rapType      No scrap of this type found
+                      Memory Manager errors            Returned unchanged
+                      ProDOS errors                    Returned unchanged
+
+C                     extern pascal void GetScr a p (de s tHandle , scrapType )
+
+                      Handle         d estHandle ;
+                      Word         scrapType ;
+
+
+
+
+20-10       Scrap Manager routines
+

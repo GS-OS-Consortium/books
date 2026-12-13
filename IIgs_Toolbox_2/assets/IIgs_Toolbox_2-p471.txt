@@ -1,0 +1,39 @@
+$1EOC               TextWriteBlock
+                    Combines a specified character string with the output global masks and then writes the
+                    string to the output text device. The string is specified by the te:x:tPtr + offset
+                    parameters, with the length specified by the count parameter.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        textPtr           --·    Long-POINTER to start of ASCII text
+
+           offset                  Word-Offset within ASCII text
+           count                   Word-String length
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+--------~SP
+                              I
+Errors              Pascal device errors                Any of the errors $0C02-$0C40 as listed in the
+                                                        section "Text Tool Set Summary" at the end of this
+                                                        chapter
+
+C                   e xtern pascal void Te xt Write Bl o ck( t extP t r,o ff set , count)
+
+                    Pointer          te xtPtr ;
+
+                    Wo rd         offset ;
+
+                    Word          count ;
+
+
+
+
+                                                                            Text Tool Set routines    23-41
+

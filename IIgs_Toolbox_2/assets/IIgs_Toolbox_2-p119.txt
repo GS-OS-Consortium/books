@@ -1,0 +1,34 @@
+$5704                 FillRect
+                      Fills the interior of a specified rectangle with a specified pen pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+
+          rectPtr                   Long-POINTER to rectangle
+
+
+         patternPtr                 Long-POINTER to pattern
+
+                                f--- SP
+
+
+Stack after call
+
+    previous contents
+- - - - -- - - f--- SP
+                                I
+Errors                None
+
+C                     extern pascal void FillRect(rectPtr , patternPtr )
+
+                      Rect *rectPtr ;
+
+                      Pattern        patternPtr ;
+
+
+
+
+                                                                             QulckDraw II routines   16-97
+

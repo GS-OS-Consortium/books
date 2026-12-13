@@ -1,0 +1,37 @@
+---
+title: GetInfoDraw
+pdf_page: 562
+folio: "25-58"
+---
+
+::::{routine} $4A0E GetInfoDraw
+Returns the pointer to the routine that draws the information bar for a specified window. If the window has an information bar routine, the standard window definition procedure calls that routine whenever the window's frame needs to be drawn. See the section "Draw Information Bar Routine" in this chapter for more information about that routine.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoDrawPtr, "POINTER to routine to draw infomation bar"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal VoidProcPtr GetInfoDraw(theWindowPtr)
+    GrafPortPtr     theWindowPtr;
+```
+:::
+::::

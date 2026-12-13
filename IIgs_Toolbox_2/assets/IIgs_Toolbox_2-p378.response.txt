@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 378
+folio: "21-18"
+---
+
+::::{routine} $0F08 FFStopSound
+Halts any specified sound generators that are generating sound. Depending on the setting of a 16-bit mask passed as a parameter to the routine, any of 15 generators will be stopped if running. Each bit position in the stop-sound mask corresponds to a sound generator. Bit 0 corresponds to generator 0, bit 1 corresponds to generator 1, and so on, up to bit 15 (bit 15 must be 0). Figure 21-6 illustrates the stop-sound mask.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genMask, "Mask to stop generators (see Figure 21-6)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void FFStopSound(genMask)
+
+Word        genMask;
+:::
+::::
+
+### Stop-sound mask
+
+The values for the stop-sound mask are shown in Figure 21-6.

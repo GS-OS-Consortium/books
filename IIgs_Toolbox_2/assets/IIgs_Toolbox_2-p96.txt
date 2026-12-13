@@ -1,0 +1,32 @@
+$6E04              CloseRgn
+                   Completes the region-definition process started by an OpenRgn call. The region
+                   must have already been created by a NewRgn call, which supplies rgnHandle.
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+         rgnHandle              Long-HANDLE to region being set to a collection of points
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents      '
+- - - - - - - - f- SP
+
+
+Errors             $0431        rgnNotOpen          No region open in current GrafPort
+                   Memory Manager errors            Returned unchange d
+
+C                  e xtern pascal void CloseRgn(rgnH a ndle )
+
+                   RgnHandle          rgnHandle ;
+
+
+
+
+16-74       Qu lckDraw II routines
+

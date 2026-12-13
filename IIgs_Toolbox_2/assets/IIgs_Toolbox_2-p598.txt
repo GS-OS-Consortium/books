@@ -1,0 +1,36 @@
+$490E              SetContentDraw
+                   Sets the pointer to the routine to draw the content region of a specified window.
+                   TaskMaster calls this routine when it gets an update event for that window. See the
+                   section "Draw Content Routine" in this chapter for more infomation about the draw
+                   routine.
+
+Parameters
+
+Stack before call
+    previous contents
+     contentProcPtr            Long-POINTER to routine to draw content region
+
+
+-- theWindowPtr                Long-POINTER to window's GrafFort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetContentDraw(contentDrawPtr,theWindowPtr)
+
+                   VoidProcPtr        contentDrawPtr ;
+
+                   GrafPortPtr       theWindowPtr ;
+
+
+
+
+25-94      Window Manager routines
+

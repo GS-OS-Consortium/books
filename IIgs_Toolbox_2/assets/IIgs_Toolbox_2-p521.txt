@@ -1,0 +1,55 @@
+Windows and GrafPorts
+It's easy for your application to use windows; to the application, a window is a
+GrafPort the application can draw into with QuickDraw II routines. When you create a
+window, you specify a RECT data structure that becomes the port rectangle of the
+GrafPort in which the window contents will be drawn. The bit map for this GrafPort,
+its pen pattern, and other characteristics are the same as the default values set by
+QuickDraw II. These characteristics apply whenever the application draws in the
+window, and they can easily be changed with QuickDraw II routines.
+There is, however, more to a window than just the GrafPort in which the application
+draws. The other part of a window is called the window frame because it usually
+surrounds the rest of the window. For drawing window frames, the Window Manager
+creates a GrafPort that has the entire screen as its port rectangle.
+
+
+
+
+Window frame colors and patterns
+In addition to the standard window types and controls, the color of the window and
+controls can be selected. Each 4-bit color is an index into either the default color
+table or a color table pointed to by the wColor field in the NewWindow parameter list
+(see Table 25-8 in the section "NewWindow" in this chapter). See Chapter 16,
+"QuickDraw II," for more information about color tables.
+The color table for document and alert windows is shown in Figure 25-9.
+
+Offset     Field
+   so    frameCo/or
+                       Word -Color o f window frame and alert frame
+                              Bits 15-8 = 0      Bits 7-4 = Outline color
+    l                          Bits 3-0 = 0
+                       Word -Color of Inactive titte bar. inactive title . and active title
+    2                         Bits 15-12 =0                        Bits ll -8 =Inactive title bar color
+          titleColor
+    3                           Bits 7-4 =Inactive title color      Bits 3-0 =Color of title. close. and zoom boxes
+                       Word-Color and pattern of title bar
+    4                         Bits 15-8 = $0000 = Solid . SOOOl = Dither. $0002 = Lined         Bits 7-4 = Pattern color
+         tBarColor
+    5                         Bits 3-0 = Background color
+                       Word-Color of size box and alert frame's middle outline
+    6                         Bits 15-12 = Color of alert frame's middle outline               Bits l Hl = 0
+         growColor
+    7                           Bits 7-4 =Interior color of size box when not selected          Bits 3-0 =Interior color of size box when selected
+                       Word -Color of information bar and alert frame's Inside outline
+    8                         Bits 15-12 = Color of alert frame's Inside outline               Bits l l-8 = 0
+         infoColor
+    9                                7- 4 = Interior color of information bar                  Bits 3--0 = 0
+
+
+Figure 25-9
+Document and alert window color table
+
+
+
+
+                                                                                Window frame colors a nd pa tterns                                   25- 17
+

@@ -1,0 +1,29 @@
+$4904                 GetSysField
+                      Returns the value of the sysField field of the GrafPort.
+
+Parameters
+
+Stack before call
+    prevtous contents
+
+          longspace               Long-Space for result
+
+                               f-SP
+
+
+Stack after call
+    previous contents
+
+          sysFteld                Long- Current sysFteld value
+
+                               f-SP
+
+Errors                None
+
+C                     extern p a scal Longint GetSysField ()
+
+
+
+
+16- 146      QuickDraw II routines
+

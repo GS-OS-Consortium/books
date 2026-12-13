@@ -1,0 +1,64 @@
+scan line: A single horizontal line of pixels on         shut down: To remove from memory or
+the screen. It corresponds to a single sweep of the      otherwise make unavailable, as a tool set that is no
+electron gun in the video display tube.                  longer needed or an application that has quit.
+scan line control byte (SCB): A byte in                  single mode: In the List Manager, a selection
+memory that controls certain properties, such as         mode that allows the user to select only one
+available colors and number of pixels, for a scan        member of a list at once; that is, when the user
+line on the Apple IIGS. Each scan line has its own       drags the mouse, the selection moves from one
+SCB.                                                     member to another.
+SCB: See scan line control byte.                         65C816: The microprocessor used in the
+                                                         Apple IIGS. The 65C816 is a CMOS device with a
+Scheduler: The Apple IIGS tool set that manages
+                                                         16-bit data bus and a 24-bit address bus.
+requests to execute interrupted software that is not
+reentrant. If, for example, an interrupt handler         6502: The microprocessor used in the Apple II,
+needs to make system software calls, it must do so       Apple II Plus, and early models of the Apple Ile.
+through the Scheduler because ProDOS 16 is not           The 6502 is an NMOS device with 8-bit data
+reentrant. Applications normally need not use the        registers and 16-bit address registers.
+Scheduler because ProDOS 16 is not in an
+                                                         65816 assembly language: A low-level
+interrupted state when it processes applications'
+                                                         programming language written for the 65816
+system calls.
+                                                         family of microprocessors.
+scrap count: A count that indicates how many
+                                                         640 mode: An Apple IIGS video display mode,
+times the desk scrap has changed.
+                                                         640 pixels horizontally by 200 pixels vertically.
+Scrap Manager: The Apple IIGS tool set that
+                                                         size box: A small region in the lower right corner
+supports the desk scrap, which allows data to be
+                                                         of a window that the user can drag to change the
+copied from one application to another or from
+                                                         size of the window.
+one place to another within an application.
+                                                         slop rectangle: The rectangle that allows the user
+scroll: To move an image of a document or
+                                                         some margin for error when moving the mouse.
+directory in its window so that a different part of it
+is visible.                                              slot: A narrow socket inside the computer where
+                                                         the user can install peripheral cards. Also called
+scroll bar: A rectangular bar that may be along
+the right or bottom of a window. Clicking or
+                                                         expansion slot.
+dragging in the scroll bar causes the view of the        smoothing: A LaserWriter printing option that
+document to change.                                      asks the system to smooth out any bit-mapped
+                                                         fonts with jagged edges.
+selection range: The series of characters where
+the next editing action will occur.                      software: A collective term for programs, the
+                                                         instructions that tell the computer what to do.
+serial interface: A standard method, such as
+                                                         Software is usually stored on disks. Compare
+RS-232, for transmitting data serially (as a
+                                                         firmware, hardware.
+sequence of bits).
+                                                         sound GLU (general logic unit): The interface
+serial port: The connector for a peripheral
+                                                         chip between the system hardware and the sound
+device that uses a serial interface.
+                                                         hardware.
+Shaston: The Apple IIGS system font.
+
+
+                                                                                        G lossary      G-23
+

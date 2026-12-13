@@ -1,0 +1,28 @@
+$2004              Get Port Re ct
+                   Returns the current Graf'Port's port rectangle.
+
+Parameters
+
+Stack before call
+    previous contents
+         rectPtr               Long-POINTER to space for RECT defining rectangle
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - -- - f- SP
+                           I
+Errors             None
+
+C                   e xtern pascal void GetPo r tRect (rectPtr )
+
+                    Re ct *rectPtr ;
+
+
+
+
+                                                                     QuickDraw II routines   16-139
+

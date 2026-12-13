@@ -1,0 +1,45 @@
+Draw content routine
+When the NewWindow call is used to open a new window, the Window Manager
+checks the wContDejProc field . If that field is nonzero, the value is considered to be
+the address of a routine in your application that will draw the window's content
+region.
+The wContDe}Proc field must be set if you want to use window frame scroll bars
+(which are the scroll bars TaskMaster creates). TaskMaster will scroll the content and
+call wContDejProc to update the uncovered area when the user performs a scrolling
+action. wContDejProc could be considered a control action procedure.
+The wContDejProc field might be useful even if you are not using window frame scroll
+bars. TaskMaster can handle your update events if wContDejProc is set. TaskMaster
+will call BeginUpdate, wContDejProc, and EndUpdate.
+There are no inputs or outputs to your draw content routine.
+•:• Note: Use the QuickDraw II routine GetPort to obtain the current window
+    pointer.
+Draw what is needed in the content and perform an RTL to exit. Remember that the
+content will have already been erased using the window port's background pattern
+and that the visible region is set to the area needing to be redrawn.
+
+
+Warning
+Do not change ports or perform a QuickDraw II SetOrigln call while In your draw
+content routine.
+
+
+
+
+Draw information bar routine
+If the ftnfo bit (bit 4) is set to 1 in the wFrameBits field of the NewWindow parameter
+list, the window will have an information bar that appears just above the content
+region. The width of the information bar is same as the width of the window, and the
+height of the information bar is specified by the w!nfoHeight field in the
+NewWindow parameter list.
+The Window Manager draws the information bar, but it is up to the application to
+draw any information inside the bar. Your application can do this by storing the
+address of a draw information bar routine in the w!nfoDejProc field of the
+NewWindow parameter list (and you must also set the ftnfo bit of wFrame). When
+the standard window frame definition procedure draws the empty information bar, it
+will also call the procedure pointed to by w!nfoDejProc.
+
+
+
+
+                                                                      How a window Is drawn   25-21
+

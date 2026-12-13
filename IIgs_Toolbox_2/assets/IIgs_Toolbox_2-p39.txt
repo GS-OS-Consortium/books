@@ -1,0 +1,53 @@
+For example, consider a document that has (0,0) as its origin. All QuickDraw II's
+drawing commands are based on the current port's local coordinate system. So if
+location (0,0) in your GrafFort's local coordinates correspond to the port rectangle's
+upper left corner, any time you draw your document into that port, its upper left
+corner will be displayed. If you define your local coordinates differently, different
+parts of your document will appear in the window. Thus, you can think of local
+coordinates as document coordinates-the upper left corner of the document that
+the port displays is the local coordinate origin-as shown in Figure 16-6.
+
+                                             (0,Q)
+                 a. PortRect origin= (0,Q)
+                     in local coordinates
+
+       Port
+  rectangle
+
+
+
+       Size of
+  document
+being drawn
+    into port
+
+
+
+                 (0,0)
+
+                                        (50,250)
+
+
+
+
+                                                               b. PortRect origin = (50, 250)
+                                                                  in local coordinates
+
+Figure 16-6
+Drawing different parts of a document by c hanging local coordinates
+
+•:• Note: When the local coordinates of a GrafPort are changed, the coordinates of
+   the GrafPort's boundary rectangle and visible region are similarly recalculated,
+   so the port will not change its relative position on the screen or its relation to
+   other open ports on the screen.
+However, when the local coordinates are changed, the GrafPort's clipping region
+and pen location are not changed-that is, they would appear to shift right along
+with the image that is being viewed in the port. It makes sense to have the pen (which
+is used to modify the image being viewed) and the dipping region (which is used to
+mask off parts of the image being viewed) stay with the image.
+
+
+
+
+                                                     Drawing to the screen and elsewhere        16-17
+

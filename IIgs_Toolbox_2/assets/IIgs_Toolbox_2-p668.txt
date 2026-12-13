@@ -1,0 +1,48 @@
+Table C-1 (continued)
+Tool set dependencies
+Tool set       Tool set                     Minimum version
+number         name                         needed
+
+
+Print Manager (tool set number $13) depends on
+$01    #Ql     Tool Locator                 1.0
+$02    #02     Memory Manager               2.0
+$03    #03     Miscellaneous Tool Set       2.0
+$04    #04     Quicl<Draw II                2.0
+$06    #06     Event Manager                1.0
+$OE    #14     Window Manager               1.3
+$OF    #15     Menu Manager                 1.3
+$10    #16     Control Manager              1.3
+$12    #18     QuickDraw II Auxiliary       1.0
+$14    #20     LineEdit Tool Set            1.0
+$15    #21     Dialog Manager               1.1
+$1B    #27     Font Manager                 1.0
+$1C    #28     List Manager                 1.0
+LineEdit Tool Set (tool set number $14) depends on
+$01    #01      Tool Locator                1.0
+$02    #02      Memory Manager              1.0
+$03    #03      Miscellaneous Tool Set      1.0
+$04    #04      Quicl<Draw II               1.1
+$06    #06      Event Manager               1.0
+•:• Note: If you are going to use the LEToScrap or
+    LEFromScrap routines, the Scrap Manager must be
+    loaded and started up. If you are going to use
+    LETextBox2, you must load and start up the Integer
+    Math Tool Set.
+Dialog Manager (tool set number $15) depends on
+$01    #01      Tool Locator                1.0
+$02    #02      Memory Manager              1.0
+$03    #03      Miscellaneous Tool Set      1.0
+$04    #04      Quicl<DrawII                1.0
+$06    #06      Event Manager               1.0
+$OE    #14      Window Manager              1.3
+$OF    #15      Menu Manager                1.3
+$10    #16      Control Manager             1.3
+$14    #20      LineEdit Tool Set           1.0
+Scrap Manager (tool set number $16) depends on
+$01    #01      Tool Locator                1.0
+$02    #02      Memory Manager              1.0
+
+
+C-4          Appendix C: Tool Set Dependencies and Startup Order
+

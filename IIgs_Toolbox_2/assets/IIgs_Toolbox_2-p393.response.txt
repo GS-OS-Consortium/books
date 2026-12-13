@@ -1,0 +1,37 @@
+---
+title: Read Next
+pdf_page: 393
+folio: "21-33"
+---
+
+::::{routine} (None) Read Next
+Reads the next location pointed to by the sound GLU address register.
+
+:::{warning}
+Interrupts must be disabled whenever your application accesses the DOC RAM. Your application must disable interrupts before it accesses the RAM and then reenable them afterward.
+:::
+
+This call is made through the appropriate jump table address provided by a {call}`GetTableAddress` call.
+
+:::{important}
+Before making the first Read Next call in a sequence, you must make a Read Register or Read RAM call with the register or address desired minus 2. This leaves the sound GLU control register set to auto-increment mode and the sound GLU address register pointing to the correct DOC register or address.
+:::
+
+:::{parameters}
+The stack is not affected by this call. Instead, the registers listed below are used:
+
+**Relevant registers before call**
+None (all will have been set properly by the previous Read Register or Read RAM call)
+
+**Relevant registers after call**
+Accumulator (8-bit) = Data byte read
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call cannot be made from C.
+:::
+::::

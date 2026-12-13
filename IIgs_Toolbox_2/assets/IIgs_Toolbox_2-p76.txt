@@ -1,0 +1,41 @@
+•!• Macintosh programmers: The jbrExtent field is needed for safe handling of the
+    text buffer. It is not included in the Macintosh font definition. If you are
+    converting a Macintosh font to the JIGS, jbrExtent can be calculated by using the
+    CharBounds call on character codes 0-255 and doing some simple arithmetic
+    (the CharBounds call itself doesn't need a valid value for jbrlixtent, so it can be
+    called for the calculation). This has to be done only once for each font.
+
+
+
+Drawing and the text buffer
+Whenever a character or string is to be drawn, it is first drawn into the text buffer, a
+one-bit-per-pixel pixel image reserved for the private use of the QuickDraw II text-
+drawing calls. For strings, only those characters that have a chance of making it into
+the destination pixel image are actually drawn; the others, both to the left and to the
+right, contribute only to the cumulative pen displacement. Thus, there is no reason
+for an application to try to clip characters out of long strings unless it has a very fast
+way of doing so.
+The text buffer is empty at the beginning of each drawing call. Successive characters
+of a string are drawn into it, with an internal text buffer pen incremented by the
+character width each time. Regardless of the ultimate text mode (t:xMode in the
+GrafFort), characters are drawn into the text buffer in OR mode. Thus, characters
+that kern into each other do not interfere destructively. (For this reason, with certain
+text modes, such as modeForeXor, the results you get if you put up a string one
+character at a time with DrawChar can be different from those you get if you put up
+the whole string with DrawString. In the case of DrawChar, overlapping characters
+may cancel out some pixels.)
+Once the character or string is safely in the text buffer, any requested style
+modifications (underlining, balding, and the like) are applied to it. Then the text
+buffer is transferred to the destination. Individual bits are replaced with two or four
+bits, depending on the chunkiness of the destination; the bit patterns used are the
+Grafport's fgColor for the 1 (foreground) bits and bgColor for the O (background)
+bits. During the transfer, the text image is clipped to the current clipping region.
+The surviving pixels are combined with the destination's pixels, according to
+whatever text mode is in use. If and when the result makes it to the screen, the bit
+patterns will be translated into colored pixels according to the current color map(s).
+
+
+
+
+16-54      Chapter 16: QulckDraw 11
+

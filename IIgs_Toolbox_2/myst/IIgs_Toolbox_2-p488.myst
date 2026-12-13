@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 488
+folio: "24-10"
+---
+
+::::{routine} $0F01 LoadOneTool
+Ensures that a specified system tool set is available (loading it from disk if necessary) and has at least a specified minimum version number. If the minimum version of the tool is not available in the TOOLS subdirectory of the SYSTEM directory in the boot volume, an error occurs.
+
+:::{note} See the section "LoadTools" in this chapter for a list of tool set numbers
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, toolNumber, "INTEGER; tool set number of tool set to load"]
+- [word, minVersion, "Minimum version number of tool set needed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | Specified tool set not found
+$0010 | toolVersionErr | Specified minimum version not found
+System Loader errors | | Returned unchanged
+ProDOS errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LoadOneTool(Word toolNumber, Word minVersion);
+:::
+::::

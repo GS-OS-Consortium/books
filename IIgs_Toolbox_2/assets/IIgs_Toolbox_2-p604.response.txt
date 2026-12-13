@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 604
+folio: "25-100"
+---
+
+### The `newColorPtr` and `theWindowPtr` parameters
+
+The precise results of the four possible combinations of the `newColorPtr` and `theWindowPtr` parameters are shown in Figure 25-20.
+
+:::{table} SetFrameColor `newColorPtr` and `theWindowPtr` values
+| `newColorPtr` | `theWindowPtr` | Result
+| Pointer | Pointer | Changes a specified window to a specified color table
+| Pointer | NIL | Makes a specified color table the default table for all future windows
+| NIL | Pointer | Changes the specified window to the Window Manager's startup color table
+| NIL | NIL | Replaces the default color table for all future windows with the Window Manager's startup color table
+:::
+
+:::{figure} figures/setframecolor-newcolorptr-and-thewindowptr-values.png
+:label: fig-setframecolor-newcolorptr-and-thewindowptr-values
+`SetFrameColor` `newColorPtr` and `theWindowPtr` values
+:::

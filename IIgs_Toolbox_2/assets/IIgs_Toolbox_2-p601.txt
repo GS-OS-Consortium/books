@@ -1,0 +1,35 @@
+$410E              SetDataSize
+                   Sets the height and width of the data area of a specified window. Setting these values
+                   will not change the scroll bars or generate update events.
+
+Parameters
+
+Stack before call
+     previous contents
+         data Width              Word-Width of data area in pixels
+         dataHeight              Word-Height of data area in pixels
+
+--    theWindowPtr        --·    Long-POINTER to window's Grafport
+
+                                f-SP
+
+Stack after call
+
+ previous contents
+--------f-SP
+                            I
+Errors             None
+
+C                  extern p a scal v oid SetDa t aS i ze(dataWidth,dataHeight , th eWi n d owPtr)
+
+                   Word         data Wi d th ;
+
+                   Word         dataHeight ;
+
+                   GrafPortPtr            t he Win d owPt r;
+
+
+
+
+                                                                    Window Manager routines          25-97
+

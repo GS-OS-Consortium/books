@@ -1,0 +1,42 @@
+Table 24-1
+Tool Locator routines and their functions
+Routine                   Description
+
+
+Housekeeping routines
+TLBootinit                Initializes the Tool Locator and all other ROM-based tool sets-must not be
+                          called by an application
+TLStartUp                 Starts up the Tool Locator for use by an application
+TLShutDown                Shuts down the Tool Locator when an application quits
+TLVersion                 Returns the version number of the Tool Locator
+TLReset                   Resets the Tool Locator and all other ROM-based tool sets when the system is
+                          reset- must not be called by an application
+TLStatus                  Indicates whether the Tool Locator is active
+Tool locating routines
+Load Tools                Ensures that specified system tool sets are available and have specified
+                          minimum version numbers
+LoadOneTool               Ensures that a specified system tool set is available and has a specified
+                          minimum version number
+UnloadOneTool             Unloads a specified tool set from memory
+GetFuncPtr                Returns an entry in the function pointer table for a specified function in a
+                          specified tool set
+GetTSPtr                  Returns the pointer to the function pointer table of a specified tool set
+SetTSPtr                  Installs the pointer to a function pointer table in the appropriate tool pointer
+                          table
+GetWAP                    Gets the pointer to the work area for a specified tool set
+SetWAP                    Sets the pointer to the work area for a specified tool set
+TLMountVolume             Displays on the Super Hi-Res display a simulated dialog box that your
+                          application can use to ask the user to mount a volume
+TLTextMountVolume         Displays on the 40-column text screen a simulated dialog box that your
+                          application can use to ask the user to mount a volume
+SaveTextState             Saves the state of the text screen and forces the hardware to display the text
+                          screen regardless of the display mode in use
+RestoreTextState          Restores the state of the text screen from a specified handle and disposes of
+                          the handle
+MessageCenter             Allows applications to communicate with each other
+
+
+
+
+24-2         Chapter 24: Tool Locator
+

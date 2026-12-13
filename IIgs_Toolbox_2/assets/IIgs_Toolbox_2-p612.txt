@@ -1,0 +1,37 @@
+$2DOE              SetWFrame
+                   Sets the bit flag that describes a specified window's frame type. The window frame is
+                   not redrawn. See the discussion of wFrameBits in the section "NewWindow" in this
+                   chapter for the definition of the bits of the wFrame parameter.
+                   •!• Note: Normally, you won't need to call this routine; instead, you should set up the
+                       window frame correctly with the NewWindow routine. The SetWFrame routine is
+                       provided for custom window definition procedures.
+
+Parameters
+
+Stack before call
+    previous contents
+         wFrame                 Word-Bit flag specifying window's frame type
+
+     theWindowPtr               Long-POINTER to window's GrafPort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  e xt er n p as cal voi d SetWFrame( wFrame , theWindowPtr )
+
+                   Word        wFrame ;
+
+                   Gr a fPortPtr          the Wi ndowPtr ;
+
+
+
+
+25-108    Window Manager routines
+

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 353
+folio: "20-13"
+---
+
+::::{routine} $1016 GetScrapPath
+Returns a pointer to the pathname used for the Clipboard file.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pathPtr, "POINTER to pathname"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetScrapPath ()
+:::
+::::

@@ -1,0 +1,38 @@
+$1 lOC               SetErrorDevice
+                     Sets the e rror output device to a specified type and location. The routine returns an
+                     e rror if the deviceType specified is greater than 2.
+
+Parameters
+
+Stack before call
+    previous contents
+         device Type              Word-Error output device CO = BASIC, 1 = Pascal, 2 = RAM based)
+
+         ptrOrSlot                Long-Slot number for BASIC or Pascal driver, or POINTER to jump
+                                        table for RAM-based driver
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- -- - - -- - - f- SP
+                             I
+Errors               $0C01       badDevType            Illegal device type
+
+C                    extern pascal void SetErrorDevice (devi ceType ,ptrO rSlot )
+
+                     Word        deviceType ;
+
+                     Longword        ptr0rS1ot ;
+
+                     You can also use the following alternate form of the call:
+                     extern pascal void SetErrorDevice (deviceRec )
+
+                     DeviceRec        deviceRec ;
+
+
+
+
+                                                                             Text Tool Set routines    23-33
+

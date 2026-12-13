@@ -1,0 +1,56 @@
+Many Window Manager calls need as input a window pointer that is returned from
+NewWindow. That pointer points to the window's GrafPort.
+
+
+Offset         Field
+   so~-----
+               wNext        Long-POINTER to next window in window list
+    2
+    3
+      1----- - - 1
+    4
+
+                            170 bytes-Window's GrafPort; returned window pointers point to this
+   A Dport
+       H !'
+   AE
+         :    wPoddlng     l 16 bytes-Reserved for future use
+   BD 1--------
+   BE
+              wStrucRgn     Long-HANDLE to window's entire region; frame plus content
+
+   C l .___ _ _ _....,.
+   C2
+              wContRgn       Long-HANDLE to window's content region
+
+
+   C51-------1
+   C6
+             wUpdoteRgn      Long-HANDLE to region that needs redrawing
+
+
+  C 9 1-------1
+  CA
+              wControls     Long-HANDLE to application 's first control in content region
+
+
+  CD 1-------1
+  CE
+             wFromeCtrls    Long-HANDLE to frame's first control
+
+   Dl
+   02-- - - - - 1
+               wFrome       Word-Bit flag that d efines window
+
+
+Figure 25-8
+Window record
+
+The settings for the wFrame parameter are described in the section "NewWindow" in
+this chapter.
+
+
+
+
+25-16           Chapter 25: Window Manager
+

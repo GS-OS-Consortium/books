@@ -1,0 +1,49 @@
+Table 16-1 (c ontinued)
+QuickDraw II routines and th eir functions
+
+Routine             Description
+
+Calculations with rectangles
+SetRect               Sets a specified rectangle to specified values
+OffsetRect            Offsets a specified rectangle by specified displacements
+InsetRect             Insets a specified rectangle by specified displacements
+SectRect              Calculates the intersection of two rectangles and places the intersection in a
+                      destination rectangle
+UnionRect             Calculates the smallest rectangle that contains both source rectangles and places
+                      the result in a destination rectangle
+PtinRect              Detects whether the pixel below and to the right of a specified point is in a specified
+                      rectangle
+Pt2Rect               Copies a specified point to the upper left corner of a specified rectangle and
+                      another point to the lower right corner of the rectangle
+Equa!Rect             Indicates whether two rectangles are equal
+NotEmptyRect          Indicates whether a specified rectangle is not empty
+Calculation s with points
+AddPt                 Adds two specified points together and leaves the result in the destination point
+SubPt                 Subtracts the source point from the destination point and leaves the result in the
+                      destination point
+SetPt                 Sets a point to specified horizontal and vertical values
+Equ alPt              Indicates whether two points are equal
+LocalToGlobal         Converts a point from local coordinates to global coordinates
+GlobalToLocal         Converts a point from global coordinates to local coordinates
+Ca lculations with regions
+NewRgn                Allocates space for a new region and initializes it to an empty region-this is the
+                      only way to create a new region
+DisposeRgn            Deallocates the memory for a specified region
+CopyRgn               Copies the region definition from one region to another
+SetEmptyRgn           Destroys previous region information by setting a specified region to an empty
+                      region
+SetRectRgn            Destroys previous region information by setting a specified region to a specified
+                      rectangle
+RectRgn               Destroys previous region information by setting a specified region to a specified
+                      rectangle
+OpenRgn               Allocates temporary space and starts saving lines and framed shapes for later
+                      processing as a region definition
+CloseRgn              Completes the region definition process started by an OpenRgn call
+OffsetRgn             Moves a region on the coordinate plane a specified distance
+InsetRgn              Shrinks or expands a specified region
+Se ctRgn              Calculates the intersection of two regions and places the intersection in a
+                      destination region
+                                                                                               (continued)
+
+                                                        A preview of the QuickDraw II routines            16-7
+

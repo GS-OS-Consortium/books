@@ -1,0 +1,44 @@
+Table 16-1
+QulckDraw II routines and their functions
+
+Routine            Description
+
+Housekeeping routines
+QDBootinit           Initializes QuickDraw II; called only by the Tool Locator- must not be called by an
+                     application
+QDStartUp            Starts up QuickDraw II for use by an application
+QDShutDown           Shuts down QuickDraw II when an application quits
+QDVersion            Returns the version number of QuickDraw II
+QDReset              Resets QuickDraw II; called only when the system is reset-must not be called by an
+                     application
+QDStatus             Indicates whether QuickDraw II is active
+Global environment routines
+GetStandardSCB       Returns a copy of the standard scan line control byte (SCB)
+SetMasterSCB         Sets the master SCB to a specified value
+GetMasterSCB         Returns a copy of the master SCB
+InitColorJable       Returns a copy of the standard color table for the current mode
+SetColorTable        Sets a specified color table to specified values
+GetColorTable        Fills a specified color table with the contents of another color table
+SetColorEntry        Sets the value of a color in a specified color table
+GetColorEntry        Returns the value of a specified color in a specified color table
+SetSCB               Sets the SCB to a specified value
+GetSCB               Returns the value of a specified SCB
+SetAllSCBs           Sets all SCBs to a specified value
+SetSysFont           Sets a specified font as the system font
+GetSysFont           Returns a handle to the current system font
+ClearScreen          Sets the words in screen memory to a specified value
+GrafOn               Turns on Super Hi-Res graphics mode
+GrafOff              Turns off Super Hi-Res graphics mode
+SetBufDims           Sets the size of the QuickDraw II clipping and text buffers, padding the values to
+                     permit large values of chExtra and spExtra and to allow for style modifications
+ForceBufDims         Sets the size of the QuickDraw II clipping and text buffers, but doesn't pad the values
+                     in any way
+SaveBufDims          Saves QuickDraw II's buffer-sizing information in an eight-byte record
+RestoreBufDims       Restores QuickDraw II's internal buffers to the sizes described in the eight-byte
+                     record created by the SaveBufDims routine
+
+
+
+
+16-2       Chapter 16: QuickDraw II
+

@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 675
+folio: "D-5"
+---
+
+:::{table} Table D-1 (continued)
+Routines by tool set/routine number
+| Number | Routine | Number | Routine | Number | Routine
+|---|---|---|---|---|---
+| Event Manager | | Sound Tool Set | | SANE Tool Set | 
+| (Chapter 7) | | (Chapter 21) | | (Chapter 18) | 
+| $0106 | EMBootInit | $0108 | SoundBootInit | $010A | SANEBootInit
+| $0206 | EMStartUp | $0208 | SoundStartUp | $020A | SANEStartUp
+| $0306 | EMShutDown | $0308 | SoundShutDown | $030A | SANEShutDown
+| $0406 | EMVersion | $0408 | SoundVersion | $040A | SANEVersion
+| $0506 | EMReset | $0508 | SoundReset | $050A | SANEReset
+| $0606 | EMStatus | $0608 | SoundToolStatus | $060A | SANEStatus
+| $0906 | DoWindows | $0908 | WriteRamBlock | $090A | SANEFP816
+| $0A06 | GetNextEvent | $0A08 | ReadRamBlock | $0A0A | SANEDecStr816
+| $0B06 | EventAvail | $0B08 | GetTableAddress | $0B0A | SANEElems816
+| $0C06 | GetMouse | $0C08 | GetSoundVolume | | 
+| | | | | Integer Math Tool Set | 
+| $0D06 | Button | $0D08 | SetSoundVolume | (Chapter 9) | 
+| $0E06 | StillDown | $0E08 | FFStartSound | $010B | IMBootinit
+| $0F06 | WaitMouseUp | $0F08 | FFStopSound | $020B | IMStartUp
+| $1006 | TickCount | $1008 | FFSoundStatus | $030B | IMShutDown
+| $1106 | GetDblTime | $1108 | FFGeneratorStatus | $040B | IMVersion
+| $1206 | GetCaretTime | $1208 | SetSoundMIRQV | $050B | IMReset
+| $1306 | SetSwitch | $1308 | SetUserSoundIRQV | $060B | IMStatus
+| $1406 | PostEvent | $1408 | FFSoundDoneStatus | $090B | Multiply
+| $1506 | FlushEvents | | | $0A0B | SDivide
+| | | Apple Desktop Bus Tool Set | | $0B0B | UDivide
+| $1606 | GetOSEvent | (Chapter 3) | | $0C0B | LongMul
+| $1706 | OSEventAvail | $0109 | ADBBootinit | $0D0B | LongDivide
+| $1806 | SetEventMask | $0209 | ADBStartUp | $0E0B | FixRatio
+| $1906 | FakeMouse | $0309 | ADBShutDown | $0F0B | FixMul
+| Scheduler | | $0409 | ADBVersion | $100B | FracMul
+| (Chapter 19) | | $0509 | ADBReset | $110B | FixDiv
+| $0107 | SchBootinit | $0609 | ADBStatus | $120B | FracDiv
+| $0207 | SchStartUp | $0909 | SendInfo | $130B | FixRound
+| $0307 | SchShutDown | $0A09 | ReadKeyMicroData | $140B | FracSqrt
+| $0407 | SchVersion | $0B09 | ReadKeyMicroMem | $150B | FracCos
+| $0507 | SchReset | $0D09 | AsyncADBReceive | $160B | FracSin
+| $0607 | SchStatus | $0E09 | SyncADBReceive | $170B | FixATan2
+| $0907 | SchAddTask | $0F09 | AbsOn | $180B | HiWord
+| $0A07 | SchFlush | $1009 | AbsOff | $190B | LoWord
+| | | $1109 | ReadAbs | $1A0B | Long2Fix
+| | | $1209 | GetAbsScale | $1B0B | Fix2Long
+| | | $1309 | SetAbsScale | $1C0B | Fix2Frac
+| | | $1409 | SRQPoll | | (continued)
+| | | $1509 | SRQRemove | | 
+| | | $1609 | ClearSRQTable | | 
+:::

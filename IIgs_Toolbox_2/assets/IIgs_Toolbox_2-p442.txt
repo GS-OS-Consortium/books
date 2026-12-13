@@ -1,0 +1,26 @@
+$040C              TextVersion
+                   Returns the version number of the Text Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace             Word-Space for result
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo            Word-Version number of Text Tool Set
+                            f-SP
+
+Errors             None
+
+C                  ext e rn pascal Word TextVersion ()
+
+
+
+
+23-12      Text Tool Set housekeeping routines
+

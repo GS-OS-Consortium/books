@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 487
+folio: "24-9"
+---
+
+::::{routine} $0C01 GetWAP
+Gets the pointer to the work area for a specified tool set.
+
+:::{note} Note
+This call is normally used only if you are writing your own tool set. See Appendix A, "Writing Your Own Tool Set," for more information.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, userOrSystem, "$0000 = system tool set; $8000 = user tool set"]
+- [word, tsNum, "Number of tool set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, waptPtr, "POINTER to work area of tool set"]
+- sp
+:::
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | Specified tool set not found
+:::
+
+:::{c}
+extern pascal Pointer GetWAP(userOrSystem,tsNum)
+
+Word userOrSystem;
+
+Word tsNum;
+:::
+::::

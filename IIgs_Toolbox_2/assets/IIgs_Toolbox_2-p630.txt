@@ -1,0 +1,50 @@
+         If FindWindow returns wininfo ($0018):
+         {
+                If wmTaskMask bit tmlnfo (bit 15) = 1:
+                {
+                        If window is not active:
+                        {
+                                 Calls SelectWindow.
+                                 Low word of wmTaskData = wininfo ($0018).
+                                 Returns nullEvt ($0000).
+
+
+                wmTaskData = window pointer returned from FindWindow.
+                Returns wininfo ($0018).
+
+
+         If FindWindow returns winFrame ($001B):
+         {
+                If wmTaskMask bit tmScroll (bit 11) = 0:
+                {
+                        wm TaskData = window pointer returned from FindWindow.
+                        Returns winFrame ($001B).
+
+                If window is not active:
+                {
+                        Calls SelectWindow to make active.
+                        Low word of wmTaskData = wHitFrame ($0020).
+                        Returns nullEvt ($0000).
+
+                If button was on a window frame control:
+                {
+                        Low word of wmTaskData = wHitFrame ($0020).
+                        Returns nullEvt ($0000).
+
+                Calls TrackControl with an action procedure within TaskMaster.
+                The action procedure in TrackMaster performs scrolling and
+                updates .
+                Low word of wmTaskData = winFrame ($001B).
+                Returns nullEvt ($0000).
+
+
+         Else (something returned from FindWindow other than those handled
+         above):
+         {
+                wmTaskData = returned value from FindWindow.
+                Returns result from FindWindow.
+
+
+
+25-126       Window Manager routines
+

@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 198
+folio: "16-176"
+---
+
+::::{routine} $8B04 MapRect
+Maps a specified rectangle from a source rectangle to a destination rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining rectangle to be mapped"]
+- [long, srcRectPtr, "POINTER to RECT defining source rectangle"]
+- [long, destRectPtr, "POINTER to RECT defining destination rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MapRect (rectPtr, srcRectPtr, destRectPtr)
+
+Rect *rectPtr;
+
+Rect *srcRectPtr;
+
+Rect *destRectPtr;
+:::
+::::

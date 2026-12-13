@@ -1,0 +1,31 @@
+$1408              FFSoundDoneStatus
+                   Returns the current Free-Form Synthesizer playing status. If the specified generator is
+                   currently playing out a waveform, the status returned to the caller will be TRUE. If the
+                   generator is not playing, the status will be FALSE ($FFFF).
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+       genNumber               Word-Number of generator whose status will be returned
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+      genDoneFlag              Word-BOOLEAN; status of genNumber: TRUE if done playing,
+                            ~ SP                    FALSE if playing
+
+Errors             $0813      invalGenNumErr         Invalid generator number
+
+C                   extern pascal Boolean FFSoundDoneStatus(genNumber )
+
+                   Word       genNumber ;
+
+
+
+
+                                                                       Sound Tool Set routines       21-13
+

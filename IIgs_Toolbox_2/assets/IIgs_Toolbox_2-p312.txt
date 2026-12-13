@@ -1,0 +1,44 @@
+$BA04                DrawPicture
+                     Takes the drawing commands recorded in the picture definition, maps them from the
+                     picture frame into a specified re ctangle, and draws them.
+
+
+                     Warning
+                     If you call DrawPlcture with the Initial, arbitrarily large clipping region, and the
+                     destination rectangle Is either offset or larger than the picture frame , the
+                     c lipping region might be set to empty and no drawing will be done.
+
+                     DrawPicture passes any picture comments to a low-level procedure accessed through
+                     the grajProcs field of the GrafPort. For more information, see the section
+                     "PicComment" in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         picHandle                Long- HANDLE to picture
+
+
+          destRect                Long-POINTER to RECT defining destination rectangle
+
+                              f- SP
+
+Stack after call
+
+ previous contents
+- - - - - - - - f-SP
+                              I
+Errors               None
+
+C                    extern pascal v oid Dr awPict u re (picHandle , destRect )
+
+                     Handle       picHan d le ;
+
+                     Rect *destRect ;
+
+
+
+
+17-12       QuickDraw II Auxiliary routines
+

@@ -1,0 +1,46 @@
+$2804               ShowPen
+                    Increments the pen level. A positive pen level indicates that drawing will occur; a
+                    negative pen level indicates that drawing will not occur.
+
+Parameters          The stack is not affected by this call. There are no input or output parameters.
+
+Errors              None
+
+C                   extern pascal void ShowPen ()
+
+
+
+
+$3904               Solid Pattern
+                    Sets a specified pattern to a solid pattern using a specified color. Only an appropriate
+                    number of bits in colorNum are used. If the port SCB indicates 320 mode, four bits
+                    are used; if it indicates 640 mode, two bits are used.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         colorNum                  Word-INTEGER; new color value
+
+         patternPtr                Long-POINTER to   pattern
+                              f- SP
+
+
+Stack after call
+
+    previous contents
+ - - --      - - - -- f- SP
+                              I
+Errors              None
+
+C                   extern pascal void SolidPattern (colorN um, p a tternPtr )
+
+                    Word          colorNum ;
+
+                    Pattern          patternPtr ;
+
+
+
+                                                                         QuickDraw II routines         16-265
+

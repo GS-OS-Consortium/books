@@ -1,0 +1,47 @@
+QuickDraw II summary
+This section briefly summarizes the constants, data structures, and tool set error codes
+contained in QuickDraw II.
+
+
+Important
+These definitions are provided In the appropriate Interface file.
+
+
+Table 16- 11
+QulckDraw II constants
+Name                        Value       Description
+
+
+Color data
+table320                    $32         320 color table
+table640                    $32         640 color table
+Graf Port sizes
+maskSize                    $08         Mask size
+locSize                     $10         Loe size
+patsize                     $20         Pattern size
+pnStateSize                 $32         Pen state size
+portSize                    $AA         Size of Grafport
+Color masks
+blueMask                    $GOOF       Mask for blue nibble
+greenMask                   $00FO       Mask for green nibble
+redMask                     $0FOO       Mask for red nibble
+Font flags
+widMaxSize                  $0001       Non proportional spacing
+zeroSize                    $0002       Numeric spacing
+Master colors
+black                       $0000       Works in 320 and 640 modes
+blue                        $GOOF       Works in 320 and 640 modes
+darkGreen320                $0080       Works in 320 mode
+green320                    $00EO       Works in 320 mode
+green640                    $00FO       Works in 640 mode
+lightB1ue320                $04DF       Works in 320 mode
+purple320                   $072C       Works in 320 mode
+darkGray320                 $0777       Works in 320 mode
+periwinkleB1ue320           $078F       Works in 320 mode
+brown320                    $0841       Works in 320 mode
+lightGray320                $0CCC       Works in 320 mode
+red320                      $0DOO       Works in 320 mode
+
+
+16-274       Chapter 16: QuickDraw II
+

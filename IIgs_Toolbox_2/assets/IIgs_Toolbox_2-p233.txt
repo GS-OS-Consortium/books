@@ -1,0 +1,27 @@
+$1404              SetAIISCBs
+                   Sets all SCBs (scan line control bytes) to a specified value.
+
+Parameters
+
+Stack before call
+    previous contents
+         newSCB               Word-New value for SCBs
+                            f-SP
+
+
+Stack after call
+
+I   previous contents      If- SP
+
+
+Errors             None
+
+C                  extern pascal void SetAllSCB s( newS CB )
+
+                   Word       newSCB ;
+
+
+
+
+                                                                          QuickD raw II routines   16-2 11
+

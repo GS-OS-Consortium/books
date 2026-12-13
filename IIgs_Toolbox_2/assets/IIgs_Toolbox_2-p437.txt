@@ -1,0 +1,56 @@
+NoErr9    anop
+
+          pha                           Space for result
+
+          pea             $0000         Don ' t echo
+
+           ReadChar                     Wait for any key
+
+          bee             NoErrlO       If no error
+
+          jmp             ToolError     else
+
+NoErrlO   anop
+
+          pushlong        #buffer       Pointer to input buffer
+
+          pea             $0080         Offset into buffer
+          pea             $0100         256 characters is max block size
+
+          pea             $0001         Echo characters to output device
+
+           ReadBlock                    Wait for any key
+
+          bee             NoErrll       I f no error
+
+          jmp             ToolError     else
+
+NoErrll   anop
+
+          pushlong        #out string   Pointer to the output device string
+
+          _WriteCString                 and send it out
+
+          bee             NoErrl2       If no error
+
+          jmp             ToolError     else
+
+NoErrl2   anop
+
+          pushlong        #ErrString    Pointer to the error device string
+
+          _ErrWriteCString              and send it out
+
+          bee             NoErrl3       If no error
+
+          jmp             ToolError     else
+
+NoErrl3   anop
+
+          rts
+
+
+
+
+                                                       Using the text routines   23-7
+

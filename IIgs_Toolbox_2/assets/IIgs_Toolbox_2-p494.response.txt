@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 494
+folio: "24-16"
+---
+
+::::{routine} $1401 RestoreTextState
+Restores the state of the text screen from a specified handle and disposes of the handle. The state of the text screen can be saved with a SaveTextState call; see the section "SaveTextState" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, stateHandle, "HANDLE to state record to restore"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void RestoreTextState(stateHandle);
+
+Handle       stateHandle;
+:::
+::::

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 180
+folio: "16-158"
+---
+
+::::{routine} $0D04 InitColorTable
+Returns a copy of the standard color table for the current mode, as shown in Table 16-7.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, tablePtr, "POINTER to space for standard color table (see Table 16-7)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InitColorTable(tablePtr)
+
+    ColorTable        tablePtr;
+:::
+::::

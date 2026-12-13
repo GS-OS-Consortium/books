@@ -1,0 +1,50 @@
+Table 16-1 (continued)
+QuickD raw II routines a nd the ir functions
+Routine              Description
+
+Font routines
+SetFont                Sets the current font to a specified font
+GetFont                Returns a handle to the current font
+GetRomFont             Fills a specified buffer with information about the font in ROM
+SetFontID              Sets the Jont!D field in the GrafPort
+GetFontID              Returns the Jont!D field of the GrafFort
+GetFontlnfo            Returns information about the current font in a specified record
+GetFGSize              Returns the size of the font globals record
+GetFontG lobals        Returns information about the current font in a specified record
+SetFontFlags           Sets the font flags word to a specified value
+GetFontFlags           Returns the current font flags word
+SetTextFace            Sets the text face to a specified value
+GetTextFace            Returns the current text face
+SetTextMode            Sets the text mode to a specified value
+GetTextMode            Returns the current text mode
+Se tSpaceExtra         Sets the spExtra field in the GrafPort to a specified value
+G etS pace Extra       Returns the value of the spExtra field from the GrafPort
+Se tChar Extra         Sets the chExtra field in the GrafPort to a specified value
+GetCharExtra           Returns the chExtra field from the GrafFort
+SetForeColor           Sets the JgColor field (foreground color) in the GrafFort to a specifie d value
+GetForeColor           Returns the value of the current Jg Color field (foreground color) fro m the GrafP ort
+SetBackColor           Sets the bgColor field (background color) in the GrafFort to a specified value
+GetBackColor           Returns the value of the current bgColorfield (background color) from the GrafPort
+M isce lla neous GrafPort routines
+SetClipHandle          Sets the clipRgn handle field in the GrafPort to a specified value
+GetC!ipHandle          Returns a copy of the handle to the clipping region
+SetVisRgn              Copies a specified region into the visible region (but does not change the visRgn
+                       field of the GrafPort)
+GetVisRgn              Copies the contents of the visible region into a specified region
+SetVisHandle           Sets the visRgn field in the GrafPort to a specified value
+GetVisHandle           Returns a copy of the handle to the visible region
+SetPicSave             Sets the picSave field in the GrafPort to a specified value
+GetPicSave             Returns the value of the picSave field of the GrafPort
+SetRgnSave             Sets the rgnSave field in the GrafPort to a specified value
+GetRgnSave             Returns the value of the rgnSave field of the GrafPort
+SetPolySave            Sets the polySave field in the GrafPort to a specified value
+GetPolySave            Returns the value of the polySave field of the GrafPort
+SetGrafFrocs           Sets the grajProcs field of the current GrafPort to a specified value
+GetGrafFrocs           Returns the pointer to the grajProcs record associated with the GrafPort
+SetUserField           Sets the userField field in the GrafPort to a specified value
+GetUserField           Returns the value of the userField field of the GrafPort
+SetSysField             Sets the sysField field in the GrafPort to a specified value-must n ot be called by an
+                        application
+GetSysField             Returns the value of the sysField field of the GrafFort
+ 16-4        Chapter 16: QuickDraw II
+

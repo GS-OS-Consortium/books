@@ -1,0 +1,52 @@
+---
+title: ""
+pdf_page: 673
+folio: "D-3"
+---
+
+:::{table} Table D-1 (continued)
+Routines by tool set/routine number
+| Number | Routine | Number | Routine | Number | Routine
+|---|---|---|---|---|---|
+| QuickDraw II | | $4104 | GetRgnSave | $6904 | CopyRgn
+| (Chapter 16) | | $4204 | SetPolySave | $6A04 | SetEmptyRgn
+| $1A04 | ClosePort | $4304 | GetPolySave | $6B04 | SetRectRgn
+| $1B04 | SetPort | $4404 | SetGrafProcs | $6C04 | RectRgn
+| $1C04 | GetPort | $4504 | GetGrafProcs | $6D04 | OpenRgn
+| $1D04 | SetPortLoc | $4604 | SetUserField | $6E04 | CloseRgn
+| $1E04 | GetPortLoc | $4704 | GetUserField | $6F04 | OffsetRgn
+| $1F04 | SetPortRect | $4804 | SetSysField | $7004 | InsetRgn
+| $2004 | GetPortRect | $4904 | GetSysField | $7104 | SectRgn
+| $2104 | SetPortSize | $4A04 | SetRect | $7204 | UnionRgn
+| $2204 | MovePortTo | $4B04 | OffsetRect | $7304 | DiffRgn
+| $2304 | SetOrigin | $4C04 | InsetRect | $7404 | XorRgn
+| $2404 | SetClip | $4D04 | SectRect | $7504 | PtinRgn
+| $2504 | GetClip | $4E04 | UnionRect | $7604 | RectInRgn
+| $2604 | ClipRect | $4F04 | PtInRect | $7704 | EqualRgn
+| $2704 | HidePen | $5004 | Pt2Rect | $7804 | EmptyRgn
+| $2804 | ShowPen | $5104 | EqualRect | $7904 | FrameRgn
+| $2904 | GetPen | $5204 | EmptyRect | $7A04 | PaintRgn
+| $2A04 | SetPenState | $5204 | NotEmptyRect | $7B04 | EraseRgn
+| $2B04 | GetPenState | $5304 | FrameRect | $7C04 | InvertRgn
+| $2C04 | SetPenSize | $5404 | PaintRect | $7D04 | FillRgn
+| $2D04 | GetPenSize | $5504 | EraseRect | $7E04 | ScrollRect
+| $2E04 | SetPenMode | $5604 | InvertRect | $7F04 | PaintPixels
+| $2F04 | GetPenMode | $5704 | FillRect | $8004 | AddPt
+| $3004 | SetPenPat | $5804 | FrameOval | $8104 | SubPt
+| $3104 | GetPenPat | $5904 | PaintOval | $8204 | SetPt
+| $3204 | SetPenMask | $5A04 | EraseOval | $8304 | EqualPt
+| $3304 | GetPenMask | $5B04 | InvertOval | $8404 | LocalToGlobal
+| $3404 | SetBackPat | $5C04 | FillOval | $8504 | GlobalToLocal
+| $3504 | GetBackPat | $5D04 | FrameRRect | $8604 | Random
+| $3604 | PenNormal | $5E04 | PaintRRect | $8704 | SetRandSeed
+| $3704 | SetSolidPenPat | $5F04 | EraseRRect | $8804 | GetPixel
+| $3804 | SetSolidBackPat | $6004 | InvertRRect | $8904 | ScalePt
+| $3904 | SolidPattern | $6104 | FillRRect | $8A04 | MapPt
+| $3A04 | MoveTo | $6204 | FrameArc | $8B04 | MapRect
+| $3B04 | Move | $6304 | PaintArc | $8C04 | MapRgn
+| $3C04 | LineTo | $6404 | EraseArc | $8D04 | SetStdProcs
+| $3D04 | Line | $6504 | InvertArc | $8E04 | SetCursor
+| $3E04 | SetPicSave | $6604 | FillArc | $8F04 | GetCursorAdr
+| $3F04 | GetPicSave | $6704 | NewRgn | |
+| $4004 | SetRgnSave | $6804 | DisposeRgn | |
+:::

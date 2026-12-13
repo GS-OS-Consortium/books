@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 177
+folio: "16-155"
+---
+
+::::{routine} $0B04 GrafOff
+Turns off the Super Hi-Res graphics mode. The routine affects only the bit in the New Video register that affects what is displayed. It does not change the linearization bit in the field. See the *Apple IIGS Hardware Reference* for more information.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GrafOff()
+:::
+::::
+
+::::{routine} $0A04 GrafOn
+Turns on the Super Hi-Res graphics mode. The routine affects only the bit in the New Video register that affects what is displayed. It does not change the linearization bit in the field. See the *Apple IIGS Hardware Reference* for more information.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GrafOn()
+:::
+::::

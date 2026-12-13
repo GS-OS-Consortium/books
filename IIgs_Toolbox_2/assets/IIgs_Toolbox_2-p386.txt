@@ -1,0 +1,37 @@
+$0D08              SetSoundVolume
+                   Changes the volume setting for the volume registers in the DOC or changes the system
+                   volume .
+                   If genNumber is specified as $00-$0E, the call sets the volume on the corresponding
+                   pair of generators in the DOC. If genNumber is specified as $OF or greater, the call
+                   sets the system volume control. The range of values for the volume setting are
+                   $00-$FF. The generator volume registers use all eight bits of resolution. The system
+                   volume control uses only the upper nibble to determine the setting.
+
+Parameters
+
+Stack before call
+    previous contents
+         volume                  Word-Generator or system volume setting; $00-$FF
+       genNumber                 Word-Generator whose volume will be set; $00-$0E sets DOC,
+                               f-- SP                                      $0F-$FF sets system volume
+
+
+Stack after call
+
+    prevtous contents      '
+ - - - - - -- -                f-- SP
+
+
+Errors             None
+
+C                  e x tern pascal void SetSoundVolume (volume , genNumber )
+
+                   Word         volume ;
+
+                   Word         genNumber ;
+
+
+
+
+21-26     Sound Tool Set routines
+

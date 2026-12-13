@@ -1,0 +1,37 @@
+$0D01              SetWAP
+                   Sets the pointer to the work area for a specified tool set.
+                   •!• Note: This call is normally used only if you are writing your own tool set. See
+                       Appendix A, "Writing Your Own Tool Set, " for more information.
+
+Parameters
+
+Stack before call
+     previous contents
+       userOrSystem                Word-$0000 = system tool set; $8000 = user tool set
+           tsNum                   Word-Tool set number of tool set
+
+--       waptPtr           --·     Long-POINTER to work area of tool set
+
+
+
+
+Stack after call
+
+ previous contents
+--------f-SP
+                              I
+Errors             $0001          toolNotFoundErr Specified tool set not found
+
+C                  e xtern pascal voi d Se t WA P (u serOr Sy stem , tsNum , waptPtr )
+
+                   Wor d          userOr Sys t em ;
+
+                   Word           tsNu m;
+
+                   Pointe r           waptPtr ;
+
+
+
+
+24-20       Tool Locator routines
+

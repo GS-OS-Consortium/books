@@ -1,0 +1,41 @@
+---
+title: Defining your own windows
+pdf_page: 529
+folio: "25-25"
+---
+
+### Defining your own windows
+
+You may want to define your own type of window, such as a round or hexagonal window; QuickDraw and the Window Manager allow you to define your own window shape.
+
+To define your own type of window, you must write a **window definition procedure** that defines the appearance and behavior of the window. Then, when the Window Manager needs to do something, it calls your routine and not its own.
+
+You pass the address to the NewWindow call in the *wFrameDefProc* parameter (see the section "NewWindow" in this chapter). The inputs to your routine are
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, varCode, "Operation to be performed"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- [long, params, "Parameters used by some messages"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, outcomeFlag, "Returned parameter flag"]
+- sp
+:::
+
+The *varCode* parameters are shown in Table 25-4.
+
+:::{table} The varCode parameters for custom windows
+| Value | Name | Description
+| 0 | wDraw | Draw window frame
+| 1 | wHit | Tell what region the cursor was in when the mouse button was pressed
+| 2 | wCalcRgns | Calculate *wStructRgn* and *wContRgn*
+| 3 | wNew | Do any additional window initialization
+| 4 | wDispose | Take any additional disposal actions
+| 5 | wGrow | Draw window's grow image
+:::

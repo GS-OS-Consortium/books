@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 448
+folio: "23-18"
+---
+
+::::{routine} $190C ErrWriteChar
+Combines a specified character with the output global AND mask and OR mask and writes the character to the error output text device.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, theChar, "Character to write (in low-order byte)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+
+:::{c}
+extern pascal void ErrWriteChar(theChar)
+
+Word       theChar;
+:::
+::::

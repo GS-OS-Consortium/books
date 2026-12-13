@@ -1,0 +1,35 @@
+$090C              SetlnGlobals
+                   Sets the global parameters for the input device.
+
+Parameters
+
+Stack before call
+    previous contents
+        andMask                  Word-Global AND mask for input device (low-order byte only)
+         orMask                  Word-Global OR mask for input device (low-order byte only)
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+- - - -- - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void SetinGlobals(and.Mask , orMask)
+
+                   Word        andMask;
+
+                   Word        orMask;
+
+                   You can also use the following alternate form of the call:
+                   e x tern pascal void SetinGlobals (mask )
+
+                    TxtMaskRec        mask ;
+
+
+
+
+23-34     Text Tool Set routines
+

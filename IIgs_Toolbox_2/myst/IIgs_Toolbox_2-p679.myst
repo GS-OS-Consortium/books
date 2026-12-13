@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 679
+folio: "D-9"
+---
+
+:::{table} Table D-1 (continued)
+Routines by tool set/routine number
+| Number | Routine | Number | Routine | Number | Routine
+|---|---|---|---|---|---
+| | Dialog Manager | $2715 | SetDitemType | | Standard File Operations
+| | (Chapter 6) | $2815 | GetDitemBox | | Tool Set (Chapter 22)
+| $0115 | DialogBootInit | $2915 | SetDitemBox | $0117 | SFBootInit
+| $0215 | DialogStartUp | $2A15 | GetFirstDitem | $0217 | SFStartUp
+| $0315 | DialogShutDown | $2B15 | GetNextDitem | $0317 | SFShutDown
+| $0415 | DialogVersion | $2C15 | ModalDialog2 | $0417 | SFVersion
+| $0515 | DialogReset | $2E15 | GetDitemValue | $0517 | SFReset
+| $0615 | DialogStatus | $2F15 | SetDitemValue | $0617 | SFStatus
+| $0915 | ErrorSound | $3215 | GetNewModalDialog | $0917 | SFGetFile
+| $0A15 | NewModalDialog | $3315 | GetNewDitem | $0A17 | SFPutFile
+| $0B15 | NewModelessDialog | $3415 | GetAlertStage | $0B17 | SFPGetFile
+| $0C15 | CloseDialog | $3515 | ResetAlertStage | $0C17 | SFPPutFile
+| $0D15 | NewDitem | $3615 | DefaultFilter | $0D17 | SFAllCaps
+| $0E15 | RemoveDitem | $3715 | GetDefButton | | Note Synthesizer (not
+| $0F15 | ModalDialog | $3815 | SetDefButton | | documented in this manual)
+| $1015 | IsDialogEvent | $3915 | DisableDitem | $0119 | NSBootinit
+| $1115 | DialogSelect | $3A15 | EnableDitem | $0219 | NSStartUp
+| $1215 | DlgCut | | | $0319 | NSShutDown
+| | | | Scrap Manager | $0419 | NSVersion
+| $1315 | DlgCopy | | (Chapter 20) | $0519 | NSReset
+| $1415 | DlgPaste | $0116 | ScrapBootInit | $0619 | NSStatus
+| $1515 | DlgDelete | $0216 | ScrapStartUp | $0919 | AllocGen
+| $1615 | DrawDialog | $0316 | ScrapShutDown | $0A19 | DeallocGen
+| $1715 | Alert | $0416 | ScrapVersion | $0B19 | NoteOn
+| $1815 | StopAlert | $0516 | ScrapReset | $0C19 | NoteOff
+| $1915 | NoteAlert | $0616 | ScrapStatus | $0D19 | AllNotesOff
+| $1A15 | CautionAlert | $0916 | UnloadScrap | |
+| $1B15 | ParamText | $0A16 | LoadScrap | | (continued)
+| $1C15 | SetDAFont | $0B16 | ZeroScrap | |
+| $1E15 | GetControlDItem | $0C16 | PutScrap | |
+| $1F15 | GetIText | $0D16 | GetScrap | |
+| $2015 | SetIText | $0E16 | GetScrapHandle | |
+| $2115 | SelIText | $0F16 | GetScrapSize | |
+| $2115 | SelectIText | $1016 | GetScrapPath | |
+| $2215 | HideDitem | $1116 | SetScrapPath | |
+| $2315 | ShowDitem | $1216 | GetScrapCount | |
+| $2415 | FindDitem | $1316 | GetScrapState | |
+| $2515 | UpdateDialog | | | |
+| $2615 | GetDitemType | | | |
+:::

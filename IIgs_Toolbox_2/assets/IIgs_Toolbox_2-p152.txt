@@ -1,0 +1,28 @@
+$2F04              Get Pen Mode
+                   Returns the pen mode from the current GrafFort. See Table 16-9 in the section
+                   "SetPenMode" in this chapter for the pen mode values.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace             Word-Space for result
+                           (-SP
+
+
+Stack after call
+
+    prevtous contents
+        penMode               Word-INTEGER; pen mode value, as shown in Table 16-9
+                           (-SP
+
+Errors             None
+
+C                  extern pascal Word GetPenM ode ()
+
+
+
+
+1-6-130    QulckDraw II routines
+

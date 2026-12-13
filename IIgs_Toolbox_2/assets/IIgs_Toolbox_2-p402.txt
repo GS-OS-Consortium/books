@@ -1,0 +1,44 @@
+Standard File dialog templates
+The Standard File Operations Tool Set allows you to provide custom dialog boxes for
+the Open File and Save File dialog boxes. To produce a custom dialog box, you use
+the SFPPutFile and SFPGetFile routines and provide a pointer to a dialog template in
+memory. A dialog template is a record passed to the Dialog Manager routine
+GetNewModalDialog. The template contains information about the dialog to be
+created, including a bounds rectangle and a list of pointers to item templates.
+The following sections provide the templates that give the standard Open File and
+Save File dialog boxes. All of the templates depend on the following strings:
+Stri ng s               start
+Save St r               str       ' Save '
+Open Str                str       ' Open '
+Clos eStr               str       ' Close '
+Drive Str               str       ' Ne xt Drive '
+Can c e 1 Str           str       ' Cancel '
+FolderSt r              str       ' New Folder '
+KbF r eeStr             str       ' AO free of Al K. ' ; Dia l og Manager ro utine
+                                                         ParamTe xt replaces AO and
+                                                       ; Al wit h real values from disk
+                        end
+
+
+
+
+Templates for the standard Open File dialog box
+For the Open File dialog box, the item part of the template must include the following
+items in this exact order:
+Item                  Item type             ID
+Open button           button Item           1
+Close button          button Item           2
+Next button           button Item           3
+Cancel button         buttonitem            4
+Scroll bar            scrollBaritem         5
+•!• Note: The Standard File dialog box only allows standard scroll bar operations;
+    it does not allow custom scroll bar routines.
+Path                  useritem              6
+Files                 userit em             7
+Prompt                useritem              8
+
+
+
+
+22-4            Chapter 22: Standard File Operations Tool Set
+

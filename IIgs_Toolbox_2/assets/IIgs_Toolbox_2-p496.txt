@@ -1,0 +1,40 @@
+The SaveTextState record
+The structure of the record in which the SaveTextState information is saved is private.
+At the time of publication, the various entities saved included those shown in
+Table 24-4.
+
+Table 24-4
+State record
+
+Entity              Description
+StateReg            Language card information
+80Col               40 or 80 columns
+NewVideo            New video register
+Text                Text state soft switch
+Mix                 Split mode soft switch
+Page2               Page 1 or page 2
+HiRes               HiRes or LoRes
+AltCharSet          Character set
+80Vid               State of 80 store
+Cursor              Internal cursor variable
+c3ROM               State of the slot 3 firmware
+OutputDevice        Text tools output device
+OutGlobals          Text tools output globals
+InputDevice         Text tools input device
+InGlobals           Text tools input globals
+Screen Memory
+in bank $0
+Screen Memory
+in bank $1
+Screen Memory
+in bank $EO
+Screen Memory
+in bank $El
+Screen holes for
+Slot 3
+
+
+
+
+24-18      Tool Locator routines
+

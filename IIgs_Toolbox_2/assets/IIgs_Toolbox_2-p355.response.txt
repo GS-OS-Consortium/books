@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 355
+folio: "20-15"
+---
+
+::::{routine} $1316 GetScrapState
+Returns a flag indicating the current state of the scrap. The *scrapState* flag is set to a nonzero value if the scrap is in memory; it is set to 0 if the scrap is currently on disk.
+
+:::{note} The *scrapState* flag is actually 0 if the scrap *should* be on disk. The scrap may not be on disk because a user can delete the Clipboard file.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, scrapState, "INTEGER; nonzero if scrap in memory, 0 if on disk"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetScrapState ()
+:::
+::::
+
+::::{routine} $0A16 LoadScrap
+Reads the desk scrap from the scrap file into memory. If the desk scrap is already in memory, it does nothing. If the Clipboard file cannot be found, no error is returned; the computer responds as if you had loaded an empty Clipboard file.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+ProDOS errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void LoadScrap ()
+:::
+::::

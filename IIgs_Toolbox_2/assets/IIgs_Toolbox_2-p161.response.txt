@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 161
+folio: "16-139"
+---
+
+::::{routine} $2004 GetPortRect
+Returns the current GrafPort's port rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to space for RECT defining rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetPortRect(rectPtr)
+
+Rect *rectPtr;
+:::
+::::

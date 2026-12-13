@@ -1,0 +1,44 @@
+$0308              SoundShutDown
+                   Shuts down the Sound Tool Set.
+
+
+                   Important
+                   If your application has started up the Sound Tool Set, the application must make
+                   this ca ll before It quits.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pascal void SoundShutDown ()
+
+
+
+
+$0408              SoundVersion
+                   Returns the version number of the Sound Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace             Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo             Word-Version number of Sound Tool Set
+                            ~SP
+
+Errors             None
+
+C                  e x tern pascal Word SoundVe r sion ()
+
+
+
+
+                                                      Sound Tool Set housekeeping routines            21-9
+

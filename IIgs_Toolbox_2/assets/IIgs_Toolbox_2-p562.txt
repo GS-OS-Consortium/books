@@ -1,0 +1,38 @@
+$4AOE                GetlnfoDraw
+                     Returns the pointer to the routine that draws the information bar for a specified
+                     window. If the window has an information bar routine, the standard window
+                     definition procedure calls that routine whenever the window's frame needs to be
+                     drawn. See the section "Draw Information Bar Routine" in this chapter for more
+                     information about that routine.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace                Long-Space for result
+
+-- theWindowPtr                   Long-POINTER to window's GrafPort
+
+                               f- SP
+
+
+Stack after call
+
+    previous contents
+
+        infoDrawPtr               Long-POINTER to routine to draw infomation bar
+
+                               f-SP
+
+Errors               None
+
+C                    e x tern pasca l Voi dPro c Pt r Get infoDraw( t h e Wi ndo wPt r)
+
+                     GrafPortPtr         t h e Windo wP tr ;
+
+
+
+
+25-58       Window Manager routines
+

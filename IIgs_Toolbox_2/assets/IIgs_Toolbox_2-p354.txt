@@ -1,0 +1,33 @@
+$0F16                GetScrapSize
+                     Returns the size of a specified scrap.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+         scrap Type              Word-Scrap type; picScrap, textScrap, or application defined
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+         scrapSize               Long-Size of scrap in bytes
+
+                              ~SP
+
+Errors                $1610     badScrapType            No scrap of this type found
+                     Memory Manager errors              Returned unchanged
+                      ProDOS errors                     Returned unchanged
+
+C                     extern pascal Longword GetScrapSize(scrapType)
+
+                      Word      scrapType;
+
+
+
+
+20-14       Scrap Manager routines
+

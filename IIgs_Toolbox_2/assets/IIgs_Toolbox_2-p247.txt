@@ -1,0 +1,36 @@
+$9804              Setfontflags
+                   Sets the font flags word to a specified value. The font flags word is used to indicate
+                   special operations performed on the text. At the time of publication, two flags are
+                   defined. See Figure 16-37 for the available values for those flags .
+
+
+                   Important
+                   The chExtra and spExtra values, and changes to character width, are applied
+                   after the character widths are fixed by the fontF/ags setting .
+
+
+Parameters
+
+Stack before call
+    previous contents
+        JontFlags                Word-INTEGER; font flags (see Figure 16-37)
+                            f- SP
+
+Stack after call
+
+I   previous contents      If-   SP
+
+
+Errors             None
+
+C                  extern pascal void SetFontFlags (fontFlags)
+
+                   Word      fontFlags;
+
+                                                                                                 (continued)
+
+
+
+
+                                                                         QulckDraw II routines       16-225
+

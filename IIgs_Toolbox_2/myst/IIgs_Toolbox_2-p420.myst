@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 420
+folio: "22-22"
+---
+
+You can also use the following alternate form of the call:
+
+```
+extern pascal void SFGetFile (where, promptPtr,
+filterProcPtr, typeListPtr, replyPtr)
+
+Point       where;
+
+Pointer     promptPtr;
+
+WordProcPtr     filterProcPtr;
+
+Pointer     typeListPtr;
+
+SFReplyRecPtr       replyPtr;
+```
+
+### More about parameters
+
+The filter procedure pointed to by *filterProcPtr* determines which files will be displayed in the dialog box. Set *filterProcPtr* to NIL to prevent the procedure from being called. The filter procedure is called in full native mode, in the same way as one would call a Pascal function having one long parameter.
+
+The calling sequence inside `SFGetFile` is as follows:
+
+```
+PushWord #0             ; Space for result
+
+PushLong #DirEntry      ; Pointer to directory entry ($27 bytes long)
+
+jsl FilterProc
+
+PopWord Result
+```
+
+The procedure must strip the four bytes of the directory entry off the stack and return with the result at the top of the stack. The result indicates what the procedure wants to do with the file, as shown in Table 22-3.
+
+:::{table} Filter procedure results
+| Value | Name | Description
+| 0 | `noDisplay` | Don't display file
+| 1 | `noSelect` | Display file but don't allow user to select the file
+| 2 | `displaySelect` | Display file and allow user to select the file
+:::
+
+The directory entry for the file is illustrated in Figure 22-3.

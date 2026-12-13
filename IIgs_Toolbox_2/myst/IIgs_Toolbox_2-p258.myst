@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 258
+folio: "16-236"
+---
+
+::::{routine} $3004 SetPenPat
+Sets the current pen pattern to a specified pen pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPenPat (patternPtr)
+
+    Pattern     patternPtr;
+:::
+::::

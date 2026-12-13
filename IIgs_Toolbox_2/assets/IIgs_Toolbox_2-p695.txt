@@ -1,0 +1,68 @@
+K: See kilobyte.                                       library file: See library.
+kerning: The situation that occurs when a              limit rectangle: The rectangle that limits the
+character has foreground pixels to the left of the     travel of a region that is being dragged with the
+old pen position or to the right of the new pen        mouse .
+position or both. When kerning occurs, the
+                                                       line: In QuickDraw II, an infinitely thin graphic
+character images of adjacent characters may
+                                                       object that is represented by its ends, which are
+overlap.
+                                                       defined by two points.
+keyboard equivalent: The combination of the
+                                                       LineEdit Tool Set: The Apple IIGS tool set that
+Apple key and another key, used to invoke a menu
+                                                       provides simple text-editing functions . It is used
+item from the keyboard.
+                                                       mostly in dialog boxes.
+key-down event: An event type caused by the            line height: The total amount of vertical space
+user pressing any character key on the keyboard or
+                                                       from line to line in a text document. Line height is
+keypad. The character keys include all keys except
+                                                       the sum of ascent, descent, and leading.
+Shift, Caps Lock, Control, Option, and Apple,
+which are called modifier keys. Modifier keys are      list: As defined by the List Manager, a scrollable,
+treated differently and generate no keyboard           vertical arrangement of similar items on the
+events of their own.                                   screen; the items are selectable by the user.
+kilobyte (K): A unit of measurement consisting         list control: A custom control created by the List
+of 1024 (2 10) bytes. In this usage, kilo (from the    Manager.
+Greek, meaning a thousand) stands for 1024. Thus,
+                                                       list control record: A data structure that defines
+64K memory equals 65,536 bytes. See also
+                                                       the appearance of a list control after the control
+megabyte.
+                                                       has been created.
+landscape mode: A printing mode in which text
+                                                       list record: A data structure that defines the
+is printed top to bottom (that is, longways) on the
+                                                       initial appearance of a list control.
+paper.
+                                                       List Manager: The Apple IIGS Tool set that allows
+leading: Pronounced "LED-ing." The space
+                                                       an application to present the user with a list from
+between lines of text. It is the number of pixels
+                                                       which to choose (for example, the Font Manager
+vertically between the descent line of one
+                                                       uses the List Manager to arrange lists of fonts).
+character and the ascent line of the character
+immediately beneath it.                                local coordinates: A coordinate system unique
+                                                       to each GrafPort and independent of the global
+leftward kern: For characters, the distance in
+                                                       coordinates of the pixel image that the port is
+pixels from the character origin to the left edge of
+                                                       associated with. For example, local coordinates
+the character.
+                                                       do not change as a window is dragged across the
+length byte: The first byte of a Pascal string. It     screen; global coordinates do not change as a
+specifies the length of the string, in bytes.          window's contents are scrolled.
+library, library file: An object file containing       location table: In a font, an array of integers with
+program segments, each of which can be used in         an entry for each character code.
+any number of programs. The linker can search
+                                                       loclnfo: Acronym for location information. The
+through the library file for segments that have
+                                                       data structure (record) that ties the coordinate
+been referen-::ed in the program source file .
+                                                       plane to an indvidual pixel image in memory.
+
+
+                                                                                      Glossary       G-15
+

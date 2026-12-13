@@ -1,0 +1,35 @@
+$1401              RestoreTextState
+                   Restores the state of the text screen from a specified handle and disposes of the
+                   handle. The state of the text screen can be saved with a SaveTextState call; see the
+                   section "SaveTextState" in this chapter.
+
+Parameters
+
+
+Stack before call
+    previous contents
+        stateHandle             Long- HANDLE to state record to restore
+
+                            f-SP
+
+
+Stack after call
+
+-
+    previous contents
+    -    - - - - --
+                            I
+                            f- SP
+
+
+Errors             None
+
+C                  extern pascal void RestoreTe xtSt a te ( stateHa ndle )
+
+                   Handle       stateH a nd le ;
+
+
+
+
+24-16       Tool Locator routines
+

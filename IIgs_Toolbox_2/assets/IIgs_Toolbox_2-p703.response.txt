@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 703
+folio: "G-23"
+---
+
+**scan line:** A single horizontal line of pixels on the screen. It corresponds to a single sweep of the electron gun in the video display tube.
+
+**scan line control byte (SCB):** A byte in memory that controls certain properties, such as available colors and number of pixels, for a scan line on the {iigs}`Apple IIGS`. Each scan line has its own SCB.
+
+**SCB:** See scan line control byte.
+
+**Scheduler:** The {iigs}`Apple IIGS` tool set that manages requests to execute interrupted software that is not reentrant. If, for example, an interrupt handler needs to make system software calls, it must do so through the Scheduler because ProDOS 16 is not reentrant. Applications normally need not use the Scheduler because ProDOS 16 is not in an interrupted state when it processes applications' system calls.
+
+**scrap count:** A count that indicates how many times the desk scrap has changed.
+
+**Scrap Manager:** The {iigs}`Apple IIGS` tool set that supports the desk scrap, which allows data to be copied from one application to another or from one place to another within an application.
+
+**scroll:** To move an image of a document or directory in its window so that a different part of it is visible.
+
+**scroll bar:** A rectangular bar that may be along the right or bottom of a window. Clicking or dragging in the scroll bar causes the view of the document to change.
+
+**selection range:** The series of characters where the next editing action will occur.
+
+**serial interface:** A standard method, such as RS-232, for transmitting data serially (as a sequence of bits).
+
+**serial port:** The connector for a peripheral device that uses a serial interface.
+
+**Shaston:** The {iigs}`Apple IIGS` system font.
+
+**shut down:** To remove from memory or otherwise make unavailable, as a tool set that is no longer needed or an application that has quit.
+
+**single mode:** In the List Manager, a selection mode that allows the user to select only one member of a list at once; that is, when the user drags the mouse, the selection moves from one member to another.
+
+**65C816:** The microprocessor used in the {iigs}`Apple IIGS`. The 65C816 is a CMOS device with a 16-bit data bus and a 24-bit address bus.
+
+**6502:** The microprocessor used in the Apple II, Apple II Plus, and early models of the Apple Ile. The 6502 is an NMOS device with 8-bit data registers and 16-bit address registers.
+
+**65816 assembly language:** A low-level programming language written for the 65816 family of microprocessors.
+
+**640 mode:** An {iigs}`Apple IIGS` video display mode, 640 pixels horizontally by 200 pixels vertically.
+
+**size box:** A small region in the lower right corner of a window that the user can drag to change the size of the window.
+
+**slop rectangle:** The rectangle that allows the user some margin for error when moving the mouse.
+
+**slot:** A narrow socket inside the computer where the user can install peripheral cards. Also called expansion slot.
+
+**smoothing:** A LaserWriter printing option that asks the system to smooth out any bit-mapped fonts with jagged edges.
+
+**software:** A collective term for programs, the instructions that tell the computer what to do. Software is usually stored on disks. Compare firmware, hardware.
+
+**sound GLU (general logic unit):** The interface chip between the system hardware and the sound hardware.

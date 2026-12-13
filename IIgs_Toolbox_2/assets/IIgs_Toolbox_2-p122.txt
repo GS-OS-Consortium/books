@@ -1,0 +1,43 @@
+$CC04              ForceBufDims
+                   Sets the size of the QuickDraw II clipping and text buffers, but does not pad
+                   maxFBRExtent in any way. The maxFBRExtent value must include not only the
+                   greatest width of the character but also any extra width necessary because of style
+                   modifications, chE:xtra, and spExtra.
+                   •!• Note: You need to make this call only if your application is going to use, or allow
+                       the user to choose, fonts that have unusually large values of chExtra and spExtra.
+                       See the section "Fonts and Text in QuickDraw II" in this chapter for more
+                       information .
+                   Although SetBufDims and ForceBufDims may be called at any time, it is usually best
+                   to call them once with reasonable maximum values early in the application (if at all),
+                   because claiming and clearing a buffer can take lots of time.
+
+Parameters
+
+Stack before call
+    previous contents
+         maxWidth              Word-INTEGER; width, in bytes, of widest pixel map to be used
+     maxFontHeight              Word-INTEGER; height, in pixels, of tallest font the application will use
+     maxFBRExtent               Word-INTEGER; greatest jbrExtent in pixels of any font to be used
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                           I
+Errors             Memory Manager errors             Returned unchanged
+
+C                  ext ern pascal void ForceBufDims (maxW i dth , ma x FontHeight , ma x FBRExtent )
+
+                   Word        ma xWi dth ;
+
+                   Word        maxFontHeight ;
+
+                   Word        ma xF BRExtent ;
+
+
+
+
+16-100     QuickDraw II routines
+

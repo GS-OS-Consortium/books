@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 268
+folio: "16-246"
+---
+
+::::{routine} $8704 SetRandSeed
+Sets the seed value for the random number generator. The algorithm uses a 32-bit seed to produce a 16-bit random number. See the section "Random" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, randomSeed, "LONGINT; seed value"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetRandSeed(randomSeed)
+
+Longint        randomSeed;
+:::
+<span></span>
+::::

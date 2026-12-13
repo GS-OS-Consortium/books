@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 652
+folio: "A-4"
+---
+
+## Obtaining memory
+
+Tool sets are to obtain any memory they need dynamically (using as little fixed memory as possible) through the Memory Manager. To do that, a tool set needs some way to find the location of its data structures. The Tool Locator maintains a table of work area pointers for the individual tools. The work area pointer table (WAPT) is a table of pointers to the work areas of individual tools.
+
+In the WAPT, each tool will have an entry for its own use. Entries are assigned by tool set number (tool 04 has entry 04 and so on). A pointer to the WAPT is kept at a fixed memory location in RAM so that space for the table can be allocated dynamically.
+
+The Tool Locator system permanently reserves some space in bank $E1 for the purposes shown in Table A-4.
+
+:::{table} Tool Locator permanent RAM space
+| Address | Length | Description
+| --- | --- | ---
+| $E103C0 | 4 bytes | Pointer to the active TPT. The pointer is to the ROM-based TPT if there are no RAM-based tool sets and no RAM-based ROM patches. Otherwise, it will point to a RAM-based TPT.
+| $E103C4 | 4 bytes | Pointer to the active user's TPT. This pointer is 0 initially, indicating that no user tools are present.
+| $E103C8 | 4 bytes | Pointer to the WAPT. The WAPT parallels the TPT. Each WAPT entry is a pointer to a work area assigned to the corresponding tool set. At startup time, each WAPT entry is set to 0, indicating no assigned work area.
+| $E103CC | 4 bytes | Pointer to the user's Work Area Pointer Table (WAPT).
+| $E10000 | 16 bytes | Entry points to the dispatcher.
+:::
+
+This is the only RAM permanently reserved by the Tool Locator system.

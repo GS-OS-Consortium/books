@@ -1,0 +1,40 @@
+---
+title: SetDataSize
+pdf_page: 601
+folio: "25-97"
+---
+
+::::{routine} $410E SetDataSize
+Sets the height and width of the data area of a specified window. Setting these values will not change the scroll bars or generate update events.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dataWidth, "Width of data area in pixels"]
+- [word, dataHeight, "Height of data area in pixels"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetDataSize(dataWidth, dataHeight, theWindowPtr);
+
+Word         dataWidth;
+
+Word         dataHeight;
+
+GrafPortPtr            theWindowPtr;
+:::
+::::

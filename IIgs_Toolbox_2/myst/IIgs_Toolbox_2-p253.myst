@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 253
+folio: "16-231"
+---
+
+::::{routine} $1604 SetMasterSCB
+Sets the master SCB to a specified value. The master SCB is the global mode byte used throughout QuickDraw II. It is used by routines such as {call}`InitPort` to decide what standard values should be put into the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, masterSCB, "Value for master SCB (low-order byte only; high-order byte = 0)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMasterSCB(masterSCB);
+
+Word        masterSCB;
+:::
+::::

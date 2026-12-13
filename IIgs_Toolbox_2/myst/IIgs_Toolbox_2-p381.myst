@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 381
+folio: "21-21"
+---
+
+::::{routine} $0C08 GetSoundVolume
+Reads the volume setting for a generator. The range of possible values is from $00 to $FF. All eight bits are valid for DOC volume registers.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, genNumber, "Number of generator whose volume will be returned"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, volSetting, "Volume setting, from $00 to $FF; high nibble of low-order byte<br>significant"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word GetSoundVolume(genNumber)
+
+    Word    genNumber;
+```
+:::
+::::

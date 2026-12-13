@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 85
+folio: "16-63"
+---
+
+::::{routine} $0104 QDBootInit
+Initializes QuickDraw II; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+This routine puts the address of the cursor update routine into the bank $E1 vectors.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 247
+folio: "16-225"
+---
+
+::::{routine} $9804 SetFontFlags
+Sets the font flags word to a specified value. The font flags word is used to indicate special operations performed on the text. At the time of publication, two flags are defined. See Figure 16-37 for the available values for those flags.
+
+:::{important}
+The *chExtra* and *spExtra* values, and changes to character width, are applied after the character widths are fixed by the *fontFlags* setting.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fontFlags, "WORD—INTEGER; font flags (see Figure 16-37)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetFontFlags (fontFlags)
+
+Word      fontFlags;
+:::
+    (continued)
+::::

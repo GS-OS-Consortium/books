@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 188
+folio: "16-166"
+---
+
+::::{routine} $BF04 InvertPoly
+Inverts the pixels in the interior of a specified polygon. The polygon is inverted by opening a region, drawing lines, closing the region, and inverting the region.
+
+:::{important}
+Because this call allocates and deallocates some temporary memory space, Memory Manager errors can occur.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void InvertPoly(polyHandle)
+
+    Handle      polyHandle;
+:::
+::::

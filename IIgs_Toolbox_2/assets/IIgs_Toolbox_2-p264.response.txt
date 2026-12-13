@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 264
+folio: "16-242"
+---
+
+::::{routine} $1D04 SetPortLoc
+Sets the current port's *locInfo* record to specified location information.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, locInfoPtr, "POINTER to location information"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPortLoc(locInfoPtr)
+
+    LocInfoPtr  locInfoPtr;
+:::
+::::

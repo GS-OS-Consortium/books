@@ -1,0 +1,39 @@
+$8904                ScalePt
+                     Scales a specified point from a source rectangle to a destination rectangle.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        pointPtr        --·      Long-POINTER to POINT to be scaled
+
+
+--       srcRectPtr         --·    Long-POINTER to RECT defining source rectangle
+
+
+--       destRectPtr        --·    Long-POINTER to RECT defining destination rectangle
+
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+- - - - -- - - ~SP
+                              I
+Errors               None
+
+C                    extern pascal void ScalePt (point Ptr , srcRectPtr ,destRectPtr )
+
+                     Point *pointPtr;
+
+                     Rect *srcRectPtr ;
+
+                     Rect *destRectPtr ;
+
+
+
+
+                                                                          QuickDraw II routines     16-207
+

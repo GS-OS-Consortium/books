@@ -1,0 +1,23 @@
+$0108        SoundBootlnit
+             Initializes the Sound Tool Set; called only by the Tool Locator.
+
+
+             Warning
+             An application must never make this ca ll.
+
+             This routine performs the following:
+             • Resets all of the DOC RAM
+             • Resets the Sound Tool Set's work area
+             • Resets the oscillators to an uninitialized state
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+                                                 Sound Tool Set housekeeping routines           21-7
+

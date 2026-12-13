@@ -1,0 +1,48 @@
+Table 25-12 (continued)
+Window Manager constants
+
+Name               Value    Description
+
+Task mask values
+tmMenuKey          $0001    Handle menu key events
+tmUpdate           $0002    Handle update events
+tmFindW            $0004    FindWindow called
+tmMenuSel          $0008    MenuSelect called
+tmOpenNDA          $0010    OpenNDA called
+tmSysClick         $0020    SystemClick called
+tmDragW            $0040    DragWindow called
+tmContent          $0080    A~tivate inactive window on click in content region
+tmClose            $0100    TrackGoAway called
+tmZoom             $0200    TrackZoom called
+tmGrow             $0400    GrowWindow called
+tmScroll           $0800    Enable scrolling and activate inactive window on
+                            click in scroll bar
+tmSpecial          $1000    Handle events in special menu items
+tmCRedraw          $2000    Redraw controls upon activate event
+tminactive         $4000    Allows selection of inactive menu items
+tminfo             $8000    Don't activate inactive window on click in
+                            information bar
+
+TaskMaster codes
+winDesk            $0010    In Desktop
+winMenuBar         $0011    In system menu bar
+wClickCalled       $0012    System click called
+winContent         $0013    In content region
+winDrag            $0014    In drag region
+winGrow            $0015    In grow region, active window only
+winGoAway          $0016    In go-away region, active window only
+winZoom            $0017    In zoom region, active window only
+wininfo            $00 18   In information bar
+winSpecial         $0019    Item ID selected was 250- 255
+winDeskitem        $001A    Item ID selected was 1-249
+winFrame           $001B    In Frame, but not on anything else
+winactMenu         $001C    Inactive menu item selected
+wClosedNDA         $001D    Desk accessory closed
+wCalledSysEdit     $001E    Inactive menu item selected
+winSysWindow       $8000    High-order bit set for system windows
+
+
+
+
+25-140     Chapter 25: Window Manager
+

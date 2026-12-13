@@ -1,0 +1,46 @@
+Important
+These ca lls affect the QuickDraw II clip buffer as well as the text buffer!
+
+When a string (or text block or C string) is to be drawn into a pixel image, it is first
+drawn into the text buffer. Characters of the string that fall far outside the
+destination's left or right boundaries are not actually drawn into the text buffer; only
+their character widths are used-to determine where the string actually enters the
+destination (on the right) and/ or what the final pen location should be (on the left).
+For the text-drawing calls to handle this safely and efficiently, QuickDraw II must have
+certain information about the largest pixel image sizes and character sizes it will have
+to deal with. For one thing, the text buffer must be at least as wide (in pixels) as the
+widest destination pixel image that may be used (actually, it must be a little wider to
+avoid disaster when drawing characters that fall partly in and partly out of the
+destination), and it has to be as high as the highest font. For another thing, to decide
+if a pen location is so far outside the destination that a character drawn with that
+origin can't possibly impinge on the destination, QuickDraw II needs to know the
+width of the widest possible character. "Widest," here, includes not only image
+width and character width, but also any elongations due to chExtra, spExtra, style
+modifications, and so forth. Any pixel that can be touched by a character's
+foreground or background must be considered.
+This is what jbrExtent was created for. It describes how far away from the current pen
+location any pixel that can be altered can be. But jbrExtent depends only on the
+font and does not take into account style modifications and the like. This is why we
+have two calls: SetBufDims, which provides generous defaults for any character
+elongations, and ForceBufDims, which puts things more under the application's
+control.
+When QDStartUp is called, it creates a text buffer that is twice as high as the system
+font, wide enough to support the maxWidth parameter of QDStartUp, and capable
+of handling characters twice as wide as the system font characters ("wide" in the sense
+of jbrExtent). It also permits the use, with any font, of any chExtra ~ jbrExtent (of
+that font); spExtra ~ jbrExtent; and it allocates up to 36 extra pixels per character to
+accomodate style modifications (bolding, for example, adds 1 pixel to a character,
+and italicizing a large font can stretch its horizontal extent significantly). If your
+application is going to deal only with fonts and text display parameters that fall within
+those limits, you can trust to the defaults and never call SetBufDims or
+ForceBufDims.
+The SetBufDims routine takes three parameters:
+maxWidth             INTEGER
+maxFontHeight        INTEGER
+maxFBRExtent         INTEGER
+
+
+
+
+                                                              Fonts and text In QuickDraw II   16-59
+

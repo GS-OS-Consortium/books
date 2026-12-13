@@ -1,0 +1,44 @@
+$4D04               SectRect
+                    Calculates the intersection of two rectangles and places the intersection in a
+                    destination rectangle. The destination rectangle can be one of the source rectangles.
+                    If the result is not empty, the output is TRUE; if the result is empty, the output is
+                    FALSE.
+
+Parameters
+
+Stack before call
+
+     previous contents
+        wordspace                  Word-Space for result
+
+--       rectlPtr          --·     Long-POINTER to RECT defining first source rectangle
+
+--       rect2Ptr          --·     Long-POINTER to RECT defining second source rectangle
+
+
+-- intersectRectPtr        --·     Long- POINTER to RECT defining destination rectangle
+
+                                 f- SP
+
+
+Stack after call
+
+     previous contents
+       notEmptyFlag                Word-BOOLEAN; TRUE if rectangle not empty, FALSE if empty
+                                 f-SP
+
+Errors              None
+
+C                   ex t er n pascal Boolea n SectRe ct(r ectlPt r,rect 2 Pt r ,intersectRectPtr)
+
+                    Rect *rectlPtr ;
+
+                    Rect * rect2Ptr ;
+
+                    Rect *intersectRectPtr ;
+
+
+
+
+                                                                         QulckDraw II routines      16-209
+

@@ -1,0 +1,37 @@
+$0116        ScrapBootlnit
+             Initializes the Scrap Manager; called only by the Tool Locator.
+
+
+             Warning
+             An application must never make this call.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+$0216        ScrapStartUp
+             Starts up the Scrap Manager for use by an application.
+
+
+             Important
+             Your application must make this call before it makes any other Scrap Manager
+             ca lls.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            extern pascal void ScrapStar tUp ()
+
+
+
+
+                                               Scrap Manager housekeeping routines              20- 7
+

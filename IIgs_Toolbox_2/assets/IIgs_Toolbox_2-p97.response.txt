@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 97
+folio: "16-75"
+---
+
+::::{routine} $0104 CopyRgn
+Copies the region definition from one region to another. The *srcRgnHandle* and *destRgnHandle* must have already been created; in particular, this routine does not allocate the *destRgnHandle*.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, srcRgnHandle, "HANDLE to source region"]
+- [long, destRgnHandle, "HANDLE to destination region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+```c
+extern pascal void CopyRgn (srcRgnHandle, destRgnHandle);
+
+RgnHandle       srcRgnHandle;
+RgnHandle       destRgnHandle;
+```
+:::
+::::

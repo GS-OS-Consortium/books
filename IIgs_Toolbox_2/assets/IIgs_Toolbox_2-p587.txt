@@ -1,0 +1,44 @@
+$090E                NewWindow
+                     Creates a specified window as specified by its parameters, adds it to the window list,
+                     and returns a pointer to the new window's GrafPort. NewWindow allocates space for
+                     the structure and content regions of the window and asks the window definition
+                     function to calculate those regions.
+
+
+                     Important
+                     NewWlndow does not set the current port, but many routines require that a
+                     current port exist. Use the QulckDraw II routine SetPort to set the current port.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace               Long-Space for result
+
+      paramlistPtr               Long-POINTER to parameter list (see Table 25-9)
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+         theWtndow               Long-POINTER to window's GrafPort; N1L if error
+
+                              ~SP
+
+Errors               $0E01     paramLenErr             First word of parameter list is the wrong size
+                     $0E02      allocateErr            Unable to allocate memory for window record
+
+C                    extern pascal GrafPortPtr NewWindow(paramListPtr)
+
+                     ParamListPtr        paramListPtr;
+
+                                                                                                   (continued)
+
+
+
+
+                                                                     Window Manager routines            25-83
+

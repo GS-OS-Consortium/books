@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 185
+folio: "16-163"
+---
+
+::::{routine} $7004 InsetRgn
+Shrinks or expands a specified region. All points on the region boundary are moved inward a distance of $dH$ horizontally and $dV$ vertically. If $dH$ or $dV$ is negative, the points are moved outward in that direction. InsetRgn leaves the region centered on the same position but moves the outline. InsetRgn of a rectangular region works just like InsetRect.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region being inset"]
+- [word, dH, "INTEGER; horizontal displacement"]
+- [word, dV, "INTEGER; vertical displacement"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void InsetRgn (rgnHandle,dH,dV);
+
+RgnHandle       rgnHandle;
+
+Integer     dH;
+
+Integer     dV;
+:::
+::::

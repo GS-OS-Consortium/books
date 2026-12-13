@@ -1,0 +1,27 @@
+$8004              Set Arc Rot
+                   Sets the arcRot field in the GrafFort to a specified value.
+
+Parameters
+
+Stack before call
+    previous contents
+       arcRotValue               Word-INTEGER; new value of arcRot field
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                             I
+Errors             None
+
+C                  extern pascal void SetArcRot(arcRotValue)
+
+                   Integer        arcRotValue;
+
+
+
+
+16-2 12   QulckDraw II routines
+

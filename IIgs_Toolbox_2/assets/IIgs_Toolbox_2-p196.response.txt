@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 196
+folio: "16-174"
+---
+
+::::{routine} $C504 MapPoly
+Maps a specified polygon from a source rectangle to a destination rectangle.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon to be mapped"]
+- [long, srcRectPtr, "POINTER to RECT defining source rectangle"]
+- [long, destRectPtr, "POINTER to RECT defining destination rectangle"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void MapPoly(polyHandle,srcRectPtr,destRectPtr)
+
+    Handle       polyHandle;
+
+    Rect *srcRectPtr;
+
+    Rect *destRectPtr;
+```
+:::
+::::

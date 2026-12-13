@@ -1,0 +1,32 @@
+$400E                GetDataSize
+                     Returns the height and width of the data area of a specified window. The data area is
+                     the total amount of data that can be viewed in a window through resizing or scrolling.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         longspace               Long- Space for result
+
+     theWtndowPtr                Long- POINTER to window's GrafFort
+
+                              f-SP
+
+
+Stack after call
+    previous contents
+         dataSize                Long- Low word = height; high word = width
+
+                              f-SP
+
+Errors               None
+
+C                    extern pascal Longword GetDataSize (theWindowPtr )
+
+                     GrafPortPtr       theWindowPtr ;
+
+
+
+
+25-54       Window Manager routines
+

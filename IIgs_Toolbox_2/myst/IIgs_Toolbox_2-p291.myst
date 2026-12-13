@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 291
+folio: "16-269"
+---
+
+::::{routine} $AF04 TextBounds
+Puts the character bounds rectangle of specified text into a specified buffer.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textPtr, "POINTER to text"]
+- [word, textLength, "INTEGER; length of text in bytes"]
+- [long, resultPtr, "POINTER to space for RECT defining rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void TextBounds(textPtr, textLength, resultPtr);
+
+Pointer         textPtr;
+
+Word            textLength;
+
+Rect            *resultPtr;
+:::
+::::

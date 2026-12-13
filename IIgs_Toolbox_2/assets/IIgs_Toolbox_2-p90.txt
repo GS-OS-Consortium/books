@@ -1,0 +1,37 @@
+$8004                AddPt
+                     Adds two specified points together and leaves the result in the destination point. For
+                     example, two source points of (10,20) and (1,2) result in a destination point of
+                     (11,22) .
+
+Parameters
+
+Stack before call
+    previous contents
+         srcPtPtr                Long-POINTER to POINT
+
+
+         destPtPtr               Long-POINTER to POINT used as source and destination
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - ~SP
+                             I
+Errors               None
+
+
+
+C                    extern pascal void AddPt ( srcPtPtr , destPtPtr )
+
+                     Point *srcPtPtr ;
+
+                     Point *destPtPtr ;
+
+
+
+
+16-68      QuickDraw II routines
+

@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 461
+folio: "23-31"
+---
+
+:::{c}
+extern pascal Word ReadLine(bufferPtr,maxCount,eolChar,echoFlag)
+
+    Pointer     bufferPtr;
+
+    Word        maxCount;
+
+    Word        eolChar;
+
+    Word        echoFlag;
+:::

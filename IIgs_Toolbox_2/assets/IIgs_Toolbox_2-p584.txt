@@ -1,0 +1,37 @@
+$3AOE              lnvalRect
+                   Accumulates a specified rectangle into the update region of the window whose
+                   GrafPort is the current port. This tells the Window Manager that the rectangle has
+                   changed and must be updated. The rectangle is given in local coordinates and is then
+                   clipped by the Window Manager to the window's content region.
+
+
+                   Important
+                   This routine changes the coordinates you give it. Save the coord inates if you
+                   need to restore them later.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         badRectPtr             Long-POINTER to RECT data structure of rectangle to be added
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void InvalRect (badRectPtr )
+
+                   Rect *b a d RectPtr ;
+
+
+
+
+25-80       Window Manager routines
+

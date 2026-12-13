@@ -1,0 +1,43 @@
+---
+title: StartInfoDrawing
+pdf_page: 621
+folio: "25-117"
+---
+
+::::{routine} $500E StartInfoDrawing
+Allows an application to draw or hit test outside of its information bar definition procedure. If there is no information in the window, the coordinates of the RECT data structure pointed to by *infoRectPtr* will all be 0. The coordinate system will be local to the window's frame; that is, 0,0 will be the upper left corner of the window, and the current GrafPort will be the Window Manager's.
+
+You can set the clip region after a {call}`StartInfoDrawing` call and before an {call}`EndInfoDrawing` call; this is not true from within the information bar definition procedure.
+
+:::{important}
+When you finish dealing with the Information bar, you must call the {call}`EndInfoDrawing` routine before you make any other calls to the Window Manager.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoRectPtr, "POINTER to RECT where information bar's data will be stored"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void StartInfoDrawing(infoRectPtr,theWindowPtr);
+
+Rect *infoRectPtr;
+
+GrafPortPtr        theWindowPtr;
+:::
+::::

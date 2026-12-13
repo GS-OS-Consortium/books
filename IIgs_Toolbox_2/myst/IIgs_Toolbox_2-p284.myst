@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 284
+folio: "16-262"
+---
+
+::::{routine} $4604 SetUserField
+Sets the *userField* field in the GrafPort to a specified value. Your application can attach data to a GrafPort by using this field as a pointer to some other data area.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, userFieldValue, "New value for userField field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetUserField (userFieldValue)
+
+Longint        userFieldValue;
+:::
+::::

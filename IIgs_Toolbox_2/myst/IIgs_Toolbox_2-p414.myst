@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 414
+folio: "22-16"
+---
+
+::::{routine} $0217 SFStartUp
+Starts up the Standard File Operations Tool Set for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other Standard File calls.
+:::
+
+You may choose to have your application call {call}`SFStartUp` only when it is needed, thus freeing memory for other uses. The number of the Standard File Operations Tool Set is $17, so a typical sequence of calls (in a pseudocode format) might be
+
+```
+LoadOneTool ($17,$0101)
+SFStartUp (appropriate parameters)
+SFGetFile (appropriate parameters)
+SFShutDown
+UnloadOneTool ($17)
+```
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "ID number of application"]
+- [word, dPageAddr, "Bank $0 starting address for one page of direct-page space"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SFStartUp (userID, dPageAddr);
+
+Word        userID;
+
+Word        dPageAddr;
+:::
+::::

@@ -1,0 +1,37 @@
+$6204               FrameArc
+                    Draws the frame of a specified arc using the current pen mode, pen pattern, and pen
+                    size. Only pixels entirely within the rectangle are affected.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        rectPtr         --·        Long-POINTER to RECT defining enclosing rectangle
+
+         startAngle                  Word-INTEGER; starting angle in degrees
+          arcAngle                   Word-INTEGER; arc angle in degrees
+                                    ~SP
+
+
+Stack after call
+
+     previous contents          '
+--------~SP
+
+
+Errors              None
+
+C                   extern pascal void FrameArc ( r e ctPt r,s t a rt Angle ,arcAngl e)
+
+                    Rect *rect Ptr ;
+
+                      Integer         st art Ang le ;
+
+                      Integer         arcAngle ;
+
+
+
+
+                                                                           QuickDraw II routines   16-101
+

@@ -1,0 +1,30 @@
+$4604              SetUserField
+                   Sets the userFteld field in the GrafFort to a specified value. Your application can
+                   attach data to a GrafPort by using this field as a pointer to some other data area.
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- userFieldValue                Long-New value for userFteld field
+
+                             f-SP
+
+
+Stack after call
+
+ previous contents
+- - - - - - - - f- SP
+                             I
+Errors             None
+
+C                  extern pascal void SetUserField (userFieldValue)
+
+                   Longint        userFieldValue ;
+
+
+
+
+16-262    QuickDraw II routines
+

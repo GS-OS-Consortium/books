@@ -1,0 +1,65 @@
+dialog template: A record that contains                display mode: A specification for the way in
+information about a dialog to be created.              which a video display functions, including such
+                                                       parameters as text or graphics display, available
+dialog window: The window in which a dialog
+                                                       colors, and number of pixels. The Apple IIGS has
+box appears.
+                                                       two text display modes (40 column and 80
+digital oscillator chip (DOC): An integrated           column), two standard Apple II graphics display
+circuit in the Apple IIGS that contains 32 digital     modes (320 mode and 640 mode), and two new
+oscillators, each of which can generate a sound        Super Hi-Res graphics display modes.
+from stored digital waveform data.
+                                                       display rectangle: A rectangle that determines
+dim: On the Apple IIGS desktop, to display a           where an item is displayed within a dialog box.
+control or menu item in gray rather than black, to
+                                                       dispose: To permanently deallocate (a memory
+notify the user that the item is inactive.
+                                                       block). The Memory Manager disposes of a
+direct page: A page (256 bytes) of bank $00 of         memory block by removing its master pointer.
+Apple IIGS memory, any part of which can be            Any handle to that pointer will then be invalid.
+addressed with a short Cl -byte) address because its   Compare purge.
+high-order address byte is always $00 and its
+                                                       dithering: A technique for alternating the values
+middle address byte is the value of the 65C816
+                                                       of adjacent pixels to create the optical effect of
+direct register. Co-resident programs or routines
+                                                       intermediate values. Dithering can give the effect
+can have their own direct pages at different
+                                                       of shades of gray on a black-and-white display, or
+locations. The direct page corresponds to the 6502
+                                                       more colors on a color display.
+processor's zero page. The term direct page is
+often used informally to refer to any part of the      dividing line: A line that divides groups of items
+direct-page/stack space. Compare zero page.            in a menu; such a line uses the space of an entire
+                                                       item and requires an item record. Compare
+direct-page/stack segment: A program
+                                                       underline.
+segment that is used to initialize the size and
+contents of an application's stack and direct page.    DOC: See digital oscillator chip.
+direct-page/stack space: A single block of             document: A file created by an application.
+memory that contains an application's stack and
+                                                       document window: A window that displays a
+direct page.
+                                                       document. One of the two predefined window
+direct register: A hardware register in the            formats . Compare alert window.
+65C816 processor that specifies the start of the
+                                                       double-click: To position the pointer where you
+direct page.
+                                                       want an action to take place, and then press and
+disable: To make unresponsive to user actions. A       release the mouse button twice in quick succession
+dialog box control that is disabled does nothing       without moving the mouse.
+when selected or manipulated by the user. In
+                                                       draft printing: The print method that the
+appearance, however, it is identical to an enabled
+                                                       LaserWriter uses. QuickDraw II calls are converted
+control. Compare inactive.
+                                                       directly into command codes the printer
+disabled menu: A menu that can be pulled               understands, which are then immediately used to
+down, but in which items are dimmed and not            drive the printer. Compare spool printing.
+selectable.
+
+
+
+
+G-8        Glossary
+

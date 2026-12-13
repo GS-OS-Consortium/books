@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 251
+folio: "16-229"
+---
+
+::::{routine} $4404 SetGrafProcs
+Sets the *grafProcs* field of the current GrafPort to a specified value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, grafProcsPtr, "POINTER to grafProcs record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetGrafProcs (grafProcsPtr)
+
+QDProcsPtr grafProcsPtr;
+:::
+::::

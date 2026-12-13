@@ -1,0 +1,29 @@
+$2404              SetClip
+                   Copies a specified region into the clipping region. The handle to the clipping region
+                   is not changed.
+
+Parameters
+
+Stack before call
+    previous contents
+          rgnHandle            Long-HANDLE to region
+
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             Memory Manage r errors           Returned unchanged
+
+C                  extern pascal void SetClip (rgnHandle )
+
+                   RgnHandle         rgnHandle ;
+
+
+
+
+16-2 18      QulckDraw II routines
+

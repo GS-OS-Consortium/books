@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 233
+folio: "16-211"
+---
+
+::::{routine} $1404 SetAllSCBs
+Sets all SCBs (scan line control bytes) to a specified value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newSCB, "New value for SCBs"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SetAllSCBs(newSCB);
+
+Word        newSCB;
+```
+:::
+::::

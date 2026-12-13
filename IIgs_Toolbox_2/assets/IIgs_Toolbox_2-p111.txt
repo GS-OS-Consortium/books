@@ -1,0 +1,29 @@
+$5A04              EraseOval
+                   Erases the interior of a specified oval by filling it with the background pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rectPtr               Long-POINT~R to RECT defining enclosing rectangle
+
+                            ~SP
+
+
+Stack after call
+
+ previous contents
+- - - - - - --
+                           I~SP
+Errors             None
+
+C                  extern pascal void EraseOval ( rectPtr )
+
+                   Rect *rectPtr ;
+
+
+
+
+                                                                         QuickDraw II routines          16-89
+

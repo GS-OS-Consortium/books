@@ -1,0 +1,32 @@
+$1904              lnitPort
+                   Initializes specified memory locations as a standard port.
+                   InitPort, unlike the OpenPort routine, assumes that the region handles are valid and
+                   does not allocate new handles. Otherwise, InitPort performs the same functions as
+                   OpenPort.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         portPtr               Long-POINTER to port
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             Memory Manager errors            Returned unchanged
+
+C                  extern pascal void InitPort(portPtr)
+
+                   GrafPortPtr       portPtr ;
+
+
+
+
+                                                                       QuickDraw II routines     16-161
+

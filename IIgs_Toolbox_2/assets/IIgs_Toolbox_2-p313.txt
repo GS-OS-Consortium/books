@@ -1,0 +1,29 @@
+$BB04                Kill Picture
+                     Releases all memory occupied by a specified picture. Use this call only when your
+                     application is completely through with a picture.
+
+Parameters
+
+Stack before call
+    previous contents
+         picHandle                Long-HANDLE to picture
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                              I
+Errors               None
+
+C                    extern pasca l void KillPicture (picha n d le)
+
+                     Handle       pichandle ;
+
+
+
+
+                                                              Qulc kDra w II Auxilia ry routines   17-13
+

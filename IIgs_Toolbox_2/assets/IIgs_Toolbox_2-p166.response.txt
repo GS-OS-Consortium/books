@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 166
+folio: "16-144"
+---
+
+::::{routine} $9F04 GetSpaceExtra
+Returns the value of the *spExtra* field from the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, spaceExtra, "FIXED; value of spExtra field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Fixed GetSpaceExtra()
+:::
+::::

@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 257
+folio: "16-235"
+---
+
+:::{table} Pen modes
+| Integer | Name | Description
+| --- | --- | ---
+| $0000<br>$8000 | modeCopy<br>notCopy | Copy source (or not source ) to destination. modeCopy is the typical drawing mode. For text, the fully colored text pixels (both foreground and background) are copied into the destination.<br><br>$$\begin{array}{r|cc} \text{modeCopy} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 0\ 1 \\ 1 & & 0\ 1 \end{array} \qquad \begin{array}{r|cc} \text{notCopy} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 1\ 0 \\ 1 & & 1\ 0 \end{array}$$
+| $0001<br>$8001 | modeOR<br>notOR | Overlay (OR) source (or not source ) and destination. Use modeOR to nondestructively overlay new images on top of existing images; use notOR to overlay inverted images. For text, the fully colored text pixels (both foreground and background) are ORed with the destination.<br><br>$$\begin{array}{r|cc} \text{modeOR} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 0\ 1 \\ 1 & & 1\ 1 \end{array} \qquad \begin{array}{r|cc} \text{notOR} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 1\ 0 \\ 1 & & 1\ 1 \end{array}$$
+| $0002<br>$8002 | modeXOR<br>notXOR | Exclusive or (XOR) pen with destination. Use these modes for cursor drawing and rubber-banding. If an image is drawn in XOR mode, the appearance of the destination at the image location can be restored by drawing the image again in XOR mode. For text, the fully colored text pixels (both foreground and background) are XORed with the destination.<br><br>$$\begin{array}{r|cc} \text{modeXOR} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 0\ 1 \\ 1 & & 1\ 0 \end{array} \qquad \begin{array}{r|cc} \text{notXOR} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 1\ 0 \\ 1 & & 0\ 1 \end{array}$$
+| $0003<br>$8003 | modeBIC<br>notBIC | Bit Clear (BIC) pen with destination ((NOT pen) AND destination). Use this mode to explicitly erase (turn off) pixels, often prior to overlaying another image. You can use notBIC to display the intersection of two images. For text, the fully colored text pixels (both foreground and background) are BICed with the destination.<br><br>$$\begin{array}{r|cc} \text{modeBIC} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 0\ 0 \\ 1 & & 1\ 0 \end{array} \qquad \begin{array}{r|cc} \text{notBIC} & \text{Pen} & 0\ 1 \\ \hline \text{Destination}\ 0 & & 0\ 0 \\ 1 & & 0\ 1 \end{array}$$
+:::

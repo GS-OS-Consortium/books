@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 638
+folio: "25-134"
+---
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord WindDragRect(actionProcPtr,dragPatternPtr,
+startX,startY,dragRectPtr,limitRectPtr,slopRectPtr,dragFlag)
+
+VoidProcPtr	actionProcPtr;
+
+Pattern	dragPatternPtr;
+
+Integer	startX;
+
+Integer	startY;
+
+Rect *dragRectPtr;
+
+Rect *limitRectPtr;
+
+Rect *slopRectPtr;
+
+Word	dragFlag;
+
+You can also use the following alternate form of the call:
+extern pascal LongWord WindDragRect(actionProcPtr,dragPatternPtr,
+start,dragRectPtr,limitRectPtr,slopRectPtr,dragFlag)
+
+VoidProcPtr	actionProcPtr;
+
+Pattern	dragPatternPtr;
+
+Point	start;
+
+Rect *dragRectPtr;
+
+Rect *limitRectPtr;
+
+Rect *slopRectPtr;
+
+Word	dragFlag;
+:::

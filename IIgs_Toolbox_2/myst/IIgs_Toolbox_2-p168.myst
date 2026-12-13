@@ -1,0 +1,33 @@
+---
+title: GetSysField
+pdf_page: 168
+folio: "16-146"
+---
+
+::::{routine} $4904 GetSysField
+Returns the value of the *sysField* field of the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, sysField, "Current sysField value"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longint GetSysField()
+:::
+::::

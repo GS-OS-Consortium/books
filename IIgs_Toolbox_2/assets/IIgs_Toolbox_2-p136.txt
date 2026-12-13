@@ -1,0 +1,28 @@
+$C704                 GetClipHandle
+                      Returns a copy of the handle to the clipping region.
+
+Parameters
+
+Stack before call
+    previous contents
+
+          longspace               Long-Space for result
+
+                               f-SP
+
+
+Stack after call
+    previous contents
+          rgnHandle               Long-HANDLE to clipping region
+
+                               f-SP
+
+Errors                None
+
+C                     extern p a sc a l RgnHandle GetClipHandle ()
+
+
+
+
+16- 114      QuickDraw II routines
+

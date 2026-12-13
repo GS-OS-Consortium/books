@@ -1,0 +1,48 @@
+Table 16-11 (continued)
+QuickDraw II constants
+Name                      Value   Description
+
+
+Master colors
+lilac320                  $0DAF   Works in 320 mode
+red640                    $0FOO   Works in 640 mode
+orange320                 $0F70   Works in 320 mode
+flesh320                  $0FA9   Works in 320 mode
+yellow                    $0FFO   Works in 320 and 640 modes
+white                     $0FFF   Works in 320 and 640 modes
+Pen modes
+modeCopy                  $0000   Copy source to destination
+modeOR                    $0001   Overlay source and destination
+modeXOR                   $0002   XOR pen with destination
+modeBIC                   $0003   Bit Clear pen with destination
+notCopy                   $8000   Copy (not source) to destination
+notOR                     $8001   Overlay (not source) and destination
+notXOR                    $8002   XOR (not pen) with destination
+notBIC                    $8003   Bit Clear (not pen) with destination
+Pen and text modes
+modeForeCopy              $0004   Copy foreground pixels into destination
+modeForeOR                $0005   OR foreground pixels into destination
+modeForeXOR               $0006   XOR foreground pixels into destination
+modeForeBIC               $0007   BIC foreground pixels into destination
+notForeCOPY               $8004   Turn background to foreground, then copy
+                                  foreground pixels into destination
+notForeOR                 $8005   Turn background to foreground, then OR
+                                  foreground pixels into destination
+notForeXOR                $8006   Turn background to foreground, then XOR
+                                  foreground pixels into destination
+notForeBIC                $8007   Turn background to foreground, then BIC
+                                  foreground pixels into destination
+Mode for QDStartUp
+mode320                   $00     320 mode
+mode640                   $80     640 mode
+SCB byte masks
+colorTable                $OF     Color table number
+scbReserved               $10     Reserved for future use
+scbFill                   $20     Fill mode on
+scbinterrupt              $40     Interrupt generated when scan line refreshed
+scbColorMode              $80     640 mode on
+                                                                                   (continued)
+
+
+                                                                QulckDraw II summary   16-275
+

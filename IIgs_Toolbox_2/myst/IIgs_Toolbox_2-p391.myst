@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 391
+folio: "21-31"
+---
+
+::::{routine} (None) Read RAM
+Reads any specified DOC RAM location.
+
+:::{important}
+Interrupts must be disabled whenever your application accesses the DOC RAM. Your application must disable interrupts before it accesses the RAM and then reenable them afterward.
+:::
+
+This call is made through the appropriate jump table address provided by a GetTableAddress call. See the section "GetTableAddress" in this chapter. This routine leaves the sound GLU in auto-increment and RAM access modes.
+
+:::{important}
+This routine does not do any type of error checking on the address or data.
+:::
+
+:::{parameters}
+The stack is not affected by this call. Instead, the following registers are used:
+
+Relevant registers before call
+e = 0; native mode
+m = 1; 8-bit accumulator
+x = 0; 16-bit index registers
+X = DOC RAM address to read
+
+Relevant registers after call
+None
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call cannot be made from C.
+:::
+::::

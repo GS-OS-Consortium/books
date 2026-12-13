@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 222
+folio: "16-200"
+---
+
+::::{routine} $4F04 PtInRect
+Detects whether the pixel below and to the right of a specified point is in a specified rectangle. The routine returns TRUE if the pixel is within the rectangle and FALSE if it is not. For example, PtInRect((10,10)),((10,10,20,20)) is TRUE, but PtInRect((20,20)),((10,10,20,20)) is FALSE.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, pointPtr, "POINTER to POINT"]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, pointFlag, "BOOLEAN; TRUE if pixel in rectangle, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean PtInRect(pointPtr, rectPtr);
+
+Point *pointPtr;
+
+Rect *rectPtr;
+:::
+::::

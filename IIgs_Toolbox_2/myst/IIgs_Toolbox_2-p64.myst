@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 64
+folio: "16-42"
+---
+
+:::{record} Font definition
+:label: fig-font-definition
+- ["$0", word, offsetToMF, "offset in words to Macintosh font part"]
+- ["2", word, family, "font family number"]
+- ["4", word, style, "style font was designed with"]
+- ["6", word, size, "point size"]
+- ["8", word, version, "version number of font definition"]
+- ["0A", word, fbrExtent, "font bounds rectangle extent"]
+- ["0C", three bytes, "", "Additional fields, if any"]
+- ["$0E", word, fontType, "font type—ignored on Apple {iigs}`Apple IIGS`"]
+- ["10", word, firstChar, "ASCII code of first defined character"]
+- ["12", word, lastChar, "ASCII code of last defined character"]
+- ["14", word, widMax, "maximum character width"]
+- ["16", word, kernMax, "maximum leftward kern"]
+- ["18", word, nDescent, "negative of descent"]
+- ["1A", word, fRectWidth, "width of font rectangle"]
+- ["1C", word, fRectHeight, "height of font rectangle (font height)"]
+- ["1E", word, owTLoc, "offset in words to offset/width table"]
+- ["20", word, ascent, "font ascent"]
+- ["22", word, descent, "font descent"]
+- ["24", word, leading, "leading"]
+- ["26", word, rowWords, "width of font strike in words"]
+- ["28", four words, bitImage, "Array (1...rowWords, 1...fRectHeight) of word—font strike"]
+- ["$30", four words, locTable, "Array (firstChar...lastChar + 2) of INTEGER—location table"]
+- ["38", four words, owTable, "Array (firstChar...lastChar + 2) of INTEGER—offset/width table"]
+:::

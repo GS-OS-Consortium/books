@@ -1,0 +1,15 @@
+Table 25-14
+Window Manager error codes
+
+Code     Name           Description
+
+$0E01    paramLenErr    First word of parameter list is the wrong size
+$0E02    allocateErr    Unable to allocate memory for window record
+$0E03    taskMaskErr    Reserved bits not clear in wmTaskMask field of task
+                        record
+
+
+
+
+25-144   Chapter 25: Window Manager
+

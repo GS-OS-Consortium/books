@@ -1,0 +1,52 @@
+---
+title: ""
+pdf_page: 626
+folio: "25-122"
+---
+
+Else, menu selection made:
+{
+        If low word of *wmTaskData* (menu item ID) < 250:
+        {
+                If *wmTaskMask* bit *tmOpenNDA* (bit 4) = 0:
+                {
+                        Low word of *wmTaskData* = ID of selected
+                        menu item.
+                        High word of *wmTaskData* = ID of menu
+                        from which selection was made.
+                        Returns *wInDeskItem* ($001A).
+                }
+                Calls the Desk Manager routine {call}`OpenNDA` to open
+                the desk accessory selected.
+                Calls Menu Manager routine {call}`HiliteMenu` to
+                unhighlight the selected menu.
+                Low word of *wmTaskData* = *wInDeskItem*
+                ($001A).
+                Returns *nullEvt* ($0000).
+        }
+        If *TaskMask* bit *tmSpecial* (bit 12) = 0:
+        {
+                Low word of *wmTaskData* = ID of selected menu
+                item.
+                High word of *wmTaskData* = ID of menu from
+                which selection was made.
+                Returns *wInSpecial* ($0019).
+        }
+        If top window is an application (nonsystem) window:
+        {
+                Low word of *wmTaskData* = ID of selected menu
+                item.
+                High word of *wmTaskData* = ID of menu from
+                which selection was made.
+                Returns *wInSpecial* ($0019).
+        }
+        If low word of *wmTaskData* (menu item ID) = 255 (Close
+        item):
+        {
+                Calls Desk Manager routine {call}`CloseNDAbyWinPtr`
+                for top window (system window).
+                Calls {call}`HiliteMenu` to unhighlight the selected menu.
+                Low word of *wmTaskData* = *wClosedNDA* ($001D).
+                Returns *nullEvt* ($0000).
+        }
+}

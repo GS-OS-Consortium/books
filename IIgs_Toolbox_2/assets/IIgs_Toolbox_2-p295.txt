@@ -1,0 +1,42 @@
+$7404              XorRgn
+                   Calculates the difference between the union and the intersection of two regions and
+                   places the result in a destination region. The destination region (which may be one of
+                   the source regions) must already exist; this routine does not allocate it.
+                   If the regions are not coincident, the destination is set to an empty region.
+
+Parameters
+
+Stack before call
+     previous contents
+--       rgn1Handle      --·        Long-HANDLE to one source region
+
+
+--       rgn2Handle      --·        Long- HANDLE to another source region
+
+
+- - xorRgnHandle         --·        Long-HANDLE to destination region
+
+                                   ~SP
+
+
+Stack after call
+
+     previous contents         '
+- - --        -   - - - ~SP
+
+
+Errors             Memory Manager errors                   Returned unchanged
+
+C                  extern pasca l void XorRgn (rgn1Handle , rgn2Han d le , x orRgnHan d le )
+
+                   RgnHandle             rgnlHandle ;
+
+                   RgnHandle             rgn2Handle ;
+
+                   RgnHandle             xo rRgnHandle ;
+
+
+
+
+                                                                           QuickDraw II ro utines   16-273
+

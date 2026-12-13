@@ -1,0 +1,40 @@
+$4A04               SetRect
+                    Sets a specified rectangle to specified values.
+
+Parameters
+
+Stack before call
+     previous contents
+--        rectPtr          --·    Long-POINTER to space for RECT defining rectangle to be set
+
+            left                  Word-INTEGER; left X coordinate for rectangle
+            top                   Word-INTEGER; top Y coordinate for rectangle
+           right                  Word-INTEGER; right X coordinate for rectangle
+          bottom                  Word-INTEGER; bottom Y coordinate for rectangle
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - -- f- SP
+                              I
+Errors              None
+
+C                   extern pascal void SetRect (rectPtr ,l eft , top , r igh t ,bottom )
+
+                    Rect *rectPtr ;
+
+                    Integer         left ;
+
+                    Integer        top ;
+
+                    Integer         right ;
+
+                    Integer        bottom ;
+
+
+
+
+                                                                          QuickDraw II routines   16-247
+

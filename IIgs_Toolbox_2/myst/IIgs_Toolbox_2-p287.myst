@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 287
+folio: "16-265"
+---
+
+::::{routine} $2804 ShowPen
+Increments the pen level. A positive pen level indicates that drawing will occur; a negative pen level indicates that drawing will not occur.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ShowPen ()
+:::
+::::
+
+::::{routine} $3904 SolidPattern
+Sets a specified pattern to a solid pattern using a specified color. Only an appropriate number of bits in *colorNum* are used. If the port SCB indicates 320 mode, four bits are used; if it indicates 640 mode, two bits are used.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, colorNum, "NEW color value"]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SolidPattern (colorNum, patternPtr)
+
+    Word        colorNum;
+
+    Pattern     patternPtr;
+:::
+::::

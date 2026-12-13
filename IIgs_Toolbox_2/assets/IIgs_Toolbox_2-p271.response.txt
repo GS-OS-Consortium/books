@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 271
+folio: "16-249"
+---
+
+::::{routine} $4004 SetRgnSave
+Sets the *rgnSave* field in the GrafPort to a specified value.
+
+:::{important}
+This is an internal routine that should not be used by application programs.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnSaveValue, "HANDLE; new value of *rgnSave* field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetRgnSave(rgnSaveValue)
+
+    Handle      rgnSaveValue;
+:::
+::::

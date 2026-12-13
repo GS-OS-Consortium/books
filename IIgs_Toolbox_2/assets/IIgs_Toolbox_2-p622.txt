@@ -1,0 +1,38 @@
+$1DOE              Task Master
+                   Calls GetNextEvent and looks in the event part of the task record to see if it can handle
+                   the event. If no event is returned by GetNextEvent, 0 is returned in taskCode. For
+                   further description of TaskMaster's activities, see the following section "TaskMaster
+                   Pseudocode."
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                Word-Space for result
+         taskMask                Word-Mask used by TaskMaster to call GetNextEvent
+
+--       taskRecPtr       --·    Long- POINTER to Window Manager task record
+
+                                ~SP
+
+
+Stack after call
+
+     previous contents
+         taskCode                Word-Code indicating action to be taken; 0 = no further task to perform
+                                ~SP
+
+Errors             $0E03        taskMaskErr             Reserved bits not clear in wmTaskMask field of task
+                                                        record
+
+C                  extern pasca l Word TaskMaster (taskMask , taskRecPtr )
+
+                   Word         taskMask ;
+
+                   WmTaskRecPtr          taskRecPtr ;
+
+
+
+
+25-118      Window Manager routines
+

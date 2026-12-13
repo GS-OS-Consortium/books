@@ -1,0 +1,41 @@
+---
+pdf_page: 628
+folio: "25-124"
+---
+
+If {call}`FindWindow` returns `winDrag` ($0014):
+{
+       If *wmTaskMask* bit `tmDragW` (bit 6) = 0:
+       {
+               *wmTaskData* = window pointer returned from {call}`FindWindow`.
+               Returns `winDrag` ($0014).
+       }
+       If bit 8 in the modifier field of `TaskRec` (Apple key up) and the
+       window is not active:
+       {
+               Calls {call}`SelectWindow` to make window active.
+       }
+       Calls {call}`DragWindow`.
+       *wmTaskData* = `winDrag` ($0014).
+       Returns `nullEvt` ($0000).
+}
+
+If {call}`FindWindow` returns `winContent` ($0013):
+{
+       If *wmTaskMask* bit `tmContent` (bit 7) = 0:
+       {
+                *wmTaskData* = window pointer returned from {call}`FindWindow`.
+                Returns `winContent` ($0013).
+       }
+       If the window is not active:
+       {
+                Calls {call}`SelectWindow` to make window active.
+       }
+       If `wFrame` field `fQContent` (bit 6) = 1:
+       {
+                *wmTaskData* = window pointer returned from {call}`FindWindow`.
+                Returns `winContent` ($0013).
+       }
+       Low word of *wmTaskData* = `winContent` ($0013).
+       Returns `nullEvt` ($0000).
+}

@@ -1,0 +1,30 @@
+$D804                GetRomFont
+                     Fills a specified buffer with information about the font in ROM.
+
+Parameters
+
+Stack before call
+    previous contents
+         recordPtr               Long-POINTER to space for ROM font record (see Figure 16-33)
+
+                              f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - -- - f- SP
+                             I
+Errors               None
+
+C                    extern pascal void GetROMFont (recordPt r)
+
+                     RomFontRecPt r       recor dP tr ;
+
+                                                                                              (continued)
+
+
+
+
+                                                                          QulckDraw II routines   16-141
+

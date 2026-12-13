@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 498
+folio: "24-20"
+---
+
+::::{routine} $0D01 SetWAP
+Sets the pointer to the work area for a specified tool set.
+
+:::{note} Note
+This call is normally used only if you are writing your own tool set. See Appendix A, "Writing Your Own Tool Set," for more information.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userOrSystem, "$0000 = system tool set; $8000 = user tool set"]
+- [word, tsNum, "Tool set number of tool set"]
+- [long, waptPtr, "POINTER to work area of tool set"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | Specified tool set not found
+:::
+
+:::{c}
+extern pascal void SetWAP (userOrSystem, tsNum, waptPtr);
+
+Word         userOrSystem;
+
+Word         tsNum;
+
+Pointer      waptPtr;
+:::
+::::

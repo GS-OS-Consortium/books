@@ -1,0 +1,27 @@
+$D204              SetTextSize
+                   Sets the txSize field of the GrafPort to a specified value.
+
+Parameters
+
+Stack before call
+    previous contents
+         textSiz e              Word-INTEGER; value for txSize field
+                            f- SP
+
+
+Stack after call
+
+    previous contents
+- - -- - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void SetTextSize (textSize )
+
+                   Word        textSize;
+
+
+
+
+                                                                          QulckDraw II routines   16-261
+

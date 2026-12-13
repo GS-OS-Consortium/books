@@ -1,0 +1,36 @@
+---
+title: GetFontInfo
+pdf_page: 145
+folio: "16-123"
+---
+
+::::{routine} $9604 GetFontInfo
+Returns information about the current font in a specified buffer. The information in the *fontInfo* record does reflect current style modifications, but not the values of the *chExtra* and *spExtra* fields of the GrafPort. See the section "Font Information Calls" in this chapter for the definition of the font info record.
+
+Your application can use the information returned in the *fontInfo* record to determine the spacing between lines of text. Normal spacing is ascent plus descent plus leading.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontInfoRecPtr, "POINTER to space for *fontInfo* record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetFontInfo (fontInfoRecPtr)
+
+FontInfoRecPtr        fontInfoRecPtr;
+:::
+::::

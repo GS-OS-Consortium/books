@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 56
+folio: "16-34"
+---
+
+### Scan line control bytes
+
+An application may construct as many as 16 different color tables to choose from. Each of the 200 scan lines in Super Hi-Res graphics can use any one of the 16 tables. For each scan line, a **scan line control byte (SCB)** decides which color table is active, as shown in Figure 16-22.
+
+:::{record} Scan line control byte
+:label: fig-16-22
+- ["$7", byte, scbColorMode, "640 mode = 1<br>320 mode = 0"]
+- ["6", byte, scbInterrupt, "Interrupt generated when scan line refreshed = 1<br>No interrupt generated when scan line refreshed = 0"]
+- ["5", byte, scbFill, "Fill mode on = 1<br>Fill mode off = 0"]
+- ["4", byte, scbReserved, "Reserved for future use; set to 0"]
+- ["3", three bytes, colorTable, "Color table number: 1 of 16"]
+:::
+
+The SCB also controls screen display mode (320 or 640), interrupt mode, and fill mode.
+
+**Interrupt mode:** Interrupts can be used to synchronize drawing with vertical blanking so pixels are not changed as they are being drawn (a pixel is drawn once every 1/60 of a second). Interrupts can also be used to change the color table before a screen is completely drawn. This allows a program to show more than 256 colors on the screen at once but costs the overhead of servicing the interrupt.
+
+**Fill mode:** When fill mode is active, pixel values of 0 can be used to fill areas of color in 320 mode.
+
+:::{note} Fill mode works only in 320 mode
+:::
+
+A pixel with a numeric value of 0 serves as a placeholder indicating that the pixel should be displayed as the same color last displayed, as shown in Figure 16-23.
+
+:::{figure} figures/fig-16-23.png
+:label: fig-16-23
+Fill mode example
+:::

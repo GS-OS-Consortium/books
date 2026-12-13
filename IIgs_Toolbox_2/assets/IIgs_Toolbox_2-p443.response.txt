@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 443
+folio: "23-13"
+---
+
+::::{routine} $050C TextReset
+Resets the Text Tool Set; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+Resets the device parameters to the default values as follows:
+- Input device type is BASIC.
+- Output device type is BASIC.
+- Error output device type is BASIC.
+- Input device resides in slot #3.
+- Output device resides in slot #3.
+- Error output device resides in slot #3.
+- Global input AND mask is set to $FF.
+- Global input OR mask is set to $80.
+- Global output AND mask is set to $FF.
+- Global output OR mask is set to $80.
+- Global error output AND mask is set to $FF.
+- Global error output OR mask is set to $80.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

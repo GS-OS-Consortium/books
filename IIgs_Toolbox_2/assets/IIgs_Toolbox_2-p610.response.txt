@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 610
+folio: "25-106"
+---
+
+::::{routine} $010E SetScroll
+Sets the number of pixels by which TaskMaster will scroll the content region when the user selects the arrows on window frame scroll bars.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, hScroll, "Number of pixels to scroll horizontally"]
+- [word, vScroll, "Number of pixels to scroll vertically"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetScroll (hScroll , vScroll , theWindowPtr )
+
+Word            hScroll ;
+
+Word            vScroll ;
+
+GrafPortPtr             theWindowPtr ;
+:::
+::::

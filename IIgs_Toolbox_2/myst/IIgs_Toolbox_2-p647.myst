@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 647
+folio: "25-143"
+---
+
+:::{record} Window Manager data structures
+- ["$24", word, wScrollVer, "Number of pixels to scroll vertically when arrow is clicked"]
+- ["$26", word, wScrollHor, "Number of pixels to scroll horizontally when arrow is clicked"]
+- ["$28", word, wPageVer, "Number of pixels to scroll vertically for page"]
+- ["$2A", word, wPageHor, "Number of pixels to scroll horizontally for page"]
+- ["$2C", long, wInfoRefCon, "Value passed to draw information bar routine"]
+- ["$30", word, wInfoHeight, "Height of information bar"]
+- ["$32", long, wFrameDefProc, "Pointer to standard window definition procedure"]
+- ["$36", long, wInfoDefProc, "Pointer to routine that draws the interior of the information bar"]
+- ["$3A", long, wContDefProc, "Pointer to routine that draws the interior of the content region"]
+- ["$3E", four words, wPosition, "Window's starting position and size"]
+- ["$46", long, wPlane, "Window's starting plane"]
+- ["$4A", long, wStorage, "Pointer to memory to use for window record"]
+- ["$00", word, wmWhat, "Unchanged from event record"]
+- ["$02", long, wmMessage, "Unchanged from event record"]
+- ["$06", long, wmWhen, "Unchanged from event record"]
+- ["$0A", four words, wmWhere, "Unchanged from event record"]
+- ["$0E", word, wmModifiers, "Unchanged from event record"]
+- ["$10", long, wmTaskData, "TaskMaster return value"]
+- ["$14", long, wmTaskMask, "TaskMaster feature mask"]
+:::
+
+Note: The actual assembly-language equates have a lowercase letter o in front of all the names given in this table.

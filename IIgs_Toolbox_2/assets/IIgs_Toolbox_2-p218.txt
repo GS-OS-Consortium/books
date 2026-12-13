@@ -1,0 +1,29 @@
+$3604                Pen Normal
+                     Sets the pen state to the standard state, as shown in Table 16-8. Pen location and
+                     visibility are not changed.
+
+Parameters           The stack is not affected by this call. There are no input or output parameters.
+
+Errors               None
+
+C                    extern pascal void PenNormal()
+
+
+
+
+Standard pen state table
+Table 16-8
+Standard pen state
+
+Pen state      Standard state
+
+PenSize        1,1
+PenMode        Copy
+PenPat         Black
+PenMask        l's
+
+
+
+
+16-196      QuickDraw II routines
+

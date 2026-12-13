@@ -1,0 +1,28 @@
+$3304              GetPenMask
+                   Returns the pen mask to a specified location.
+
+Parameters
+
+Stack before call
+    previous contents
+         maskPtr                Lon~- POINTER to space for mask
+
+                           f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void GetPenMask(maskPtr)
+
+                   Mask        maskPtr;
+
+
+
+
+                                                                   QuickDraw II routines   16-129
+

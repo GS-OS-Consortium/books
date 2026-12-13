@@ -1,0 +1,29 @@
+$0D04               lnitColorTable
+                    Returns a copy of the standard color table for the current mode, as shown in
+                    Table 16-7.
+
+Parameters
+
+Stack before call
+    prevtous contents
+         tablePtr                Long-POINTER to space for standard color table (see Table 16-7)
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - -- - - - - f- SP
+                            I
+Errors              None
+
+C                   extern pascal void InitColorTable (tablePtr )
+
+                    ColorTable        tablePtr;
+
+
+
+
+16-158     QulckDraw II routines
+

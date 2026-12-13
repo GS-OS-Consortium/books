@@ -1,0 +1,42 @@
+If your application supports display of the Clipboard, you can call GetScrapCount to
+find out whether a desk accessory has changed the desk scrap. The scrap count
+indicates how many times the scrap has changed. Save the value of this field when
+one of your application's windows is deactivated and a system window is activated.
+Check the value each time through the main event loop to see whether it has
+changed; if it has, the contents of the desk scrap have changed. If the Clipboard
+window is visible, it needs to be updated whenever the count changes.
+When the user gives a Cut or Copy command, your application needs to write the cut
+or copied data to the desk scrap. First call ZeroScrap to clear its previous contents;
+then call PutScrap to put the data into the scrap. If it makes it easier for your
+application to transfer data, you can call PutScrap more than once with the same
+scrap type.
+When the user gives a Paste command, call GetScrap to access data of a particular
+type in the desk scrap and to get information about the data.
+•:• Note: ZeroScrap, PutScrap, and GetScrap all keep track of whether the scrap is in
+   memory or on the disk, so you don't have to worry about loading it first. After
+   any of these calls, the scrap will be in memory again.
+
+
+
+
+Setting up a private scrap
+Instead of using the desk scrap for storing data that's cut and pasted within an
+application, you may want to set up a private scrap for this purpose.
+•:• Note: In most applications that use the standard text or picture data types, it's
+   simpler for the application to use the desk scrap. However, if your application
+   defines its own private type of data, or if very large amounts of data might be cut
+   and pasted, using a private scrap may result in faster cutting and pasting within
+   the application.
+The format of a private scrap can be anything you want, because no other application
+will use it. For example, an application can simply maintain a pointer to cut or
+copied data. The application must, however, be able to convert data between the
+format of its private scrap and the format of the desk scrap.
+•:• Note: The LineEdit scrap is a private scrap for applications that use LineEdit.
+   LineEdit provides routines that access its own scrap and transfer data between the
+   LineEdit scrap and the desk scrap.
+
+
+
+
+                                                                   Setting up a private scrap   20-5
+

@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 468
+folio: "23-38"
+---
+
+::::{routine} $100C SetOutputDevice
+Sets the output device to a specified type and location. The routine returns an error if the *deviceType* specified is greater than 2.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, deviceType, "Output device type (0 = BASIC, 1 = Pascal, 2 = RAM based)"]
+- [long, ptrOrSlot, "Slot number for BASIC or Pascal driver, or POINTER to jump table for RAM-based driver"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0C01 | badDevType | Illegal device type
+:::
+
+:::{c}
+extern pascal void SetOutputDevice(deviceType,ptrOrSlot)
+
+Word        deviceType;
+
+LongWord        ptrOrSlot;
+
+You can also use the following alternate form of the call:
+extern pascal void SetOutputDevice(deviceRec)
+
+DeviceRec        deviceRec;
+:::
+::::

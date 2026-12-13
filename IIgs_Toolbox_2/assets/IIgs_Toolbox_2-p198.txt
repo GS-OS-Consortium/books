@@ -1,0 +1,39 @@
+$8804                 MapRect
+                      Maps a specified rectangle from a source rectangle to a destination rectangle.
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --         rectPtr        --·     Long-POI NTER to RECT defining rectangle to be mapped
+
+
+ --       srcRectPtr       --·     Long-POINTER to RECT defining source rectangle
+
+
+ --       destRectPtr      --·     Long- POINTER to RECT defining destination rectangle
+
+                                 f- SP
+
+
+Stack after call
+
+ previous contents
+- - - - -- - - f- SP
+                              I
+Errors                None
+
+C                     e x tern pascal void MapRect ( rectPtr , srcRectPtr , destRectPtr )
+
+                      Rect *rectPtr;
+
+                      Rect *srcRectPtr ;
+
+                      Rect *destRectPtr ;
+
+
+
+
+16- 176      QulckDraw II routines
+

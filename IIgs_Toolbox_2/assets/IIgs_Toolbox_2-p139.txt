@@ -1,0 +1,30 @@
+$8F04                GetCursorAdr
+                     Returns a pointer to the current cursor record. See the section "Cursors" in this
+                     chapter for the definition of the cursor record.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+         cursorPtr               Long-POINTER to current cursor record
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal Pointer GetCursorAdr ()
+
+
+
+
+                                                                          QuickDraw II routines      16-117
+

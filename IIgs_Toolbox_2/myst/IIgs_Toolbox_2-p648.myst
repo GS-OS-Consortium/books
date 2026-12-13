@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 648
+folio: "25-144"
+---
+
+:::{table} Window Manager error codes
+| Code | Name | Description
+| --- | --- | ---
+| $0E01 | paramLenErr | First word of parameter list is the wrong size
+| $0E02 | allocateErr | Unable to allocate memory for window record
+| $0E03 | taskMaskErr | Reserved bits not clear in *wmTaskMask* field of task record
+:::

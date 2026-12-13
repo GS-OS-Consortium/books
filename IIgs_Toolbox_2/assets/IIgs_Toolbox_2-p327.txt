@@ -1,0 +1,19 @@
+$010A        SANEBootlnit
+             Initializes the SANE Tool Set; called only by the Tool Locator.
+
+
+             Warning
+             An application must never make this ca ll.
+
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            Call must not be made by an application.
+
+
+
+
+                                                 SANE Tool Set housekeeping routines            18-11
+

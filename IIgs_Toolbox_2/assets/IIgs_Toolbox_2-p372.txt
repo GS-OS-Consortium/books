@@ -1,0 +1,33 @@
+Generator status word
+The status returned in the genStatus parameter is in the format shown in Figure 21-3.
+
+
+
+
+                                T
+                           I15I14I13I12111110 I 9 1a 17 16 15 14 13 12 11I o I
+                           J
+                   tostBlock
+      Last block of wave = l
+   Not last block of wave = 0
+
+Reserved for future use; must be 0
+
+                   Generator available = $00
+                  Free-Form Synthesizer = $01
+                       Note Synthesizer = $02
+                             Reserved = $03-$07
+                   Application-defined = $08-SOF
+
+                           DOC channel number ($00-SOF)
+
+                                          Generator number ($00-SOE)
+
+Figure 21-3
+Generator status word
+
+
+
+
+21 -12       Sound Tool Set routines
+

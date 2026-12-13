@@ -1,0 +1,34 @@
+$4804              SetSysField
+                   Sets the sysField field in the GrafPort to a specified value.
+
+
+                   Warning
+                   This Is an Internal routine that should not be used by application programs.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- sysFieldValue                 Long-New value for sysField field
+
+
+
+
+Stack after call
+
+ previous contents
+- - - - - - - - f- SP
+                             I
+Errors             None
+
+C                  extern pascal void SetSysField ( sysFieldValue )
+
+                   Longint        sysFieldValue;
+
+
+
+
+                                                                         QuickDraw II routines   16-255
+

@@ -1,0 +1,44 @@
+$0204              QDStartUp
+                   Starts up QuickDraw II for use by an application.
+
+
+                   Important
+                   Your application must make this call before It makes any other QulckDraw II
+                   calls.
+
+                   The routine sets the current port to the standard port and clears the screen.
+                   QuickDraw II uses three consecutive pages of bank zero for its direct page space,
+                   starting at dPageAddr. The maxWidth parameter specifies the size in bytes of the
+                   largest pixel map that will be drawn to (a value of O indicates screen width). Knowing
+                   this maxWidth allows QuickDraw II to allocate certain buffers only once and keep
+                   them throughout the life of the application.
+
+Parameters
+
+Stack before call
+
+   previous contents
+      dPageAddr                Word-Bank $0 starting address for 3 pages of direct-page space
+         masterSCB             Word-Master SCB for Super Hi-Res graphics
+         maxWidth              Word-INTEGER; size in bytes of largest pixel map, 0 for screen width
+          userID               Word-User ID of application
+                            f-SP
+
+
+Stack after call
+
+   previous contents
+- - - - - - - - f- SP
+                           I
+Errors             $0401       alreadyinitialized           Attempt made to start up QuickDraw II a
+                                                            second time without first shutting it down
+                   $0410       screenReserved               Memory Manager reported screen memory
+                                                            (bank $El from $2000 to $9FFF) is already
+                                                            owned by someone else
+                   Memory Manager errors                    Returned unchanged
+
+
+
+
+16-64      QulckDraw II housekeeping routines
+

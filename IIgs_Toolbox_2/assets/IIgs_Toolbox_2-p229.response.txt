@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 229
+folio: "16-207"
+---
+
+::::{routine} $8904 ScalePt
+Scales a specified point from a source rectangle to a destination rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pointPtr, "POINTER to POINT to be scaled"]
+- [long, srcRectPtr, "POINTER to RECT defining source rectangle"]
+- [long, destRectPtr, "POINTER to RECT defining destination rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ScalePt (pointPtr,srcRectPtr,destRectPtr)
+
+Point *pointPtr;
+
+Rect *srcRectPtr;
+
+Rect *destRectPtr;
+:::
+::::

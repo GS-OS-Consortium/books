@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 695
+folio: "G-15"
+---
+
+**K:** See kilobyte.
+
+**kerning:** The situation that occurs when a character has foreground pixels to the left of the old pen position or to the right of the new pen position or both. When kerning occurs, the character images of adjacent characters may overlap.
+
+**keyboard equivalent:** The combination of the Apple key and another key, used to invoke a menu item from the keyboard.
+
+**key-down event:** An event type caused by the user pressing any character key on the keyboard or keypad. The character keys include all keys except Shift, Caps Lock, Control, Option, and Apple, which are called *modifier keys*. Modifier keys are treated differently and generate no keyboard events of their own.
+
+**kilobyte (K):** A unit of measurement consisting of 1024 (2^10^) bytes. In this usage, *kilo* (from the Greek, meaning a thousand) stands for 1024. Thus, 64K memory equals 65,536 bytes. See also **megabyte**.
+
+**landscape mode:** A printing mode in which text is printed top to bottom (that is, longways) on the paper.
+
+**leading:** Pronounced "LED-ing." The space between lines of text. It is the number of pixels vertically between the descent line of one character and the ascent line of the character immediately beneath it.
+
+**leftward kern:** For characters, the distance in pixels from the character origin to the left edge of the character.
+
+**length byte:** The first byte of a Pascal string. It specifies the length of the string, in bytes.
+
+**library, library file:** An object file containing program segments, each of which can be used in any number of programs. The linker can search through the library file for segments that have been referenced in the program source file.
+
+**library file:** See **library**.
+
+**limit rectangle:** The rectangle that limits the travel of a region that is being dragged with the mouse.
+
+**line:** In QuickDraw II, an infinitely thin graphic object that is represented by its ends, which are defined by two points.
+
+**LineEdit Tool Set:** The {iigs}`Apple IIGS` tool set that provides simple text-editing functions. It is used mostly in dialog boxes.
+
+**line height:** The total amount of vertical space from line to line in a text document. Line height is the sum of ascent, descent, and leading.
+
+**list:** As defined by the List Manager, a scrollable, vertical arrangement of similar items on the screen; the items are selectable by the user.
+
+**list control:** A custom control created by the List Manager.
+
+**list control record:** A data structure that defines the appearance of a list control after the control has been created.
+
+**list record:** A data structure that defines the initial appearance of a list control.
+
+**List Manager:** The {iigs}`Apple IIGS` Tool set that allows an application to present the user with a list from which to choose (for example, the Font Manager uses the List Manager to arrange lists of fonts).
+
+**local coordinates:** A coordinate system unique to each GrafPort and independent of the global coordinates of the pixel image that the port is associated with. For example, local coordinates do not change as a window is dragged across the screen; global coordinates do not change as a window's contents are scrolled.
+
+**location table:** In a font, an array of integers with an entry for each character code.
+
+*locInfo*: Acronym for *location information*. The data structure (record) that ties the coordinate plane to an individual pixel image in memory.

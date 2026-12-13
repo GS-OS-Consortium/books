@@ -1,0 +1,28 @@
+$C304              KillPoly
+                   Disposes of a specified polygon.
+
+Parameters
+
+Stack before call
+    previous contents
+         polyHandle              Long- HANDLE to polygon to be killed
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors             Memory Manager errors              Returned unchanged
+
+C                  extern pascal void KillPoly (polyHandle )
+
+                   Hand le       polyHandle ;
+
+
+
+
+16-170      QuickDraw II routines
+

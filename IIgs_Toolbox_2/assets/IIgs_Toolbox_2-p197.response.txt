@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 197
+folio: "16-175"
+---
+
+::::{routine} $8A04 MapPt
+Maps a specified point from a source rectangle to a destination rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pointPtr, "POINTER to POINT"]
+- [long, srcRectPtr, "POINTER to RECT defining source rectangle"]
+- [long, destRectPtr, "POINTER to RECT defining destination rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MapPt (pointPtr , srcRectPtr , destRectPtr )
+
+Point *pointPtr;
+
+Rect *srcRectPtr;
+
+Rect *destRectPtr ;
+:::
+::::

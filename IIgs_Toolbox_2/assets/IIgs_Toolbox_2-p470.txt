@@ -1,0 +1,44 @@
+$230C                TextReadBlock
+                     Reads a block of characters from the input text device, combines them with the input
+                     global masks, and writes the block to the memory location at bufferPtr + offset.
+                     If echoFlag is set to a value of $0001, the characters are also written to the output
+                     device. The echoFlag word is illustrated in Figure 23-1 in the section "ReadChar" in
+                     this chapter.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       bufferPtr           -- ·     Long-POINTER to start of block
+
+           offset                     Word-Offset to start of block to be read
+         blockSize                    Word-Size of block to be read
+         echoFlag                     Word-Echo or don't echo characters to output device (see Figure 23-1)
+                                    f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - f- SP
+                                I
+Errors               Pascal device errors                 Any of the errors $0C02-$0C40 as listed in the
+                                                          section "Text Tool Set Summary" at the end of this
+                                                          chapter
+
+C                    extern pascal void Te xtReadBloc k(b ufferPtr , offset , blockSize , echoFlag )
+
+                     Pointer            bufferPt r;
+
+                     Word            offset ;
+
+                     Wo rd           blockSize ;
+
+                     Word            echoFlag ;
+
+
+
+
+23-40       Text To ol Set ro utines
+

@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 580
+folio: "25-76"
+---
+
+C                     extern pascal Longword GrowWindow (minWidth ,minHeight , startX , startY ,
+                      theWindowPtr )
+
+                      Word      minWidth ;
+
+                      Word      minHeight ;
+
+                      Integer       startX ;
+
+                      Integer       startY ;
+
+                      GrafPortPtr           theWindowPtr ;
+
+                      You can also use the following alternate form of the call:
+                      extern pascal Longword GrowWindow (minWidth , minHeight,start , theWindowPtr)
+
+                      Word      minWidth;
+
+                      Word      minHeight ;
+
+                      Point       start ;
+
+                      GrafPortPtr           theWindowPtr ;
+
+### Grow image
+
+Figure 25-18 illustrates the grow image for a document window that contains both
+scroll bars. In general, the grow image is defined in the window definition function
+to appropriately show that the window's size will change.
+
+:::{figure} figures/figure-25-18.png
+:label: fig-25-18
+Grow Image of a window
+:::

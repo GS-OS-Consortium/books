@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 429
+folio: "22-31"
+---
+
+You can also use the following alternate form of the call:
+
+```c
+extern pascal void SFPutFile (where, promptPtr, origNamePtr, maxLen, replyPtr)
+Point       where;
+Pointer     promptPtr;
+Pointer     origNamePtr;
+unsigned int maxLen;
+SFReplyRecPtr replyPtr;
+```
+
+### More about parameters
+
+The *maxLen* parameter specifies the maximum number of characters a user may type. Most applications will use 15 for this value, but if the application wants to add a suffix to the file name, the *maxLen* value must be shortened. Values greater than 15 are not valid.
+
+The *replyPtr* points to the same type of reply record as that of SFGetFile. See Figure 22-5 in the section "SFGetFile" in this chapter.
+
+When the dialog box is first displayed, all the files from prefix 0 are shown. This lets the user know what names are in use and prevents use of a name that already exists. The user can open any directories shown as selectable; files not shown as selectable cannot be opened. When the user clicks on the Save button or presses the Return key, the name of the file is returned in the reply record and prefix 0 is set to the directory containing the selected file. If the user cancels the operation, prefix 0 is restored to its original state.
+
+SFPutFile also checks to see if the file already exists. If it does, SFPutFile displays a dialog asking if is OK to destroy the existing file.
+
+If the user cancels the operation, prefix 0 is left at whatever directory is being shown at the time.
+
+:::{note} Macintosh programmers
+The Disk button works differently from the Drive button in the Macintosh. When a user clicks on the Disk button, Standard File first looks at the disk in the drive the current disk is expected to be in. If the current disk is no longer in that drive, the disk in that drive becomes the current disk. If the current disk is still there, the Disk button moves to the next disk in the ProDOS chain. The Disk button works this way because a user can change disks without the system knowing about it.
+:::

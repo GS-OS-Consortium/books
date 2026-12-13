@@ -1,0 +1,29 @@
+$8704              SetRandSeed
+                   Sets the seed value for the random number generator. The algorithm uses a 32-bit
+                   seed to produce a 16-bit random number. See the section "Random" in this chapter.
+
+Parameters
+
+Stack before call
+    previous contents
+      randomSeed                 Long-LONGINT; seed value
+
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+- - - - -- - - ~ SP
+                             I
+Errors             None
+
+C                  extern pascal void SetRandSeed(randomSeed)
+
+                   Longint        randomSeed;
+
+
+
+
+16-246     QuickDraw II routines
+

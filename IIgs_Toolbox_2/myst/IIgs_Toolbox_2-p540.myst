@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 540
+folio: "25-36"
+---
+
+::::{routine} $240E BringToFront
+Brings a specified window to the front of all other windows and redraws the windows as necessary but does not do any highlighting or unhighlighting. Normally you won't have to call this procedure; you should call SelectWindow to make a window active, and SelectWindow takes care of bringing the window to the front. If you do call BringToFront, however, remember to call HiliteWindow to make any necessary highlighting changes.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void BringToFront (theWindowPtr)
+
+GrafPortPtr      theWindowPtr;
+:::
+::::

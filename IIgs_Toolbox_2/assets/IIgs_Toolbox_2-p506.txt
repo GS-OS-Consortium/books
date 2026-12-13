@@ -1,0 +1,47 @@
+A preview of the Window Manager routines
+To introduce you to the capabilities of the Window Manager, all Window Manager
+routines are grouped by function and briefly described in Table 25-1. These routines
+are described in detail later in this chapter, where they are separated into
+housekeeping routines (discussed in routine number order) and the rest of the
+Window Manager routines (discussed in alphabetical order).
+
+Table 25-1
+Window Manager routines and their functions
+
+Routine                  Description
+
+Housekeeping routines
+WindBootinit            Initializes the Window Manager; called only by the the Tool Locator-must not
+                        be called by an application
+WindStartUp             Starts up the Window Manager for use by an application
+WindShutDown            Shuts down the Window Manager when an application quits
+WindVersion             Returns the version number of the Window Manager
+WindReset               Resets the Window Manager; called only when the system is reset-must not be
+                        called by an application
+WindStatus              Indicates whether the Window Manager is active
+Initialization and termination routines
+Desktop                  Controls the addition of regions to and subtraction of regions from the desktop
+                         and controls the current desktop pattern
+NewWindow                Creates a specified window as specified by its parameters, adds it to the window
+                         list, and returns a pointer to the new window's GrafFort
+CloseWindow              Removes a specified window from the screen, disposes of all controls associated
+                         with that window, and deletes the window from the window list
+WindNewRes               Closes the Window Manager's Graf'Port and opens a new Graf'Port in the other
+                         Super Hi-Res resolution
+Window record and global access routines
+GetWMgrPort              Returns a pointer to the Window Manager's port
+SetWindowicons           Sets the icon font for the Window Manager
+SetWRefCon               Sets ;:;. value that is inside a specified window record and is reserved for the
+                         application's use
+GetWRefCon               Returns a value from a a specified window's record that was passed to either
+                         NewWindow or SetWRefCon by the application
+SetWTitle                Changes the title of a specified window to a specified title and redraws the window
+GetWTitle                Returns the pointer to a specified window's title
+SetFrameColor            Sets the color of a specified window's frame
+GetFrameColor            Returns the color of a specified window's frame
+FrontWindow              Returns a pointer to the first visible window in the window list (that is, the active
+                         window)
+
+
+25-2        Chapter 25: Window Manager
+

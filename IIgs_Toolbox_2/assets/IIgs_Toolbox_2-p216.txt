@@ -1,0 +1,29 @@
+$7A04              PaintRgn
+                   Paints the interior of a specified region using the current pen mode and pen pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rgnHandle              Long-HANDLE to region
+
+                           f-- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - - f-- SP
+                           I
+Errors             None
+
+C                  extern pascal void PaintRgn (rgnHandle)
+
+                   Rg nHandle       rgnHandle;
+
+
+
+
+16-194      QulckDraw II routines
+

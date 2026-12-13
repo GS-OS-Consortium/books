@@ -1,0 +1,47 @@
+$230E              ShowHide
+                   Shows or hides a window. If showFlag is TRUE, ShowHide makes the specified
+                   window visible if it's not already visible and has no effect if it is already visible. If
+                   showFlag is FALSE, ShowHide makes the window invisible if it's not already invisible
+                   and has no effect if it is already invisible.
+                   Unlike HideWindow and ShowWindow, ShowHide never generates activate events or
+                   changes the highlighting or front-to-back ordering of windows.
+
+
+                   Important
+                   Use this procedure carefully and only In speclal circumstances In wh ich you
+                   need more control than Is allowed by ShowWindow and HideWindow. You
+                   could end up with an active window that Isn't highlighted.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         showFlag                Word-BOOLEANi TRUE to show, FALSE to hide
+
+     theWindowPtr                Long-POINTER to window's GrafFort
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - --       -    -   -
+                             I
+                            - f- SP
+
+
+Errors             None
+
+C                  extern pascal void ShowHide (sho wF l ag, theWindowPtr )
+
+                   Boolean        showFlag ;
+
+                   GrafPortPtr        theWindowPtr ;
+
+
+
+
+                                                                   Window Manager routines           25-113
+

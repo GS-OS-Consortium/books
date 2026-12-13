@@ -1,0 +1,36 @@
+---
+title: GetRomFont
+pdf_page: 163
+folio: "16-141"
+---
+
+::::{routine} $D804 GetRomFont
+Fills a specified buffer with information about the font in ROM.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, recordPtr, "POINTER to space for ROM font record (see Figure 16-33)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetRomFont (recordPtr)
+
+RomFontRecPtr       recordPtr;
+:::
+::::
+
+(continued)

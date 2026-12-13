@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 164
+folio: "16-142"
+---
+
+### The record
+
+The record pointed to by `recordPtr` has the form illustrated in Figure 16-33.
+
+:::{record} ROM font record
+:label: fig-rom-font-record
+- ["$0", word, rfFamNum, "INTEGER specifying font family number"]
+- ["2", word, rfFamStyle, "Specifying font style"]
+- ["4", word, rfSize, "INTEGER specifying font size in points"]
+- ["6", long, rfFontHandle, "HANDLE to font"]
+- ["A", long, rfNamePtr, "POINTER to font name"]
+- ["E", word, rfFbrExtent, "INTEGER indicating fbrExtent"]
+:::

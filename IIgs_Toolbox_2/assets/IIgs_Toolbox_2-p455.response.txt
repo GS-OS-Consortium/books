@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 455
+folio: "23-25"
+---
+
+::::{routine} $120C GetInputDevice
+Returns the type of driver installed as the input device. For BASIC or Pascal device drivers, also returns the slot number; for RAM-based drivers, returns a pointer to the jump table.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, longspace, "Space for result"]
+sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, deviceType, "Input device type (0 = BASIC, 1 = Pascal, 2 = RAM-based)"]
+- [long, ptrOrSlot, "Slot number for BASIC or Pascal driver, or POINTER to jump table for RAM-based driver"]
+sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal DeviceRec GetInputDevice ()
+:::
+::::

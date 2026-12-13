@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 598
+folio: "25-94"
+---
+
+::::{routine} $490E SetContentDraw
+Sets the pointer to the routine to draw the content region of a specified window.
+
+TaskMaster calls this routine when it gets an update event for that window. See the section "Draw Content Routine" in this chapter for more infomation about the draw routine.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, contentProcPtr, "POINTER to routine to draw content region"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetContentDraw(contentDrawPtr,theWindowPtr)
+
+VoidProcPtr        contentDrawPtr ;
+
+GrafPortPtr       theWindowPtr ;
+:::
+::::

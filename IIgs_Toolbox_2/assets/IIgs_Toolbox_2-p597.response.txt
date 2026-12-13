@@ -1,0 +1,41 @@
+---
+title: SendBehind
+pdf_page: 597
+folio: "25-93"
+---
+
+::::{routine} $140E SendBehind
+Changes the position of a specified window, redrawing any exposed windows.
+
+If *behindWindowPtr* is -2 ($FFFFFFFE), it sends the specified window behind all other windows. If *behindWindowPtr* is -1 ($FFFFFFFF), it puts the specified window in front of all other windows. If the specified window is the active window, the routine unhighlights the active window, highlights the new active window, and generates the appropriate activate events.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, behindWindowPtr, "POINTER to GrafPort or $FFFFFFFF = top or $FFFFFFFE = bottom"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SendBehind(behindWindowPtr,theWindowPtr);
+
+GrafPortPtr        behindWindowPtr;
+
+GrafPortPtr        theWindowPtr;
+```
+:::
+::::

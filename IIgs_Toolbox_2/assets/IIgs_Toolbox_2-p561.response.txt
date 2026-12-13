@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 561
+folio: "25-57"
+---
+
+::::{routine} $100E GetFrameColor
+Returns the color of a specified window's frame. See the section "Window Frame Colors and Patterns" in this chapter for a definition of the color table.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, colorPtr, "POINTER to five-word table to be filled with window's color table"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetFrameColor (colorPtr, theWindowPtr)
+
+WindColorPtr colorPtr;
+
+GrafPortPtr theWindowPtr;
+:::
+::::

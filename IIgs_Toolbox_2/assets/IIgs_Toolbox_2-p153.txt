@@ -1,0 +1,30 @@
+$3104                 Get Pen Pat
+                      Copies the current pen pattern from the current GrafFort to a specified location.
+
+Parameters
+
+Stack after call
+
+    previous contents
+
+         patternPtr               Long-POINTER to space for pattern
+
+                                f-SP
+
+
+Stack after call
+
+    prevtous contents
+- - - - - - - - f- SP
+                              I
+Errors                None
+
+C                     extern pascal void GetPe n Pa t (pattern Ptr )
+
+                      Pattern       patternPtr ;
+
+
+
+
+                                                                          QulckDraw II routines      16- 131
+

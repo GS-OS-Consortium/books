@@ -1,0 +1,52 @@
+If you specify both a .filterProcPtr and a typelistPtr, only files of the right file type or
+types are passed on to the filterProc procedure.
+The replyPtr parameter points to a reply record that has the form shown in
+Figure 22-5.
+
+Offset          Field
+    so          good             Word-BOOLEAN; TRUE for open , FALSE for cancel
+
+     2         file Type         Word-ProDOS file type
+     3
+     4
+             ouxFifeType         Word-Pro DOS auxiliary file type
+     5
+     6
+
+
+               fifeNome          16 bytes-Name of file in prefix 0
+
+
+
+
+    15 1 - - - - - - - 1
+    16
+
+
+             fuf/Po thnome       129 bytes-Full pathname of file in prefix 0
+         '                   '
+
+
+
+
+         LJ
+Figure 22-5
+Reply record
+
+When the dialog box is displayed, the files from prefix O are shown. When the file is
+selected, the name of the file is returned in the record pointed to by replyPtr and
+prefix O is set to the directory containing the selected file. If the user cancels the
+operation, prefix O is left at whatever directory is being shown at the time.
+ •!• Macintosh programmers: The Disk button works differently from the Drive
+     button in the Macintosh. When a user clicks on the Disk button, Standard File
+     first looks at the disk in the drive the current disk is expected to be in. If the
+     current disk is no longe r in that drive, the disk in that drive becomes the current
+     disk. If the current disk is still there, the Disk button moves to the next disk in the
+     ProDOS chain. The Disk button works this way because a user can change disks
+     without the system knowing about it.
+
+
+
+
+22-24            Standard File Operations Tool Set routines
+

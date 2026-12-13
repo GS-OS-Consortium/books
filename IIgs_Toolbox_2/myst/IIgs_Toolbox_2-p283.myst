@@ -1,0 +1,35 @@
+---
+title: SetTextSize
+pdf_page: 283
+folio: "16-261"
+---
+
+::::{routine} $D204 SetTextSize
+Sets the *txSize* field of the GrafPort to a specified value.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textSize, "INTEGER; value for txSize field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetTextSize (textSize);
+
+Word textSize;
+:::
+<span></span>
+::::

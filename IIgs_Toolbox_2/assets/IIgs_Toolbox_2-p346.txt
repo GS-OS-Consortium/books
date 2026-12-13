@@ -1,0 +1,38 @@
+If you use a private scrap, you must be sure that the right data is always pasted when
+the user gives a Paste command (the right data being whatever was most recently cut
+or copied in any application or desk accessory) and that the Clipboard, if visible,
+always shows the current data. You should copy the contents of the desk scrap to your
+private scrap at application startup and whenever a desk accessory is deactivated (call
+GetScrap to access the desk scrap). When the application is terminated, or when a
+desk accessory is activated, you should copy the contents of the private scrap to the
+desk scrap. Call ZeroScrap to clear its previous contents; call PutScrap to write data
+to the desk scrap.
+If transferring data between the two scraps means converting it, and possibly losing
+information, you can copy the scrap only when you actually need to, at the time
+something is cut or pasted. The desk scrap needn't be copied to the private scrap
+unless one of the following conditions is true:
+• A Paste command is given before the first Cut or Copy command after the
+  application starts up.
+• A desk accessory that changed the scrap was deactivated.
+Until then, you must keep the contents of the desk scrap intact. If the Clipboard
+window is visible, you must display the desk scrap, instead of the private scrap, in
+that window.
+After one of the preceding conditions has occurred, you can ignore the desk scrap
+until a desk accessory is activated or the application is terminated; in either of these
+cases, you must copy the private scrap back to the desk scrap. Thus, whatever was last
+cut or copied within the application is pasted if a Paste command is given in a desk
+accessory or in the next application. If no Cut or Copy commands are given within
+the application, you never have to change the desk scrap.
+If your application encounters problems in trying to copy one scrap to another, it
+should alert the user. If the desk scrap is too large to copy to the private scrap, the
+user may want to leave the application or simply proceed with an empty Clipboard.
+If the private scrap is too large to copy to the desk scrap, either because it's disk based
+and too large to copy into memory or because it exceeds the maximum size allowed
+for the desk scrap, the user may want to stay in the application and cut or copy a
+smaller item.
+
+
+
+
+20-6       Chapter 20: Scrap Manager
+

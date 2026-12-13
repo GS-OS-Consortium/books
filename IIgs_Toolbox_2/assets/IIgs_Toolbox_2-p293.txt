@@ -1,0 +1,39 @@
+$4E04               UnionRect
+                    Calculates the smallest rectangle that contains both source rectangles and places the
+                    result in a destination rectangle.
+
+Parameters
+
+Stack before call
+     previous contents
+--       rectlPtr        --·         Long-POINTER to first source rectangle
+
+
+--       rect2Ptr        --·         Long-POINTER to second source rectangle
+
+
+--     unionRectPtr        --·       Long-POINTER to destination rectangle
+
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - f- SP
+                                 I
+Errors              None
+
+C                   extern pascal void UnionRect (rectlPtr , rect2Ptr , unionRectPtr)
+
+                    Rect *rectlPtr;
+
+                    Rect *rect2Ptr ;
+
+                    Rect *unionRectPtr ;
+
+
+
+
+                                                                         QuickDraw II ro utines    16-271
+

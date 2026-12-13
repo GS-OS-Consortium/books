@@ -1,0 +1,35 @@
+---
+title: ErrWriteString
+pdf_page: 451
+folio: "23-21"
+---
+
+::::{routine} $1DOC ErrWriteString
+Combines a pointed-to Pascal-type string (first byte of string specifies length) with the output global masks and then writes the string to the error output text device.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, strPtr, "POINTER to Pascal-type string to be written"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+
+:::{c}
+extern pascal void ErrWriteString(
+                  Pointer        strPtr);
+:::
+::::

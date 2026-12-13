@@ -1,0 +1,47 @@
+---
+pdf_page: 434
+folio: "23-4"
+---
+
+RAM-based device drivers may be located at any address and in any bank. A RAM-based driver must support five entry points, as follows:
+
+RAMDRIVER Base Address | INIT (initialization) entry point
+---|---
+RAMDRIVER Base Address + 3 | READ entry point
+RAMDRIVER Base Address + 6 | WRITE entry point
+RAMDRIVER Base Address + 9 | STATUS entry point
+RAMDRIVER Base Address + 12 | CONTROL entry point
+
+RAM-based drivers are called by the Text Tool Set in native mode (m and x bits set to 16 bits) and should return to the Text Tools via an RTL instruction. The Text Tools pass data or ASCII characters to the RAM-based driver via the low-order byte of the 16-bit accumulator.
+
+A RAM-based driver should not make any assumptions about the state of the data bank register or the direct page register. I/O performed by RAM-based drivers should operate on a single-character basis. The Text Tool Set, not the RAM-based driver, manipulates the text with regard to the global masks before passing the text to the RAM-based driver. All Text Tool Set routines that interface to different string types are supported by the tool set and not the device.
+
+## Using the text routines
+
+The following example demonstrates how to set up global parameters, initialize the text devices, send output to the error and output devices, and read input from the input device.
+
+```
+          list          on
+
+          instime       off
+
+          absaddr       on
+
+          gen           off
+
+          symbol        off
+
+          keep          testit
+
+          65816         on
+
+          msb           on
+
+          mcopy         mm.macros
+
+          mcopy         misc.macros
+
+          mcopy         tt.macros
+
+          test          start
+```

@@ -1,0 +1,42 @@
+---
+title: SetContentOrigin
+pdf_page: 599
+folio: "25-95"
+---
+
+::::{routine} $3F0E SetContentOrigin
+Sets the origin of the window's GrafPort when handling an update event. The values are used by TaskMaster to set the origin of the window's GrafPort and are also used by the Window Manager to compute scroll bars in the window frame. See the section "Origin Movement" in this chapter for an illustration of the origin values.
+
+Setting the origin values generates an update event.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, xOrigin, "Content region's horizontal offset into data area"]
+- [word, yOrigin, "Content region's vertical offset into data area"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetContentOrigin(xOrigin,yOrigin,theWindowPtr)
+
+Word xOrigin;
+
+Word yOrigin;
+
+GrafPortPtr theWindowPtr;
+:::
+::::

@@ -1,0 +1,49 @@
+Table B-1 (continued)
+Too l set error codes
+Code          Name                      Description
+
+Apple Desktop Bus Tool Set codes
+$0910         cmndincomplete            Command not completed
+$0911         cant Sync                 Can't synchronize with system
+$0982         adbBusy                   ADB busy (command pending)
+$0983         devNotAtAddr              Device not present at address
+$0984         srqListFull               SRQ list full
+Integer Math Tool Set codes
+$0B01         imBadinptParam            Bad input parameter
+$0B02         imillegalChar             Illegal character in string
+$0B03         imOverflow                Integer or Longint overflow
+$0B04         imStrOverflow             String overflow
+Text Tool Set codes
+$0C01         bad.DevType               Illegal device type
+$0C02         bad.DevNum                Illegal device number
+$0C03         badMode                   Illegal operation
+$0C04         unDefHW                   Undefined hardware error
+$0COS         lostDev                   Lost device: device no longer on-line
+$0C06         lostFile                  File no longer in diskette directory
+$0C07         badTitle                  Illegal filename
+$0C08         no Room                   Insufficient space on specified diskette
+$0C09         noDevice                  Specified volume not on-line
+$0COA         noFile                    Specified file not in directory of specified
+                                        volume
+$0COB         dupFile                   Duplicate file: attempt to rewrite a file
+                                        when a file of that name already exists
+$0COC         notClosed                 Attempt to open file that is already open
+$0COD         notOpen                   Attempt to access a closed file
+$0COE         badFormat                 Error in reading real or integer number
+$0COF         ringBuffOFlo              Ring buffer overflow: characters arriving
+                                        faster than the input buffer can accept them
+$0C10         writeProtected            Specified diskette is write-protected
+$0C40         devErr                    Device error: device failed to complete a
+                                        read or write correctly
+Window Manager codes
+$0E01         paramLenErr               First word of parameter list is the wrong
+                                        size
+$0E02         allocateErr               Unable to allocate window record
+$0E03         taskMaskErr               Reserved bits not clear in wmTaskMask
+                                        field of WmTaskRec
+Control Manager codes
+$1001         wmNotStartedUp            Window Manager not initialized
+
+
+B-4        Appendix B: Tool Set Error Codes
+

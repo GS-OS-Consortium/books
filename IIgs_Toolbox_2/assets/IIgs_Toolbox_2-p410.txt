@@ -1,0 +1,57 @@
+PathP320             de      i '7'
+                     de      i ' 00 , 10 , 12 , 265 '
+                     de      i ' Useritem '
+                     de      i4 ' 0 '
+                     de      i ' O'
+                     de      i ' O'
+                     de      i4 ' 0 '
+
+FilesP320            de      i 18'
+                     de      i ' 26 , 10 , 88 , 145 '
+                     de      i ' Useritem '
+                     de      i4 ' 0 '
+                     de      i ' O'
+                     de      i ' O'
+                     de      i4 ' 0 '
+
+PromptP320           de      i ' 9'
+                     de      i 1 88 , 10 , 100 , 170 '
+                     de      i ' Useritem+$8000 '
+                     de      i4 ' 0 '
+                     de      i ' O'
+                     de      i ' O'
+                     de      i4 ' 0 '
+
+EditP320             de       i ' l0 '
+                     de       i ' l00 , 10 , 118 , 157 '
+                     de       i ' EditLine '
+                     de       i4 ' TitleWin '
+                     de       i ' l5 '
+                     de       i 101
+                     de       i4 ' 0 '
+
+StatTextP320         de       i ' ll '
+                     de       i ' l2 , 10 , 22 , 160 '
+                     de       i ' StatText+$8000 '
+                     de       i4 ' KbFreeStr '
+                     de       i ' O'
+                     de       i ' O'
+                     de       i4 ' 0 '
+
+CreateButP320        de       i ' l2 '
+                     de       i ' 33 , 165 , 45 , 265 '
+                     de       i ' Buttonitem '
+                     de       i 4' Folde r Str '
+                     de       i ' O'
+                     de       i ' O'
+                     de       i4 ' 0 '
+
+See Chapter 6, "Dialog Manager," in Volume 1 for further details.
+The bounding rectangle for the Files user item determines how many files may be
+displayed at one time. You should set the height of this re ctangle to 2 plus 10 times
+the number of files to show. A height of 122 would allow 12 files to be seen.
+
+
+
+22-12        Chapter 22: Standard File Operations Tool Set
+

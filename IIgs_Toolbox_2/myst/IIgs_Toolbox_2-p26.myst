@@ -1,0 +1,52 @@
+---
+title: ""
+pdf_page: 26
+folio: "16-4"
+---
+
+:::{table} Table 16-1 (continued)
+QuickDraw II routines and their functions
+| Routine | Description
+| Font routines |
+| {call}`SetFont` | Sets the current font to a specified font
+| {call}`GetFont` | Returns a handle to the current font
+| {call}`GetRomFont` | Fills a specified buffer with information about the font in ROM
+| {call}`SetFontID` | Sets the *fontID* field in the GrafPort
+| {call}`GetFontID` | Returns the *fontID* field of the GrafPort
+| {call}`GetFontInfo` | Returns information about the current font in a specified record
+| {call}`GetFGSize` | Returns the size of the font globals record
+| {call}`GetFontGlobals` | Returns information about the current font in a specified record
+| {call}`SetFontFlags` | Sets the font flags word to a specified value
+| {call}`GetFontFlags` | Returns the current font flags word
+| {call}`SetTextFace` | Sets the text face to a specified value
+| {call}`GetTextFace` | Returns the current text face
+| {call}`SetTextMode` | Sets the text mode to a specified value
+| {call}`GetTextMode` | Returns the current text mode
+| {call}`SetSpaceExtra` | Sets the *spExtra* field in the GrafPort to a specified value
+| {call}`GetSpaceExtra` | Returns the value of the *spExtra* field from the GrafPort
+| {call}`SetCharExtra` | Sets the *chExtra* field in the GrafPort to a specified value
+| {call}`GetCharExtra` | Returns the *chExtra* field from the GrafPort
+| {call}`SetForeColor` | Sets the *fgColor* field (foreground color) in the GrafPort to a specified value
+| {call}`GetForeColor` | Returns the value of the current *fgColor* field (foreground color) from the GrafPort
+| {call}`SetBackColor` | Sets the *bgColor* field (background color) in the GrafPort to a specified value
+| {call}`GetBackColor` | Returns the value of the current *bgColor* field (background color) from the GrafPort
+| Miscellaneous GrafPort routines |
+| {call}`SetClipHandle` | Sets the *clipRgn* handle field in the GrafPort to a specified value
+| {call}`GetClipHandle` | Returns a copy of the handle to the clipping region
+| {call}`SetVisRgn` | Copies a specified region into the visible region (but does not change the *visRgn* field of the GrafPort)
+| {call}`GetVisRgn` | Copies the contents of the visible region into a specified region
+| {call}`SetVisHandle` | Sets the *visRgn* field in the GrafPort to a specified value
+| {call}`GetVisHandle` | Returns a copy of the handle to the visible region
+| {call}`SetPicSave` | Sets the *picSave* field in the GrafPort to a specified value
+| {call}`GetPicSave` | Returns the value of the *picSave* field of the GrafPort
+| {call}`SetRgnSave` | Sets the *rgnSave* field in the GrafPort to a specified value
+| {call}`GetRgnSave` | Returns the value of the *rgnSave* field of the GrafPort
+| {call}`SetPolySave` | Sets the *polySave* field in the GrafPort to a specified value
+| {call}`GetPolySave` | Returns the value of the *polySave* field of the GrafPort
+| {call}`SetGrafProcs` | Sets the *grafProcs* field of the current GrafPort to a specified value
+| {call}`GetGrafProcs` | Returns the pointer to the *grafProcs* record associated with the GrafPort
+| {call}`SetUserField` | Sets the *userField* field in the GrafPort to a specified value
+| {call}`GetUserField` | Returns the value of the *userField* field of the GrafPort
+| {call}`SetSysField` | Sets the *sysField* field in the GrafPort to a specified value—must not be called by an application
+| {call}`GetSysField` | Returns the value of the *sysField* field of the GrafPort
+:::

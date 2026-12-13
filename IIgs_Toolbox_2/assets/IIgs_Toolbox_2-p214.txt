@@ -1,0 +1,37 @@
+$BD04              Paint Poly
+                   Paints the interior of a specified polygon using the current pen mode and pen
+                   pattern.
+
+
+                   Important
+                   Because this ca ll a llocates and deallocates some temporary memory space,
+                   Memory Manager errors can occur.
+
+
+Parameters
+
+
+Stack before call
+    previous contents
+
+         polyHandle             Long-HANDLE to polygon
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                            I
+Errors             Memory Manager errors            Returned unchanged
+
+C                  extern pascal void PaintPoly (polyHandle )
+
+                   Handle       polyHandle ;
+
+
+
+
+16- 192     QulckDraw II routines
+

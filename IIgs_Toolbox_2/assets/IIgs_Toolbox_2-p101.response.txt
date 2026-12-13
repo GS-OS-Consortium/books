@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 101
+folio: "16-79"
+---
+
+::::{routine} $6804 DisposeRgn
+Deallocates the memory for a specified region. For more information about how memory is allocated and deallocated, see Chapter 12, "Memory Manager," in Volume 1.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE of region being disposed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+```c
+extern pascal void DisposeRgn (rgnHandle)
+RgnHandle rgnHandle;
+```
+:::
+::::

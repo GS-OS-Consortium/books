@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 265
+folio: "16-243"
+---
+
+::::{routine} $1F04 SetPortRect
+Sets the current {iigs}`GrafPort`'s port rectangle to the specified rectangle.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPortRect (rectPtr)
+
+Rect *rectPtr;
+:::
+::::

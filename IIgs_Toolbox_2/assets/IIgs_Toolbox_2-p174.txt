@@ -1,0 +1,28 @@
+$C904                 GetVisHandle
+                      Returns a copy of the handle to the visible region.
+
+Parameters
+
+Stack before call
+    previous contents
+
+          longspace               Long-Space for result
+
+                               f-- SP
+
+
+Stack after call
+    previous contents
+-- visRgnHandle                   Long-HANDLE to region
+
+                               f-- SP
+
+Errors                None
+
+C                     extern pascal RgnHandle GetVisHandle()
+
+
+
+
+16- 152      Quic kDraw II routines
+

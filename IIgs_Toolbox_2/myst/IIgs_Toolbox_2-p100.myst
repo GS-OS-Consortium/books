@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 100
+folio: "16-78"
+---
+
+::::{routine} $7304 DiffRgn
+Calculates the difference of the areas enclosed by two regions and places the region definition of the enclosing area in a destination region. The destination region, which may be one of the source regions, must already exist; this routine does not allocate it.
+
+If the {call}`rgn1Handle` is empty, the destination is set to an empty region.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgn1Handle, "HANDLE to one source region"]
+- [long, rgn2Handle, "HANDLE to another source region"]
+- [long, diffRgnHandle, "HANDLE to destination region"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void DiffRgn (rgn1Handle, rgn2Handle, diffRgnHandle);
+
+RgnHandle rgn1Handle;
+RgnHandle rgn2Handle;
+RgnHandle diffRgnHandle;
+:::
+::::

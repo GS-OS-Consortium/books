@@ -1,0 +1,33 @@
+$120C                GetlnputDevice
+                     Returns the type of driver installed as the input device. For BASIC or Pascal device
+                     drivers, also returns the slot number; for RAM-based drivers, returns a pointer to the
+                     jump table .
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                 Word-Space for result
+
+         longspace               Long-Space for result
+
+
+
+
+Stack after call
+    previous contents
+       device Type               Word-Input device type (0 = BASIC, 1 = Pascal, 2 = RAM-based)
+
+         ptrOrSlot               Long-Slot number for BASIC or Pascal driver, or POINTER to jump
+                                       table for RAM-based driver
+                              ~SP
+
+Errors               None
+
+C                    extern pascal DeviceRec GetinputDevice ()
+
+
+
+
+                                                                         Text Tool Set rou ti nes    23-25
+

@@ -1,0 +1,38 @@
+$100C                SetOutputDevice
+                     Sets the output device to a specified type and location. The routine returns an error if
+                     the deviceType specified is greater than 2.
+
+Parameters
+
+Stack before call
+    previous contents
+         device Type              Word-Output device type (0 = BASIC, 1 = Pascal, 2 = RAM based)
+
+         ptrOrSlot              Long-Slot number for BASIC or Pascal driver, or POINTER to jump
+                                      table for RAM-based driver
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors               $0C01       badDevType            Illegal device type
+
+C                    extern pascal void Set0utputDevice (deviceType ,ptr0rS1ot )
+
+                     Word        deviceType;
+
+                     Longword        ptrOrSlot;
+
+                     You can also use the following alternate form of the call:
+                     extern pascal void SetOutputDevice(deviceRec)
+
+                     DeviceRec        deviceRec;
+
+
+
+
+23-38       Text Tool Set routines
+

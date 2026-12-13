@@ -1,0 +1,36 @@
+$AF04                TextBounds
+                     Puts the character bounds rectangle of specified text into a specified buffer.
+
+Parameters
+
+Stack before call
+     previous contents
+--        textPtr           --·     Long-POINTER to text
+
+         textlength                 Word-INTEGER; length of text in bytes
+
+--       resultPtr          --·     Long-POINTER to space for RECT defining rectangle
+
+                                  ~SP
+
+
+Stack after call
+
+     previous contents
+--------~SP
+                               I
+Errors               None
+
+C                    e xtern pascal void TextBounds(textPtr , textLength , res ul tPtr )
+
+                     Pointer          textPtr ;
+
+                     Word          text Length ;
+
+                     Rect *resultPtr ;
+
+
+
+
+                                                                          QulckDraw II routines       16-269
+

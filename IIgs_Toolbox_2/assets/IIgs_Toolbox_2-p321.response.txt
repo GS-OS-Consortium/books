@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 321
+folio: "18-5"
+---
+
+```
+          PUSHLONG   #theDec
+          PUSHLONG   #x
+          FDEC2X                              ; theDec -> x
+          PUSHLONG   #const
+          PUSHLONG   #x
+          FMULX                               ; Convert to radians: x*const -> x
+          PUSHLONG   #x
+          FSINX                               ; Sin (x) -> x
+          PUSHLONG   #theForm
+          PUSHLONG   #x
+          PUSHLONG   #theDec
+          FX2DEC                              ; x -> theDec
+          PUSHLONG   #theForm
+          PUSHLONG   #theDec
+          PUSHLONG   sAdr
+          FDEC2STR                            ; theDec -> s
+          LDA        return
+          PHA
+          RTS
+index     ds         2
+vp        ds         2
+const     dc         h'AE C8 E9 94 12 35 FA 8E F9 3F' ; Constant = pi/180
+x         ds         10
+theForm   dc         i'1,10'                  ; First style, then digits
+theDec    ds         33                       ; Sign, exponent, length, ASCII = (2+2+1+28)
+return    ds         2
+sAdr      ds         4
+```

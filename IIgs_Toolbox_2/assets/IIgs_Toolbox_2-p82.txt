@@ -1,0 +1,45 @@
+The ma.xWidth value is the width in bytes (not pixels) of the largest pixel image the
+application will draw into (a value of O indicates screen width). It will override the
+value supplied to QDStartUp. The maxFontHeight value is the height, in pixels, of
+the tallest font the application will have to work with. The maxFBRExtent value is the
+jbrExtent of the widest (that is, greatest jbrExtent) font the application will work with.
+The call resizes the clip buffer and the text buffer to accommodate these sizes.
+In addition, SetBufDims pads the text buffer to allow for (1) values of chExtra and
+spExtra ~ the jbrExtent of the font in use at any given time and (2) an extra 36 pixels
+of style modification added to the width of any character.
+SetBufDims's three parameters are used to size QuickDraw H's internal buffers. When
+it's time to actually draw a string, and QuickDraw II must decide which characters
+might make it into the destination, it uses the jbrExtent of the current font (which
+may be way smaller than maxFBRExtent), the current values of spExtra, chExtra,
+txFace, and so on, and for a destination pixel image width, the width of the active
+portion of the current GrafPort's pixel image (its minRect, to be specific).
+Therefore, large values for SetBufDims's parameters may soak up some memory for
+the text buffer size but will not cost much in time lost drawing into the text buffer
+characters that will never make it into the destination. This also means that, once the
+text buffer is sized, the maxFBRE:xtent parameter can be forgotten. (This is not true
+for ForceBufDims.)
+ForceBufDims takes the same parameters as SetBufDims and performs the same
+functions; however, it does not pad the text buffer at all. Any extra pixels that might
+be added to a character bounds width due to chExtra, spExtra, style modifications,
+or whatever, should be added into the maxFBRExtent parameter by the application
+making the call.
+ForceBufDims, like SetBufDims, sizes the buffer(s) on the basis of its parameters,
+and when a string is actually drawn, only the width of the current GrafPort's pixel
+image is considered, not all of maxWidth. But, unlike SetBufDims, ForceBufDims
+forces QuickDraw II to use the maxFBRExtent parameter to decide which characters
+are in and which out, rather than trying to calculate a current jbrExtent value.
+ForceBufDims is for those times when you're going to do something so unusual that
+QuickDraw II won't be able to anticipate your actions (such as using very large
+chExtra or spExtra values). Consequently, when ForceBufDims is called, its
+maxFBRE:xtent value must be remembered for subsequent drawing calls. In the
+SaveBufDims and RestoreBufDims, there is an asymmetry in the parameters handed
+back, depending on whether the text buffer was originally set (maxFBRE:xtent no
+longer needed) or forced (maxFBRE:xtent must be remembered). Precise
+calculations of maxFBRExtent for the ForceBufDims call are not necessary; upper
+limits will do.
+
+
+
+
+16-60      Chapter 16: QulckDraw II
+

@@ -1,0 +1,37 @@
+$7604               RectlnRgn
+                    Checks whether a specified rectangle intersects a specified region.
+
+Parameters
+
+Stack before call
+
+     prevtous contents
+        wordspace                 Word-Space for result
+
+--        rectPtr        -- ·     Long-POINTER to RECT de fining rectangle
+
+
+--       rgnHandle       --·      Long-HANDLE to region
+
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+        encloseFlag               Word-BOOLEAN; TRUE if intersection encloses at least a pixel,
+                                f- SP                 FALSE if not
+
+Errors              Memory Manager e rrors             Returned unchanged
+
+C                   extern pascal Boolean RectinRgn (rectPtr , rgn Handle)
+
+                    Rect *rectPtr ;
+
+                    RgnHandle           rgnHandle ;
+
+
+
+
+                                                                        QuickDraw II routines     16-203
+

@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 556
+folio: "25-52"
+---
+
+::::{routine} $3E0E GetContentOrgin
+Returns the values used by TaskMaster to set the origin of the window's GrafPort when handling an update event. The values are also used to compute scroll bars in the window frame.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, origin, "POINT; low word = Y origin, high word = X origin"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Long GetContentOrigin(theWindowPtr)
+
+Pointer      theWindowPtr;
+```
+:::
+
+:::{note} C Pascal-type functions
+C Pascal-type functions do not deal properly with data structures returned on the stack. The Long result returned by this call can be passed to any calls requiring a point as a parameter. You cannot use the C dot operator to access the individual Y and X coordinates within the value returned by this call.
+:::
+::::

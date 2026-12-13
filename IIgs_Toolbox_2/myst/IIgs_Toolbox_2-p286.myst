@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 286
+folio: "16-264"
+---
+
+::::{routine} $B404 SetVisRgn
+Copies a specified region into the visible region (but does not change the *visRgn* field of the GrafPort).
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetVisRgn (rgnHandle)
+
+RgnHandle rgnHandle;
+:::
+::::
+
+::::{routine} $9104 ShowCursor
+Shows the cursor by incrementing the cursor level (if the level is already 0, it is not incremented). A cursor level of 0 indicates the cursor is visible; a cursor level of less than 0 indicates the cursor is not visible.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ShowCursor()
+:::
+::::

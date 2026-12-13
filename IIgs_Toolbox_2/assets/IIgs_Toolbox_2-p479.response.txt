@@ -1,0 +1,20 @@
+---
+title: Tool Locator
+pdf_page: 479
+folio: "24-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 24
+:::
+
+# Tool Locator
+
+The **Tool Locator** is the tool set that allows your application to use tool sets without knowing whether the tool sets are in RAM or ROM.
+
+In this chapter, we provide the information you need to use the existing tool sets. If you are writing your own tool set, however, you'll need to understand more about how the Tool Locator works. We have provided most of that information in Appendix A, "Writing Your Own Tool Set," as a special subject; please refer to that appendix for more information.
+
+## A preview of the Tool Locator routines
+
+To introduce you to the capabilities of the Tool Locator, all Tool Locator routines are grouped by function and briefly described in Table 24-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the Tool Locator routines (discussed in alphabetical order).

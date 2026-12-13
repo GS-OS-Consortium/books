@@ -1,0 +1,56 @@
+---
+title: ""
+pdf_page: 237
+folio: "16-215"
+---
+
+::::{routine} $CB04 SetBufDims
+Sets the size of the QuickDraw II clipping and text buffers. This routine overrides the *maxWidth* value supplied to {call}`QDStartUp` and the text buffer defaults set at that time.
+
+:::{note} Note
+You only need to make this call if your application is going to use, or allow the user to choose, fonts that have unusually large values of *chExtra* and *spExtra*.
+:::
+
+SetBufDims pads the text buffer to permit values of *chExtra* $\le$ *fbrExtent* (of the currently active font), *spExtra* $\le$ *fbrExtent*, and style modifications that add up to 36 pixels to the bounds width (width of foreground and background) of any character.
+
+When {call}`QDStartUp` is called, it makes an internal call to SetBufDims with the following values:
+
+*maxWidth* | As supplied by the application
+*maxFontHeight* | 2 $\bullet$ (height of system font)
+*maxFBRExtent* | 2 $\bullet$ (*fbrExtent* of system font)
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, maxWidth, "Word—INTEGER; width, in bytes, of widest pixel image to be used"]
+- [word, maxFontHeight, "Word—INTEGER; height, in pixels, of tallest font application will use"]
+- [word, maxFBRExtent, "Word—INTEGER; greatest *fbrExtent*, in pixels, of any font to be used"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void SetBufDims (maxWidth, maxFontHeight, maxFBRExtent);
+
+    Word        maxWidth;
+
+    Word        maxFontHeight;
+
+    Word        maxFBRExtent;
+:::
+::::
+
+(continued)

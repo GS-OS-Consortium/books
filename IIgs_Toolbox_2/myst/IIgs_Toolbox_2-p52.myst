@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 52
+folio: "16-30"
+---
+
+The bounds calls and width calls take into account any active style modifications, *chExtra* and *spExtra* values, and *fontFlags* settings that may affect either the area covered by foreground and background pixels or the amount the pen is advanced after text drawing. The QuickDraw II routine {call}`GetFontInfo` takes into account the style modifications, but not the values of *chExtra*, *spExtra*, or *fontFlags*. The QuickDraw II routines {call}`GetFontLore` and {call}`GetFontGlobals` report on the current font as it exists in memory and do not take into account any of the other values mentioned.
+
+In addition to the pen modes, which can be used for text, text can also be drawn in eight special text-only modes (four modes and their opposites). The uses for the different text modes are shown in Table 16-3. The opposite modes (notForeCopy, notForeOR, notForeXOR, and notForeBic) work the same way as the original modes, except that the foreground pixels are turned to background pixels and the background pixels are turned to foreground pixels before the operation is performed. For more detail on how to use the modes, see the section "SetTextMode" in this chapter.
+
+:::{table} Text modes
+| Mode | Description
+| modeForeCopy, notForeCOPY | Copies only the foreground pixels into the destination— background pixels are not altered
+| modeForeOR, notForeOR | ORs only the foreground pixels into the destination— background pixels are not altered
+| modeForeXOR, notForeXOR | XORs only the foreground pixels into the destination— background pixels are not altered
+| modeForeBIC, notForeBIC | BICs only the foreground pixels into the destination; that is, inverts the source pixels and ANDs them with the destination—background pixels are not altered
+:::
+
+If you need to know more about how fonts are drawn and constructed (if, for example, you want to write a font-editing application), see the section "Fonts and Text in QuickDraw II" in this chapter.

@@ -1,0 +1,63 @@
+---
+title: ""
+pdf_page: 526
+folio: "25-22"
+---
+
+The inputs to your routine will be as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoBarPtr, "POINTER to RECT data structure specifying enclosing rectangle"]
+- [long, infoData, "winfoReCon value from NewWindow parameter list"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- [three bytes, [RTL, RTL, RTL], "RTL address"]
+- sp
+:::
+
+An assembly-language example of a draw information bar routine that prints a string
+looks like this:
+
+```
+InfoDefProc START
+
+theWindow   equ   6
+
+InfoData    equ   theWindow+4
+
+InfoBar     equ   InfoData+4
+
+            phd                                 ; Save the current direct page
+
+            tsc
+
+            tcd                                 ; Switch to direct page in stack
+
+; --- Position the pen at the text starting point -------------------------------;
+
+            ldy   #left_side                    ; (Where left_side equals 2)
+
+            lda   [InfoBar],y                   ; Get the left side of the information bar,
+
+            clc
+
+            adc   #20                           ; plus a tab over, to get
+
+            pha                                 ; a starting X position (pass to _MoveTo)
+
+
+
+            ldy   #top_side                     ; (Where top_side equals 0)
+
+            lda   [InfoBar],y                   ; Get the top side of the information bar,
+
+            clc
+
+            adc   #10                           ; plus enough to vertically center the text, to
+
+            pha                                 ; get a starting Y position (pass to _MoveTo)
+
+
+
+            _MoveTo                             ; Move the pen to the starting point.
+```

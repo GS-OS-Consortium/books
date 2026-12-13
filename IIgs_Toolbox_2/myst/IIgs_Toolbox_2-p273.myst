@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 273
+folio: "16-251"
+---
+
+::::{routine} $3804 SetSolidBackPat
+Sets the background pattern to a solid pattern using a specified color. Only an appropriate number of bits in *colorNum* are used. If the port SCB indicates 320 mode, four bits are used; if it indicates 640 mode, two bits are used.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, colorNum, "INTEGER; new color value"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSolidBackPat (colorNum)
+
+Word       colorNum;
+:::
+::::

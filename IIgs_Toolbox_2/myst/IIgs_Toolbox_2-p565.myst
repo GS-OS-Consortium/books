@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 565
+folio: "25-61"
+---
+
+::::{routine} $2A0E GetNextWindow
+Returns a pointer to the next window in the window list after a specified window; returns NIL if the specified window is the last window in the window list.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, nextWindowPtr, "POINTER to next window's GrafPort in list; NIL if last window"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal GrafPortPtr GetNextWindow (theWindowPtr)
+
+GrafPortPtr        theWindowPtr ;
+:::
+::::

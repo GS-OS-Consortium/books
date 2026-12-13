@@ -1,0 +1,41 @@
+$240C                Readline
+                     Reads a character string from the input text device, combines it with the input global
+                     masks, and writes the string to the memory location starting at bujferPtr. The
+                     character string is terminated when one of the following conditions is met:
+                     o An End-of-line (EOL) character is received.
+                     o The count of characters received is equal to the maximum line length specified by
+                        maxCount.
+                     If echoFlag is set to a value of $0001, the characters are also written to the output
+                     device. The echoFlag is illustrated in Figure 23-1 in the section "ReadChar" in this
+                     chapter.
+                     The count of characters received is returned on the stack.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                 Word-Space for result
+
+--       bufferPtr        --·     Long-POINTER to start of buffer. where characters will be written
+
+         maxCount                 Word-Maximum line length
+          eolChar                 Word-End-of-line character in low byte
+         echoFlag                 Word-Echo or don't echo characters to output device (see Figure 23-1)
+                                f-SP
+
+
+Stack after call
+
+     previous contents
+         charCount                Word-Count of characters received
+                                f-SP
+
+Errors               Pascal device errors               Any of the errors $0C02-$0C40 as listed in the
+                                                        section "Text Tool Set Summary" at the end of this
+                                                        chapter
+
+
+
+
+23-30       Text Tool Set routines
+

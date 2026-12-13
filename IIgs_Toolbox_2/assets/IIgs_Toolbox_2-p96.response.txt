@@ -1,0 +1,36 @@
+---
+title: CloseRgn
+pdf_page: 96
+folio: "16-74"
+---
+
+::::{routine} $6E04 CloseRgn
+Completes the region-definition process started by an {call}`OpenRgn` call. The region must have already been created by a {call}`NewRgn` call, which supplies *rgnHandle*.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region being set to a collection of points"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0431 | rgnNotOpen | No region open in current GrafPort
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void CloseRgn(RgnHandle rgnHandle);
+
+RgnHandle rgnHandle;
+:::
+<span></span>
+::::

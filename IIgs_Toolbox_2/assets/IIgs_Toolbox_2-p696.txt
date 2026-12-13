@@ -1,0 +1,64 @@
+lock: To prevent a memory block from being              master pointer: A fixed location that always
+moved or purged. A block may be locked or               contains the address of a specified block,
+unlocked by a call to the Memory Manager.               regardless of whether the block is moved. See also
+Compare unlock.                                         memory handle.
+long, long word: On the Apple IIGS, a 32-bit            master user ID: The value of a user ID
+(4-byte) data type.                                     disregarding the contents of the au:x:ID field. If an
+                                                        application allocates various memory blocks and
+Longint value: A 32-bit signed or unsigned
+                                                        assigns them unique IDs consisting of au:x:ID
+value.
+                                                        values added to its own user ID, then all will share
+Macintosh: A family of Apple computers; for             the same master user ID and all can be purged or
+example, the Macintosh 512K and the Macintosh           disposed with a single call.
+Plus. Macintosh computers have high-resolution
+                                                        Mb: See megabyte.
+screens and use mouse devices for choosing
+commands and for drawing pictures.                      megabyte (Mb): A unit of computer memory or
+                                                        disk drive capacity equaling 1,048,576 bytes.
+macro: A single keystroke or command that a
+program replaces with several keystrokes or             megahertz (MHz): A unit of measurement of
+commands. For example, the APW Editor allows            frequency, equ al to 1,000,000 hertz (cycles per
+you to define macros that execute several editor        second).
+keystroke commands; the APW Assembler allows
+                                                        memory attributes word: A w ord that
+you to define macros that execute instructions and
+                                                        determines how a specified memory block is
+directives. Macros are almost like higher-level
+                                                        allocated and maintained.
+l~nguage instructions, making assembly-langu age
+programs easier to write and complex keystrokes         memory block: See block (2).
+easier to execute.
+                                                        memory expansion card: A memory card that
+macro library: A file of related macros.                increases Apple IIGS internal memory capacity
+                                                        beyond 256K, up to 8 megabytes
+main event loop: The central rou tine of an
+event-driven program. During execution, the             memory fragmentation: See fragmentation.
+program continually cycles through the main
+                                                        memory handle: A number that identifies a
+event loop, branching off to handle events as they
+                                                        memory b lock. A handle is a pointer to a pointer;
+occur and then returning to the event loop.
+                                                        it is the address of a master pointer, which in turn
+mainlD: A subfield of the user ID. Each running         contains the address of the block. Also called
+program is assigned a unique main!D fie ld.             simply handle.
+manager: See tool set.                                  Memory Manager: The Apple IIGS Tool set that
+                                                        manages memory use. The Memory Manager
+mask: A parameter, typically one or more bytes
+                                                        keeps track of how much memory is available and
+long, whose individual bits are used to set or block
+                                                        allocates memory blocks to hold program
+particular features. See, for example, event
+                                                        segments or data.
+mask.
+                                                        menu: A list of choices presented by a program,
+master color value: A 2-byte number that
+                                                        from which the user can select an action. See also
+specifies the relative intensities of the red, green,
+                                                        pull-down menu.
+and blue signals output by the Apple IIGS video
+hardware.
+
+
+G-16       Glossary
+

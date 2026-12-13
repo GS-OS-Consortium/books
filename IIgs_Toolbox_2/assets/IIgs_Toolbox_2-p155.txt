@@ -1,0 +1,29 @@
+$2B04              Get PenState
+                   Returns the pen state from the GrafPort to a specified location. See Figure 16-38 in the
+                   section "SetPenState" in this chapter for the definition of the pen state record.
+
+Parameters
+
+Stack before call
+    previous contents
+         penStatePtr           Long-POINTER to space for pen state record
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - --        - -- - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void GetPe nS tate (pe nSt a t e Pt r )
+
+                   PenStatePtr        pen St a t e Pt r;
+
+
+
+
+                                                                           QulckDraw II routines   16-133
+

@@ -1,0 +1,22 @@
+The Scheduler revolves around the busy flag located at $El/ OOFF. If you wish to
+change the state of the busy flag, you should use the routines INCBUSYFLG and
+DECBUSYFLG. Those routines are not tool set routines, but are accessed directly
+from vectors in bank $El as follows:
+INCBUSYFLG          $El / 0064
+DECBUSYFLG          $El / 0068
+When a nonreentrant module is entered, your tool set or interrupt handler should
+perform a JSL to INCBUSYFLG in full native mode Ce, m, and x flags all set to 0).
+When exiting from the module, the application should perform a JSL to
+DECBUSYFLG. DECBUSYFLG decrements the busy flag and executes any tasks
+placed in the Scheduler queue with the tool set routine SchAddTask.
+Your tool set or interrupt handler should use SchAddTask after it checks the state of
+the busy flag . If the flag is set to other than 0, the necessary system resources are not
+currently available, and you can add a task to the Scheduler queue by using the
+SchAddTask routine.
+Note that your application should never call the SchFlush routine.
+
+
+
+
+                                                                            Using the Scheduler   19-3
+

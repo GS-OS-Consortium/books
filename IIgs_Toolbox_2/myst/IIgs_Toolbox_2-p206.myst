@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 206
+folio: "16-184"
+---
+
+::::{routine} $4B04 OffsetRect
+Offsets a specified rectangle by specified displacements. The value of *dH* is added to the left and right; the value of *dV* is added to the top and bottom.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to rectangle"]
+- [word, dH, "INTEGER; horizontal displacement in pixels"]
+- [word, dV, "INTEGER; vertical displacement in pixels"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void OffsetRect(Rect *rectPtr,dH,dV);
+
+Rect *rectPtr;
+
+Integer dH;
+
+Integer dV;
+:::
+::::

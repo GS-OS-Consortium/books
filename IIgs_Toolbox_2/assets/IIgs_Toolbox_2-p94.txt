@@ -1,0 +1,42 @@
+$2604              ClipRect
+                   Changes the clipping region of the current GrafPort to a rectangle that is equivalent to
+                   a specified rectangle.
+
+Parameters
+
+Stack before call
+    previous contents
+         rectPtr               Long- POINTER to RECT defining rectangle
+
+
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - ~ SP
+                           I
+Errors             Memory Manager errors             Returned unchanged
+
+C                  extern pascal void ClipRect(rectPtr)
+
+                   Rect *rectPtr;
+
+
+
+
+$C204              Close Poly
+                   Completes the polygon definition process started with an OpenPoly call.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             $0441       PolyNotOpen           No polygon open in current GrafPort
+                   Memory Manager errors             Returned unchanged
+
+C                  extern pascal void ClosePoly()
+
+
+
+
+16-72      QulckDraw II routines
+

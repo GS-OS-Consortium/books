@@ -1,0 +1,39 @@
+$7904              FrameRgn
+                   Draws the frame of a specified region using the current pen mode, pen pattern, and
+                   pen size. Only pixels entirely inside the region are affected.
+                   If a region is open and being formed, the outline of the region being framed is added
+                   to the open region's boundary.
+
+
+                   Important
+                   If a region is open, this command contributes to the region definition; this can
+                   cause Memory Manager errors to occur.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rgnHandle              Long-HANDLE to region
+
+                               ~SP
+
+
+Stack after call
+
+    previous contents      '
+--------~SP
+
+
+Errors             Memory Manager errors            Returned unchanged
+
+C                  extern pascal void FrameRgn(rgnHandle )
+
+                   RgnHandle         rgnHandle ;
+
+
+
+
+                                                                       QuickDraw II routines     16-105
+

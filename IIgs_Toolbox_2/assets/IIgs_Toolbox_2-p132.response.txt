@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 132
+folio: "16-110"
+---
+
+::::{routine} $A304 GetBackColor
+Returns the value of the *bg*Color field from the GrafPort.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, backColor, "INTEGER; value of bgColor field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetBackColor ()
+:::
+::::

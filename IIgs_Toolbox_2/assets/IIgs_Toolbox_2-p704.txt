@@ -1,0 +1,64 @@
+Sound Tool Set: The Apple IIGS tool set that            stack: A list in which entries are added (pushed)
+provides low-level access to the sound hardware.        and removed (pulled) at one end only (the top of
+                                                        the stack), causing entries to be removed in last-
+source location: The location (memory buffer
+                                                        in, first-out (LIFO) order. The stack usually refers
+or portion of the QuickDraw II coordinate plane)
+                                                        to the particular stack pointed to by the 65C816's
+from which data such as text or graphics are
+                                                        stack register. Compare queue.
+copied. See also destination rectangle.
+                                                        stack pointer: See stack regi~ter.
+source rectangle: The rectangle (on the
+QuickDraw II coordinate plane) where text or            stack register: A register in the 65816 processor
+graphics are drawn when transferred from                that indicates the next available memory address
+somewhere else. Compare destination                     in the stack. Also called S register.
+rectangle.
+                                                        stage byte: Determines the actions taken by an
+special memo ry: On an Apple IIGS, all of banks         alert. See also alert stage.
+$00 and $01 and all display memory in banks $EO
+                                                        Standard Apple Numerics Environment: See
+and $El. It is the memory directly accessed by
+                                                        SANE.
+standard Apple II programs running on the
+Apple IIGS.                                             standard Apple Il: Any computer in the Apple II
+                                                        family except the Apple IIGS. That includes the
+spool printing: A two-step printing method used
+                                                        original Apple II, the Apple II Plus, the Apple Ile,
+to print graphics on the ImageWriter. In the first
+                                                        and the Apple Ile. Compare Apple II.
+step, it writes out (spools) a representation of your
+document's printed image to a disk file or to           Standard File Operations Tool Set: The
+memory. The second step consists of this                Apple IIGS tool set that creates a standard user
+information b eing converted into a bit image and       interface for opening and closing files.
+printed. Compare draft printing.
+                                                        standard window controls: The window
+S register: See stack register.                         controls that allow the user to scroll through the
+                                                        data in the window, change the window's shape, or
+SRQ list: A special tool mechanism that can be
+                                                        close the window. They also provide information
+used to poll the Apple Desktop Bus for data from
+                                                        about the document currently displayed in the
+specific devices.
+                                                        window.
+SRQ list completion routine: Used in
+                                                        start up: To get the system, application
+conjunction with the ADB Tool Set routine
+                                                        program, or tool set running.
+AsyncADBReceive, this completion routine
+obtains ADB data from a buffer. The only major          static segment: A program segment that must
+difference between this routine and the                 be loaded when the program is started and cannot
+AsyncADBReceive completion routine is that the          be removed from memory until execution
+SRQ list routine has an extra return address on the     terminates. Compare dynamic segment.
+stack when it is called. Compare
+                                                        static text: Text on the screen that cannot be
+AsyncADBReceive completion routine.
+                                                        altered by the user.
+                                                        string: A sequence of characters. See also
+                                                        C string, Pascal string.
+
+
+
+
+G-24       Glossary
+

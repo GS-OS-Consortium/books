@@ -1,0 +1,58 @@
+          PUSHLONG   #theDee
+
+          PUSHLONG   #x
+
+          FDEC2X                              theDee -> x
+
+          PUSHLONG   #eonst
+
+          PUSHLONG   #x
+          FMULX                               Convert to radians :         x*eonst -> x
+
+          PUSHLONG   #x
+
+          FSINX                                Sin (x)   -> x
+
+          PUSHLONG   #theForm
+
+          PUSHLONG   #x
+
+          PUSHLONG   #theDee
+
+          FX2DEC                               x -> theDee
+
+          PUSHLONG   #the Form
+
+          PUSHLONG   #theDee
+
+          PUSHLONG   sAdr
+
+          FDEC2STR                             theDee -> s
+
+          LDA        return
+
+          PHA
+
+          RTS
+
+index     ds         2
+
+vp        ds         2
+
+eonst     de         h 'AE CB E9 94 12 35 FA BE F9 3F '         Constant    pi/180
+
+X         ds         10
+
+theForm   de         i ' l , 10 '              First style , then digits
+
+theDee    ds         33                        Sign , exponent , length , ASCII       (2 +2+1+28 )
+
+retu rn   ds         2
+
+sAdr      ds         4
+
+
+
+
+                                                                   Using the SANE Tool Set           18-5
+

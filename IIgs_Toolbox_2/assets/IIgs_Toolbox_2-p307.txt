@@ -1,0 +1,45 @@
+$0312              QDAuxShutDown
+                   Shuts down QuickDraw II Auxiliary when an application quits.
+
+
+                   Important
+                   If your application has started up QulckDraw ii Auxiliary, the application must
+                   make this ca ll before it quits,
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  extern pa s ca l void QDAu xS hut Down()
+
+
+
+
+$0412              QDAuxVersion
+                   Returns the version number of QuickDraw II Auxiliary.
+
+Parameters
+
+
+Stack before call
+    previous contents
+       wordspace              Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo             Word-Version number of QuickDraw II Auxiliary
+                            f-SP
+
+Errors             None
+
+C                  e x tern pascal Word QDAu x Vers i on ()
+
+
+
+
+                                               QuickDraw II Auxiliary housekeeping routines           17-7
+

@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 117
+folio: "16-95"
+---
+
+::::{routine} $5C04 FillOval
+Fills the interior of a specified oval with a specified pen pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void FillOval(rectPtr,patternPtr)
+
+Rect *rectPtr;
+
+Pattern patternPtr;
+:::
+::::

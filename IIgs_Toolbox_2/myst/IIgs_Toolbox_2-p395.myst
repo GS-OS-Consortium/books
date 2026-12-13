@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 395
+folio: "21-35"
+---
+
+::::{routine} (None) Disable Increment
+Disables the auto-increment mode set up by a Read Register, Write Register, Read RAM, or Write RAM low-level sound routine, thus allowing your application to read a DOC register or memory location continuously. Auto-increment mode remains disabled until your application makes another Read Register, Write Register, Read RAM, or Write RAM call.
+
+For example, if you want to read the analog-to-digital converter, your application can make a Read Register call to Register $E2 and then make a Disable Increment call. Because auto-increment mode is disabled, your application can then make a Read Next call to read the A-to-D converter continuously.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call cannot be made from C.
+:::
+::::

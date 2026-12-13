@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 694
+folio: "G-14"
+---
+
+**Integer Math Tool Set:** The Apple {iigs}`Apple IIGS` tool set that performs simple mathematical functions on integers and other fixed-point numbers and converts numbers to their ASCII string-equivalents.
+
+**interface library:** A set of variable- and data-structure definitions that link a program (such as a C application) with software written in another language (such as the {iigs}`Apple IIGS` Toolbox).
+
+**interrupt:** A temporary suspension in the execution of a main program that allows the computer to perform some other task, typically in response to a signal from a peripheral device or other source external to the computer.
+
+**interrupt environment:** The machine state, including register length and contents, that the interrupt handler executes within.
+
+**interrupt mode:** A mode in which interrupts are used to synchronize drawing with vertical blanking.
+
+**inverting:** In QuickDraw II, using the drawing mask to invert the pixels in the interior of a shape.
+
+**I/O (input/output):** A general term that encompasses input/output activity, the devices that accomplish it, and the data involved.
+
+**I/O space:** The portion of the memory map in a standard Apple II (and in banks $E0 and $E1 of an {iigs}`Apple IIGS`) with addresses between $C000 and $CFFF. Programs perform I/O by writing to or reading from locations in this I/O space.
+
+**item:** A component of a dialog box, such as a button, a text field, or an icon.
+
+**item descriptor:** In a dialog box, a pointer or a handle to additional information concerning a dialog item.
+
+**item ID:** A unique number that defines an item in a dialog box and allows further reference to it.
+
+**item line:** The line of text that defines a menu item's name and appearance.
+
+**item list:** A list of information about all the items in a dialog box or an alert box.
+
+**item template:** A record that contains information about the items in a dialog box.
+
+**item type:** Identifies the type of dialog item, usually represented by a predefined constant (such as statText) or a series of constants.
+
+**item value:** In a dialog box, additional information concerning a dialog item.
+
+**job dialog box:** A dialog box presented when the user selects Print from the File menu.
+
+**job subrecord:** A field in the print record that contains information about a particular printing job. See also print record.
+
+**journaling mechanism:** A mechanism that can separate the Event Manager from the user and feed the manager events from a file.
+
+**JSL (Jump to Subroutine Long):** A 65816 assembly-language instruction that requires a long (3-byte) address. JSL can be used to transfer execution to code in another memory bank.
+
+**JSR (Jump to Subroutine):** A 6502 and 65816 assembly-language instruction that requires a 2-byte address.
+
+**Jump Table:** (1) A table constructed in memory by the System Loader from all Jump Table segments encountered during a load. The Jump Table contains all references to dynamic segments that may be called during execution of the program. (2) The mechanism the Sound Tool Set uses to find a low-level sound routine.
+
+**Jump Table segment:** A segment in a load file that contains all references to dynamic segments that may be called during execution of that load file. The Jump Table segment is created by the linker. In memory, the loader combines all Jump Table segments it encounters into the Jump Table.

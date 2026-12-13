@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 79
+folio: "16-57"
+---
+
+If you want absolute control over the width of characters, you can use numeric spacing or the standard nonproportionality and then adjust it to your tastes using the {call}`SetCharExtra` routine.
+
+When numeric spacing is in effect, *chExtra*, *spExtra*, style modifications, and the like, are applied to the character width after it has been set to the width of the digit 0.
+
+Bits 1 and 0 should not both be set to 1.
+
+***Bit 2:*** Bit 2 controls how the foreground and background colors in the GrafPort are applied to text when it is drawn. If bit 2 is 0, the foreground and background colors are treated as pixel values (two- or four-bit numbers depending upon the GrafPort's SCB), with all other bits in the word ignored. Each foreground pixel is given the value of the foreground color value, and each background pixel is given the value of the background color value. For example, in 640 mode with a foreground color word of 0110011001100110 and bit 2 set to 0, each pixel will have a value of 10.
+
+If bit 2 is set to 1, the foreground and background colors are treated as a word's worth of pixel values. This feature is useful when you are trying to draw text in 640 mode using dithered colors. Each foreground pixel in a destination word is given the value of the corresponding pixel in the foreground color word. Each background pixel in a destination word is given the value of the corresponding pixel in the background color word. For example, in 640 mode with a foreground color word of 0110011001100110 and bit 2 set to 1, odd-numbered pixels will have a value of 10 and even-numbered pixels will have a value of 01.
+
+### Using the QuickDraw II font calls
+
+#### Text drawing calls
+
+**DrawChar, DrawText, DrawString, DrawCString:** These calls are used when the specified character or string of characters is drawn, using all the current information—font, style, mode, and so forth. The current pen position is used as the character origin of the first character. The pen is advanced by the sum of the character widths. Note that, although the text image is clipped to the current clip region, the pen is not clipped in any way; the new pen position can be outside the current GrafPort bounds.
+
+:::{important}
+Near the edges of its drawing space ($\pm 16\text{K}, \pm 16\text{K}$), QuickDraw II is unreliable; this applies to text drawing as well as to any other kind. Calls that would draw outside the space can cause catastrophic results.
+:::

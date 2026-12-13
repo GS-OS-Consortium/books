@@ -1,0 +1,38 @@
+                               - 16,384
+
+
+
+
+                                                               + 16,384
+
+
+
+
+                                                                          200
+
+
+
+                                                                 Size of screen
+                                                                 (320 mode)
+
+
+                               + 16,384
+
+
+Figure 16-1
+QuickDraw II coordinate plane
+
+To understand how QuickDraw II does its drawing, we need to consider how it
+represents some basic graphic elements. On the coordinate plane, grid lines are
+considered to be infinitely thin. A point is defined as the intersection of two grid
+lines, so it also has no dimensions. Pixels, on the other hand, have a definite size;
+they are thought of as falling between the lines of the grid. The smallest element
+QuickDraw II can draw is a pixel, so if it were to draw a point at the location (3,3) on
+the coordinate plane, it would have to draw a single pixel. But which one? The point
+is between four pixels.
+
+
+
+
+                                                      Drawing to the screen and e lsewhere   16- 11
+

@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 294
+folio: "16-272"
+---
+
+::::{routine} $7204 UnionRgn
+Calculates the smallest region that contains every point that is in either source region and places the result in a destination region. The destination region (which may be one of the source regions) must already exist; UnionRgn does not allocate it.
+
+If both regions are empty, the destination is set to an empty region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgn1Handle, "HANDLE to one source region"]
+- [long, rgn2Handle, "HANDLE to another source region"]
+- [long, unionRgnHandle, "HANDLE to destination region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void UnionRgn (rgn1Handle, rgn2Handle, unionRgnHandle);
+
+RgnHandle          rgn1Handle;
+
+RgnHandle          rgn2Handle;
+
+RgnHandle          unionRgnHandle;
+:::
+::::

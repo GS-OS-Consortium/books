@@ -1,0 +1,56 @@
+·---------------------------------------------------------------------------------
+'
+Call Table     START
+
+               long        (TheEnd-CallTable ) /4
+
+
+               long       MyBootinit-1
+               long       MyStartUp-1
+               long       MyShutDown-1
+               long       MyVersion-1
+               long       MyReset-1
+               long       Notimp-1
+               long       Notimp-1
+               long       Not!mp-1
+
+               long FirstFunc-1
+               long LastFunc-1
+
+
+TheEND
+
+
+               END
+·---------------------------------------------------------------------------------
+'
+MyBootinit     START                          ; Called when installed
+
+               lda #0
+               clc
+               rtl
+               END
+
+'·--------------------------------------------------------------------------- ------
+My St art Up   START                            User passes me word containing l ocation
+                                                to use in bank zero
+RTLl           equ    1
+RTL2           equ    RTL1+3
+ZPToUse        equ    RTL2+3
+ToolNum        equ    5                         Will be SP+S just before SetWAP call
+
+               lda ZPToUse , s                  Get caller ' s value
+               pea $8000                        Get ready to modify user tool tables
+               phx                              Tool set number and function number -
+                                                function number will be erased later
+               pea 0                            High-order word is zero
+               pha                              Low - order word is caller's value
+               lda ToolNum,s                    Get tool set number and function number
+               and #$00FF                       Eliminate function number (MSB)
+               sta ToolNum,s                    Parameter now contains only tool set number
+                SetWAP                          Set our work area pointer
+
+
+
+                                                                    Installing your tool set   A- 7
+

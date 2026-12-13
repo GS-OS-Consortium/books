@@ -1,0 +1,28 @@
+$0DOC              GetOutGlobals
+                   Returns the current values for the output device global parameters.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                Word-Space for result
+       wordspace                Word-Space for result
+                             ~SP
+
+
+Stack after call
+
+    previous contents
+        andMask                 Word-Global AND mask for output device (low-order byte only)
+         orMask                 Word-Global OR mask for output device (low-order byte only)
+                             ~SP
+
+Errors              None
+
+C                   ext e r n pas c a l TxtMaskRec Ge tOut Global s()
+
+
+
+
+23-26     Text Tool Set routines
+

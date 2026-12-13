@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 296
+folio: "16-274"
+---
+
+## QuickDraw II summary
+
+This section briefly summarizes the constants, data structures, and tool set error codes contained in QuickDraw II.
+
+:::{important}
+These definitions are provided in the appropriate interface file.
+:::
+
+:::{table} QuickDraw II constants
+| Name | Value | Description
+| **Color data** | |
+| table320 | $32 | 320 color table
+| table640 | $32 | 640 color table
+| **GrafPort sizes** | |
+| maskSize | $08 | Mask size
+| locSize | $10 | Loc size
+| patSize | $20 | Pattern size
+| pnStateSize | $32 | Pen state size
+| portSize | $AA | Size of GrafPort
+| **Color masks** | |
+| blueMask | $000F | Mask for blue nibble
+| greenMask | $00F0 | Mask for green nibble
+| redMask | $0F00 | Mask for red nibble
+| **Font flags** | |
+| widMaxSize | $0001 | Nonproportional spacing
+| zeroSize | $0002 | Numeric spacing
+| **Master colors** | |
+| black | $0000 | Works in 320 and 640 modes
+| blue | $000F | Works in 320 and 640 modes
+| darkGreen320 | $0080 | Works in 320 mode
+| green320 | $00E0 | Works in 320 mode
+| green640 | $00F0 | Works in 640 mode
+| lightBlue320 | $04DF | Works in 320 mode
+| purple320 | $072C | Works in 320 mode
+| darkGray320 | $0777 | Works in 320 mode
+| periwinkleBlue320 | $078F | Works in 320 mode
+| brown320 | $0841 | Works in 320 mode
+| lightGray320 | $0CCC | Works in 320 mode
+| red320 | $0D00 | Works in 320 mode
+:::

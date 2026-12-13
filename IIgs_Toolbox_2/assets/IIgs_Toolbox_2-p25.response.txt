@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 25
+folio: "16-3"
+---
+
+:::{table} Table 16-1 (continued)
+QuickDraw II routines and their functions
+| Routine | Description
+| GrafPort routines | |
+| OpenPort | Initializes specified memory locations as a standard GrafPort, allocates a new visible region and a new clipping region, and makes the GrafPort the current port
+| InitPort | Initializes specified memory locations as a standard port
+| ClosePort | Deallocates the clipping and visible regions in a port
+| SetPort | Makes a specified port the current GrafPort
+| GetPort | Returns a pointer to the current GrafPort
+| SetPortLoc | Sets the current port's *locInfo* record to specified location information
+| GetPortLoc | Gets the current port's *locInfo* record and puts it at the specified location
+| SetPortRect | Sets the current GrafPort's port rectangle to the specified rectangle
+| GetPortRect | Returns the current GrafPort's port rectangle
+| SetPortSize | Changes the size of the current GrafPort's port rectangle
+| MovePortTo | Changes the location of the current GrafPort's port rectangle
+| SetOrigin | Adjusts the contents of the port rectangle and the bounds rectangle so the upper left corner of the port rectangle is set to the specified point
+| SetClip | Copies a specified region into the clipping region
+| GetClip | Copies the clipping region to a specified region
+| ClipRect | Changes the clipping region of the current GrafPort to a rectangle that is equivalent to a specified rectangle
+| Pen and pattern routines | |
+| HidePen | Decrements the pen level
+| ShowPen | Increments the pen level
+| GetPen | Returns the pen location
+| SetPenState | Sets the pen state in the GrafPort to specified values
+| GetPenState | Returns the pen state from the GrafPort to a specified location
+| SetPenSize | Sets the current pen size to a specified pen size
+| GetPenSize | Returns the current pen size to a specified location
+| SetPenMode | Sets the current pen mode to a specified pen mode
+| GetPenMode | Returns the pen mode from the current GrafPort
+| SetPenPat | Sets the current pen pattern to a specified pen pattern
+| GetPenPat | Copies the current pen pattern from the current GrafPort to a specified location
+| SetSolidPenPat | Sets the pen pattern to a solid pattern using the specified color
+| SetPenMask | Sets the pen mask to a specified mask
+| GetPenMask | Returns the pen mask to a specified location
+| SetBackPat | Sets the background pattern to a specified pattern
+| GetBackPat | Copies the current background pen pattern from the current GrafPort to a specified location
+| SetSolidBackPat | Sets the background pattern to a solid pattern using a specified color
+| SolidPattern | Sets a specified pattern to a solid pattern using a specified color
+| PenNormal | Sets the pen state to the standard state; pen location is not changed
+| MoveTo | Moves the current pen location to a specified point
+| Move | Moves the current pen location by specified horizontal and vertical displacements
+:::

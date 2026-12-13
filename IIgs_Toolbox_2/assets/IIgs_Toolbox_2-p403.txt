@@ -1,0 +1,56 @@
+640 mode
+GetDialog640   start
+               using            Strings
+
+               de      i ' 0 , 0,114 , 400 '
+               de      i '- 1 '
+               de      i4 ' 0 '
+               de      i4 ' 0penBut640 '
+               de      i4 ' CloseBut640 '
+               de      i4 ' NextB ut 640 1
+               de      i4 ' Canee1But640 '
+               de      i4 ' Seroll640 '
+               de      i4 ' Path640 '
+               de      i4 ' Files640 '
+               de      i4 ' Prornpt640 '
+               de      i4 ' 0 '
+OpenBut640     de      i 'l '
+               de      i ' 53 , 265 , 65,375 '
+               de      i ' Buttonitern '
+               de      i4 ' 0penStr '
+               de      i 101
+               de      i ' O'
+               de      i4 ' 0 '
+CloseBut640    de      i   1
+                               21
+               de      i ' 71 , 265 , 83 , 375 '
+               de      i 1 Buttonitern 1
+               de      i4 ' CloseStr '
+               de      i ' O'
+               de      i ' O'
+               de      i4 ' 0 '
+NextBut640     de      i 131
+               de      i ' 27 , 265 , 39 , 375 '
+               de      i ' Buttonitern '
+               de      i4 ' DriveStr '
+               de      i ' O'
+               de      i ' O'
+               de      i4 ' 0 '
+Canee1But640   de      i I 4I
+               de      i 1 97,265 , 109 , 375 1
+               de      i 1 Buttonitem 1
+               de      i4 ' Canee1Str '
+               de      i ' O'
+               de      i 10 1
+               de      i4 ' 0 '
+Seroll640      de      i 'S'
+               de      i ' 28 , 214 , 110 , 238 '
+               de      i ' Serol lBarit em '
+               de      i4 ' 0 '
+               de      i ' O'
+               de      i 131
+               de      i4 ' 0 '
+
+
+                                                    Standard File dialog templates   22-5
+

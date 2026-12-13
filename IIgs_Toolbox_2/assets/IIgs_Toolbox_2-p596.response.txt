@@ -1,0 +1,34 @@
+---
+title: SelectWindow
+pdf_page: 596
+folio: "25-92"
+---
+
+::::{routine} $110E SelectWindow
+Makes a specified window the active window. This routine unhighlights the previously active window, brings the specified window in front of all other windows, highlights it, and generates appropriate activate events. Call this routine if you are not using TaskMaster and there's a mouse-down event in the content region of an inactive window.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SelectWindow(theWindowPtr)
+
+GrafPortPtr        theWindowPtr;
+:::
+::::

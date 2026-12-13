@@ -1,0 +1,48 @@
+$0C16               PutScrap
+                    Appends specified data to the scrnp that has the same type as the data. If the scrap is
+                    on disk, the scrap is loaded.
+
+
+                    Important
+                    Don't forget to call ZeroScrap if you want to clear the scrap's previous contents.
+                    If you don't call ZeroScrap , the data Is appended to the existing scrap.
+
+                    •!• Note: To copy the LineEdit scrap to the desk scrap, use the LineEdit routine
+                        LEToScrap .
+
+Parameters
+
+Stack before call
+      previous contents
+
+ --      numBytes          --         Long-LONGINT; number of bytes to write
+
+         scrap Type                   Word-Scrap type; picScrap, te x tScrap, or application defined
+
+ --        srcPtr          --·        Long-POINTER to data to be placed in scrap
+
+                                     (-SP
+
+
+Stack after call
+
+      previous contents          '
+ - - - - - - - - (- SP
+
+
+Errors              Memory Manager errors                  Returned unchanged
+                    ProDOS errors                          Returned unchanged
+
+C                   e xtern pascal void PutScrap (numBytes , scrapType , srcPtr )
+
+                      u nsigned Longint            numBytes ;
+
+                    Word             scrapType ;
+
+                      Pointer           srcPtr ;
+
+
+
+
+20-16       Scrap Manager routines
+

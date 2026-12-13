@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 134
+folio: "16-112"
+---
+
+::::{routine} $D504 GetCharExtra
+Returns the *chExtra* field from the GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, charExtra, "FIXED; value of *chExtra* field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Fixed GetCharExtra ()
+:::
+::::

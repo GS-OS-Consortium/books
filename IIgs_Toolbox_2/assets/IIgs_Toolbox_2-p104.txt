@@ -1,0 +1,30 @@
+$A504                Drawstring
+                     Draws a specified Pascal-type string at the current pen location and updates the pen
+                     location.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         strlngPtr                 Long-POINTER to Pascal-type string to be drawn
+
+                               ~SP
+
+
+Stack after call
+
+    previous contents
+ --------~SP
+                               I
+Errors               None
+
+C                    extern pascal void DrawString ( stringPtr)
+
+                     Pointer        stringPtr ;
+
+
+
+
+16-82      QulckDraw II routines
+

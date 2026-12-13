@@ -1,0 +1,31 @@
+---
+title: Differences between 65C816 and 6502 SANE
+pdf_page: 323
+folio: "18-7"
+---
+
+## Differences between 65C816 and 6502 SANE
+
+The 65C816 version of SANE differs from the 6502 version in several ways. First, all address parameters in the 65C816 are 4 bytes instead of 2 bytes. Another difference is that, if you are not using macro calls, you access the routines via the tool set dispatcher rather than via a JSR statement. Thus, invocations end with
+
+```
+LDX      #SANEtsNum + FuncNum*256
+JSL      $E10000
+```
+
+instead of
+
+```
+JSR      <xx6502>
+```
+
+If you are using the macro calls, you don't see this difference, because the macro automatically expands into the correct version of the call.
+
+The low-order bytes of the X and Y registers return information as documented in Part II of the *Apple Numerics Manual*. The high-order byte of X duplicates the contents of the low-order byte of Y. The high-order byte of Y is undefined.
+
+Figure 18-1 shows the relationship between the return information in 6502 registers and that in 65816 registers.
+
+:::{figure} figures/figure-18-1.png
+:label: fig-18-1
+SANE return information
+:::

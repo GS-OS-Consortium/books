@@ -1,0 +1,40 @@
+---
+title: SizeWindow
+pdf_page: 619
+folio: "25-115"
+---
+
+::::{routine} $1C0E SizeWindow
+Enlarges or shrinks the port rectangle of the specified window's GrafPort to a specified width and height. If the new width and height are specified as 0, SizeWindow does nothing. The window's position on the screen does not change. When the new window frame is drawn, if the width of a document window changes, the title is recentered in the title bar, or if it no longer fits, it is truncated.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newWidth, "New width of window in pixels"]
+- [word, newHeight, "New height of window in pixels"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SizeWindow (newWidth , newHeight , theWindowPtr );
+
+Word         newWidth ;
+
+Word         newHeight;
+
+GrafPortPtr          theWindowPtr ;
+:::
+::::

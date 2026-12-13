@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 223
+folio: "16-201"
+---
+
+::::{routine} $7504 PtlnRgn
+Checks to see whether the pixel below and to the right of a specified point is within a specified region. The routine returns TRUE if the pixel is within the region and FALSE if it is not.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, pointPtr, "POINTER to POINT"]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, pixelFlag, "BOOLEAN; TRUE if pixel is within region, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Boolean PtlnRgn(pointPtr, rgnHandle);
+
+Point *pointPtr;
+
+RgnHandle rgnHandle;
+:::
+::::

@@ -1,0 +1,42 @@
+$0512              QDAuxReset
+                   Resets QuickDraw II Auxiliary; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0612              QDAuxStatus
+                   Indicates whether QuickDraw II Auxiliary is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace             Word-Space for result
+                            ~SP
+
+
+Stack after call
+    previous contents
+        activeFlag             Word-BOOLEAN; TRUE if QuickDraw II Auxiliary active, FALSE if inactive
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Boolean QDAuxStatus ()
+
+
+
+
+17-8      QuickDraw II Auxiliary housekeeping routines
+

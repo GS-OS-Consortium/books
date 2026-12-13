@@ -1,0 +1,32 @@
+$7F04              PaintPixels
+                   Transfers a region of pixels. The pixels are transferred without referencing the current
+                   GrafPort. The source and destination are defined in the input, as is the clipping
+                   region .
+
+Parameters
+
+Stack before call
+    previous contents
+-- paintParamPtr               Long- POINTER to parameter block (see Figure 16-35)
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - -- - f- SP
+                           I
+Errors             $0420       notEqualChunkiness          Source and destination pixel images not the
+                                                           same type (one is for 320 mode display and
+                                                           one for 640 mode display)
+
+C                  extern pascal void PaintPixels (pa intParamPtr )
+
+                   PaintParamPtr        paintParamPtr;
+
+
+
+
+16-190    QulckDraw II routines
+

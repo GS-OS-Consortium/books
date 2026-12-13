@@ -1,0 +1,33 @@
+$300E                GetUpdateRgn
+                     Returns a handle to a specified window's update region. See the section
+                     "Begin Update" in this chapter for an explanation of how the update region is used.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace                Long-Space for result
+
+     theWindowPtr                 Long- POINTER to window's GrafPort
+
+                              ~    SP
+
+
+Stack after call
+
+    previous contents
+-- wUpdateHandle                  Lon g- HANDLE to window's update region
+
+                              ~    SP
+
+Errors               None
+
+C                    extern pascal RgnHandle GetUpdat e Rgn (theWindowPtr )
+
+                     GrafPortPtr        theWindowPtr ;
+
+
+
+
+                                                                    Window Manager routines          25-67
+

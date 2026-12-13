@@ -1,0 +1,28 @@
+$8304                 GetSysFont
+                      Returns a handle to the current system font.
+
+Parameters
+
+Stack before call
+    previous contents
+          longspace               Long-Space for result
+
+                               f-SP
+
+
+Stack after call
+
+    previous contents
+         JontHandle               Long-HANDLE to current system for
+
+                               f-SP
+
+Errors                None
+
+C                     extern pascal FontHndl GetSysFont()
+
+
+
+
+                                                                      QuickDraw II routines   16-147
+

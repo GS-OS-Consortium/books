@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 676
+folio: "D-6"
+---
+
+Table D-1 (continued)
+Routines by tool set/routine number
+
+| Number | Routine | Number | Routine | Number | Routine
+|---|---|---|---|---|---
+| Integer Math Tool Set | | $1A0C | WriteLine | $1F0E | EndUpdate
+| (Chapter 9) | | $1B0C | ErrWriteLine | $200E | GetWMgrPort
+| $1D0B | Frac2Fix | $1C0C | WriteString | $210E | PinRect
+| $1E0B | Fix2X | $1D0C | ErrWriteString | $220E | HiliteWindow
+| $1F0B | Frac2X | $1E0C | TextWriteBlock | $230E | ShowHide
+| $200B | X2Fix | $1F0C | ErrWriteBlock | $240E | BringToFront
+| $210B | X2Frac | $200C | WriteCString | $250E | WindNewRes
+| $220B | Int2Hex | $210C | ErrWriteCString | $260E | TrackZoom
+| $230B | Long2Hex | $220C | ReadChar | $270E | ZoomWindow
+| $240B | Hex2Int | $230C | TextReadBlock | $280E | SetWRefCon
+| $250B | Hex2Long | $240C | ReadLine | $290E | GetWRefCon
+| $260B | Int2Dec | | | $2A0E | GetNextWindow
+| $270B | Long2Dec | Window Manager | | $2B0E | GetWKind
+| $280B | Dec2Int | (Chapter 25) | | $2C0E | GetWFrame
+| $290B | Dec2Long | $010E | WindBootInit | $2D0E | SetWFrame
+| $2A0B | HexIt | $020E | WindStartUp | $2E0E | GetStructRgn
+| | | $030E | WindShutDown | $2F0E | GetContentRgn
+| Text Tool Set | | $040E | WindVersion | $300E | GetUpdateRgn
+| (Chapter 23) | | $050E | WindReset | $310E | GetDefProc
+| $010C | TextBootInit | $060E | WindStatus | $320E | SetDefProc
+| $020C | TextStartUp | $090E | NewWindow | $330E | GetWControls
+| $030C | TextShutDown | $0A0E | CheckUpdate | $340E | SetOriginMask
+| $040C | TextVersion | $0B0E | CloseWindow | $350E | GetInfoRefCon
+| $050C | TextReset | $0C0E | Desktop | $360E | SetInfoRefCon
+| $060C | TextStatus | $0D0E | SetWTitle | $370E | GetZoomRect
+| $090C | SetInGlobals | $0E0E | GetWTitle | $380E | SetZoomRect
+| $0A0C | SetOutGlobals | $0F0E | SetFrameColor | $390E | RefreshDesktop
+| $0B0C | SetErrGlobals | $100E | GetFrameColor | $3A0E | InvalRect
+| $0C0C | GetInGlobals | $110E | SelectWindow | $3B0E | InvalRgn
+| $0D0C | GetOutGlobals | $120E | HideWindow | $3C0E | ValidRect
+| $0E0C | GetErrGlobals | $130E | ShowWindow | $3D0E | ValidRgn
+| $0F0C | SetInputDevice | $140E | SendBehind | $3E0E | GetContentOrigin
+| $100C | SetOutputDevice | $150E | FrontWindow | $3F0E | SetContentOrigin
+| $110C | SetErrorDevice | $160E | SetInfoDraw | $400E | GetDataSize
+| $120C | GetInputDevice | $170E | FindWindow | $410E | SetDataSize
+| $130C | GetOutputDevice | $180E | TrackGoAway | $420E | GetMaxGrow
+| $140C | GetErrorDevice | $190E | MoveWindow | $430E | SetMaxGrow
+| $150C | InitTextDev | $1A0E | DragWindow | $440E | GetScroll
+| $160C | CtlTextDev | $1B0E | GrowWindow | $450E | SetScroll
+| $170C | StatusTextDev | $1C0E | SizeWindow | $460E | GetPage
+| $180C | WriteChar | $1D0E | TaskMaster | $470E | SetPage
+| $190C | ErrWriteChar | $1E0E | BeginUpdate | |

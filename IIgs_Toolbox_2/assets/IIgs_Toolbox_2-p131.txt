@@ -1,0 +1,26 @@
+$B104              Get Arc Rot
+                   Returns the value of the arcRot field in the current GrafPort.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace             Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+         arcRot              Word-INTEGER; value of arcRot field
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Integer GetArcRot ()
+
+
+
+
+                                                                         QulckDraw II routines   16-109
+

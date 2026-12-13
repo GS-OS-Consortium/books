@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 99
+folio: "16-77"
+---
+
+::::{routine} $AA04 CStringWidth
+Returns the sum of all the character widths, in pixels (pen displacements), in a specified C string. This would be the pen displacement if the string were to be drawn.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, cStringPtr, "POINTER to C string"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, cStringWidth, "INTEGER; width of C string in pixels"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Integer CStringWidth (cStringPtr)
+
+Pointer cStringPtr;
+:::
+::::

@@ -1,0 +1,33 @@
+$8204               SetPt
+                    Sets a point to specified horizontal and vertical values.
+
+Parameters
+
+Stack before call
+     previous contents
+--       srcPtPtr          --·    Long-POINTER to POINT
+
+             h                    Word-INTEGER; horizontal value of point
+             V                    Word-INTEGER; vertical value of point
+                                 ~SP
+
+Stack after call
+
+ previous contents '
+--------~SP
+
+Errors              None
+
+C                   extern pa s cal void SetPt (srcPtPtr , h , v)
+
+                    Point *srcPtPtr ;
+
+                    Integer        h;
+
+                    Integer        v;
+
+
+
+
+                                                                         QuickDraw II routines   16-245
+

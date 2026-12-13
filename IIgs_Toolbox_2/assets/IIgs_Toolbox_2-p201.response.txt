@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 201
+folio: "16-179"
+---
+
+::::{routine} $2204 MovePortTo
+Changes the location of the current GrafPort's port rectangle. This routine does not affect the pixel image but changes the active area of the GrafPort. The call is normally used by the Window Manager.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, h, "Word—INTEGER; horizontal coordinate of upper left corner"]
+- [word, v, "Word—INTEGER; vertical coordinate of upper left corner"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MovePortTo (h, v)
+
+Integer        h;
+
+Integer        v;
+:::
+::::

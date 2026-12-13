@@ -1,0 +1,41 @@
+---
+title: HiliteWindow
+pdf_page: 583
+folio: "25-79"
+---
+
+::::{routine} $220E HiliteWindow
+Highlights or unhighlights a specified window, depending on the value of a specified parameter. If *fHiliteFlag* is TRUE, this routine highlights the window. If *fHiliteFlag* is FALSE, HiliteWindow unhighlights the window. The exact way a window is highlighted and unhighlighted depends on its window definition procedure.
+
+Normally you won't have to call this routine because you should call {call}`SelectWindow` to make a window active and {call}`SelectWindow` takes care of the necessary highlighting changes. To conform with the Apple {iigs}`Human Interface Guidelines`, don't highlight a window that isn't the active window.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fHiliteFlag, "BOOLEAN; TRUE to highlight window, FALSE to unhighlight"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void HiliteWindow(fHiliteFlag,theWindowPtr)
+
+Boolean         fHiliteFlag;
+
+GrafPortPtr     theWindowPtr;
+```
+:::
+::::

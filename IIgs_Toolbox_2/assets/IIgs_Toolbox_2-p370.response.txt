@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 370
+folio: "21-10"
+---
+
+::::{routine} $0508 SoundReset
+Resets the Sound Tool Set; called only when the system is reset.
+
+:::{important}
+An application must never make this call. This call is used only by the system to control the shutdown of generators. If you want to shut down a generator, use the {call}`StopSound` routine.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0608 SoundToolStatus
+Indicates whether the Sound Tool Set is active.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "BOOLEAN; TRUE if Sound Tool Set active, FALSE if inactive"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean SoundToolStatus()
+:::
+::::

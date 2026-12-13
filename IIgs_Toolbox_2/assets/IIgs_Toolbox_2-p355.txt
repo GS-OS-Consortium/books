@@ -1,0 +1,43 @@
+$1316              GetScrapState
+                   Returns a flag indicating the current state of the scrap. The scrapState flag is set to a
+                   nonzero value if the scrap is in memory; it is set to O if the scrap is currently on disk.
+                   •:• Note: The scrapState flag is actually O if the scrap should be on disk. The scrap
+                       may not be on disk because a user can delete the Clipboard file .
+
+Parameters
+
+Stack before call
+    previous contents
+         wordspace              Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+         scrapState             Word-INTEGER; nonzero if scrap in memory, 0 if on disk
+                            ~SP
+
+Errors             None
+
+C                   extern pascal Word GetScrapSt a te ()
+
+
+
+
+$0A16               LoadScrap
+                   Reads the desk scrap from the scrap file into memory. If the desk scrap is already in
+                   memory, it does nothing. If the Clipboard file cannot be found, no error is returned;
+                   the computer responds as if you had loaded an empty Clipboard file.
+
+Parameters         The stack is not affected by this call. There are no input or output paramete rs.
+
+Errors             Memory Manage r errors              Returned unchanged
+                   ProDOS errors                       Returned unchanged
+
+C                   extern pascal void Lo adScrap ()
+
+
+
+                                                                        Scrap Manager routines           20- 15
+

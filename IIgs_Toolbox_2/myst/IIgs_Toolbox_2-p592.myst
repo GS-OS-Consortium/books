@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 592
+folio: "25-88"
+---
+
+**wPageVer:** Number of pixels to scroll the content region when the up or down page regions are selected in the right scroll bar. Used only if the scroll bar is part of the frame and TaskMaster is used. Set *wPageVer* to 0 for the default value of the content region's current height minus 10.
+
+**wPageHor:** Number of pixels to scroll the content region when the left or right page regions are selected in the bottom scroll bar. Used only if the scroll bar is part of the frame and TaskMaster is used. Set *wPageHor* to 0 for the default value of the content region's current width minus 10.
+
+**wInfoRefCon:** Value passed to draw information bar routine. The value can be anything the application would like, such as a pointer to a string to be printed in the information bar. Set *wInfoRefCon* to 0 if you are not using an information bar.
+
+**wInfoHeight:** Height of the information bar if *fInfo* (bit 4) of *wFrame* is set to 1.
+
+**wFrameDefProc:** Pointer to window's definition procedure; NIL for a standard document window.
+
+**wInfoDefProc:** Pointer to routine that will be called to draw in the information bar. Set it to 0 if you are not using window frame information bar.
+
+**wContDefProc:** Pointer to routine that will be called to draw the window's content region. If you are using window frame scroll bars, this value must be set.
+
+If you are not using window frame scroll bars and want to handle update events yourself, set this value to NIL.
+
+If you are not using window frame scroll bars, but you would like TaskMaster to handle update events, set this value. The routine will be called when the content region needs to be drawn. On entry, the current port will be the window's GrafPort, the visible region will be set to the update area, and the origin set. There are no input or output parameters. Exit the routine via RTL.
+
+**wPosition:** A `RECT` data structure specifying the window's starting position and size in global coordinates. The `RECT` becomes the port rectangle of the window's GrafPort; note, however, that the port rectangle is in local coordinates. NewWindow sets the top left corner of the port rectangle to (0,0). For the standard types of windows, this `RECT` data structure defines the content region of the window.
+
+**wPlane:** Pointer to window's starting plane; that is, to the window's GrafPort behind which this window should appear—0 for bottommost, $FFFFFFFF for topmost.
+
+**wStorage:** Pointer to memory to use for window's record. If set to NIL, memory for the record will be allocated by the Window Manager. Because window records are not completely defined, the size needed for one is unknown and you must allow at least 325 bytes for a window record. It is usually best to have the record allocated by the Window Manager. The ability to use your own memory for a window record is provided in case you need to put up a window informing the user that there is no more memory.

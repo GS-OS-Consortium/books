@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 464
+folio: "23-34"
+---
+
+::::{routine} $090C SetInGlobals
+Sets the global parameters for the input device.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, andMask, "Global AND mask for input device (low-order byte only)"]
+- [word, orMask, "Global OR mask for input device (low-order byte only)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetInGlobals(andMask, orMask)
+
+Word        andMask;
+
+Word        orMask;
+
+You can also use the following alternate form of the call:
+
+extern pascal void SetInGlobals (mask)
+
+TxtMaskRec        mask;
+:::
+::::

@@ -1,0 +1,60 @@
+Offset      Field
+   so     offseToMF      Word-INTE GER; offset in words to Macintosh font part
+     1
+    2       family       Word-INTEGER; font family number
+    3
+    4
+             style       Word-INTEGER; style font was designed with
+    5
+    6        size        Word-INTEGER; point size
+    7
+    8
+            version      Word-INTEGER; version number of font definition
+    9
+   OA      fbrExtent     Word-INTEGER; font bounds rectangle extent
+   OB
+   oc i                 i x Bytes- Additional fields, if any
+
+           fontType      Word- INTEGER; font type-ignored on Apple llgs
+
+           firstChar     Word-INTEGER; ASC II code of first defined c haracte r
+
+           /astChor      Word-INTE GER; ASC II code of last defined c haracter
+
+           widMox        Word - INTEGER; maximum character width
+
+           kernMax       Word-INTEGER; maximum leftward kern
+
+          nDescent       Word-INTEGER; negative of descent
+
+          fRectWidth     Word-INTEGER; width of font rectangle
+
+          fRectHeight    Word-INTEGER; height of font rectangle (font height)
+
+           owTLoc        Word-INTEGER; offset in words to offset/width table
+
+            ascent       Word-INTEGER; font ascent
+
+           descent       Word-INTEGER; font descent
+
+           leading       Word-INTEGER; leading
+
+          rowWords       Word-INTEGER; width of font strike in words
+
+
+           bitfmage      x Bytes-Array (l ... rowWords , l ... fRectHeight) of word ; font strike
+
+
+
+           focTabfe      x Bytes- Array (firstChar. .. lastChar + 2) of INTEGER; location table
+
+
+
+           owTabfe       x Bytes-Array (firstChar ... lastChar + 2) of INTEGER; offset/width table
+
+
+
+Figure 16-25
+Font definition
+16-42      Chapter 16: Qu lckDraw II
+

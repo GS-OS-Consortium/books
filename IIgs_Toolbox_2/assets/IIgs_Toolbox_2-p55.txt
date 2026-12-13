@@ -1,0 +1,48 @@
+Pixels in 640 mode are represented in memory by two-bit integers. With two bits,
+there are only four possible pixel •;alues to offset into the color table. To avoid
+limiting 640 mode to only four colors, however, each four adjacent pixels in 640
+mode use four different parts of the same color table; a color table, then, consists of
+four minipalettes, which needn't have the same sets of master colors. Therefore,
+although each individual pixel in 640 mode can have one of only four colors, groups
+of four pixels can have a total of 16 colors from which to choose, as shown in
+Figure 16-21.
+
+                                              Pixel 3
+                            0                is 2 bits
+                                        ',, ~
+                            l
+                                             ~
+Minipalette 3
+                            2
+                            3          ,,'   Pixel 4
+                            4               is 2 bits
+                                        ',, ~
+                            5
+Minipale tte 4
+                            6                ~
+                            7          ,,'   Pixel l     Offset into
+                            8               is 2 bits    minlpalette ;
+                                        ',, ~            maximum
+                           9                             value is 3( 11 )
+Minipalette 1
+                           10                ~
+                           11                Pixel 2
+                           12               is 2 bits
+                                        ',, ~
+                           13
+                                             ~
+Minipalette 2
+                           14
+                           15
+
+Figure 16-21
+Accessing the color table In 640 mode
+
+How to use this ability to create a large variety of colors is described in the section
+"Dithered Colors in 640 Mode" in this chapter.
+
+
+
+
+                                                         Drawing to the screen and elsewhere   16-33
+

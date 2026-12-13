@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 182
+folio: "16-160"
+---
+
+::::{routine} $CA04 InitCursor
+Reinitializes the cursor. The cursor is set to the arrow cursor and made visible.
+
+This routine also checks the master SCB and sets the cursor accordingly. Use this routine if you want to change modes in the middle of a program. The steps you take to do this are
+
+1. Hide the cursor if it is not already hidden.
+2. Set the master SCB to the mode you want.
+3. Set all the SCBs to the master SCB.
+4. Set the color table the way you want it.
+5. Repaint the screen for the new mode.
+6. Call {call}`InitCursor`.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InitCursor ()
+:::
+::::

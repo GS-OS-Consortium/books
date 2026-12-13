@@ -1,0 +1,31 @@
+The record
+The record pointed to by recordPtrhas the form illustrated in Figure 16-33.
+
+Offset      Field
+   so     rfFamNum      Word-INTEGER specifying font family number
+     l
+    2     rfFamSty/e    Word-Specifying font style
+    3
+    4       rfSlze      Word - INTEGER specifying font size in points
+    5
+    6
+    7
+         rfFontHandle   Long-HANDLE to font
+    8
+    9
+    A
+    B     rfNamePfr     Long-POINTER to font name
+    C
+    D
+     E
+          rfFbrExtent   Word-INTEGER indicating fbrExtent
+     F
+
+Figure 16-33
+ROM font record
+
+
+
+
+16-142        QulckDraw II routines
+

@@ -1,0 +1,39 @@
+$B804              PicComment
+                   Inserts a specified comment into the currently open picture. An application that
+                   processes the comments must include a procedure to do the processing and store a
+                   pointer to that procedure in the grajProcs field of the GrafPort.
+                   •!• Note: The standard low-level procedure for processing picture comments simply
+                       ignores all comments.
+
+Parameters
+
+Stack before call
+     previous contents
+       commentKind                Word-Type of comment
+          dataSize                Word-Size of additional data; 0 if none
+
+--       dataHandle        --·    Long-HANDLE to additional data; NIL if none
+
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - f- SP
+                             I
+Errors             No ne
+
+C                  extern pascal void PicComment (commentKind,dataSize , dataHandle )
+
+                   Integer          comment Kind;
+
+                   Integer          dataSize;
+
+                   Handle          dataHandle ;
+
+
+
+
+                                                              QuickDraw II Auxiliary routines   17-15
+

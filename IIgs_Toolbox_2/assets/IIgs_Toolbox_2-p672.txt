@@ -1,0 +1,52 @@
+Table D-1
+Routi nes by tool set/routine number
+Number      Routine                 Number     Routine                Number    Routin e
+
+
+Too l Loca tor                      $1D02      Tota!Mem               $1D03     GetMouseClamp
+(C hapter 24)                       $1E02      CheckHandle            $1E03     PosMouse
+$0101       TLBootinit              $1F02      CompactMem             $1F03     ServeMouse
+$0201       TLStartUp               $2002      HLock                  $2003     GetNewID
+$0301       TLShutDown              $2102      HLockAI!               $2103     DeleteID
+$0401       TL Version              $2202      HUnlock                $2203     StatusID
+$0501       TLReset                 $2302      HUnlockAll             $2303     IntSource
+$0601       TLStatus                $2402      SetPurge               $2403     FWEntry
+$0901       GetTSPtr                $2502      SetPurgeAll            $2503     GetTick
+$0A01       SetTSPtr                $2802      PtrToHand              $2603     PackBytes
+$0B01       GetFuncPtr              $2902      HandToPtr              $2703     UnPackBytes
+$0C01       GetWAP                  $2A02      Hand To Hand           $2803     Munger
+$0D01       SetWAP                  $2B02      BlockMove              $2903     GetIRQEnable
+$0E01       LoadTools                                                 $2A03     SetAbsClamp
+$0F01       LoadOneTool             Miscellaneous Tool Set
+                                    (Chapter 14)
+                                                                      $2B03     GetAbsClamp
+$1001       UnloadOneTool                                             $2C03     SysBeep
+$1101       TLMountVolume          $0103      MTBootinit
+$1201       TLTextMountVolume      $0203      MTStartUp               QuickDraw II
+$1301       SaveTextState          $0303      MTShutDown              (Chapter 16)
+$1401       RestoreTextState       $0403      MTVersion               $0104     QDBootinit
+$1501       MessageCenter          $0503      MTReset                 $0204     QDStartUp
+                                   $0603      MTStatus                $0304     QDShutDown
+Memory Manager                     $0903      WriteBRam               $0404     QDVersion
+(Chapter 12)                       $0A03      ReadBRam                $0504     QDReset
+$0102       MMBootinit             $0B03      WriteBParam             $0604     QDStatus
+$0202       MMStartUp              $0C03      ReadBParam              $0904     GetAddress
+$0302       MMShutDown             $0D03      ReadTimeHex             $0A04     GrafOn
+$0402       MMVersion              $0E03      WriteTimeHex            $0B04     GrafOff
+$0502       MMReset                $0F03      ReadAsciiTime           $0C04     GetStandardSCB
+$0602       MMStatus               $1003      SetVector               $0D04     InitColorTable
+$0902       NewHandle              $1103      GetVector               $0E04     SetColorTable
+$0A02       ReallocHandle          $1203      SetHeartBeat            $0F04     GetColorTable
+$0B02       Restore Handle         $1303      DelHeartBeat            $1004     SetColorEntry
+$1002       DisposeHandle          $1403      ClrHeartBeat            $1104     Ge tColorEntry
+$1102       DisposeAll             $1503      SysFailMgr              $1204     SetSCB
+$1202       PurgeHandle            $1603      GetAddr                 $1304     GetSCB
+$1302       PurgeA!l               $1703      ReadMouse               $1404     SetAll SCBs
+$1802       GetHandleSize          $1803      InitMouse               $1504     ClearScreen
+$1902       SetHandleSize          $1903      SetMouse                $1604     SetMasterSCB
+$1A02       FindHandle             $1A03      HomeMouse               $1704     GetMasterSCB
+$1B02       FreeMem                $1B03      ClearMouse              $1804     OpenPort
+$1C02       MaxBlock               $1C03      ClampMouse              $1904     InitPort
+
+D-2         Appendix D: List of Routi nes by Tool Set Number a nd Ro utine Numbe r
+

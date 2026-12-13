@@ -1,0 +1,39 @@
+$1COE              Size Window
+                   Enlarges or shrinks the port rectangle of the specified window's GrafPort to a specified
+                   width and height. If the new width and height are specified as 0, SizeWindow does
+                   nothing. The window's position on the screen does not change. When the new
+                   window frame is drawn, if the width of a document window changes, the title is
+                   recentered in the title bar, or if it no longer fits, it is truncated.
+
+Parameters
+
+Stack before call
+     previous contents
+         newWidth                Word-New width of window in pixels
+        newHeight                Word-New height of window in pixels
+
+--    theWindowPtr        --·    Long-POINTER to window's GrafPort
+
+                                ~SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - ~SP
+                            I
+Errors             None
+
+C                   extern pascal void SizeWindow (newWidth , newHeight , theWindowPtr )
+
+                   Word         newWidth ;
+
+                   Word         newHeight;
+
+                   GrafPortPtr          theWindowPtr ;
+
+
+
+
+                                                                  Window Manager ro utines         25-11 5
+

@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 73
+folio: "16-51"
+---
+
+If you draw the font rectangle and look at a particular character's character rectangle within it, the character offset is seen to be the offset, in pixels, between the left edge of the font rectangle and the left edge of the character rectangle. See Figure 16-30.
+
+:::{figure} figures/figure-16-30.png
+:label: fig-16-30
+Character rectangle in font rectangle
+:::
+
+The low-order byte of the *owTable* entry gives the character width, which is the distance, in pixels, the pen should be advanced to the right after the character is drawn. In applications, this distance can be affected by a number of calls, particularly SetCharExtra and SetSpaceExtra. There is, however, a general rule in QuickDraw II: any character whose character width (taken unmodified from the *owTable*) is 0 will not have that width changed by *chExtra*, *spExtra*, style modifications, nonproportionality, or any other effect. We assume that characters are given 0 width only for some very good reason.
+
+:::{important}
+Any modification, or any combination of modifications, that results in a character width of less than 0 or greater than 255 will wreak havoc with the drawing routines and is not allowed. This includes *chExtra*, *spExtra*, and style modifications, among others. QuickDraw II does not check for this condition. That is up to you.
+:::
+
+The *lastChar + 2* entry of the *owTable* is set to -1.

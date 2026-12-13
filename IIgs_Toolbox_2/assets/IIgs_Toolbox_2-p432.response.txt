@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 432
+folio: "23-2"
+---
+
+:::{table} Text Tool Set routines and their functions
+| Routine | Description
+| Text global functions | |
+| {call}`SetInGlobals` | Sets the global parameters for the input device |
+| {call}`SetOutGlobals` | Sets the global parameters for the output device |
+| {call}`SetErrGlobals` | Sets the global parameters for the error output device |
+| {call}`GetInGlobals` | Returns the current values for the input device global parameters |
+| {call}`GetOutGlobals` | Returns the current values for the output device global parameters |
+| {call}`GetErrGlobals` | Returns the current values for the error output device global parameters |
+| I/O directing routines | |
+| {call}`SetInputDevice` | Sets the input device to a specified type and location |
+| {call}`SetOutputDevice` | Sets the output device to a specified type and location |
+| {call}`SetErrorDevice` | Sets the error output device to a specified type and location |
+| {call}`GetInputDevice` | Returns the type of driver installed as the input device |
+| {call}`GetOutputDevice` | Returns the type of driver installed as the output device |
+| {call}`GetErrorDevice` | Returns the type of driver installed as the error output device |
+| Text routines | |
+| {call}`InitTextDev` | Initializes a specified text device |
+| {call}`CtlTextDev` | Passes a control code to a specified text device |
+| {call}`StatusTextDev` | Executes a status call to a specified text device |
+| {call}`WriteChar` | Combines a specified character with the output global AND mask and OR mask and writes the character to the output text device |
+| {call}`ErrWriteChar` | Combines a specified character with the output global AND mask and OR mask and writes the character to the error output text device |
+| {call}`WriteLine` | Combines a pointed-to Pascal-type string (first byte of string specifies length) with the output global masks, concatenates a carriage return (for BASIC or RAM-based drivers) or a carriage return and line feed (for Pascal drivers), and then writes the string to the output text device |
+| {call}`ErrWriteLine` | Combines a pointed-to Pascal-type string (first byte of string specifies length) with the output global masks and then writes the string to the error output text device |
+| {call}`WriteString` | Combines a pointed-to Pascal-type string (first byte of string specifies length) with the output global masks and then writes the string to the output text device |
+| {call}`ErrWriteString` | Combines a pointed-to Pascal-type string (first byte of string specifies length) with the output global masks and then writes the string to the error output text device |
+| {call}`TextWriteBlock` | Combines a specified character string with the output global masks and then writes the string to the output text device |
+| {call}`ErrWriteBlock` | Combines a specified character string with the output global masks and then writes the string to the error output text device |
+| {call}`WriteCString` | Combines a pointed-to C string (string terminates with $00) with the output global masks and then writes the string to the output text device |
+| {call}`ErrWriteCString` | Combines a pointed-to C string (string terminates with $00) with the output global masks and then writes the string to the error output text device |
+:::

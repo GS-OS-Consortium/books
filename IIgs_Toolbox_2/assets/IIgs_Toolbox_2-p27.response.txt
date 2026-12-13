@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 27
+folio: "16-5"
+---
+
+:::{table} Table 16-1 (continued)
+QuickDraw II routines and their functions
+| Routine | Description
+| Line drawing routines | 
+| {call}`LineTo` | Draws a line from the current pen location to a specified point
+| {call}`Line` | Draws a line from the current pen location to a new point specified by the horizontal and vertical displacements
+| Rectangle drawing routines | 
+| {call}`FrameRect` | Draws the frame of a specified rectangle using the current pen mode, pen pattern, and pen size
+| {call}`PaintRect` | Paints the interior of a specified rectangle using the current pen mode and pen pattern
+| {call}`EraseRect` | Erases the interior of a specified rectangle by filling it with the background pattern
+| {call}`InvertRect` | Inverts the pixels in the interior of a specified rectangle
+| {call}`FillRect` | Fills the interior of a specified rectangle with a specified pen pattern
+| Round rectangle drawing routines | 
+| {call}`FrameRRect` | Draws the frame of a specified round rectangle using the current pen mode, pen pattern, and pen size
+| {call}`PaintRRect` | Paints the interior of a specified round rectangle using the current pen mode and pen pattern
+| {call}`EraseRRect` | Erases the interior of a specified round rectangle by filling it with the background pattern
+| {call}`InvertRRect` | Inverts the pixels in the interior of a specified round rectangle
+| {call}`FillRRect` | Fills the interior of a specified round rectangle with a specified pen pattern
+| Region drawing routines | 
+| {call}`FrameRgn` | Draws the frame of a specified region using the current pen mode, pen pattern, and pen size
+| {call}`PaintRgn` | Paints the interior of a specified region using the current pen mode and pen pattern
+| {call}`EraseRgn` | Erases the interior of a specified region by filling it with the backgound pattern
+| {call}`InvertRgn` | Inverts the pixels in the interior of a specified region
+| {call}`FillRgn` | Fills the interior of a specified region with a specified pen pattern
+| Polygon drawing routines | 
+| {call}`FramePoly` | Draws the frame of a specified polygon using the current pen mode, pen pattern, and pen size
+| {call}`PaintPoly` | Paints the interior of a specified polygon using the current pen mode and pen pattern
+| {call}`ErasePoly` | Erases the interior of a specified polygon by filling it with the background pattern
+| {call}`InvertPoly` | Inverts the pixels in the interior of a specified polygon
+| {call}`FillPoly` | Fills the interior of a specified polygon with a specified pen pattern
+:::

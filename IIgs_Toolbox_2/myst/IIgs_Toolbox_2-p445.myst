@@ -1,0 +1,43 @@
+---
+title: CtlTextDev
+pdf_page: 445
+folio: "23-15"
+---
+
+::::{routine} $160C CtlTextDev
+Passes a control code to a specified text device. The control codes passed depend on the device used and are outside the scope of this manual.
+
+For Pascal device drivers, this is an optional entry point that may not be supported by a particular Pascal device. Because BASIC devices do not support this routine, an error occurs if this call is made to a BASIC device.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, deviceNum, "Device to control (0 = input, 1 = output, 2 = error output)"]
+- [word, controlCode, "Control code (in low-order byte) to pass to device"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0C01 | badDevType | Illegal device type
+ | | *Note: The remaining errors should occur only for Pascal devices.*
+$0C02 | badDevNum | Illegal device number
+$0C03 | badMode | Illegal operation
+$0C04 | unDefHW | Undefined hardware error
+$0C05 | lostDev | Lost device: device no longer on-line
+$0C06 | lostFile | File no longer in diskette directory
+$0C07 | badTitle | Illegal filename
+$0C08 | noRoom | Insufficient space on specified diskette
+$0C09 | noDevice | Specified volume not on-line
+$0C0A | noFile | Specified file not in directory of specified volume
+$0C0B | dupFile | Duplicate file: attempt to rewrite a file when a file of that name already exists
+$0C0C | notClosed | Attempt to open file that is already open
+:::
+::::

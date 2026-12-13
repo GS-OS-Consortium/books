@@ -1,0 +1,46 @@
+$570E               SetContentOrigin2
+                    Sets the origin of the window's Grafflort when handling an update event and allows the
+                    application to scroll or not scroll the window's content region. If scrollFlag is set to
+                    1, this call is the same as SetContentOrigin. If scrollFlag is set to 0, the window's
+                    origin will be set without the Window Manager scrolling the data in the window. This
+                    feature is useful, for example, if a window's data area has to be expanded to the left or
+                    above the current origin and you don't want your application to redraw everything in
+                    the window.
+                    The xOrigtn and y()rigin values are used by TaskMaster to set the origin of the
+                    window's Grafflort and are also used by the Window Manager to compute scroll bars
+                    in the window frame . See the section "Origin Movement" in this chapter for an
+                    illustration of the origin values.
+                    Setting the origin values generates an update event.
+
+Parameters
+
+Stack before call
+     previous contents
+         scrollFlag                Word-0 to not scroll content, 1 to scroll content
+          xOrigin                  Word-Content region's horizontal offset into data area
+          yOrigin                  Word-Content region's vertical offset into data area
+
+--    theWindowPtr         --·     Long- POINTER to window's Grafflort
+
+                                 f- SP
+
+
+Stack after call
+
+     prevtous contents
+- -- - - -- - f- SP
+                             I
+Errors              None
+
+C                   extern pascal voi d SetContentOrigin2 (scrollFlag ,xOrigin , y0rigin ,
+                    theWindowPtr )
+
+                    Word          scrollFlag ;
+                    Word          xOrigin ;
+
+                    Word          yOrigin ;
+
+                    GrafPort Ptr          theWin d owPtr ;
+
+25-96       Window Manager routines
+

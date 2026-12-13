@@ -1,0 +1,25 @@
+---
+title: Scheduler
+pdf_page: 333
+folio: "19-1"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 19
+:::
+
+# Scheduler
+
+The **Scheduler** delays activation of a desk accessory or of other tasks until the resources that the desk accessory or task needs become available. Much of the system code is not **reentrant**; that is, the code cannot be called while it is already executing. For example, if a desk accessory was activated while the system was within nonreentrant code, the system would most likely fail. To prevent such a situation from occurring, the {iigs}`Apple IIGS` provides a busy flag that the Scheduler can check to see if a needed resource is busy or available.
+
+If you are writing an application or a desk accessory, you won't need to use the Scheduler. The only time you need to use the Scheduler is when you are writing one of the following:
+
+- Your own tool set
+- Interrupt handlers that access ProDOS 16 or the tool set routines
+
+For example, an application that performed background printing might need to access the Scheduler.
+
+### A preview of the Scheduler routines
+
+To introduce you to the capabilities of the Scheduler, all Scheduler routines are grouped by function and briefly described in Table 19-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the Scheduler routines (discussed in alphabetical order).

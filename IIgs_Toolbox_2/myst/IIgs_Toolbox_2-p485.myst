@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 485
+folio: "24-7"
+---
+
+::::{routine} $0B01 GetFuncPtr
+Returns an entry in the function pointer table for a specified function in a specified tool set.
+
+:::{note} The word containing funcNum and tsNum is the same as the number the Tool Locator normally uses to locate the routine. For example, the appropriate number for GetFuncPtr is $0B01.
+:::
+
+Parameters
+
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, userOrSystem, "$0000 = system tool set; $8000 = user tool set"]
+- [word, [funcNum, tsNum], "Function number | Tool set number"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fptEntry, "Entry in function pointer table"]
+- sp
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | Specified tool set not found
+$0002 | funcNotFoundErr | Specified routine not found
+:::
+
+:::{c}
+extern pascal Pointer GetFuncPtr (userOrSystem , funcTSNum )
+
+Word         userOrSystem ;
+
+Word         funcTSNum ;
+:::
+::::

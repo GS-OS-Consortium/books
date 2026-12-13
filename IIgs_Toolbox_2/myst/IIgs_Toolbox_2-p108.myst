@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 108
+folio: "16-86"
+---
+
+::::{routine} $5104 EqualRect
+Indicates whether two rectangles are equal. The two rectangles must have identical sizes and locations to be considered equal. Any two empty rectangles are always equal.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, rect1Ptr, "POINTER to RECT defining one rectangle"]
+- [long, rect2Ptr, "POINTER to RECT defining other rectangle"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, equalFlag, "BOOLEAN; TRUE if rectangles are equal, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Boolean EqualRect ( rect1Ptr , rect2Ptr )
+
+Rect *rect1Ptr;
+
+Rect *rect2Ptr;
+```
+:::
+::::

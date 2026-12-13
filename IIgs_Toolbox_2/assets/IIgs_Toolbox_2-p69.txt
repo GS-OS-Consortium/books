@@ -1,0 +1,50 @@
+Fonts
+
+Font rectangle
+Imagine all the defined characters of a font drawn so their character origins
+coincide. The result would be a black mess of foreground pixels. The smallest
+rectangle completely enclosing this mess is called the font rectangle (see
+Figure 16-28).
+
+
+             kernMax
+               n                         Ascent line
+
+
+
+
+                                                        Ascent
+
+
+
+
+                                         Base line
+                                                        Descent
+Charac ter
+    origin                               Descent line
+
+Figure 16-28
+Font rectangle (simulated)
+
+The fields of the font record that measure aspects of the font rectangle are described
+in the following list:
+kernMax: Distance, in pixels, from the font rectangle's common character origin
+to the left edge of the font rectangle. If any character in the font actually kems to the
+left, kernMax is represented as a negative number. If the character origin lies on the
+left edge of the font rectangle, kernMax is 0.
+Most fonts fall into these two categories. However, in some fonts, the left edge of the
+font rectangle is one or more pixels to the right of the character origin. In such a
+case, kernMax is assigned a positive value, even though this bends the terminology
+a bit; for example, people do not usually say of a character that leaves two columns of
+blank pixels between the pen position and its image that it kerns to the left 2 pixels, or
+-2 pixels, or anything at all.
+fR.ectWidth: Width, in pixels, of the font rectangle. Note that this may be more
+ than the maximum character image width because the font rectangle's left and right
+ extremes may come from different characters.
+fR.ectHeight: Height, in pixels, of the font rectangle.
+
+
+
+
+                                                              Fonts and text In QuickDraw II   16-47
+

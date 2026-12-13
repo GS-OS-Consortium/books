@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 231
+folio: "16-209"
+---
+
+::::{routine} $4D04 SectRect
+Calculates the intersection of two rectangles and places the intersection in a destination rectangle. The destination rectangle can be one of the source rectangles. If the result is not empty, the output is TRUE; if the result is empty, the output is FALSE.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, rect1Ptr, "POINTER to RECT defining first source rectangle"]
+- [long, rect2Ptr, "POINTER to RECT defining second source rectangle"]
+- [long, intersectRectPtr, "POINTER to RECT defining destination rectangle"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, notEmptyFlag, "BOOLEAN; TRUE if rectangle not empty, FALSE if empty"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean SectRect(rect1Ptr, rect2Ptr, intersectRectPtr)
+
+Rect *rect1Ptr;
+
+Rect *rect2Ptr;
+
+Rect *intersectRectPtr;
+:::
+::::

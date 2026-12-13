@@ -1,0 +1,48 @@
+Table 16-1 (continued)
+QulckDraw II routines and their functions
+
+Routine             Description
+
+Line drawing routines
+LineTo                  Draws a line from the current pen location to a specified point
+Line                    Draws a line from the current pen location to a new point specified by the
+                        horizontal and vertical displacements
+Rectangle drawing routines
+FrameRect               Draws the frame of a specified rectangle using the current pen mode, pen pattern,
+                        and pen size
+PaintRect               Paints the interior of a specified rectangle using the current pen mode and pen
+                        pattern
+EraseRect               Erases the interior of a specified rectangle by filling it with the background pattern
+InvertRect              Inverts the pixels in the interior of a specified rectangle
+FillRect                Fills the interior of a specified rectangle with a specified pen pattern
+Round rectangle drawing routines
+FrameRRect              Draws the frame of a specified round rectangle using the current pen mode, pen
+                        pattern, and pen size
+PaintRRect              Paints the interior of a specified round rectangle using the current pen mode and
+                        pen pattern
+EraseRRect              Erases the interior of a specified round rectangle by filling it with the background
+                        pattern
+InvertRRect             Inverts the pixels in the interior of a specified round rectangle
+FillRRect               Fills the interior of a specified round rectangle with a specified pen pattern
+Region drawing routines
+FrameRgn                Draws the frame of a specified region using the current pen mode, pen pattern,
+                        and pen size
+PaintRgn                Paints the interior of a specified region using the current pen mode and pen
+                        pattern
+EraseRgn                Erases the interior of a specified region by filling it with the backgound pattern
+InvertRgn               Inverts the pixels in the interior of a specified region
+FillRgn                 Fills the interior of a specified region with a specified pen pattern
+Polygon drawing routines
+FramePoly               Draws the frame of a specified polygon using the current pen mode, pen pattern,
+                        and pen size
+PaintPoly               Paints the interior of a specified polygon using the current pen mode and pen
+                        pattern
+ErasePoly               Erases the interior of a specified polygon by filling it with the background pattern
+InvertPoly              Inverts the pixels in the interior of a specified polygon
+FillPoly                Fills the interior of a specified polygon with a specified pen pattern
+                                                                                                   (continued)
+
+
+
+                                                        A preview of the QulckDraw II routines            16-5
+

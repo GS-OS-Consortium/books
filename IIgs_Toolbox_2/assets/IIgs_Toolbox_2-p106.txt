@@ -1,0 +1,31 @@
+$7804              EmptyRgn
+                   Indicates whether a specified region is empty.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                   Word-Space for result
+
+         rgnHandle                 Long-HANDLE to region
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+        emptyFlag                  Word-BOOLEAN; TRUE if region is empty, FALSE if not
+                              ~SP
+
+Errors               None
+
+C                    extern pa s cal Boolean Empt y Rgn (rgnHandle )
+
+                     Rg nHa ndle       rgnHandle ;
+
+
+
+
+16-84       QulckDraw II routines
+

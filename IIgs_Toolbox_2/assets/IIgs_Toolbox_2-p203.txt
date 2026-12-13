@@ -1,0 +1,36 @@
+$6704                NewRgn
+                     Allocates space for a new region and initializes it to an empty region. The empty
+                     region for this purpose is a rectangular region with a bounding box of (0,0,0,0) .
+
+
+                     Important
+                     NewRgn Is the only routine that creates a new region; a ll other routines work
+                     with existing regions.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long- Space for result
+
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+         rgnHandle               Long-HANDLE to new region
+
+                              f-SP
+
+Errors               Memory Manage r errors           Returned unchanged
+
+C                    e xtern pascal RgnHandle NewRgn ()
+
+
+
+
+                                                                          QuickDraw II routines      16-181
+

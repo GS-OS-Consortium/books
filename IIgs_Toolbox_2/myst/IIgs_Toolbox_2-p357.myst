@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 357
+folio: "20-17"
+---
+
+::::{routine} $1116 SetScrapPath
+Sets a pointer to the pathname used for the Clipboard file.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pathPtr, "POINTER to pathname of Clipboard"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetScrapPath (pathPtr)
+
+    Pointer      pathPtr ;
+:::
+::::
+
+::::{routine} $0916 UnloadScrap
+Writes the desk scrap from memory to the scrap file and releases the memory the desk scrap occupied. If the desk scrap is already on disk, UnloadScrap does nothing.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+ProDOS errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void UnloadScrap()
+:::
+::::

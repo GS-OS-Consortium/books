@@ -1,0 +1,40 @@
+---
+title: BeginUpdate
+pdf_page: 539
+folio: "25-35"
+---
+
+::::{routine} $1E0E BeginUpdate
+Replaces the visible region of the window's GrafPort with the intersection of the visible region and the update region and then sets the window's update region to an empty region.
+
+Call {call}`BeginUpdate` when an update event occurs for the window. You would then usually draw the entire content region, although it suffices to draw only the visible region. In either case, only the parts of the window that require updating and are visible will actually be drawn on the screen. Every call to {call}`BeginUpdate` must be balanced by a call to the {call}`EndUpdate` routine, as follows:
+
+1. Call {call}`BeginUpdate`.
+2. Draw the window contents.
+3. Call the {call}`EndUpdate` routine to restore the actual visible region.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void BeginUpdate (GrafPortPtr theWindowPtr);
+:::
+::::

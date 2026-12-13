@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 139
+folio: "16-117"
+---
+
+::::{routine} $8F04 GetCursorAdr
+Returns a pointer to the current cursor record. See the section "Cursors" in this chapter for the definition of the cursor record.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, cursorPtr, "POINTER to current cursor record"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetCursorAdr ()
+:::
+::::

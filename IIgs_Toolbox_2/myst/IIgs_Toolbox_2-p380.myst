@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 380
+folio: "21-20"
+---
+
+### Assembly-language example
+
+The following example stops generators 0 and 8:
+
+```
+         PEA    $1001
+
+          StopSound
+```

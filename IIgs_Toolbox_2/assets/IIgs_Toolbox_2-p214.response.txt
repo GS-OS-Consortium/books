@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 214
+folio: "16-192"
+---
+
+::::{routine} $BD04 PaintPoly
+Paints the interior of a specified polygon using the current pen mode and pen
+pattern.
+
+:::{important}
+Because this call allocates and deallocates some temporary memory space,
+Memory Manager errors can occur.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void PaintPoly (polyHandle)
+
+Handle polyHandle;
+:::
+::::

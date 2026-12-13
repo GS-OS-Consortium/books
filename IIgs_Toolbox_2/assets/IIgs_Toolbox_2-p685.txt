@@ -1,0 +1,68 @@
+character: (1) Any symbol that has a widely           Choose Printer dialog box: A Print Manager
+understood meaning and thus can convey                dialog box that lets the user select a printer or port
+information. Some characters-such as letters,         for printing.
+numbers, and punctuation-can be displayed on
+                                                      chunkiness: The number of bits required to
+the monitor screen and printed on a printer. Most
+                                                      describe the state of a pixel in a pixel image.
+characters are represented in the computer as
+1-byte values. (2) In QuickDraw II, a single ASCII    chunky pixels: A method of representing
+character.                                            images in computer memory. In chunky pixel
+                                                      organization, a number of consecutive bits in
+character bounds rectangle: The rectangle that
+                                                      memory combine to specify the state of a single
+determines the extent of the background pixels of a
+                                                      pixel in the image. Consecutive groups of bits (the
+character.
+                                                      size of the group is equal to the image's
+character bounds width: The width of a   /
+                                                      chunkiness) define adjacent pixels in the image.
+character's character bounds rectangle.               Compare bit plane.
+character device: A device that transfers data to     clamp values: The X- and Y-limits, in terms of
+or from a computer as a stream of individual          pixels, on cursor position controlled by mouse
+characters. Keyboards and printers are character      movement.
+devices.
+                                                      classic desk accessory (CDA): Desk accessories
+character image: The part of a font strike that       designed to execute in a nondesktop-, nonevent-
+represents a character in a font.                     based environment. Compare new desk
+                                                      accessory.
+character image width: The number of
+columns in a character image.                         click: To position the pointer on something, and
+                                                      then to press and quickly release the mouse or
+character origin: The point on the base line
+                                                      alternative pointing device's button.
+used as a reference location for drawing a
+character.                                            clip: To restrict drawing to within a particular
+                                                      boundary; any drawing attempted outside that
+character position: An index into LineEdit text,
+                                                      boundary does not occur.
+with position O corresponding to the first
+character.                                            Clipboard: The holding place for the material the
+                                                      user last cut or copied; a buffer area in memory.
+character rectangle: A rectangle that encloses a
+                                                      Information on the Clipboard can be inserted
+character image. Its width is equal to the image
+                                                      (pasted) into documents. In memory, the
+width of the character; its height is equal to the
+character height.                                     contents of the clipboard are called the desk
+                                                      scrap.
+character width: The number of pixels the pen
+                                                      clipping region: The region to which an
+position is to be advanced after the character is
+                                                      application limits drawing in a GrafPort.
+drawn.
+                                                      clock: (1) The timing circuit that controls
+check box: A small box associated with an
+                                                      execution of a microprocessor. Also called system
+option in a dialog box. When the user clicks the
+                                                      clock. (2) An integrated circuit, often with battery-
+check box, that may change the option or affect
+                                                      backup memory, that gives the current date and
+related options. See also radio button.
+                                                      time.
+
+
+
+
+                                                                                      Glossary        G-5
+

@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 629
+folio: "25-125"
+---
+
+If FindWindow returns winGoAway ($0016):
+{
+          If wmTaskMask bit tmClose (bit 8) = 0:
+          {
+                    wmTaskData = window pointer returned from FindWindow.
+                    Returns winGoAway ($0016).
+          }
+          Calls TrackGoAway.
+          If TrackGoAway returns TRUE:
+          {
+                    wmTaskData = window pointer returned from FindWindow.
+                    Returns winGoAway ($0016).
+          }
+          Low word of wmTaskData = winGoAway ($0016).
+          Returns nullEvt ($0000).
+}
+
+If FindWindow returns winZoom ($0017):
+{
+          If wmTaskMask bit tmZoom (bit 9) = 0:
+          {
+                    wmTaskData = window pointer returned from FindWindow.
+                    Returns winZoom ($0017).
+          }
+          Calls TrackZoom.
+          If TrackZoom returns TRUE:
+          {
+                    Calls ZoomWindow.
+                    Low word of wmTaskData = winZoom ($0017).
+                    Returns nullEvt ($0000).
+          }
+          Low word of wmTaskData = wTrackZoom ($001F).
+          Returns nullEvt ($0000).
+}
+
+If FindWindow returns winGrow ($0015):
+{
+          If wmTaskMask bit tmGrow (bit 10) = 0:
+          {
+                    wmTaskData = window pointer returned from FindWindow.
+                    Returns winGrow ($0015).
+          }
+          Calls GrowWindow.
+          Calls SizeWindow with results from GrowWindow.
+          Low word of wmTaskData = winGrow ($0015).
+          Returns nullEvt ($0000).
+}
+
+                                                                             (continued)

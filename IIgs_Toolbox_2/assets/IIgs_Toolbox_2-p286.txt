@@ -1,0 +1,45 @@
+$B404              SetVisRgn
+                   Copies a specified region into the visible region (but does not change the visRgn field
+                   of the GrafFort).
+
+Parameters
+
+Stack before call
+    previous contents
+         rgnHan d le           Long-HAN DLE to region
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - -- - --
+                           If- SP
+
+
+Errors             None
+
+C                  extern pascal void SetVisRgn (rgnHandle )
+
+                   RgnHandle        rgnHandle ;
+
+
+
+
+$9104              ShowCursor
+                   Shows the cursor by incrementing the cursor level (if the level is already 0, it is not
+                   incremented). A cursor level of O indicates the cursor is visible; a cursor level of less
+                   than O indicates the cursor is not visible.
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  e x tern pasca l void ShowCursor()
+
+
+
+
+16-264      QuickDraw II routines
+

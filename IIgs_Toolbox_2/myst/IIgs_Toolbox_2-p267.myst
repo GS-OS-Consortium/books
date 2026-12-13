@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 267
+folio: "16-245"
+---
+
+::::{routine} $8204 SetPt
+Sets a point to specified horizontal and vertical values.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, srcPtPtr, "POINTER to POINT"]
+- [word, h, "INTEGER; horizontal value of point"]
+- [word, v, "INTEGER; vertical value of point"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPt (srcPtPtr, h, v)
+
+Point *srcPtPtr;
+
+Integer h;
+
+Integer v;
+:::
+::::

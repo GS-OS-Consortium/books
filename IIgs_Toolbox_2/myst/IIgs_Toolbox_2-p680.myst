@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 680
+folio: "D-10"
+---
+
+:::{table} Table D-1 (continued)
+Routines by tool set/routine number
+| Number | Routine | Number | Routine | Number | Routine
+|---|---|---|---|---|---
+| Note Sequencer (not documented in this manual) | | Font Manager (Chapter 8) | | List Manager (Chapter 11) |
+| $011A | SeqBootInit | $011B | FMBootInit | $011C | ListBootInit
+| $021A | SeqStartUp | $021B | FMStartUp | $021C | ListStartup
+| $031A | SeqShutDown | $031B | FMShutDown | $031C | ListShutDown
+| $041A | SeqVersion | $041B | FMVersion | $041C | ListVersion
+| $051A | SeqReset | $051B | FMReset | $051C | ListReset
+| $061A | SeqStatus | $061B | FMStatus | $061C | ListStatus
+| $091A | SetIncr | $091B | CountFamilies | $091C | CreateList
+| $0A1A | SeqBootInit | $0A1B | FindFamily | $0A1C | SortList
+| $0A1A | ClearIncr | $0B1B | GetFamInfo | $0B1C | NextMember
+| $0B1A | GetTimer | $0C1B | GetFamNum | $0C1C | DrawMember
+| $0C1A | GetLoc | $0D1B | AddFamily | $0D1C | SelectMember
+| $0D1A | AllNotesOff | $0E1B | InstallFont | $0E1C | GetListDefProc
+| $0E1A | SetTrkInfo | $0F1B | SetPurgeStat | $0F1C | ResetMember
+| $0F1A | StartSeq | $101B | CountFonts | $101C | NewList
+| $101A | StepSeq | $111B | FindFontStats | |
+| $111A | StopSeq | $121B | LoadFont | |
+| $121A | SetInstTable | $131B | LoadSysFont | |
+| $131A | StartInts | $141B | AddFontVar | |
+| $141A | StopInts | $151B | FixFontMenu | |
+| | | $161B | ChooseFont | |
+| | | $171B | ItemID2FamNum | |
+| | | $181B | FMSetSysFont | |
+| | | $191B | FMGetSysFID | |
+| | | $1A1B | FMGetCurFID | |
+| | | $1B1B | FamNum2ItemID | |
+:::

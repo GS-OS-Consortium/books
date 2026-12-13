@@ -1,0 +1,38 @@
+---
+title: ClosePort
+pdf_page: 95
+folio: "16-73"
+---
+
+::::{routine} $1A04 ClosePort
+Deallocates the clipping and visible regions in a port. If the application disposes of the memory containing the port without first calling ClosePort, the memory associated with the handles is lost and cannot be reclaimed.
+
+:::{important}
+Never close the current port.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, portPtr, "POINTER to port"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void ClosePort (portPtr)
+
+    GrafPortPtr       portPtr;
+:::
+::::

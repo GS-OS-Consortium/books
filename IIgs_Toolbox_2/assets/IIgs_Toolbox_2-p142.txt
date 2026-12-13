@@ -1,0 +1,27 @@
+$9904                GetFontFlags
+                   Returns the current font flags word. See Figure 16-37 in the section "SetFontFlags" in
+                   this chapter for the possible JontFlags values.
+
+Parameters
+
+Stack before call
+    previous contents
+         wordspace            Word-Space for result
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+         JontFlags            Word-INTEGER; current font flags word (see Figure 16-37)
+                            f-SP
+
+Errors               None
+
+C                    extern pascal Word GetFontFlags()
+
+
+
+
+16-120      QulckDraw II routines
+

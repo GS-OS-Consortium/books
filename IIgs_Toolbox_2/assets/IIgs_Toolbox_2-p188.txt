@@ -1,0 +1,35 @@
+$BF04              lnvertPoly
+                   Inverts the pixels in the interior of a specified polygon. The polygon is inverted by
+                   opening a region, drawing lines, closing the region, and inverting the region.
+
+
+                   Important
+                   Because this call a llocates and deallocates some temporary merriory space,
+                   Memory Manager errors can occur.
+
+
+Parameters
+
+Stack before call
+    previous contents
+         polyHandle              Long-HANDLE to polygon
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - -- - f- SP
+                             I
+Errors             Memory Manager errors               Returned unchanged
+
+C                   extern pascal void Inver t Pol y( pol y Ha nd le )
+
+                    Handle       pol yHandle ;
+
+
+
+
+16- 166     QuickDraw II routines
+

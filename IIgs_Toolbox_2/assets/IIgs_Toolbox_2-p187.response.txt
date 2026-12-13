@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 187
+folio: "16-165"
+---
+
+::::{routine} $5B04 InvertOval
+Inverts the pixels in the interior of a specified oval.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT specifying enclosing rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InvertOval(rectPtr)
+
+Rect *rectPtr;
+:::
+::::

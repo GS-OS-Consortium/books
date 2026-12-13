@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 528
+folio: "25-24"
+---
+
+## Making a window active: activate events
+
+A number of Window Manager routines change the state of a window from inactive to active or from active to inactive. For each such change, the Window Manager generates an activate event, passing along the window pointer in the event message. The *activeFlag* bit in the modifiers field of the event record is set if the window has become active; it is cleared if it has become inactive.
+
+When the Event Manager finds out from the Window Manager that an activate event has been generated, it passes the event on to the application (via the {call}`GetNextEvent` function). Activate events have the highest priority of any type of event.
+
+Usually when one window becomes active another becomes inactive and vice versa, so activate events are most commonly generated in pairs. When this happens, the Window Manager generates first the event for the window becoming inactive and then the event for the window becoming active. Sometimes only a single activate event is generated—such as when there's only one window in the window list or when the active window is permanently discarded (because it no longer exists).
+
+Activate events for dialog and alert windows are handled by the Dialog Manager. In response to activate or inactivate events for windows created directly by your application, you might take actions such as the following:
+
+- Inactivate controls in inactive window and activate controls in active windows.
+- Remove the highlighting or blinking cursor from text being edited when the window becomes inactive and restore it when the window becomes active.
+- Enable or disable a menu or certain menu items to match what the user can do when windows become active or inactive.

@@ -1,0 +1,41 @@
+Tool table
+The form the tool table must take is shown in Figure 24-1.
+
+
+               Count
+
+                 $01         Version $0103
+
+                 $02         Version $0201
+Tool                                         Minimum
+set              $03         Version $0100   version
+number                                       of tool set
+
+
+                 n                n
+
+Figure 24-1
+Tool table
+
+Thus, in assembly language the table looks like this:
+de i ' NumToolsRequired '
+
+de i ' ToolNuml ,MinVersion '
+
+de i ' ToolNu m2 , MinVersion '
+
+
+
+de i ' ToolNu mN, MinVersion '
+
+The format of the min Version word is as follows:
+High-order byte = Major version
+Low-order byte = Minor version
+Thus, a value of $0201 means a major version of 2 and a minor version of 1, and is
+commonly referred to as "Version 2.1."
+
+
+
+
+24-12      Tool Locator routines
+

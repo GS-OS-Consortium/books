@@ -1,0 +1,34 @@
+---
+title: HideWindow
+pdf_page: 582
+folio: "25-78"
+---
+
+::::{routine} $120E HideWindow
+Makes a specified window invisible. If the window is the frontmost window and there's a window behind it, HideWindow also unhighlights the window, brings the window behind it to the front, highlights that window, and generates appropriate activate events. If the specified window is already invisible, HideWindow has no effect.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void HideWindow(theWindowPtr)
+
+    GrafPortPtr     theWindowPtr;
+:::
+::::

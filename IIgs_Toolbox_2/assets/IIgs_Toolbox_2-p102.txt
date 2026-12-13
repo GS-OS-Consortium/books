@@ -1,0 +1,27 @@
+$A404              DrawChar
+                   Draws a specified character at the current pen location and updates the pen location.
+
+Parameters
+
+Stack before call
+    previous contents
+         theChar             Word-ASCII code of character to be drawn (0-255)
+                           f-SP
+
+
+Stack after call
+
+    previous contents
+ - - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void DrawChar (th e Char )
+
+                   Word        theChar ;
+
+
+
+
+16-80     QulckDraw II routines
+

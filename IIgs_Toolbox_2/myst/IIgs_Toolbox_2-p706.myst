@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 706
+folio: "G-26"
+---
+
+**task code:** A numeric value assigned to the result of each event handled by TaskMaster. Compare event code.
+
+**TaskMaster:** A Window Manager routine that handles many typical events for an application. Applications may call TaskMaster instead of GetNextEvent.
+
+**template:** A data structure or set of parameters that defines the characteristics of a desktop feature, such as a window control. The NewWindow parameter list is a template that defines the appearance of a window to be opened by the NewWindow call.
+
+**text block:** A number of ASCII characters in a buffer, with the number specified separately.
+
+**text buffer:** A 1-bit-per-pixel pixel image reserved for the private use of the QuickDraw II text-drawing call.
+
+**text file format (TFF):** A file that consists of ASCII representations of characters. Compare object module format.
+
+**text mode:** One of eight possible interactions between pixels in text being drawn to the screen and pixels on the screen that fall under characters being drawn. Compare pen mode.
+
+**Text Tool Set:** The {iigs}`Apple IIGS` tool set that provides an interface between Apple II character device drivers and applications running in native mode.
+
+**TFF:** See text file format.
+
+**320 mode:** An {iigs}`Apple IIGS` video display mode, 320 pixels horizontally by 200 pixels vertically.
+
+**tick count:** The (approximate) number of 60th-second intervals since system startup.
+
+**title bar:** The horizontal bar at the top of a window that shows the name of the window's contents. The user can move the window by dragging the title bar.
+
+**tool:** See tool set.
+
+**toolbox:** See {iigs}`Apple IIGS` Toolbox.
+
+**Tool Locator:** The {iigs}`Apple IIGS` tool set that dispatches tool calls. The Tool Locator knows and retrieves the appropriate routine when your application makes a tool call.
+
+**tool pointer table (TPT):** A table, maintained by the Tool Locator, that contains pointers to all active tool sets.
+
+**tool set:** A group of related routines (usually in ROM) that perform necessary functions or provide programming convenience. They are available to applications and system software. The Memory Manager, the System Loader, and QuickDraw II are {iigs}`Apple IIGS` tool sets.
+
+**tool table:** A list of all needed tool sets and their minimum required versions. An application constructs this table in order to load its tools with the LoadTools call.
+
+**TPT:** See tool pointer table.
+
+**transfer mode:** A specification of which Boolean operation QuickDraw II should perform when drawing. See, for example, XOR.
+
+**TRUE:** Not zero. The result of a Boolean operation. The opposite of FALSE.
+
+**typeID:** A subfield of the user ID. The User ID Manager assigns a typeID value based on the type of program (application, tool set, and so on) requesting the memory.
+
+**unclaimed interrupt:** This occurs when the hardware Interrupt Request Line is active, indicating that an interrupt-producing device needs attention, but none of the installed interrupt handlers claims responsibility for the interrupt.
+
+**underline:** (1) A style of text. (2) A method used to separate groups of items in a menu. An underlined item does not use any more space, on the screen or in memory, than the item does without the underline. Compare dividing line.

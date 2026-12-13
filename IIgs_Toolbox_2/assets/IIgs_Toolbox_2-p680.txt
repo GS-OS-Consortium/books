@@ -1,0 +1,37 @@
+Table D-1 (continued)
+Routines by tool set/routine number
+Number    Routine               Number   Routine                Number    Routine
+
+Note Sequencer (not             Font Manager                    List Manager
+documented in this manual)      (Chapter 8)                     (Chapter 11)
+$011A     SeqBootinit           $011B    FMBootlnit             $011C     ListBootinit
+$021A     SeqStartUp            $021B    FMStartUp              $021C     ListStartup
+$031A     SeqShutDown           $031B    FMShutDown             $031C     ListShutDown
+$041A     SeqVersion            $041B    FMVersion              $041C     ListVersion
+$051A     SeqReset              $051B    FMReset                $051C     ListReset
+$o61A     SeqStatus             $061B    FMStatus               $061C     ListStatus
+$091A     Setlncr               $091B    CountFamilies          $091C     CreateList
+$0A1A     SeqBootinit           $0A1B    FindFamily             $0A1C     SortList
+$0A1A     Clear Iner            $OB1B    GetFamlnfo             $OB1C     NextMember
+$OB1A     GetTimer              $OC1B    GetFamNum              $0C1C     DrawMember
+$0C1A     GetLoc                $0D1B    AddFamily              $0D1C     SelectMember
+$0D1A     AllNotesOff           $0E1B    lnstallFont            $0E1C     GetListDefFroc
+$0E1A     SetTrklnfo            $0F1B    SetPurgeStat           $0F1C     ResetMember
+$0F1A     StartSeq              $101B    CountFonts             $101C     NewList
+$101A     StepSeq               $111B    FindFontStats
+$111A     StopSeq               $121B    LoadFont
+$121A     SetlnstTable          $131B    LoadSysFont
+$131A     Startlnts             $141B    AddFontVar
+$141A     Stoplnts              $151B    FixFontMenu
+                                $161B    ChooseFont
+                                $171B    ItemID2FamNum
+                                $181B    FMSetSysFont
+                                $191B    FMGetSysFID
+                                $1A1B    FMGetCurFID
+                                $IB1B    FamNum2ItemID
+
+
+
+
+D-1 O     Appendix D: List of Routines by Tool Set Number and Routine Number
+

@@ -1,0 +1,17 @@
+$0816          ZeroScrap
+               Clears the contents of the scrap, whether the scrap is memory or on disk, and also
+               changes the scrap count. When the user selects Cut or Copy, your application should
+               call ZeroScrap before it calls PutScrap.
+
+Parameters    The stack is not affected by this call. There are no input or output parameters.
+
+Errors         Memory Manager e rrors           Returned unchanged
+               ProDOS errors                    Returned unchanged
+
+C              extern pascal void ZeroScr a p ()
+
+
+
+
+20-18    Scrap Manager routines
+

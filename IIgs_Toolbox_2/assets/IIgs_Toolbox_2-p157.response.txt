@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 157
+folio: "16-135"
+---
+
+::::{routine} $8804 GetPixel
+Returns the pixel below and to the right of a specified point.
+
+The *thePixel* result is returned in the lower bits of the word. If the current drawing location has a chunkiness of 2, two bits of the word are valid. If the current drawing location has a chunkiness of 4, four bits of the word are valid.
+
+There is no guarantee that the point actually belongs to the port.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, h, "Horizontal value of point, in global coordinates"]
+- [word, v, "Vertical value of point, in global coordinates"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, thePixel, "Pixel value"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetPixel (h, v)
+
+    Integer     h;
+
+    Integer     v;
+
+You can also use the following alternate form of the call:
+
+extern pascal Word GetPixel (point)
+
+    Point       point;
+:::
+::::

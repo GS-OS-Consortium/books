@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 579
+folio: "25-75"
+---
+
+::::{routine} $1BOE GrowWindow
+Pulls around a grow image of a specified window, following the movements of the mouse until the mouse button is released. The **grow image** for a document window is a dotted outline of the entire window plus the lines delimiting the title bar, size box, and scroll bar areas. See Figure 25-18.
+
+When there's a mouse-down event in the size box region of the specified window, the application should call GrowWindow with *startY* and *startX* equal to the point where the mouse button was pressed (in global coordinates, as stored in the *where* field of the event record).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, minWidth, "Minimum width of content region"]
+- [word, minHeight, "Minimum height of content region"]
+- [word, startX, "Starting X coordinate of cursor, in global coordinates"]
+- [word, startY, "Starting Y coordinate of cursor, in global coordinates"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newSize, "High word = new width; low word = new height"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 279
+folio: "16-257"
+---
+
+::::{routine} $9A04 SetTextFace
+Sets the text face to a specified value. Up to 16 operations on the text are possible.
+Each bit in *textFace* represents a different face, as shown in Figure 16-39.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textFace, "Word—INTEGER; text face (see Figure 16-39)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetTextFace (textFace)
+
+TextStyle        textFace;
+:::
+<span>(continued)</span>
+::::

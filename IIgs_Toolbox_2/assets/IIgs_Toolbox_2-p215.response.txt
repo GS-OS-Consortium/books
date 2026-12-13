@@ -1,0 +1,36 @@
+---
+title: PaintRect
+pdf_page: 215
+folio: "16-193"
+---
+
+::::{routine} $5404 PaintRect
+Paints the interior of a specified rectangle using the current pen mode and pen pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void PaintRect(rectPtr)
+
+Rect *rectPtr;
+```
+:::
+::::

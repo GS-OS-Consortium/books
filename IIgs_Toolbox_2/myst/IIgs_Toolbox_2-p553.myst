@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 553
+folio: "25-49"
+---
+
+## Mouse-down event location information
+
+The *location* returned by FindWindow is one of the constants shown in Table 25-8.
+
+:::{table} FindWindow constants
+| Word | Event | Description
+| $0000 | wNoHit | Not in the window at all
+| $0010 | winDesk | In the desktop area
+| $0011 | winMenuBar | In the system menu bar
+| $0013 | winContent | In window's content region
+| $0014 | winDrag | In window's drag (title bar) region
+| $0015 | winGrow | In window's size box region
+| $0016 | winGoAway | In window's go-away (close box) region
+| $0017 | winZoom | In window's zoom (zoom box) region
+| $0018 | winInfo | In window's information bar
+| $0019 | winSpecial | In special menu item bar (see Chapter 13, "Menu Manager," in Volume 1)
+| $001A | winDeskItem | Desk accessory selected from the Apple menu
+| $001B | winFrame | In window, but not in any of the areas defined in this table
+| $001C | winInactMenu | Inactive menu item selected
+| $8xxx | winSysWindow | In a system window
+:::

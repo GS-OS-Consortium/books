@@ -1,0 +1,36 @@
+---
+title: GetContentRgn
+pdf_page: 557
+folio: "25-53"
+---
+
+::::{routine} $2F0E GetContentRgn
+Returns a handle to a specified window's content region. See the section "Window Regions" in this chapter for a definition of the content region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wContHandle, "HANDLE to window's content region"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal RgnHandle GetContentRgn(theWindowPtr)
+
+GrafPortPtr theWindowPtr;
+:::
+::::

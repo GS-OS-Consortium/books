@@ -1,0 +1,39 @@
+$140E              SendBehind
+                   Changes the position of a specified window, redrawing any exposed windows.
+                   If behindWindowPtr is -2 ($FFFFFFFE), it sends the specified window behind all other
+                   windows. If behindWindowPtr is -1 ($FFFFFFFF), it puts the specified window in front
+                   of all other windows. If the specified window is the active window, the routine
+                   unhighlights the active window, highlights the new active window, and generates the
+                   appropriate activate events.
+
+Parameters
+
+Stack before call
+    previous contents
+
+--behindWindowPtr              Long-PO I T ER to GrafFort o r $FFFFFFFF = top or $FFFFFFFE = bottom
+
+
+-- th eWindowPtr               Long-    POI NT ER to window's GrafFort
+
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+ - - -- - - - - ~ S P
+                           I
+Errors              None
+
+C                   extern pascal void SendBehind (behindWindowPtr , theWindowPtr )
+
+                    GrafPortPtr        behindWindowPt r;
+
+                    GrafPortPtr        theWindowPtr ;
+
+
+
+
+                                                                 Window Manager routines         25-93
+

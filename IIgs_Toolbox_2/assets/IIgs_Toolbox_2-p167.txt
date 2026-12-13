@@ -1,0 +1,47 @@
+$0C04                GetStandardSCB
+                     Returns a copy of the standard SCB in the low-order byte of the word.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace                     Word-Space for result
+                                  ~SP
+
+
+Stack after call
+
+    previous contents
+           sch                       Word-Standard SCB (see Figure 16-34)
+                                  ~SP
+
+Errors                  None
+
+C                       extern pascal Word GetStandardSCB ()
+
+
+
+
+Standard SCB
+The standard SCB has values as shown in Figure 16-34.
+
+
+     !1s!14!13!12!1111019IaI7161s14I3121 , 1oI
+Rese~ed; set to O   J
+             Color table 320 = 0
+                                     JJ     J
+                        Interrupt off = 0
+
+                    Color fill mode off = 0
+
+                        Reserved for future use
+
+                                   Color table O = 0000
+
+Figure 16-34
+Standard SCB
+
+
+
+                                                                            QuickDraw II routines   16-145
+

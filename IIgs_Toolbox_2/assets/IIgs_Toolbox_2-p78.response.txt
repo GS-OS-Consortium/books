@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 78
+folio: "16-56"
+---
+
+### Style modification calls
+
+**SetTextFace, GetTextFace:** These calls set and get the *txFace* field of the *GrafPort*, which determines the style to be applied to the text. At the time of publication, the following bits were defined:
+
+**Bit 0** Bold
+**Bit 1** Italic—available only if QuickDraw II Auxiliary is loaded and started up
+**Bit 2** Underline
+**Bit 3** Outline—available only if QuickDraw II Auxiliary is loaded and started up
+**Bit 4** Shadow—available only if QuickDraw II Auxiliary is loaded and started up
+
+These styles may affect the character width (pen displacement), image width, ascent, and descent associated with a character or string. For example, boldfacing spaces characters farther apart and makes the characters thicker. These changes are reflected in the results returned by the width routines ({call}`CharWidth`, {call}`StringWidth`, and so on), the bounds routines ({call}`CharBounds`, {call}`StringBounds`, and so on), and the {call}`GetFontInfo` routine.
+
+### Font flags option calls
+
+**SetFontFlags, GetFontFlags:** The *fontFlags* field of the *GrafPort* is set by {call}`SetFontFlags` and fetched by {call}`GetFontFlags`. At the time of publication, only the last three bits (bits 2–0) of this word are defined; bits 15–3 are reserved and should be set to 0.
+
+**Bit 0:** If bit 0 is set, the font is used as a nonproportional font; every character, except characters with character width 0, is given the same character width, namely *widMax* (the maximum character width field from the font definition).
+
+When nonproportionality is in effect, *chExtra*, *spExtra*, style modifications, and so forth, are applied to the character width after it has been set to *widMax*.
+
+**Bit 1:** As of Version 2.0, if bit 1 is set and bit 0 is not, every character in the font is given the same character width, just as occurs with the nonproportionality setting. However, in this case, the width used is the character width of the font's digit 0 (ASCII $30).
+
+This feature makes it easier to line up columns of figures. It makes all digits, spaces, periods, and the like, the same width. "Width," here, means character width; that is, the pen displacement after the character is drawn. (The image width of the characters remains unchanged.) Of course, standard nonproportionality would also make everything line up, but in most fonts, *widMax* is a good deal more than the width of a digit, which causes numbers to end up spaced too far apart.
+
+Because the width used in numeric spacing is usually less than *widMax*, some characters—for instance, W's and M's—end up overlapping other characters. Consequently, numeric spacing is useful with the characters most commonly used with numbers—space, period, and so on—but is not appropriate for general text.

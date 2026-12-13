@@ -1,0 +1,32 @@
+$0F04              GetColorTable
+                   Fills a specified color table with the contents of another color table.
+
+Parameters
+
+Stack before call
+    previous contents
+      tableNumber                    Word-INTEGER; color table to be copied
+
+         destTablePtr                Long-POINTER to color table to receive new values
+
+
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors              $0450        badTableNum                 Invalid table number; 0 to 15 are valid
+
+C                   e xtern pasc a l voi d GetColorTable (tableNumber , destTablePtr )
+
+                    Word         t ab le Number ;
+
+                    Co l orT ab le        de s tTablePtr ;
+
+
+
+
+16-116       QulckDraw II routines
+

@@ -1,0 +1,56 @@
+---
+title: ""
+pdf_page: 656
+folio: "A-8"
+---
+
+; Next, the input parameter must be removed from the stack.
+; Do this by sliding the two return addresses up the stack by two bytes,
+; such that the most-significant word of the second-level return address
+; slides right into the spot previously occupied by the input parameter.
+; This isn't very difficult, because the two addresses occupy the same
+; number of words.
+                lda RTL2+1,s             ; Catch upper two bytes of RTL2
+               sta ZPToUse,s             ; Write them over input parameter space
+               lda RTL1+2,s              ; Catch MSB of RTL1 and LSB of RTL2
+               sta ZPToUse-2
+               lda RTL1
+               sta RTL1+2
+; The bytes at SP+1 and SP+2 (or RTL1 and RTL1+1) are empty and may be pulled
+              pla                        ; as a single word!
+
+                lda #0                   ; Report that no error occurred
+                clc
+                rtl                      ; Done
+                END
+;------------------------------------------------------------------------------
+MyShutDown      START
+                cmp #0
+                beq Nevermind
+                pea $8000                  ; Clear out the WAPT entry
+                txa                        ; Tool set number and function number were
+                                           ; in X on entry
+                and #$00FF                 ; Eliminate function number (MSB)
+                pha                        ; Tell SetWap which entry to clear
+                pea 0                      ; and
+                pea 0                      ; zero the entry
+                _SetWAP
+
+Nevermind       ANOP
+                lda #0
+                clc
+                rtl
+                END
+;------------------------------------------------------------------------------
+MyVersion       START
+RTL1            equ 1
+RTL2            equ RTL1+3
+VerNum          equ RTL2+3
+
+
+                lda #$90                   ; Version 1.0 prototype
+                sta VerNum,s
+                lda #0
+                clc
+                rtl
+                END

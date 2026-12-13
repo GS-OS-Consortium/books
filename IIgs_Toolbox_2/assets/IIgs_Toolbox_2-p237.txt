@@ -1,0 +1,46 @@
+$CB04              SetBufDims
+                   Sets the size of the QuickDraw II dipping and text buffers. This routine overrides the
+                   maxWidth value supplied to QDStartUp and the text buffer defaults set at that time.
+                   •:• Note: You only need to make this call if your application is going to use, or allow
+                       the user to choose, fonts that have unusually large values of chExtra and spExtra.
+                   SetBufDims pads the text buffer to permit values of chExtra ~ jbrExtent (of the
+                   currently active font), spExtra ~ jbrExtent, and style modifications that add up to 36
+                   pixels to the bounds width (width of foreground and background) of any character.
+                   When QDStartUp is called, it makes an internal call to SetBufDims with the following
+                   values:
+                   maxWidth                 As supplied by the application
+                   maxFontHeight            2 • (height of system font)
+                   maxFBRExtent             2 • (jbrExtent of system font)
+
+Parameters
+
+Stack before call
+    previous contents
+         maxWidth               Word-INTEGER; width, in bytes, of widest pixel image to be used
+     maxFontHeight              Word-INTEGER; height, in pixels, of tallest font application will use
+     maxFBRExtent               Word-INTEGER; greatest jbrExtent, in pixels, of any font to be used
+                            f-- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - -- f-- SP
+                           I
+Errors             Memory Manager errors               Returned unchanged
+
+C                  extern pascal void SetBufDims (maxWidth , ma x FontHeight , ma x FBRExtent )
+
+                   Word        maxWidth ;
+
+                   Word        maxFontHeight ;
+
+                   Word        maxFBRExtent ;
+
+                                                                                                     (continued)
+
+
+
+
+                                                                             QulckDraw II routines      16-215
+

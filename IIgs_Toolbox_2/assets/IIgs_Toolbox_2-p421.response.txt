@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 421
+folio: "22-23"
+---
+
+:::{record} File directory entry
+:label: fig-22-3
+- ["$0", byte, storage_type, "1 byte"]
+- ["1", byte, name_length, ""]
+- ["2", fifteen bytes, file_name, "15 bytes"]
+- ["$10", byte, file_type, "1 byte"]
+- ["11", word, key_pointer, "2 bytes"]
+- ["13", word, blocks_used, "2 bytes"]
+- ["16", three bytes, EOF, "3 bytes"]
+- ["18", four words, creation, "4 bytes<br>date and time"]
+- ["1C", byte, version, "1 byte"]
+- ["1D", byte, min_version, "1 byte"]
+- ["1E", byte, access, "1 byte"]
+- ["1F", word, aux_type, "2 bytes"]
+- ["21", four words, modification, "4 bytes<br>date and time"]
+- ["25", word, header_pointer, "2 bytes"]
+:::
+
+For more information on the fields of the directory entry, see the {iigs}`Apple IIGS`
+ProDOS 16 Reference.
+
+The typeListPtr parameter points to a record containing a list of file types to display
+(set the pointer to NIL to display all file types). The list has the form shown in
+Figure 22-4.
+
+:::{record} Typelist record
+:label: fig-22-4
+- ["$0", byte, numEntries, "Byte—Total number of entries in list"]
+- ["1", byte, fileType1, "Byte—First file type to display"]
+- ["2", byte, fileType2, "Byte—Second file type to display"]
+- "..."
+- ["*n*", byte, lastFileType, "Byte—Last file type to display"]
+:::

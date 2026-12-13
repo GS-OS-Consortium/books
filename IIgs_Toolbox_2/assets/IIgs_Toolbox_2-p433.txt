@@ -1,0 +1,48 @@
+Table 23-1 (continued)
+Text Tool Set routines and their functions
+
+Routine                 Description
+
+
+ReadChar                Reads a character obtained from the input text device, combines it with the input
+                        global masks, and returns the character on the stack
+ReadLine                Reads a character string from the input text device, combines it with the input global
+                        masks, and writes the string to a specified memory location
+TextReadBlock           Reads a block of characters from the input text device, combines it with the input
+                        global masks, and writes the block to a specified memory location
+
+
+
+Using the 1/0 directing routines
+The I/0 directing routines direct 1/ 0 from the Text Tool Set to a specific type of
+character device driver or get information about the directing of a specific I/0
+driver. The types of character device drivers are listed in Table 23-2.
+
+Table 23-2
+Character device driver types
+
+Type      Description
+
+  0     BASIC device driver
+    1   Pascal device driver
+   2    RAM-based device driver
+:e::3   Illegal driver type
+
+BASIC device drivers must support the standard Apple II BASIC device driver entry
+points (INIT, INPUT, and OUTPUT).
+•!• Note: BASIC devices use the Apple II I/ 0 hooks ($36-$39) in absolute zero
+    page.
+Any desk accessories using a Text Tool BASIC device driver should save and restore
+the global masks , device descriptors, and I/0 hooks when entering or leaving the
+desk accessory.
+Pascal device drivers must support the standard Apple II Pascal 1.1 device driver
+entry points (INIT, READ, WRITE, and status) . The optional Pascal 1.1 control entry
+point is supported by the Text Tool Set but does not necessarily have to be supported
+by the device. The application must find out if the device supports the optional
+Pascal entry points.
+
+
+
+
+                                                                 Using the 1/0 directing routines        23-3
+

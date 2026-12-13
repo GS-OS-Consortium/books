@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 653
+folio: "A-5"
+---
+
+## Tool Locator system initialization
+
+Each tool set is initialized before use by application programs. Two types of initialization are needed: boot initialization and application initialization. Boot initialization occurs either at system startup time (boot time) or, for tool sets loaded from disk, when the tool is installed. Regardless of the applications to be executed, the system calls the boot initialization function of every tool set. Thus, each tool set must have a boot initialization routine (*funcNum* = 1), even if it does nothing. This function has no input or output parameters.
+
+Application initialization occurs during application execution. The application calls the application startup function (*funcNum* = 2) of each tool set it will use. The application startup function performs the chores needed to start up the tool set so the application can use it. This function may have inputs and outputs, as defined by the individual tool set.
+
+The application shutdown function (*funcNum* = 3) should be executed as soon as the application no longer needs to use the tool. The shutdown releases the resources used by the tool. As a precaution against applications forgetting to execute the shutdown function, the startup function should either execute the shutdown function itself or do something else to ensure a reasonable startup state.
+
+The provision of two initialization times reflects the needs of currently envisioned tools. On the one hand, for example, the Memory Manager requires boot time initialization because it must operate properly even before any application has been loaded. On the other hand, SANE needs to be initialized only if the system executes some application or desk accessory that uses it. Initializing only the tool sets that will be used saves resources, particularly RAM.
+
+## Disk and RAM structure of tool sets
+
+System tool sets are load files kept in the TOOLS subdirectory of the SYSTEM directory. Their file type is $BA; each tool set begins with a function pointer table.
+
+User tool sets may be in any form; it is the responsibility of the application to properly load and install such tool sets.

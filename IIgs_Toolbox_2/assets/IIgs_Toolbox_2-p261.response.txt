@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 261
+folio: "16-239"
+---
+
+::::{routine} $3E04 SetPicSave
+Sets the *picSave* field in the GrafPort to a specified value.
+
+:::{important}
+This is an internal routine that should not be used by application programs.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, picSaveValue, "New value for *picSave* field"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPicSave(picSaveValue)
+
+Longint       picSaveValue;
+:::
+::::

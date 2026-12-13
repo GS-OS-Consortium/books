@@ -1,0 +1,27 @@
+$9B04              GetTextFace
+                   Returns the current text face . See Figure 16-39 in the section "SetTextFace" in this
+                   chapter for the bit values for the textFace p arameter.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            f--- SP
+
+
+Stack after call
+
+    previous contents
+         textFace              Word-INTEGER; text face (see Figure 16-39 in "SetTextFace")
+                            f--- SP
+
+Errors             None
+
+C                   extern pascal TextStyle GetTextFace ()
+
+
+
+
+16-148     QuickDraw II routines
+

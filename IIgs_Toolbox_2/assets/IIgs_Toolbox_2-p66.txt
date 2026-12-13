@@ -1,0 +1,41 @@
+Macintosh font part of an Apple IIGS font
+A Macintosh font, or in this case the Macintosh font part of a IIGS font, consists of
+four sections:
+1 . A fixed-length record containing general information, such as font height and
+  maximum character width.
+2. The font strike (named bitlmage in the font record definition), which is a pixel
+   image containing the image of every character defined in the font, strung one after
+   another. The pixel image is in a one-bit-per-pixel form. Its width, measured in
+   words, is given by the rowWords field of the font record; its height, measured in
+   pixels, is given by fRectHeight.
+3. The location table (locTable), an array of integers that indicates for each defined
+   character where its image in the font strike begins.
+4 . The offset/width table (owTable), an array of integers. For each character, the
+    low-order byte of its entry in the offset/width table (the character offset) indicates
+    how the character image to be drawn should be positioned with respect to the
+    current pen location; the high-order byte indicates how far the pen should be
+    advanced after the character is drawn (character width).
+   This table is also used to identify characters not defined in a font. An owTable
+   value of -1 ($FFFF) marks a missing character, which must be handled specially
+   by the text calls.
+A detailed description of the meanings and uses of these various fields and arrays is
+given in the sections that follow.
+
+
+
+Characters
+A character image is a rectangular array of bits, representing pixels. The on, or 1,
+bits are called the character foreground pixels.
+The number of columns in a character image is called the character image width,
+or just the image width. Note that a character can have an image width of 0. For
+example, the space has a O image width; its character image consists of no pixels at
+all.
+The character rectangle is a rectangle that encloses the character image. Its width
+is the image width of the character, which may vary from character to character in a
+font; its height is the character height, which is the same for all characters in a font.
+
+
+
+
+16-44      Chapter 16: QulckDraw II
+

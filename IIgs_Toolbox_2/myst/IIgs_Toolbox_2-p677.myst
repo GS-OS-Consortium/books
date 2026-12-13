@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 677
+folio: "D-7"
+---
+
+:::{table} Table D-1 (continued)
+Routines by tool set/routine number
+| Number | Routine | Number | Routine | Number | Routine
+|---|---|---|---|---|---
+| Window Manager | | $160F | GetMHandle | Control Manager |
+| (Chapter 25) | | $170F | SetBarColors | (Chapter 4) |
+| $480E | GetContentDraw | $180F | GetBarColors | $0110 | CtlBootInit
+| $490E | SetContentDraw | $190F | SetMTitleStart | $0210 | CtlStartUp
+| $4A0E | GetInfoDraw | $1A0F | GetMTitleStart | $0310 | CtlShutDown
+| $4B0E | SetSysWindow | $1B0F | GetMenuMgrPort | $0410 | CtlVersion
+| $4C0E | GetSysWFlag | $1C0F | CalcMenuSize | $0510 | CtlReset
+| $4D0E | StartDrawing | $1D0F | SetMTitleWidth | $0610 | CtlStatus
+| $4E0E | SetWindowIcons | $1E0F | GetMTitleWidth | $0910 | NewControl
+| $4F0E | GetRectInfo | $1F0F | SetMenuFlag | $0A10 | DisposeControl
+| $500E | StartInfoDrawing | $200F | GetMenuFlag | $0B10 | KillControls
+| $510E | EndInfoDrawing | $210F | SetMenuTitle | $0C10 | SetCtlTitle
+| $520E | GetFirstWindow | $220F | GetMenuTitle | $0D10 | GetCtlTitle
+| $530E | WindDragRect | $230F | MenuGlobal | $0E10 | HideControl
+| $560E | WindowGlobal | $240F | SetMitem | $0F10 | ShowControl
+| $570E | SetContentOrigin2 | $250F | GetMitem | $1010 | DrawControls
+| Menu Manager | | $260F | SetMitemFlag | $1110 | HiliteControl
+| (Chapter 13) | | $270F | GetMitemFlag | $1210 | CtlNewRes
+| $010F | MenuBootInit | $280F | SetMitemBlink | $1310 | FindControl
+| $020F | MenuStartUp | $290F | MenuNewRes | $1410 | TestControl
+| $030F | MenuShutDown | $2A0F | DrawMenuBar | $1510 | TrackControl
+| $040F | MenuVersion | $2B0F | MenuSelect | $1610 | MoveControl
+| $050F | MenuReset | $2C0F | HiliteMenu | $1710 | DragControl
+| $060F | MenuStatus | $2D0F | NewMenu | $1810 | SetCtlIcons
+| $090F | MenuKey | $2E0F | DisposeMenu | $1910 | SetCtlValue
+| $0A0F | GetMenuBar | $2F0F | InitPalette | $1A10 | GetCtlValue
+| $0B0F | MenuRefresh | $300F | EnableMitem | $1B10 | SetCtlParams
+| $0C0F | FlashMenuBar | $310F | DisableMitem | $1C10 | GetCtlParams
+| $0D0F | InsertMenu | $320F | CheckMitem | $1D10 | DragRect
+| $0E0F | DeleteMenu | $330F | SetMitemMark | $1E10 | GrowSize
+| $0F0F | InsertMitem | $340F | GetMitemMark | $1F10 | GetCtlDPage
+| $100F | DeleteMitem | $350F | SetMitemStyle | $2010 | SetCtlAction
+| $110F | GetSysBar | $360F | GetMitemStyle | $2110 | GetCtlAction
+| $120F | SetSysBar | $370F | SetMenuID | $2210 | SetCtlRefCon
+| $130F | FixMenuBar | $380F | SetMitemID | $2310 | GetCtlRefCon
+| $140F | CountMitems | $390F | SetMenuBar | $2410 | EraseControl
+| $150F | NewMenuBar | $3A0F | SetMitemName | $2510 | DrawOneCtl
+:::
+
+*(continued)*

@@ -1,0 +1,43 @@
+$6804              SetRectRgn
+                   Destroys previous region information by setting a specified region to a specified
+                   rectangle. If the inputs do not describe a valid rectangle, the region is set to the
+                   empty region. If the original region was not rectangular, the region is resized.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       rgnHandle       --·       Long-HANDLE to region being set
+
+            left                   Word-INTEGER; left X coordinate for rectangle
+            top                    Word-INTEGER; top Y coordinate for rectangle
+           right                   Word-INTEGER; right X coordinate for rectangle
+          bottom                   Word-INTEGER; bottom Y coordinate for rectangle
+                               f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - f- SP
+                               I
+Errors             Memory Manager errors              Returned unchanged
+
+C                    extern pascal void SetRectRgn(rgnHandle,left,top,right,bottom)
+
+                     RgnHandle         rgnHandle;
+
+                     Integer         left ;
+
+                     Integer        top ;
+
+                     Integer         right;
+
+                     Integer        bottom;
+
+
+
+
+16-248      QuickDraw II routines
+

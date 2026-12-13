@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 490
+folio: "24-12"
+---
+
+### Tool table
+
+The form the tool table must take is shown in Figure 24-1.
+
+:::{figure} figures/figure-24-1.png
+:label: fig-24-1
+Tool table
+:::
+
+Thus, in assembly language the table looks like this:
+
+`dc i'NumToolsRequired'`
+
+`dc i'ToolNum1,MinVersion'`
+
+`dc i'ToolNum2,MinVersion'`
+
+`...`
+
+`dc i'ToolNumN,MinVersion'`
+
+The format of the *minVersion* word is as follows:
+
+High-order byte = Major version
+Low-order byte = Minor version
+
+Thus, a value of $0201 means a major version of 2 and a minor version of 1, and is commonly referred to as "Version 2.1."

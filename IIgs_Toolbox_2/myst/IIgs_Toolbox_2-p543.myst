@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 543
+folio: "25-39"
+---
+
+::::{routine} $0C0E Desktop
+Controls the addition of regions to and subtraction of regions from the desktop and controls the current desktop pattern. The values for the *deskTopOp* and *dtParam* parameters are shown in Table 25-5.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result if necessary"]
+- [word, deskTopOP, "Operation to perform"]
+- [long, dtParam, "Parameter needed for operation"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retParam, "Possible return parameter (see Table 25-5)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer Desktop (deskTopOP, dtParam)
+
+Word     deskTopOP;
+LongWord     dtParam;
+:::
+::::
+
+(continued)

@@ -1,0 +1,30 @@
+$1204              SetSCB
+                   Sets the SCB (scan line control byte) to a specified value.
+
+Parameters
+
+Stack before call
+    previous contents
+         scanline               Word-INTEGER; scan line whose SCB is to be set
+          newSCB                Word-INTEGER; new value for SCB
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             $0452       badScanLine           Invalid scan line number; 0 to 199 are valid
+
+C                  extern pascal void SetSCB (s canLine , newSCB )
+
+                   Word        scan Line ;
+
+                   Word        newSCB ;
+
+
+
+
+16-250    QulckDraw II routines
+

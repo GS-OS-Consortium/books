@@ -1,0 +1,29 @@
+$4404              Set Graf Pro cs
+                   Sets the gra}Procs field of the current GrafPort to a specified value.
+
+Parameters
+
+Stack before call
+    previous contents
+
+      grajProcsPtr              Long-POINTER to gra}Procs record
+
+                            f-- SP
+
+
+Stack after call
+
+ previous contents
+- - - -- - - - f-- SP
+                           I
+Errors             None
+
+C                  extern pascal void SetGrafProcs (grafProcsPtr )
+
+                   QDProcsPtr        grafP r ocsPtr ;
+
+
+
+
+                                                                          QuickDraw II routines   16-229
+

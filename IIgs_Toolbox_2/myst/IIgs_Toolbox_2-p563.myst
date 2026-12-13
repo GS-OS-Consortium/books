@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 563
+folio: "25-59"
+---
+
+::::{routine} $350E GetInfoRefCon
+Returns the value of a specified window's *winInfoRefCon* field (the value associated with the draw information bar routine). The field is reserved for application use.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoRefCon, "Value passed to draw information bar routine"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal LongWord GetInfoRefCon (theWindowPtr)
+
+GrafPortPtr       theWindowPtr;
+:::
+::::

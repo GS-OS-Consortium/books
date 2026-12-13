@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 339
+folio: "19-7"
+---
+
+::::{routine} $0907 SchAddTask
+Adds a task to the Scheduler queue. The queue has space for four items, enough to support the Desk Manager as well as other small interrupt handlers.
+
+The Scheduler uses a JSL to launch the procedure pointed to by *taskPtr*. If the task can't be added to the queue because the queue is already full, *onQueueFlag* will be FALSE.
+
+:::{note} The Scheduler is not designed to support multitasking.
+:::
+
+When the busy flag is decremented to 0, the tasks in the queue are executed in the posted order.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, taskPtr, "POINTER to task to be added"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, onQueueFlag, "BOOLEAN; TRUE if task added to Scheduler's queue, FALSE if queue was full"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean SchAddTask(taskPtr)
+
+VoidProcPtr       taskPtr;
+:::
+::::

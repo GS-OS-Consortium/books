@@ -1,0 +1,42 @@
+Fonts and text in QuickDraw II
+This section contains a detailed description of the handling of fonts and text in
+QuickDraw II, including the definition of an Apple IIGS font.
+•:• Note: Most application writers, most of the time, will not need any more
+    information than is included in the previous sections about text handling in
+    QuickDraw II. But if you are designing a font, writing a font editor, or using
+    unusual fonts or an usually large variety of fonts, you'll need the information
+    presented in this section.
+•:• Macintosh programmers: The treatment of text drawing and text measurement
+    on the Apple IIGS is similar to their treatment on the Macintosh. The IIGS font
+    definition is similar to that of the Macintosh, and a simple conversion algorithm
+    allows the IIGS to use any font developed for the Macintosh. Most Macintosh
+    QuickDraw text calls are duplicated precisely in QuickDraw II. Any differences
+    are due to one or more of the following:
+   • Some information has been added to the beginning of the font definition.
+   • Because Macintosh-like resources do not exist, the IIGS Font Manager performs
+     differently from the Macintosh Font Manager.
+   • Some bounding box calls (TextBounds and its siblings) missing from
+     Macintosh QuickDraw have been added.
+   • Some calls-DrawCString, CStringWidth, and the like-have been added to
+     handle the C string data type (a sequence of characters terminated by a O byte).
+   • The Font Manager is not closely integrated with QuickDraw II. (The interaction
+     between QuickDraw II and the Font Manager is quite different).
+   • QuickDraw II does not scale text. However, the Font Manager can scale fonts as
+     required.
+
+
+Font definition
+An Apple IIGS font consists of a variable-length header, followed by a Macintosh font
+record (this embedded Macintosh font is referred to as the MF part of the IIGS font).
+The header is of variable length to allow extra information to be added in the future.
+The MF part of a IIGS font is exactly like a Macintosh font, except for one thing-the
+high-order and low-order bytes of integers. The Macintosh's 68000 microprocessor
+stores integers with the high-order byte first (that is, high-order byte at lower
+memory location); the IIGS 's 65816 microprocessor stores them with low-order byte
+first. In converting a Macintosh font to a IIGS font, the high-order and low-order
+bytes of each integer are swapped. This does not apply to the font strike (called
+bitlmage in the font definition), which can be used as is.
+Apple IIGS font definition
+The IIGS font record is shown in Figure 16-25.
+                                                              Fonts and text In QulckDraw II   16-41
+

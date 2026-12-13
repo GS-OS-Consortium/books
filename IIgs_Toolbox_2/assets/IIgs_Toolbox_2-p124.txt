@@ -1,0 +1,36 @@
+$5804              FrameOval
+                   Draws the frame of a specified oval using the current pen mode, pen pattern, and pen
+                   size. Only pixels entirely within the rectangle are affected.
+
+
+                   Important
+                   If a region Is open, this command contributes to the region definition; this can
+                   cause Memory Manager errors to occur.
+
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rectPtr              Long-POINTER to RECT defining enclosing rectangle
+
+
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - ~ SP
+                          I
+Errors             Memory Manager errors            Returned unchanged
+
+C                  extern pascal void FrameOval( rectPt r)
+
+                   Rect *rectPtr ;
+
+
+
+
+16-102    QulckDraw II routines
+

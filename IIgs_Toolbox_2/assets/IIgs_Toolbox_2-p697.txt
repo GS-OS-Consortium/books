@@ -1,0 +1,64 @@
+menu bar: The horizontal strip at the top of the         minipalette: In Super Hi-Res 640 mode, a
+screen that contains menu titles for the pull-down       quarter of the color table. Each pixel in 640 mode
+menus.                                                   can have one of four colors specified in a
+                                                         mini palette.
+menu bar record: A data structure that contains
+the menu position, color, menu lists, item lists,        Miscellaneous Tool Set: The Apple IIGS tool set
+and other flags the Menu Manager needs to                that includes mostly system-level routines that
+manage menus.                                            must be available for other tool sets.
+menu definition procedure: A procedure used              missing character: In a font, a character that
+to define the appearance and behavior of a custom        does not have a defined symbol.
+menu.
+                                                         missing symbol: In a font, the symbol
+menu ID: A number in the menu record that                substituted for any ASCII value for which the font
+identifies an individual menu.                           does not have a defined symbol. In the Apple IIGS
+                                                         system font, the missing symbol is a box
+menu item: On a menu, the text of a command
+                                                         containing a question mark.
+or a line dividing groups of choices.
+                                                         modal dialog box: A dialog box that puts the
+menu line: A line of text plus code characters
+                                                         machine in a state where the user cannot execute
+that defines the appearance of a particular menu
+                                                         functions outside of the dialog box until the dialog
+title.
+                                                         box is closed. Compare modeless dialog box.
+Menu Manager: The Apple IIGS Tool Set that
+                                                         mode: A state of a computer or system that
+maintains the pull-down menus and the items in
+                                                         determines its behavior. A manner of operating.
+the menus.
+                                                         modeless dialog box: A dialog box that does
+menu record: A data structure that provides
+                                                         not require the user to respond before doing
+information about one of the menus in a menu
+                                                         anything else. Unlike a modal dialog box, it is
+bar.
+                                                         possible to keep working even if the box is still in
+m flag: One of three flags in the 65816                  use. Compare modal dialog box.
+microprocessor's Processor Status register that
+                                                         modifier keys: The Shift, Caps Lock, Control,
+controls execution mode. When the m flag is set to
+                                                         Option, and Apple keys. Such keys do not generate
+1, the accumulator is 8 bits wide; otherwise, it is 16
+                                                         a keyboard event by themselves; rather, their
+bits wide. See also e flag, x flag.
+                                                         states are recorded whenever another event is
+MHz: See megahertz.                                      posted.
+microprocessor: A central processing unit that           monospaced: Said of a font whose character
+is contained in a single integrated circuit. The         widths are all identical. Compare proportionally
+Apple JIGS uses a 65C816 microprocessor.                 spaced.
+minimum blink interval: The minimum time                 mouse: A small device the user moves around on
+between blinks of the caret.                             a flat surface next to the computer. The mouse
+                                                         controls a pointer on the screen whose
+minimum version number: The minimum
+                                                         movements correspond to those of the mouse.
+version of a particular tool set that an application
+                                                         The pointer selects operations, moves data, and
+needs to function.
+                                                         draws graphic objects.
+
+
+
+                                                                                         Glossary        G-17
+

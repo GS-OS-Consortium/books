@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 374
+folio: "21-14"
+---
+
+::::{routine} $1008 FFSoundStatus
+Returns the status of all 15 sound generators. Any bit position set to 1 in the status word returned from the function call signifies that the corresponding generator is active. The format of the status word returned is the same as that of the stop-sound mask as illustrated in Figure 21-6 in the section "FFStopSound," with bit 0 corresponding to generator 0, bit 1 corresponding to generator 1, and so on.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genStatusInfo, "Status of all generators (bit 0 = generator 0 and so on)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word FFSoundStatus ()
+:::
+::::

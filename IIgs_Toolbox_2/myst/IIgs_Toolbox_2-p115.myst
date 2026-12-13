@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 115
+folio: "16-93"
+---
+
+::::{routine} $5F04 EraseRRect
+Erases the interior of a specified round rectangle by filling it with the background pattern.
+
+The corners of the round rectangle are sections of an oval defined by *ovalHeight* and *ovalWidth*. For more information, see Figure 16-12 in the section "Rectangles" in this chapter.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- [word, ovalWidth, "INTEGER; width, in pixels, of oval defining rounded corners"]
+- [word, ovalHeight, "INTEGER; height, in pixels, of oval defining rounded corners"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EraseRRect (rectPtr, ovalWidth, ovalHeight)
+
+Rect *rectPtr;
+
+Word ovalWidth;
+
+Word ovalHeight;
+:::
+::::

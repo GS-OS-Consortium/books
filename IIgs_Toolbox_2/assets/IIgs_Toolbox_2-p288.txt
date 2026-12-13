@@ -1,0 +1,33 @@
+$AD04                StringBounds
+                     Puts the string bounds rectangle of a specified Pascal-type string into a specified
+                     buffer.
+
+Parameters
+
+Stack before call
+    previous contents
+         stringPtr                 Long-POINTER to Pascal-type     string
+
+         resultPtr                 Long-POINTER to space for RECT defining rectangle
+
+                               f- SP
+
+
+Stack after call
+
+ previous contents
+- - - - - - - - - f- SP
+                               I
+Errors               None
+
+C                    extern pascal void StringBounds(stringPtr,resultPtr)
+
+                     Pointer        stringPtr;
+
+                     Rect *resultPtr;
+
+
+
+
+16-266     QulckDraw II routines
+

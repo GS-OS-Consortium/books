@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 670
+folio: "C-6"
+---
+
+### Tool set startup order
+
+Because each tool set depends on the presence of other tool sets, certain tool sets must be started up in a prescribed order for others to work. This order is shown in Table C-2, with tool sets lower on the list depending on the presence of all the tool sets higher on the list. Thus, all tool sets from the Tool Locator through the Control Manager must be started up before the Menu Manager.
+
+When you shut the tools down before you quit your application, you must shut them down in the reverse order from that in which they were started up; that is, the last one started up must be shut down first, the next-to-last started up shut down next, and so on.
+
+:::{note} Startup order
+The startup order given in Table C-2 differs in some minor respects from that given in Chapter 2. Use the order given in Table C-2. For further updates, refer to {iigs}`Apple IIGS` Technical Note #12.
+:::
+
+:::{table} Tool set startup order
+| Tool set number | Tool set name
+| --- | ---
+| $01 &nbsp; #01 | Tool Locator
+| $02 &nbsp; #02 | Memory Manager
+| $03 &nbsp; #03 | Miscellaneous Tool Set
+| $04 &nbsp; #04 | QuickDraw II
+| $06 &nbsp; #06 | Event Manager
+| $0E &nbsp; #14 | Window Manager
+| $10 &nbsp; #16 | Control Manager
+| $0F &nbsp; #15 | Menu Manager
+| $14 &nbsp; #20 | LineEdit Tool Set
+| $15 &nbsp; #21 | Dialog Manager
+| $17 &nbsp; #23 | Standard File Operations Tool Set
+| $16 &nbsp; #22 | Scrap Manager
+| $05 &nbsp; #05 | Desk Manager
+| $1C &nbsp; #28 | List Manager
+| $1B &nbsp; #27 | Font Manager
+| $13 &nbsp; #19 | Print Manager
+:::
+
+:::{note} QuickDraw II Auxiliary
+If you are using QuickDraw II Auxiliary, it must be started up after QuickDraw II.
+:::
+
+You may assume that tool sets other than those listed in Table C-2 do not need to be started up in any particular order; that is, they may be started up or shut down at any time.

@@ -1,0 +1,34 @@
+$4004              SetRgnSave
+                   Sets the rgnSave field in the Grafi>ort to a specified value.
+
+
+                   Warning
+                   This Is an Internal routine that should not be used by application programs,
+
+
+Parameters
+
+Stack before call
+     previous contents
+
+--    rgnSaveValue              Long-HANDLE; new value of rgnSave field
+
+                            (-SP
+
+
+Stack after call
+
+     previous contents
+- - - - -- - - (- SP
+                            I
+Errors             None
+
+C                  extern pascal void SetRgnSave (rgnS a v eValue )
+
+                   Handle       rgnSaveVa l ue;
+
+
+
+
+                                                                          QuickDraw II routines   16-249
+

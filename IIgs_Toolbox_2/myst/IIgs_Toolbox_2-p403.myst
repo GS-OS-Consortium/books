@@ -1,0 +1,60 @@
+---
+title: ""
+pdf_page: 403
+folio: "22-5"
+---
+
+640 mode
+
+```
+GetDialog640   start
+               using            Strings
+
+               dc      i'0,0,114,400'
+               dc      i'-1'
+               dc      i4'0'
+               dc      i4'OpenBut640'
+               dc      i4'CloseBut640'
+               dc      i4'NextBut640'
+               dc      i4'CancelBut640'
+               dc      i4'Scroll640'
+               dc      i4'Path640'
+               dc      i4'Files640'
+               dc      i4'Prompt640'
+               dc      i4'0'
+OpenBut640     dc      i'1'
+               dc      i'53,265,65,375'
+               dc      i'ButtonItem'
+               dc      i4'OpenStr'
+               dc      i'0'
+               dc      i'0'
+               dc      i4'0'
+CloseBut640    dc      i'2'
+               dc      i'71,265,83,375'
+               dc      i'ButtonItem'
+               dc      i4'CloseStr'
+               dc      i'0'
+               dc      i'0'
+               dc      i4'0'
+NextBut640     dc      i'3'
+               dc      i'27,265,39,375'
+               dc      i'ButtonItem'
+               dc      i4'DriveStr'
+               dc      i'0'
+               dc      i'0'
+               dc      i4'0'
+CancelBut640   dc      i'4'
+               dc      i'97,265,109,375'
+               dc      i'ButtonItem'
+               dc      i4'CancelStr'
+               dc      i'0'
+               dc      i'0'
+               dc      i4'0'
+Scroll640      dc      i'5'
+               dc      i'28,214,110,238'
+               dc      i'ScrollBarItem'
+               dc      i4'0'
+               dc      i'0'
+               dc      i'3'
+               dc      i4'0'
+```

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 646
+folio: "25-142"
+---
+
+:::{table} Window Manager data structures
+| Name | Offset | Type | Definition
+| **WindRec (window record)** | | |
+| wNext | $00 | GrafPortPtr | Pointer to next window record
+| port | $04 | GrafPort | Window's port
+| wPadding | $AE | 16 bytes | Space for possible future expansion
+| wStrucRgn | $BE | RgnHandle | Region of frame plus content
+| wContRgn | $C2 | RgnHandle | Content region
+| wUpdateRgn | $C6 | RgnHandle | Update region
+| wControls | $CA | CtlRecHndl | Window's control list
+| wFrameCtrls | $CE | CtlRecHndl | Window frame's control list
+| wFrame | $D2 | Word | Bit flags
+| **WindColor (window color table)** | | |
+| frameColor | $00 | Word | Color of window frame
+| titleColor | $02 | Word | Color of title and bar
+| tBarColor | $04 | Word | Color and pattern of title bar
+| growColor | $06 | Word | Color of grow box
+| infoColor | $08 | Word | Color of information bar
+| **ParamList (NewWindow parameter list)** | | |
+| paramLength | $00 | Word | Total number of bytes in parameter table
+| wFrameBits | $02 | Word | Bit flag that describes window
+| wTitle | $04 | Pointer | Pointer to window's title
+| wRefCon | $08 | LongWord | Reserved for application use
+| wZoom | $0C | Rect | Size and positon of content
+| wColor | $14 | WindColorPtr | Pointer to window's color table
+| wYOrigin | $18 | Integer | Content's vertical origin
+| wXOrigin | $1A | Integer | Content's horizontal origin
+| wDataH | $1C | Word | Height of entire document
+| wDataW | $1E | Word | Width of entire document
+| wMaxH | $20 | Word | Maximum height of content allowed by GrowWindow
+| wMaxW | $22 | Word | Maximum width of content allowed by GrowWindow
+:::

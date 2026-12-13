@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 106
+folio: "16-84"
+---
+
+::::{routine} $7804 EmptyRgn
+Indicates whether a specified region is empty.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, emptyFlag, "BOOLEAN; TRUE if region is empty, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Boolean EmptyRgn (rgnHandle)
+
+RgnHandle       rgnHandle;
+```
+:::
+::::

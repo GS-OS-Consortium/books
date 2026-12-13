@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 128
+folio: "16-106"
+---
+
+::::{routine} $5D04 FrameRRect
+Draws the frame of a specified round rectangle using the current pen mode, pen pattern, and pen size. Only pixels entirely within the rectangle are affected.
+
+:::{important}
+If a region is open, this command contributes to the region definition; this can cause Memory Manager errors to occur.
+:::
+
+The corners of the round rectangle are sections of an oval defined by *ovalHeight* and *ovalWidth*. For more information, see Figure 16-12 in the section "Rectangles" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- [word, ovalWidth, "width, in pixels, of oval defining rounded corners"]
+- [word, ovalHeight, "height, in pixels, of oval defining rounded corners"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void FrameRRect (Rect *rectPtr, Word ovalWidth, Word ovalHeight);
+
+Rect *rectPtr;
+
+Word ovalWidth;
+
+Word ovalHeight;
+:::
+::::

@@ -1,0 +1,43 @@
+$0507              SchReset
+                   Resets the Scheduler; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0607              SchStatus
+                   Indicates whether the Scheduler is active.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+        activeFlag             Word-BOOLEAN; TRUE if Scheduler active, FALSE if inactive
+                             f-SP
+
+Errors             None
+
+C                  extern pascal Boolean SchStat us()
+
+
+
+
+19-6      Scheduler housekeeping routines
+

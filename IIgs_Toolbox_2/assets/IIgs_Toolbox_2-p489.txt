@@ -1,0 +1,45 @@
+$0E01              LoadTools
+                   Ensures that specified system tool sets are available and checks that the tool sets have
+                   at least a specified minimum version number. The call needs, as input, a pointer
+                   to a tool table. The tool table lists the total number of tool sets, the number of each
+                   tool set needed, and the minimum acceptable version number of each tool set.
+                   The structure of the tool table is illustrated in Figure 24-1. The numbers of the tool sets
+                   are given in Table 24-2.
+
+
+                   Important
+                   RAM-based tools are loaded from the TOOLS subdirectory of the SYSTEM
+                   directory. Each tool set is a load file of type SBA and Is named after its decimal
+                   tool set number (Tool 23 is in a file named TOOL023, and so on) .
+
+
+Parameters
+
+Stack before call
+    previous contents
+         toolTablePtr             Long-POINTER to table of tool set numbers
+
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors             $0001         to o lNotFoundErr Specified tool set not found
+                   $0010         toolVersionErr       Specified minimum version not found
+                   System Loader errors               Returned unchanged
+                   ProDOS errors                      Returned unchanged
+
+C                  extern pascal void LoadTool s( tool Tab l e Ptr )
+
+                   Pointer         toolTablePtr ;
+
+                                                                                                  (continued)
+
+
+
+
+                                                                          Tool Locator routines        24-11
+

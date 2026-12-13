@@ -1,0 +1,35 @@
+$0AOC              SetOutGlobals
+                   Sets the global parameters for the output device.
+
+Parameters
+
+Stack before call
+    prevtous contents
+        andMask                 Word-Global AND mask for output device Oow-order byte only)
+         orMask                 Word-Global OR mask for output device Oow-order byte only)
+                            ~SP
+
+
+Stack after call
+
+    prevtous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void SetOutGlobals(andMask ,orMask)
+
+                   Word        andMask;
+
+                   Word        orMask ;
+
+                   You can also use the following alternate form of the call:
+                   extern pascal void SetOut Globals(mask)
+
+                   TxtMaskRec         mask;
+
+
+
+
+                                                                        Text Tool Set routines   23-37
+

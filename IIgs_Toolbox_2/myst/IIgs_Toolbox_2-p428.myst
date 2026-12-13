@@ -1,0 +1,54 @@
+---
+title: SFPutFile
+pdf_page: 428
+folio: "22-30"
+---
+
+::::{routine} $0A17 SFPutFile
+Displays the standard Save File dialog box and returns information about the name of the file to be saved.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whereX, "INTEGER; X coordinate of upper left corner of dialog box"]
+- [word, whereY, "INTEGER; Y coordinate of upper left corner of dialog box"]
+- [long, promptPtr, "POINTER to string to display at top of dialog box"]
+- [long, origNamePtr, "POINTER to string holding name that appears as default"]
+- [word, maxLen, "INTEGER; maximum number of characters user may type"]
+- [long, replyPtr, "POINTER to a reply record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SFPutFile (whereX, whereY, promptPtr,
+     origNamePtr, maxLen, replyPtr)
+
+     Integer          whereX;
+
+     Integer          whereY;
+
+     Pointer          promptPtr;
+
+     Pointer          origNamePtr;
+
+     unsigned int     maxLen;
+
+     SFReplyRecPtr    replyPtr;
+```
+:::
+::::

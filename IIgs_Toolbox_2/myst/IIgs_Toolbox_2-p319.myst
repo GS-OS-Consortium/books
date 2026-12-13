@@ -1,0 +1,41 @@
+---
+title: Using the SANE Tool Set
+pdf_page: 319
+folio: "18-3"
+---
+
+## Using the SANE Tool Set
+
+This section discusses how the SANE Tool Set routines fit into the general flow of an application and gives you an idea of which routines you'll need to use under normal circumstances. Each routine is described in detail later in this chapter.
+
+The SANE Tool Set depends upon the presence of the tool sets shown in Table 18-2 and requires that at least the indicated version of the tool set be present.
+
+:::{table} SANE Tool Set—other tool sets required
+| Tool set number | Tool set name | Minimum version needed
+|---|---|---
+| $01 #01 | Tool Locator | 1.0
+| $02 #02 | Memory Manager | 1.0
+:::
+
+The first SANE Tool Set call that your application must make is {call}`SANEStartUp`. Conversely, when you quit your application, you must call {call}`SANEShutDown`.
+
+You can program with the SANE tool set using any assembler that generates code for the {iigs}`Apple IIGS`. The equate file `SANE.equs` and the macro file `M16.SANE` help you use SANE with the {iigs}`Apple IIGS` Programmer's Workshop (APW) assembler.
+
+:::{note} The APW C Compiler fully supports SANE and includes C interfaces to all SANE tool set routines.
+:::
+
+The following code for a binary operation illustrates a typical invocation of a SANE function:
+
+```
+           PUSHLONG        <4-byte source operand address>
+
+           PUSHLONG        <4-byte destination operand address>
+
+           PUSHWORD        <OpWord>
+
+           (SANE macro)
+```
+
+Some SANE operations require different numbers of arguments, some pass 16-bit integer arguments by value, and some return results in the X, Y, and status registers.
+
+The following example illustrates the use of the numeric scanner and formatter. The procedure accepts as an argument an ASCII string representing a number of degrees and returns the trigonometric sine of the argument as a numeric ASCII string. Both input and output are Pascal strings; that is, byte 0 gives the length, and byte 1 contains the first character in the string. The caller of the procedure pushes the address of the input string and performs a JSR to SINE. The procedure overwrites the input string with the result (whose length may be as large as 80) and clears the stack. SINE uses {call}`SANEFP816`, {call}`SANEElems816`, and {call}`SANEDecStr816`, which are the three principal functions in the SANE Tool Set.

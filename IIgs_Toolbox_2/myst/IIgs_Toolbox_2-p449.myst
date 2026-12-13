@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 449
+folio: "23-19"
+---
+
+::::{routine} $210C ErrWriteCString
+Combines a pointed-to C-type string (string terminates with $00) with the output global masks and then writes the string to the error output text device.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, cStrPtr, "POINTER to C-type string to be written"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+
+:::{c}
+extern pascal void ErrWriteCString (cStrPtr)
+
+    Pointer cStrPtr;
+:::
+::::

@@ -1,0 +1,65 @@
+event code: A numeric value assigned to each           family name: The name identifying a font
+event by the Event Manager. Compare task code.         family. For example, the font family named
+                                                       Helvetica includes 10-point Helvetica, 12-point
+event-driven program: A program that
+                                                       Helvetica Bold, and 36-point Helvetica
+responds to user inputs in real time by repeatedly
+                                                       Underlined. See also font family.
+testing for events. An event-driven program does
+nothing until it detects an event such as a click of   family number: The number identifying a font
+the mouse button.                                      family. There is a one-to-one correspondence
+                                                       between family number and family name; that is,
+Event Manager: The Apple IIGS tool set that
+                                                       any two fonts with the same family number should
+detects events as they happen and passes the
+                                                       have the same family name.
+events to the application or appropriate event
+handler, such as TaskMaster or GetNextEvent.           FamSpecBits: A bit flag in the Font Manager that
+                                                       restricts the range of font families available to a
+event mask: A parameter passed to an Event
+                                                       calling routine.
+Manager routine to specify which types of events
+the routine should apply to.                           FamStatBits: A bit flag in the Font Manager that
+                                                       reports on the status of a font family.
+event message: A field in the event record that
+contains additional information about the event.       file: Any named, ordered collection of
+                                                       information stored on a disk. Application
+event queue: A list of pending events
+                                                       programs and operating systems on disks are
+maintained by the Event Manager.
+                                                       examples of files; so also are text or graphics
+event record: The internal representation of an        materials created by applications and saved on
+event, through which your program learns all           disks. Text and graphics files are also called
+pertinent information about that event.                documents .
+event type: The type of event reported to the          filename: The string of characters that identifies
+Event Manager.                                         a particular file within its directory. ProDOS
+                                                       filenames may be up to 15 characters long.
+execution environment: See operating
+                                                       Compare pathname.
+environment.
+                                                       file type: An attribute of a ProDOS file that
+execution mode: One of two general states of
+                                                       characterizes its contents and indicates how the
+execution of the 65C816 processor: native mode
+                                                       file may be used. On disk, file types are stored as
+and 6502 emulation mode.
+                                                       numbers; in a directory listing, they are often
+expansion slot: See slot.                              displayed as three-character or single-word
+                                                       mnemonic codes. Compare auxiliary type.
+Extended value: An 80-bit signed floating-point
+value with 64 bits of fraction.                        filllng: In QuickDraw II, using a specified pattern
+                                                       and the drawing mask to fill the interior of a shape.
+extended task event record: A data structure
+based on the event record that contains                fill mode: A display option in Super Hi-Res 320
+information used and returned by TaskMaster.           mode. In fill mode, pixels in memory with the
+                                                       value O are automatically assigned the color of the
+FALSE: Zero. The result of a Boolean operation.
+                                                       previous nonzero pixel on the scan line; the
+The opposite of 1RUE.
+                                                       program thus need assign explicit pixel values only
+                                                       to change pixel colors.
+
+
+
+G-1 O      Glossary
+

@@ -1,0 +1,30 @@
+$0B04        GrafOff
+             Turns off the Super Hi-Res graphics mode. The routine affects only the bit in the New
+             Video register that affects what is displayed. It does not change the linearization bit in
+             the field. See the Apple JIGS Hardware Reference for more information.
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            extern pascal void GrafOff ()
+
+
+
+
+$0A04        GrafOn
+             Turns on the Super Hi-Res graphics mode. The routine affects only the bit in the New
+             Video register that affects what is displayed. It does not change the linearization bit in
+             the field. See the Apple JIGS Hardware Reference for more information.
+
+Parameters   The stack is not affected by this call. There are no input or output parameters.
+
+Errors       None
+
+C            extern pascal void GrafOn ()
+
+
+
+
+                                                                   QuickDraw II ro utines       16-155
+

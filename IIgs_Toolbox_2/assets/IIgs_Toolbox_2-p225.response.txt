@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 225
+folio: "16-203"
+---
+
+::::{routine} $7604 RectInRgn
+Checks whether a specified rectangle intersects a specified region.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- [long, rgnHandle, "HANDLE to region"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, encloseFlag, "BOOLEAN; TRUE if intersection encloses at least a pixel,<br>FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Boolean RectInRgn (rectPtr, rgnHandle);
+
+Rect *rectPtr;
+
+RgnHandle rgnHandle;
+:::
+::::

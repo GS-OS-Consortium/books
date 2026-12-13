@@ -1,0 +1,30 @@
+$8204              SetSysFont
+                   Sets a specified font as the system font. The default system font is used unless this call
+                   is made. A handle to the system font is placed in the JontHandle field of each
+                   GraEPort when it is opened or initialized.
+
+Parameters
+
+Stack before call
+    previous contents
+      JontHandle               Long-HANDLE to font that will be system font
+
+                            <-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - (- SP
+                           I
+Errors             None
+
+C                   extern pasca l void SetSysFont (f ontHa ndle )
+
+                    FontHndl       font Handle ;
+
+
+
+
+16-256     QulckDraw II routines
+

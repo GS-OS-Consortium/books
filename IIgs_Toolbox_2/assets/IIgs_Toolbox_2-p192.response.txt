@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 192
+folio: "16-170"
+---
+
+::::{routine} $C304 KillPoly
+Disposes of a specified polygon.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon to be killed"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void KillPoly (polyHandle)
+
+Handle          polyHandle;
+:::
+::::

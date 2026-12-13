@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 336
+folio: "19-4"
+---
+
+::::{routine} $0107 SchBootInit
+Initializes the Scheduler; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0207 SchStartUp
+Starts up the Scheduler for use by an application.
+
+:::{note} At the time of publication, the SchStartUp call was not an absolute requirement, because the Tool Locator automatically started up the Scheduler at boot time. However, you should make the call anyway, to guarantee that your application remains compatible with all future versions of the system.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SchStartUp()
+:::
+::::

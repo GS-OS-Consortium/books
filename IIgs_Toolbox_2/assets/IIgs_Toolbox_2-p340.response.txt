@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 340
+folio: "19-8"
+---
+
+::::{routine} $0A07 SchFlush
+Flushes all tasks in the Scheduler's queue.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+## Scheduler summary
+
+The Scheduler does not contain any predefined constants, data structures, or tool set error codes.

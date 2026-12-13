@@ -1,0 +1,28 @@
+$5904              PaintOval
+                   Paints the interior of a specified oval using the current pen mode and pen pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+         rectPtr               Long-POINTER to RECT defining enclosing rectangle
+
+                           ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                           I
+Errors             None
+
+C                  extern pascal void PaintOval ( rectPtr)
+
+                   Rect *rectPtr ;
+
+
+
+
+                                                                       QuickDraw II routines     16-189
+

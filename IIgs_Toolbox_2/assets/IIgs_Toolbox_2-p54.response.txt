@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 54
+folio: "16-32"
+---
+
+### Color tables and palettes
+
+Pixels contain only two or four bits, and it takes 12 bits to specify a master color value. Thus, applications cannot use master color values to directly specify pixel colors. Instead, the pixel value is a two- or four-bit offset into a color table.
+
+A color table is a table of 16 two-byte entries. Each entry in the table is a master color value; any of the 4,096 possible color values may appear in any position in the color table. The colors available to the application, as specified in its color tables, constitute its **palette**.
+
+Pixels in 320 mode are represented in memory by four-bit integers. For each pixel, that four-bit value is used as an offset into a color table. With four bits, there are 16 possible pixel values, so the available colors for each pixel in 320 mode equals 16—the entire color table—as shown in Figure 16-20.
+
+:::{figure} figures/figure-16-20.png
+:label: fig-16-20
+Accessing the color table in 320 mode
+:::

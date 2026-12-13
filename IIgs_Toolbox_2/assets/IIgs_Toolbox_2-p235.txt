@@ -1,0 +1,30 @@
+$A204              SetBackColor
+                   Sets the bgColor (background color) field in the GrafFort to a specified value.
+                   Background color has either a two- or a four-bit value, depending on the port SCB. If
+                   the port SCB indicates 320 mode, the lower four bits of backColorare used. If the
+                   port SCB indicates 640 mode, the lower two bits of backColor are used.
+
+Parameters
+
+Stack before call
+    previous contents
+         backColor              Word-INTEGER; background color
+                           f- SP
+
+
+Stack after call
+
+ previous contents
+- -- - - - - - f- SP
+                           I
+Errors             None
+
+C                  exter n pasc a l void SetBackColor (b a ckColor )
+
+                   Word        backColor ;
+
+
+
+
+                                                                       QuickDraw II routines     16-213
+

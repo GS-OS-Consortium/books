@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 551
+folio: "25-47"
+---
+
+::::{routine} $510E EndInfoDrawing
+Puts the Window Manager back into a global coordinate system. Call this routine after a {call}`StartInfoDrawing` call and before any other calls to the Window Manager.
+
+:::{important}
+Calling any Window Manager routine between a {call}`StartInfoDrawing` call and an {call}`EndInfoDrawing` call may result in system failure.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EndInfoDrawing()
+:::
+::::
+
+::::{routine} $1F0E EndUpdate
+Restores the normal visible region of a specified window's GrafPort that was changed by a {call}`BeginUpdate` call.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EndUpdate (theWindowPtr)
+
+    GrafPortPtr       theWindowPtr;
+:::
+::::

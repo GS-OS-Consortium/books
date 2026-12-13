@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 249
+folio: "16-227"
+---
+
+::::{routine} $D004 SetFontID
+Sets the *fontID* field in the GrafPort. This routine does not change the current font.
+
+SetFontID is designed for use by the Font Manager for the benefit of the picture routines. The picture routines use the font ID to try to find the font the application really wanted to draw with, rather than the one that was available when the picture was recorded.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontID, "Font ID"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetFontID (fontID)
+
+FontID        fontID;
+:::
+<span></span>
+::::

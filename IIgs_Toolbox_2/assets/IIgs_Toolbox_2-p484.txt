@@ -1,0 +1,45 @@
+$0501              TLReset
+                   Resets the Tool Locator and all other ROM-based tool sets when the system is reset;
+                   called only by the system firmware.
+
+
+                   Warning
+                   An application must never make this call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output parameters.
+
+Errors             None
+
+C                  Call must not be made by an application.
+
+
+
+
+$0601              TLStatus
+                   Indicates whether the Tool Locator is active.
+
+Parameters
+
+Stack before call
+
+    previous contents
+       wordspace             Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+        activeFlag           Word-BOOLEAN; TRUE (Tool Locator is always active)
+                            ~SP
+
+Errors             None
+
+C                  extern pascal Boolean TLStatus ()
+
+
+
+
+24-6      Tool Locator housekeeping routines
+

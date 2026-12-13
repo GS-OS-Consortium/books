@@ -1,0 +1,37 @@
+---
+title: GetErrorDevice
+pdf_page: 453
+folio: "23-23"
+---
+
+::::{routine} $140C GetErrorDevice
+Returns the type of driver installed as the error output device. For BASIC or Pascal device drivers, also returns the slot number; for RAM-based drivers, returns a pointer to the jump table.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, deviceType, "Error output device type (0 = BASIC, 1 = Pascal, 2 = RAM-based)"]
+- [long, ptrOrSlot, "Slot number for BASIC or Pascal driver, or<br>POINTER to jump table for RAM-based driver"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal DeviceRec GetErrorDevice()
+:::
+::::

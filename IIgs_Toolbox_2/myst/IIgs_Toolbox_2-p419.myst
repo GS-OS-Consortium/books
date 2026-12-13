@@ -1,0 +1,49 @@
+---
+title: SFGetFile
+pdf_page: 419
+folio: "22-21"
+---
+
+::::{routine} $0917 SFGetFile
+Displays the standard Open File dialog box and returns information about the file selected by the user.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whereX, "X coordinate of upper left corner of dialog box"]
+- [word, whereY, "Y coordinate of upper left corner of dialog box"]
+- [long, promptPtr, "POINTER to string to display at top of dialog box"]
+- [long, filterProcPtr, "POINTER to filter procedure; NIL for none"]
+- [long, typeListPtr, "POINTER to typelist record; NIL to display all files"]
+- [long, replyPtr, "POINTER to a reply record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SFGetFile (whereX,whereY,promptPtr,
+filterProcPtr,typeListPtr,replyPtr)
+Integer        whereX;
+
+Integer        whereY;
+
+Pointer        promptPtr;
+
+WordProcPtr         filterProcPtr;
+
+Pointer        typeListPtr;
+
+SFReplyRecPtr         replyPtr;
+:::
+::::

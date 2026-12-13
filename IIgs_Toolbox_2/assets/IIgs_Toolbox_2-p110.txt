@@ -1,0 +1,36 @@
+$6404               EraseArc
+                    Erases the interior of a specified arc by filling it with the background pattern.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        rectPtr          --·      Long-POINTER to RECT defining enclosing rectangle
+
+         startAngle                 Word-INTEGER; starting angle in degrees
+
+          arcAngle                  Word-INTEGER; arc angle in degrees
+                                 ~SP
+
+
+Stack after call
+
+     prevtous contents
+--------~SP
+                                I
+Errors              None
+
+C                   ext e rn p ascal void Erase Arc (rectPtr , startAngle , arcAngle )
+
+                    Rect *re ctPtr ;
+
+                      Integer        startAngle ;
+
+                      Integer        arcAn g l e;
+
+
+
+
+16-88       QulckDraw II routines
+

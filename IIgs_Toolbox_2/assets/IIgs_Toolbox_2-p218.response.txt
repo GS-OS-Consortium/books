@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 218
+folio: "16-196"
+---
+
+::::{routine} $3604 PenNormal
+Sets the pen state to the standard state, as shown in Table 16-8. Pen location and visibility are not changed.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void PenNormal()
+:::
+::::
+
+### Standard pen state table
+
+:::{table} Standard pen state
+| Pen state | Standard state
+| PenSize | 1,1
+| PenMode | Copy
+| PenPat | Black
+| PenMask | 1's
+:::

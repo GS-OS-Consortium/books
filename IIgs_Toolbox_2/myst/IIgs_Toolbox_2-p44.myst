@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 44
+folio: "16-22"
+---
+
+A line is represented by its ends—two points, or four integers. Like a point, a line is infinitely thin. When drawing a line, QuickDraw II moves the top left corner of the pen along the mathematical trajectory from the current pen location to the destination location. The pen hangs below and to the right of the trajectory, as illustrated in Figure 16-10.
+
+:::{figure} figures/figure-16-10.png
+:label: fig-16-10
+Drawing a line
+:::
+
+Before drawing a line, you can use QuickDraw II calls to set the current pen location and other characteristics, such as pen size, mode, and pattern.
+
+### Rectangles
+
+A **rectangle** is also represented by two points—its upper left and lower right corners. The borders of a rectangle are infinitely thin. Rectangles are fundamental to QuickDraw II; there are many functions for moving, sizing, and otherwise manipulating rectangles.
+
+The pixels associated with a rectangle are only those within the rectangle's bounding lines. Thus, the pixels immediately below and to the right of the bottom and right-hand lines of the rectangle are not part of it.
+
+:::{important}
+QuickDraw II's `RECT` data structure has coordinates in the following order: top, left, bottom, right. Thus, the defining coordinates for the rectangle in Figure 16-11 are (1,2,7,6). This order may be different from what you are used to, but it is consistent with the (*y*,*x*) ordering of points.
+:::

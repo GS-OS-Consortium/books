@@ -1,0 +1,19 @@
+              $0COD     notOpen             Attempt to access a closed file
+              $0COE     badFormat           Error in reading real or integer number
+              $0COF     ringBuffOFlo        Ring buffer overflow: characters arriving faster than
+                                            the input buffer can accept them
+              $0C10     writeProtected      Specified diskette is write protected
+              $0C40     devErr              Device error: device failed to complete a read or
+                                            write correctly
+
+C             extern pascal void CtlTextDev (deviceNum , controlCode)
+
+              Word      deviceNum ;
+
+              Word      controlCode;
+
+
+
+
+23-16   Text Tool Set routines
+

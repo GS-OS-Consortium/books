@@ -1,0 +1,36 @@
+$4EOE                SetWindowlcons
+                     Sets the icon font for the Window Manager. See the section "Window Manager Icon
+                     Font" in this chapter for more information about the font.
+                     If you want to use the call to simply retrieve the handle of the current font, specify a
+                     negative value for newFontHandle.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+-- newFontHandle --              Long-HANDLE to new icon font; negative to not replace font
+
+                              ~SP
+
+
+Stack after call
+    previous contents
+
+-- oldFontHandle                  Long-HANDLE to icon font before call
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal FontHndl SetWindowicons (n ewFontHandle )
+
+                     FontHndl        newFontHandle ;
+
+
+
+
+                                                                       Window Manager routines           25-109
+

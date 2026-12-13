@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 515
+folio: "25-11"
+---
+
+The first Window Manager call that your application must make is {call}`WindStartUp`. Conversely, when you quit your application, you must make the {call}`WindShutDown` call.
+
+Where appropriate in your program, use {call}`NewWindow` to create any windows you need.
+
+There are two ways to handle user input in relation to windows. You can poll the user via {call}`TaskMaster`, which will handle most events that deal with standard user interfaces (see the section "Using TaskMaster" in this chapter).
+
+If you are not using {call}`TaskMaster`, you must poll for events by calling {call}`GetNextEvent` in the Event Manager. Whenever your application receives an update event, the application should respond as follows:
+
+1. Call the {call}`BeginUpdate` routine. This routine temporarily replaces the visible region of the window's GrafPort with the intersection of the visible region and the update region. It then clears the update region for that window.
+2. Draw the window contents.
+3. Call the {call}`EndUpdate` routine to restore the actual visible region.
+
+Activate events for dialog and alert windows are handled by the Dialog Manager. In response to activate or inactivate events for windows created directly by your application, you might take actions such as the following:
+
+- Inactivate controls in inactive window and activate controls in active windows.
+- Remove the highlighting or blinking cursor from text being edited when the window becomes inactive and restore it when the window becomes active.
+- Enable or disable a menu or certain menu items appropriately to match what the user can do when windows become active or inactive.
+
+If you are not using {call}`TaskMaster` and a mouse-down event occurs, the application should call {call}`FindWindow` to see if the button was pressed inside a window. The following are results from {call}`FindWindow` and the standard actions to take:
+
+- **wInMenuBar:** Mouse-down somewhere outside the desktop. If you have not subtracted any area from the desktop, there is a good chance the button was pressed in the system menu bar. Call the Menu Manager routine {call}`MenuSelect`.
+- **wInDrag:** Mouse-down in a window's drag region; it may or may not be the active window. Call {call}`DragWindow`.
+- **wInContent:** Mouse-down in window's content region. Call {call}`SelectWindow` if the window is not the active window. Otherwise, handle the event according to your application.
+- **wInGoAway:** Mouse-down in active window's go-away region. Call {call}`TrackGoAway`. If the routine returns TRUE, you may want to give the user the opportunity to save the window; then call {call}`CloseWindow` or {call}`HideWindow`.
+- **wInZoom:** Mouse-down in active window's zoom region. Call {call}`TrackZoom`. If {call}`TrackZoom` returns TRUE, call {call}`ZoomWindow`.
+- **wInGrow:** Mouse-down in active window's grow region. Call {call}`GrowWindow`.

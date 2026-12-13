@@ -1,0 +1,31 @@
+$A704               DrawText
+                    Draws specified text at the current pen location and updates the pen location.
+
+Parameters
+
+Stack before call
+    previous contents
+
+          textPtr                  Long-POINTER to text to be drawn
+
+         textLength                Word-INTEGER; number of bytes in text to be drawn
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                              I
+Errors              None
+
+C                   extern pascal void DrawText (te xt Ptr , t ex t Leng t h)
+
+                    Pointer          textPtr ;
+                    Word          text Length ;
+
+
+
+
+                                                                           QulckDraw II routines     16-83
+

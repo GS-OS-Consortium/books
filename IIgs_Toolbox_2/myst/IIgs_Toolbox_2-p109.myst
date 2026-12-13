@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 109
+folio: "16-87"
+---
+
+::::{routine} $7704 EqualRgn
+Indicates whether two regions are equal. The two regions must have identical sizes, shapes, and locations to be considered equal. Any two empty regions are always equal.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, rgn1Handle, "HANDLE to one region"]
+- [long, rgn2Handle, "HANDLE to other region"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, equalFlag, "BOOLEAN; TRUE if regions are equal, FALSE if not"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Boolean EqualRgn (rgn1Handle, rgn2Handle)
+
+RgnHandle rgn1Handle;
+
+RgnHandle rgn2Handle;
+:::
+::::

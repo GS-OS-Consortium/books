@@ -1,0 +1,60 @@
+Table 25-5 (continued)
+Window Manager Desktop routine operations and parameters
+
+                     Operation
+Operation            number      Description and dfParam and refPa ram values
+
+BackGro undRgn       7           Mairttain visible desktop region.
+                                 dtParam-Handle to a region
+                                 retParam-Not used
+                                 The region passed will be set to the desktop region less any windows.
+                                 The region is automatically updated when windows are added,
+                                 removed, sized, and moved. This operation provides applications
+                                 an easy way of drawing objects directly on the desktop. A possible
+                                 sequence for drawing objects on the desktop might be as follows:
+                                 pha                              ; Space for result     (not used )
+
+                                 pha
+
+                                 pea    SetDesk Pat                  Operation number 5
+
+                                 pea    MyDeskDrawl-16               Pass address of my routine
+
+                                 pea    MyDeskDraw                   that will draw the desktop
+
+                                 _ Desktop
+
+                                 pla                                 Result not used
+
+                                 pla
+
+                                 pea    MyDeskPortl-16               Open a port for my desktop
+
+                                 pea    MyDeskPort
+
+                                 _OpenPort
+
+                                 pha                                 Space for res ult   (n ot us ed )
+
+                                 pha
+
+                                 pea    BackGroundRgn                Operation number 7
+
+                                 lda    MyDeskPort +Vi sRgn+2        Pass handle of my desktop
+                                                                     port ' s visRgn
+
+                                 pha
+
+                                 lda    MyDeskPort+VisRgn
+
+                                 pha
+
+                                 _Desktop
+
+                                 pla                                 Result not used
+
+                                 pla
+
+
+25-42       Window Manager routines
+

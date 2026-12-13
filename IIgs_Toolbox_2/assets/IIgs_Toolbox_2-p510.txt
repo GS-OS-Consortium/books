@@ -1,0 +1,39 @@
+Window frames and controls
+There are two kinds of predefined window frames, document and alert. The alert
+window is used by the Dialog Manager and is explained in Chapter 6, "Dialog
+Manager," in Volume 1. The document window, which is used by the Window
+Manager, is explained in this section. The two types of window frames are illustrated
+in Figure 25-2.
+
+
+
+
+   Document window frame                        Alert window frame
+
+Figure 25-2
+Window frames
+
+A document window may have any or all of the standard window controls, as
+listed below. The only restriction is that if there is a close or zoom box there must
+also be a title bar, and common sense would dictate that there only be a zoom box if
+there is a size box, although this is not a requirement. The standard controls include
+the following:
+• Title bar, a rectangle at the top of the window that contains the window's title,
+  may hold the close and zoom boxes, and can be a drag region for moving the
+  window
+• Close box, a small region in the title bar that the user can select to remove the
+  window from the screen
+• Zoom box, a small region in the title bar that the user can select to make the
+  window its maximum size and to return it to its previous size and position
+• Right scroll bar, which the user selects to scroll vertically through the data in the
+  window
+• Bottom scroll bar, which the user selects to scroll horizontally through the data
+  in the window
+• Size box, a small region in the lower right corner of the window; the user can drag
+  the size box to change the size of the window
+• Information bar, a place in which an application can display some information
+  that won't be affected by the scroll bars
+
+
+25-6       Chapter 25: Window Manager
+

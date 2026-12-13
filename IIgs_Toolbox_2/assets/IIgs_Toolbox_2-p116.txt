@@ -1,0 +1,40 @@
+$6604                 FillArc
+                      Fills the interior of a specified arc with a specified pen pattern.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        rectPtr          --·       Long-POINTER to RECT defining rectangle
+
+         startAngle                  Word-INTEGER; starting angle in degrees
+          arcAngle                   Word-INTEGER; arc angle in degrees
+
+--       patternPtr        --·       Long-POINTER to     pattern
+
+                                 f-SP
+
+
+Stack after call
+
+     previous contents
+- - - - - - - - - f- SP
+                                 I
+Errors                None
+
+C                     extern pascal void FillArc(rectPtr,startAngle,arcAngle,patternPtr)
+
+                      Rect *rectPtr;
+
+                      Integer          startAng l e ;
+
+                      Integer          arcAngle;
+
+                      Pattern         patternPtr;
+
+
+
+
+16-94        QuickDraw II routines
+

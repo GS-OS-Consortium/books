@@ -1,0 +1,47 @@
+The dlgTempPtr and dialogHookPtr parameters
+This routine works like SFPutFile, except for the addition of the dlgTempPtr and
+dialogHookPtr parameters. The dlgTempPtr provides a pointer to a dialog
+template; the template is a record passed to the Dialog Manager routine
+GetNewModa!Dialog. The template contains information about the dialog to be
+created, including a bounds rectangle and a list of pointers to item templates.
+The item part of the template must include the following items in this exact order:
+Item               Item type         ID
+Save button        buttonltem         1
+Open button        buttonltem         2
+Close button       buttonltem         3
+Next button        buttonltem         4
+Cancel button      buttonltem         5
+Scroll bar         scrol!Barltem      6
+Path               userltem           7
+Files              userltem           8
+Prompt             userltem           9
+Filename           editltem          10
+Free space         statText          11
+Create button      button            12
+For more information and examples of dialog templates, see the section "Standard
+File Dialog Templates" in this chapter and Chapter 6, "Dialog Manager," in
+Volume 1 for further details.
+The bounding rectangle for the Files user item determines how many files may be
+displayed. You should set the height of this rectangle to 2 plus 10 times the number
+of files to show at one time. A height of 122 would allow 12 files to be seen at one
+time.
+The dialogHookPtr parameter is a pointer to the routine called by SFPPutFile every
+time Moda!Dialog returns an item hit. The routine is passed a pointer to the dialog
+port and a pointer to the item-hit word. If the DialogHook routine wants to handle
+the item hit, it should handle it and set the hit to 0. If the DialogHook routine wants
+SFPPutFile to handle the item hit, it should leave the hit unchanged.
+The routine is called as follows in assembly language:
+       PushLong #DialogPort
+
+       PushLong #ItemHit
+
+       jsl Dia l ogHook
+
+       l d a ItemHit
+
+Your routine must be certain to strip the two longs (eight bytes) representing the
+DialogPort and the ItemHit off the stack before returning to SFPPutFile.
+
+
+                                                  Standard File Operations Tool Set routines   22-29
+

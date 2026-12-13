@@ -1,0 +1,42 @@
+The first Window Manager call that your application must make is WindStartUp.
+Conversely, when you quit your application, you must make the WindShutDown call.
+Where appropriate in your program, use NewWindow to create any windows you
+need .
+There are two ways to handle user input in relation to windows. You can poll the user
+via TaskMaster, which will handle most events that deal with standard user interfaces
+(see the section "Using TaskMaster" in this chapter).
+If you are not using TaskMaster, you must poll for events by calling GetNextEvent in
+the Event Manager. Whenever your application receives an update event, the
+application should respond as follows :
+1 . Call the BeginUpdate routine. This routine temporarily replaces the visible
+    region of the window's GrafPort with the intersection of the visible region and the
+    update region. It then clears the update region for that window.
+2. Draw the window contents.
+3 . Call the EndUpdate routine to restore the actual visible region.
+Activate events for dialog and alert windows are handled by the Dialog Manager. In
+response to activate or inactivate events for windows created directly by your
+application, you might take actions such as the following:
+• Inactivate controls in inactive window and activate controls in active windows.
+• Remove the highlighting or blinking cursor from text being edited when the
+  window becomes inactive and restore it when the window becomes active.
+• Enable or disable a menu or certain menu items appropriately to match what the
+  user can do when windows become active or inactive.
+If you are not using TaskMaster and a mouse-down event occurs, the application
+should call FindWindow to see if the button was pressed inside a window. The
+following are results from FindWindow and the standard actions to take:
+• wlnMenuBar: Mouse-down somewhere outside the desktop. If you have not
+  subtracted any area from the desktop, there is a good chance the button was
+  pressed in the system menu bar. Call the Menu Manager routine MenuSelect.
+• wlnDrag: Mouse-down in a window's drag region; it may or may not be the active
+  window. Call DragWindow.
+• wlnContent: Mouse-down in window's content region. Call SelectWindow if the
+  window is not the active window. Otherwise, handle the event according to your
+  application.
+• wlnGoAway: Mouse-down in active window's go-away region. Call
+  TrackGoAway. If the routine returns TRUE, you may want to give the user the
+  opportunity to save the window; then call CloseWindow or HideWindow.
+• wlnZoom: Mouse-down in active window's zoom region. Call TrackZoom. If
+  TrackZoom returns TRUE, call ZoomWindow.
+• wlnGrow: Mouse-down in active window's grow region. Call GrowWindow.
+                                                                  Using the Window Manager   25-11
+

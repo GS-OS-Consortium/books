@@ -1,0 +1,52 @@
+---
+title: ""
+pdf_page: 204
+folio: "16-182"
+---
+
+::::{routine} $5204 NotEmptyRect
+Indicates whether a specified rectangle is not empty. An empty rectangle has the top greater than or equal to the bottom or the left greater than or equal to the right.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, notEmptyFlag, "BOOLEAN; TRUE if rectangle not empty, FALSE if empty"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean NotEmptyRect (rectPtr)
+
+Rect *rectPtr;
+:::
+::::
+
+::::{routine} $9204 ObscureCursor
+Hides the cursor until the mouse moves. This routine can get the cursor out of the way of typing.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ObscureCursor ()
+:::
+::::

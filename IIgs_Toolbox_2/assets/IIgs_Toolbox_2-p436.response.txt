@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 436
+folio: "23-6"
+---
+
+```
+NoErr4   anop
+         pea             $0000       ; 0 = basic driver
+         pea             $0000       ; in slot #3
+         pea             $0003       ;
+         _SetOutputDevice
+         bcc             NoErr5      ; If no error
+         jmp             ToolError   ; else
+NoErr5   anop
+         pea             $0000       ; 0 = basic driver
+         pea             $0000       ; in slot #1
+         pea             $0001       ;
+         _SetErrorDevice
+         bcc             NoErr6      ; If no error
+         jmp             ToolError   ; else
+NoErr6   anop
+         pea             $0000       ; Initialize the input device
+         _InitTextDev
+         bcc             NoErr7      ; If no error
+         jmp             ToolError   ; else
+NoErr7   anop
+         pea             $0001       ; Initialize the output device
+         _InitTextDev
+         bcc             NoErr8      ; If no error
+         jmp             ToolError   ; else
+NoErr8   anop
+         pea             $0002       ; Initialize the error device
+         _InitTextDev
+         bcc             NoErr9      ; If no error
+         jmp             ToolError   ; else
+```

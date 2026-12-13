@@ -1,0 +1,40 @@
+Parameter block
+The parameter block pointed to by paintParamPtr is shown in Figure 16-35.
+
+Offset           Field
+    $0
+        ~------~
+     l
+          ptrToSourceLoclnfo   Long-POINTER to source location information
+     2
+     3 I - - - - - - -- -!
+     4
+     5      ptrToDestLoclnfo   Long-POINTER to destination location information
+     6
+     7 I---------!
+    8
+    9     ptrToSourceRect      Long-POINTER to source rectangle
+    A
+    B
+      I - - - - - -- - - !
+    C
+    D      ptrToDestPoint      Long-POINTER to destination point
+    E
+    F 1----------<
+   10
+           mode                Word-mode
+   11
+      I---------!
+   12
+   13    maskHandle            Long-HANDLE to ClipRgn
+   14
+   15
+        ~------~
+Figure 16-35
+Paintpjxels parameter block
+
+
+
+
+                                                                             QulckDraw II routines   16- 191
+

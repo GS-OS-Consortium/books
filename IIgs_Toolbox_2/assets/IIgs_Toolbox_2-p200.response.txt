@@ -1,0 +1,41 @@
+---
+title: Move
+pdf_page: 200
+folio: "16-178"
+---
+
+::::{routine} $3B04 Move
+Moves the current pen location by specified horizontal and vertical displacements.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dH, "Word-INTEGER; horizontal displacement"]
+- [word, dV, "Word-INTEGER; vertical displacement"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void Move(dH,dV)
+
+Integer     dH;
+
+Integer     dV;
+```
+:::
+::::

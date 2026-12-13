@@ -1,0 +1,29 @@
+$3504                 GetBackPat
+                      Copies the current background pen pattern from the current Graf'Port to a specified
+                      location.
+
+Parameters
+
+Stack before call
+    previous contents
+         patternPtr                 Long-POINTER to location for pattern
+
+                                f- SP
+
+
+Stack after call
+
+ previous contents
+--------f-SP
+                                I
+Errors                None
+
+C                     extern pascal void GetBackPat (patternPtr )
+
+                      Pattern        patternPtr ;
+
+
+
+
+                                                                          QuickDraw II routines     16-111
+

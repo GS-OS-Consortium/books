@@ -1,0 +1,41 @@
+A preview of the Scrap Manager routines
+To introduce you to the capabilities of the Scrap Manager, all Scrap Manager
+routines are grouped by function and briefly described in Table 20-1. These routines
+are described in detail later in this chapter, where they are separated into
+housekeeping routines (discussed in routine number order) and the rest of the Scrap
+Manager routines (discussed in alphabetical order).
+
+Table 20-1
+Scrap Manager routines and their functions
+Ro uti ne               Description
+
+
+Housekeeping routines
+ScrapBootinit           Initializes the Scrap Manager; called only by the Tool Locator-must not be called
+                        by an application
+ScrapStartUp            Starts up the Scrap Manager for use by an application
+ScrapShutDown           Shuts down the Scrap Manager when an application quits
+Scrap Version           Returns the version number of the Scrap Manager
+ScrapReset              Resets the Scrap Manager; called only when the system is reset-must not be
+                        called by an application
+ScrapStatus             Indicates whether the Scrap Manager is active
+Sc rap ro utines
+UnloadScrap             Writes the desk scrap from memory to the scrap file and releases the memory it
+                        occupied
+LoadScrap               Reads the desk scrap from the scrap file into memory
+ZeroScrap               Clears the contents of the scrap and increments the scrap count
+PutScrap                Appends specified data to the scrap that has the same scrap type as the data
+GetScrap                Copies scrap information of the appropriate type to a specified handle, setting
+                        the handle to the correct size
+GetScrapCount           Returns the current scrap count
+GetScrapState           Returns a flag indicating the current state of the scrap
+GetScrapHandle          Returns a copy of the handle for the scrap of a specified type
+GetScrapSize            Returns the size of the specified scrap
+GetScrapPath            Returns a pointer to the pathname used for the Clipboard file
+SetScrapPath            Sets a pointer to the pathname used for the Clipboard file
+
+
+
+
+20-2         Chapter 20: Scrap Manager
+

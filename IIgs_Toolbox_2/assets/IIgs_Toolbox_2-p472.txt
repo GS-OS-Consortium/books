@@ -1,0 +1,30 @@
+$180C              WriteChar
+                   Combines a specified character with the output global AND mask and OR mask and
+                   writes the character to the output text device.
+
+Parameters
+
+Stack before call
+    previous contents
+         theChar                Word-Character to write (in low-order byte)
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             Pascal device errors                Any of the errors $0C02-$0C40 as listed in the
+                                                       section "Text Tool Set Summary" at the end of this
+                                                       chapter
+
+C                  extern p a scal v oid WriteC ha r (t heCh a r )
+
+                   Word        t he Char;
+
+
+
+
+23-42      Text Tool Set routines
+

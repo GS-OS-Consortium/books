@@ -1,0 +1,41 @@
+$5F04               EraseRRect
+                    Erases the interior of a specified round rectangle by filling it with the background
+                    patte rn.
+                    The corners of the round rectangle are sections of an oval defined by ova/Height and
+                    ova/Width. For more information, see Figure 16-12 in the section "Rectangles" in
+                    this chapter.
+
+Parameters
+
+Stack before call
+
+     previous contents
+
+--        rectPtr          --·    Long- POINTER to RECT defining enclosing rectangle
+
+         ovalWtdth                Word- INTEGER; width, in pixels, of oval defining rounded corners
+         ova/Height               Word-INTEGER; height, in pixels, of oval defining rounded corners
+                                 ~SP
+
+
+Stack after call
+
+     previous contents       '
+- - - - - - --                   ~SP
+
+
+Errors              None
+
+C                   extern pascal void EraseRRect (rectPtr , ovalWi d th , ova lHe ight )
+
+                    Rect *rectPtr ;
+
+                    Word         ovalWidth ;
+
+                    Word         ovalHeight;
+
+
+
+
+                                                                         QulckDraw II routines        16-93
+

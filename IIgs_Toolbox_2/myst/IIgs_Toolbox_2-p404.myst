@@ -1,0 +1,59 @@
+---
+title: ""
+pdf_page: 404
+folio: "22-6"
+---
+
+```
+Path640              dc       i'6'
+                     dc       i'12,49,24,395'
+                     dc       i'UserItem'
+                     dc       i4'0'
+                     dc       i'0'
+                     dc       i'0'
+                     dc       i4'0'
+
+Files640             dc       i'7'
+                     dc       i'28,15,110,215'
+                     dc       i'UserItem'
+                     dc       i4'0'
+                     dc       i'0'
+                     dc       i'0'
+                     dc       i4'0'
+
+Prompt640            dc       i'8'
+                     dc       i'00,15,12,395'
+                     dc       i'UserItem+$8000'
+                     dc       i4'0'
+                     dc       i'0'
+                     dc       i'0'
+                     dc       i4'0'
+
+                     end
+
+
+320 mode
+GetDialog320         start
+                     using    Strings
+
+                     dc       i'0,0,114,260'
+                     dc       i'-1'
+                     dc       i4'0'
+                     dc       i4'OpenBut320'
+                     dc       i4'CloseBut320'
+                     dc       i4'NextBut320'
+                     dc       i4'CancelBut320'
+                     dc       i4'Scroll320'
+                     dc       i4'Path320'
+                     dc       i4'Files320'
+                     dc       i4'Prompt320'
+                     dc       i4'0'
+
+OpenBut320           dc       i'1'
+                     dc       i'53,160,65,255'
+                     dc       i'ButtonItem'
+                     dc       i4'OpenStr'
+                     dc       i'0'
+                     dc       i'0'
+                     dc       i4'0'
+```

@@ -1,0 +1,36 @@
+---
+title: GetPortLoc
+pdf_page: 160
+folio: "16-138"
+---
+
+::::{routine} $1E04 GetPortLoc
+Gets the current port's *locInfo* record and puts it at the specified location.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, locInfoPtr, "POINTER to space for locInfo record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetPortLoc (locInfoPtr)
+
+LocInfoPtr locInfoPtr;
+:::
+::::

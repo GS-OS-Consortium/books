@@ -1,0 +1,44 @@
+$0217              SFStartUp
+                   Starts up the Standard File Operations Tool Set for use by an application.
+
+
+                   Important
+                   Your application must make this call before it makes any other Standard File
+                   calls.
+
+                   You may choose to have your application call SFStartUp only when it is needed, thus
+                   freeing memory for other uses. The number of the Standard File Operations Tool Set
+                   is $17, so a typical sequence of calls (in a pseudocode format) might be
+                   LoadOneTool ($17,$0101)
+                   SFStartUp (appropriate parameters)
+                   SFGetFile (appropriate parameters)
+                   SFShutDown
+                   UnloadOneTool ($17)
+
+Parameters
+
+Stack before call
+    previous contents
+          user!D                  Word-ID number of application
+       dPageAddr                  Word-Bank $0 starting address for one page of direct-page space
+                             f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - - f- SP
+                             I
+Errors             None
+
+C                   extern pascal void SFStartUp (userID , dPageAddr )
+
+                    Wo rd        user ID ;
+
+                    Wo r d       dPag eAdd r ;
+
+
+
+
+22-16      Standard File Operations Tool Set housekeeping routines
+

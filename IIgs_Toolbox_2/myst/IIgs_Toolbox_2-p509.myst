@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 509
+folio: "25-5"
+---
+
+:::{table} Window Manager routines and their functions
+| Routine | Description
+| **User interaction routines** |
+| {call}`FindWindow` | Indicates which part of which window, if any, the cursor was in when the user pressed the mouse button
+| {call}`DragWindow` | Pulls around a dotted outline of a specified window, following the movements of the mouse until the mouse button is released
+| {call}`GrowWindow` | Pulls around a grow image of a specified window, following the movements of the mouse until the mouse button is released
+| {call}`TrackGoAway` | Tracks the mouse until the mouse button is released, highlighting the go-away region as long as the mouse location remains inside it and unhighlighting it when the mouse moves outside it
+| {call}`TrackZoom` | Tracks the mouse until the mouse button is released, highlighting the zoom region as long as the mouse location remains inside it and unhighlighting it when the mouse moves outside it
+| {call}`TaskMaster` | Calls GetNextEvent and looks in the event part of the task record to see if it can handle the event
+| **Window sizing and positioning routines** |
+| {call}`MoveWindow` | Moves a specified window to another part of the screen without affecting its size
+| {call}`SizeWindow` | Enlarges or shrinks the port rectangle of a specified window's GrafPort to a specified width and height
+| {call}`ZoomWindow` | Switches the size and position of a specified window between its current size and position and its maximum size
+| {call}`WindDragRect` | Pulls a dotted outline of a specified rectangle around the screen, following the movements of the mouse until the mouse button is released
+| **Update region routines** |
+| {call}`InvalRect` | Accumulates a specified rectangle into the update region of the window whose GrafPort is the current port
+| {call}`InvalRgn` | Accumulates a specified region into the update region of the window whose GrafPort is the current port
+| {call}`ValidRect` | Removes a specified rectangle from the update region of the window whose GrafPort is the current port and tells the Window Manager to cancel any updates accumulated for that rectangle
+| {call}`ValidRgn` | Removes a specified region from the update region of the window whose GrafPort is the current port and tells the Window Manager to cancel any updates accumulated for that region
+| {call}`BeginUpdate` | Replaces the visible region of the window's GrafPort with the intersection of the visible region and the update region and then sets the window's update region to an empty region
+| {call}`EndUpdate` | Restores the normal visible region of a specified window's GrafPort that was changed by a BeginUpdate call
+| **Miscellaneous routines** |
+| {call}`PinRect` | Pins a specified point inside a specified rectangle
+| {call}`CheckUpdate` | Looks from top to bottom in the window list for a visible window that needs updating (that is, for a window whose update region is not empty)
+:::

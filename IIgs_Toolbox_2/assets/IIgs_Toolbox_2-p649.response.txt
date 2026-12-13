@@ -1,0 +1,22 @@
+---
+title: Writing Your Own Tool Set
+pdf_page: 649
+folio: "A-1"
+---
+
+:::{div}
+:class: chapter-banner
+Appendix A
+:::
+
+# Writing Your Own Tool Set
+
+The Tool Locator system, which is flexible enough to allow you to write your own tool sets for use in your applications, supports both system tools and user tools.
+
+When writing your own tool set, the following must be kept in mind:
+
+- Tool sets get control in full native mode.
+- Work space should be dynamically assigned. Tool sets should not use any fixed RAM locations for work space; they should obtain their work space from the Memory Manager. This avoids memory conflicts, such as those caused by fixed usage of screen holes.
+- A simple interrupt environment should be supplied. Each function should increment or decrement the busy flag, be reentrant, or disable interrupts during execution. The most common approach is to use the busy flag. See Chapter 19, "Scheduler," for more information.
+- Before returning control to the caller, routines must restore the caller's execution environment. This includes the data bank register, the direct-page register, and any soft switches.
+- Routines should not assume the presence of any operating system unless the operating system is directly relevant; for example, a routine that reads or writes a file, where other considerations demand that the file type be known anyway.

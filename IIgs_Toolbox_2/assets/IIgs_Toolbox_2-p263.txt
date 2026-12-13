@@ -1,0 +1,28 @@
+$1804              SetPort
+                   Makes a specified port the current GrafPort.
+
+Parameters
+
+Stack before call
+    previous contents
+         portPtr               Long- POINTER to port
+
+                            f-SP
+
+
+Stack after call
+
+ previous contents
+- - - -- - - - f-SP
+                           I
+Errors             None
+
+C                  e x tern pascal void SetPort (portPt r)
+
+                   GrafPortPtr       portPtr ;
+
+
+
+
+                                                                  QulckDraw II routines   16-24 1
+

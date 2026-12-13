@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 358
+folio: "20-18"
+---
+
+::::{routine} $0B16 ZeroScrap
+Clears the contents of the scrap, whether the scrap is memory or on disk, and also changes the scrap count. When the user selects Cut or Copy, your application should call ZeroScrap before it calls PutScrap.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+ProDOS errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void ZeroScrap()
+:::
+::::

@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 311
+folio: "17-11"
+---
+
+::::{routine} $0B12 DrawIcon
+Draws a specified icon in a specified mode at a specified location and clips to the current visible and clipping regions. The routine does not contibute to a picture definition, nor does it print the icon.
+
+The QuickDraw II Auxiliary icon record and display mode word are described in the section "QuickDraw II Auxiliary Icon Record" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, iconPtr, "POINTER to icon record (see Figure 17-1)"]
+- [word, displayMode, "Bit flag defining icon's appearance (see Figure 17-2)"]
+- [word, xPos, "X coordinate of upper left corner of icon"]
+- [word, yPos, "Y coordinate of upper left corner of icon"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawIcon(iconPtr , displayMode , xPos , yPos )
+
+Pointer iconPtr ;
+
+Word displayMode ;
+Word xPos ;
+
+Word yPos;
+:::
+::::

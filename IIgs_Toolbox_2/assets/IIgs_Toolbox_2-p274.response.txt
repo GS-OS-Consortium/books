@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 274
+folio: "16-252"
+---
+
+::::{routine} $3704 SetSolidPenPat
+Sets the pen pattern to a solid pattern using the specified color. Only an appropriate number of bits in *colorNum* are used. If the port SCB indicates 320 mode, four bits are used; if it indicates 640 mode, two bits are used.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, colorNum, "INTEGER; new color value"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetSolidPenPat (colorNum)
+
+Word colorNum;
+:::
+::::

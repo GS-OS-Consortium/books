@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 555
+folio: "25-51"
+---
+
+::::{routine} $0480E GetContentDraw
+Returns the pointer to the routine that draws the content region of a specified window.
+
+TaskMaster calls this routine when it gets an update event for that window. See the section "Draw Content Routine" in this chapter for more information about the draw routine.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longSpace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, contentProcPtr, "POINTER to routine called to draw content region"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal VoidProcPtr GetContentDraw (theWindowPtr)
+
+GrafPortPtr       theWindowPtr;
+```
+:::
+::::

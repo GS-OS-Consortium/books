@@ -1,0 +1,79 @@
+ASCII: Acronym for A merlcan Standard Code             background pattern: The pattern QuickDraw II
+for Injormatton Interchange, pronounced                uses to erase objects on the screen.
+"ASK-ee." A code in which the numbers from O to
+                                                       background pixels: In a character image, the
+127 stand for text characters. ASCII code is used to
+                                                       pixels that are not part of the character itself; that
+represent text inside a computer and to transmit
+                                                       is, all pixels in the character bounds rectangle that
+text between computers or between a computer
+                                                       are not foreground pixels.
+and a peripheral device.
+                                                       background procedure: A procedure run by the
+assembler: A language translator that converts a
+                                                       Print Manager whenever the Print Manager has
+program written in assembly language into an
+                                                       directed output to the printer and is waiting for the
+equivalent program in machine language.
+                                                       printer to finish.
+AsyncADBReceive completion routine: Used
+                                                       bank: A 64K (65,536-byte) portion of the
+in conjunction with the ADB Tool Set routine
+                                                       Apple IIGS internal memory. An individual bank is
+AsyncADBReceive, the completion routine
+                                                       specified by the value of the 65C816
+obtains ADB data from a buffer. Compare SRQ
+                                                       microprocessor's bank register.
+list completion routine.
+                                                       bank $00: The first bank of memory in the
+attributes word: Determines how memory
+                                                       Apple IIGS. In emulation mode, it is equivalent to
+blocks are allocated and maintained. Most of the
+                                                       matn memory in an Apple Ile or Apple Ile
+attributes are defined at allocation time and can't
+                                                       computer.
+be changed after that; other attributes can be
+modified after allocation.                             base family: A font family is a base family if it is
+                                                       the ROM font or if a plain-styled example of the
+~uto-~ey: A keyboard feature and an event type,
+                                                       family can be found among the fonts in the FONTS
+m which a key being held down continuously is
+                                                       subdirectory.
+interpreted as a rapid series of identical
+keystrokes.                                            base height: In the LineEdit Tool Set the
+                                                       distance between the top of the destindtion
+auxID: A subfield of the user ID. An application
+                                                       rectangle and the base line. This controls where
+may place any value it wishes into the au:x!D fa:ld.
+                                                       the text is drawn.
+auxiliary type: A secondary classification of
+                                                       base lit.ie: A horizontal line that coincides with
+ProDOS files. A file's auxiliary-type field may
+                                                       the bottom of the main body of each character in a
+contain information of use to the applications that
+                                                       font. Character descenders extend below the base
+read it. Compare file type.
+                                                       line.
+available font: A font that the Font Manager can
+                                                       BASIC: Acronym for Begtnners All-purpose
+use because the font is the ROM font, or a font in
+                                                       Symbolic Instructton Code. BASIC is a high-level
+the FONTS subdirectory, or a font that the
+                                                       programming language designed to be easy to
+application has added with the Font Manager
+                                                       learn.
+routine AddFontVar.
+                                                       best-flt font algorithm: The algorithm that the
+background: The pixels within a character or
+                                                       Font Manager routine InstallFont uses to look for a
+other screen object that are not part of the object
+                                                       font that matches a given set of specifications.
+itself.
+                                                       bit: A contraction of binary digit, the smallest
+background color: The color of background
+                                                       representation of data in a digital computer.
+pixels in text; by default it is black.
+
+
+                                                                                       Glossary        G-3
+

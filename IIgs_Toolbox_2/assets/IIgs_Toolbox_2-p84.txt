@@ -1,0 +1,41 @@
+Font information calls
+GetFontlnfo, GetFontGlobals, GetFGSize, GetFontLore: These calls are
+included for gathering information on the current font. GetFontlnfo returns
+information in the following font info record:
+ascent          INTEGER
+descent         INTEGER
+widMax          INTEGER
+leading         INTEGER
+These values have been modified, if necessary, to reflect style modifications
+currently in effect.
+GetFontGlobals returns a variable-length font globals record as follows :
+fgFontID         INTEGER
+Jg Style          INTEGER
+fgSize            INTEGER
+jg Version        INTEGER
+fgWidMax          INTEGER
+fgFbrExtent       INTEGER
+(Additional fields may be present at the end of the record.)
+The fgWidMax value is taken from the embedded Macintosh font; all the others are
+from the Apple IIGS header. They are taken directly from the font and are not
+modified, regardless of any style modifications in effect.
+In the future, more information will probably be added to the font globals record.
+The GetFGSize routine exists to warn the application about the added information.
+The routine returns the length in bytes of the font globals record. Future versions of
+QuickDraw II may add extra information at the ends of their font globals records, but
+for compatibility, those versions will maintain the documented fields and ordering
+of earlier versions.
+GetFontLore returns the same information as GetFontGlobals in the same order.
+However, the application can use GetFontLore and specify the maximum number of
+bytes the application will accept; GetFontLore returns no more than that many bytes
+in the form of an initial segment of the font globals record. Thus, the application
+can avoid calling the Memory Manager to size a buffer on the basis of GetFGSize;
+instead, it can just receive the font globals information that the application knows
+how to handle. The GetFontLore routine is recommended; GetFontGlobals is
+maintained for compatibility reasons.
+
+
+
+
+16-62      Chapter 16: QulckDraw II
+

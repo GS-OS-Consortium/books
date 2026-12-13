@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 121
+folio: "16-99"
+---
+
+::::{routine} $6104 FillRRect
+Fills the interior of a specified round rectangle with a specified pen pattern.
+The corners of the round rectangle are sections of an oval defined by *ovalHeight* and *ovalWidth*. For more information, see Figure 16-12 in the section "Rectangles" in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- [word, ovalWidth, "INTEGER; width, in pixels, of oval defining rounded corners"]
+- [word, ovalHeight, "INTEGER; height, in pixels, of oval defining rounded corners"]
+- [long, patternPtr, "POINTER to pattern"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void FillRRect (rectPtr,ovalWidth,ovalHeight,patternPtr)
+
+Rect *rectPtr;
+
+Word ovalWidth;
+
+Word ovalHeight;
+
+Pattern patternPtr;
+:::
+::::

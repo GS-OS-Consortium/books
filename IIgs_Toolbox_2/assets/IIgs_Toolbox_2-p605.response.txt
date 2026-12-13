@@ -1,0 +1,37 @@
+---
+title: SetInfoDraw
+pdf_page: 605
+folio: "25-101"
+---
+
+::::{routine} $160E SetInfoDraw
+Sets the pointer to a routine that draws the information bar for a specified window. If the window has an information bar, the standard window definition procedure calls this routine whenever the window's frame needs to be drawn. See the section "Draw Information Bar Routine" in this chapter for more information about the draw routine.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoDrawPtr, "POINTER to draw information bar routine"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetInfoDraw (infoDrawPtr, theWindowPtr)
+
+VoidProcPtr infoDrawPtr;
+
+GrafPortPtr theWindowPtr;
+:::
+::::

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 112
+folio: "16-90"
+---
+
+::::{routine} $BE04 ErasePoly
+Erases the interior of a specified polygon by filling it with the background pattern. Because polygons are treated differently than other closed shapes, the frame of the polygon (if drawn) is not completely erased. See the section "Polygons" in this chapter for more information.
+
+:::{important}
+Because this call allocates and deallocates some temporary memory space, Memory Manager errors can occur.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void ErasePoly(polyHandle)
+
+Handle	polyHandle;
+:::
+::::

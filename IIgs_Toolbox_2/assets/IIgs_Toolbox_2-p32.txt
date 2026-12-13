@@ -1,0 +1,33 @@
+Coordinate plane
+QuickDraw II locates every action it takes in terms of coordinates on a two-
+dimensional grid, as shown in Figure 16-1. The grid is QuickDraw II's coordinate
+plane; coordinates on the plane are integers ranging from - 16K to +16K in both the
+X and Y directions. The point (0,0) , therefore, is in the middle of the grid. Note
+also that grid values increase to the right and downward on the plane; this is
+different from what you might be used to, but it is the direction and order in which
+video scan lines are drawn.
+Units on the grid are in terms of pixels. Thus a 10 x 10 square on the coordinate
+plane is equivalent to a rectangle 10 pixels by 10 pixels on the display screen (this
+would not be a square, of course, because Apple IIGS pixels are not square). Only a
+very small portion of the coordinate plane can be displayed on the screen at any one
+time-the plane is 32,000 pixels on a side, and the screen can show a maximum of
+640 pixels by 200 pixels at a time. The small black square near the center of the grid
+in Figure 16-1 shows the approximate size of the screen (in 320 mode) compared with
+the coordinate plane.
+
+
+Warning
+QulckDraw II must not be asked to draw outside the coordinate plane.
+Commands to draw outside this space will produce unpredictable results. They
+won't generate errors.
+
+•!• Mactntosh programmers: This conceptual drawing space is not the same as that
+    for QuickDraw on the Macintosh. On the Macintosh, the drawing space is 64K by
+    64K pixels centered around 0,0, which makes the boundary coordinates
+    -32K,-32K and 32K,32K.
+
+
+
+
+16-10     Chapter 16: QuickDraw II
+

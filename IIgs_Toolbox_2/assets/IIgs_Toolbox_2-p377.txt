@@ -1,0 +1,39 @@
+Parameter block
+The values for the parameter block are shown in Figure 21-5. The effective output
+sample rate can be calculated as follows:
+JreqO!fset = ((32 x Output sample rate in hertz)/1645)
+For more detailed information on these settings, refer to the Apple //GS Hardware
+Reference.
+
+Offset     Field
+   so
+          waveStarl    Long-Starting address of wave
+    2
+    3
+    4
+          waveS/ze     Word-Waveform size in pages
+    5
+    6     freqOffset   Word-Output sample rate
+    7
+    8     docBuffer    Word-DOC buffer start address;
+     9                      high-order byte significant, low-order byte = 0
+   DA
+          bufferS/ze   Word-DOC buffer size;
+   OB                       high-order byte = 0, low-order byte significant
+   DC
+   OD
+         nextWavePtr   Long-POINTER to start of next wave's parameter block
+   OE
+   OF
+    10
+          vo/Sefflng   Word-DOC volume setting;
+    11                      high-order byte = 0, low-order byte significant
+
+Figure 21-5
+Sound parameter block
+
+
+
+
+                                                                         Sound Tool Set routines   21-17
+

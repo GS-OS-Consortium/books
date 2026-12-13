@@ -1,0 +1,29 @@
+$0C08              GetSoundVolume
+                   Reads the volume setting for a generator. The range of possible values is from $00 to
+                   $FF. All eight bits are valid for DOC volume registers.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+       genNumber               Word-Number of generator whose volume will be returned
+                             ~SP
+
+
+Stack after call
+    previous contents
+         VO/Setting           Word-Volume setting, from $00 to $FF; high nibble of low-order byte
+                             ~ SP                                              significant
+
+Errors                None
+
+C                  exter n pasca l Word GetSou n dVo l ume (genNumber )
+
+                      Word    genNumber ;
+
+
+
+
+                                                                          Sound Tool Set routines   21-21
+

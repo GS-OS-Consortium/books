@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 263
+folio: "16-241"
+---
+
+::::{routine} $1B04 SetPort
+Makes a specified port the current GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, portPtr, "POINTER to port"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void SetPort (portPtr)
+GrafPortPtr       portPtr;
+```
+:::
+::::

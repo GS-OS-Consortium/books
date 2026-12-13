@@ -1,0 +1,42 @@
+---
+title: GetScrapHandle
+pdf_page: 352
+folio: "20-12"
+---
+
+::::{routine} $0E16 GetScrapHandle
+Returns a copy of the handle for the scrap of a specified type.
+
+GetScrapHandle allows you to access the scrap without making a copy of it, which might be important when memory is in short supply.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, scrapType, "Scrap type; picScrap, textScrap, or application defined"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, scrapHandle, "HANDLE to specified type of scrap"]
+- sp
+:::
+:::
+
+:::{errors}
+$1610 | badScrapType | No scrap of this type found
+Memory Manager errors | | Returned unchanged
+ProDOS errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal Handle GetScrapHandle (scrapType);
+
+Word    scrapType;
+:::
+::::

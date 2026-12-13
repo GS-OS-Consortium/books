@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 508
+folio: "25-4"
+---
+
+:::{table} Table 25-1 (continued)
+Window Manager routines and their functions
+| Routine | Description
+| Window record and global access routines | 
+| GetPage | Returns the number of pixels by which TaskMaster will scroll the content region when the user selects the page regions on window frame scroll bars
+| SetPage | Sets the number of pixels by which TaskMaster will scroll the content region when the user selects the page regions on window frame scroll bars
+| GetContentDraw | Returns the pointer to the routine that draws the content region of a specified window
+| SetContentDraw | Sets the pointer to the routine to draw the content region of a specified window
+| Information bar routines | 
+| GetInfoDraw | Returns the pointer to the routine that draws the information bar for a specified window
+| SetInfoDraw | Sets the pointer to the routine that draws the information bar for a specified window
+| GetInfoRefCon | Returns the value associated with the draw information bar routine for a specified window
+| SetInfoRefCon | Sets the value associated with the draw information bar routine for a specified window
+| GetRectInfo | Sets the information rectangle to the coordinates of the information bar rectangle
+| StartInfoDrawing | Allows an application to draw or hit test outside of its information bar definition procedure
+| EndInfoDrawing | Puts the Window Manager back into a global coordinate system
+| Window shuffling routines | 
+| SelectWindow | Makes a specified window the active window
+| HideWindow | Makes a specified window invisible
+| ShowWindow | Makes a specified window visible if it was invisible and then draws the window
+| ShowHide | Shows or hides a window
+| BringToFront | Brings a specified window to the front of all other windows and redraws the windows as necessary but does not do any highlighting or unhighlighting
+| SendBehind | Changes the position of a specified window, redrawing any exposed windows
+| Window drawing routines | 
+| HiliteWindow | Highlights or unhighlights a specified window
+| RefreshDesktop | Redraws the entire desktop and all the windows
+:::

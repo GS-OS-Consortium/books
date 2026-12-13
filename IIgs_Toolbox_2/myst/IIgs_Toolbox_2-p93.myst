@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 93
+folio: "16-71"
+---
+
+::::{routine} $1504 ClearScreen
+Sets the words in screen memory to a specified value. The value is stuffed into each word of screen memory. The *colorWord* value represents a group of adjacent pixels (4 in 320 mode; 8 in 640 mode). See the section "Drawing in Color" in this chapter. {call}`ClearScreen` is usually used to clear the screen to a solid color.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, colorWord, "Color as offset into current color table"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ClearScreen (colorWord)
+
+Word        colorWord;
+:::
+::::

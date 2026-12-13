@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 174
+folio: "16-152"
+---
+
+::::{routine} $C904 GetVisHandle
+Returns a copy of the handle to the visible region.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, visRgnHandle, "HANDLE to region"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal RgnHandle GetVisHandle()
+:::
+::::

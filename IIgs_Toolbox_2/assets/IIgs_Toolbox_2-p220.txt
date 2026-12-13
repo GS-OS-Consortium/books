@@ -1,0 +1,16 @@
+              You can also use the following alternate form of the call:
+              extern pascal void PPToPort (s rcLocPtr , srcRectPtr , dest ,transferMode )
+
+              LocinfoPtr           srcLocPtr ;
+
+              Rect *srcRectPtr ;
+
+              Point        dest;
+
+              Word      transferMode;
+
+
+
+
+16-198   QulckDraw II routines
+

@@ -1,0 +1,37 @@
+$320E              SetDefProc
+                   Sets the pointer to the routine that defines a window's frame and behavior. See the
+                   section "Defining Your Own Windows" in this chapter for an explanation of what a
+                   definition procedure does.
+
+Parameters
+
+Stack before call
+    previous contents
+        wDejProcPtr            Long-POINTER to window's definition procedure
+
+
+-- theWindowPtr                Long-POINTER to window's GrafFort
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - --
+                           If- SP
+
+
+Errors             None
+
+C                  extern pascal void SetDefProc (wDefProcPtr , t h eWindowPtr )
+
+                    LongProcPtr      wDefProcPtr ;
+
+                   GrafPor t Ptr     t h eWin d o wPtr ;
+
+
+
+
+25-98       Window Manager routines
+

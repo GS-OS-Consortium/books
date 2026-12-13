@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 454
+folio: "23-24"
+---
+
+::::{routine} $0C0C GetInGlobals
+Returns the current values for the input device global parameters.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, andMask, "Global AND mask for input device (low-order byte only)"]
+- [word, orMask, "Global OR mask for input device (low-order byte only)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal TxtMaskRec GetInGlobals()
+```
+:::
+::::

@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 129
+folio: "16-107"
+---
+
+::::{routine} $0904 GetAddress
+Returns a pointer to a specified table. QuickDraw II contains a number of tables that may be useful. The {call}`GetAddress` call allows you to access these tables.
+
+The current *tableID*s are as follows:
+
+\$0001 *screenTable*<br>
+\$0002 *conTable320*<br>
+\$0003 *conTable640*
+
+:::{important}
+If your application is using one of these tables, make sure the application obtains the correct pointer every time it runs. These tables will move as the ROM version changes.
+:::
+
+The screen table has 200 two-byte entries. Each entry is the address of the start of a scan line in the display buffer. The zeroth entry is $2000, which is the address of scan line 0; entry 1 is $20A0, which is the address of scan line 1; and so on.
+
+The *conTable320* and *conTable640* tables are used to convert from bytes that are one bit per pixel to bytes that are four and two bits per pixel respectively. The *conTable320* table has 256 four-byte entries; the *conTable640* table has 256 two-byte entries. These entries are the two- and four-bit-per-pixel representations of one-bit-per-pixel bytes.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [word, tableID, "INTEGER; ID of table whose pointer will be retrieved"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, tablePtr, "POINTER to table in ROM"]
+- sp
+:::
+:::
+::::

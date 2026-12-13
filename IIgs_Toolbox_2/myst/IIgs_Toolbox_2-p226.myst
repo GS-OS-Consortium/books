@@ -1,0 +1,34 @@
+---
+title: RectRgn
+pdf_page: 226
+folio: "16-204"
+---
+
+::::{routine} $6C04 RectRgn
+Destroys previous region information by setting a specified region to a specified rectangle. If the input does not describe a valid rectangle, the region is set to an empty region. If the original region was not rectangular, the region is resized.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region being set"]
+- [long, rectPtr, "POINTER to RECT defining rectangle used as source"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void RectRgn(rgnHandle, rectPtr)
+RgnHandle rgnHandle;
+Rect *rectPtr;
+:::
+<span></span>
+::::

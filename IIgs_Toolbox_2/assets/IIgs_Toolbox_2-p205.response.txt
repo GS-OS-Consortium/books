@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 205
+folio: "16-183"
+---
+
+::::{routine} $C404 OffsetPoly
+Offsets a specified polygon by specified horizontal and vertical displacements.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, polyHandle, "HANDLE to polygon"]
+- [word, dH, "INTEGER; horizontal displacement in pixels"]
+- [word, dV, "INTEGER; vertical displacement in pixels"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void OffsetPoly (polyHandle,dH,dV)
+
+     Handle        polyHandle;
+
+     Integer       dH;
+
+     Integer       dV;
+:::
+::::

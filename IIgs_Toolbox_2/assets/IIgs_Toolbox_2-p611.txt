@@ -1,0 +1,28 @@
+$4BOE              SetSysWindow
+                   Marks a specified window as a system window.
+
+Parameters
+
+Stack before call
+    previous contents
+
+-- theWindowPtr               Long-POINTER to window's GrafFort
+
+                           f-SP
+
+Stack after call
+
+ previous contents
+- - - - - - - - f - SP
+                          I
+Errors             None
+
+C                  extern pascal void SetSysWindow (theWindowPtr )
+
+                   GrafPortPtr      theWindowPtr ;
+
+
+
+
+                                                                  Window Manager ro utines   25- 107
+

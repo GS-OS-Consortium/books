@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 269
+folio: "16-247"
+---
+
+::::{routine} $4A04 SetRect
+Sets a specified rectangle to specified values.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to space for RECT defining rectangle to be set"]
+- [word, left, "INTEGER; left X coordinate for rectangle"]
+- [word, top, "INTEGER; top Y coordinate for rectangle"]
+- [word, right, "INTEGER; right X coordinate for rectangle"]
+- [word, bottom, "INTEGER; bottom Y coordinate for rectangle"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetRect (rectPtr,left,top,right,bottom)
+
+Rect *rectPtr;
+
+Integer left;
+
+Integer top;
+
+Integer right;
+
+Integer bottom;
+:::
+::::

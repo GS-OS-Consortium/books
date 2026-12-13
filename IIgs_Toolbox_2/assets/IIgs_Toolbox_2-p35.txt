@@ -1,0 +1,48 @@
+The data structure that ties the coordinate plane to memory is the loc!nfo (for
+location information) record. The loc!nfo record tells QuickDraw II where in
+memory to draw, how the pixel image in that part of memory is arranged, and what
+that image's position on the coordinate plane is. The structure of the loclnfo record
+definition is shown in Figure 16-3, and each field is described in more detail
+following the figure .
+
+Offset     Field
+    $0 .---------,
+              p ortSCB      Word-Replica of scan line control byte
+
+    2
+    3        trToPlxlmage   Long-POINTER to first byte of pixel image
+    4
+    5 ~------1
+    6          width        Word- INTEGER; width, in bytes, of each line In pixel Image
+    7 f--------i                          (must be even multip le of 8)
+    8
+
+        ''   boundsRect     Four words-RECT data structure defining boundary rectang le
+
+  OF\~-~
+Figure 16-3
+The Joclnfo record
+
+The fields are as follows:
+• The portSCB (a replica of the scan line control byte) tells QuickDraw II how many
+  bits per pixel there are in this image-two for 640 mode, four for 320 mode. The
+  scan line control byte and the differences between 640 mode and 320 mode are
+  discussed further in the section "Drawing in Color" in this chapter.
+• The ptrToPt:x:Image field contains the image pointer; that is, the memory
+  address of the image. It points to the first byte of the pixel image, which contains
+  the first (upper leftmost) pixel.
+• The width field specifies the image width; that is, the width (in bytes, not pixels)
+  of each line in the pixel image. QuickDraw II needs to know this so it can tell where
+  each new row in the image starts. (The image width must be an even multiple of
+  eight bytes.)
+• The boundsRect (for boundary rectangle) is a RECT data structure defining the
+  rectangle that maps the pixel image onto the coordinate plane. The top left point
+  in the rectangle corresponds to the first pixel in the image. The bottom right of
+  the rectangle describes the extent of the pixel image (as far as QuickDraw II is
+  concerned) .
+
+
+
+
+                                                               Drawing to the screen and elsewhere   16-13
+

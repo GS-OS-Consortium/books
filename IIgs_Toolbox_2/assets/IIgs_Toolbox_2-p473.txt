@@ -1,0 +1,33 @@
+$200C              WriteCString
+                   Combines a pointed-to C-type string (string terminates with $00) with the output
+                   global masks and then writes the string to the output text device.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         cStrPtr                 Long- POINTER to C-type string to be written
+
+                             ~SP
+
+
+Stack after call
+
+-
+    previous contents
+    - -- - - - - ~ S P
+                             I
+Errors             Pascal device errors              Any of the errors $0C02-$0C40 as listed in the
+                                                     section "Text Tool Set Summary" at the end of this
+                                                     chapter
+
+C                  extern pascal void WriteCStr i ng( c St rP t r)
+
+                   Pointer        cStrPtr ;
+
+
+
+
+                                                                       Text Tool Set routines         23-43
+

@@ -1,0 +1,43 @@
+$0417              SFVersion
+                   Returns the version number of the Standard File Operations Tool Set.
+
+Parameters
+
+Stack before call
+    previous contents
+       wordspace               Word-Space for result
+                            ~SP
+
+
+Stack after call
+
+    previous contents
+       versionlnfo              Word- Version number of Standard File Operations Tool Set
+                             ~SP
+
+Errors             None
+
+C                   extern pascal Word SFVersion ()
+
+
+
+
+$0517              SFReset
+                    Resets the Standard File Operations Tool Set; called only when the system is reset.
+
+
+                   Warning
+                   An application must never make this ca ll.
+
+
+Parameters          The stack is not affected by this call. There are no input or output parameters.
+
+Errors              None
+
+C                   Call must not be made by an application.
+
+
+
+
+22-18      Standard File Operations Tool Set housekeeping routines
+

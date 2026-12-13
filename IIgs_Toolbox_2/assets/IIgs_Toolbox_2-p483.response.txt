@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 483
+folio: "24-5"
+---
+
+::::{routine} $0301 TLShutDown
+Shuts down the Tool Locator when an application quits.
+
+:::{important}
+Your application must make this call just before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void TLShutDown ()
+:::
+::::
+
+::::{routine} $0401 TLVersion
+Returns the version number of the Tool Locator.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of Tool Locator"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word TLVersion ()
+:::
+::::

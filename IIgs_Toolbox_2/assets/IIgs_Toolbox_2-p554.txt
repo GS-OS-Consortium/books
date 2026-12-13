@@ -1,0 +1,29 @@
+$150E                FrontWindow
+                     Returns a pointer to the first visible window in the window list (that is, the active
+                     window). If there are no visible windows, the routine returns N1L.
+
+Parameters
+
+Stack before call
+    previous contents
+         longspace                Long-Space for result
+
+                              ~SP
+
+
+Stack after call
+
+    previous contents
+-- theWindowPtr                   Long-POINTER to active window's GrafPort; N1L if none visible
+
+                              ~SP
+
+Errors               None
+
+C                    extern pascal GrafPortPtr FrontWindow()
+
+
+
+
+25-50       Window Manager routines
+

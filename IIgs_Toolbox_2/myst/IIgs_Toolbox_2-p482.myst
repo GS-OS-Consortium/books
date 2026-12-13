@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 482
+folio: "24-4"
+---
+
+::::{routine} $0101 TLBootInit
+Initializes the Tool Locator and all other ROM-based tool sets; called only by the system startup firmware.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::
+
+::::{routine} $0201 TLStartUp
+Starts up the Tool Locator for use by an application.
+
+:::{important}
+Your application must make this call before it makes any other tool calls.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void TLStartUp()
+:::
+::::

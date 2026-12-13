@@ -1,0 +1,63 @@
+Path640              de       i I 6I
+                     de       i ' 12 , 49, 24 , 395 '
+                     de       i ' User!tem '
+                     de       i4 ' 0 '
+                     de       i ' O'
+                     de       i ' O'
+                     de       i4 ' 0
+
+Files640             de       i '7'
+                     de       i ' 28 , 15 , 110 , 215 '
+                     de       i ' User!tem '
+                     de       i4 ' 0 '
+                     de       i ' O'
+                     de       i ' O'
+                     de       i4 ' 0 '
+
+Prompt640            de       i 8
+                                1   1
+
+
+                     de       i ' 00 , 15 , 12 , 395 '
+                     de       i ' User!tem+$8000 '
+                     de       i4 ' 0 '
+                     de       i'O '
+                     de       i ' O'
+                     de       i4 ' 0 '
+
+                     end
+
+
+320 mode
+GetDialog320         start
+                     us ing   Strings
+
+                     de       i ' 0 , 0 , 114 ,2 60 '
+                     de       i -l
+                                1       1
+
+
+                     de       i4 ' 0 '
+                     de       i4 ' 0penBut320 '
+                     de       i4 ' CloseBut320 '
+                     de       i4 ' NextBut320'
+                     de       i4 ' Ca n ee1But320 '
+                     de       i4'Seroll320 '
+                     de       i4 ' Path320 '
+                     de       i4 ' Files320 '
+                     de       i4 ' Prompt320 '
+                     de       i4 ' 0 '
+
+OpenBut320           de       i 'l '
+                     de       i ' 53 , 160 , 65 , 255 '
+                     de       i ' Button!tem '
+                     de       i4 ' 0penStr '
+                     de       i ' O'
+                     de       i ' O'
+                     de       i4 ' 0 '
+
+
+
+
+22-6         Chapter 22: Standard File Operations Tool Set
+

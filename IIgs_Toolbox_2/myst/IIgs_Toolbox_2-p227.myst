@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 227
+folio: "16-205"
+---
+
+::::{routine} $CE04 RestoreBufDims
+Restores QuickDraw II's internal buffers to the sizes described in the eight-byte record created by the SaveBufDims routine. You can use this routine when you want your application to change temporarily (but be able to restore) the size of the QuickDraw II buffers.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, sizeInfoPtr, "POINTER to record to be restored"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void RestoreBufDims(sizeInfoPtr)
+
+    BufDimRecPtr        sizeInfoPtr;
+:::
+::::

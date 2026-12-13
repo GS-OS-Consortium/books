@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 342
+folio: "20-2"
+---
+
+## A preview of the Scrap Manager routines
+
+To introduce you to the capabilities of the Scrap Manager, all Scrap Manager routines are grouped by function and briefly described in Table 20-1. These routines are described in detail later in this chapter, where they are separated into housekeeping routines (discussed in routine number order) and the rest of the Scrap Manager routines (discussed in alphabetical order).
+
+:::{table} Scrap Manager routines and their functions
+| Routine | Description
+| Housekeeping routines |
+| {call}`ScrapBootInit` | Initializes the Scrap Manager; called only by the Tool Locator—must not be called by an application
+| {call}`ScrapStartUp` | Starts up the Scrap Manager for use by an application
+| {call}`ScrapShutDown` | Shuts down the Scrap Manager when an application quits
+| {call}`ScrapVersion` | Returns the version number of the Scrap Manager
+| {call}`ScrapReset` | Resets the Scrap Manager; called only when the system is reset—must not be called by an application
+| {call}`ScrapStatus` | Indicates whether the Scrap Manager is active
+| Scrap routines |
+| {call}`UnloadScrap` | Writes the desk scrap from memory to the scrap file and releases the memory it occupied
+| {call}`LoadScrap` | Reads the desk scrap from the scrap file into memory
+| {call}`ZeroScrap` | Clears the contents of the scrap and increments the scrap count
+| {call}`PutScrap` | Appends specified data to the scrap that has the same scrap type as the data
+| {call}`GetScrap` | Copies scrap information of the appropriate type to a specified handle, setting the handle to the correct size
+| {call}`GetScrapCount` | Returns the current scrap count
+| {call}`GetScrapState` | Returns a flag indicating the current state of the scrap
+| {call}`GetScrapHandle` | Returns a copy of the handle for the scrap of a specified type
+| {call}`GetScrapSize` | Returns the size of the specified scrap
+| {call}`GetScrapPath` | Returns a pointer to the pathname used for the Clipboard file
+| {call}`SetScrapPath` | Sets a pointer to the pathname used for the Clipboard file
+:::

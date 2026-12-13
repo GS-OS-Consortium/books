@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 35
+folio: "16-13"
+---
+
+The data structure that ties the coordinate plane to memory is the *locInfo* (for *location information*) record. The *locInfo* record tells QuickDraw II where in memory to draw, how the pixel image in that part of memory is arranged, and what that image's position on the coordinate plane is. The structure of the *locInfo* record definition is shown in Figure 16-3, and each field is described in more detail following the figure.
+
+:::{record} The locInfo record
+:label: fig-locinfo-record
+- ["$0", word, portSCB, "Replica of scan line control byte"]
+- ["2", long, ptrToPixImage, "POINTER to first byte of pixel image"]
+- ["6", word, width, "INTEGER; width, in bytes, of each line in pixel image<br>(must be even multiple of 8)"]
+- ["8", four words, boundsRect, "RECT data structure defining boundary rectangle"]
+:::
+
+The fields are as follows:
+
+- The *portSCB* (a replica of the scan line control byte) tells QuickDraw II how many bits per pixel there are in this image—two for 640 mode, four for 320 mode. The scan line control byte and the differences between 640 mode and 320 mode are discussed further in the section "Drawing in Color" in this chapter.
+- The *ptrToPixImage* field contains the **image pointer**; that is, the memory address of the image. It points to the first byte of the pixel image, which contains the first (upper leftmost) pixel.
+- The *width* field specifies the **image width**; that is, the width (in bytes, not pixels) of each line in the pixel image. QuickDraw II needs to know this so it can tell where each new row in the image starts. (The image width must be an even multiple of eight bytes.)
+- The *boundsRect* (for **boundary rectangle**) is a RECT data structure defining the rectangle that maps the pixel image onto the coordinate plane. The top left point in the rectangle corresponds to the first pixel in the image. The bottom right of the rectangle describes the extent of the pixel image (as far as QuickDraw II is concerned).

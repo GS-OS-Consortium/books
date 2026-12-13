@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 259
+folio: "16-237"
+---
+
+::::{routine} $2C04 SetPenSize
+Sets the current pen size to a specified pen size.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, penWidth, "INTEGER; width of pen in pixels"]
+- [word, penHeight, "INTEGER; height of pen in pixels"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetPenSize (penWidth, penHeight)
+
+    Word    penWidth;
+
+    Word    penHeight;
+:::
+::::

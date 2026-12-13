@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 324
+folio: "18-8"
+---
+
+The Remainder call uses the N flag from the Processor Status register and both bits 7
+and 15 of the X register to return the sign of the quotient. The low 7 bits of X contain
+the absolute value of the quotient.
+
+The final difference between the 65816 and 6502 versions lies in the halt mechanism.
+When a halt occurs in 65816 SANE, the input parameters and SANE opcode are
+located in the SANE direct page, as shown in Figure 18-2. For one- and two-argument
+calls, C holds the address of DST. For two-argument calls, B holds the address of
+SRC. For binary-to-decimal conversion, A holds the address of the decimal record,
+B holds the address of the binary value, and C holds the address of the decform
+record.
+
+:::{important}
+Halts occur only on calls to SANEFP816. SANEElems816 stimulates the halt
+mechanism only through the procexit call. SANEDecStr816 makes no calls to
+SANEFP816 and therefore never stimulates the halt mechanism.
+:::
+
+The **halt vector** is the address of a halt-handling routine stored as a 4-byte address.
+The SetHaltVector routine expects the 4-byte halt vector to be passed by value on the
+stack. GetHaltVector returns a 3-byte halt vector in the X and Y registers. X contains
+the two low bytes (first and second) of the halt vector, and Y contains the second and
+third bytes; the second byte of the halt vector occurs in both the X and Y registers.

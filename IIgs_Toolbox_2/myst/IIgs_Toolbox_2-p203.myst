@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 203
+folio: "16-181"
+---
+
+::::{routine} $6704 NewRgn
+Allocates space for a new region and initializes it to an empty region. The empty region for this purpose is a rectangular region with a bounding box of (0,0,0,0).
+
+:::{important}
+{call}`NewRgn` is the only routine that creates a new region; all other routines work with existing regions.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to new region"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal RgnHandle NewRgn ()
+:::
+::::

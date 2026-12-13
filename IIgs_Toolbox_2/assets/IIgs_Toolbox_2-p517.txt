@@ -1,0 +1,45 @@
+Offset       Field
+         ~-----
+   $0                      Word -From event record, unchanged from GetN ext Event
+            wmWhat
+
+    2
+    3
+          wmMessage        Long- From event record, unc hanged fro m GetNextEvent
+    4
+    5 1--- - - - - - j
+    6
+     7
+            wmWhen         Long- From event record, unchanged from GetN extEvent
+     8
+     9 1--------j
+   DA
+   OB      wmWhere         Long -From event record, unchanged from GetNextEvent
+   DC
+   OD I - - - - - - - <
+   OE
+           wmModifiers     Word-From event record , unchanged from GetNextEvent
+   0 F
+         1--------1
+    10
+    11
+         wmTaskData        Long-Extended portion for TaskMaster
+    12
+    13 1 - - - - - - - l
+    14
+    15
+           wmTaskMask      Long -Mask th a t tells TaskMaster which functions to ignore (see Fig ure 25-7)
+    16
+    17
+
+Figure 25-6
+TaskMaster's TaskRec (task record)
+
+The wmtaskMask is used by your application to tell TaskMaster about functions you
+would like it to ignore. The wmtaskMask is defined as shown in Figure 25-7.
+
+
+
+
+                                                                                          Using TaskMaster   25- 13
+

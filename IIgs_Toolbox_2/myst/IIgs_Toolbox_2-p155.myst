@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 155
+folio: "16-133"
+---
+
+::::{routine} $2B04 GetPenState
+Returns the pen state from the GrafPort to a specified location. See Figure 16-38 in the section "SetPenState" in this chapter for the definition of the pen state record.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, penStatePtr, "POINTER to space for pen state record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetPenState (penStatePtr)
+
+    PenStatePtr     penStatePtr;
+:::
+::::

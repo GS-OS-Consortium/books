@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 634
+folio: "25-130"
+---
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean TrackZoom (startX, startY, theWindowPtr);
+
+Integer       startX;
+
+Integer       startY;
+
+GrafPortPtr           theWindowPtr;
+
+You can also use the following alternate form of the call:
+
+extern pascal Boolean TrackZoom (start, theWindowPtr);
+
+Point       start;
+
+GrafPortPtr           theWindowPtr;
+:::

@@ -1,0 +1,30 @@
+$8D04              SetStd Pro cs
+                   Sets up a specified record of pointers for customizing QuickDraw II operations. At the
+                   time of publication, more details were unavailable.
+
+Parameters
+
+Stack before call
+    previous contents
+
+- - stdProcRecPtr               Long-POINTER to stdProcs record
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  exter n pascal void SetStdProcs(stdProcRecPtr)
+
+                   QDProcsPtr       stdProcRecPtr ;
+
+
+
+
+16-254     QulckDraw II routines
+

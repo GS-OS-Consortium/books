@@ -1,0 +1,48 @@
+One of the most common uses of pictures is for printing. The Print Manager uses
+pictures to record what you want to put on a page, then plays back the picture over
+and over again into a band buffer. The band buffer is then printed. Because of this
+technique, your application only has to record the drawing commands once; the
+print driver can use the resulting picture and deal with the appropriate band buffer.
+Another common use of pictures is to pass data back and forth from one application
+to another. The picture data type is one of two standard types defined by the Scrap
+Manager.
+
+
+
+Style modification support
+At the time of publication, QuickDraw II provides ROM support for bold and
+underlined text, while QuickDraw II Auxiliary supports outlined, shadowed, and
+italicized text. Therefore, if your application is using outlined, shadowed, or
+italicized text, or if you are allowing the user to choose such style modifications, you
+must load and start up QuickDraw II Auxiliary.
+
+
+
+QuickDraw II Auxiliary icon record
+An icon is a small graphic object that is usually symbolic of an operation or of a
+larger entity, such as a document. The QuickDraw II Auxiliary icon record
+indicates whether the icon is in color or black and white, the size of the icon, the
+height and width of the icon, the icon image, and the mask controlling the
+appearance of the icon, as shown in Figure 17-1.
+•:• Note: At the time of publication, this record had not been included in the APW
+   interface file .
+Offset      Field
+   so      iconType     Word-Bit 15 set to l = color icon
+     l                              set to O = black and white icon
+    2      iconSize     Word-INTEGER; number of bytes in icon image
+    3
+    4     lconHeight    Word-INTEGER; height of icon in pixels
+    5
+    6      icon Width   Word-INTEGER; width of icon in p ixels
+    7
+    8
+          iconlmoge     x Bytes-Icon image; iconSize bytes long, each row of pixels is
+                                            l + (icon width -1)/2 bytes wide
+
+           iconMask     x Bytes-Icon mask; iconSize bytes long, each row of pixels is
+                                           l + (icon width -1)/2 bytes wide
+
+Flgurel7-l
+QulckD raw II Auxiliary Icon record
+                                                                 QuickDraw II Auxi li a ry Icon record   17-3
+

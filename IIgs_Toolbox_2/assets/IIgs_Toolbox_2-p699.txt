@@ -1,0 +1,56 @@
+paging region: In a scroll bar, the area a user           pathname: A name that specifies a file. It is a
+clicks to move the view of the data a page at a time.     sequence of one or more filenames separated by
+                                                          slashes, tracing the path through subdirectories
+painting: In QuickDraw II, using the current pen
+                                                          that a program must follow to locate the file. See
+pattern, drawing mask, and pen mode to fill the
+                                                          also full pathname, partial pathname, prefix.
+interior of a shape.
+                                                          pathname prefix: See prefix.
+palette: The full set of colors available for an
+individual screen pixel.                                  pattern: An 8-by-8 pixel image, used to define a
+                                                          repeating design (such as stripes) or color.
+parameter: A value passed to or from a function
+or other routine.                                         PB register: See program bank register.
+parameter RAM: RAM on the Apple IIGS clock                PC register: A register within the 65816
+chip. A battery preserves the clock settings and the      microprocessor that keeps track of the memory
+RAM contents when the power is off. Control               address of the next instruction to be executed. PC
+Panel settings are kept in battery RAM.                   stands for program counter.
+part code: A number between 1 and 255 that                pen: The conceptual tool with which QuickDraw II
+stands for a particular part of a control. The            draws shapes and characters. Each GrafFort has its
+Control Manager uses part codes to allow different        own pen.
+parts of a control to respond in different ways.
+                                                          pen location: The position (on the coordinate
+partial pathname: A pathname that includes the            plane) at which the next character or line will be
+filename of the desired file but excludes the             drawn.
+volume directory name (and possibly one or more
+                                                          pen mode: One of several Boolean operations
+of the subdirectories in the path). It is the part of a
+                                                          that determine how the pen pattern is to affect an
+pathname following a prefix; a prefix and a partial
+                                                          existing image. Compare text mode.
+pathname together constitute a full pathname. A
+partial pathname does not begin with a slash              pen pattern: See pattern.
+because it has no volume directory name.
+                                                          pen size: The size of the rectangle that will be
+Pascal: A high-level programming language.                used as the drawing pen.
+Named for the philosopher and mathematician
+                                                          peripheral card: A hardware device placed
+Blaise Pascal.
+                                                          inside a computer and connected to one of the
+Pascal string: An ASCII character string                  computer's peripheral expansion slots. Peripheral
+preceded by a single byte whose numerical value is        cards perform a variety of functions, from
+the number of characters in the string. Compare           controlling a disk drive to providing a
+C string.                                                 clock/calendar.
+Pascal-type string: Same as Pascal string.                peripheral device: See device.
+paste: To place the desk scrap (contents of the           picture: A saved sequence of QuickDraw II
+Clipboard-whatever was last cut or copied) at the         drawing commands (and, optionally, picture
+insertion point.                                          comments) that you can play back later with a
+                                                          single procedure call; also, the image resulting
+                                                          from these commands.
+
+
+
+
+                                                                                        G lossary       G-19
+

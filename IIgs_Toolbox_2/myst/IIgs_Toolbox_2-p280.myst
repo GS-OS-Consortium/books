@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 280
+folio: "16-258"
+---
+
+### Text face flag
+
+The bit values for the *textFace* parameter are shown in Figure 16-39.
+
+:::{important}
+Shadow, outline, and italic styles are available only if QuickDraw II Auxiliary has been loaded and started up. Also, fonts that have a descent value of less than 2 will not be underlined.
+:::
+
+:::{figure} figures/figure-16-39.png
+:label: fig-16-39
+Text face flag
+:::

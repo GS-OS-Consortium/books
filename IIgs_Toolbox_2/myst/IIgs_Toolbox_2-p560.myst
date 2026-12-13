@@ -1,0 +1,33 @@
+---
+title: GetFirstWindow
+pdf_page: 560
+folio: "25-56"
+---
+
+::::{routine} $010E GetFirstWindow
+Returns a pointer to the first window in the Window Manger's window list. The returned window may not be the active window (see the section "FrontWindow" in this chapter). Every window in the window list, whether visible or not, can be accessed if you call {call}`GetFirstWindow` and then call the {call}`GetNextWindow` routine to run down the remainder of the window list.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, firstWindowPtr, "POINTER to first window, or NIL"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal GrafPortPtr GetFirstWindow()
+:::
+::::

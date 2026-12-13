@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 462
+folio: "23-32"
+---
+
+::::{routine} $0B0C SetErrGlobals
+Sets the global parameters for the error output device.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, andMask, "Global AND mask for error output device (low-order byte only)"]
+- [word, orMask, "Global OR mask for error output device (low-order byte only)"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetErrGlobals(andMask,orMask);
+
+Word        andMask;
+
+Word        orMask;
+
+You can also use the following alternate form of the call:
+
+extern pascal void SetErrGlobals(mask);
+
+TxtMaskRec        mask;
+:::
+::::

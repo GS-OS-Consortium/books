@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 213
+folio: "16-191"
+---
+
+### Parameter block
+
+The parameter block pointed to by *paintParamPtr* is shown in Figure 16-35.
+
+:::{record} PaintPixels parameter block
+:label: fig-paintpixels-parameter-block
+- ["$0", long, ptrToSourceLocInfo, "POINTER to source location information"]
+- ["4", long, ptrToDestLocInfo, "POINTER to destination location information"]
+- ["8", long, ptrToSourceRect, "POINTER to source rectangle"]
+- ["C", long, ptrToDestPoint, "POINTER to destination point"]
+- ["10", word, mode, "mode"]
+- ["12", long, maskHandle, "HANDLE to ClipRgn"]
+:::

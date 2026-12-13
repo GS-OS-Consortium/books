@@ -1,0 +1,32 @@
+$5604              lnvertRect
+                   Inverts the pixels in the interior of a specified rectangle.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         rectPtr               Long-POINTER to RECT specifying rectangle
+
+                            f-SP
+
+
+Stack after call
+
+    prevtous contents
+- - - - --
+                           I
+                     - - f- SP
+
+
+Errors             None
+
+C                  exter n pascal void InvertRect (rectPtr )
+
+                   Rect * rectPtr ;
+
+
+
+
+                                                                           QuickDraw II routines   16-167
+

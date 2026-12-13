@@ -1,0 +1,41 @@
+Drawing to the screen and elsewhere
+QuickDraw II can draw to the screen or to other parts of Apple IIGS memory. In fact,
+printing a document with the Print Manager involves using QuickDraw II to "draw"
+your document into a memory buffer used by the Print Manager (see Chapter 15,
+"Print Manager," in Volume 1).
+To get our bearings, we'll first consider where QuickDraw II draws. Then we'll briefly
+discuss how it draws, and finally look at what it draws.
+
+
+
+Where QuickDraw II draws
+The question of where QuickDraw II draws involves consideration of Apple IIGS
+memory (including screen memory) as well as QuickDraw !I's own internal
+representation of its drawing universe. These are the main concepts for you to
+remember :
+• Drawings are stored in Apple IIGS memory as pixel images, ordered collections of
+  bytes that represent rectangular arrays of pixels. Screen memory contains a
+  special pixel image-its contents are displayed on the computer's monitor.
+• QuickDraw II draws its text and graphic objects on an abstract two-dimensional
+  mathematical surface called the coordinate plane. Points on a plane are much
+  easier to visualize and manipulate than addresses in memory. Locations on the
+  QuickDraw II coordinate plane are related to pixel-image locations by specific
+  location information supplied to QuickDraw II.
+• QuickDraw II draws most objects within the context of graphic ports. A port is a
+  complete drawing environment and defines, among other things, a specific part
+  of memory and a specific rectangular area on the coordinate plane where drawing
+  can occur. There can be many ports open at a time-some for drawing to the
+  screen, some for drawing to other parts of memory. Different ports' drawing
+  spaces may be separate from each other, or they may overlap.
+• QuickDraw II can be made to clip, or constrain its drawing, to within limits of
+  arbitrary size, shape, and location.
+• By manipulating two independent sets of coordinates (global coordinates and
+  local coordinates), an application can easily control both what gets drawn inside
+  a port's drawing space and where on the screen or other pixel image that drawing
+  space appears.
+
+
+
+
+                                                     Drawing to the screen a nd e lsewhere   16-9
+

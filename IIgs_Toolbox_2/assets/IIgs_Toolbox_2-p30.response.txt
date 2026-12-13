@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 30
+folio: "16-8"
+---
+
+:::{table} Table 16-1 (continued)
+QuickDraw II routines and their functions
+| Routine | Description
+| Calculations with regions |
+| {call}`UnionRgn` | Calculates the smallest region that contains every point that is in either source region and places the result in a destination region
+| {call}`DiffRgn` | Calculates the difference of two regions and places the difference in a destination region
+| {call}`XorRgn` | Calculates the difference between the union and the intersection of two regions and places the result in a destination region
+| {call}`PtInRgn` | Checks to see whether the pixel below and to the right of a specified point is within a specified region
+| {call}`RectInRgn` | Checks whether a specified rectangle intersects a specified region
+| {call}`EqualRgn` | Indicates whether two regions are equal
+| {call}`EmptyRgn` | Indicates whether a specified region is empty
+| Calculations with polygons |
+| {call}`OpenPoly` | Returns a handle to a polygon data structure that will be updated by future LineTo calls
+| {call}`ClosePoly` | Completes the polygon definition process started with an OpenPoly call
+| {call}`KillPoly` | Disposes of a specified polygon
+| {call}`OffsetPoly` | Offsets a specified polygon by specified horizontal and vertical displacements
+| Mapping and scaling utilities |
+| {call}`MapPt` | Maps a specified point from a source rectangle to a destination rectangle
+| {call}`MapRect` | Maps a specified rectangle from a source rectangle to a destination rectangle
+| {call}`MapRgn` | Maps a specified region from a source rectangle to a destination rectangle
+| {call}`MapPoly` | Maps a specified polygon from a source rectangle to a destination rectangle
+| {call}`ScalePt` | Scales a specified point from a source rectangle to a destination rectangle
+| Cursor-handling routines |
+| {call}`SetCursor` | Sets the cursor to an image passed in a specified cursor record
+| {call}`GetCursorAdr` | Returns a pointer to the current cursor record
+| {call}`HideCursor` | Hides the cursor by decrementing the cursor level
+| {call}`ShowCursor` | Shows the cursor by incrementing the cursor level
+| {call}`ObscureCursor` | Hides the cursor until the mouse moves
+| {call}`InitCursor` | Reinitializes the cursor
+| Miscellaneous QuickDraw II utilities |
+| {call}`Random` | Returns a pseudorandom number in the range –32768 to 32767
+| {call}`SetRandSeed` | Sets the seed value for the random number generator
+| {call}`GetPixel` | Returns the pixel below and to the right of a specified point
+| {call}`GetAddress` | Returns a pointer to a specified table
+| {call}`SetIntUse` | Indicates to the cursor drawing code whether the code should use scan line interrupts
+| {call}`SetStdProcs` | Sets up a specified record of pointers for customizing QuickDraw II operations
+:::

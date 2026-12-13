@@ -1,0 +1,65 @@
+pinning: The process of assigning positive             port rectangle: A rectangle that describes the
+overflows to the largest positive representable        active region of a Grafport's pixel map-the part
+value and negative overflows to the largest negative   that QuickDraw II can draw into. The content
+representable value.                                   region of a window on the desktop corresponds to
+                                                       the window's port rectangle.
+pixel: A contraction of picture element, the
+smallest dot you can draw on the screen. Also a        portRect: The Grafport field that defines the
+location in video memory that corresponds to a         port's port rectangle.
+point on the graphics screen when the viewing
+                                                       post: To place an event in the event queue for
+window includes that location. In the Super Hi-Res
+                                                       later processing.
+display on the Apple IIGS, each pixel is
+represented by either 2 or 4 bits. See also pixel      prefix: A pathname starting with a volume name
+image.                                                 and ending with a subdirectory name. It is the part
+                                                       of a full pathname that precedes a partial
+pixel image: A graphics image picture consisting
+                                                       pathname; a prefix and a partial pathname
+of a rectangular grid of pixels.
+                                                       together constitute a full pathname. A prefix
+plain-styled: Said of a font or character that is      always starts with a slash (/) because a volume
+not bold, italicized, underlined, or otherwise         directory name always starts with a slash.
+styled apart from ordinary text.
+                                                       prestyled: Said of a font that has a certain style
+plane: The front-to-back position of a window on       or combination of styles built into the font's
+the desktop.                                           design.
+point: (1) A unit of measurement for type; 12          printer information subrecord: A data
+points equal 1 pica, and 6 picas equal 1 inch; thus,   structure within the print record that contains the
+1 point equals 1/ 72 inch. (2) A relative measure      information needed for page composition.
+(taken from the type measure) used to distinguish
+                                                       printing loop: The page-by-page cycle that an
+font size on output devices. (3) In QuickDraw II,
+                                                       application goes through when it prints a
+the Y and X coordinates of a location on the
+                                                       document.
+coordinate plane.
+                                                       Print Manager: The Apple IIGS tool set that
+pointer: An item of information consisting of the
+                                                       allows an application to use standard QuickDraw II
+memory address of some other item. For
+                                                       routines to print text or graphics on a printer.
+example, the 65C816 stack register contains a
+pointer to the top of the stack.                       print record: A record containing all the
+                                                       information needed by the Print Manager to
+pointing device: Any device, such as a mouse,
+                                                       perform a particular printing job.
+graphics tablet, or light pen, that can be used to
+specify locations on the computer screen.              private scrap: A buffer (and its contents) set up
+                                                       by an application for cutting and pasting,
+polygon: Any sequence of connected lines.
+                                                       analogous to but apart from the desk scrap.
+port: (1) A socket on the back panel of the
+                                                       ProDOS: Acronym for Professional Disk
+computer where the user can plug in a cable to
+                                                       Operating System. A family of disk operating
+connect a peripheral device, another computer,
+                                                       systems developed for the Apple II family of
+or a network. (2) A graphic port (Grafport).
+                                                       computers. It includes ProDOS 8 and ProDOS 16.
+portrait mode: A printing mode in which text
+prints from left to right on the paper.
+
+
+G-20       Glossary
+

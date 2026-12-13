@@ -1,0 +1,36 @@
+---
+title: ShowWindow
+pdf_page: 618
+folio: "25-114"
+---
+
+::::{routine} $130E ShowWindow
+Makes a specified window visible if it was invisible and then draws the window. It does not change the front-to-back ordering of the windows. If you have previously hidden the frontmost window with {call}`HideWindow`, {call}`HideWindow` will have brought the window behind it to the front. If you then do a {call}`ShowWindow` of the window you hid, it will no longer be frontmost.
+
+If the specified window is already visible, {call}`ShowWindow` has no effect.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ShowWindow (theWindowPtr)
+
+    GrafPortPtr     theWindowPtr;
+:::
+::::

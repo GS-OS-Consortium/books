@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 452
+folio: "23-22"
+---
+
+::::{routine} $0EOC GetErrGlobals
+Returns the current values for the error output device global parameters.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, andMask, "Global AND mask for error output device (low-order byte only)"]
+- [word, orMask, "Global OR mask for error output device (low-order byte only)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal TxtMaskRec GetErrGlobals()
+:::
+::::

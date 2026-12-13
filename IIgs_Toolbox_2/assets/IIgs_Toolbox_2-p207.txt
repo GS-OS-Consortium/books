@@ -1,0 +1,36 @@
+$6F04              OffsetRgn
+                   Moves a region on the coordinate plane a distance of dHhorizontally and dV
+                   vertically. The region retains its size and shape.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--       rgnHandle       --·      Long- HANDLE to region being offset
+
+            dH                    Word-INTEGER; horizontal displacement in pixels
+            dV                    Word-INTEGER; vertical displacement in pixels
+                               f-SP
+
+
+Stack after call
+
+     previous contents
+- -- - - - - - f- SP
+                              I
+Errors             Memory Manage r e rrors           Returned unchanged
+
+C                  extern pascal void OffsetRgn(rgn Handle , dH , dV )
+
+                   RgnHandle          rgnHandle ;
+
+                    Integer        dH ;
+
+                   Integer         dV ;
+
+
+
+
+                                                                         QuickDraw II routines   16-185
+

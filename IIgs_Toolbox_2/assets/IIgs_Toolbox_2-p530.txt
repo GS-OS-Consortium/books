@@ -1,0 +1,65 @@
+What you can expect in response to each of the codes is described immediately
+following the wContDejProc example.
+Your routine must strip off the three input parameters and return via RTL. So the
+shell of your wContDejProc routine might be as follows:
+MyWindow        START
+
+                lda      12,s                       Get varCode
+
+                asl      a
+
+                tax
+
+                lda      >actions , x
+
+                pha
+
+                rts                                 Go to action handler
+
+actions         de       i2' draw wind-1 '          Routine to draw window 's frame
+
+                de       i2'test hit-1 '            Routine to find a window region
+
+                                                    at a given point
+
+                de       i2 ' calc_ rgns-1 '        Compute window's wStructRgn and wContRgn
+
+                de       i2 ' init wind-1'          Do additional initialization
+
+                de       i2 ' kill wind-1 '         Do additional disposal
+
+                 END
+
+draw wind       START
+
+
+
+                 (code that draws window frame )
+
+                 jmp     exit
+
+                 END
+
+test hit        START
+
+
+
+                 (code that finds area of the window in which the point in params is located )
+
+                 jmp     exit
+
+                 END
+
+calc_rgns        START
+
+
+
+                 (code that computes the window 's wStructRgn and wContRgn)
+
+                 jmp     exit
+
+                 END
+
+
+25-26       Chapter 25: Window Manager
+

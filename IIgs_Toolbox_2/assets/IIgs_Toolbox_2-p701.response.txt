@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 701
+folio: "G-21"
+---
+
+**ProDOS 8:** A disk operating system developed for standard Apple II computers. It runs on 6502-series microprocessors and on the {iigs}`Apple IIGS` when the 65C816 processor is in 6502 emulation mode.
+
+**ProDOS 16:** A disk operating system developed for 65C816 native-mode operation on the {iigs}`Apple IIGS`. It is functionally similar to ProDOS 8 but more powerful.
+
+**program bank register:** The 65C816 register whose contents form the high-order byte of all 3-byte code address operands. Also called *PB register*.
+
+**program counter:** See *PC register*.
+
+**program status register:** A register in the 65C816 microprocessor that contains flags reflecting the various aspects of machine state and operation results.
+
+**proportionally spaced:** Said of a font whose characters vary in width, so the horizontal space needed for each character is proportional to its width. Compare *monospaced*.
+
+**pseudo-type:** A type that provides some additional information about a parameter of a toolbox routine.
+
+**pull-down menu:** A set of choices for actions that appears near the top of the display screen in a desktop application, usually overlaying the present contents of the screen without disrupting them. Dragging through the menu and releasing the mouse button while a command is highlighted chooses that command.
+
+**purge:** To temporarily deallocate a memory block. The Memory Manager purges a block by setting its master pointer to NIL (0). All handles to the pointer are still valid, so the block can be reconstructed quickly. Compare *dispose*.
+
+**purge level:** A memory block attribute, indicating that the Memory Manager may purge the block if it needs additional memory space. Purgeable blocks have different purge levels, or priorities for purging; these levels are set by Memory Manager calls.
+
+**queue:** A list in which entries are added (pushed) at one end and removed (pulled) at the other end, causing entries to be removed in first-in, first-out (FIFO) order. Compare *stack*.
+
+**QuickDraw II:** The {iigs}`Apple IIGS` tool set that controls the graphics environment and draws simple objects and text. Other tools call QuickDraw II to draw such things as windows.
+
+**QuickDraw II Auxiliary:** The {iigs}`Apple IIGS` tool set that provides extensions to the capabilities of QuickDraw II.
+
+**QuickDraw II Auxiliary icon record:** A data structure that defines the appearance of an icon.
+
+**quit:** To terminate execution in an orderly manner. {iigs}`Apple IIGS` applications quit by making a ProDOS 16 QUIT call or the equivalent.
+
+**radio button:** A common type of control in dialog boxes. Radio buttons are small circles organized into families; clicking any button on turns off all the others in the family, like the buttons on a car radio. See also *check box*.
+
+**RAM:** See *random-access memory*.
+
+**random-access memory (RAM):** Memory in which information can be referred to in an arbitrary or random order. Programs and other data in RAM are lost when the computer is turned off. Technically, the *read-only memory* (ROM) is also random access, and what's called RAM should correctly be termed *read-write memory*. Compare *read-only memory*.
+
+**range mode:** In the List Manager, a selection mode that allows the user to select a range of members in a list.

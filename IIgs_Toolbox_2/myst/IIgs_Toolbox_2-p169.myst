@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 169
+folio: "16-147"
+---
+
+::::{routine} $B304 GetSysFont
+Returns a handle to the current system font.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, fontHandle, "HANDLE to current system font"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal FontHndl GetSysFont ()
+:::
+::::

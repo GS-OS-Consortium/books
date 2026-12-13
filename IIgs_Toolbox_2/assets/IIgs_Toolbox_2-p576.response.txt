@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 576
+folio: "25-72"
+---
+
+::::{routine} $290E GetWRefCon
+Returns a value from a specified window's record that was passed to either {call}`NewWindow` or {call}`SetWRefCon` by the application. The *wRefCon* field is reserved for use by the application.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, wRefCon, "Current value of *wRefCon* field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Longword GetWRefCon(theWindowPtr)
+
+GrafPortPtr       theWindowPtr;
+:::
+::::

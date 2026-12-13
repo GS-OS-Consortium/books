@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 348
+folio: "20-8"
+---
+
+::::{routine} $0316 ScrapShutDown
+Shuts down the Scrap Manager.
+
+:::{important}
+If your application has started up the Scrap Manager, the application must make this call before it quits.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ScrapShutDown ()
+:::
+::::
+
+::::{routine} $0416 ScrapVersion
+Returns the version number of the Scrap Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of the Scrap Manager"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word ScrapVersion ()
+:::
+::::

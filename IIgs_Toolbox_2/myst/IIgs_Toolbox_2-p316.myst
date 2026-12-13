@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 316
+folio: "17-16"
+---
+
+::::{routine} $0A12 WaitCursor
+Changes the cursor to a predefined cursor that looks like a watch.
+
+:::{note} You can restore the standard arrow cursor by making the QuickDraw II call {call}`InitCursor`.
+:::
+
+A desk accessory or tool set can make this without checking whether QuickDraw II Auxiliary is active and without checking for errors. If QuickDraw II Auxiliary has not been loaded and started up, the dispatcher will return an error, but nothing else will happen.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void WaitCursor()
+:::
+::::
+
+### QuickDraw II Auxiliary summary
+
+QuickDraw II Auxiliary does not contain any predefined constants, data structures, or error codes.

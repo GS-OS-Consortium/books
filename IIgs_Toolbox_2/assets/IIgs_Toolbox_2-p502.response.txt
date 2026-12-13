@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 502
+folio: "24-24"
+---
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word TLTextMountVolume(line1Ptr , line2Ptr , but1Ptr , but2Ptr)
+
+               Pointer      line1Ptr ;
+
+               Pointer      line2Ptr ;
+
+               Pointer      but1Ptr ;
+
+               Pointer      but2Ptr ;
+:::

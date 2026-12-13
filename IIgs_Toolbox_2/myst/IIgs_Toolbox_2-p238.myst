@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 238
+folio: "16-216"
+---
+
+### More about parameters
+
+The *maxWidth* parameter is the width, in bytes, of the widest pixel image the application will draw into. The *maxFontHeight* parameter is the height of the tallest font the application will use (that is, *fRectHeight* from the font record, computable as ascent plus descent from the {call}`GetFontInfo` call).
+
+The *maxFBRExtent* parameter is the greatest *fbrExtent* value of any font the application will use. A field in the font record, *fbrExtent* is returned by a {call}`GetFontLore` or {call}`GetFontGlobals` call. It is defined as the greatest (horizontal) distance, in pixels, from the character origin to the farthest foreground or background pixel of any character in the font. For more information, see the section "Fonts and Text in QuickDraw II" in this chapter.

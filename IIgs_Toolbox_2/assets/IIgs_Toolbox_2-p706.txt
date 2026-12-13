@@ -1,0 +1,68 @@
+task code: A numeric value assigned to the result     toolbox: See Apple IIGS Toolbox.
+of each event handled by TaskMaster. Compare
+                                                      Tool Locator: The Apple IIGS tool set that
+event code.
+                                                      dispatches tool calls. The Tool Locator knows and
+TaskMaster: A Window Manager routine that             retrieves the appropriate routine when your
+handles many typical events for an application.       application makes a tool call.
+Applications may call TaskMaster instead of
+                                                      tool pointer table (TPT): A table, maintained
+GetNextEvent.
+                                                      by the Tool Locator, that contains pointers to all
+template: A data structure or set of parameters       active tool sets.
+that defines the characteristics of a desktop
+                                                      tool set: A group of related routines (usually in
+feature, such as a window control. The
+                                                      ROM) that perform necessary functions or provide
+NewWindow parameter list is a template that
+                                                      programming convenience. They are available to
+defines the appearance of a window to be opened
+                                                      applications and system software. The Memory
+by the NewWindow call.
+                                                      Manager, the System Loader, and QuickDraw II are
+text block: A number of ASCII characters in a         Apple IIGS tool sets.
+buffer, with the number specified separately.
+                                                      tool table: A list of all needed tool sets and their
+text buffer: A 1-bit-per-pixel pixel image            minimum required versions. An application
+reserved for the private use of the QuickDraw II      constructs this table in order to load its tools with
+text-drawing call.                                    the LoadTools call.
+text file format (TFF): A file that consists of       TPT: See tool pointer table.
+ASCII representations of characters. Compare
+                                                      transfer mode: A specification of which
+object module format.
+                                                      Boolean operation QuickDraw II should perform
+text mode: One of eight possible interactions         when drawing. See, for example, XOR.
+between pixels in text being drawn to the screen
+                                                      TRUE: Not zero. The result of a Boolean
+and pixels on the screen that fall under characters
+                                                      operation. The opposite of FALSE.
+being drawn. Compare pen mode.
+                                                      typelD: A subfield of the user ID. The User ID
+Text Tool Set: The Apple IIGS tool set that
+                                                      Manager assigns a type!D value based on the type
+provides an interface between Apple II character
+                                                      of program (application, tool set, and so on)
+device drivers and applications running in native
+                                                      requesting the memory.
+mode.
+                                                      unclaimed interrupt: This occurs when the
+TFF: See text file format.
+                                                      hardware Interrupt Request Line is active,
+320 mode: An Apple IIGS video display mode,           indicating that an interrupt-producing device
+320 pixels horizontally by 200 pixels vertically.     needs attention, but none of the installed interrupt
+                                                      handlers claims responsibility for the interrupt.
+tick count: The (approximate) number of
+60th-second intervals since system startup.           underline: (1) A style of text. (2) A method used
+                                                      to separate groups of items in a menu. An
+title bar: The horizontal bar at the top of a
+                                                      underlined item does not use any more space, on
+window that shows the name of the window's
+                                                      the screen or in memory, than the item does
+contents. The user can move the window by
+                                                      without the underline. Compare dividing line.
+dragging the title bar.
+tool: See tool set.
+
+
+G-26       Glossary
+

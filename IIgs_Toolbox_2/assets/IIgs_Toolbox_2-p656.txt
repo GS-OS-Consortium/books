@@ -1,0 +1,52 @@
+  Next , the input parameter must be removed from the stack.
+  Do this by sliding the two return addresses up the stack by two bytes ,
+  such that the most-significant word of the second-level return address
+  slides right into the spot previously occupied by the input parameter .
+  This isn ' t very difficu lt , because the two addresses occupy the same
+  number of words.
+                lda RTL2+1 , s             Catch upper two bytes of RTL2
+               sta ZPToUse , s             Write them over input parameter space
+               lda RTL1+2 , s              Catch MSB of RTLl and LSB of RTL2
+               sta ZPToUse-2
+               lda RTLl
+               sta RTL1+2
+  The bytes at SP+l and SP+2     (or RTLl and RTLl+l ) are empty and may be pulled
+              pla                           as a single word !
+
+                lda #0                     Report that no error occurred
+                clc
+                rtl                       ; Done
+                END
+'·----------------------------------------- - -------------- - ---------------- --------
+MyShutDown      START
+                cmp #0
+                beq Nevermind
+                pea $8000                  Clear out the WAPT entry
+                txa                        Tool set number and function number were
+                                           in X on entry
+                and #$00FF                 Eliminate function number (MSB )
+                pha                        Tell SetWap which entry to clear
+                pea 0                      and
+                pea 0                      zero the entry
+                 SetWAP
+
+Nevermind       ANOP
+                lda #0
+                clc
+                rtl
+                END
+, ------------------------------------------------------------- - - ------------------
+MyVersion       START
+RTLl            equ 1
+RTL2            equ RTL1+3
+VerNum          equ RTL2+3
+
+
+                lda #$90                   Version 1.0 prototype
+                sta VerNum,s
+                lda #0
+                clc
+                rtl
+                END
+A-8         Appendix A: Writing Your Own Tool Set
+

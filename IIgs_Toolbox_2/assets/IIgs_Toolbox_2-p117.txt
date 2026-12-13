@@ -1,0 +1,33 @@
+$5C04                 FillOval
+                      Fills the interior of a specified oval with a specified pen pattern.
+
+Parameters
+
+Stack before call
+    previous contents
+          rectPtr                   Long-POINTER to RECT defining enclosing rectangle
+
+
+         patternPtr                 Long-POINTER to pattern
+
+                                ~SP
+
+
+Stack after call
+
+    previous contents
+--------~SP
+                                I
+Errors                None
+
+C                     extern pascal void FillOval(rectPtr,patternPtr)
+
+                      Rect *rectPtr;
+
+                      Pattern        patternPtr;
+
+
+
+
+                                                                             QuickDraw II routines   16-95
+

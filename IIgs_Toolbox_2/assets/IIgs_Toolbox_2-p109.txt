@@ -1,0 +1,37 @@
+$7704              EqualRgn
+                   Indicates whether two regions are equal. The two regions must have identical sizes,
+                   shapes, and locations to be considered equal. Any two empty regions are always
+                   e qual.
+
+Parameters
+
+Stack before call
+     previous contents
+        wordspace                 Word-Space for result
+
+--       rgnlHandle      --·      Long-HANDLE to one region
+
+--       rgn2Handle      -- ·     Long-HANDLE to other region
+
+                                ~SP
+
+
+Stack after call
+
+     previous contents
+         equa!Flag               Word-BOOLEAN; TRUE if regions are equal, FALSE if not
+                                ~SP
+
+Errors             Memory Manager errors               Returned unchanged
+
+C                  e x tern p asca l Boolean Equa 1 Rgn (rgn1Hand l e , rgn 2 Handle)
+
+                   RgnHan dl e        rgnlHandle ;
+
+                   RgnHandle          rgn2Hand le ;
+
+
+
+
+                                                                            QuickDraw II routines   16-87
+

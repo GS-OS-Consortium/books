@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 244
+folio: "16-222"
+---
+
+::::{routine} $8E04 SetCursor
+Sets the cursor to an image passed in a specified cursor record. If the cursor is hidden, it remains hidden and appears in the new form when it becomes visible again. If the cursor is visible, it appears in the new form immediately. See the section "Cursors" in this chapter.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, cursorPtr, "POINTER to cursor record"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void SetCursor( cursorPtr )
+
+    Pointer     cursorPtr;
+:::
+::::

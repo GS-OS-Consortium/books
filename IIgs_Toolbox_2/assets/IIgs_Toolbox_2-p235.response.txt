@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 235
+folio: "16-213"
+---
+
+::::{routine} $A204 SetBackColor
+Sets the *bgColor* (background color) field in the GrafPort to a specified value. Background color has either a two- or a four-bit value, depending on the port SCB. If the port SCB indicates 320 mode, the lower four bits of *backColor* are used. If the port SCB indicates 640 mode, the lower two bits of *backColor* are used.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, backColor, "INTEGER; background color"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetBackColor (backColor)
+
+    Word        backColor;
+:::
+::::

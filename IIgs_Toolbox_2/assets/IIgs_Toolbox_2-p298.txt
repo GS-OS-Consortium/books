@@ -1,0 +1,49 @@
+Table 16-11 (continued)
+QulckDraw II constants
+Name                           Value      Description
+
+
+Text styles
+bold.Mask                      $0001      Mask for bold bit
+italicMask                     $0002      Mask for italic bit
+underlineMask                  $0004      Mask for underline bit
+outlineMask                    $0008      Mask for outline bit
+shadowMask                     $0010      Mask for shadow bit
+
+Table 16-12
+QulckDraw II data structures
+Name                      Offset       Type             Definition
+
+
+BufDlmRec (buffer sizing record)
+maxWidth                  $0           Word             Application-defined maximum pixel image width
+textBufHeight             $2           Word             Current text buffer height in pixels
+textBufferWords           $4           Word             Current width of text buffer in words
+fontWidth                 $6           Word             Equal to maxFBRExtent used in call
+Font (font record)
+offseToMF                 $00          Word             Offset in number of words to Macintosh font part
+family                    $02          Word             Font family number
+style                     $04          TextStyle        Style font was designed with
+size                      $06          Word             Point size of font
+version                   $08          Word             Version number of font definition
+fbrExtent                 $QA          Word             Maximum horizontal distance, in pixels, to far edge
+                                                        of any foreground or background pixel of any
+                                                        character of font
+FontGlobalsRecord
+fgFontID                  $00          Word             Family number
+fgStyle                   $02          TextStyle        Style font was designed with
+fgSize                    $04          Word             Point size of font
+fgVersion                 $06          Word             Version number of font definition
+fgWidMax                  $08          Word             Maximum character width of any character in font
+fgFBRExtent               $QA          Word             Maximum horizontal distance, in pixels, to far edge
+                                                        of any foreground or background pixel of any
+                                                        character of font
+FontlnfoRecord
+ascent                    $00          Integer          Number of pixels above base line in font rectangle
+descent                   $02          Integer          Number of pixels below base line in font rectangle
+widMax                    $04          Integer          Maximum character width of any character in font
+leading                   $06          Integer          Recommended number of blank pixel rows between
+                                                        descent of one text line and ascent of the next
+
+16-276        Chapter 16: QulckDraw II
+

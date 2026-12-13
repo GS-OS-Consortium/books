@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 570
+folio: "25-66"
+---
+
+::::{routine} $4C0E GetSysWFlag
+Indicates whether a specified window is a system window or an application window.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, theWindowPtr, "POINTER to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, sysFlag, "BOOLEAN; TRUE if system window, FALSE if application window"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean GetSysWFlag(theWindowPtr)
+
+    GrafPortPtr       theWindowPtr;
+:::
+::::

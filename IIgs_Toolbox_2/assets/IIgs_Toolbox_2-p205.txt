@@ -1,0 +1,35 @@
+$C404              OffsetPoly
+                   Offsets a specified polygon by specified horizontal and vertical displacements.
+
+Parameters
+
+Stack before call
+     prevtous contents
+
+--       polyHandle      --·     Long-HANDLE to polygon
+
+             dH                  Word- INTEGER; horizontal displacement in pixels
+             dV                  Word-INTEGER; vertical displacement in pixels
+                               (-SP
+
+
+Stack after call
+
+     prevtous contents
+- - - -- - - - (- SP
+                             I
+Errors             Memory Manage r errors           Returned unchanged
+
+C                  extern pascal void OffsetPoly (polyHandle ,dH, dV )
+
+                   Handle        polyHandle;
+
+                   Integer        dH ;
+
+                   Integer        dV ;
+
+
+
+
+                                                                      QuickDraw II routines      16-183
+

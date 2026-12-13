@@ -1,0 +1,52 @@
+---
+title: ""
+pdf_page: 497
+folio: "24-19"
+---
+
+::::{routine} $0A01 SetTSPtr
+Installs the pointer to a function pointer table in the appropriate tool pointer table (TPT).
+
+:::{note} Note
+This call is normally used only if you are writing your own tool set. See Appendix A, "Writing Your Own Tool Set," for more information.
+:::
+
+If the TPT is not yet in RAM, the routine copies it to RAM. (Memory for the TPT is obtained from the Memory Manager.) If there is not enough room in the TPT for the new entry, the TPT is moved to a bigger chunk of memory. Likewise, the Work Area Pointer Table (WAPT) is expanded, if necessary (memory for the expansions is obtained from the Memory Manager).
+
+If the new pointer table has any 0 entries, old entries are moved from the old pointer table to the new pointer table. This feature makes it possible, for example, to patch just a portion of a tool set rather than replacing the tool set entirely.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userOrSystem, "$0000 = system tool set, $8000 = user tool set"]
+- [word, tsNum, "Tool set number of tool set"]
+- [long, fptPtr, "POINTER to function pointer table for tool set"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | Specified tool set not found
+:::
+
+:::{c}
+```c
+extern pascal void SetTSPtr(userOrSystem,tsNum,fptPtr);
+
+Word    userOrSystem;
+
+Word    tsNum;
+
+Pointer fptPtr;
+```
+:::
+::::

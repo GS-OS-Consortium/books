@@ -1,0 +1,41 @@
+$6104                 FillRRect
+                      Fills the inte rior of a sp ecified round rectangle with a specified pen pattern.
+                      The corners of the round rectangle are sections of an oval defined by ova/Height and
+                      ova/Width. For more information, see Figure 16-12 in the section "Rectangles" in
+                      this chapte r.
+
+Parameters
+
+Stack before call
+     previous contents
+
+--        rectPtr            --·     Long-POINTER to RECT defining enclosing rectangle
+
+         ova/Width                   Word-INTEGER; width, in pixels, of oval defining rounded corners
+         ova/Height                  Word- INT EGER; height, in pixels, of oval defining rounde d corners
+
+--       patternPtr          --·     Long-POINTER to pattern
+
+                                   ~SP
+
+Stack after call
+
+ previous contents
+- - - - - - - - ~SP
+                                I
+Errors                None
+
+C                     extern pascal void FillRRect (re c tPtr,ovalWidth,ovalHeight, pat ter n Pt r)
+
+                      Rect *rectPtr;
+                      Word          oval Width ;
+
+                      Word          ovalHeight;
+
+                      Pattern          patternPtr;
+
+
+
+
+                                                                              QulckDraw II routines       16-99
+

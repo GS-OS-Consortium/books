@@ -1,0 +1,30 @@
+$8404               LocalToGlobal
+                    Converts a point from local coordinates to global coordinates. Local coordinates are
+                    based on the current boundary rectangle of the GrafPort. Global coordinates have
+                    0,0 as the upper left corner of the pixel image.
+
+Parameters
+
+Stack before call
+    previous contents
+         pointPtr                Long-POINTER to POINT to be converted
+
+                              f- SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                             I
+Errors              None
+
+C                   ex tern p ascal void Loca lToGloba l (pointPtr )
+
+                    Poin t   *pointPtr ;
+
+
+
+
+                                                                       QuickDraw II routines     16-173
+

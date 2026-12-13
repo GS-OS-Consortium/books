@@ -1,0 +1,50 @@
+$0A17                SFPutFile
+                     Displays the standard Save File dialog box and returns information about the name of
+                     the file to be saved.
+
+Parameters
+
+Stack before call
+     prevtous contents
+          whereX                      Word-INTEGER; X coordinate of upper left corner of dialog box
+          whereY                      Word-INTEGER; Y coordinate of upper left corner of dialog box
+
+--       promptPtr          --·       Long-POINTER to string to display at top of dialog box
+
+
+--      ortgNamePtr         -- ·      Long-POINTER to string holding name that appears as default
+
+          maxlen                      Word-INTEGER; maximum number of characters user may type
+
+--        replyPtr          --·       Long-POINTER to a reply record
+
+                                   f- SP
+
+
+Stack after call
+
+     prevtous contents
+- - - - - - - - f- SP
+                                  I
+Errors               None
+
+C                    extern pascal void SFP utFile (whereX , whereY , promptPtr ,
+                     origNamePtr , ma xLen , replyPtr )
+
+                     I nte g er           whereX ;
+
+                     Integer              whereY ;
+
+                     Point er             promptPtr ;
+
+                     Pointer              origNamePtr ;
+
+                     u ns i gn e d i nt         max Le n;
+
+                     SFRepl y RecPt r            repl y Ptr ;
+
+
+
+
+22-30       Standard File Operations Tool Set routines
+

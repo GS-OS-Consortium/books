@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 131
+folio: "16-109"
+---
+
+::::{routine} $B104 GetArcRot
+Returns the value of the *arcRot* field in the current GrafPort.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, arcRot, "INTEGER; value of arcRot field"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Integer GetArcRot ()
+:::
+::::

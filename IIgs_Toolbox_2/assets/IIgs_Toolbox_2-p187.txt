@@ -1,0 +1,28 @@
+$5B04              lnvertOval
+                   Inverts the pixels in the interior of a specified oval.
+
+Parameters
+
+Stack before call
+    previous contents
+         rectPtr                Long-POINTER to RECT specifying enclosing rectangle
+
+                            f-SP
+
+
+Stack after call
+
+    previous contents
+- - - -- -- - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void InvertOv al(rectPtr )
+
+                   Rect * r ectPtr ;
+
+
+
+
+                                                                             QuickDraw II routines   16-165
+

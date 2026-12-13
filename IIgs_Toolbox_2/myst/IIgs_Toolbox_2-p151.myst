@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 151
+folio: "16-129"
+---
+
+::::{routine} $3304 GetPenMask
+Returns the pen mask to a specified location.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, maskPtr, "POINTER to space for mask"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void GetPenMask(maskPtr)
+
+Mask        maskPtr;
+:::
+::::

@@ -1,0 +1,46 @@
+Defining your own windows
+You may want to define your own type of window, such as a round or hexagonal
+window; QuickDraw and the Window Manager allow you to define your own window
+shape .
+To define your own type of window, you must write a window definition procedure
+that defines the appearance and behavior of the window. Then, when the Window
+Manager needs to do something, it calls your routine and not its own.
+You pass the address to the NewWindow call in the wFrameDejProc parameter (see
+the section "NewWindow" in this chapter). The inputs to your routine are
+
+Stack before call
+     previous contents
+          varCode                 Word-Operation to be performed
+
+-- theWindowPtr          --·      Long-POINTER to window's GrafPort
+
+--        params         --·      Long- Parameters used by some messages
+
+                               ~SP
+
+
+Stack after call
+     previous contents
+
+        outcomeFlag               Long-Returned parameter flag
+
+                               ~SP
+
+The varCode parameters are shown in Table 25-4.
+
+Table 25-4
+The varCode parameters for custom windows
+
+Value     Name                 Description
+
+0          wDraw               Draw window frame
+1          wHit                Tell what region the cursor was in
+                               when the mouse button was pressed
+2          wCalcRgns           Calculate wStructRgn and wContRgn
+3          wNew                Do any additional window initialization
+4          wDispose            Take any additional disposal actions
+5          wGrow               Draw window's grow image
+
+
+                                                                   Defining your own windows   25-25
+

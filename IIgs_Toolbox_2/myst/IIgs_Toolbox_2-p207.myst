@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 207
+folio: "16-185"
+---
+
+::::{routine} $6F04 OffsetRgn
+Moves a region on the coordinate plane a distance of *dH* horizontally and *dV* vertically. The region retains its size and shape.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rgnHandle, "HANDLE to region being offset"]
+- [word, dH, "INTEGER; horizontal displacement in pixels"]
+- [word, dV, "INTEGER; vertical displacement in pixels"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void OffsetRgn (rgnHandle, dH, dV)
+
+     RgnHandle          rgnHandle;
+
+     Integer            dH;
+
+     Integer            dV;
+:::
+::::

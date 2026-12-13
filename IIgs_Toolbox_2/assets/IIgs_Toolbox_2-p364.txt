@@ -1,0 +1,52 @@
+The sound GLU (general logic unit) acts as the interface chip between system
+hardware and sound hardware. Figure 21-2 shows the sound GLU registers.
+
+
+                          Sound GLU control
+
+                       17161514131211101
+       Busy bit status J  J I
+       DOC/RAM select         J
+ Increment enable/disable
+
+Reserved for future use; set to O
+
+                          System volume
+
+
+                              Data register
+
+
+
+
+                          Address pointer low
+
+
+
+
+                          Address pointer high
+
+
+
+Figure 21-2
+Sound GLU registers
+The DOC RAM stores the waveforms used for sound generation. The DOC can create
+sounds of any pitch and duration. Table 21-2 shows the DOC registers.
+Table 21-2
+DOC register allocation
+Register                                                                Bits
+
+number         Function                             D7    D6    D5    D4       D3    D2    Dl    DO
+
+$00-lF        Frequency low                         FL7   FL6   FLS   FL4      FL3   FL2   FLl   FLO
+$20- 3F       Frequency high                        FH7   FH6   FHS   FH4      FH3   FH2   FHl   PHO
+$40-SF        Volume                                V7    V6    vs    V4       V3    V2    Vl    VO
+$60-7F        Data sample                           W7    w6    ws    W4       W3    W2    Wl    WO
+$80-9F        Waveform table pointer                P7    P6    PS    P4       P3    P2    Pl    PO
+$AO-BF        Control                               CA3   CA2   CAl   CAO      lE    M2    Ml    H
+$CO-DP        Bank select/ table size/ resolution   X     BS    T2    Tl       TO    R2    Rl    RO
+$EO           Oscillator interrupt                  IRQ   1     04    03       02    01    00    1
+$El           Oscillator enable                     X     X     E4    E3       E2    El    EO    X
+$E2           Analog/digital converter              S7    S6    SS    S4       S3    S2    Sl    so
+21-4         Chapter 21: Sound Tool Set
+

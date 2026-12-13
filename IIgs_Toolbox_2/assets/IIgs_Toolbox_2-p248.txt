@@ -1,0 +1,50 @@
+Font flags
+The values available for fontFlags are shown in Figure 16-37.
+
+
+
+
+                                                                                   J
+                           !1s I14 j 13 j 12 j 11 j 10! 9 l s l 7 l 6 Is 141 31 2 ! 1 I o I
+                           l
+                               Reserved; set to O   J
+Foreground and background colors treated as a word of pixel values = l
+         Foreground and background colors treated as pixel values = 0
+                                                                             J
+                                                        Proportional font = 00
+                                                 Nonproportional spacing= 01
+                                                       Numeric spacing = l 0
+                                                            Invalid value = 11
+Figure 16-3 7
+Font flags word
+
+If bits 1-0 are set to 00, the font is considered to be a proportionally spaced font.
+If bits 1-0 are set to 01, the font is considered to be a fixed-width font (rather than a
+proportional font), all characters will be equally spaced, and the width of each
+character will be that of the widMax field in the fontinfo record.
+If bits 1-0 are set to 10, the font is considered to be a fixed-width font, all characters
+will be equally spaced, and the width of each character will be equal to the character
+width of the font's O (zero) character. This feature makes it easier to line up columns
+of numbers. Because the width used in numeric spacing is usually less than widMax,
+some characters-for instance, W's and M's-end up overlapping other characters.
+Consequently, numeric spacing is useful with the characters most commonly used
+with numbers, such as the space character or the period, but is not appropriate for
+general text.
+If bit 2 is set to 0, the foreground and background colors are treated as pixel values;
+that is, either as a two- or four-bit number depending on the GrafPort's SCB. The
+other bits in the word are ignored. Each foreground pixel is given the value of the
+foreground color value, and each background pixel is given the value of the
+background color value. For example, in 640 mode with a foreground color word of
+0110011001100110 and bit 2 set to 0, each pixel will have a value of 10.
+If bit 2 is set to 1, the foreground and background colors are treated as a word's worth
+of pixel values. This feature is useful when you are trying to draw text in 640 mode
+using dithered colors. Each foreground pixel in a destination word is given the value
+of the corresponding pixel in the foreground color word. Each background pixel in a
+destination word is given the value of the corresponding p~el in the background
+color word. For example, in 640 mode with a foreground color word of
+0110011001100110 and bit 2 set to 1, odd-numbered pixels will have a value of 10 and
+even-numbered pixels will have a value of 01.
+
+
+16-226     QulckDraw II routines
+

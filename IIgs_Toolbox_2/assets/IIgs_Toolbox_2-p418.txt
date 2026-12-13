@@ -1,0 +1,30 @@
+$0Dl7              SFAIICaps
+                   Allows an application to decide if filenames will be displayed in all uppercase letters
+                   or in uppercase and lowercase letters. If allCapsFlag is set to FALSE, the initial letter
+                   of the filename will be uppercase and the first letter after a period will be uppercase;
+                   all other letters will be lowercase.
+
+Parameters
+
+Stack before call
+    previous contents
+         al!CapsFlag           Word-BOOLEAN; TRUE for uppercase filenames, FALSE for mixed
+                              f-SP
+
+
+Stack after call
+
+    previous contents
+- - - - - - - - f- SP
+                           I
+Errors             None
+
+C                  extern pascal void SFAllCaps(allCapsFlag)
+
+                    Boolean       allCapsFlag;
+
+
+
+
+22-20       Standard File Operations Tool Set rou tines
+

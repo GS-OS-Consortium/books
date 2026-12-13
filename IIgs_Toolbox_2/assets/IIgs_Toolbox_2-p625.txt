@@ -1,0 +1,44 @@
+If wmWhat field of TaskRec = mouseDownEvt($0001):
+{
+       If TaskMask bit tmFindW(bit 2) = 0:
+       {
+                  wmTaskData = message field from GetNextEvent.
+                  Returns mouseDownEvt ($0001).
+
+
+       Calls FindWindow.
+       If FindWindow returns winMenuBar ($0011):
+       {
+                  If TaskMask tmMenuSel (bit 3) = 0:
+                  {
+                          Low word of wmTaskData = 0.
+                          Returns winMenuBar ($0011).
+
+
+                  MenuSelect is called with TaskRec passed to TaskMaster.
+Menu Selection:
+                  If low word of wmTaskData = 0, then no selection made:
+                  {
+                          If wmTaskMask bit tmlnactive (bit 14) = 0:
+                          {
+                                  Low word of wmTaskData = winMenuBar ($0011).
+                                  Returns nullEvt ($0000).
+
+
+                          If high word of wmTaskData = nonzero:
+                          {
+                                  Low word of wmTaskData = 0.
+                                  High word of wmTaskData = ID of selected inactive
+                                  menu item.
+                                  Returns winactMenu ($001C).
+
+                          Low word of wmTaskData = winMenuBar ($0011).
+                          Returns nullEvt ($0000).
+
+                                                                            (c ontinued)
+
+
+
+
+                                                                  Windo w Ma nager routines   25- 121
+

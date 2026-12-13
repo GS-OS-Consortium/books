@@ -1,0 +1,35 @@
+---
+title: InvertRect
+pdf_page: 189
+folio: "16-167"
+---
+
+::::{routine} $5604 InvertRect
+Inverts the pixels in the interior of a specified rectangle.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT specifying rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal void InvertRect(rectPtr)
+Rect *rectPtr;
+```
+:::
+::::

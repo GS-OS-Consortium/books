@@ -1,0 +1,45 @@
+Table D-1 (continued)
+Routines by tool set/routine number
+Number    Routine                  Number    Routine             Number      Routi ne
+
+Loader (not documented In this     Print Manager                 LlneEd lt Tool Set
+manual; see Apple I/GS ProDOS 16   (Chapter 15)                  (Chapter l 0)
+Reference)                         $0113     PMBootinit          $0114       LEBootinit
+$0111      Loaderinitialization    $0213     PMStartUp           $0214       LEStartUp
+$0211      LoaderStartUp           $0313     PMShutDown          $0314       LEShutDown
+$0311      LoaderShutDown          $0413     PMVersion           $0414       LEVe rsion
+$0411      LoaderVersion           $0513     PMReset             $0514       LEReset
+$0511      Loader Reset            $0613     PMStatus            $0614       LEStatus
+$0611      LoaderStatus 0          $0913     PrDefault           $0914       LENew
+$0911      Initia!Load             $0A13     Pr Validate         $0A14       LED is pose
+$0All      Restart                 $0B13     PrStlDialog         $0B14       LESetText
+$0Bl 1     LoadSegNum              $0C13     Pr] obDialog        $0C14       LEidle
+$0Cll      UnloadSegNum            $0D13     PrPixe!Map          $0D14       LEC!ick
+$0Dll      LoadSegName             $0E13     PrOpenDoc           $0E14       LESetSelect
+$0Ell      UnloadSeg               $0F13     PrC!oseDoc          $0F14       LEActivate
+$0Fll      GetLoadSeginfo          $1013     PrOpenPage          $1014       LEDeactivate
+$1011      GetUserID               $1113     PrC!osePage         $1114       LEKey
+$1111      LGetPathname            $1213     PrPicFile           $1214       LECut
+$1211      UserShutDown            $1413     PrError             $1314       LECopy
+QulckDraw Auxiliary                $1513     PrSetError          $1414       LEPaste
+(Chapter 17)                       $1613     PrChoosePrinter     $1514       LEDelete
+$0112      QDAuxBootinit           $2313     PrDriverVer         $1614       LEinsert
+$0212      QDAuxStartUp            $2413     PrPortVer           $1714       LEUpdate
+$0312      QDAuxShutDown                                         $1814       LETextBox
+$0412      QDAuxVersion                                          $1914       LEFromScrap
+$0512      QDAuxReset                                            $1A14       LEToScrap
+$0612      QDAuxStatus                                           $1B14       LE Sera pH an d ie
+$0912      Copy Pixels                                           $1C14       LEGetScrapLen
+$0A12      WaitCursor                                            $1D14       LESetScra pLen
+$0B12      Drawicon                                              $1E14       LESetHilite
+                                                                 $1F14       LESetCaret
+                                                                 $2014       LETextBox2
+                                                                 $2114       LESetJust
+                                                                 $2214       LEGetTextHand
+                                                                 $2314       LEGetTextLen
+
+
+
+
+D-8        Appendix D: List of Routines by Tool Set Number and Routine Number
+

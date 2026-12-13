@@ -1,0 +1,46 @@
+$9E04              SetSpaceExtra
+                   Sets the spFxtra field in the GrafPort to a specified value. The spExtra field is used by
+                   programs that are trying to justify text to a left and right boundary. When the spExtra
+                   field is nonzero, its value is added to the width of each space printed in a string.
+
+
+                   Important
+                   SetSpaceExtra uses FIXED values. You can use the Integer Math Tool Set
+                   routine FixRatio to convert values to FIXED values.
+
+
+Parameters
+
+
+Stack before call
+    previous contents
+
+         spaceExtra            Long-FIXED; new value for spFxtra field
+
+                            f- SP
+
+Stack after call
+
+ previous contents '
+--------f-SP
+
+Errors             None
+
+C                  extern pascal void SetSpaceExtra(spaceExtra)
+
+                   Fixed       spaceExtra;
+
+
+
+
+A justifying example
+You want to display the words a quick brown fox and left- and right-justify them in a
+rectangle that measures 200 pixels across. You measure the string and find it to be
+193 pixels long. The string has 3 spaces between words, so you divide 3 into the 7
+pixels remaining (200 - 193 = 7). Thus, you set spFxtra to 2 1/ 3 (7 + 3 = 2 1/ 3).
+
+
+
+
+                                                                        QuickDraw II routines       16-253
+

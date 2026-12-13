@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 640
+folio: "25-136"
+---
+
+::::{routine} $560E WindowGlobal
+Specifies a mask that determines how the Window Manager performs tasks. If *windowGlobalMask* has bit 15 set to 1, the mask will be ANDed with the global flag. If *windowGlobalMask* has bit 15 set to 0, the mask will be ORed with the global flag. WindowGlobal also returns the current state of the global flag in *windowGlobalFlag*.
+
+:::{important}
+At the time of publication, all bits except 15 and 0 are reserved for future use.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, windowGlobalMask, "Global mask (see Table 25-11)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, windowGlobalFlag, "Current state of window global flag (see Table 25-11)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word WindowGlobal(windowGlobalMask)
+
+    Word      windowGlobalMask;
+:::
+::::

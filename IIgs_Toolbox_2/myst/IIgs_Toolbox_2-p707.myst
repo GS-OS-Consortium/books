@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 707
+folio: "G-27"
+---
+
+**unhighlight:** To restore to normal display. Selected controls, menu items, or other objects may be highlighted (usually displayed in inverse colors) while in use and unhighlighted when not in use.
+
+**unload:** To remove a load segment from memory. To unload a segment, the System Loader does not actually "unload" anything; it calls the Memory Manager to either purge or dispose of the memory block in which the code segment resides.
+
+**unlock:** To permit the Memory Manager to move or purge a memory block if needed. Compare **lock**.
+
+**unmovable:** See **fixed**.
+
+**unpack:** To restore to normal format from a packed format.
+
+**unpurgeable:** Having a purge level of zero. The Memory Manager is not permitted to purge memory blocks whose purge level is zero.
+
+**unreal font:** A font that was scaled by the Font Manager from a real font of a different size or added by an application and marked as *unreal*. Compare **real font**.
+
+**update event:** An event posted by the Window Manager when all or part of a window needs to be redrawn.
+
+**user ID:** An identification number that specifies the owner of every memory block allocated by the Memory Manager. User ID's are assigned by the User ID Manager.
+
+**User ID Manager:** A part of the Miscellaneous Tool Set that is responsible for assigning user ID's to every block of memory allocated by the Memory Manager.
+
+**vector:** A location that contains a value used to find the entry point address of a subroutine.
+
+**view rectangle:** The rectangle within which text in an edit record is visible; that is, the portion of the text in the destination rectangle that the user can see is determined by the view rectangle.
+
+**visible region:** The part of a window's actually visible on the screen. The visible region is defined by a GrafPort field manipulated by the Window Manager.
+
+**voice:** Any one of 16 pairs of oscillators in the Ensoniq sound chip on the {iigs}`Apple IIGS`.
+
+**wedge:** A filled arc, one of the fundamental shapes drawn by QuickDraw II.
+
+**window:** A rectangular area that displays information on a desktop. You view a document through a window. You can open or close a window, move it around on the desktop, and sometimes change its size, scroll through it, and edit its contents. The area inside the window's frame corresponds to the port rectangle of the window's GrafPort.
+
+**window definition procedure:** A procedure used to define the appearance and behavior of a custom window.
+
+**window frame:** The outline of the entire window plus certain standard window controls.
+
+**Window Manager:** The {iigs}`Apple IIGS` Tool Set that updates and maintains windows.
+
+**window menu bar:** A menu bar that appears at the top of the active window, below the system menu bar. It can contain document titles, applications, and functions. Compare **system menu bar**.
+
+**window record:** The internal representation of a window, where the Window Manager stores all the information it needs for its operations on that window.
+
+**word:** On the {iigs}`Apple IIGS`, a 16-bit (2-byte) data type. Compare **long**, **long word**.
+
+**x flag:** One of three flag bits in the 65C816 processor that programs use to control the processor's operating modes. In native mode, the setting of the x flag determines whether the index registers are 8 bits wide or 16 bits wide. See also **e flag**, **m flag**.

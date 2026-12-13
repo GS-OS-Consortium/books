@@ -1,0 +1,33 @@
+---
+title: SetIntUse
+pdf_page: 252
+folio: "16-230"
+---
+
+::::{routine} $B604 SetIntUse
+Indicates to the cursor drawing code whether the code should use scan line interrupts.
+
+QuickDraw II normally uses scan line interrupts to draw the cursor without flicker. If an application wants to use scan line interrupts for some process of its own, it must tell QuickDraw II not to use them.
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [word, useInt, "TRUE for cursor to use scan line interrupts,<br>FALSE for cursor to not use scan line interrupts"]
+- sp
+:::
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetIntUse(useInt)
+
+    Word       useInt;
+:::
+::::

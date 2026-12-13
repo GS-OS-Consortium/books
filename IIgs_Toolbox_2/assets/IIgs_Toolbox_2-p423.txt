@@ -1,0 +1,53 @@
+$0B17                 SFPGetFile
+                      Displays a custom Open File dialog box and returns information about the file
+                      selected by the user.
+
+Parameters
+Stack before call
+      previous contents
+           whereX                        Word- INTEGER; X coordinate of upper left corner of dialog box
+
+            whereY                       Word- INTEGER; Y coordinate of upper left corner of dialog box
+
+ --       promptPtr           --·        Long-POINTER to string to display at top of dialog box
+
+
+ --      filterProcPtr        --·        Long-PO INTER to filter procedure; NIL for none
+
+
+ --       typeListPtr         - -·       Long-POINTER to a typelist record; NIL to display all files
+
+
+ --      dlgTempPtr           --·        Long- POINTER to a dialog template in memory
+
+
+ -- dia logHookPtr            --·        Long-POINTER to a routine called every time Moda!Dialog returns a hit
+
+
+ --        replyPtr           --·        Long-POINTER to a reply record
+
+                                     ~SP
+Stack after call
+
+      previous contents
+ ---------~SP
+                                     I
+Errors                No ne
+
+C                     extern pascal void SFPGetFile (where X, whereY , prornpt Ptr , filterProcPtr ,
+                      typeListPtr , dlgTernpPtr , dialogHookPtr , re p l y Ptr)
+
+                      Integer             whereX ;
+
+                      Inte ger            whereY ;
+
+                      Pointer             prornptPtr ;
+
+                      WordProcP tr             filterProcPtr ;
+
+                      Pointer             typeListPtr ;
+
+                      DlgTernpPtr            dlgTernpPtr ;
+
+                                                             Standard File Operations Tool Set routines   22-25
+

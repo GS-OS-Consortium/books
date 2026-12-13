@@ -1,0 +1,39 @@
+ToolError anop
+
+          pha                                     Error code for display
+
+          pushlong      #FailMsg                  Pointer to error message
+
+          _SysFailMgr
+
+          out string    anop
+
+          de            c ' This string should go on the screen '
+
+          de            h ' 0D '              ; A carriage return     (basic   auto lf )
+
+          de            h ' 00 '
+
+          err string    anop
+
+          de            c ' This string should go on the paper '
+
+          de            h ' OD '              ;   A   carriage return (basic   auto lf)
+
+          de            h ' OO '
+
+          msb           off
+
+FailMsg   anop
+
+          de            h o22 I               ; Character count
+
+          de            c ' A tool call returned with error= '
+
+          end
+
+
+
+
+23-8      Chapter 23: Text Tool Set
+

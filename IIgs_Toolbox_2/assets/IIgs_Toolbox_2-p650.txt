@@ -1,0 +1,46 @@
+Structure of the Tool Locator
+The Tool Locator requires a few fixed RAM locations and no fixed ROM locations.
+All functions are accessed through the Tool Locator via their tool set number and
+function number. The Tool Locator uses the tool set number to find an entry in the
+tool pointer table (TP1). This table contains pointers to function pointer tables
+(FPTs) . Each tool set has an FPT that contains pointers to the individual routines in
+the tool. The Tool Locator uses the function number to find the address of the
+routine b eing calle d.
+Each tool in ROM has an FPT in ROM. In ROM, there is also a TPT that points to all
+the FPTs in ROM. One fixed RAM location is used to point to this TPT in ROM. This
+location is initialized at power up and warm boot by the firmware. In this way, the
+address of the TPT in ROM does not ever have to be fixed.
+The TPT has the form shown in Table A-1.
+
+Table A-1
+Struc ture of a TPT (tool p ointer table)
+Item                     Leng th     Description
+
+Count                    4 bytes     Number of tool sets plus 1
+Pointer to TS 1 FPT      4 bytes     Pointer to FPT for tool set number 1
+Pointer to TS 2 FPT      4 bytes     Pointer to FPT for tool set number 2
+
+Pointer to TS n FPT      4 bytes     Pointer to FPT for tool set number n
+
+The FPT has the form shown in Table A-2.
+
+Table A-2
+Structure of an FPT (func tion p ointer table)
+Item                  Le ngth      Description
+
+Count                 4 bytes      Number of routines plus 1
+Address of Fl -1      4 bytes      Pointer to Bootlnit routine minus 1
+Address of F2 - 1     4 bytes      Pointer to Startup routine minus 1
+Address of F3 -1      4 bytes      Pointer to ShutDown routine minus 1
+Address of F4 - 1     4 bytes      Pointer to Version routine minus 1
+Address of F5 - 1     4 bytes      Pointer to Reset routine minus 1
+Address of F6 - 1     4 bytes      Pointer to Status routine minus 1
+Address of F7 - 1     4 bytes      Pointer to reserved routine minus 1
+Address of F8 - 1     4 bytes      Pointer to reserved routine minus 1
+Address of F9 - 1     4 bytes      Pointer to first nonrequired routine minus 1
+
+Address of Fn - l     4 bytes      Pointer to last nonrequired routine minus 1
+
+
+A-2        Append ix A : Writing Your Own Tool Set
+

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 460
+folio: "23-30"
+---
+
+::::{routine} $240C ReadLine
+Reads a character string from the input text device, combines it with the input global masks, and writes the string to the memory location starting at *bufferPtr*. The character string is terminated when one of the following conditions is met:
+- An End-of-line (EOL) character is received.
+- The count of characters received is equal to the maximum line length specified by *maxCount*.
+
+If *echoFlag* is set to a value of $0001, the characters are also written to the output device. The *echoFlag* is illustrated in Figure 23-1 in the section "ReadChar" in this chapter.
+
+The count of characters received is returned on the stack.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [long, bufferPtr, "POINTER to start of buffer where characters will be written"]
+- [word, maxCount, "Maximum line length"]
+- [word, eolChar, "End-of-line character in low byte"]
+- [word, echoFlag, "Echo or don't echo characters to output device (see Figure 23-1)"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- [word, charCount, "Count of characters received"]
+- sp
+:::
+:::
+
+:::{errors}
+Pascal device errors | | Any of the errors $0C02–$0C40 as listed in the section "Text Tool Set Summary" at the end of this chapter
+:::
+::::

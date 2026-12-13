@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 126
+folio: "16-104"
+---
+
+::::{routine} $5304 FrameRect
+Draws the frame of a specified rectangle using the current pen mode, pen pattern,
+and pen size. Only pixels entirely within the rectangle are affected.
+
+:::{important}
+If a region is open, this command contributes to the region definition; this can
+cause Memory Manager errors to occur.
+:::
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining rectangle"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void FrameRect(rectPtr)
+
+Rect *rectPtr;
+:::
+::::

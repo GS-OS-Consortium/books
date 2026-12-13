@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 356
+folio: "20-16"
+---
+
+::::{routine} $0C16 PutScrap
+Appends specified data to the scrap that has the same type as the data. If the scrap is on disk, the scrap is loaded.
+
+:::{important}
+Don't forget to call {call}`ZeroScrap` if you want to clear the scrap's previous contents. If you don't call {call}`ZeroScrap`, the data is appended to the existing scrap.
+:::
+
+:::{note} To copy the LineEdit scrap to the desk scrap, use the LineEdit routine LEToScrap.
+:::
+
+:::{parameters}
+:::{stack}
+- [word, "previous contents", ""]
+- [long, numBytes, "LONGINT; number of bytes to write"]
+- [word, scrapType, "Scrap type; picScrap, textScrap, or application defined"]
+- [long, srcPtr, "POINTER to data to be placed in scrap"]
+- sp
+:::
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+ProDOS errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void PutScrap (numBytes, scrapType, srcPtr);
+
+unsigned Longint numBytes;
+
+Word scrapType;
+
+Pointer srcPtr;
+:::
+::::

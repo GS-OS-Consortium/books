@@ -1,0 +1,41 @@
+/Title: If this bit is set to 1, the window has a title bar as part of the window frame.
+/Close: If this bit is set to 1, the window has a close box as part of the title bar. The
+window must have a title bar to have a close box.
+/Alert: If this flag is set to 1, it indicates to the Dialog Manager that it should draw an
+alert window. The f!nfo, jZoom, jFlex, /Grow, jBScroll, jRScroll, /Close, and /Title
+flags should all be set to 0.
+jRScroll: If this bit is set to 1, the window has a right (vertical) scroll bar as part of the
+window frame .
+jBScroll: If this bit is set to 1, the window has a bottom (horizontal) scroll bar as part of
+the window frame .
+/Grow: If this bit is set to 1, the window has a size box as part of the window frame .
+•:• Note: If /Grow is set to 1, jBScroll and jRScroll must also be set to 1; to have a
+    window frame size box, you must have at least one window frame scroll bar. The
+    fields should be either 111 or 000.
+jFlex: If this bit is set to 1, the data height and width are flexible, which means that
+GrowWindow and ZoomWindow will not change the window's origin as needed.
+jZoom: If this bit is set to 1, the window has a zoom box as part of the title bar. The
+window must have a title bar to have a zoom box.
+}Move: If this bit is cleared to 0, the window's title bar is not considered a drag region
+and therefore the window cannot be moved.
+JQContent: If this bit is set to 1 and there is a button-down event inside an inactive
+window's content, the window will be selected and a winContent message will be
+returned by TaskMaster. This feature is useful if you would like to act on any button
+down in the content, even if it was also used to activate the window.
+/Vis: If this bit is set to 1, the window is visible.
+f!nfo: If this bit is set to 1, wlnfoHeight and wlnjoDejProc should be given values.
+JCtrlTie: When the window is inactive (unhighlighted), its controls are also considered
+inactive without regard for the active state of the control. Whenever an activate event
+is received for the window, you should redraw all of the controls for the window to
+make sure the controls appear in their proper states.
+/Allocated· If this flag is set when CloseWindow is called, the window record will be
+freed. Normally you never have to set or read this flag.
+jZoomed: This flag is not used if jZoom is 0.
+fHilited: This flag will be set by NewWindow, so whatever value you provide will be
+ignored .
+
+
+
+
+25-86       Window Manager rou tines
+

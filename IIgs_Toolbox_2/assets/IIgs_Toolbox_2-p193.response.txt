@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 193
+folio: "16-171"
+---
+
+::::{routine} $3D04 Line
+Draws a line from the current pen location to a new point specified by the horizontal and vertical displacements.
+
+:::{important}
+If a region is open, this command contributes to the region definition; this can cause Memory Manager errors to occur.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dH, "Word—INTEGER; horizontal displacement in points"]
+- [word, dV, "Word—INTEGER; vertical displacement in points"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void Line (dH,dV)
+
+Integer        dH ;
+
+Integer        dV ;
+:::
+::::

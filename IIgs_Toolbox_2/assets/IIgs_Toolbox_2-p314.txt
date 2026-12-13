@@ -1,0 +1,48 @@
+$B704                Open Picture
+                    Allocates memory for the recording of drawing commands into a picture definition,
+                    and returns a handle to the picture.
+
+                     Warning
+                     A GrafPort's cl ipping reg ion Is Initialized to a n arbitrarily large region. To ensure
+                     that the clipping region is sti ll valld when drawing occurs and the region is
+                     mapped from the picFrame to the destRect, you should always change the
+                     clipping region to a smaller region before call ing OpenPicture .
+
+                     OpenPicture also calls the QuickDraw II routine HidePen, so no drawing will occur on
+                     the screen while the picture is open.
+                     •:• Note: No drawing will occur unless you call ShowPen just after OpenPicture, or you
+                         call ShowPen without previously balancing it by a call to HidePen.
+                     When a picture is open, the GrafFort's picSave field contains a handle to information
+                     related to the picture definition. If you want to temporarily disable the collection of
+                     routine calls and picture comments, save the current value of picSave and set the field
+                     to NIL; then restore the value when you want to resume the picture definition.
+
+Parameters
+
+Stack before call
+    previous contents
+
+         longspace               Long-Space for result
+
+
+         picFrame                Long-POINTER to RECT defining picture frame
+
+                               ~SP
+
+
+Stack after call
+
+    previous contents
+
+         picHandle               Long-HANDLE to picture
+
+                               ~SP
+
+Errors               None
+
+C                   e x tern p ascal Handle Ope nPict u re (picFrame )
+
+                    Poi nter       picFrame ;
+
+17-14      QuickDraw II Auxiliary routines
+

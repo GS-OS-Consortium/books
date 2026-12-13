@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 110
+folio: "16-88"
+---
+
+::::{routine} $6404 EraseArc
+Erases the interior of a specified arc by filling it with the background pattern.
+
+:::{parameters}
+Stack before call
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "POINTER to RECT defining enclosing rectangle"]
+- [word, startAngle, "INTEGER; starting angle in degrees"]
+- [word, arcAngle, "INTEGER; arc angle in degrees"]
+- sp
+:::
+
+Stack after call
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EraseArc(Rect *rectPtr, Integer startAngle, Integer arcAngle);
+
+Rect *rectPtr;
+
+Integer       startAngle;
+
+Integer       arcAngle;
+:::
+::::
