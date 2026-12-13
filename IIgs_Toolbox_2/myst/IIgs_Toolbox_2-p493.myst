@@ -20,7 +20,8 @@ The actual data in the message must begin with six bytes of reserved space, as f
 :::{record} ""
 - ["$0", long, MessNext, "Handle of next message"]
 - ["4", word, MessType, "Type of this message"]
-- ["6", block, MessData, "Message-specific data"]
+- ["6", bytes, MessData, "Message-specific data"]
+- "..."
 :::
 
 The only message defined at the time of publication is type 1. That message type is used to pass file information from one application to another. For example, a Finder-type application needs to tell other applications what documents it should open or print. In this case, the message data is set up as follows:
@@ -28,7 +29,8 @@ The only message defined at the time of publication is type 1. That message type
 :::{record} ""
 - ["$0", long, MessNext, ""]
 - ["4", word, MessType, "1; file info type"]
-- ["6", block, MessData, "0 = open the following files<br>1 = print the following files<br>str 'name1'<br>str 'full pathname 2'"]
+- ["6", word, MessData, "0 = open the following files<br>1 = print the following files"]
+- ["8", bytes, "", "str 'name1'<br>str 'full pathname 2'"]
 - "..."
 - ["*n*", byte, "", "0"]
 :::
