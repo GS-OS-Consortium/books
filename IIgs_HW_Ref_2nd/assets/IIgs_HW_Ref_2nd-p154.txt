@@ -1,0 +1,47 @@
+Modifier Key register
+
+The Modifier Key register contains bits that reflect the status of the modifier keys. These
+keys include the standard Shift, Control, Command, and Caps Lock keys, as well as keys on
+the numeric keypad. Figure 6-6 shows the format of this register. Table 6-5 gives a
+description of each bit.
+
+
+      Table 6-5        Bits in the Modifier Key register
+Bit               Value              Description
+
+                   1                 when this bit is 1, the Command key has been pressed.
+                   0                 When this bit is 0, the Command key has not been pressed.
+                   1                 When this bit is 1, the Option key has been pressed.
+                   0                 When this bit is 0, the Option key has not been pressed.
+                   1                 When this bit is 1, the modifier key latch has been
+                                     updated, but no key has been pressed.
+                   0
+                   1                 When this bit is 1, a numeric keypad key has been pressed.
+                   0                 When this bit is 0, a numeric keypad key has not been
+
+                   1                  pressed.
+                                      When  this bit is 1, a key is being held down.
+                   0                  When this bit is 0, no key is being held down.
+                   1                  When this bit is 1, the Caps Lock key has been pressed.
+                   0                  When this bit is 0, the Caps Lock key has not been pressed.
+                   1                  When this bit is 1, the Control key has been pressed.
+                   0                  When this bit is 0, the Control key has not been pressed.
+                   1                  When this bit is 1, the Shift key has been pressed.
+                   0                  When this bit is 0, the Shift key has not been pressed.
+
+
+
+Mouse Data register
+
+The ADB mouse, when moved, generates movement data that are transmitted to the host.
+These data, along with the mouse button status, are available in the Mouse Data register.
+Figure 6-7 shows the format of this register. Table 6-6 gives a description of each bit.
+
+♦     Note: Read this register only twice in succession. The first read returns
+      Y-coordinate data, and the second read returns X-coordinate data. Reading this register
+      an odd number of times will result in a random movement of the cursor.
+
+
+
+130       Apple IlGS Hardware Reference
+

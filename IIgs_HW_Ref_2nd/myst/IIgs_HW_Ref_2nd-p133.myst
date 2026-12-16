@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 133
+folio: "109"
+---
+
+:::{table} Bits in the Oscillator Interrupt register
+| Bit | Value | Description
+| --- | --- | ---
+| 7 | 1 | No oscillator has generated an interrupt.
+| | 0 | One of the 32 DOC oscillators has generated an interrupt;<br>this bit reflects the status of the IRQ line.
+| 6 | — | Reserved; do not modify.
+| 5–1 | — | Interrupting oscillator number; when one of the 32 DOC<br>oscillators generates an interrupt, the number of the<br>oscillator is contained here.
+| 0 | — | Reserved; do not modify.
+:::
+
+#### The A/D Converter register (`$E2`)
+
+The A/D Converter register contains the output value of the successive-approximation analog-to-digital converter. An analog-input signal can be sampled at pin 1 of the 7-pin molex connector (J25). The result of the conversion resides in the A/D Converter register at the completion of the conversion. Reading this register at `$E2` initiates the 31-microsecond conversion process. If this register is read before the end of the conversion process, the value will be lost and a new conversion will begin.
+
+### DOC registers for individual oscillators
+
+Table 5-4 contains the addresses for the registers dedicated to the individual oscillators.
+
+#### The Oscillator Control registers (`$A0`–`$BF`)
+
+Each Oscillator Control register controls all functions of each oscillator, including
+
+- which of eight optional external analog multiplexer channels an oscillator will use
+- whether or not an oscillator may generate an interrupt
+- the oscillator's mode of operation

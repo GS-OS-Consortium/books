@@ -1,0 +1,95 @@
+      address is present during the first half of a memory cycle, and the data
+                                                                                                                  processor Alow input logic level will halt the microprocessor in its cur-
+      value IS read or written during the second half of the memory cycle Two                         rent state (note that when in the Emulation mode, the W65C802 stops
+      memory cycles are required to transler 16-bit values These lines may be                   only during a read cycle). Returning RDY to the active high state allows
+      set to the high impedance state by the Bus Enable (BE) signal                             the microprocessor to continue following the next Phase 2 In Clock
+                                                                                                negative transition. The RDY signal is internally pulled low following the
+      Emulation Status (E)— W65C816
+      The Emulation Status output reflects the state of the Emulation (E) mode                  execution of a Wait for Interrupt (WAI) mstruclion, and then returned to
+      flag m the Processor Status (P) Register This signal may be thought of                    the high state when a RES, ABORT, NMI, or IRQ external interrupt is
+      as an opcode extension and used for memory and system management                          provided This feature may be used to eliminate interrupt latency by
+                                                                                                placing the WAI mstruclion at the beginning of the IRQ servicing routine.
+      Interrupt Request        (IRQ)
+                                                                                                If the fRQ^isable flag has been set, the next instruction will be executed
+      The Interrupt Request       input signal is used to request that an interrupt             when the tRQoccurs. Theprocessor will not stop after a WAI instruction
+      sequence be initiated. When the IRQ Disable (I) flag is cleared, a low in-                if RDY has been forced to a high state. The Stop (STP) instruction has
+           put logic level initiates an interrupt sequence after the current instruc-           no effect on RDY
+            tion IS completed. The Wait for Interrupt (WAI) instruction may be ex-              Reset (RES)
+                    ecuted to ensure the interrupt will be recognized immediately. The Inter-
+            rupt Request vector addres^s isOOFFFE.F (Emulation mode) or OOF FEE, F              The Reset input is used to initialize the microprocessor and start pro-
+      (Native mode) Since IRQ is a level-sensitive input, an interrupt will                           gram execution. The Reset input buffer has hysteresis such that a simple
+      occur it the interrupt source was not cleared since the last interrupt.                   R-C timing circuit may be used with the internal pull up device. The RES
+      Also, no interrupt will occur if the interrupt source is cleared prior to                 signal must be held low for at least two clock cycles after Vdd reaches
+      interrupt recognition                                                                     operating voltage Ready (RDY) has no effect while RES is being held low.
+                                                                                                During this Reset conditioning period, the following processor                        initializa-
+      Memory Lock (mL)— W65C816                                                                      tion takes place
+      The Memory Lock output may be used to ensure the integrity of Read-
+      Modify-Write instructions in a multiprocessor system Memory Lock                          D                 Registers
+                                                                                                               0000                                              SH
+      indicates the need to defer arbitration of the next bus cycle Memory                                                                                                       00
+                                                                                                               00                                                XH
+      Lock IS low during the last three or five cycles of ASL, DEC, INC, LSR.                   PBR
+                                                                                                DBR            00                                                YH
+      ROL, ROR, TRB.andTSB memory referencing instructions, depending                                          N V M X                      D    I    Z    C/E
+      on the state of the M flag.
+                                                                                                                                                                          Not 01
+                                                                                                                                                                              Initialized
+      Memory/Index Select Status (M/X)— W65C816
+      This multiplexed output reflects the state of the Accumulator (M) and                     STP   and WAI     instructions are cleared.
+      Index (X) select flags (bits5and 4of the Processor Status (P) Register                                                                                                     00
+      Flag M IS valid during the Phase 2 clock negative transitionandFlagXis
+                                                                                                E           1                        Signals                     VDA       - 0
+      valid during the Phase 2 clock positive transition These bits may be
+      thought of as opcode extensions and may be used for memory and                            uiy^        1                                                    VP        - 1
+                                                                                                R,W         1                                                    VPA       - 0
+      system management
+                                                                                                SYNC        0
+      Non-Maskable Interrupt (NMI)
+      A negative transition on the NMI input initiates an interrupt sequence               A    When_Reset is brought high, an interrupt sequence is initiated:
+                                                                                                • R/W remains in the high state during the stack address cycles.
+      htgh-to-low transition initiates an interrupt sequence after the current                  • The Reset vector address is OOFFFC.D.
+      instruction is completed The Wait for Interrupt (WAI) instruction may be
+      executed to ensure that the interrupt will be recognized immediately The                  Set Overflow (SO)— W65C802
+      Non-Maskable Interrupt vector address is OOFFFA.B (Emulation mode)                        A negative transition on this input sets the Overflow                  (V) flag, bit 6 of the
+      or OOFFEA.B (Native mode) Since NMI is an edge-sensitive input, an                        Processor Status (P) Register
+      interrupt will occur if there is a negative transition while servicing a pre-
+             vious interrupt Also, no interrupt will occur if NMI remains low                   Synchronize (SYNC)— W65C802
+                                                                                                The SYNC output is provided to identify those cycles during which the
+                                                                                                microprocessor is fetching an opcode. The SYNC signal is high during
+      Phase 1 Out (01 (OUT))— W65C802
+      This inverted clock output signal provides timing tor external read and                   an opcode fetch cycle, and when combined with Ready (RDY), can be
+      write operations Executing the Stop (STP) instruction holds this clock                    used for single instruction execution.
+      in the low state
+                                                                                                Valid Data Address           (VDA)    and
+      Phase    2 In (02 (IN))
+                                                                                                Valid Program Address (VPA)— W65C816
+      Thisisthesystemclock mputtothe microprocessor internal clock gen-                         These two output signals indicate valid memory addresses when high
+              erator (equivalent to 00 (IN) on the 6502) During the low power Standby
+                                                                                                (logic 1), and must be used for memory or I/O address qualification.
+      Mode, 02 (IN) should be held m the high state to preserve the contents                                  VPA
+      of internal registers                                                                          0          0
+                                                                                                   VDA               Internal Operation —Address and Data Bus
+      Phase 2 Out (02 (OUT))— W65C802                                                                                available. The Address Bus may be invalid.
+      This clock output signal provides timing for external read and write op-                        0            1      Valid program address — may be used for program
+                    erations Addresses are valid (after the Address Setup Time (Tads)) fol-                               cache control.
+              lowing the negative transition of Phase 2 Out Executing the Stop (STP)                  1            0      Valid data address— may be used for data cache
+      instruction holds Phase 2 Out in the High state
+      Read/Write IR/W)                                                                                1            1      control
+                                                                                                                          Opcode fetch — may be used for program                      cache
+      When the R/ W output signal is m the high stale, the microprocessor                  is                             control and single step control.
+      reading data from memory or I/O -When in the low stale, the Data Bus                      Vdd   and   Vss
+      contains valid data from the microprocessor which is to be store^d at the                 Vdd IS the positive supply voltage and Vss IS system logic ground, Pm 21
+      addressed memory location When using the W65C816, the R/W signal                          of the two Vss pins on the W65C802 should be used for system ground.
+      may be set to the high impedance state by Bus Enable (BE)
+      Ready    (RDY)                                                                            Vector Pull (VP)— W65C816
+                                                                                                The Vector Pull output indicates that a vector location is being addressed
+      This bidirectional signal indicatesthata Wait for Interrupt (WAI) instruc-                durmg an interrupt sequence. VP is low during the last two interrupt
+           tion has been executed allowing the user to halt operation of the micro-             sequence cycles, during which time the processor reads the interrupt
+                                                                                                vector. The VP signal may be used to select and prionlize interrupts from
+                                                                                                several sources by modifying the vector addresses,
+
+
+
+
+222         Apple IlGS Hardware Reference
+

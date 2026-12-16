@@ -1,0 +1,51 @@
+peripheral expansion slot: The seven slots at        ProDOS: A family of disk operating systems
+the rear of the main logic board that will accept    developed for the Apple II family of computers.
+most Apple II peripheral expansion cards. Each       ProDOS stands for Professional Disk Operating
+slot has 50 pins, which carry required power and     System,
+                                                     16.     and includes both ProDOS 8 and ProDOS
+signals to and from the peripheral cards.
+
+phase: (DA stage in a periodic process. A point      ProDOS 8: A disk operating system developed
+in a cycle. For example, the 65C816                  for standard Apple II computers. It runs on 6502-
+microprocessor uses a clock cycle consisting of      series microprocessors. It also runs on the
+two phases called 0O and 0I. (2) The relationship    Apple IlGS when the 65C816 processor is in 6502
+between two periodic signals or processes.           emulation mode.
+
+pixel: Short for picture element. The smallest dot   ProDOS 16: A disk operating system developed
+you can draw on the screen. Also, a location in      for 65C816 native mode operation on the
+video memory that corresponds to a point on          Apple IIGS. It is functionally similar to ProDOS 8
+the graphics screen when the viewing window          but more powerful.
+includes that location. In the Macintosh display,
+each pixel can be either black or white, so it can   programmable read-only memory: A type of
+                                                     ROM device that is programmed after
+be represented by a bit; thus, the display is said
+                                                     fabrication, unlike ordinary ROM devices, which
+to be a bit map. In the Super Hi-Res graphics
+                                                     are programmed during fabrication.
+display on the Apple IlGS, each pixel is
+represented by either two or four bits; the          PROM:
+                                                     memory.See programmable read-only
+display is not a bit map, but rather a pixel map.
+pixel map: A set of values that represents the       protocol: An agreed-upon formal hardware or
+positions and states of the set of pixels making     software handshaking between two electronic
+up an image. Compare bit map.                        devices (usually a computer and a peripheral I/O
+                                                     device).
+pointer: An item of information consisting of
+the memory address of some other item. For           Pull: To remove the top entry from a stack, this
+example, the 65C816 stack register contains a        instruction moves the stack pointer to the entry
+pointer to the top of the stack.                     below it. Synonymous with pop. Compare push.
+pop: See pull.                                       Push: To place a new entry at the top of the
+                                                     stack, this instruction moves the stack pointer
+power supply: The large metal box inside the
+                                                     to the entry above it. Compare pull.
+Apple IlGS that divides and conditions the
+household current, supplying the voltages            radio frequency (RF): Broadcast frequency
+required by the main logic board and some            over which radio and television operate.
+peripheral devices.                                  Generally defined as the radio spectrum between
+                                                     3 MHz and 3000 MHz.
+
+
+
+
+292     Apple IlGS Hardware Reference
+

@@ -1,0 +1,50 @@
+The Sound GLU
+
+To program the DOC or build a wavetable in the Sound RAM, you must write command and
+data bytes to registers within the chip. This process is facilitated by the GLU, which serves as
+an interface between the microprocessor, the DOC, and the dedicated 64K-by-8-bit
+dynamic RAM. This interface allows the DOC chip to ain independently of the rest of the
+system.
+The Sound GLU contains
+■ a Sound Control register
+■ a data register
+■ a pair of Address Pointer (high and low address) registers
+
+These registers and their addresses are listed in Table 5-1 and described in detail in the
+sections that follow.
+
+
+
+      Table 5-1     GLU registers
+GLU registers                                        Address           Type
+
+
+Sound Control register                               $C03C             R/W
+Data register                                        $C03D
+Address Pointer register, low byte
+                                                                       R/W
+                                                     $C03E
+                                                                       R/W
+                                                                       R/W
+Address Pointer register, high byte                  $C03F
+
+
+
+The Sound Control register
+
+The Sound Control register controls whether the microprocessor accesses the DOC internal
+registers or the Sound RAM. This register also controls whether or not the Address Pointer
+registers auto-increment, that is, increment automatically after every RAM read or write,
+thereby avoiding the necessity of reloading the pointers with addresses after each access.
+Figure 5-2 shows the format of the Sound Control register. Table 5-2 gives a description of
+each bit.
+
+
+A Warning           Do not use a read-modify-write command when altering bits in this
+                    register, a
+
+
+
+
+104      Apple IlGS Hardware Reference
+

@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 24
+folio: "xxiii"
+---
+
+### Memory sizes
+
+Throughout this manual, memory is given in kilobytes, abbreviated by the letter $K$; or in megabytes, abbreviated by the letters $MB$. A kilobyte equals $1024$ ($2^{10}$) bytes, and a megabyte equals $1024K$, or $1024 \times 1024$ bytes. Therefore, memory sizes in kilobytes and megabytes are not in even thousands and millions. For example, $5$ MB is $1024 \times 1024 \times 5 = 5,242,880$ bytes, not $5,000,000$ bytes.
+
+### Altering register contents
+
+When programming the {iigs}`Apple IIGS`, you will need to manipulate certain bits within registers and soft switch locations in order to achieve a particular result. Some bits in these registers or soft switches must be left alone, or the system could crash. These bits are labeled *Reserved; do not modify*.
+
+:::{warning}
+In order to manipulate the desired bits in these registers and leave those reserved ones untouched, you must use a read-modify-write technique. Either of two assembly-language commands can be used to accomplish this: the test-and-set-bit (TSB) command or the test-and-reset-bit (TRB) command. Both of these commands allow you to modify any one bit and leave the others untouched.
+:::
+
+To read about using the TSB and TRB instructions, refer to *65816/65802 Assembly Language Programming* by Michael Fischer, published by Osborne/McGraw-Hill.

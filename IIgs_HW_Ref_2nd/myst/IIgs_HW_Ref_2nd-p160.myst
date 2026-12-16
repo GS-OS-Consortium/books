@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 160
+folio: "136"
+---
+
+:::{table} ADB timing specifications
+| Parameter | Minimum | Maximum | Unit
+| --- | --- | --- | ---
+| Bit-cell time | | 130 | microseconds
+| "0" low time | 60 | 70 | percent of bit-cell time
+| "1" low time | 30 | 40 | percent of bit-cell time
+| Attention | 560 | 1040 | microseconds
+| Global Reset | 2.8 | 5.2 | milliseconds
+| Sync | 60 | 70 | percent of bit-cell time
+| Service request | 140 | 260 | microseconds
+| Stop bit to start bit time | 140 | 260 | microseconds
+:::
+
+### Commands
+
+A command is sent by the host to one specific device address. Only the host can send commands. There are four commands: The Talk command is used to acquire data from a device; the Listen command is used to place data in a device register or to get a device to perform some new function; the Device Reset command reinitializes the device; and the Flush command is device specific.
+
+A command is an 8-bit word that has a specific syntax (as shown in Table 6-9):
+
+- A 4-bit field that specifies the address of the desired device. (The addresses range from 0 through 15 [address bits 3 through 0].)
+- A 4-bit command and register address code.
+
+:::{note} **Note:** To allow for future expansion of the command structure, Apple Computer, Inc. has reserved a group of instructions that are currently treated as no-ops (no operation performed). Use of commands not listed will result in possible incompatibility with future Apple products.
+:::
+
+### Talk
+
+The Talk command is a request of the device to transmit the contents of one of the device's registers (0 through 3). When the host addresses a device to Talk, the device must respond with data before the host times out (does not receive data within the specified time). The selected device performs its data transaction and releases the bus.

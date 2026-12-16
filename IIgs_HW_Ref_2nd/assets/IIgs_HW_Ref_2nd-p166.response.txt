@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 166
+folio: "142"
+---
+
+:::{figure} figures/mouse-register-0.png
+:label: fig-mouse-register-0
+Mouse register 0
+:::
+
+:::{table} Bits in mouse register 0
+| Bit | Value | Description
+| 15 | 1 | Button pressed indicator: When this bit is 1, the mouse button is up.
+| | 0 | When this bit is 0, the mouse button is down.
+| 14 | 1 | Movement indicator: When this bit is 1, the mouse has moved up along the Y axis.
+| | 0 | When this bit is 0, the mouse has moved down along the Y axis.
+| 13–8 | — | Y movement value: This field contains the value of the relative mouse movement along the Y (vertical) axis.
+| 7 | — | Always a 1.
+| 6 | 1 | Movement indicator: When this bit is 1, the mouse has moved left along the X axis.
+| | 0 | When this bit is 0, the mouse has moved right along the X axis.
+| 5–0 | — | X movement value: This field contains the value of the relative mouse movement along the X (horizontal) axis.
+:::

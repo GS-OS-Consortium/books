@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 141
+folio: "117"
+---
+
+:::{figure} figures/figure-5-8.png
+:label: fig-5-8
+Generating the sound addresses
+:::
+
+The address calculation is performed like this: Each time an oscillator is updated with a new address, the 16-bit value from the Frequency High and Frequency Low registers is added to the 24-bit accumulator by the adder. The 24-bit result is also passed to the address bit multiplexer and is used to form the final 16-bit Sound RAM address. The resolution value in the Wavetable Size register determines which of the 16 bits within the accumulator is used in the address calculation. The table-size value in the Wavetable Size register also determines how many accumulator bits will be used to calculate the final address.
+
+The 32 oscillators are time-domain multiplexed, that is, the DOC services each oscillator in its turn. With all oscillators enabled, the DOC takes approximately 38 microseconds to service all 32. Figure 5-9 shows an example of a signal resulting from the combined output of 4 oscillators. This signal is then filtered, or smoothed, to remove the high-frequency components, leaving only waveforms in the audio-frequency range.

@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 219
+folio: "195"
+---
+
+:::{figure} figures/figure-8-8.png
+:label: fig-8-8
+I/O clock and control timing
+:::
+
+:::{table} I/O clock and control timing parameters
+| Number | Description | Minimum\* | Maximum\*
+| 1 | ø0 low time | 480 |
+| 2 | ø0 high time | 480 |
+| 3 | ø1 high time | 480 |
+| 4 | ø1 low time | 480 |
+| 5 | 7M low time | 60 |
+| 6 | Fall time, all clocks | 0 | 10
+| 7 | Rise time, all clocks | 0 | 10
+| 8 | 7M high time | 60 |
+| 9 | Q3 high time | 270 |
+| 10 | Q3 low time | 200 |
+| 11 | Skew, ø0 to other clock signals | –10 | 10
+| 12 | Control signal setup time | 140 |
+:::
+
+\* Time in nanoseconds.

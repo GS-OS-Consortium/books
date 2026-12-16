@@ -1,0 +1,43 @@
+APW and MPW manuals
+
+Apple provides two development environments for writing Apple IlGS programs. See
+Figure A- 1.
+■ The Apple IlGS Programmer's Workshop (APW): APW is a native development
+  system— it runs on the Apple IlGS and produces Apple IlGS code. It is described in the
+      Apple IlGS Programmer's Workshop Reference and related language books.
+■ The Apple IlGS Macintosh Programmer's Workshop (MPW): MPW is a cross-
+  development system— it runs on the Macintosh, but produces Apple IlGS code. Much
+  of MPW IlGS is described in separate MPW IlGS language reference manuals, but the
+  parts needed for cross-development— the editor and the build tools— are described in
+      the Macintosh Programmer's Workshop Reference That book is the only Macintosh
+      manual you need when using MPW IlGS.
+
+
+
+
+The all-Apple manuals
+
+In addition to the Apple IlGS manuals mentioned above, there are two manuals that apply
+to all Apple computers: Human Interface Guidelines: The Apple Desktop Interface and Apple
+Numerics Manual. If you develop programs for any Apple computer, you should know
+about those manuals.
+
+The Human Interface Guidelines manual describes Apple's standards for the desktop
+interface of any program that runs on an Apple computer. If you are writing a commercial
+application for the Apple IlGS, you should be fully familiar with the contents of this
+manual.
+
+The Apple Numerics Manual is the reference for the Standard Apple Numeric Environment
+(SANE®), a full implementation of the IEEE Standard for Binary Floating-Point Arithmetic
+(IEEE Std 754-1985). The functions of the Apple IlGS SANE tool set match those of the
+Macintosh SANE package and of the 6502 assembly-language SANE software. If your
+application requires accurate or robust arithmetic, you'll probably want to use the SANE
+routines in the Apple IlGS. The Apple IlGS Toolbox Reference tells how to use the SANE
+routines in your programs. The Apple Numerics Manual \s the comprehensive reference for
+the SANE numerics routines.
+
+
+
+
+246       Apple IlGS Hardware Reference
+

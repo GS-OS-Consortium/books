@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 89
+folio: "65"
+---
+
+The Double Hi-Res graphics display uses main and auxiliary memory to display an array of pixels, 560 wide by 192 high. (See the map in Figure 4-9.) All the pixels are visible in black and white. If color is used, the display is 140 pixels wide by 192 high with 16 colors available. If monochrome video is desired, the display is 560 pixels wide by 192 high. In mixed mode, the four lines of text replace the bottom 32 rows of pixels, leaving 160 rows of 140 (or 560) pixels each. In mixed mode, the text lines can be 80 columns wide only.
+
+:::{figure} figures/figure-4-5.png
+:label: fig-4-5
+Map of 40-column text Page 1 display (Add 1024 [`$400`] to get Page 2 addresses.)
+:::

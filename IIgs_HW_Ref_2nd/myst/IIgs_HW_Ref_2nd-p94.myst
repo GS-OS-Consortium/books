@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 94
+folio: "70"
+---
+
+### NTSC versus RGB video
+
+The composite video signal, available at the composite video connector at the rear of the {iigs}`Apple IIGS` case, will drive a standard NTSC composite color video monitor.
+
+The RGB video signals are three separate color signals, which individually control the three colors (red, green, and blue) within an RGB color video monitor. The RGB video connector is located at the rear of the computer. Connect only an RGB video monitor with analog inputs to this connector. Figure 4-10 shows the pin diagram of this connector, and Table 4-5 lists the signal associated with each pin.
+
+:::{figure} figures/rgb-video-connector.png
+:label: fig-rgb-video-connector
+RGB video connector
+:::
+
+:::{table} RGB video signals
+| Pin | Signal | Description
+| --- | --- | ---
+| 1 | GND | Ground reference and supply
+| 2 | RED | Red analog video signal
+| 3 | COMP | Composite sync signal
+| 4 | N.C. | No connection
+| 5 | GREEN | Green analog video signal
+| 6 | GND | Ground reference and supply
+| 7 | -5V | -5-volt supply
+| 8 | +12V | +12-volt supply
+| 9 | BLUE | Blue analog video signal
+| 10 | N.C. | No connection
+| 11 | SOUND | Analog sound output
+| 12 | NTSC/PAL | Composite video output
+| 13 | GND | Ground reference and supply
+| 14 | N.C. | No connection
+:::

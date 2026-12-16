@@ -1,0 +1,74 @@
+                                                                                                                 -A
+
+
+
+
+         Figure 3-2      Memory map of the Apple IlGS (Solid lines indicate built-in memory;          -H
+                         dashed lines indicate expansion memory.)
+
+            Bank $FF                                                Bank $FF                     -A
+            Bank $FE                                               Bank $FE
+            Bank $FD
+            Bank $FC                                               Jank$FC_
+                                                   —1              ^anU_FD
+            Bank $FB                                                Bank $FB
+    1       Bank $FA
+    r
+    •                     •             Fast ROM —^
+                                   (Controlled by FPI)
+    •                     •
+    •                     •
+    11
+    1                                                              Jank$F2_                                "~i        -A
+            Bank $F2         1                             I                      I
+    1       Bank $F1         1                                     Bank$F0
+                             1                                       I--
+    1       Bank $F0                                       U-
+                                                                    ^ank$Fl
+                                                                                           --I
+ •                       •
+ •                       •
+ •                       •
+                                                                                      V-
+                             1
+                                                                   Bank $E1                           -H
+            Bank $E1                                               Bank $E0
+            Bank $E0
+                          1      (Controlled by Mega II)
+ •                       •              Slow RAM ^"^
+ •                       •
+ •                       •
+                                                                  Jank$7F_ V-
+                                                                             H-
+
+ 1          Bank $7F                          —1                  Jank$7^         I
+ 1          Bank $7E       1                               U-
+                                                                   Bank $7D
+                           1
+ 1
+ 1
+            Bank $7D      11
+ •                       •
+ •
+ •                       •                                         Bank $04
+            Bank $11                   Fast RAM                   Jank$03_
+ 1                                                                                I
+ 1          Bank $10     1                                         Bank $02
+            Bank $0F              (Controlled by FPI)      U-      Bank $01
+            Bank $0E                                               Bank $00
+                          1
+•                        •
+•                        •                                      256k Apple nCS
+•                        •
+                         1                                                                 V-
+            Bank $01
+            Bank $00
+
+         1MB Apple DGS
+
+
+
+
+             Apple IlGS Hardware Reference
+30
+

@@ -1,0 +1,52 @@
+                             Text window memory locations
+         Table E-6*
+                                                                      Normal values                        Maximum values
+                                         Minimum
+                        Lo cation        value                  40-coluiim         80-colu mn       40-column       80-column
+Window                                                                                              23
+parameter              Dec      Hex      Dec                    Dec                Dec              Dec       Hex     Dec       Hex
+                                                   Hex                   Hex                Hex
+
+Left edge              32                00                     00                 00               40
+                                                                                                    39
+                                $20                $00                                                               79
+                                                                                                                     80         $4F
+                                                                                                                                $50
+Width                  33                00                     40       $00       80
+                                                                                   00       $00
+Top edge    34                  $21      00        $00          00                          $50               $27
+                                                                                                              $28    23         $17
+                                                                         $28
+Bottom edge 35                  $23
+                                $22                $00          24       $00       24               24               24         $18
+                                         01                                                                   $17
+                                                   $01                   $18                $00
+* Table 4-9                                                                                 $18               $18
+                             Display
+                                       character sets
+■        Table E-7*
+                             Primary character set                             Alternate character set
+Hpt                                                         -
+                                                   Format              Character type             Format
+values                Character type
+
+
+$00-$ IF              Uppercase letters         Inverse                Uppercase letters          Inverse
+$20-$3F               Special characters        Inverse                Special characters         Inverse
+$40-$5F               Uppercase letters         Flashing               MoLiseText                 Inverse
+$60-$7F               Special characters        Flashing               Lowercase letters          Inverse
+$80-$9F               Uppercase letters         Normal                 Uppercase letters Normal
+$AO-$BF               Special characters        Normal                 Special characters Normal
+$CO-$DF               Uppercase letters         Normal                 Uppercase letters Normal
+$EO-$FF               Lowercase letters         Normal                 Lowercase letters Normal
+• Table 4-10
+
+
+
+
+272          Apple IIGS Hardware Reference
+
+
+
+                                                                                                                                      iL
+

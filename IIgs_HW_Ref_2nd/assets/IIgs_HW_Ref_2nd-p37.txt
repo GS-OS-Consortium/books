@@ -1,0 +1,36 @@
+The Mega II custom IC
+
+The Mega II custom IC combines the functions of several circuits found in the Apple lie.
+Those circuits are
+■ the MMU (Memory Management Unit) custom IC
+■ the lOU (input/output unit) custom IC
+■ the character generator ROMs
+■ the video display circuitry
+
+Except for central processor and memory, the Mega II incorporates the logic circuitry for
+all the major functions of an Apple He on a single chip. It works with the I/O expansion
+slots and the I/O ports built into the Apple IlGS and supports the part of memory that
+contains the video display buffers. The Mega II side of the machine consists of
+■ the Mega II
+■ 128K of memory
+■ the I/O expansion slots
+■ the built-in I/O ports
+■ the video display circuitry
+
+The Mega II contains the circuitry that generates video display signals from the data in the
+display buffers, along with the soft switches that select the different display modes.
+
+All I/O in the Apple IlGS is memory mapped. The Mega II provides the address decoding
+and the soft switches that control the I/O slots and the built-in ports. The Mega II also
+provides the refresh cycles for the 128K of dynamic RAM under its control.
+
+Because the memory controlled by the Mega II contains the display buffers, it always runs
+at the 1.024-MHz speed. It is sometimes referred to as Apple II standard memory, to
+distinguish it from the rest of the memory in the Apple IlGS, which normally runs at
+2.8 MHz and hence is ca.\kd fast memory.
+
+
+
+
+                                                         Chapter 2 The Core of the Apple IlGS   13
+

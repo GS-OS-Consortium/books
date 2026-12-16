@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 297
+folio: "273"
+---
+
+:::{table} Lo-Res graphics colors
+| Nibble value | | | Nibble value | |
+| --- | --- | --- | --- | ---
+| Dec | Hex | Color | Dec | Hex | Color
+| 0 | `$00` | Black | 8 | `$08` | Brown
+| 1 | `$01` | Deep red | 9 | `$09` | Orange
+| 2 | `$02` | Dark blue | 10 | `$0A` | Light gray
+| 3 | `$03` | Purple | 11 | `$0B` | Pink
+| 4 | `$04` | Dark green | 12 | `$0C` | Light green
+| 5 | `$05` | Dark gray | 13 | `$0D` | Yellow
+| 6 | `$06` | Medium blue | 14 | `$0E` | Aquamarine
+| 7 | `$07` | Light blue | 15 | `$0F` | White
+:::
+
+_Note:_ Colors may vary, depending on the controls on the monitor or television set.
+
+* Table 4-14
+
+:::{table} Hi-Res graphics colors
+| Bits 0–6 | Bit 7 off | Bit 7 on
+| --- | --- | ---
+| Adjacent columns off | Black 1 | Black 2
+| Even columns on | Purple | Blue
+| Odd columns on | Green | Orange
+| Adjacent columns on | White 1 | White 2
+:::
+
+_Note:_ Colors may vary, depending on the controls on the monitor or television set.
+
+* Table 4-15

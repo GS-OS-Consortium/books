@@ -1,0 +1,68 @@
+      Figure 5-1             Sound components in the Apple IlGS
+
+                                                       Slots      1
+
+
+      Game
+                     Multiplexer
+
+          port
+                 NE558
+ V\ ooooo                                      Slotmaker
+     oooo /I—
+   Game
+    I/O                                                                                                           Digital-to-analog
+                                                                                                                     converters
+ Mega II                                                                                                                                                  videoRGB
+                                                                                                                                                       Analog
+ FPI                                                                                                                                    Video
+                                                                                                        Video                                        \ oooooooo j
+                                                                                                                                                    ^ ooooooo /
+                                           Mega I                     128KRAM                        Graphics                         amplifiers
+                                                                                                    Controller
+                                                                                                                                        NTSC
+                 Buffers I
+                                                                           Real-time
+                                                                             clock
+                                                                                                                                      generator       video
+                                   -rl                                                                                                              Composite
+                                                                                                                               only)
+
+                                                                                                                        (256K Apple IIGS            Sound      I ,
+                                                                                                                ADB
+                                                                                                                GLU          Retrofit                GLU
+                                                            Serial                                                           keypad
+ 65C816            FPI                                Communications
+                                128K or                  Controller
+                               1 MB RAM                                                IWM
+                                                                                                                ADB
+                                                                                                                               □
+                                                                                                                                                                     iRAM
+                                                                                                          controller
+                                                                                                                                                     Ensoniq
+                                                                                                            micro-                 only) Q_
+                                                       ,,   . I       ,^    . 1   \ oooooooooo      }                        Retrofit
+                                                       Serial          Serial \ ooooooooo /                                                            DOC
+                  128K or                              port A         port B       Disk                    Desktop      (256Kkeyboard
+                                                                                                                                Apple IIGS
+                 256k ROM                                                                                                                           Audio            i64K
+                                Memorv'                                                                      Bus                        External
+                                  slot
+                               expansion                                                                    Apple                                  amplifier
+                                                                                                                                                                     Speaker
+                                                                                                                                        speaker
+                                                                                             port
+
+
+
+
+The built-in speaker
+
+The built-in speaker is located on the left side of the baseplate directly below the keyboard.
+This sound output device is used as the primary device for standard Apple II sound output,
+and also for the output of the Digital Oscillator Chip.
+
+
+
+102          Apple IIGS Hardware Reference
+

@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 107
+folio: "83"
+---
+
+If you are using a monochrome monitor, set bit 7 to 1. Displaying text in black-and-white results in a better-looking, more readable display. In text mode, all color information is removed from the composite video signal, resulting in a monochrome text display. The exception to this is the mixed text and graphics mode, which results in color text and color fringing.
+
+The remaining bits in the Monochrome/Color register are reserved; do not modify them when writing to this location. You can also select color or monochrome video from the Control Panel. Figure 4-15 shows the format of the Monochrome/Color register. Table 4-13 gives a description of each bit in the register.
+
+:::{important}
+Be careful when changing bit 7 in this register. Use only a read-modify-write instruction sequence when manipulating bit 7. See the warning in the preface.
+:::
+
+:::{figure} figures/figure-4-15.png
+:label: fig-4-15
+Monochrome/Color register at $C021
+:::
+
+:::{table} Bits in the Monochrome/Color register
+| Bit | Value | Description
+| 7* | 1 | Composite gray-scale video output
+| | 0 | Composite color video output
+| 6–0 | – | Reserved; do not modify
+:::
+
+\* Changing bit 7 does not affect the RGB outputs.
+
+:::{note} Reading the Monochrome/Color register
+Reading the Monochrome/Color register returns a meaningless value. Bit 7, therefore, can be referred to as write-only.
+:::

@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 302
+folio: "278"
+---
+
+:::{table} Secondary I/O memory locations
+| Soft switch | Address | | Definition
+| | Dec | Hex | |
+| SPKR | 49200 | $C030 | Toggle speaker (read only).
+| CLRAN0 | 49240 | $C058 | Clear annunciator 0.
+| SETAN0 | 49241 | $C059 | Set annunciator 0.
+| CLRAN1 | 49242 | $C05A | Clear annunciator 1.
+| SETAN1 | 49243 | $C05B | Set annunciator 1.
+| CLRAN2 | 49244 | $C05C | Clear annunciator 2.
+| SETAN2 | 49245 | $C05D | Set annunciator 2.
+| CLRAN3 | 49246 | $C05E | Clear annunciator 3.
+| SETAN3 | 49247 | $C05F | Set annunciator 3.
+| BUTN3 | 49248 | $C060 | Read switch 3 (read only).
+| BUTN0 | 49249 | $C061 | Read switch 0 (read only).
+| BUTN1 | 49250 | $C062 | Read switch 1 (read only).
+| BUTN2 | 49251 | $C063 | Read switch 2 (read only).
+| PADDL0 | $C064 | 49252 | Read analog-input 0.
+| PADDL1 | $C065 | 49253 | Read analog-input 1.
+| PADDL2 | $C066 | 49254 | Read analog-input 2.
+| PADDL3 | $C067 | 49255 | Read analog-input 3.
+| PTRIG | 49264 | $C070 | Analog-input reset.
+:::
+
+* Table 7-15
+
+:::{table} Peripheral-card RAM memory locations
+| Base | Slot number | | | | | | |
+| address | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| $0478 | $0479 | $047A | $047B | $047C | $047D | $047E | $047F |
+| $04F8 | $04F9 | $04FA | $04FB | $04FC | $04FD | $04FE | $04FF |
+| $0578 | $0579 | $057A | $057B | $057C | $057D | $057E | $057F |
+| $05F8 | $05F9 | $05FA | $05FB | $05FC | $05FD | $05FE | $05FF |
+| $0678 | $0679 | $067A | $067B | $067C | $067D | $067E | $067F |
+| $06F8 | $06F9 | $06FA | $06FB | $06FC | $06FD | $06FE | $06FF |
+| $0778 | $0779 | $077A | $077B | $077C | $077D | $077E | $077F |
+| $07F8 | $07F9 | $07FA | $07FB | $07FC | $07FD | $07FE | $07FF |
+:::
+
+* Table 8-5

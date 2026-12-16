@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 305
+folio: "281"
+---
+
+:::{div}
+:class: chapter-banner
+Glossary
+:::
+
+# Glossary
+
+**accumulator:** The register in a computer's central processor or microprocessor where most computations are performed.
+
+**ACIA:** Acronym for *Asynchronous Communications Interface Adapter*, a type of communications IC used in some Apple computers. Converts data from parallel to serial form and vice versa. An ACIA handles serial transmission and reception and RS-232-C signals under the control of its internal registers, which can be set and changed by firmware or software. Compare **Serial Communications Controller**.
+
+**ADB:** See **Apple Desktop Bus**.
+
+**address:** A number that specifies the location of a single byte of memory. Addresses can be given as decimal or hexadecimal integers. The {iigs}`Apple IIGS` has addresses ranging from 0 to 16,777,215 (in decimal) or from `$000000` to `$FFFFFF` (in hexadecimal). A complete address consists of a 4-bit bank number (`$00` to `$FF`) followed by a 16-bit address within that bank (`$0000` to `$FFFF`).
+
+**analog RGB:** A type of color video monitor that accepts separate analog signals for red, green, and blue. The magnitude of each signal can vary continuously, making possible many shades and tints of color.
+
+**Apple Desktop Bus (ADB):** An input bus and protocol for connecting keyboards, mouse devices, and graphics tablets to the {iigs}`Apple IIGS`. Chapter 6 provides details of the ADB.
+
+**AppleTalk connector:** A piece of equipment—consisting of a connection box, a short cable, and an 8-pin miniature DIN connector—that enables an {iigs}`Apple IIGS` to be part of an AppleTalk network.
+
+**AppleTalk local area network:** Apple's local area network for Apple II and Macintosh personal computers and the LaserWriter® and ImageWriter® II printers. Like the Macintosh, the {iigs}`Apple IIGS` has the AppleTalk interface built in.
+
+**Apple II:** A family of computers, including the original Apple II, the Apple II Plus, the Apple IIe, the Apple IIc, and the {iigs}`Apple IIGS`. Compare **standard Apple II**.
+
+**{iigs}`Apple IIGS` Programmer's Workshop (APW):** The development environment for the {iigs}`Apple IIGS` computer. It consists of a set of programs that facilitate the writing, compiling, and debugging of {iigs}`Apple IIGS` application programs.
+
+**{iigs}`Apple IIGS` toolbox:** A collection of built-in routines on the {iigs}`Apple IIGS` that programs can call to perform many commonly needed functions. Functions within the toolbox are grouped into tool sets.
+
+**application program** or **application:** (1) A program that performs a specific task useful to the computer user, such as word processing, database management, or graphics. Compare **controlling program**, **software**, **system software**.

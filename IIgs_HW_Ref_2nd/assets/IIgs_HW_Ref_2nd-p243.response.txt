@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 243
+folio: "219"
+---
+
+:::{table} AC Characteristics (W65C802): $\text{V}_{\text{DD}} = 5.0\text{V} \pm 5\%, \text{V}_{\text{SS}} = 0\text{V}, \text{T}_{\text{A}} = 0^\circ\text{C}\text{ to } +70^\circ\text{C}$
+| | | 2 MHz | | 4 MHz | | 6 MHz | | 8 MHz | |
+| Parameter | Symbol | Min | Max | Min | Max | Min | Max | Min | Max | Unit |
+| Cycle Time | $t_{\text{CYC}}$ | 500 | $\text{DC}$ | 250 | $\text{DC}$ | 167 | $\text{DC}$ | 125 | $\text{DC}$ | nS |
+| Clock Pulse Width Low | $t_{\text{PWL}}$ | 240 | $\infty$ | 120 | $\infty$ | 80 | $\infty$ | 60 | $\infty$ | $\mu\text{S}$ |
+| Clock Pulse Width High | $t_{\text{PWH}}$ | 240 | $\infty$ | 120 | $\infty$ | 80 | $\infty$ | 60 | $\infty$ | nS |
+| Fall Time, Rise Time | $t_{\text{F}}, t_{\text{R}}$ | — | 10 | — | 10 | — | 5 | — | 5 | nS |
+| Delay Time, $\phi 2$ (IN) to $\phi 1$ (OUT) | $t_{\text{D}}\phi 1$ | — | 20 | — | 20 | — | 20 | — | 20 | nS |
+| Delay Time, $\phi 2$ (IN) to $\phi 2$ (OUT) | $t_{\text{D}}\phi 2$ | — | 40 | — | 40 | — | 40 | — | 40 | nS |
+| Address Hold Time | $t_{\text{AH}}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS |
+| Address Setup Time | $t_{\text{ADS}}$ | — | 100 | — | 75 | — | 60 | — | 40 | nS |
+| Access Time | $t_{\text{ACC}}$ | 365 | — | 130 | — | 87 | — | 70 | — | nS |
+| Read Data Hold Time | $t_{\text{DHR}}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS |
+| Read Data Setup Time | $t_{\text{DSR}}$ | 40 | — | 30 | — | 20 | — | 15 | — | nS |
+| Write Data Delay Time | $t_{\text{MDS}}$ | — | 100 | — | 70 | — | 60 | — | 40 | nS |
+| Write Data Hold Time | $t_{\text{DHW}}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS |
+| Processor Control Setup Time | $t_{\text{PCS}}$ | 40 | — | 30 | — | 20 | — | 15 | — | nS |
+| Processor Control Hold Time | $t_{\text{PCH}}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS |
+| Capacitive Load (Address, Data, and $\text{R}/\text{W}$) | $C_{\text{EXT}}$ | — | 100 | — | 100 | — | 35 | — | 35 | $\text{pF}$ |
+:::
+
+:::{figure} figures/timing-diagram-w65c802.png
+:label: fig-timing-diagram-w65c802
+Timing Diagram (W65C802)
+:::
+
+### Timing Notes:
+
+1. Voltage levels are $\text{V}_{\text{L}} < 0.4\text{V}, \text{V}_{\text{H}} > 2.4\text{V}$
+2. Timing measurement points are $0.8\text{V}$ and $2.0\text{V}$

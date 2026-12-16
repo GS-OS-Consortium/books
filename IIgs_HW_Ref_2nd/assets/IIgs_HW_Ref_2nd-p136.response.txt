@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 136
+folio: "112"
+---
+
+:::{table} Bits in the Oscillator Control register
+| Bit | Value | Description
+| 7–4 | – | Channel address bits: Only the low three bits are supported by the hardware. Bits 7–4 determine to which demultiplexer output channel (provided by optional external demultiplexer hardware) this oscillator will be directed. Connecting a demultiplexer to the 7-pin molex connector will allow you to use up to eight separate sound channels. Figure 5-10 shows an example of how the external demultiplexer circuitry may be implemented.
+| 3 | 1 | Interrupts enabled: An interrupt flag will be set in the DOC's Oscillator Interrupt register and the DOC will assert the IRQ signal when an oscillator generates an interrupt.
+| | 0 | Interrupts disabled: The interrupt flag will not be set in the Oscillator Interrupt register when an oscillator generates an interrupt.
+| 2–1 | – | Oscillator mode: Select the mode desired by setting these two bits as follows:
+| | | Bit 2 | Bit 1 | Mode
+| | | 0 | 0 | Free Run
+| | | 0 | 1 | One Shot
+| | | 1 | 0 | Sync
+| | | 1 | 1 | Swap
+| 0 | 1 | Halted oscillator: This is a read/write bit. To halt the oscillator, set this bit. Certain modes (Sync, Swap) will halt the oscillator and set this bit automatically after completion.
+| | 0 | Running oscillator: This bit is cleared if the corresponding oscillator is currently enabled.
+:::

@@ -1,0 +1,52 @@
+      Figure 2-5          Shadow register at $C035
+
+
+                                                           5   4    3          1
+
+
+                   Reserved; do not modify
+
+         Inhibit I/O and language-card operation
+
+                        Inhibit shadowing, text Page 2 — '
+    Inhibit shadowing, auxiliary bank Hi-Res graphics pages
+
+                 Inhibit shadowing. Super Hi-Res graphics buffer — '
+
+                              Inhibit shadowing, Hi-Res graphics Page 2
+
+                                   Inhibit shadowing, Hi-Res graphics Page 1
+                                                   Inhibit shadowing, text Page 1
+
+
+
+
+■     Table 2-1           Bits in the Shadow register
+Bit                   Value                  Description
+
+
+7                                            Reserved; do not modify.
+6                                            The I/O and language-card (lOLC) inhibit bit: This bit
+                                             controls whether the 4K range from $C000 to $CFFF in
+                                             banks $00 and $01 acts as RAM or as I/O. When this bit
+                                             is 0, I/O is enabled in the $Cxxx space and the RAM that
+                                             would normally occupy this space becomes a second
+                                             $Dxxx RAM space in banks $00 and $01, forming a
+                                             language card. Note that the I/O space and language
+                                             card in banks $E0 and $E1 are not affected by this bit;
+                                             this space is always enabled.
+                                             When this bit is 1, the I/O space and language card are
+                                             inhibited, and contiguous RAM is available from $0000
+                                             through $FFFF. (For more information on I/O and
+                                             language-card memory spaces, see
+                                             Chapter 3, "Memory.")
+                                             Text Page 2 inhibit (available only on the 1 MB logic
+                                             board): When this bit is 1, shadowing is disabled for
+                                             text Page 2 and auxiliary text Page 2.
+
+
+
+
+20
+            Apple IlGS Hardware Reference
+

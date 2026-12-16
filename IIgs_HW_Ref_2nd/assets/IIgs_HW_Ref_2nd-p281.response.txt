@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 281
+folio: "257"
+---
+
+:::{table} What a bit can represent
+| Context | Representing | 0 = | 1 =
+| Binary number | Place value | 0 | 1 x place power
+| Logic | Condition | False | True
+| Any switch | Position | Off | On
+| Any switch | Position | Clear* | Set
+| Serial transfer | Beginning | Start | Carrier only
+| Serial transfer | Data | 0 value | 1 value
+| Serial transfer | Parity | SPACE | MARK
+| Serial transfer | End | Clear* | Stop bit(s)
+| Serial transfer | Communication state | BREAK | Carrier
+| Program Status register bit N | Neg. result? | No | Yes
+| Program Status register bit v | Overflow? | No | Yes
+| Program Status register bit B | BRK command? | No | Yes
+| Program Status register bit d | Decimal mode? | No | Yes
+| Program Status register bit I | IRQ interrupts | Enabled | Disabled
+| Program Status register bit Z | Zero result? | No | Yes
+| Program Status register bit c | Carry required? | No | Yes
+:::
+
+* Sometimes ambiguously termed *reset*.
+
+## Hexadecimal and decimal numbers
+
+Use Table D-2 to find the binary equivalent of a known hexadecimal or decimal number.
+
+:::{table} Binary, hexadecimal, and decimal equivalents
+| Binary | Hex | Dec | Binary | Hex | Dec
+| 0000 | $0 | 0 | 1000 | $8 | 8
+| 0001 | $1 | 1 | 1001 | $9 | 9
+| 0010 | $2 | 2 | 1010 | $A | 10
+| 0011 | $3 | 3 | 1011 | $B | 11
+| 0100 | $4 | 4 | 1100 | $C | 12
+| 0101 | $5 | 5 | 1101 | $D | 13
+| 0110 | $6 | 6 | 1110 | $E | 14
+| 0111 | $7 | 7 | 1111 | $F | 15
+:::

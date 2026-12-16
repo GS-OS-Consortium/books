@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 178
+folio: "154"
+---
+
+The IWM contains several registers that allow you to control disk access:
+- the Mode register
+- the Status register
+- the Handshake register
+- the Data register
+
+The IWM is mapped as an internal device with soft switches at addresses $C0E0 through $C0EF. These are the same addresses as in the Apple IIc. Table 7-3 shows these locations and their functions.
+
+:::{table} Disk-port soft switches
+| Address | Description
+| --- | ---
+| $C0E0 | Stepper motor phase 0 low
+| $C0E1 | Stepper motor phase 0 high
+| $C0E2 | Stepper motor phase 1 low
+| $C0E3 | Stepper motor phase 1 high
+| $C0E4 | Stepper motor phase 2 low
+| $C0E5 | Stepper motor phase 2 high
+| $C0E6 | Stepper motor phase 3 low
+| $C0E7 | Stepper motor phase 3 high
+| $C0E8 | Drive disabled
+| $C0E9 | Drive enabled
+| $C0EA | Drive 0 select
+| $C0EB | Drive 1 select
+| $C0EC | Q6 select bit low
+| $C0ED | Q6 select bit high
+| $C0EE | Q7 select bit low
+| $C0EF | Q7 select bit high
+:::
+
+Soft switches Q6 and Q7 are select bits for accessing registers within the IWM. By setting or clearing the Q6, Q7, and spindle motor switches, you may read or write to one of the internal IWM registers, as listed in Table 7-4.

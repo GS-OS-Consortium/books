@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 169
+folio: "145"
+---
+
+:::{table} Reserved device handlers
+| Handler | Definition
+| --- | ---
+| $FF | Initiates a self-test in the device.
+| $FE | As Listen register 3 data, instructs the device to change the address field to the new address sent by the host if no collision has been detected.
+| $FD | As Listen register 3 data, instructs the device to change the address field to the new address sent by the host if the activator is pressed.
+| $00 | As Listen register 3 data, instructs the device to change the address and enable fields to the new values sent by the host.
+| $00 | As data sent in response to a Talk register 3 command, indicates that the device failed a self-test.
+:::
+
+must assign a new address when two devices have the same default address (such as two mouse devices); one must be moved to a new address. A device will always default to its assigned address upon power-on or after it detects an ADB reset. Currently, eight addresses are predefined or reserved. The other eight addresses are available for movable devices. This means that ADB can support up to nine mouse devices, keyboards, or graphics tablets at the same time, each one with a unique address. Table 6-14 lists all the possible device addresses.
+
+:::{table} Device addresses
+| Address | Device class | Device type | Example
+| --- | --- | --- | ---
+| $00 | Reserved | — | —
+| $01 | Reserved | — | —
+| $02 | Encoded devices | Movable | Keyboard
+| $03 | Relative devices | Movable | Mouse
+| $04 | Absolute devices | Movable | Graphics tablet
+| $05 | Reserved | — | —
+| $06 | Reserved | — | —
+| $07 | Reserved | — | —
+| $08 | Soft address | Movable | Any
+| $09 | Soft address | Movable | Any
+| $0A | Soft address | Movable | Any
+| $0B | Soft address | Movable | Any
+| $0C | Soft address | Movable | Any
+| $0D | Soft address | Movable | Any
+| $0E | Soft address | Movable | Any
+| $0F | Soft address | Movable | Any
+:::

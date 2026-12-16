@@ -1,0 +1,56 @@
+When RAM is not enabled for reading, the ROM in this address space is enabled. Even
+when RAM is not enabled for reading, it can still be written to if it is write-enabled.
+
+
+   Table 3-1          Language-card bank-select switches
+Name             Action            Location         Function
+
+
+                 R                                  Read this location to read RAM, write-
+                                   $C080
+                                                    protect RAM, and use $D000 bank 2.
+ROMIN            RR                                 Read this location twice to read ROM,
+                                   $C081
+                                                    write-enable RAM, and use $D000
+                                                    bank 2.
+                 R                                  Read this location to read ROM, write-
+                                   $C082
+                                                    protect RAM, and use $D000 bank 2.
+                 RR                $C083
+LCBANK2                                             Read this location twice to read RAM,
+                                                    write-enable RAM, and use $D000
+                                                    bank 2.
+                 R                                  Read this location to read RAM, write-
+                                   $C088
+                                                    protect MM, and use $D000 bank 1.
+                 RR                $C089            Read this location twice to read ROM,
+                                                    write-enable RAM, and use $D000
+                                                    bank 1.
+                 R                                  Read this location to read ROM, write-
+                                   $C08A
+                                                    protect RAM, and use $D000 bank 1.
+                 RR                                 Read this switch twice to read RAM,
+                                   $C08B
+                                                    write-enable RAM, and use $D000
+                 R7                                 bank 1.
+RDLCBNK2                                            Read this location and test bit 7 for
+                                   $C011            switch status: $D000 bank 2 (1) or
+                                                    bank 1 (0).
+                 R7
+RDLCRAM                                             Read this location and test bit 7 for
+                                   $C012            switch status: RAM (1) or ROM (0).
+SETSTDZP         W                                  Write this location to use main bank,
+                                   $C008
+                                                    pageO and page 1.
+SETALTZP         W                 $C009            Write this location to use auxiliary
+                 R7                                 bank, page 0 and page 1.
+RDALTZP                                             Read this location and test bit 7 for
+                                   $C016
+                                                    switch status: auxiliary (1) or main (0)
+                                                    bank.
+
+
+
+
+                                                                            Chapter 3 Memory   37
+

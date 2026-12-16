@@ -1,0 +1,51 @@
+       Table E-2*      Auxiliary-memory select switches
+                                                                Location
+
+Name                Function                              Hex         Dec          Notes
+                                                                     49155        Write
+RDCARDRAM           Read auxiliary memory                 $C003
+RDMAINRAM                                                            49154        Write
+                    Read main memory
+RDRAMRD             Read switch status                    $C013
+                                                          $C002                   Read and test bit 7
+                                                                     49171
+                                                                                  (l=auxiliary, 0=main)
+WRCARDRAM           Write auxiliary memory                $C005      49157        Write
+WRMAINRAM           Write main memory                                49156        Write
+RDRAMWRT            Read switch status                    $C004                   Read and test bit 7
+                                                          $C014      49172
+                                                                     49153        (l=auxiliary, 0=main)
+                    Access display page                                           Write
+SET80COL
+CLR80COL            Use RAM switches ($C002-5,13,14)      $C001      49152        Write
+RD80COL             Read switch status                    $C000      49176        Read and test bit 7
+                                                          $C018                   (l=80-column access on,
+                                                                                  0=80-column access ofO
+TXTPAGE2                                                  $C055      49237        Read or write
+                    Text Page 2 on (auxiliary memory)
+TXTPAGEl                                                             49236        Read or write
+                    Text Page 1 on (main memory)
+RDPAGE2             Read switch status                    $C054                   Read and test bit 7
+                                                                     49180
+                                                          $C01C
+                                                                     49239        (l=Page 2, 0=Page 1)
+HIRES               Access Hi-Res pages                   $C057                   Read or write
+LORES                                                                49238        Read or write
+                    Use RAM switches ($C002-5,13,l4)      $C056
+RDHIRES             Read switch status                                            Read and test bit 7
+                                                          $C01D      49181        (1=HIRES on, 0=off)
+SETALTZP                                                                          Write
+                    Auxiliary stack and direct page       $C009
+                                                                     49161
+SETSTDZP            Main stack and direct page                                    Write
+                                                          $C008      49160
+RDALTZP             Read switch status                                            Read and test bit 7
+                                                          $C016      49174
+                                                                                  (l=auxiliary, 0=main)
+* Table 3-3
+
+
+
+
+                                                           Appendix E        Frequently Used Tables       269
+

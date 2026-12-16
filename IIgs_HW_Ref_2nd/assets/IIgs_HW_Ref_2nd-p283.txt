@@ -1,0 +1,68 @@
+16215 = S ?
+          12288           3927         12288
+16215 -                                                   $7000
+           3840                            3840           $ FOO
+ 3927 -       80            877               80
+            7             7 = $        7                  $ 50
+    87  -
+
+         16215 = $7F57
+
+
+
+
+Hexadecimal and negative-decimal numbers
+If a number is larger than decimal 32,767, Applesoft BASIC allows-1you to use-3 the negative-
+decimal equivalent of the number. Table D-4 is set up to make it-easy
+                                                                  2    for you to convert a
+hexadecimal number directly to a negative-decimal number.           -4 -5
+
+                                                                                     -6
+    Table D-4           Hexadecimal to       -
+                                       negative-decimal
+                                               16       conversion                        -7
+
+Digit                                               -32                              -8 -9
+                $xooo
+                               -2 56
+                              $$0x00                 -
+                                                    48
+                                               $$00x0
+                                                                  $$000x
+                0 ,0
+                -4            0                0 -64
+                     96       -512                -80
+E                              -768
+                -8,192                            -96
+D
+                -12,288
+C
+                -16,384       -1,024                                  -10
+B                             -1,280
+                -20,480       -1,536               -112
+A                                                                    -11 -13
+                -24,576                            -128
+9                             -1,792                                 -12
+                -28,672                            -144
+8                             -2,048               -160                    -15
+7                             -2,304               -176              -14
+6                             -2,560               -192               -16
+5                             -2,816               -208
+4
+                              -3,072               -224
+3                                                  -240
+2                             -3,328
+                              -3,584
+1
+0                             -3,840
+
+
+
+To perform this conversion, write down the four decimal numbers corresponding to the
+four hexadecimal digits (O's included). Then add their values (ignoring their signs for a
+
+
+
+
+                                                                                 Appendix D Conversion Tables   259
+

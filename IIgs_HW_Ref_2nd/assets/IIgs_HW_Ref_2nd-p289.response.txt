@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 289
+folio: "265"
+---
+
+:::{table} Uppercase characters, high bit off
+| Binary | Dec | Hex | ASCII character | Interpretation | What to type | Primary | Alternate
+| --- | --- | --- | --- | --- | --- | --- | ---
+| 1000000 | 64 | $40 | @ | | | @ | {iigs}`Apple IIGS`
+| 1000001 | 65 | $41 | A | | | A | {iigs}`Apple IIGS`
+| 1000010 | 66 | $42 | B | | | B | ►
+| 1000011 | 67 | $43 | C | | | C | ☒
+| 1000100 | 68 | $44 | D | | | D | ✔
+| 1000101 | 69 | $45 | E | | | E | ☑
+| 1000110 | 70 | $46 | F | | | F | ↵
+| 1000111 | 71 | $47 | G | | | G | ≡
+| 1001000 | 72 | $48 | H | | | H | ←
+| 1001001 | 73 | $49 | I | | | I | …
+| 1001010 | 74 | $4A | J | | | J | ↓
+| 1001011 | 75 | $4B | K | | | K | ↑
+| 1001100 | 76 | $4C | L | | | L | —
+| 1001101 | 77 | $4D | M | | | M | ↵
+| 1001110 | 78 | $4E | N | | | N | ■
+| 1001111 | 79 | $4F | O | | | O | ⤹
+| 1010000 | 80 | $50 | P | | | P | ⤺
+| 1010001 | 81 | $51 | Q | | | Q | ⤼
+| 1010010 | 82 | $52 | R | | | R | ⤻
+| 1010011 | 83 | $53 | S | | | S | —
+| 1010100 | 84 | $54 | T | | | T | └
+| 1010101 | 85 | $55 | U | | | U | →
+| 1010110 | 86 | $56 | V | | | V | ▓
+| 1010111 | 87 | $57 | W | | | W | ▓
+| 1011000 | 88 | $58 | X | | | X | ⊂
+| 1011001 | 89 | $59 | Y | | | Y | ⊃
+| 1011010 | 90 | $5A | Z | | | Z | ⊣
+| 1011011 | 91 | $5B | [ | Opening bracket | | / | ◆
+| 1011100 | 92 | $5C | \ | Back slash | | \ | ╍
+| 1011101 | 93 | $5D | ] | Closing bracket | | J | ⌗
+| 1011110 | 94 | $5E | ^ | Caret | | ^ | ⊐
+| 1011111 | 95 | $5F | – | Underline | | – | │
+:::
+
+:::{note} If the high bit is set, the MouseText character is replaced with the equivalent from the primary character set.
+:::

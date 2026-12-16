@@ -1,0 +1,50 @@
+      Table 4-17         Bits in the New- Video register
+Bit                  Value                 Description
+
+
+                                           Selects Apple II video mode. If this bit is 0, all existing
+                                           Apple Il-compatible video modes are enabled. The
+                                           Mega II alone reads the video memory during the video
+                                           cycles and generates the video.
+                                           Selects Super Hi-Res graphics video modes. If this bit is
+                                           1, all standard Apple II video modes are disabled; either
+                                           320-pixel resolution (and Color Fill mode) or 640-pixel
+                                           resolution graphics are enabled. (The selection of 320 or
+                                           640 is made in the scan-line control byte for each line.)
+                                           Also, when this bit is 1, bit 6 is overridden, and the
+                                           memory map is changed to support the Super Hi-Res
+                                           graphics video buffer, as described below. (See the
+                                           description of bit 6.)
+                                           If this bit is 0, the 128K memory map is the same as the
+
+                 6*                        Apple He.
+                                           If this bit is 1, the memory map is reconfigured for use
+                                           with Super Hi-Res graphics video mode: The video
+                                           buffer becomes one contiguous, linear address space
+                                           from $2000 through S9D00. (Figure 4-18 shows the Super
+                                           Hi-Res graphics buffer.)
+                                           If this bit is 0, Double Hi-Res graphics is displayed in
+                                           color (140 by 192, 16 colors).
+                                           If this bit is 1, Double Hi-Res graphics is displayed in
+                                           black-and-white (560 by 192).
+4-1                                        Reserved; do not modify.
+0                                          Enable bank latch. If this bit is 1, the 17th address bit is
+                                           used to select either the main or auxiliary memory bank.
+                                           If the address bit is 1, then the auxiliary bank is
+                                           enabled. (Actually data bit 0 is used as the 17th address
+                                           bit). If the address bit is 0, the state of the memory
+                                           configuration soft switches determines which memory
+                                           bank is enabled. See Chapter 3 for descriptions of the
+                                           memory configuration soft switches. Table 4-18 shows
+                                           how to use this bit to select a memory bank.
+                     1                     The 17th address bit is ignored.
+
+■ Set bit 6 to 0 whenever u,sing Double Hi-Re,s graphics mode. This is n(;cessar\' to ensure that the video
+     display will function properly.
+
+
+
+
+          Apple IlGS Hardware Reference
+90
+

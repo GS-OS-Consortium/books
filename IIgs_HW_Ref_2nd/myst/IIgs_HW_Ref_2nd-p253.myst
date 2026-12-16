@@ -1,0 +1,118 @@
+---
+title: ""
+pdf_page: 253
+folio: "229"
+---
+
+:::{table} Operation, Operation Codes, and Status Register
+| MNE- MONIC | OPERATION | = | a | al | d | i | (d),y | [d],y | (d,x) | d,x | d,y | a,x | a,y | r | rl | (a) | [a] | (d) | (d,a) | s | d,s | (d,s),y | xyc | PROCESSOR STATUS CODE 7 6 5 4 3 2 1 0 N V 1 B D I Z C E = 0 N V 1 B D I Z C E = 1 | MNE- MONIC
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+| ADC | A + M + C -> A | 69 | 6D | 6F | 65 | | 71 | 77 | 61 | 75 | | 7D | 7F | 79 | | 72 | 67 | | | 63 | 73 | | N V | Z C | ADC
+| AND | A / \ M -> A | 29 | 2D | 2F | 25 | | 31 | 37 | 21 | 35 | | 3D | 3F | 39 | | 32 | 27 | | | 23 | 33 | | N | Z C | AND
+| ASL | C <- [15/7 ^ 0] <- 0 | | 0E | | 06 | 0A | | | | | 18 | | 1E | | | | | | | | | | N | Z C | ASL
+| BCC | BRANCH IF C = 0 | | | | | | | | | | | | | | 90 | | | | | | | | | | | BCC
+| BCS | BRANCH IF C = 1 | | | | | | | | | | | | | | B0 | | | | | | | | | | | BCS
+| BEQ | BRANCH IF Z = 1 | | | | | | | | | | | | | | F0 | | | | | | | | | | | BEQ
+| BIT | A / \ M (NOTE 1) | 89 | 2C | | 24 | | | | | 34 | | 3C | | | | | | | | | | | M Ms | Z | BIT
+| BMI | BRANCH IF N = 1 | | | | | | | | | | | | | | 30 | | | | | | | | | | | BMI
+| BNE | BRANCH IF Z = 0 | | | | | | | | | | | | | | D0 | | | | | | | | | | | BNE
+| BPL | BRANCH IF N = 0 | | | | | | | | | | | | | | 10 | | | | | | | | | | | BPL
+| BRA | BRANCH ALWAYS | | | | | | | | | | | | | | 80 | | | | | | | | | | | BRA
+| BRK | BREAK (NOTE 2) | | | | | | | | | | | | | | | | | | | | 00 | | | 0 1 | * | BRK
+| BRL | BRANCH LONG ALWAYS | | | | | | | | | | | | | | | 82 | | | | | | | | | * | BRL
+| BVC | BRANCH IF V = 0 | | | | | | | | | | | | | | 50 | | | | | | | | | | | BVC
+| BVS | BRANCH IF V = 1 | | | | | | | | | | | | | | 70 | | | | | | | | | | | BVS
+| CLC | 0 -> C | | | | | | | | | | 18 | | | | | | | | | | | | | 0 | CLC
+| CLD | 0 -> D | | | | | | | | | | D8 | | | | | | | | | | | | | 0 | CLD
+| CLI | 0 -> I | | | | | | | | | | 58 | | | | | | | | | | | | | 0 | CLI
+| CLV | 0 -> V | | | | | | | | | | B8 | | | | | | | | | | | | | 0 | CLV
+| CMP | A - M | C9 | CD | CF | C5 | | D1 | D7 | C1 | D5 | | DD | DF | D9 | | D2 | C7 | | C3 | D3 | | N | Z C | CMP
+| COP | CO-PROCESSOR | | | | | | | | | | | | | | | | | | 02 | | | | | 0 1 | * | COP
+| CPX | X - M | E0 | EC | | E4 | | | | | | | | | | | | | | | | | | N | Z C | CPX
+| CPY | Y - M | C0 | CC | | C4 | | | | | | | | | | | | | | | | | | N | Z C | CPY
+| DEC | DECREMENT | | CE | | C6 | 3A | | | | | D6 | | DE | | | | | | | | | | N | Z | DEC
+| DEX | X - 1 -> X | | | | | | | | | | | | | CA | | | | | | | | | | N | Z | DEX
+| DEY | Y - 1 -> Y | | | | | | | | | | | | | 88 | | | | | | | | | | N | Z | DEY
+| EOR | A / \ M -> A | 49 | 4D | 4F | 45 | | 51 | 57 | 41 | 55 | | 5D | 5F | 59 | | 52 | 47 | | 43 | 53 | | N | Z | EOR
+| INC | INCREMENTS | | EE | | E6 | 1A | | | | | EE | | FC | | | | | | | | | | N | Z | INC
+| INX | X + 1 -> X | | | | | | | | | | | | | E8 | | | | | | | | | | N | Z | INX
+| INY | Y + 1 -> Y | | | | | | | | | | | | | C8 | | | | | | | | | | N | Z | INY
+| JML | JUMP LONG TO NEW LOC | | | | | | | | | | | | | | | | | DC | 6C | 7C | | | | | * | JML
+| JMP | JUMP TO NEW LOC | | 4C | 5C | | | | | | | | | | | | | 6C | | | | | | | * | JMP
+| JSL | JUMP LONG TO SUB | | | 22 | | | | | | | | | | | | | | | | | | | | | | * | JSL
+| JSR | JUMP TO SUB | | 20 | | | | | | | | | | | | | | | | | | FC | | | | | JSR
+| LDA | M -> A | A9 | AD | AF | A5 | | B1 | B7 | A1 | B5 | | BD | BF | B9 | | B2 | A7 | | A3 | B3 | N | Z | LDA
+| LDX | M -> X | A2 | AE | | A6 | | | | | | | | BE | | | | | | | | | | N | Z | LDX
+| LDY | M -> Y | A0 | AC | | A4 | | | | | B4 | | BC | | | | | | | | | | | N | Z | LDY
+| LSR | 0 <- [15/7 ^ 0] <- C | | 4E | | 46 | 4A | | | | | 56 | | 5E | | | | | | | | | | N V | Z C | LSR
+| MVN | M -> M NEGATIVE | | | | | | | | | | | | | | | | | | | | | 54 | | | * | MVN
+| MVP | M -> M POSITIVE | | | | | | | | | | | | | | | | | | | | | 44 | | | * | MVP
+| NOP | NO OPERATION | | | | | EA | | | | | | | | | | | | | | | | | | | | NOP
+| ORA | A \ / M -> A | 09 | OD | 0F | 05 | | 11 | 17 | 01 | 15 | | 1D | 1F | 19 | | 12 | 07 | | 03 | 13 | N | Z | ORA
+| PEA | Mpc - 1, Mpc - 2 -> Ms | 1 Ms S - 2 -> S | | | | | | | | | | | | | | | | | F4 | | | | * | PEA
+| PEI | M(d), M(d + 1) -> Ms | 1 Ms S - 2 -> S | | | | | | | | | | | | | | | | | D4 | | | | * | PEI
+| PER | Mpc + r1, Mpc + r1 + 1 -> Ms 1 Ms S - 2 -> S | | | | | | | | | | | | | | | | | 62 | | | | * | PER
+| PHA | A -> Ms, S - 1 -> S | | | | | | | | | | | | | | | | | 48 | | | | | | PHA
+| PHB | DBR -> Ms, S - 1 -> S | | | | | | | | | | | | | | | | | 8B | | | | | * | PHB
+| PHD | D -> Ms, Ms - 1, S - 2 -> S | | | | | | | | | | | | | | | | | 0B | | | | | * | PHD
+| PHK | PBR -> Ms, S - 1 -> S | | | | | | | | | | | | | | | | | 4B | | | | | * | PHK
+| PHP | P -> Ms, S - 1 -> S | | | | | | | | | | | | | | | | | 08 | | | | | | PHP
+| PHX | X -> Ms, S - 1 -> S | | | | | | | | | | | | | | | | | DA | | | | | * | PHX
+| PHY | Y -> Ms, S - 1 -> S | | | | | | | | | | | | | | | | | 5A | | | | | * | PHY
+| PLA | S + 1 -> S, Ms -> A | | | | | | | | | | | | | | | | | 68 | | N | Z | PLA
+| PLB | S + 1 -> S, Ms -> DBR | | | | | | | | | | | | | | | | | AB | | N | Z | * | PLB
+| PLD | S + 2 -> S, Ms - 1, Ms -> D | | | | | | | | | | | | | | | | | 2B | | N | Z | * | PLD
+| PLP | S + 1 -> S, Ms -> P | | | | | | | | | | | | | | | | | 28 | | N V M X D I Z C | PLP
+| PLX | S + 1 -> S, Ms -> X | | | | | | | | | | | | | | | | | FA | | N | Z | * | PLX
+| PLY | S + 1 -> S, Ms -> Y | | | | | | | | | | | | | | | | | 7A | | N | Z | * | PLY
+| REP | MAP -> P | C2 | | | | | | | | | | | | | | | | | | | | | N V M X D I Z C | * | REP
+| ROL | <- [15/7 ^ 0] <- C | | | 2E | | 26 | 2A | | | | 36 | 3E | | | | | | | | | N | Z C | ROL
+| ROR | C <- [15/7 ^ 0] <- | | | 6E | | 66 | 6A | | | | 76 | 7E | | | | | | | | | N | Z C | ROR
+| RTI | RTRN FROM INT | | | | | | | | | | | | | | | 40 | | | | | | | N V M X D I Z C | * | RTI
+| RTL | RTRN FROM SUB LONG | | | | | | | | | | | | | | | 6B | | | | | | | | | * | RTL
+| RTS | RTRN SUBROUTINE | | | | | | | | | | | | | | | 60 | | | | | | | | | RTS
+| SBC | A - M - C -> A | E9 | ED | EF | E5 | | F1 | F7 | E1 | F5 | | FD | FF | F9 | | F2 | E7 | | E3 | F3 | N V | Z C | SBC
+| SEC | 1 -> C | | | | | | | | | | | | | | | 38 | | | | | | | | | 1 | SEC
+| SED | 1 -> D | | | | | | | | | | | | | | | F8 | | | | | | | | | 1 | * | SED
+| SEI | 1 -> I | | | | | | | | | | 78 | | | | | | | | | | | | | 1 | * | SEI
+| SEP | MVP -> P | E2 | | | | | | | | | | | | | | | | | | | | | N V M X D I Z C | * | SEP
+| STA | A -> M | | 8D | 8F | 85 | | 97 | E1 | 95 | 90 | 9F | 99 | | 92 | 87 | | | 83 | 93 | | N | Z | STA
+| STP | STOP (1 - Ø2) | | | | | | | | | DB | | | | | | | | | | | | | | * | STP
+| STX | X -> M | | 8E | | 86 | | | | | | | 96 | | | | | | | | | | | N | Z | STX
+| STY | Y -> M | | 8C | | 84 | | | | | | 94 | | | | | | | | | | | N | Z | STY
+| STZ | 00 -> M | | 9C | | 9C | 64 | | | | 74 | 9E | | | | | | | | | | | N | Z | * | STZ
+| TAX | A -> X | | | | | | | | | | AA | | | | | | | | | | | | N | Z | * | TAX
+| TAY | A -> Y | | | | | | | | | | A8 | | | | | | | | | | | | N | Z | * | TAY
+| TCD | C -> D | | | | | | | | | | 5B | | | | | | | | | | | | N | Z | * | TCD
+| TCS | C -> S | | | | | | | | | | 1B | | | | | | | | | | | | N | Z | * | TCS
+| TDC | D -> C | | | | | | | | | | 7B | | | | | | | | | | | | N | Z | * | TDC
+| TRB | D -> C | | | 1C | | 14 | | | | | | | | | | | | | | | | | N | Z | * | TRB
+| TSB | A V M -> M | | 0C | | 04 | | | | | | | | | | | | | | | | | | N | Z | * | TSB
+| TSC | S -> C | | | | | | | | | BA | | | | | | | | | | | | N | Z | * | TSC
+| TSX | S -> X | | | | | | | | | | BA | | | | | | | | | | | | N | Z | * | TSX
+| TXA | X -> A | | | | | | | | | | 8A | | | | | | | | | | | | N | Z | * | TXA
+| TXS | X -> S | | | | | | | | | | 9A | | | | | | | | | | | | N | Z | * | TXS
+| TXY | X -> Y | | | | | | | | | | 9B | | | | | | | | | | | | N | Z | * | TXY
+| TYA | Y -> A | | | | | | | | | | 98 | | | | | | | | | | | | N | Z | * | TYA
+| TYX | Y -> X | | | | | | | | | | BB | | | | | | | | | | | | N | Z | * | TYX
+| WAI | 0 -> RDY | | | | | | | | | CB | | | | | | | | | | | | | | W | WAI
+| WDM | NO OPERATION (RESERVED) | | | | | | | | | 42 | | | | | | | | | | | | | N | Z | * | WDM
+| XBA | B <-> A | | | | | | | | | | EB | | | | | | | | | | | | N | Z | * | XBA
+| XCE | C <-> E | | | | | | | | | | FB | | | | | | | | | | | E | * | XCE
+:::
+
+Notes
+1. Bit immediate N and V flags not affected. When M 0 M15 -> N and M14 -> V
+2. Break Bit (B) in Status register indicates hardware or software break
+
+3. * = New W65C816/802 Instructions
+• = New W65C02 Instructions
+Blank = NMOS 6502
+
+- Add
+Subtract
+/\ AND
+v OR
+V-> Excl usive OR
+
+Chapter 10 The 65C816 Microprocessor

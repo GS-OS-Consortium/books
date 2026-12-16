@@ -1,0 +1,98 @@
+      Recommended W65C816                   and W65C802              Assembler                All constants, no matter what their format, shall provide at least enough
+      Syntax Standards                                                                        precision to specify all values that can be represented by a twenty-four
+      Directives                                                                              bit signed or unsigned integer represented in two's complement notation.
+      Assembler directives are those parts of the assembly language source                    Table 8 shows the operand formats which shall be recognized by the
+      program which give directions to the assembler; this includes the defini-               assembler The symbol d is a label or value which the assembler can
+          tion of data area and constants within a program. This standard excludes            recognize as being less than $100, The symbol a isalabelor value which
+      any definitions of assembler directives.                                                the assembler can recognize as greater the $FF but less than $10000; the
+      Comments                                                                                symbol al is a label or value that the assembler can recognize as being
+                                                                                              greater than $FFFF The symbol EXT is a label which cannot be located
+      An assembler should providea way to use any line of the source program
+      as a comment. The recommended way of doing this is to treat any blank                   by the assembler at the time the instruction is assembled. Unless in-
+                                                                                                        structed otherwise, an assembler shall assume that EXT labels are two
+      line, orany line that starts with a semi-colon or an asterisk as a comment.             bytes long. The symbols r and rl are 8 and 16 bit signed displacements
+      Other special characters may be used as well
+                                                                                              calculated by the assembler.
+      The Source Line
+      Any line which causes the generation of a single W65C816 or W65C802                     Note that the operand does not determine whether or not immediate
+      machine language instruction should be divided into four fields a label                 addressing loads one or two bytes; this is determined by the setting of
+      field, the operation code, the operand, and the comment field                           the status register This forces the requirement for a directive or directives
+                                                                                              that tell the assembler to generate one or two bytes of space for imme-
+      The Label Field— The label field begins in column one of the line A label                      diate loads. The directives provided shall allow separate settings for the
+      must start with an alphabetic character, and may be followed by zero or                 accumulator and index registers.
+      more alphanumeric characters An assembler may define an upper limit
+      on the number of characters that can be in a label, so long as that upper               The assembler shall use the • : , ■, and '^ characters after the # character
+      limit IS greater than or equal to six characters An assembler may limit                 in immediate address to specify which byte or bytes will be selected from
+      the alphabetic characters to upper-case characters if desired If lower-                 the value of the operand Any calculations in the operand must be per-
+            case characters are allowed, they should be treated as identical to their                     formed before the byte selection takes place. Table 7 defines the action
+      upper-case equivalents Other characters may be allowed in the label, so                 taken by each operand by showing the effect of the operator on an ad-
+      long as their use does not conflict with the coding of operand fields.                          dress The column that shows a two byte immediate value show the bytes
+                                                                                              in the order in which they appear in memory. The coding of the operand
+      The Operation Code Field— The operation code shall consist of a three                   IS for an assembler which uses 32 bit address calculations, showing the
+      character sequence (mnemonic) from Table 3. It shall start no sooner
+      than column 2 of the line, or one space! after the label if a label is coded.           way that the address should be reduced to a 24 bit value.
+
+      Many of the operation codes in Table 3 have duplicate mnemonics, when
+      two or more machine language instructions have the same mnemonic,                                         Table 6. Byte Selection Operator
+      the assembler resolves the difference based on the operand.
+                                                                                                                              One Byte Result               Two Byte Result
+      If an assembler allows lower-case letters in labels, it must also allow                                                                                  04     03
+                                                                                                    ItSOperand
+                                                                                                         1020304
+      lower-case letters in the mnemonic. When lower-case letters are used m                       «» "'$01020304
+                                                                                                        $01020304                        04                    04     03
+      the mnemonic, they shall be treated as equivalent to the upper-case                           It $01020304                         03                    03     02
+      counterpart Thus, the mnemonics LDA, Ida, and Ld A must all be recog-                                                              02                    02     01
+             nized, and are equivalent                                                                                                   04
+      In addition to the mnemonics shown in Table 3, an assembler may pro-                    In any location in an operand where an address, or expression resulting in
+           vide the alternate mnemonics shown in Table 6                                      an address, can be coded, the assembler shall recognize the prefix char-
+                                                                                                       acters .i,and ', which force one byte (direct page), two byte (absolute)
+                          Table 7. Alternate Mnemonics                                        or three byte (long absolute) addressing. In cases where the addressing
+                                                                                              mode IS not forced, the assembler shall assume that the address is two
+                             Standard                        Alias
+                               BCC                                                            bytes unless the assembler is ableto determine thetypeof addressing re-
+                                                             BLT
+                                BCS                          BGE                                     quired by context, m which case that addressing mode will be used. Ad-
+                                                                                                         dresses shall be truncated without error if an addressing mode is forced
+                                CMP A                                                         which does not require the entire value of the address. For example,
+                                DEC A
+                                                             CMA
+                                                             DBA                                                            LDA    $0203        LDA     |$0102Q3
+                                INC A
+                                JSL                          INA                              are completely equivalent. If the addressing mode is not forced, and the
+                                JML                          JSR                              type of addressing cannot be determined from context, the assembler
+                                TCD                          JMP
+                                                             TAD                              shall assume that a two byte address is to be used. If an instruction does
+                                TCS
+                                                             TAS                              not have a short addressing mode (as in LDA, which has no direct page
+                                TDC
+                                                             TDA                              indexed by Y) and a short address is used m the operand, the assembler
+                                TSC
+                                                             TSA                              shall automatically extend the address by padding the most significant
+                                XBA                                                           bytes with zeroes in order to extend the address to the length needed. As
+                                                             SWA
+                                                                                              with immediate addressing, any expression evaluation shall take place
+      JSL should be recognized as equivalent to JSR when it is specified with a               before the address is selected; thus, the address selection character is
+      long absolute address JML is equivalent to JMP with long addressing                     only used once, before the address of expression.
+      forced.
+                                                                                              The ! (exclamation point) character should be supported as an alternative
+      The Operand Field— The operand field may start no sooner than one                       to the I (vertical bar).
+      space after the operation code field. The assembler must be capable of
+      at least twenty-four bit address calculations. The assembler should be                  Along indirect address IS indicated in the operand field of an instruction
+                                                                                              by surrounding the direct page address where the indirect address is
+      capable of specifying addresses as labels, mteger constants, and hexa-
+                       decimal constants. The assembler must allow addition and subtraction   found by square brackets; direct page addresses which contain sixteen-
+      in the operand field Labels shall be recognized by the fact that they start             bit addresses are indicated by being surrounded by parentheses.
+      alphabetic characters. Decimal numbers shall be recognized as contain-                  The operands of a block move instruction are specified as source bank,
+           ing only the decimal digits 0 9. Hexadecimal constants shall be recog-             destination bank— the opposite order of the object bytes generated.
+                nized by prefixing the constant with a '$" character, followed by zero or
+                                                                                              Comment Field— The comment field may start no sooner than one space
+      more of either the decimal digits or the hexadecimal digits "A" "F". If
+      lower-case letters are allowed m the label field, then they shall also be               after the operation code field or operand field depending on instruction
+      allowed as hexadecimal digits.                                                          type
+
+
+
+
+232           Apple IIGS Hardware Reference
+

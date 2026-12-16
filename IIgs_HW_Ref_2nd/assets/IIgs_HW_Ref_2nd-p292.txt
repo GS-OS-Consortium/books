@@ -1,0 +1,48 @@
+       Table E-1*        Language-card bank select switches
+Name                Action            Location         Function
+
+
+                    R                                  Read this location to read RAM, write-protect
+                                       $C080
+                                                       RAM, and use SDOOO bank 2.
+ROMIN               RR                 $C081           Read this location twice to read ROM, write-
+                                                       enable RAM, and use $D000 bank 2.
+                    R                                  Read this location to read ROM, write-protect
+                                       $C082
+                                                       RAM, and use $D000 bank 2.
+LCBANK2             RR                 $C083           Read this location twice to read RAM, write-
+                                                       enable RAM, and use $D000 bank 2,
+                    R                                  Read this location to read RAM, write-protect
+                                       $C088
+                                                       RAM, and use SDOOO bank 1.
+                    RR                 $C089           Read this location twice to read ROM, write-
+                                                       enable RAM, and use SDOOO bank 1.
+                    R                                  Read this location to read ROM, write-protect
+                                       $C08A
+                                                       RAM, and use SDOOO bank 1.
+                    RR                                 Read this switch twice to read RAM, write-enable
+                                       $C08B
+                                                       RAM, and use SDOOO bank 1.
+                    R7
+RDLCBNK2                                               Read this location and test bit 7 for switch status:
+                                       $C011
+                    R7                                 SDOOO bank 2 (1) or bank 1 (0).
+RDLCRAM                                                Read this location and test bit 7 for switch status:
+                                       $C012           RAM (1) or ROM (0).
+SETSTDZP            W                                  Write this location to use main bank, page 0 and
+                                       $C008
+
+SETALTZP            W                  $C009           Write this location to use auxiliary bank, page 0
+                    R7                                         1. 1.
+                                                        pagepage
+                                                       and
+RDALTZP                                                Read this location and test bit 7 for switch status:
+                                       $C016
+                                                       auxiliary (1) or main (0) bank.
+  Table 3-1
+
+
+
+
+268         Apple IIGS Hardware Reference
+

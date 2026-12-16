@@ -1,0 +1,50 @@
+other uses of I/O memory space
+
+The portion of memory space from location $C000 througli $CFFF is normally allocated to
+I/O and program memory on the peripheral cards, but this computer has built-in functions
+that also use this memory space. Figure 8-7 shows the division of the address spaces assigned
+to the built-in and peripheral devices. The soft switches that control the allocation of this
+memory space are described in the next section.
+
+
+
+   Figure 8-7          I/O memory map
+
+ $CFFF
+
+
+
+
+                                          Internal ROM                    Internal ROM
+            Peripheral -
+            expansion ROM
+                                          and peripheral -
+                                          expansion ROM
+
+
+
+
+ $C800
+                Slot 7 ROM
+                                          AppleTalk ROM
+ $C700
+                Slot 6 ROM              5.25-inch di,sk ROM
+ $C600
+                Slot 5 ROM              3.5-inch disk ROM
+ SC500
+                Slot 4 ROM                  Mouse ROM
+ $C400
+                Slot 3 ROM               80-column ROM
+ $C300
+                Slot 2 ROM                Serial-port ROM
+ SC200
+                Slot 1 ROM                Serial-port ROM
+ $C100
+                             Internal soft switches and peripheral I '0
+ SCOOO
+
+
+
+
+                                                                      CHAPTER 8          I/O Expansion Slots   191
+

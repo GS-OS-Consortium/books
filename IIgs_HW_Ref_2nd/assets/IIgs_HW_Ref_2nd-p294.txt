@@ -1,0 +1,55 @@
+                       Standard Apple II video display specifications
+      Table E-3*
+
+Display modes                           40-column text; map: Figure 4-5.
+                                        80-column text; map: Figure 4-6.
+                                        Lo-Res color graphics; map: Figure 4-7.
+                                        Hi-Res color graphics; map: Figure 4-8.
+                                        Double Hi-Res color graphics; map: Figure 4-9.
+Text capacity                           24 lines by 80 columns (character positions).
+Character set                           128 ASCII characters. (See Appendix C for a list of display
+                                        characters.)
+Display formats                         Normal, inverse, flashing, MouseText (Table 4-10).
+Lo-Res color graphics                   l6 colors (Table 4-15): 40 horizontal by 48 vertical;
+                                        map: Figure 4-7.
+Hi-Res color graphics                   6 colors (Table 4-14): 140 horizontal by 192 vertical
+                                        (restricted). Black-and- White: 280 horizontal by
+                                        192 vertical; map: Figure 4-8.
+Double Hi-Res color graphics            16 colors (Table 4-16): 140 horizontal by 192 vertical (no
+                                        restrictions). Black-and-White: 560 horizontal by
+                                        192 vertical; map: Figure 4-9.
+• Table 4-4
+
+
+                       Video display locations
+      Table E-4*
+                           Display      Lowest address               iddress
+                                                            Highest i
+Display mode                            Hex        Dec                    Dec
+                                                            Hex
+                           page                                          2047
+40-column text,            1                       1024
+                                        $0400
+Lo-Res graphics                                    2048     $07FF
+                                        $0800               $OBFF        2047
+80-column text             1            $0400      1024                  3071
+                                                   2048     $07FF        16383
+                                  2i    $0800
+                           1                       8192     $OBFF        24575
+Hi-Res graphics                         $2000                            3071
+                           2       2t              16384 $3FFF           16383
+                                        $4000
+Double High-Res            n            $2000      8192 $5FFF            24575
+                                   2t              16384 $3FFF
+graphics                                $4000
+                                                         $5FFF
+* Table 4-6
+^ Lo-Res graphics on Page 2 is not supported by firmware; for instructions on how to switch pages,
+  refer to the section "Display Mode Switching" in Chapter 4.
+I See the section "Double Hi-Res Graphics" in Chapter 4.
+
+
+
+
+270        Apple IIGS Hardware Reference
+

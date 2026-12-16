@@ -1,0 +1,53 @@
+    Stack pointer
+
+    In the earlier Apple II computers, the stack was located at $100 through $1FF in memory.
+    In the 65C816, the stack can be located anywhere in bank $00, but may not exceed 64K.
+    The stack pointer contains the address of the next available stack location. The stack
+    "grows" in a downward direction (toward lower addresses just as with a 6502 stack);
+    PUSH and PULL instructions place and remove bytes from the "top" of the stack
+    (actually the lowest address).
+
+
+    Program Status register
+
+    The Program Status register is an 8-bit register that contains status bits that are set or
+    cleared as a result of the condition of the accumulator after each operation within the
+    accumulator. Also, this register contains the e, m, and x bits that control the emulation
+    mode and register size. This register remains 8 bits in size in both native and emulation
+    modes. Figure 10-3 shows the format of the Program Status register. Table 10-2 describes
+    these bits.
+
+
+
+        Figure 10-3              Program Status register
+
+                                        e (emulation/native mode) — i
+
+                             7                         3          1      0
+
+
+     n (negative result) ■
+          V (overflow result) -
+
+          1 (emulation mode only) —
+
+               m (memory select) —'
+                b (interrupt source flag) -
+
+                   X (index register size) — '
+
+                                 d (decimal mode) -
+
+                                  i (interrupts disabled) -
+
+                                                z (zero result) — '
+                                                 c (carry generated) -
+
+
+
+
+                                                                             Chapter 10 The 65C816 Microprocessor   211
+
+
+J
+

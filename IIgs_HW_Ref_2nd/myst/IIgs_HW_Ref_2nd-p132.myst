@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 132
+folio: "108"
+---
+
+### DOC registers common to all oscillators
+
+#### The Oscillator Interrupt register (`$E0`)
+
+This register contains the status of the DOC interrupt request (IRQ) pin and the number of the oscillator that generated the interrupt, if any. When an oscillator reaches the end of a wavetable and the enable interrupt (EI) bit for that oscillator has previously been set, the IRQ line and bit 7 of the Oscillator Interrupt register are then set, and the register number is entered in bits 1 through 5 of the Oscillator Interrupt register. Figure 5-4 shows the format of the Oscillator Interrupt register. Table 5-3 gives a description of each of the bits.
+
+:::{figure} figures/figure-5-4.png
+:label: fig-5-4
+Oscillator Interrupt register at `$E0`
+:::
+
+#### The Oscillator Enable register (`$E1`)
+
+The Oscillator Enable register controls the number of oscillators that are operating at a particular time. To enable 1 or more oscillators, multiply the desired quantity of oscillators (up to 32) by 2 and enter the number in this register at `$E1`. You may enter any number from 2 to 64, which will enable the corresponding oscillators in sequential order. (Low-numbered oscillators cannot be skipped in order to enable a higher-numbered one.) A minimum of 1 oscillator is always enabled, which is also the reset default.

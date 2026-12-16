@@ -1,0 +1,50 @@
+---
+pdf_page: 298
+folio: "274"
+---
+
+:::{table} Double Hi-Res graphics colors
+| Repeated color pattern | ab0 | mb1 | ab2 | mb3 | Bit
+| Black | $00 | $00 | $00 | $00 | 0000
+| Deep red | $08 | $11 | $22 | $44 | 0001
+| Brown | $44 | $08 | $11 | $22 | 0010
+| Orange | $4C | $19 | $33 | $66 | 0011
+| Dark green | $22 | $44 | $08 | $11 | 0100
+| Dark gray | $2A | $55 | $2A | $55 | 0101
+| Green | $66 | $4C | $19 | $33 | 0110
+| Yellow | $6E | $5D | $3B | $77 | 0111
+| Dark blue | $11 | $22 | $44 | $08 | 1000
+| Purple | $19 | $33 | $66 | $4C | 1001
+| Light gray | $55 | $2A | $55 | $2A | 1010
+| Pink | $5D | $3B | $77 | $6E | 1011
+| Medium blue | $33 | $66 | $4C | $19 | 1100
+| Light blue | $3B | $77 | $6E | $5D | 1101
+| Aquamarine | $77 | $6E | $5D | $3B | 1110
+| White | $7F | $7F | $7F | $7F | 1111
+:::
+
+* Table 4-16
+
+:::{table} Palette and color starting addresses
+| Palettenumber | Color $0 | Color $1 | ... | Color $E | Color $F
+| $0 | $9E00–01 | $9E02–03 | ... | $9E1C–1D | $9E1E–1F
+| $1 | $9E20–21 | $9E22–23 | ... | $9E3C–3D | $9E3E–3F
+| $2 | $9E40–41 | $9E42–43 | ... | $9E5C–5D | $9E5E–5F
+| . | . | . | | . | .
+| . | . | . | | . | .
+| . | . | . | | . | .
+| . | . | . | | . | .
+| $F | $9FE0–E1 | $9FE2–E3 | ... | $9FFC–FD | $9FFE–FF
+:::
+
+* Table 4-20
+
+:::{table} GLU registers
+| GLU registers | Address | Type
+| Sound Control register | $C03C | R/W
+| Data register | $C03D | R/W
+| Address Pointer register, low byte | $C03E | R/W
+| Address Pointer register, high byte | $C03F | R/W
+:::
+
+* Table 5-1

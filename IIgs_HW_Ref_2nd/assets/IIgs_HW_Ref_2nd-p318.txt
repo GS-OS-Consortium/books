@@ -1,0 +1,52 @@
+screen holes: Locations in the text display           shadowing: The process whereby any changes
+buffer (text Page 1) used for temporary storage       made to one part of the Apple IlGS memory are
+either by I/O routines running in peripheral-card     automatically and simultaneously copied into
+ROM or by firmware routines addressed as if they      another part. When shadowing is on, information
+were in card ROM. Text Page 1 occupies memory         written to bank $00 or $01 is automatically
+from $0400 to $07FF; the screen holes are             copied into equivalent locations in bank $E0 or
+locations in that area that are neither displayed     $E1. Likewise, any changes to bank $E0 or $E1
+nor modified by the display firmware.                 are immediately reflected in bank $00 or $01.
+
+SECAM: A French acronym meaning "sequential           siUcon: The semiconductor used in a majority of
+color with memory." A video standard                  solid-state electronic components and
+originating in France and used in the USSR and        integrated circuits.
+other countries.
+                                                      68000: The microprocessor used in the
+sector: A division of a track on a disk. When a       Macintosh and Macintosh Plus. The 68000 has 32-
+disk is formatted, its surface is divided into        bit data and address registers.
+tracks and sectors.
+                                                      65C816: The microprocessor used in the
+semiconductor: A class of materials whose             Apple IlGS. The 65C816 is a CMOS device with
+resistivity lies between that of conductors and       l6-bit data registers and 24-bit address registers.
+insulators, for example, germanium and silicon.
+                                                      65C02: A CMOS version of the 6502; the
+Solid-state electronics is based on the use of
+semiconductors.                                       microprocessor used in the Apple lie and in the
+                                                      enhanced Apple He.
+serial: A single-wire connection for the purpose
+                                                      6502: The microprocessor used in the Apple II, in
+of transferring bits of data one at a time, usually
+                                                      the Apple II Plus, and in early models of the
+between a computer and a peripheral device.
+Compare parallel.                                     Apple lie. The 6502 is a MOS device with 8-bit
+                                                      data registers and l6-bit address registers.
+Serial Communications Controller (SCC): A
+type of communications IC used in the                 64k Apple II: Any standard Apple II that has at
+                                                      least 64K of RAM. That includes the Apple lie,
+Apple IlGS. The SCC can run synchronous data
+transmission protocol and thus transmit data at       the Apple He, and an Apple II or Apple II Plus
+                                                      with 48K of RAM and the language card installed.
+faster rates than the ACIA. Compare ACIA.
+                                                      SmartPort: A set of firmware routines
+serial port: The two connectors located at the
+back of the Apple IlGS main logic board that          supporting multiple block devices connected to
+provide a means for communicating with                the Apple IlGS disk port.
+peripherals (such as printers and local area          soft switch: A location in memory that
+networks) using a serial interface.                   produces some specific effect whenever its
+                                                      contents are read or written.
+
+
+
+
+294     Apple IlGS Hardware Reference
+

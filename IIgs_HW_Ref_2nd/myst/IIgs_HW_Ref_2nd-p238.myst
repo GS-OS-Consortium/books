@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 238
+folio: "214"
+---
+
+#### Program counter
+
+The program counter is a 16-bit register that is concatenated with the program bank register to obtain the resulting 24-bit address of the next instruction to be fetched for execution. Note that the upper 8 bits of the program counter will not increment across page boundaries. In emulation mode, this register retains its 24-bit size. (See the next section, "Program Bank Register.")
+
+#### Program bank register
+
+The program bank register is an 8-bit register that contains the most significant byte of the 24-bit program counter address. In emulation mode this register is available, although limited in its use.
+
+#### Direct register
+
+In the previous Apple computers, the zero page (called the direct page in the 65C816) was located in the low `$100` bytes of memory, and could not be moved. In the 65C816, the direct page can be located anywhere in bank `$00`. The starting (low-byte) address of the direct page is determined by the Direct register. This address can be any value from `$0000` through `$FF00`. Although the direct page can begin anywhere in bank `$00`, there is a one-cycle penalty when it does not begin on a page boundary (when the low byte of the Direct register is not `$00`). In emulation mode (e bit = 1), the high 8 bits of this register are set to `$01`, and all stack references are limited to page 1.
+
+### Emulating the 6502
+
+As mentioned earlier, the 65C816 is capable of emulating a 6502 microprocessor. In emulation mode, the 65C816 will execute the complete 65C816 instruction set (which includes all 6502 instructions), but many of these instructions will be of limited use because of the reduced width of the registers. For instance, the X Index and Y Index registers are 16 bits wide in native mode and are reduced to 8 bits in emulation mode. Note in Figure 10-2 that certain bits in some of the registers are filled with specific values that cannot be altered when the m bit is set.
+
+To emulate the 6502 microprocessor, set the e bit to 1. You may then run programs that were written for the 6502.

@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 103
+folio: "79"
+---
+
+The alternate character set displays characters in either normal or inverse format. In normal
+format, you can get
+
+- uppercase letters
+- lowercase letters
+- numbers
+- special characters
+
+In inverse format, you can get
+
+- MouseText characters
+- uppercase letters
+- lowercase letters
+- numbers
+- special characters
+
+You select the character sets by means of the alternate-text soft switch, SETALTCHAR,
+described earlier in this chapter in the section "Display Mode Switching." Table 4-10 shows
+the character codes in hexadecimal for the primary and alternate character sets in normal,
+inverse, and flashing formats.
+
+Each character on the screen is stored as one byte of display data. The low-order six bits
+make up the ASCII code of the character being displayed. The remaining two (high-order)
+bits select inverse or flashing format and uppercase or lowercase characters. In the primary
+character set, bit 7 selects inverse or normal format and bit 6 controls character flashing.
+In the alternate character set, bit 6 selects between uppercase and lowercase, according
+to the ASCII character codes, and flashing format is not available.
+
+:::{table} Display character sets
+| Hex values | Primary character set | | Alternate character set |
+| | Character type | Format | Character type | Format
+| $00–$1F | Uppercase letters | Inverse | Uppercase letters | Inverse
+| $20–$3F | Special characters | Inverse | Special characters | Inverse
+| $40–$5F | Uppercase letters | Flashing | MouseText | Inverse
+| $60–$7F | Special characters | Flashing | Lowercase letters | Inverse
+| $80–$9F | Uppercase letters | Normal | Uppercase letters | Normal
+| $A0–$BF | Special characters | Normal | Special characters | Normal
+| $C0–$DF | Uppercase letters | Normal | Uppercase letters | Normal
+| $E0–$FF | Lowercase letters | Normal | Lowercase letters | Normal
+:::

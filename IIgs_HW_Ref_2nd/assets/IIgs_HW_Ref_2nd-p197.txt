@@ -1,0 +1,34 @@
+The expansion slots
+                                                                                                    are
+The seven connectors lined up across the back part of the Apple IlGS main circuit card ....
+the expansion slots (also culkd peripheral slots or simply slots), numbered from 1 to 7. They
+are 50-pin card-edge connectors with pins on 0.10-inch centers. A circuit card plugged
+                                                                                          into
+one of these connectors has access to all the signals necessary to perform input and output
+and to execute programs in RAM or ROM on the card. These signals are described in Table 8-1
+and are shown in Figure 8-2.
+
+
+
+    Figure 8-2             Peripheral-expansion slot pins
+
+
+
+              (N.C. on slot 1) DMA IN                       DMA OUT (NC. on slot 7)
+               (N.C. on slot DINT IN                        INT OUT (N.C. on slot 7)
+
+
+
+
+                                                            N.C. (/SYNC on slot 7)
+
+
+
+
+(M2B0 on slot 3; CREF on slot 7) N.C.
+
+
+
+
+                                                                           Chapter 8 I/O Expansion Slots   173
+

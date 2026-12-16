@@ -1,0 +1,56 @@
+                                                                                                             I
+Color text
+
+New to the Apple IlGS is the abihty to display the text, background, and border in color.
+These colors may be set manually through the Control Panel, or under program control, via
+control registers.
+
+
+Text and background color
+
+The Apple IlGS provides the capability of colored text on a colored background on an
+                                                                                                             I
+RGB monitor. To select colors for text and background, write the appropriate color
+values to the Screen Color register located at $C022.
+
+The Screen Color register is an 8-bit dual-function register. First, the most significant 4 bits
+determine the text color. Second, the least significant 4 bits determine the background
+color. You can choose these colors from the 16 available Apple II colors given in Table 4-3.
+The user can also select these colors from the Control Panel. Figure 4-13 shows the format
+of the Screen Color register. Table 4-11 gives a description of each bit in the register.
+
+
+          Figure 4-13            Screen Color register at $C022
+
+           Text color
+                                 Background color
+ r                          ^^            '           N
+      7      6    5     4        3    2       1   0
+
+
+
+
+          Table 4-11             Bits in the Screen Color register
+Bit                         Value                   Description
+
+
+                                                      Text color
+7-4
+                                                      Background color
+3.-0
+
+
+Border color
+
+The colored border area surrounds the video display text area. You may select a color for
+the border by writing the appropriate color value to the Border Color register located at
+$C034. You can choose this color from the 16 Apple II colors listed in Table 4-3.
+Alternately, the user can select the border color from the Control Panel.
+
+
+
+
+                                                                         Chapter 4 The Video Displays
+
+                                                                                                        81
+

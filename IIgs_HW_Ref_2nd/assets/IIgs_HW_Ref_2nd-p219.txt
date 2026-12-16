@@ -1,0 +1,55 @@
+          Figure 8-8       I/O clock and control timing
+
+
+
+
+     0l
+
+
+
+
+     7M
+
+
+
+
+         Q3
+     /NMI,
+     /IRQ,
+
+     /RDY
+
+
+
+
+          Table 8-8        I/O clock and control timing parameters
+Number                  Description
+
+                                                                 480
+                                                               Minimum*
+     1                  00 low time                                          Maximum'
+                                                                 480
+     2                 00 high time
+                                                                 480
+     3                 0l high time
+                                                                 480
+     4                 0l low time                                60
+     5                 7M low time                                             10
+     6                 Fall time, all clocks                        0 -10
+     7                 Rise time, all clocks                       0           10
+     8                 7M high time                               60
+                                                                 270
+     9
+    10                 Q3 high time                              200           10
+    11                 Q3 low time
+                       Skew, 00 to other clock signals
+                                                                 140
+    12                 Control signal setup time
+
+'        Time in nanoseconds.
+
+
+
+
+                                                                 CHAPTER 8   I/O Expansion Slots   195
+

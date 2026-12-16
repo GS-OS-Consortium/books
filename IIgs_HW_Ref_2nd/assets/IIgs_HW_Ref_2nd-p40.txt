@@ -1,0 +1,29 @@
+Mega II auxiliary memory bank access
+
+To allow direct access to the Mega 11 auxiliary memory bank, the FPI passes the least
+significant bit (Isb) of the bank address to the Mega II during each Mega II cycle. If
+shadowing is enabled (as described in "Memory Shadowing," later in this chapter) or the
+software is addressing bank $E0 or $E1, an odd-numbered bank address will access the
+Mega II auxiliary memory automatically, without using the soft switches. (For information
+on the soft switches, see the discussions on main and auxiliary memory in Chapter 3). For
+this setup to work, the programmer must first set bit 0 in the New-Video register at $C029
+to 1. (See Chapter 4 for information about the New-Video register.) Otherwise, the
+Mega II ignores the bank bit, and the soft switches must then be used to access the
+auxiliary 64K through an even-numbered, shadowed bank.
+
+
+
+
+Memory allocation
+The FPI controller can access a minimum of 128K of RAM (1 MB on the 1 MB Apple IlGS
+logic board), which is expandable to 4.3 MB, and to 5 MB on the 1 MB Apple IlGS logic
+board. This RAM is separate from the 128K of RAM supported by the Mega 11. The FPI also
+has access to 128K of ROM (256K on the 1 MB Apple IlGS logic board), expandable to 1
+MB. Figure 2-3 shows a simplified system memory map.
+For a full description of memory in the Apple IlGS, refer to Chapter 3.
+
+
+
+
+l6       Apple IlGS Hardware Reference
+

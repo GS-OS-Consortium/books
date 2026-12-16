@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 127
+folio: "103"
+---
+
+### One-bit sound
+
+Quite complex sounds can be created simply by toggling a bit whose output is connected to the speaker. This bit can be set and cleared by accessing (either reading or writing to) location `$C030`. The faster you access this location, the faster the sound bit toggles and the higher the pitch of the sound. Using timing loops in the application program will allow you to toggle the speaker at any frequency starting at about 400 cycles per second. Below this frequency, the speaker clicks on every other access to `$C030`.
+
+If you switch the speaker once, it emits a click; to make longer sounds, you access the speaker repeatedly.
+
+:::{note} If you access this soft switch by using an assembly-language indexed-mode command, it switches twice in rapid succession. The resulting pulse is so short that the speaker doesn't have time to respond; it doesn't make a sound.
+:::
+
+With the inclusion of the DOC into the {iigs}`Apple IIGS`, sound generation becomes much more sophisticated. The following sections describe the DOC and this computer's powerful sound-making ability.
+
+### Sound synthesis
+
+Sound is synthesized by programming digital oscillators to produce waveforms that simulate ordinary sounds (musical, human, or other) or generate unique ones. These waveforms can be programmed manually (values placed in memory individually) or through digitization of an external analog-input signal. As stated earlier, the {iigs}`Apple IIGS` uses a toolbox of utilities to perform many different functions: graphics, disk access, and sound. The following description of the DOC is meant to familiarize you with the general principles of {iigs}`Apple IIGS` sound generation. When you program this computer for sound, using the toolbox utilities will result in the proper use of the DOC and ensure software compatibility with future Apple II products. (To find out how to use the sound tools, refer to the *Apple IIGS Toolbox Reference*.)

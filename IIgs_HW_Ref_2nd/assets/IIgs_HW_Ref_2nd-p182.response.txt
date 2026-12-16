@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 182
+folio: "158"
+---
+
+#### The Handshake register
+
+The Handshake register is a read-only register that contains the status of the IWM when writing out the data to the disk drive. The format of this register is shown in Figure 7-6. Table 7-8 gives a description of the bits. To read from the Handshake register, set the appropriate soft switches required to access the Handshake register. (See Table 7-4.) Reading from any even IWM address ($C0E0 through $C0EF) will read from this register.
+
+:::{figure} figures/handshake-register.png
+:label: fig-7-6
+Handshake register
+:::
+
+:::{table} Bits in the Handshake register
+| Bit | Value | Description
+| 7 | 1 | Read/write data register is ready for data.
+| | 0 | Read/write data register is full.
+| 6 | 1 | No write underrun has occurred; the last write to the disk drive was successful.
+| | 0 | A write underrun has occurred; a recent data byte was missed and not written to the disk.
+| 5–0 | 1 | Reserved; do not modify.
+:::

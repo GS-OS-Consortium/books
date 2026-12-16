@@ -1,0 +1,38 @@
+ Through these two registers, you can access the 9 SCC read registers and the 15 SCC write
+ registers for each channel. These registers and their functions are listed in Table 7-11 and
+ Table 7-12. Figure 7-9 is a diagram showing the major data paths within the Zilog SCC,
+
+
+      Table 7-11      SCC read register functions
+ Read register     Functions
+
+
+    0              Transmit/receive buffer status
+                   External status
+    1              Receive status
+                   Residue codes
+                   Error conditions
+    2              Interrupt vectors
+ 3                 Interrupt pending bits (channel A)
+ 8                 Receive buffer
+ 10                Transmit and receive status
+12                 Baud-rate generator time constant, low byte
+13                 Baud-rate generator time constant, high byte
+15                 External status
+                   Interrupt control
+
+♦
+      Note: If you wish to use the SCC without utilizing the firmware routines, you must
+      initialize and communicate with the SCC in proper sequence. Details of how to program
+      the SCC may be found in the Z8530 SCC Serial Communications Controller Technical
+      Manual (September, 1986), from Zilog Corporation.
+
+
+
+
+162       Apple IIGS Hardware Reference
+
+
+
+                                                                                                i
+

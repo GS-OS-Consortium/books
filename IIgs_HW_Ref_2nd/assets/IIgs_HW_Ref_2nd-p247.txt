@@ -1,0 +1,74 @@
+                                                      Table 1. W65C816 Compatibility Issues
+                                                        W65C8 16/802                                  W65C02                              NMOS   6502
+       1. S (Stack)                                                                                                            Always page 1, 8 bits
+                                           Always page 1 (E - 1), 8 bits                Always page 1. 8 bits
+                                           16 bits when (E = 0)
+                                                                                                                               Always page 0
+       2, X {X Index Register)             Indexed page zero always in                 Always page 0
+
+                                           pageO(E = 1),
+                                           Cross page (E ^ 0)
+        3. Y (Y Index Register)                                                        Always page 0                           Always page 0
+                                           Indexed page zero always in
+                                          pageO(E - 1),
+                                          Cross page (E - 0).
+       4. A (Accumulator)                 8 bits (M = 1). 16 bits (M = 0)              8 bits                                  8 bits
+       5. P (Flag Register)               N, V. and Z flags valid in                   N, V. and Z flags valid in              N, V. and Z flags invalid
+                                          decimal mode.                                decimal mode                            in decimal mode.
+                                          D = 0 after reset or interrupt               D ^ 0 after reset and                   D = unknown after reset,
+                                                                                       interrupt.
+                                                                                                                               D not modified after interrupt.
+       6. Timing
+         A. ABS, X ASL. LSR. ROL.         7 cycles                                                                             7 cycles
+            ROR With No Page Crossing                                                  6 cycles
+
+         B. Jump Indirect                                                                                                      crossing
+             Operand = XXFF                                                                                                    5 cycles and invalid page
+                                          5 cycles                                     6 cycles
+
+         C. Branch Across Page            4 cycles (E - 1)                             4 cycles                                4 cycles
+                                          3 cycles (E - 0)
+         D. Decimal Mode                  No additional cycle                          Add 1 cycle                             No additional cycle
+    7, BRK Vector                         OOFFFE.F (E = 1) BRK bit 0                   FFFE.F BRK bit - 0 on stack             FFFE,F BRK bit - 0 on stack
+                                          on stack if IRQ, NMI, ABORT.                 if IRQ, NMI                             if IRQ. NMI                       !
+                                          00FFE6, 7 (E = 0) X ■ Xon
+                                          Stack always
+    8, Interrupt or Break                 PBR not pushed (E - 1)                       Not available                          Not available
+       Bank Address                       RTI PBR not pulled (E - 1)
+                                          PBR pushed (E - 0)
+                                          RTI PBR pulled (E - 0)
+   9     Memory Lock (ML)                 ML = 0 during Read, Modify and               ML       0 durmg Modify and Write.     Not available
+                                          Write cycles.
+  10     Indexed Across Page              Extra read of invalid address                Extra read of last instruction         Extra read of invalid address.
+                                          (Note 1)                                     fetch.
+         Boundary (d),y; a,x, a,y
+  11     RDY Pulled During Write          Ignored (E = 1) for W65C802       only   .   Processor stops
+                                          Processor stops (E - 0).                                                            Ignored
+         Cycle
+  12     WAI and STP Instructions.        Available                                i Available                                Not available
+  13. Unused OP Codes                     One reserved OP Code specified               No operation
+                                          as WDM will be used in future                                                       Unknown    and some 'hang
+                                                                                                                              up" processor.
+                                          systems The W65C816 performs
+
+  14     Bank Address Handling
+                                          a no-operation.
+                                          PBR = 00 after reset or interrupts           Not available
+                                                                                                                            1 Not available
+  15, R/W During Read-Modify-             E = 1. R/W - 0 during Modify and             R/W - 0 only during Write cycle        R/W - 0 during Modify and
+      Write Instructions                  Write cycles                                                                        Write cycles
+                                          E = 0, R/W   0 only during
+                                          Write cycle.
+  16     Pin 7                            W65C802         SYNC.                        SYNC                                 1 SYNC
+                                          W65C816       - VPA
+  17. COP Instruction                     Available                                    Not available                          Not available
+      Signatures 00-7F user defined
+      Signatures 80-FF reserved
+
+Note 1. See Caveat section for additional information
+
+
+
+
+                                                                                       Chapter 10 The 65C816 Microprocessor                                      223
+

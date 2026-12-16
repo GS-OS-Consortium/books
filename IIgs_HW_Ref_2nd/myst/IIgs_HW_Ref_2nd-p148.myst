@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 148
+folio: "124"
+---
+
+total for all devices. All devices are connected in **parallel**, using the signal, power, and ground wires. Cables should be no longer than 5 meters, and total cable capacitance should not exceed 100 picoFarads per meter.
+
+:::{figure} figures/figure-6-3.png
+:label: fig-6-3
+Mini-DIN connector pin configuration used in the ADB
+:::
+
+:::{table} Pin assignments of the ADB connectors
+| Pin | Description
+|---|---
+| 1 | Data
+| 2 | Reserved
+| 3 | +5-volt **power supply** at 500 mA for all devices
+| 4 | Ground
+:::
+
+### The keyboard
+
+The keyboard uses the Apple Desktop Bus to communicate with the processor. All input devices are connected to the ADB and are controlled by the keyboard microcontroller. This controller supports reading of the keyboard by standard Apple II application programs.
+
+The {iigs}`Apple IIGS` keyboard has automatic repeat, which means that if you press any key longer than you would during normal typing, the character code for that key will be sent continuously until you release the key. The speed at which the key repeats, and the delay before it repeats, may be set from the Control Panel. (See the section "Modifier Key Register," later in this chapter, for more information.)

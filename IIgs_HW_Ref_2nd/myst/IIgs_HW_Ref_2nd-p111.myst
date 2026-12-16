@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 111
+folio: "87"
+---
+
+Within each horizontal line of seven pixels controlled by a single byte, you can have black, white, and one pair of colors. To change the color of any pixel to one of the other pair of colors, you must change the high-order bit of its byte, which affects the colors of all seven pixels controlled by the byte.
+
+In other words, Hi-Res graphics displayed on a color monitor or television set are made up of colored pixels, according to the following rules:
+- Pixels in even columns can be black, purple, or blue.
+- Pixels in odd columns can be black, green, or orange.
+- If adjacent pixels in a row are both on, they are both white.
+- The colors in each row of seven pixels controlled by a single byte are either purple and green, or blue and orange, depending on whether the high-order bit is off (0) or on (1).
+
+These rules are summarized in Table 4-15. The blacks and whites are numbered to remind you that the high-order bit is different.
+
+:::{table} Hi-Res graphics colors
+| Bits 0-6 | Bit 7 off | Bit 7 on
+|---|---|---
+| Adjacent columns off | Black 1 | Black 2
+| Even columns on | Purple | Blue
+| Odd columns on | Green | Orange
+| Adjacent columns on | White 1 | White 2
+:::
+
+:::{note} Colors may vary
+depending on the controls on the monitor or television set.
+:::
+
+The peculiar behavior of the Hi-Res colors reflects the way NTSC color television works. The pixels that make up the {iigs}`Apple IIGS` video signal are spaced to coincide with the frequency of the color subcarrier used in the NTSC system. Alternating black-and-white pixels at this spacing causes a color monitor or TV set to produce color, but 2 or more white pixels together do not. Effective horizontal resolution with color is 140 pixels per line (280 divided by 2).
+
+#### Double Hi-Res graphics
+
+In the Double Hi-Res graphics mode, the {iigs}`Apple IIGS` displays an array of 140 colored pixels or 560 monochrome pixels wide and 192 rows deep. There are 16 colors available for use with Double Hi-Res graphics. (See Table 4-16.)

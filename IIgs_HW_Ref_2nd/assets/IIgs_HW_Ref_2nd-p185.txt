@@ -1,0 +1,86 @@
+■       Figure 7-8                      Zilog Serial Communications Controller chip (Reproduced by permission.
+                                        © 1986 Zilog, Inc. This material may not be reproduced without the
+                                        consent of Zilog, Inc.)
+
+
+
+
+                                                                                                                  H
+                         1^31                                                                                           IE             i£r3C3£            «K(. .Syn                              ^ To Oilier Channel
+                       I. pjTcr Dyte
+                     Time Constant
+
+                        TT^
+                                          Time Cdnstant
+                                                                                                      Kecei\e
+
+                                                                                                        Data
+                                                                                                                           Receive     Reiiisler
+                                                                                                                                                              Register                                   n  Tx.MFX
+                                                                                                                                                                                                              Final
+                                                                                                                            Error
+
+
+                                                                                                                        H
+                                                                                - BRGeneralor
+    BR Generator —        16-Bit Down, Counter
+                                                                                  Oulpui                FIFO
+            Input                                                                                                           FIFO
+                                                                                                                                       Transmit       i       Shift Register     ■ Sun [■
+
+                                                                              Hum Mode (Bisvncl
+                                                                                                                            Frror
+                                                                                                                                                                               Tran-mil.\irX
+                                                          ^^K'ZL-rnDelek'                                                  Recti VI"
+                                                              ^vnc Regisicr
+                                                                                    -Lt
+                                                                                                                                                                               >S: 2-Hn Dt-lav
+                                                                                                                                                   Zeroh^en        M
+                                                                                                                                           r— n       iMfe)
+                                                                                                     CRC Delay
+                                  - TxD
+                                    Iniemal
+
+                                                                                                    UT
+                                                                                                                                                                                 Transmit
+                                                                                                                                                                                   Clock
+
+                                                                                                      Ke^jisler
+
+                                          NKZIDlvkV       -■
+
+
+
+
+                                  - DPLL Output                                                                                          Receive Clock
+                                                                                      BR Generator Output.
+                                                                                                DPLLOuipul                               Transmit Clock
+                                                                                                      TRxC                    MIX
+                                                                                                      RT.kC                              DPli Clixk
+                                                                                                                                         HR Genenilion Cluck
+                                                                                                                  ^   r^
+
+
+
+
+                                                                                                                      V r*
+To communicate with the SCC, you must address one SCC Command register and one SCC
+Data register for each of the two serial ports. ThCcSe register addresses are listed in
+Table 7-10.
+
+
+
+        Table 7-10                      SCC Command and SCC Data register addresses
+
+Register                                            Channel A                             Channels
+
+
+SCC Command                                         $C039
+                                                                                           $C038
+SCC data                                             $C03B                                 $C03A
+
+
+
+
+                                                                                                                       Chapter 7 Built-in I/O Ports and Clock                                         l6l
+

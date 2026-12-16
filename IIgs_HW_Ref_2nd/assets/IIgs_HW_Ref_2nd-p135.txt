@@ -1,0 +1,46 @@
+■ One Shot mode: The oscillator begins at the beginning of the wavetable, stepping
+  through it only once, and stopping at the end of the table.
+■ Sync mode: You enable Sync mode by selecting even/odd pairs of oscillators (a lower
+  even-numbered oscillator paired with an adjacent higher-numbered oscillator). When the
+  even-numbered oscillator begins its wavetable, the odd-mate oscillator will synchronize
+  and begin its wavetable simultaneously.
+■ Swap mode: Uses even/odd pairs of oscillators (a lower even-numbered oscillator paired
+  with an adjacent higher odd-numbered oscillator). The enabled oscillator pair runs in One
+  Shot mode. When it reaches the end of its wavetable, it resets its accumulator to 0, sets
+  its halt bit, and clears the halt bit of its mate.
+
+Figure 5-5 shows the format of this register. Table 5-5 gives a description of each bit.
+                                                                  V^
+
+    Figure 5-5            Oscillator Control register
+         Channel address
+                  I
+     r                         ^
+         7    6       5    4           3       2        1     0
+
+
+
+
+ Oscillator interrupt enable — '
+
+
+                      Oscillator mode —
+
+                               H alt                 llator
+                                             )osci
+                                       ;ed
+The Oscillator Data registers ($60-$7F)
+
+The Oscillator Data registers are read-only registers and contain the last byte read by an
+oscillator from the wavetable.
+
+
+The Volume registers ($40-$5F)
+
+The Volume registers contain an oscillator's volume value. The current wavetable data byte is
+multiplied by the 8-bit volume value to obtain the oscillator final output level.
+
+
+                                                                                                    111
+                                                                       Chapter 5 Apple IlGS Sound
+

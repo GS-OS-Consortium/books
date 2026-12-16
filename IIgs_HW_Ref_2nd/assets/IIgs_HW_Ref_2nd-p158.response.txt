@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 158
+folio: "134"
+---
+
+:::{figure} figures/figure-6-9.png
+:label: fig-6-9
+Bit representation via duty-cycle modulation
+:::
+
+## Commands and global signals
+
+Communications on the bus are of two types: Commands that are sent by the host to a specific device, and global signals that instruct all devices to perform a predefined function. The four commands in the command set are
+
+* Listen
+* Talk
+* Device Reset
+* Flush
+
+Certain signals, however, are neither commands nor data transactions. These are special signals that the host or a device uses to broadcast status globally to all devices on the bus. There are four signals in the global signal group:
+
+* Attention
+* Sync
+* Global Reset
+* Service Request
+
+The following paragraphs describe each of these device commands and global signals.
+
+## Transactions
+
+A transaction is a bus communication between the host and a device, or vice versa. A command (Listen, Talk, Device Reset, Flush) initiates a transaction. A transaction consists

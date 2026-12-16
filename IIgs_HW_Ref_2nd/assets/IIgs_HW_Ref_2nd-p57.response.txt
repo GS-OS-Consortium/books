@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 57
+folio: "33"
+---
+
+The 65C816 stack: The 65C816 microprocessor uses a stack to store subroutine return addresses in last-in, first-out sequence. Many programs also use the stack for temporary storage of the registers and for passing parameters to subroutines.
+
+The 65C816 uses the stack two ways—in emulation mode and native mode. In emulation mode, the stack pointer is 8 bits long, and the stack is located in page 1 (locations $100 through $1FF, hexadecimal) and can hold 256 bytes of information. When you store the 257th byte in the stack, the stack pointer repeats itself, or wraps around, so that the new byte replaces the first byte stored, which is then lost. This writing over old data is called *stack overflow*. The program continues to run normally until the lost information is needed, whereupon the program may behave unpredictably, or, possibly, terminate catastrophically.
+
+:::{important}
+The wrapping around of the stack pointer does not occur consistently; in some addressing modes the stack will continue to page 2. In either case, a system crash is imminent.
+:::
+
+In native mode, the stack pointer is 16 bits long, and the stack can hold up to 64K of information at a time. To read more about using the 65C816 stack, see Chapter 10.
+
+**The input buffer:** The GETLN input routine, which is used by the built-in Monitor program and Applesoft BASIC interpreter, uses page 2 of bank $00 as its keyboard-input buffer. The size of this buffer sets the maximum size of input strings. (Note that BASIC uses only the first 237 bytes, although it permits you to type in 256 **characters**.) If you know that you won't be typing any long input strings, you can store temporary data at the upper end of page 2.
+
+:::{note} Routines that use the input buffer
+run in emulation mode; programs running in native mode must first switch to emulation mode to call such routines. Refer to the *Apple {iigs}`Apple IIGS` Firmware Reference* for more information.
+:::
+
+**Link-address storage:** The Monitor program, ProDOS®, and DOS 3.3 all use the upper part of page 3 for link addresses or vectors. BASIC programs sometimes need short assembly-language routines. These routines are usually stored in the lower part of page 3.
+
+**Shadowed display spaces:** The display buffers in the {iigs}`Apple IIGS` are actually located in banks $E0 and $E1, but programs written for the Apple II Plus, the Apple IIe, and the Apple IIc put display information into the corresponding locations in bank $00 and require display shadowing to be on. Figure 3-3 shows the shadowed display spaces. For more information about shadowing, refer to Chapter 2.

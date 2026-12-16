@@ -1,0 +1,56 @@
+       Figure 6-6             Modifier Key register at $C025
+
+
+                        7         6       5           4       3       2           1
+
+
+
+    Apple key down -
+
+         Option key down — '
+    Updated modifier key latch — '
+
+                   Keypad key down ■
+
+                              Repeat function -
+
+                              Caps Lock key down — '
+                                          Control key down -
+
+                                                          Shift key down -
+
+
+
+
+      Figure 6-7              Mouse Data register at $C024
+
+                                                          Mouse movement
+                                              ,                           '                N
+
+                              7       6           5       4       3           2       10
+
+
+    Current button status -
+
+      Delta movement sign bit •
+
+
+
+
+      Table 6-6               Bits in the Mouse Data register
+Bit                    Value                              Description
+
+7                                                         Current
+                                                          is up. mouse status: When this bit is 1, the mouse button
+
+                                                          When this bit is 0, the mouse button is down.
+6                                                         Delta sign bit: if this bit is 1, the delta value is negative.
+                                                          If this bit is 0, the delta value is positive.
+                                                          The relative mouse movement data are returned here.
+5-0
+
+
+
+
+                                                                                               Chapter 6 The Apple Desktop Bus   131
+

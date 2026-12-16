@@ -1,0 +1,47 @@
+        Table D-5       Codes for PIN numbers
+PIN                                                   PIN
+number                                                number
+                Codes
+digit                                                 Pa rity
+                                                     digit                Codes
+
+                                                                          1 = No parity
+Mode            1 = Printer mode
+                2 = Communication mode*                                    2 = Even parity (total on = even)
+                                                                           3 =- \M^'ov
+                                                                                Odd parity
+                                                                                uaa           (total on = odd)
+Data bits                                                                 4't = MARK   „„,;f,, l^„^:t,.
+                                                                                       parity (parity bit = 1)
+Stop bits       1 = 6 data bits, 1 stop bit                                5 = SPACE parity (parity bit = 0)
+                2 = 6 data bits, 2 stop bit          Echo/
+                3 = 7 data bits, 1 stop bit
+                4 = 7 data bits, 2 stop bits         No echo              1 = Do not echo output on screen
+                5 = 8 data bits, 1 stop bit                               2 = Echo output on screen
+                6 = 8 data bits, 2 stop bits
+                                                     Line feed/
+Bits per                                             No Hne feed          1 = Do not generate LF after CR
+second         1 = 110 bits per second                                    2 = Generate LF after CR
+               2 = 300 bits per second               Carriage
+               3 = 1200 bits per second
+               4 = 2400 bits per second              returns
+                                                                          1 = Do not generate CR*
+               5 = 4800 bits per second                                   2 = Generate CR after 40 characters
+               6 = 9600 bits per second                                   3 = Generate CR after 72 characters
+               7 = 19200 bits per second                                  4 = Generate CR after 80 characters
+                                                                          5 = Generate CR after 132 characters
+
+'   If you select communication mode, then the seventh digit must be 1.
+
+For example, 252/1111 means:
+                                                  1 = No parity
+2 = Communication mode
+5 = 8 data bits, 1 stop bit                       1 = Do not echo output to display
+2 = 300 baud (bits per second)                    1 = No line feed after carriage return
+                                                  1 = Do not generate carriage returns
+
+
+
+
+                                                                          Appendix D Conversion Tables           26l
+

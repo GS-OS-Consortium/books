@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 101
+folio: "77"
+---
+
+Memory location $21 holds the width of the text window. For a 40-column display, it is normally $28; for an 80-column display, it is normally $50.
+
+:::{important}
+Be careful not to let the sum of the window width and the leftmost position in the window exceed the width of the display you are using (40 or 80). If this happens, it is possible to put characters into memory locations outside the display page, which might destroy programs or data.
+:::
+
+Memory location $22 contains the number of the top line of the text window. This is normally 0, the topmost line in the display. Its maximum value is $17.
+
+Memory location $23 contains the number of the bottom line of the screen, plus 1. It is normally $18 for the bottom line of the display. Its minimum value is $01.
+
+After you have changed the text window boundaries, nothing is affected until you send a character to the screen.
+
+:::{important}
+Any time you change the boundaries of the text window, you should make sure that the current cursor horizontal position (CH, stored at $24) and cursor vertical position (CV, stored at $25) are within the new window values. If they are outside, it is possible to put characters into memory locations outside the display page, which might destroy programs or data.
+:::
+
+Table 4-9 summarizes the memory locations and the possible values for the window parameters.
+
+:::{table} Text window memory locations
+| Window parameter | Location | | Minimum value | | Normal values | | | | Maximum values | |
+| | Dec | Hex | Dec | Hex | 40-column | | 80-column | | 40-column | | 80-column | |
+| | | | | | Dec | Hex | Dec | Hex | Dec | Hex | Dec | Hex |
+| Left edge | 32 | $20 | 00 | $00 | 00 | $00 | 00 | $00 | 39 | $27 | 79 | $4F |
+| Width | 33 | $21 | 00 | $00 | 40 | $28 | 80 | $50 | 40 | $28 | 80 | $50 |
+| Top edge | 34 | $22 | 00 | $00 | 00 | $00 | 00 | $00 | 23 | $17 | 23 | $17 |
+| Bottom edge | 35 | $23 | 01 | $01 | 24 | $18 | 24 | $18 | 24 | $18 | 24 | $18 |
+:::

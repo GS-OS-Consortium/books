@@ -1,0 +1,57 @@
+      Table 8-1      Expansion slot signals
+Hn                                 Description
+                  Signal
+
+                  /lOSEL           Normally high; goes low during 0O when the 65C816 addresses
+                                   location $Cnxx, where n is the connector number. This line can
+
+2-17                               drive 10 LS TTL loads.*
+                  A0-A15
+                                   Three-state address bus: The address becomes valid during 0I
+                                   and remains valid during 0O. Each address line can drive
+
+18                A2R/W            2 LS TTL loads.*
+                                   Three-state read/write line: Valid at the same time as the
+                                   address bus; high during a read cycle, low during a write cycle.
+19                                 It can drive 2 LS TTL loads.*
+                  /SYNC            Composite horizontal and vertical sync, on expansion slot 7
+                                   only. (This pin has no connection on the other 6 slots.) This
+                                   line can drive 2 LS TTL loads.*
+20
+                  /lOSTRB          Normally high; goes low during oO when the 65C816 addresses a
+                                   location between $C800 and $CFFF. This line can drive
+                                   4 LS TTL loads.
+                  RDY
+21                                 Input to the 65C816: Pulling this line low during 0I halts the
+                                   65C8I6 with the address bus holding the address of the
+                                   location currently being fetched. This line has a 4700-ohm
+                                   puUup resistor to +5 volts.
+22                /DMA             Input to the address bus buffers: Pulling this line low during 0I
+                                   disconnects the 65C816 from the address bus. This line has a
+23                                 3300-ohm pullup resistor to +5 volts.
+                  INT OUT
+                                   Interrupt priority daisy-chain output: Usually connected to
+                                   pin 28 (INT IN). On slot 7 only, this pin has no connection.
+24                DMA OUT
+                                   DMA priority daisy-chain output: Usually connected to pin 27
+25                +5V              (DMA IN). On slot 7 only, this pin has no connection.
+                                   +5-volt power supply: A total of 500 niA is available for all
+                                   peripheral cards.
+26                GND
+27                                 System common ground.
+                  DMA IN
+                                   DMA priority daisy-chain input: Usually connected to pin 24
+                                   (DMA OUT). On slot 1 only, this pin has no connection.
+28                INT IN
+                                   Interrupt priority daisy-chain input: Usually connected to pin
+29                                 23 (INT OUT). On slot 1 only, this pin has no connection.
+                  /NMI             Nonmaskable interrupt to 65C816: Pulling this line low starts
+                                   an interrupt cycle with the interaipt-handling routine at
+                                   location $03FB. This line has a 3300-ohm pullup resistor to
+                                   +5 volts.
+
+
+
+
+174       Apple IlGS Hardware Reference
+

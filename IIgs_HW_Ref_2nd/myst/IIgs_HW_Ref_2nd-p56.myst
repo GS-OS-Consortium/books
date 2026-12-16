@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 56
+folio: "32"
+---
+
+### Bank `$00` memory allocation
+
+Memory bank `$00` preserves many features found in the 64K of main memory in the Apple IIe or the Apple IIc that make it possible to run programs originally written for those machines or for the Apple II Plus.
+
+#### Reserved memory pages
+
+Most of bank `$00` is available for storing programs and data. However, a few pages of bank `$00` are reserved for the use of the Monitor firmware and the BASIC interpreter. The reserved pages are described in the following sections.
+
+:::{important}
+The system does not prevent your using these pages, but if you do use them, you must be careful not to disturb the system data they contain, or you will cause the system to malfunction.
+:::
+
+:::{note} Apple II note
+Some of the reserved areas described in the sections that follow are used only by programs written for models of the Apple II that preceded the {iigs}`Apple IIGS`. Programs written specifically for the {iigs}`Apple IIGS` normally do not deal with hardware features directly, but rely on routines in the toolbox, as described in the *{iigs}`Apple IIGS` Toolbox Reference*. Some reserved areas are used by the built-in firmware: Refer to the *{iigs}`Apple IIGS` Firmware Reference*.
+:::
+
+**Direct page:** Several of the 65C816 microprocessor's addressing modes require the use of addresses in a specified page of bank `$00` called the **direct page**. Like the **zero page** in a 6502 microprocessor, the direct page is used for indirect addressing.
+
+The direct page works differently in the two microprocessor modes. When the 65C816 is in **emulation mode**, the direct page is located at address `$0000` in bank `$00`, like the zero page in a 6502 microprocessor's 64K address space. When the 65C816 is in **native mode**, the direct page can be located anywhere in bank `$00`, making it possible for different programs to have different direct page locations. (For more information about emulation mode and native mode, see Chapter 10.)
+
+To use indirect addressing in your assembly-language programs, you must store base addresses in a direct page. At the same time, you must avoid interfering with direct-page memory used by other programs such as the Monitor program, the BASIC interpreter, and the **disk operating systems**. The best way to avoid conflicts is to request your own direct-page space from the Memory Manager: Refer to the *{iigs}`Apple IIGS` Toolbox Reference*.

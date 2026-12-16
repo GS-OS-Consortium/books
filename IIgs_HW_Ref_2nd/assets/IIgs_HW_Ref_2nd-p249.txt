@@ -1,0 +1,96 @@
+j      Instruction: j Opcode                oftset       I                               Intlructlon:       opcode
+                                        \
+                                                                                                                                            XReg     I
+                                               Direct Register          [                                                                   addrl    1
+                                    *                    1     offset
+                                               direct address           i                Address:                    effective address
+                                                      i X Reg           1                Operand
+                      *1                                                             14. Absolute Indexed With Y— a.y
+                       1     00                      address            |                The second and third bytes of the instruction are added to the
+                                                                                         Y Index Register to form the low-order 16 bits of the effective ad-
+                                                   (address)            |                        dress The Data Bank Register contains the high-order 8 bits of the
+                             00                                                          effective address
+
+                            DBR         1                                                Instruction:       opcode
+
+       Operand
+       Address:
+                       i
+                       I            eflective address                                                   I              I   addrh        |    addrl
+
+                                                                                                                       I                i   Y Reg
+    10. Direct Indexed With X— d,x                                                       Address:
+       The second byte of the instruction is added to the sum of the Direct                                          effective address
+                                                                                         Operand
+       Register and the X Index Register to (orm the 16-btt effective
+       address The operand is always m Bank 0                                        15. Program Counter Relative— r
+                                                                                        This address mode, referred to as Relative Addressing, is used only
+       Instruction:                         offset                                      with the Branch instructions. If the condition being tested is met.
+                           opcode                                                       the second byte of the instruction is added to the Program Counter,
+                                                Direct Register                         which has been updated to point to the opcode of the next instruc-
+                                                                                             tion. The offset is a signed 8-bit quantity in the range from -128 to
+                                                                                        127 The Program Bank Register is not affected
+                                                          I    offset
+                                                direct address                       16. Program Counter Relative Long— rl
+                                                                                        This address mode, referred to as Relative Long Addressing, is used
+                                                                                        only with the Unconditional Branch Long instruction (BRL) and the
+                                                          i    X Reg                    Push Effective Relative instruction (PER). The second and third
+                                                                                        bytes of the instruction are added to the Program Counter, which
+       Operand
+       Address:              00              effective address                          has been updated to point to the opcode of the next instruction. With
+                                                                                        the branch instruction, the Program Counter is loaded with the
+                                                                                        result. With the Push Effective Relative instruction, the result is
+    11. Direct Indexed With Y— d,y                                                      stored on the stack. The offset is a signed 16-bit quantity in the range
+       The second byte of the instruction is added to the sum of the Direct             from -32768 to 32767, The Program Bank Register is not affected,
+       Register and the Y Index Register to form the 16-bit effective
+       address. The operand is always m Bank 0                                       17. Absolute Indirect— (a)
+       Instruction:        opcode           offset                                      The second and third bytes of the instruction form an address to a
+                                                                                        pointerm BankO. The Program Countens loaded with the first and
+                                                                                        second bytes at this pointer. With the Jump Long (J ML) instruction,
+                                               Direct Register                          the Program Bank Register is loaded with the third byte of the
+
+                                                          I    offset                   pointer.
+                                                                                        Instruction:                       addrl            addrh
+                                                direct address
+                                                                                                         opcode
+                                                                                           Indirect Address =     I    00           |       addrh    |   .addrl      |
+                             00                           i    Y Reg                       New PC ^ (indirect address)
+                                                                                        with JML:
+       Operand
+       Address:                              effective address                             New PC ~ (indirect address)
+    12. Absolute Indexed With X— a,x          ^1                                           New PBR ^ (indirect address *2)
+       The second and third bytes o( the instruction are added to the                18. Direct Indirect— (d)
+       X Index Register to form the low-order 16 bits ot the effective ad-              The second byte of the instruction is added to the Direct Register to
+               dress. The Data Bank Register contains the high-order 8 bits of the
+       effective address.                                                               form a pointer to the low-order 16 bits of the effective address. The
+                                                          addrh     j                   Data  Bank Register contains the high-order 8 bits of the effective
+                                                                                        address.
+       Instruction: [
+                               opcode    1   addrl
+                       1         DBR     1 addrh          i
+                                                          addrl
+                                                          XReg      |
+                                                                    1
+                                                                                        Instruction:        opcode         offset
+
+                                                                                                                      I       Direct Register
+                                                                                                                     *              I       oftset
+       Operand
+       Address:
+                       i
+                       1            effective add
+                                                       ress
+                                                                        1
+                                                                                                              00      I       direct address
+    13. Absolute Long Indexed With X— al.x
+       The second, third and fourth bytes of the instruction form a 24-bit                                    00      I      (direct address)
+       base address. The effective address is the sum of this 24-bit address                                  DBR     I
+       and the X Index Register.
+                                                                                        Address:
+                                                                                        Operand                      effective address
+
+
+
+
+                                                                                     Chapter 10 The 65C816 Microprocessor                                         225
+

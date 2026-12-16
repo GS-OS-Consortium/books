@@ -1,0 +1,164 @@
+                    WDC                                                                                                                                                  W65C816
+      CMOS W65C816 and W65C802
+      16-Bit Microprocessor Family
+      Features                                                                                                  General Description
+      • Advanced CMOS               design for low power consumption and increased                              WDC's W65C802 and W65C816 are CMOS 16-bit microprocessors fea-
+        noise immunity                                                                                                  turing total software compatibility with their 8-bit NMOS and CMOS 6500-
+      • Single 3-6V power supply. 5V specified                                                                  series predecessors. The W65C802 is pin-to-pin compatible with 8-bit
+      • Emulation mode allows complete hardware and software                                                    devices currently available, while the W65C816 extends addressing to a
+        compatibility with 6502 designs                                                                         full 16 megabytes. These devices offer the many advantages of CMOS
+      • 24-bit address bus allows access to 16 MBytes of memory space                                           technology, including increased noise immunity, higher reliability, and
+      • Full 16-bit ALU, Accumulator. Stack Pointer, and Index Registers                                        greatly reduced power requirements. A software switch determines
+      • Valid Data Address (VDA) and Valid Program Address (VPA) output                                         whether the processor is in the 8-bit "emulation" mode, or in the native
+        allows dual cache and cycle steal DMA implementation                                                    mode, thus allowing existing systems to use the expanded features.
+      • Vector Pull (VP) output indicates when interrupt vectors are being                                      As shown in the processor programming model, the Accumulator. ALU,
+        addressed. May be used to implement vectored interrupt design
+                                                                                                                X and Y Index registers, and Stack Pointer register have all been ex-
+      • Abort (ABORT) input and associated vector supports virtual memory                                                   tended to 16 bits. Anew 16-bit Direct Page register augments the Direct
+        system design                                                                                           Page addressing mode (formerly Zero Page addressing). Separate
+      • Separate program and data bank registers allow program                                                  Program Bank and Data Bank registers allow 24-bit memory addressing
+        segmentation or full 16-MByte linear addressing                                                         with segmented or linear addressing.
+      • New Direct Register and stack relative addressing provides capability
+                                                                                                                Four new signals provide the system designer with many options. The
+        for re-entrant, re-cursive and re-locatable programming
+                                                                                                                ABORT input can interrupt the currently executing instruction without
+      • 24 addressing modes— 13 original 6502 modes, plus 11 new
+        addressing modes with 91 instructions using 255 opcodes                                                 modifying internal register, thus allowing virtual memory system design.
+                                                                                                                Valid Data Address (VDA) and Valid Program Address (VPA) outputs
+      • New Wait for Interrupt (WAI) and Stop the Clock (STP) instructions
+        further reduce power consumption, decrease interrupt latency and                                        facilitate dual cache memory by indicating whether a data segment or
+        allows synchronization with external events                                                             program segment is accessed. Modifying a vector is made easy by
+                                                                                                                monitohng the Vector Pull (VP) output.
+      • New Co-Processor instruction (COP) with associated vector sup-
+               ports co-processor configurations, i.e.. floating point processors                               Note: To assist the design engineer, a Caveat and Application Infor-
+      • New block move ability                                                                                        mation section has been included within this data sheet.
+
+      W65C816 Processor Programming Model                                                  Pin Configuration
+      [             8 B ITS
+                                            8 BITS                       8 BITS                                 ^•                                                              vmCZ
+                                                                                                        10
+                                                                                                                         « - - ,
+                                                                                                                     « 1
+                                                                                                                                                                                            1   «0
+                                                                                                                e
+                                       X Register Hi        ' X Register Low                                                                           t
+                                                                                                                       - §1 JE
+                                                                                                                                                                                        3       31
+
+      [" Data (DBR)
+               Bank Reg "                  (XH)            (X)      (XL)                        SYNC
+                                                                                                        /                        •                ; S                        lounci
+                                                                                                                                                                                wC
+                                                                                                                                                                               moCZ
+                                                                                                                                                                              hot[=
+                                                                                                                                                                                        3
+                                                                                                                                                                                        «
+                                                                                                                                                                                                H
+                                                                                                                                                                                                JT
+                                                                                                                                                                                                                  2e _
+
+
+                                                                                                            ■
+                                                                                                 NM<                                                                                        S   M
+        Data Bank Reg                  Y Register Hi
+                                                                                                                                                                               Vwd
+                                                                                                                                                                               NCC
+
+                                                           ,L Y Register Low                                                              3 S                                   «[Z
+                                            (YH)            i'      (YL)                         voo
+                                                                                                   t*
+                                                                                                                                                                                "d
+                                                                                                                                                                                «c:
+                                                                                                                                                                                            T   J*
+
+      I             (D_BR)                                                                                                                                                              (       13
+
+                                                                                                  *'                                                       "
+                                                                                                  M                                                        M                    «l=
+                                                                                                                                                                               MCr
+                                                                                                                                                                             lYMCCZ     ■       11
+                                                                                                                                                                                        t       -a
+                                     Stack Register H\,L           Stack Reg. Low
+      I
+      I
+                      00                   (SH)                                                         ;;                                                                      Aid
+                                                                                                                                                                               Nwc:
+                                                                           (SL)                                            W8M:»02                                              A7C:
+
+                                                                                                                                                           »
+                                                                                                  U     11                                                 M                           13       7*
+                                                                                                                                                                               *ioci
+        I                                                                                         u                                                                                    1]       »
+                                        Accumulator                Accumulator
+                                                                                                        14                                                                     AlICZ
+                                                                                                                                                                                *•[=
+
+
+
+
+                                         "^lir"^
+      '         '     Registers                                                                         ts                                                                             tj       N
+                                             (B)
+      I 1= 6502
+                                                                                                                                                                                       )•       H
+
+                                                                            (A)                                                                                                        ir       I*
+
+                                                                                                                    = s RsaRss%
+                                                                                                        1'                                                 K
+                                                                                                                                                                                                     "^ •! (IN)
+      Program Bank Reg                                                   Counter
+                                                                          (PCL)                                                                   !i   R
+                                                                                                                                                                                       11       ]3
+
+                    (PBR)
+                                                                                                                     »!SEIS=H=:                                                        «.       I.
+
+
+                                       Direct Reg. Hi  ' Direct Reg, Low
+                                            (DH)      '';'' (DL)                                  Kt
+                                                                                                                                                                                                     l»t
+
+
+      Status Register Coding                                                                                               S~«       i"   s   >            31
+                                                                                                                                                                            AioiiT
+
+            STATUS REG. (P)
+
+                nil                                  -EMULATION            1 =6502
+                                                                           0= NATIVE
+
+
+
+                                      u
+       N    V    M X D I Z C
+                                                               = TRUE                                                                                                                                  Ol/CAI
+                                                                                                                                                                                                       Ol/BAl
+                                                                                                                                                                                                       DVtAI
+                                          CARRY
+                                       ZERO                    = RESULT ZERO                                                                                                                           DVIAl
+                                 >— IRQ DISABLE                == DISABLE
+                                                                  TRUE                                                                                          DVIAS
+
+                              ■—DECIMAL MODE                                                                                                                    ortA*
+                                                                                                                                                                                                      aT/«A7
+                                                                                                                                                                OT'BAT
+                   NDEX REG. SELECT                                                                                    l^«8RRSXt;R
+                                                               = 8BIX0= 16BIT
+             I- MEMORY SELECT                                  = 8BIT0=
+                                                                 TRUE   16BIT                                        332    = 3822??
+           "—OVERFLOW
+        ■-NEGATIVE                                             = NEGATIVE
+                                                                                                                 For notes, refer to Packaging Information section.
+                              Design Engineer   William D Mensch    Jr
+                                                                                                                                                                Advance Information Data Sheet:
+                              THE       WESTERN                     DESICBN             CENTER,                      INC.                                         This is advanced information and
+                              21 66 Ease Brawn         Road   • fvlesa. Arizona        S5203   • 602-362-^5^5
+                                                                                                                                                                  specifications are subject to change
+                                                                                                                                                                  without notice.
+
+
+
+
+2l6         Apple IlGS Hardware Reference
+

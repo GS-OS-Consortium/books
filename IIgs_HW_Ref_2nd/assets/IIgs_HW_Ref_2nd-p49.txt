@@ -1,0 +1,49 @@
+When estimating the performance of timing-critical code, you must consider the impact
+processor speed changes have on execution speed. The Apple IIGS can operate at 2.8
+MHz, but must slow down to 1.024 MHz when accessing certain I/O addresses. These I/O
+addresses include I/O reads and writes, and instruction reads of firmware at slot addresses
+of $C100 through $CFFF. Additionally, all reads and writes to soft switches and slot I/O
+devices at addresses $C090 through $COFF also occur at 1.024 MHz.
+
+
+♦   Note: In order to guarantee that your code will remain compatible with future Apple II
+    computers, do not develop timing-critical code that will not function at system
+    speeds greater than 2.8 MHz.
+
+
+A microprocessor instruction consists of between two and nine individual cycles. For
+instructions executed from fast RAM or ROM, only the specific instruction cycles that
+read from or write to I/O addresses will slow the system to 1.024 MHz. All other cycles of
+such an instruction will execute as fast cycles. The result is that the majority of instruction
+cycles occur at high speed. The few that occur at low speed are of variable length. This
+length can, however, be estimated. The following rules provide a simple method of
+calculating the minimum and maximum time that an entire instruction will require to
+execute:
+
+1 . If a single (8-bit) slow I/O read or write cycle is perfectly synchronized, it takes nearly
+    three fast cycles to complete. A double (l6-bit) slow I/O read or write cycle takes
+    nearly 6 fast cycles to complete. Thus, an 8-bit read or write instruction that would
+    normally take four fast cycles will take at least six fast cycles, an increase of two
+    cycles. A l6-bit read or write instaiction that would normally take five fast cycles will
+    take at least nine fast cycles, an increase of four cycles.
+2. If either a single or double slow cycle is not synchronized, the maximum delay for
+   synchronization is one extra slow cycle, adding the equivalent of three fast cycles to
+   the count. Thus, the worst-case 8-bit access becomes 2 + 3 or 5 extra fast cycles, and
+   the 16-bit worst case becomes 4 + 3 or 7 extra fast cycles.
+
+These rules can be applied to the cycle times for any instruction executing in fast RAM or
+ROM to approximate the minimum and maximum times for instructions that reference
+I/O addresses. Remember to allow an additional 10% in total cycle time to account for
+RAM refresh delays.
+
+Certain registers internal to the FPI (the DMA register, the Speed register, and the Shadow
+register) are read and written at high speed. Similarly, reading the intermpt ROM
+addresses ($C071 through $C07F) does not slow the system. In addition, two registers
+(the State register and the Slot ROM Select register) that exist in both the FPI and the
+Mega II ICs are written at 1.024 MHz and read at 2.8 MHz in the FPI address space.
+
+
+
+
+                                                            Chapter 2 The Core of the Apple IlGS   25
+

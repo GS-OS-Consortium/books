@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 189
+folio: "165"
+---
+
+## Game I/O
+
+The Mega II supports hand-control inputs PDL0 through PDL3 and switch inputs SW0 through SW3. These inputs are available through the 16-pin DIP game connector (J21) located below slot 4, and through the 9-pin connector (J9) that is located at the rear panel. Annunciator outputs AN0 through AN3 are provided by the Slotmaker IC and are available only through the 16-pin DIP connector. Unlike previous Apple II computers, the STROBE output is not available on the game I/O port. Figure 7-10 shows the two {iigs}`Apple IIGS` game connectors. Table 7-13 lists the locations of the game I/O signals.
+
+:::{figure} figures/figure-7-10.png
+:label: fig-7-10
+Game I/O connectors
+:::
+
+:::{table} Game I/O signals
+| Pin number | | Signal | Description
+| J21 | J9 | |
+| 1 | 2 | +5V | +5 volts
+| 2 | 7 | SW0 | Switch input 0
+| 3 | 1 | SW1 | Switch input 1
+| 4 | 6 | SW2 | Switch input 2
+| 5 | — | +5V | +5-volt pullup
+| 6 | 5 | PDL0 | Analog input 0
+| 7 | 4 | PDL2 | Analog input 2
+| 8 | 3 | GND | Power and signal ground
+| 9 | — | SW3 | Switch input 3
+| 10 | 8 | PDL1 | Analog input 1
+| 11 | 9 | PDL3 | Analog input 3
+| 12 | — | AN3 | Digital output 3
+| 13 | — | AN2 | Digital output 2
+| 14 | — | AN1 | Digital output 1
+| 15 | — | AN0 | Digital output 0
+| 16 | — | N.C. | No connection
+:::

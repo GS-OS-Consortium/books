@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 310
+folio: "286"
+---
+
+**e flag:** One of three flag bits in the 65C816 processor that programs use to control the processor's operating modes. The setting of the e flag determines whether the processor is in native mode or emulation mode. See also **m flag**, **x flag**.
+
+**8-bit Apple II:** Another way of saying standard Apple II, that is, any Apple II with an 8-bit microprocessor (6502 or 65C02).
+
+**80-column text card:** A peripheral card that allows the Apple II, Apple II Plus, and Apple IIe to display text in 80 columns (in addition to the standard 40 columns).
+
+**emulate:** To operate in a way identical to a different system. For example, the 65C816 microprocessor in the {iigs}`Apple IIGS` can carry out all the instructions in a program originally written for an Apple II that uses a 6502 microprocessor, thus emulating the 6502.
+
+**emulation mode:** The 8-bit configuration of the 65C816 processor in which it functions like a 6502 processor in all respects except clock speed.
+
+**event-driven program:** A program that waits in a loop until it detects an event such as a click of the mouse button. The occurrence of the event causes the program to take a specific action based on the event.
+
+**external device:** See **device**.
+
+**external reference:** A reference to a symbol that is defined in another segment. External references must be to global symbols.
+
+**fatal error:** An error serious enough that the computer must halt execution.
+
+**firmware:** Programs stored permanently in read-only memory (ROM); most provide an interface to system hardware. Such programs (for example, the Control Panel and the Monitor program) are built into the computer at the factory. They can be executed at any time but cannot be modified or erased from main memory. Compare **hardware**, **software**.
+
+**FPI:** Abbreviation for *Fast Processor Interface*. A custom integrated circuit that incorporates most of the memory organization and address-decoding functions of the {iigs}`Apple IIGS`. One of this IC's functions is to slow the system clock to 1.024 MHz whenever access to banks $E0 and $E1 is detected.
+
+**frequency:** The rate at which a repetitive event recurs. In alternating current (AC) signals, the number of cycles per second. Frequency is usually expressed in hertz (cycles per second), kilohertz, or megahertz.
+
+**fringing:** Also known as *color fringing*. The undesirable effect of rainbow-like colors obscuring text on the video monitor. Occurs when 80-column text is displayed in color.
+
+**General Logic Unit:** A class of custom integrated circuits used as interfaces between different parts of the computer.
+
+**GLU:** See **General Logic Unit**.
+
+**graphics:** The display by a computer on a video monitor of data in memory, to visually represent figures, charts, graphs, or icons. In the {iigs}`Apple IIGS`, each pixel on the monitor screen is directly controllable by bits in the screen. See also **bit map**.

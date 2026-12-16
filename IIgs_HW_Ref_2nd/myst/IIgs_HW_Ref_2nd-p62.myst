@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 62
+folio: "38"
+---
+
+When you turn power on or reset the {iigs}`Apple IIGS`, the bank switches are initialized for reading from the ROM and writing to the RAM, using the second bank of RAM. Note that this is different from the reset on the Apple II Plus, which doesn't affect the **bank-switched memory** (the language card). On the {iigs}`Apple IIGS`, you can't use the reset key sequence to return control to a program in bank-switched memory, as you can on the Apple II Plus.
+
+:::{note} Reading and writing to RAM banks
+You can't read one RAM bank and write to the other; if you select either RAM bank for reading, you get that one for writing as well.
+:::
+
+:::{note} Reading RAM and ROM
+You can't read from ROM in part of the bank-switched memory and read from RAM in the rest. Specifically, you can't read the Monitor program in ROM while reading bank-switched RAM. If you want to use the Monitor firmware with a program in bank-switched RAM, copy the Monitor program from ROM (locations `$F800` through `$FFFF`) into bank-switched RAM. You can't do this from Pascal or ProDOS.
+:::
+
+To see how to use these switches, look at the following section of an assembly-language program:
+
+```
+LDA `$C083`         *SELECT 2ND 4K BANK & READ/WRITE
+LDA `$C083`         *BY TWO CONSECUTIVE READS
+LDA #`$D0`          *SET UP . . .
+STA BEGIN         * . . .NEW. . .
+LDA #`$FF`          * . . .MAIN-MEMORY. . .
+STA END           *. . .POINTERS. . .
+JSR YOURPRG       *. . .FOR 12K BANK
+LDA `$C08B`         *SELECT 1ST 4K BANK
+JSR YOURPRG       *USE ABOVE POINTERS
+LDA `$C088`         *SELECT 1ST BANK & WRITE PROTECT
+LDA #`$80`
+INC SUM
+JSR YOURSUB
+LDA `$C080`         * SELECT   2ND BANK & WRITE        PROTECT
+INC SUM
+LDA #PAT12K
+JSR YOURSUB
+LDA `$C08B`         *SELECT 1ST BANK & READ/WRITE
+LDA `$C08B`         *BY TWO CONSECUTIVE READS
+INC NUM           *FLAG RAM IN READ/WRITE
+INC SUM
+```
+
+The LDA instruction, which performs a read operation to the specified memory location, is used for setting the soft switches. The unusual sequence of two consecutive LDA instructions performs the two consecutive reads that write-enable this area of RAM; in this case, the data that are read are not used.

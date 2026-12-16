@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 296
+folio: "272"
+---
+
+:::{table} Text window memory locations
+| Window parameter | Location | | Minimum value | | Normal values | | | | Maximum values | |
+| | Dec | Hex | Dec | Hex | 40-column | | 80-column | | 40-column | | 80-column | |
+| | | | | | Dec | Hex | Dec | Hex | Dec | Hex | Dec | Hex |
+| Left edge | 32 | $20 | 00 | $00 | 00 | $00 | 00 | $00 | 39 | $27 | 79 | $4F |
+| Width | 33 | $21 | 00 | $00 | 40 | $28 | 80 | $50 | 40 | $28 | 80 | $50 |
+| Top edge | 34 | $22 | 00 | $00 | 00 | $00 | 00 | $00 | 23 | $17 | 23 | $17 |
+| Bottom edge | 35 | $23 | 01 | $01 | 24 | $18 | 24 | $18 | 24 | $18 | 24 | $18 |
+:::
+
+* Table 4-9
+
+:::{table} Display character sets
+| Hex values | Primary character set | | Alternate character set | |
+| | Character type | Format | Character type | Format |
+| $00–$1F | Uppercase letters | Inverse | Uppercase letters | Inverse |
+| $20–$3F | Special characters | Inverse | Special characters | Inverse |
+| $40–$5F | Uppercase letters | Flashing | MouseText | Inverse |
+| $60–$7F | Special characters | Flashing | Lowercase letters | Inverse |
+| $80–$9F | Uppercase letters | Normal | Uppercase letters | Normal |
+| $A0–$BF | Special characters | Normal | Special characters | Normal |
+| $C0–$DF | Uppercase letters | Normal | Uppercase letters | Normal |
+| $E0–$FF | Lowercase letters | Normal | Lowercase letters | Normal |
+:::
+
+* Table 4-10

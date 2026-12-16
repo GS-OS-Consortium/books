@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 74
+folio: "50"
+---
+
+## Memory expansion signals
+
+The memory expansion slot provides a group of signals to support dynamic RAM and additional general purpose signals to support ROM decoding and selection. Figure 3-8 shows these signals available at the pins of the memory expansion slot. Table 3-4 describes each of the signals.
+
+:::{figure} figures/memory-expansion-slot.png
+:label: fig-3-8
+Memory expansion slot
+:::
+
+:::{table}
+| D0 | GND
+| +5V | +5V
+| GND | /CROMSEL
+| /CSEL | CROW1
+| MSIZE | CROW0
+| D6 | /CCAS
+| D4 | D7
+| D5 | FRA1
+| ø2 | FRA2
+| ABORT | FRA0
+| D3 | FR/W
+| GND | +5V
+| /CRAS | FRA7
+| D1 | FRA5
+| A10 | FRA4
+| A11 | FRA3
+| A12 | FRA6
+| A13 | D2
+| A14 | FRA8
+| A15 | FRA9
+| +5V | +5V
+| GND | GND
+:::

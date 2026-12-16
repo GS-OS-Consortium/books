@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 64
+folio: "40"
+---
+
+:::{table} Bits in the State register
+| Bit | Value | Description
+| 7 | 1 | ALTZP: If this bit is 1, then bank-switched memory, stack, and direct page are in main memory.
+| | 0 | If this bit is 0, then bank-switched memory, stack, and direct page are in auxiliary memory.
+| 6 | 1 | PAGE2: If this bit is 1, text Page 2 is selected.
+| | 0 | If this bit is 0, text Page 1 is selected.
+| 5 | 1 | RAMRD: If this bit is 1, auxiliary RAM bank is read-enabled.
+| | 0 | If this bit is 0, main RAM bank is read-enabled.
+| 4 | 1 | RAMWRT: If this bit is 1, auxiliary RAM bank is write-enabled.
+| | 0 | If this bit is 0, main RAM bank is write-enabled.
+| 3 | 1 | RDROM: If this bit is 1, the selected language-card ROM is read-enabled.
+| | 0 | If this bit is 0, the selected language-card RAM bank is read-enabled.
+| 2 | 1 | LCBNK2: If this bit is 1, language-card RAM bank 1 is selected.
+| | 0 | If this bit is 0, language-card RAM bank 2 is selected.
+| 1 | – | ROMBANK: The ROM bank select switch must always be 0. To maintain system integrity, do not modify this bit.
+| 0 | 1 | INTCXROM: If this bit is 1, the internal ROM at $Cx00 is selected.
+| | 0 | If this bit is 0, the peripheral-card ROM at Cx00 is selected.
+:::

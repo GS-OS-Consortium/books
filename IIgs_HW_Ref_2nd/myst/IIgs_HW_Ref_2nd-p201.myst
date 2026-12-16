@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 201
+folio: "177"
+---
+
+### I/O in the {iigs}`Apple IIGS`
+
+The input and output functions are made possible by built-in I/O devices and the use of peripheral-slot I/O and DMA cards. The following sections describe these cards.
+
+### Slot I/O cards
+
+Most I/O cards used in the Apple II also work in the {iigs}`Apple IIGS`. Cards that use the /IOSEL and /DEVSEL bus signals will work especially well, because they do not have to deal with the larger address range of the {iigs}`Apple IIGS`.
+
+The 65C816 processor operates with a 24-bit address; however, the I/O slots receive only a 16-bit address. Therefore, cards that use the 16-bit address decode select method rather than the /DEVSEL and /IOSEL signals will not work properly. These cards include the multifunction I/O cards that emulate multiple I/O cards and most add-on RAM cards. In general, these types of cards will not be needed because of the extensive built-in I/O and high-speed RAM expansion already provided.
+
+Cards that use /INH will work properly if
+
+- the system is running at 1.024 MHz
+- they assert /INH within 200 nanoseconds of the ø0 falling edge
+
+However, compatibility with this type of card must be determined on an individual basis, because many Monitor firmware calls execute code in bank `$FF`, and many cards are not designed to decode bank information.
+
+The FPI will ignore any occurrence of /INH when the system is running fast (2.8 MHz), or when it is not in a bank where I/O and language-card operation are enabled. By ignoring /INH, compatibility with existing cards is improved.
+
+### DMA cards
+
+Many DMA cards that work successfully in previous Apple II models will work in the {iigs}`Apple IIGS`, but may require changes in their firmware or associated software to function properly with the DMA bank register. In general, DMA cards that assert and remove the /DMA signal within the first 120 nanoseconds of the ø0 rising edge will probably work properly; this allows sufficient time for /M2SEL to be activated by the FPI when video and I/O accesses are required.

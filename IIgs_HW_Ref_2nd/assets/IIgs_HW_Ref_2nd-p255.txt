@@ -1,0 +1,274 @@
+                                                                                                       10
+
+
+
+
+                                                                                   Table 6. Detailed Instruction Operation (continued)
+                                                                                                                                                                                 CYCLE       VP                                  PBR PC
+               AOOHESSMODE               CYCLE   VP, ML,           ADDRESS BU S
+                                                           OA.VP « PBHPC
+                                                                                                       DATA BUS                         ADDRESS     MODE
+                                                                                                                    R/                  indeed (d,i|.y                                               ML. VDA.VPA                 ADDRESS        BUS    DATA BUS        B/V
+               Di.ecl moirect Long (d)                                                                                     *23          Slack Relative Indirect
+                                                                                                       to
+                                                                                                       Op Cooe                                                                                         T    1   1
+               lORA ANDEOn ADC                                                                         AAL                                                                                                                                             Op Code              1
+                                                                                                       DO                                                                                              1   0   1
+               STA.LDA.CMPSBCl                                 0
+                                                               01
+                                                                        1
+                                                                        0
+                                                                             PBRPC-t                                                    (ORA AND EOR ADC                                               1   0   0                 OS-SO                 so
+                                                                                                                                                                                                                                                       10
+                                                                                                                                                                                                                                                                            1
+                                                                                                                                                                                                                                                                            1
+                                                                             OD-DO                                  1 C                 STA LDA CMPSDC)
+               (8 Op CodBj)                                     1       0    PBR.PC-I                                                                                                                  1   1   0                 PBR-PC-1
+               (2 t>yles)                                                                                           1 c                 IB Op Codes)                                                   1   1   0                 PBR, PC-1             AAL                  1
+                                                                1       0                              AAH                                                                            ;"a        1                                                     AAH                  1
+               (67anoacycles)                                   1       0    OO-OO-I                                                                                                                   1  0    0
+                                                                             AABAA
+                                                                                                       AAB                              |2 Dyles)8 Cycles)
+                                                                                                                                        (7 and                                                                                   OS-SO-1               10                   1
+                                                                             0,D-OO-2                                                                                                                  I   1   0
+                                                                                                       DalaLow
+                                                                                                       Data High
+                                                               1        0    PBRPC                                                                                                                     1   1   0                 PBRPC                 Oala LO*        1
+                                                                                                       AAL
+                                                                             AAB AA-t                                     *24a        Block Move«ycPositive
+                                                                                                                                      Uorward)                                                                                   0,5'SO-1
+                                                                                                                                                                                                                                 DBR.AA-V              Dala Higfi      i
+       ZOa    Aosoiuie \'                                      1        1                                                                                                                                 1         1        1
+                                                                                                       Op Code                        iMVPl                                                               1        0         I                         Op Code          11
+                                                           0         1       PBHPC-1                                                                                                                                                                   DBA
+                                                                                                       AAH                            1 1 Op Code)                                                       '     0          1      DBR AA-Y-i
+                                                           0        0)                                                                                                                                                                                 SBA               1
+                                                                             PBR,PC'2
+                                                                             PBRPC-2                                                                                             ~1              1       1      1        0       PBR PC-1
+                                                                                                                                                                                                                                     PC-2
+                                                                                                       NEW    PCL                     |3 byies)                                                                                                        Source Dala       i
+                                                                                                                                                                                                         1      1        0
+                                                           0         1       PBR AA-X                                                                                                                    1     0         0                             Dest Data        0
+                                                                             PBR NEW
+                                                                                 AA-XMPC
+                                                                                                       newpch                                                                                            1     0         0
+                                                                                                                                                                                                                                 DBAY                  lO               1
+                                                           0         )       PBR
+                                                            1        1       PBR PC
+                                                                                                   PCL                                                                                                                           SBAX                  lO               1
+                                                                                                   Op
+                                                                                                   AAL Code
+                                                                                                   lO                                                                                                                            PBR PC
+ *ZOt)        Absotule tnde»f                               1        1                             lO
+                                                                                                   PCH                                                                                                   1      1         1      DBA.y
+              (Jump lo Subro                                                                       Op Code                                                                                               1     0          1      DBAY                 Opcode            1
+              indirecli (•,«)                              1        0                                                                                                                                                                                 DBA               1
+                                                           0         1                                                                                                                                                           PBR. PC-2
+                                                           1        0        OS
+                                                                             PBR        PC-i                                                                                     "1           1          1     0t        01      PBRPC-)              SBA               t
+                                                                                                                                                                                                                                                      Source Data       1
+              IJSfl)                                                                                                                                  Neg                                                                                             Dest Data         0
+              (1 Op Code)                                                    OS     1                                                                                                                 1         1       0
+                                                                                                   (O
+                                                                                                   AAH                                                                                                                           3BA.X      1
+              (3 byles)                                    0        )        PBRPC-2                                                                                                                  1        0        0
+                                                           0        0                              NEW       PCL                                                                                      '        0        0        DBA  VI              lO                   1
+                                                                             PBR PC -2                                                                                                                                           PBRPC
+                                                                             PBR A A. X                                                                                                                                          DBAY       1         10                   I
+                                                           0        1                              PCL
+                                                                                                   NEW PCM                                                                                            1            1     1
+                                                                             PBRAA-X-l
+                                                                             PBR  NEW PC           Ne»i Op Code                                                                  _'           I                                  OBAV       1
+                                                           01       11       PBR, PC                                                                                                                 1         0        )                             Op Code            t
+                                                                                                                                                                                                                                                      DBA                1
+              SracK iHardware
+              inref'uprsi •
+                                                           0
+                                                            1
+                                                                    0
+                                                                     )       PBRPC                 PBR
+                                                                                                   PCH
+                                                                                                                                                                                 -,           ,      '
+                                                                                                                                                                                                     1
+                                                                                                                                                                                                     1
+                                                                                                                                                                                                               0
+                                                                                                                                                                                                               1
+                                                                                                                                                                                                                1
+                                                                                                                                                                                                                        1
+                                                                                                                                                                                                                        0
+                                                                                                                                                                                                                        0
+                                                                                                                                                                                                                                 SBA X 2
+                                                                                                                                                                                                                                 PBRPC-2
+                                                                                                                                                                                                                                 PBR PC-1
+                                                                                                                                                                                                                                                      SBA
+                                                                                                                                                                                                                                                      SourceOalaDala
+                                                                                                                                                                                                                                                      Dest
+                                                                                                                                                                                                                                                                         1
+                                                                                                                                                                                                                                                                        01
+              (IBQNMI ABORT HES)                                    0        QS                                     0
+                                                                                                                                             [- Desi Sian
+                                                                                                                                           |—I— Source Slail                                         1         0        0        DBA y¥ 22
+              I* hardware mlerruplsi                                0                                               0                                                                                                            DBA                  10                1
+                                                                                                                                                                                                     1         0        0
+                                                                             OS 21
+                                                                                                                                                                                              '
+              lObyles)                                              0        OS                                                                                                                                                  DBA ¥-2              10                1
+                                                                                                   AAVL             0                                                                                1         1        1        PBRPC-3
+              t? and 8 cycles)                                      0        OS 3                  P                0                                                                                                            PBR PC               Ne«iOpCode        1
+                                                                    0        OVA                                                                                                                     1         ,         ,
+                                                                    0                              AAVH                             Block Move
+                                                                    1                              NemOpCoOe                                                                                         '        0          1                            Op Code          1
+                                                                             OAAV
+                                                                             PBRPC                                                  (MVN)            «yc                                                                         PBR, PC-1
+              Stack (Sotlwar                                                                                                        (backward!                                   "1           ,                                                       DBA              1
+              interruptsi ■
+                                                                    1
+                                                                             0 VA-l
+                                                                                                   PBR                                                                                               t        0          1                            SBA              1
+                                                                                                   Op Code                                                                                           1         1        0        PBR PC-2
+                                                           3        )                              Signaliyre                       1 1 Op Code                                                                                                       Source Data      1
+              IBHK COP|                                             0        PBR PC -1
+                                                                             OS                    PCL              0               (3 bytes)                                                        1         1        0
+                                                                             OS 2                                                                                                                    t        0         0                             Desi Dala        0
+              12 Op Cooes)                                                                                                                                                                                                       DBAY
+              <2 Dyles)
+                                                                    0                              PCH                                                                                               1        0         0        PBR PC               10               t
+                                                                    0                              AAVL             0                                                                                                            SBAX
+                                                                                                                                                                                                                                 DBAY                 lO               1
+              (7 and 8 cycles                                       0        OS 3         (COPl    lO               0
+                                                                                                  icnesi
+                                                                                                   AAVH        P                                                                                     t         1        1
+                                                                                                                                                                                                                                 DBAY
+                                                                             OS    •,                                                                                                                                                                 Op Code           1
+
+
+
+
+                                                                                                                                          i
+                                                                                                   Ne-lOpCode                                                                                        1        0         1                             DBA               1
+                                                                                                                                                                                                     1         1        a                             SBA              11
+                                                                                                   10                                                                                                                            PBR PC-2             Source Dala
+                                                                                                                                                                                                                                 PBR PC-1             Dest Daia        0
+              Inleriupi) f                                                                                                                                                                           1         1        0
+                                                                                                   Op Code                                                                                           1        0         0
+              (RTl)                                                                                PCL                                                                                               1t       01        01       PBRPC                10                1
+                                                                                                                                                                                                                                 DBA  ¥-1
+                                                                                                                                                                                                                                 saA,x-i
+                                                                                                                                                SourceEndSt
+                                                                                                                                                Dest
+                                                                                                   lO
+              (1 Opcode)                                                                                                                                                                     1                                                        10                1
+                                                                                                   PCH
+                                                                                                                                                                                n            1
+                                                                                                   PBR
+                                                                                                   lO                                           Dest Star                                                                                             Op Code          1
+                                                                                                                                                                                                     1        0         1
+                                                                                                                                                                                                     1        0         1                             DBA              )
+                                                                            OS'2
+                                                                            PBRPC                  Ne*OoC                                                                                            1         1        0                             SBA              1
+                                                                                                                                                                                                                                 PBR PC-1
+                                                                                                                                                                                                                                 DBA,V-l
+                                                                            OS'3                   PCL
+                                                                                                                                                                                                                                 PBR PC-2             Source Data      i
+                                                                            PBRPC                                                                                                                    1         1        0        DBA Y.I
+  ?id        Slack (Reiurr                                                                                                                                                                                                                            Desi Data        0
+                                                                                                                                                                                                     1        0         0
+             Subroulir^ei «                                                 OS-4                   Op Code                                                                                                                                            10               1
+                                                                                                                                                                                                     T        0         0        SBAX-2
+                                                                                                                                                                                                                                 DBA, ¥'2
+             |RTS|                                                          PBR PC-1                                                                                                                                                                  10               1
+                                                                                                   PCH
+                                                                                                                                                                                                     1        1         1        DBA¥-?
+             (1 Op Code I                                                   PBR PC'I                                                                                                                                             PBRPC- 3
+                                                                                                                                                                                                                                 DBAY-2               Next Op Code     I
+                                                                                                  lO                                                                            _'           1
+                                                                                                  lO
+                                                                            OSM
+                                                                            PBR PC
+                                                                            OS-2
+                                                                            PBRPC
+•2le         Slack iHelurn from                                             OS-2                  Opcode                          1 1 1 Add 1 Dyte (for immediate only) lof M 0 oi X 0 (i e 16 bit dal                               I add 1 cycle for M 0 or X 0
+             Subroulirie Lorigj >                                                                 Op Code
+             (RTL)                                                                                                                (2i Add t cycle for direct register low (DL) not equal 0
+                                                                            PBR PC-1
+             (1 Op Code)                                                    PBR PC-1              NEW        PCL                  (3i Speciaicaseloiaborlinginstruction Thisisthelasl cycle wh                                       n may oe aborted or the Siaiu
+                                                                                                  10                                  PBR 01 DBR registers *ill oe updated
+             ( 1 Dyle)
+                                                                                                  Reg
+                                                                                                  to
+                                                                                                  NEW  PCH
+                                                                                                  Ne.tOpC                         I-)) Add 1 cyc)e (or indexing across page boundaries, or wine, c
+                                                                                                  Rpg
+                                                                            OS-2 PC
+                                                                            PBR
+                                                                                                  10
+                                                                                                  NEW        PBR                       emulation mode, Ihis cyde conlams invalid addresses
+                                                                            OS'3 PBR PC
+                                                                            NEW
+  211        Slack (Push) ■                                                 OS-i
+                                                                                                  Op Code                                                     brancri is taken aci
+             (PHPPHA PHY PHX                                                                                                      i6i Add                                               ss page boi
+             PHD PHK PhBI                                                   PBflPC-1                                              1 71 Subi                  :le for 6502 emulate
+                                                                                                                                                 c^cie
+             1 7 Op Codes)
+             I ' byte)                                                                                                            IBI     Add   1 cycle lor REPSEP
+             l3and 4cycles>                                                                                                       i9i Wail al cycle 2 lor 2 cycles after S
+                                                                            PBR PC
+ 2ig         Stack iPuit) ■                                                                       OpC                            (10) R/W remains rttghdu'ing Reset
+             iPLP PLA PLV.PLX PLD PLS                                       PBRPC        ■!
+             (Oilte.enl inar N6502i                                                                                              10
+             l6 Op Codes)                                                   PBHPC-1
+             (' byio)
+             (4 and 5 cycles)                                               PBR PC                                          *AVH
+                                                                            OS'l
+                                                                            OS-2                                                  AOsolule AdOre ss Vec
+*2ih         Stac* (Pusfi Effective
+                                                                                                                            AAVL Absoiule Addre
+                                                                                                                                C Accumulator
+             I ' Op Cooel                                                   PBR PC- 1
+                                                                            OD-DO                                               0 Direct Reg.sler k Aadr
+             (Jbyies)                                                                                                                    Destination Ban
+                                                                            PBfl PC-'                                         ION
+                                                                                                                              IDL        Data Bank Heg-
+             IS anO 7 cycles)                                               OD-DO-1                                          PBR
+                                                                                                                                         Direct Oitsei
+                                                                                                                               DO
+                                                                                                                             DBA         Immediate Dala
+                                                                            PBR PC                                                                       High
+                                                                                                                                         Immediate Data Low
+*2ip Slack (Piisti Etlective                                                                      lO                         DBR
+     Absolute Address) i                                                                                                                 fntemai Operali
+     IPEAI                                                                  PBR PC-1                                                                            le'
+                                                                            PBR PC-2                                               P     Status Register
+     ; ) Op Code!                                                                                                                        Program Bank Regisle
+     1 3 bytes)
+
+                                                                            PBR PC
+*2i)         Slack (Pusn Etiecit.e
+             Program Coufite- Relal
+             Add'essi •
+                                                                                                                                 SO stack O'fset
+             (PER)                                                          PBR PC-1
+                                                                                PC-2                                                                           an
+             |i Op Code]                                                    PBR PC-2
+             ODytes)                                                                                                                     Ne* w65Cai6 802 Addressing M
+             (6cyciesi                                                                                                                   Ne* W6bCa^ Addressing Modes
+                                                                            PBRPC
+ *22         Slack Relative d,a                                                                                                          NMOS 6502 Addressing Modes
+             lORA AND EOR ADL                                                                     Op
+                                                                                                  SO Cod
+             SfA lDA CMPSDC)                                                PBR PC-1              Data Lo
+                                                                                                  Data Hig
+             (9 Op Codes)                                                   PBR PC-1
+             l2Dytes|                                                       O.S-SO
+                                                                            OS'SO-i
+
+
+
+
+                                                                                                                                  Chapter 10 The 65C816 Microprocessor                                                                                                          231
+
+
+
+                                                                                                                                                                                                                                                                                      ^
+

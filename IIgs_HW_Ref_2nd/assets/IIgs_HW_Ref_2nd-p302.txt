@@ -1,0 +1,71 @@
+       Table E-18*       Secondary I/O memory locations
+                                 Address
+
+Soft switch              Dec                Hex             Definition
+
+SPKR                     49200              $C030           Toggle speaker (read only).
+CLRANO                   49240              $C058           Clear annunciator 0.
+SETANO                                      $C059           Set annunciator 0.
+                         49241
+CLRANl                                      $C05A           Clear annunciator 1.
+                         49242
+                         49243
+SETANl                                                      Set annunciator 1.
+                                            $C05B
+CLRAN2                                      $C05C           Clear annunciator 2.
+                         49244
+SETAN2                   49245              $C05D           Set annunciator 2.
+CLRAN3                   49246              $C05E           Clear annunciator 3-
+SETAN3                   49247                              Set annunciator 3.
+                                            $C05F
+BUTN3                                                       Read switch 3 (read only).
+                         49248
+BUTNO                    49249              $C060
+                                                            Read switch 0 (read only).
+                                            $C06l
+BUTNl                    49250                              Read switch 1 (read only).
+                                            $C062
+                                            $C063
+BUTN2                    49251                              Read switch 2 (read only).
+PADDLO                                      49252           Read analog-input 0.
+                         $C064              49253
+PADDLl                   $C065                              Read analog-input 1.
+PADDL2                                      49254           Read analog-input 2.
+                         $C066              49255
+PADDL3                                                      Read analog-input 3-
+                         $C067
+PTRIG
+                         49264              $C070           Analog-input reset.
+• Table 7-15
+
+
+
+       Table E-19*       Peripheral-card RAM memory locations
+                                                            Slot number
+Base
+address              1              2               3            4          5             6       7
+
+
+$0478                $0479          $047A           $047B      $047C                      $047E
+$04F8                $04F9                                                  $047D                 $047F
+                                    $04FA           $04FB      $04FC        $04FD
+$0578                $0579          $057A                                                 $04FE   $04FF
+                                                    $057B      $057C        $057D         $057E
+$05F8                $05F9                                                                        $057F
+                                    $05FA           $05FB
+$0678                $0679                                     $05FC        $05FD                 $05FF
+                                    $067A           $067B      $067C        $067D         $05FE   $067F
+$06F8                $06F9          $06FA                                                 $067E
+                                                    $06FB      $06FC
+$0778                $0779          $077A           $077B                   $06FD         $06FE   $06FF
+                                                               $077C        $077D                 $077F
+$07F8                $07F9                                                                $077E
+                                    $07FA           $07FB      $07FC
+                                                                            $07FD         $07FE   $07FF
+   Table 8-5
+
+
+
+
+278         Apple IIGS Hardware Reference
+

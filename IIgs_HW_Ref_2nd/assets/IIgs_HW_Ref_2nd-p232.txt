@@ -1,0 +1,52 @@
+      Table 10-1       Some 6500 family ties
+
+                                                      65C02     65C816
+Characteristic                             6502                   24t
+
+Construction                               NMOS       CMOS      CMOS
+                                                                16
+ALU bits                                   8161975*   816
+                                                        1983*     1985*
+Address bus bits
+Data bus bits                              8 13       815       8
+                                                                16M
+Maximum memory                             64K        64K
+                                           256        256       64K
+Largest stack                                          178      256
+Defined opcodes                            151
+Addressing modes                                      No        24
+                                                                Yes
+Relocatable direct (zero) page?            No
+                                                      Yes       Yes
+6502 software compatible?                  Yes
+                                           No                   Yes
+Fast block-move instructions?                         No
+
+* Year available.
+t High 8 bits multiplexed onto data bus.
+
+
+
+
+The l6-bit 65C816
+
+In the Apple IlGS, the 65C816 normally operates in either of two modes: 6502 emulation
+mode or 65C816 native mode. Figure 10-2 shows the sizes of the 65C8l6's internal registers
+in emulation mode and in native mode. In emulation mode, the accumulator and Index
+registers are 8 bits wide, and existing Apple II programs run the same as they do on any
+other Apple II model. In native mode, the accumulator and Index registers are 16 bits
+wide. The 65C816 also has several new and more powerful addressing modes that take
+advantage of its 24-bit addressing. The new addressing modes operate in either native
+mode or emulation mode, although the shorter registers in emulation mode make some of
+the new addressing inodes ineffective.
+
+
+♦     Note: Native mode can also work with 8-bit data registers with an additional
+      accumulator, the B register. Apple does not recommend 8-bit native mode, but some
+      internal routines use it, and developers are free to use it if they choose.
+
+
+
+
+208       Apple IlGS Hardware Reference
+

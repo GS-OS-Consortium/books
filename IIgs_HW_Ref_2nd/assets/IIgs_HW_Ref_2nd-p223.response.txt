@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 223
+folio: "199"
+---
+
+:::{figure} figures/figure-8-11.png
+:label: fig-8-11
+/DMA read and write timing
+:::
+
+:::{table} /DMA read and write timing parameters
+| Number | Description | Minimum\* | Maximum\*
+| 1 | /DMA low from ø0 low | | 120
+| 2 | /DMA high from ø0 low | | 120
+| 3 | A15–A0 and R/W float from /DMA | | 30
+| 4 | DMA address and A2R/W valid before<br>ø0 goes high | 300 | 
+| 5 | DMA address and A2R/W hold time | 10 | 
+| 6 | /DMA high to A15–A0 and A2R/W active | | 30
+| 7 | DMA address valid to /M2SEL low | | 30
+| 8 | DMA address float to /M2SEL high | | 30
+| 9 | ø0 high to write data valid | 100 | 
+| 10 | DMA write data hold time | 10 | 
+| 11 | DMA read data setup time | 125 | 
+| 12 | DMA read data hold time | | 30
+:::
+
+\* Time in nanoseconds.

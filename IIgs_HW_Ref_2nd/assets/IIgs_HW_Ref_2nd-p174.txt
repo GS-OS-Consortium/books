@@ -1,0 +1,82 @@
+      Figure 7-1           I/O components of the Apple IlGS described in this chapter
+
+                                                    Slots   1
+
+
+      Game
+       port        Multiplexer
+
+
+        O
+              \E558
+                                            Slotmaker
+
+                                                                                                         Digital-to-analog
+                                                                                                            converters
+                                                                                                                                                   3000       /
+                                                                                                                                             Analog
+                                                                                                                                                videoRGB
+                                                                                                                                Video
+                                                                                               Video
+                                                                                                                                                      oooo )
+                                                                 128KRAM                    Graphics
+                                        Mega II                                            Controller                        amplifiers
+
+                                                                                                                                NTSC
+
+                                                                 Real-time
+                                                                   clock
+                                                                                                                             generator
+                                                                                                                                             video
+                                                                                                                                          Coinposite
+
+                                                                                                                                  >;;
+                                                                                                                    only )
+                                                                                                              (256K Apple IIGS
+                                                                                                       ADB                                Sound
+                                                                                                       GLU         Retrofit                GLU
+                                                                                                                   ke)'pad
+                                                        Serial
+                                                  Communications
+                                                     Controller
+                                                                              IWM                                    D
+                                                                                                   ADB
+                                                                                                                     EE"x
+                                                                                                                     Er-i                                     R.AM
+                                                                                                 controller              only) Q.           Ensoniq
+
+
+                                                                                                   micro-
+                                                                                                                                             DOC          i64K
+                                                                   . .   \ oooooooooo      J                        Retrofit
+                                                                Serial \ ooooooooo /
+                128Kor
+                                                                port B      Disk                  Desktop      (2=)6K Apple IIGS
+                                                                                                                   keyboard
+               256k ROM      Memory
+                                                                                                                                          Audio       ir/,.          I
+
+                                                                                                                               External
+                            expansion
+                               slot                                                                Apple
+                                                                                                    Bus
+
+                                                                                                                               speaker
+                                                                                                                                                               speaker
+                                                                                                                                          jimplJReiJ-D
+                                                                                    port
+
+
+
+
+The disk port
+
+The Apple IlGS uses a disk-port connector, located on the back of the computer, which is
+compatible with all 3.5-inch Apple 11 disk drives and most 5.25-inch Apple II disk drives. The
+firmware routines within the ROM make communicating with the disk drives reliable and
+consistent.
+
+
+
+150         Apple IlGS Hardware Reference
+

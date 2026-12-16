@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 202
+folio: "178"
+---
+
+:::{note} **Note:** Normally the system should be running at 1.024 MHz when performing DMA; otherwise, DMA to I/O or Mega II video areas will not work properly. However, DMA can be performed while the system is running fast as long as the following warnings are heeded:
+- Only high-speed RAM or ROM can be accessed (access to I/O, video, or the Mega II banks does not work properly).
+- Fast DMA may cause a repeated cycle to occur to the location currently being accessed by the processor. This repetition could cause a malfunction if the processor is accessing I/O when the DMA occurs; however, a repeated access to a RAM or ROM location will have no effect. The 65C816 can be stopped indefinitely for DMA and does not require any processor refresh cycles from a DMA card.
+:::
+
+## Expansion-slot signals
+
+Many of the expansion-slot signals can be grouped into three general categories:
+
+- those that constitute and support the address bus
+- those that constitute and support the data bus
+- those that support the functions of DMA and interrupts
+
+These signals are described in the following paragraphs. For additional information, refer to the **schematic diagrams** in the addendum at the back of the book.
+
+### The buffered address bus
+
+The microprocessor's address bus is buffered by two 74HCT245 octal three-state bidirectional buffers. The 65C816 R/W line is also buffered. The FPI disables these buffers when requested by any peripheral card so that peripheral DMA circuitry can control the address bus. The DMA address and A2R/W signals supplied by a peripheral card must be stable all during ø0 of the instruction cycle. (Refer to the timing diagram in Figure 8-11 shown later in this chapter.)
+
+Another signal that can be used to disable normal operation of the {iigs}`Apple IIGS` is /INH. Pulling /INH low disables all the memory in the {iigs}`Apple IIGS` except the part in the I/O space from $C000 to $CFFF. A peripheral card that uses either /INH or /DMA must observe proper timing; in order to disable RAM and ROM properly, the disabling signal must be stable all during ø0 of the instruction cycle. (Refer to the timing diagram in Figure 8-10 shown later in this chapter).
+
+The peripheral devices should use /IOSEL and /DEVSEL as enables. Most peripheral-card ICs require their enable signals to be present for a certain length of time before data are strobed into or out of the device. Remember that /IOSEL and /DEVSEL are asserted only during ø0 high.

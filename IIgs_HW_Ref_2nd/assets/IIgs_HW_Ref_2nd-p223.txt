@@ -1,0 +1,59 @@
+      Figure 8-11        /DMA read and write timing
+
+
+
+                                                        r                                                          •10
+
+
+  /DMA
+                           X                                                        "^
+
+  A 15-AO,
+                                     C
+  A2R/W      ■
+
+
+  /M2SEL
+                                                                                               r      — 12
+
+
+
+  DMA (write data)
+
+
+
+  DMA (read data)                                           ^:
+                                                                                                             r-.
+                                                        y//////////A'                ■11-      W7^77777.
+                                                                                                -j
+
+
+      Table 8-11        /DMA read and write timing parameters
+Number               Description                                                                                         0
+                                                                                     120
+  1                  /DMA low from 0O low                            Minimum*      Maximiun*
+                                                                                     120
+  2                  /DMA high from 0O low
+  3                  A15-A0 and R/W float from /DMA
+  4                  DMA address and A2R/W valid before
+                     0O goes high                                        10
+  5                  DMA address and A2R/W hold time
+  6                                                                     300
+                     /DMA high to A15-A0 and A2R/W active
+  7                  DMA address valid to /M2SEL low                                     30
+  8                  DMA address float to /M2SEL high
+                                                                        100
+  9                  0O high to write data valid                         10
+10                                                                      125
+                     DMA write data hold time                                            30
+11                   DMA read data setup time                                            30
+12                   DMA read data hold time
+                                                                                         30
+  Time in nanoseconds.
+
+
+
+
+                                                                CHAPTER 30
+                                                                         8      I/O Expansion Slots    199
+

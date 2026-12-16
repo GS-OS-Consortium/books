@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 242
+folio: "218"
+---
+
+:::{table} AC Characteristics (W65C816): VDD = 5 0V ±5%, Vss = 0V, TA = 0° C to +70° C
+| Parameter | Symbol | 2 MHz Min | 2 MHz Max | 4 MHz Min | 4 MHz Max | 6 MHz Min | 6 MHz Max | 8 MHz Min | 8 MHz Max | Unit
+|---|---|---|---|---|---|---|---|---|---|---
+| Cycle Time | $t_{CYC}$ | 500 | DC | 250 | DC | 167 | DC | 125 | DC | nS
+| Clock Pulse Width Low | $t_{PWL}$ | 0 240 | 10 | 0 120 | 10 | 0 080 | 10 | 0 060 | 10 | $\mu$S
+| Clock Pulse Width High | $t_{PWH}$ | 240 | — | 120 | — | 80 | — | 60 | — | nS
+| Fall Time, Rise Time | $t_F, t_R$ | — | 10 | — | 10 | — | 5 | — | 5 | nS
+| A0-A15 Hold Time | $t_{AH}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS
+| A0-A15 Setup Time | $t_{ADS}$ | — | 100 | — | 75 | — | 60 | — | 40 | nS
+| BA0-BA7 Hold Time | $t_{BH}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS
+| BA0-BA7 Setup Time | $t_{BAS}$ | — | 100 | — | 90 | — | 65 | — | 45 | nS
+| Access Time | $t_{ACC}$ | — | 365 | — | 130 | — | 87 | — | 70 | nS
+| Read Data Hold Time | $t_{DHR}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS
+| Read Data Setup Time | $t_{DSR}$ | 40 | — | 30 | — | 20 | — | 15 | — | nS
+| Write Data Delay Time | $t_{MDS}$ | — | 100 | — | 70 | — | 60 | — | 40 | nS
+| Write Data Hold Time | $t_{DHW}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS
+| Processor Control Setup Time | $t_{PCS}$ | 40 | — | 30 | — | 20 | — | 15 | — | nS
+| Processor Control Hold Time | $t_{PCH}$ | 10 | — | 10 | — | 10 | — | 10 | — | nS
+| E, MX Output Hold Time | $t_{EH}$ | 10 | — | 10 | — | 5 | — | 5 | — | nS
+| E, MX Output Setup Time | $t_{ES}$ | 50 | — | 50 | — | 25 | — | 15 | — | nS
+| Capacitive Load (Address, Data, and R/W) | $C_{EXT}$ | — | 100 | — | 100 | — | 35 | — | 35 | pF
+| $\overline{\text{BE}}$ to High Impedance State | $t_{BMZ}$ | — | 30 | — | 30 | — | 30 | — | 30 | nS
+| $\overline{\text{BE}}$ to Valid Data | $t_{BVD}$ | — | 30 | — | 30 | — | 30 | — | 30 | nS
+:::
+
+:::{figure} figures/timing-diagram-w65c816.png
+:label: fig-timing-diagram-w65c816
+Timing Diagram (W65C816)
+:::
+
+### Timing Notes:
+
+1 Voltage levels are $V_L \le 0 4V$, $V_H \ge 2 4V$.
+2 Timing measurement points are `$0` 8V$ and `$2` 0V$.

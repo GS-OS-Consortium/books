@@ -1,0 +1,59 @@
+computer for a short period of time. Data in          disk drive: A computer peripheral device that
+memory may be directly accessed without the           stores digital data on a revolving magnetic
+time-consuming usual handshaking and                  surface. Disk drives may be floppy disk drives
+protocol.                                             (which use a removable, flexible mylar disk as the
+                                                      medium) or hard disk drives (which use a fixed
+directory: A file that contains a list of the names
+and locations of other files stored on a disk.        aluminum platter as the medium). Disk drives
+                                                      retain the information after the computer is
+Directories are either volume directories or
+                                                      turned off, but are capable of altering the data as
+subdirectories. A directory is sometimes called a
+catalog.                                              requested by the computer program.
+                                                      disk operating system: An operating system
+directory file: A directory. One of the two
+                                                      whose principal function is to manage files and
+principal categories of ProDOS 16 files.              communication with one or more disk drives.
+Directory files contain specially formatted
+                                                      DOS and ProDOS are two families of Apple II
+entnes that give the names and disk locations of
+other files.                                          disk operating systems.
+
+                                                      Disk II drive: A type of disk drive made and
+direct page: A page (256 bytes) of bank $00 of
+                                                      sold by Apple Computer, Inc. for use with the
+Apple IlGS memory, any part of which can be
+                                                      Apple II, Apple II Plus, and Apple lie. It uses
+addressed with a short (l-byte) address because       5.25-inch disks.
+its high-address byte is always $00 and its
+middle-address byte is the value of the 65C816        dithering: A technique for alternating the values
+direct register. Coresident programs or routines      of adjacent pixels to create the effect of
+can have their own direct pages at different          intermediate values. Dithering can give the
+locations. The direct page corresponds to the         effect of shades of gray on a black-and-white
+6502 processor's zero page. The term direct page      display, or more colors on a color display.
+is often used informally to refer to any part of
+                                                      DMA: See direct memory access.
+the lower portion of the direct-page/stack
+space.                                                DOC: See Digital Oscillator Chip.
+
+direct-page/stack space: A portion of bank $00        DOS: Acronym for disk, operating system. An
+of Apple IlGS memory reserved for a program's         Apple II disk operating system.
+direct page and stack. Initially, the 65C816
+                                                      Double Hi-Res: A high-resolution graphics
+processor's direct register contains the base
+address of the space, and its stack register          display mode on Apple II computers with at least
+contains the highest address. In use, the stack       128K of RAM, consisting of an array of points 560
+                                                      wide by 192 high with 16 colors.
+grows downward from the top of the direct-
+page/stack space, and the lower part of the
+                                                      dynamic ROM: A form of read-only memory
+space contains direct-page data.                      (ROM) in which data is retained in memor>' while
+direct register: A hardware register in the           the computer power is off, but is lost as soon as
+65C816 processor that specifies the start of the      the system is turned on.
+direct page.
+
+
+
+
+                                                                                       Glossary         285
+

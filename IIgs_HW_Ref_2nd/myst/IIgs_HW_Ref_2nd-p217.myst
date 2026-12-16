@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 217
+folio: "193"
+---
+
+When SETSLOTCXROM is on, the I/O memory space from `$C100` to `$C7FF` is allocated to the expansion slots, as described earlier in this chapter, in the section "Peripheral-Card ROM Space." Setting SETINTCXROM disables the peripheral-card ROM and selects built-in ROM in all of the I/O memory space except the space from `$C000` to `$C0FF` (used for soft switches and data I/O).
+
+:::{note} Setting SETINTCXROM
+enables built-in ROM in all of the I/O memory space (except the soft-switch area), including the `$C300` space, which contains the 80-column firmware.
+:::
+
+### Developing cards for slot 3
+
+In the original Apple IIe firmware, the internal slot 3 firmware was always switched on if there was an **80-column text card** (either 1K or 64K) in the auxiliary slot. This means that peripheral cards with their own ROM were effectively switched out of slot 3 when the system was turned on.
+
+In the {iigs}`Apple IIGS`, only the Control Panel may determine whether or not the peripheral card in slot 3 is selected.
+
+When programming for cards in slot 3:
+- You must support the AUXMOVE and XFER firmware routines. See the *Apple IIGS Firmware Reference* for information on these routines.
+- Don't use unpublished entry points into the internal $Cn00 firmware, because they may change in future Apple II firmware versions.
+- If your peripheral card is a **character I/O device**, you must follow the Pascal 1.1 firmware protocol. See the *Apple IIGS Firmware Reference* for more information.
+
+### Interrupts
+
+The original Apple IIe offered little firmware support for interrupts. The {iigs}`Apple IIGS` firmware provides improved interrupt support. Interrupts are easiest to use with ProDOS and Pascal 1.2 because they have interrupt support built in. DOS 3.3 has no built-in interrupt support.

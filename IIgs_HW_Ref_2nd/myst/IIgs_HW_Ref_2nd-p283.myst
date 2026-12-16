@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 283
+folio: "259"
+---
+
+```
+16215 = $ ?
+16215 - 12288 = 3927         12288 = $7000
+ 3927 -  3840 =    87         3840 = $ F00
+   87 -    80 =     7           80 = $  50
+            7     7 = $  7
+            
+     16215 = $7F57
+```
+
+### Hexadecimal and negative-decimal numbers
+
+If a number is larger than decimal 32,767, Applesoft BASIC allows you to use the negative-decimal equivalent of the number. Table D-4 is set up to make it easy for you to convert a hexadecimal number directly to a negative-decimal number.
+
+:::{table} Hexadecimal to negative-decimal conversion
+| Digit | `$x000` | $`$0x00` | $`$00x0` | $`$000x`
+| --- | --- | --- | --- | ---
+| | 0 | 0 | 0 | -1
+| E | -4,096 | -256 | -16 | -2
+| D | -8,192 | -512 | -32 | -3
+| C | -12,288 | -768 | -48 | -4
+| B | -16,384 | -1,024 | -64 | -5
+| A | -20,480 | -1,280 | -80 | -6
+| 9 | -24,576 | -1,536 | -96 | -7
+| 8 | -28,672 | -1,792 | -112 | -8
+| 7 | | -2,048 | -128 | -9
+| 6 | | -2,304 | -144 | -10
+| 5 | | -2,560 | -160 | -11
+| 4 | | -2,816 | -176 | -12
+| 3 | | -3,072 | -192 | -13
+| 2 | | -3,328 | -208 | -14
+| 1 | | -3,584 | -224 | -15
+| 0 | | -3,840 | -240 | -16
+:::
+
+To perform this conversion, write down the four decimal numbers corresponding to the four hexadecimal digits (0's included). Then add their values (ignoring their signs for a

@@ -1,0 +1,75 @@
+      Functional Description
+      The W65C802 ofters the design engineer the opportunity to utilize both                           dress. The register value is multiplexed with tf>e data value and Is present
+      existing software programs and hardware configurations, while also                      on the Data/ Address lines during the first half of a data transfer memory
+      achieving the added advantages ot increased register lengths and faster                 cycle for the W65C81 6. The Data Bank Register is initialized to zero dur-
+                                                                                              Direct      (D)
+                                                                                                  ing Reset.
+      execution times. The W65C802's "ease of use" design and implementa-
+           tion features provide the designer with increased flexibility and reduced
+      implementation costs In the Emulation mode, the W65C802 not only
+                                                                                              The 16-bit Direct Register provides an address offset for all instructions
+      offers software compatibility, but is also hardware (pm-to-pin) com-                    using direct addressing. The effective bank zero address is formed by
+                 patible with 6502 designs .plus it provides the advantages of 16-bit
+                                                                                              adding the 8-bit instruction operand address to the Direct Register. The
+      rnternal operation in 6502-compatible applications The W65C802 is an                    Direct Register is initialized to zero during Reset.
+      excellent direct replacement microprocessor for 6502 designs.
+      The W65C816 provides the design engineer with upward mobility and                       Index (X and Y)
+      software compatibility in applications where a 16-bit system configura-                 There are two Index Registers (X and Y) which may be used as general
+           tion IS desired. The W65C8l6's 16-bit hardware configuration, coupled              purpose registers or to provide an index value for calculation of the ef-
+      with current software allows a wide selection of system applications. In                         fective address. When executing an instruction with indexed addressing.
+      the Emulation mode, the W65C816 offers many advantages, including                       the microprocessor fetches the opcode and the base address, and then
+      full software compatibility with 6502 coding In addition, the W65C816*s                 modifies the address by adding the Index Register contents to the ad-
+      powerful instruction set and addressing modes make it an excellent                             dress prior to performing the desired operation, Pre-indexing or post-
+      choice tor new 16-bit designs.                                                          indexing of indirect addresses may be selected. In the Native mode (E=0).
+      internal organization of the W65C802 and W65C816 can be divided into                    both Index Registers are 16 bits wide (providing the Index Select Bit (X)
+                                                                                              equals zero). If the Index Select Bit (X) equals one, both registers will be
+      two parts. 1 ) The Register Section, and 2) The Control Section. Instruc-
+             tions (or opcodes) obtained from program memory are executed by                  8 bits wide, and the high byte is forced to zero.
+      implementing a series of data transfers withm the Register Section.                     Processor Status (P)
+      Signals that cause data transfers to be executed are generated within the               The 8-bit Processor Status Register contains status flags and mode select
+      Control Section, Both the W65C802 and the W65C816 have a 16-bit                         bits. The Carry (C). Negative (N). Overflow (V). and Zero (Z) status flags
+      internal architecture with an 8-bil external data bus                                   serve to report the status of most ALU operations. These status flags are
+                                                                                              tested by use of Conditional Branch instructions. The Decimal (D). IRQ
+      Instruction Register and Decode                                                         Disable {I}. Memory/Accumulator (M), and Index (X) bits are used as
+      An opcode enters the processor on (he Data Bus, and is latched into the                 mode select flags These flags are set by the program to change micro-
+      Instruction Register during the instruction fetch cycle. This instruction                           processor operations.
+      IS then decoded, along with timing and interrupt signals, to generate the
+                                                                                              The Emulation (E) select and the Break {B) flags are accessible only
+      various Instruction Register control signals.
+                                                                                              through the Processor Status Register. The Emulation mode select flag
+      Timing Control Unit (TCU)                                                               IS selected by the Exchange Carry and Emulation Bits(XCE) instruction.
+      The Timing Control Unit keeps track of each instruction cycle as it is ex-              Table l. W65C802 and W65C816 fvlode Comparison, illustrates the
+                 ecuted. The TCU IS set to zero each time an instruction fetch is executed,
+                                                                                              features of the Native (E^O) and Emulation (E=1) modes, The M and X
+      and IS advanced at the beginning of each cycle for as many cycles as is                 flags are always equal to one in the Emulation mode. When an interrupt
+      required to complete the instruction. Each data transfer between regis-                 occurs during the Emulation mode, the Break flag is written to stack
+           ters depends upon decoding the contents of both the Instruction Regis-             memory as bit 4 of the Processor Status Register,
+         ter and the Timing Control Unit
+                                                                                              Program Bank Register (PBR)
+      Arithmetic and Logic Unit (ALU)                                                         The 8-bit Program Bank Register holds the bank address for all instruc-
+      All arithmetic and logic operations take place within the 16-bit ALU. In                      tion fetches The 24-bit address consists of the 16-bit instruction effective
+      addition to data operations, the ALU also calculates the effective address              address and the 8-bit Program Bank address. The register value is multi-
+      for relative and indexed addressing modes. The result of a data operation                           plexed with the data value and presented on the Data/Address lines during
+      IS stored m either memory or an internal register. Carry, Negative, Over-               the first halt of a program memory read cycle. The Program Bank Regis-
+            flow and Zero flags may be updated foliowmg the ALU data operation.                   ter IS initialized to zero during Reset The PHK instruction pushes the
+      Internal Registers (Refer to Programming Model)                                         PBR register onto the Stack
+      Accumulators (A, B, C)                                                                  Program Counter (PC)
+      The Accumulator is a general purpose register which stores one of the                   The 16-bit Program Counter Register provides the addresses which are
+      operands, or the result of most arithmetic and logical operations. In the               used to step the microprocessor through sequential program instruc-
+      Native mode (E 0), when the Accumulator Select Bit (M) equals zero,                            tions. The register is incremented each time an instruction or operand is
+                                                                                              fetched from program memory
+      the Accumulator is established as 16 bits wide (A ' B C) When the
+      Accumulator Select Bit (M) equals one, the Accumulator is 8 bits wide                   Stack Pointer (S)
+      (A). In this case, the upper 8 bits (B) may be used for temporary storage               The Stack Pointer is a 16-bit register which is used to indicate the next
+      in conjunction with the Exchange Accumulator (XBA) instruction                          available location in the stack memory area. It serves as the effective ad-
+      Data Bank Register (DBR)                                                                       dress in stack addressing modes as well as subroutine and interrupt pro-
+      During modes of operation, the 8-bit Data Bank Register holds the de-                                    cessing. The Stack Pointer allows simple implementation of nested sub-
+            fault bank address for memory transfers The 24-bit address is composed                             routines and multiple-level interrupts. During the Emulation mode, the
+      of the 16-bit instruction effective address and the 8-bit Data Bank ad-                 Stack Pointer high-order byte (SH) is always equal to one. The bank ad-
+                                                                                                     dress for all stack operations is Bank zero.
+
+
+
+
+220          Apple IIGS Hardware Reference
+

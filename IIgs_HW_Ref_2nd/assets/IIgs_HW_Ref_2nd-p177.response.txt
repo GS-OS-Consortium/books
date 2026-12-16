@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 177
+folio: "153"
+---
+
+:::{figure} figures/disk-interface-register.png
+:label: fig-disk-interface-register
+Disk Interface register at $C031
+:::
+
+:::{table} Bits in the Disk Interface register
+| Bit | Value | Description
+| 7 | 1 | Read/write head select bit: A 1 in this position selects head 1.
+| | 0 | A 0 selects head 0.
+| 6 | 1 | Disk drive select bit: A 1 in this position selects 3.5-inch disks.
+| | 0 | A 0 selects 5.25-inch disks.
+| 5–0 | — | Reserved; do not modify.
+:::
+
+### The IWM
+
+The disk-port interface is enhanced by the Integrated Woz Machine (**IWM**), which simplifies the microprocessor's task of reading and writing serial group-code recording (GCR) encoded data to and from the disk drives. To perform disk operations, the microprocessor simply reads or writes control and data bytes to or from the IWM.
+
+:::{important}
+Writing directly to the IWM is extremely dangerous. Not only do you run the risk of crashing the operating system, but the potential for damaging data on your system disk is high. It is recommended that you use firmware calls when accessing all disk devices connected to your {iigs}`Apple IIGS`.
+:::
+
+The IWM contains several typical disk support circuits, which make writing data to the disk possible. These are the discriminator, the phase-locked loop, the data separator, and the write current circuitry.

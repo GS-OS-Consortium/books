@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 198
+folio: "174"
+---
+
+:::{table} Expansion slot signals
+| Pin | Signal | Description
+| 1 | /IOSEL | Normally high; goes low during ø0 when the 65C816 addresses location $Cnxx, where $n$ is the connector number. This line can drive 10 LS TTL loads.*
+| 2–17 | A0–A15 | Three-state address bus: The address becomes valid during ø1 and remains valid during ø0. Each address line can drive 2 LS TTL loads.*
+| 18 | A2R/W | Three-state read/write line: Valid at the same time as the address bus; high during a read cycle, low during a write cycle. It can drive 2 LS TTL loads.*
+| 19 | /SYNC | Composite horizontal and vertical sync, on expansion slot 7 only. (This pin has no connection on the other 6 slots.) This line can drive 2 LS TTL loads.*
+| 20 | /IOSTRB | Normally high; goes low during ø0 when the 65C816 addresses a location between $C800 and $CFFF. This line can drive 4 LS TTL loads.
+| 21 | RDY | Input to the 65C816: Pulling this line low during ø1 halts the 65C816 with the address bus holding the address of the location currently being fetched. This line has a 4700-ohm pullup resistor to +5 volts.
+| 22 | /DMA | Input to the address bus buffers: Pulling this line low during ø1 disconnects the 65C816 from the address bus. This line has a 3300-ohm pullup resistor to +5 volts.
+| 23 | INT OUT | Interrupt priority daisy-chain output: Usually connected to pin 28 (INT IN). On slot 7 only, this pin has no connection.
+| 24 | DMA OUT | DMA priority daisy-chain output: Usually connected to pin 27 (DMA IN). On slot 7 only, this pin has no connection.
+| 25 | +5V | +5-volt power supply: A total of 500 mA is available for all peripheral cards.
+| 26 | GND | System common ground.
+| 27 | DMA IN | DMA priority daisy-chain input: Usually connected to pin 24 (DMA OUT). On slot 1 only, this pin has no connection.
+| 28 | INT IN | Interrupt priority daisy-chain input: Usually connected to pin 23 (INT OUT). On slot 1 only, this pin has no connection.
+| 29 | /NMI | Nonmaskable interrupt to 65C816: Pulling this line low starts an interrupt cycle with the interrupt-handling routine at location $03FB. This line has a 3300-ohm pullup resistor to +5 volts.
+:::

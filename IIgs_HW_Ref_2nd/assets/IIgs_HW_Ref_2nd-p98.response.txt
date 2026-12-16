@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 98
+folio: "74"
+---
+
+:::{table} Display soft switches (Continued)
+| Name | Action\* | Location | Function
+| TXTCLR | R/W | $C050 | (49232) | Select standard Apple II graphics mode, or, if MIXSET on, mixed mode.
+| TXTSET | R/W | $C051 | (49233) | Select text mode only.
+| MIXCLR | R/W | $C052 | (49234) | Clear mixed mode.
+| MIXSET | R/W | $C053 | (49235) | Select mixed mode.
+| TXTPAGE1 | R/W | $C054 | (49236) | Select text Page 1.
+| TXTPAGE2 | R/W | $C055 | (49237) | Select text Page 2, or, if SET80COL on, text Page 1 in auxiliary memory.
+| LORES | R/W | $C056 | (49238) | Select Lo-Res graphics mode.
+| HIRES | R/W | $C057 | (49239) | Select Hi-Res graphics mode, or, if SETAN3 is on, select Double Hi-Res graphics mode.
+| CLRAN3 | R/W | $C05E | (49246) | See Table 4-8.
+| SETAN3 | R/W | $C05F | (49247) | See Table 4-8.
+:::
+
+\* $W$ means write anything to the location, $R$ means read the location, $R/W$ means read or write, $R7$ means read the location and then check bit 7, and $R5$ means read the location and then check bit 5.
+
+:::{note} You may not need to deal with these functions by reading and writing directly to the memory locations in Table 4-7. Many of the functions shown here are selected automatically if you use the display routines in the various **high-level languages** on the {iigs}`Apple IIGS`.
+:::
+
+Any time you read a soft switch, you get a byte of data. However, the only information the byte contains is the state of the switch, and this occupies only one bit—bit 7, the high-order bit. The other bits in the byte are always 0.
+
+If you read a soft switch from a BASIC program, you get a value between 0 and 255. Bit 7 has a value of 128, so if the switch is on, the value will be equal to or greater than 128; if the switch is off, the value will be less than 128.

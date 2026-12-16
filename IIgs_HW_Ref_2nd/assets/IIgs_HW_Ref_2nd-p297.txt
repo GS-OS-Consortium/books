@@ -1,0 +1,48 @@
+■                           Lo-Res               colors
+      Table   E-8*                    graphics
+          Nibble value                                    Nibble value
+
+Dec        Hex           Color                    Dec       Hex          Color
+
+
+0                        Black                    8                      Brown
+                                                                         Orange
+           $00                                              $09
+1                        Deep red                109        $08
+           $01                                                           Light gray
+2                        Dark blue               13
+           $02
+3          $03           Purple                  11         $0A          Pink
+4                        Dark green              12         $0B
+           $04           Dark gray                                       Light green
+5          $05                                   15         $0C          Yellow
+6                        Medium blue             14         $0D
+           $06                                                           Aquamarine
+                                                                         White
+7                                                           $0E
+           $07           Light blue
+                                                     $0Fmonitor or television set.
+Note: Colors may vary, depending on the controls on the
+' Table 4-14
+
+
+
+
+      Table E-9*            Hi-Res graphics colors
+Bits 0-6                                    Bit 7 off             Bit 7 on
+
+
+Adjacent columns off                         Black 1              Black 2
+Even columns on                              Purple               Blue
+                                                                  Orange
+Odd columns on                               Green
+Adjacent columns on                          White 1              White 2
+
+Note: Colors may vary, depending on the controls on the monitor or television set.
+• Table 4-15
+
+
+
+
+                                                                          Appendix E   Frequently Used Tables   273
+

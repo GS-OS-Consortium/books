@@ -1,0 +1,59 @@
+control registers: Special registers that            desktop user interface: The visual appearance
+programs can read and write, similar to soft         of a program and the way in which it interacts
+switches. The control registers are specific         with the user. In applications that use the
+locations in the I/O space ($Cxxx) in bank $E0;      desktop user interface, commands appear as
+they are accessible from bank $00 if I/O             options in pull-down menus, and material being
+shadowing is on.                                     worked on appears in rectangular areas of the
+                                                     screen called windows. The user selects
+Control-Reset: A combination keystroke on            commands or other material by using the mouse
+Apple II computers that usually causes an
+                                                     to move a pointer around on the screen.
+Applesoft BASIC program or command to stop
+immediately.                                         device: A piece of equipment (hardware) used in
+                                                     conjunction with a computer and under the
+CPU: See central processing unit and
+microprocessor.                                      computer's control. Also called a peripheral
+                                                     device because such equipment is often
+cursor: A graphic icon displayed by the              physically separate from, but attached to, the
+operating system or application program that         computer.
+indicates where the next input from the user is
+                                                     device driver: A program that manages the
+expected. Different styles of cursors are used       transfer of information between the computer
+with the Apple IlGS: an arrow, an underbar, a
+                                                     and a peripheral device.
+vertical bar, and an inverse video block.
+data: Information transferred to or from or          digital: Descriptive of that which uses signals
+                                                     representing characters or numbers, signals being
+stored in a computer or other mechanical
+                                                     of discrete rather than continuously variable
+communications or storage device.
+                                                     values, or those produced by pulses of one
+data block: A 512-byte portion of a ProDOS l6        current or voltage value.
+standard file that consists of whatever kind of
+                                                     Digital Oscillator Chip (DOC): An integrated
+information the file may contain.
+                                                     circuit in the Apple IlGS that contains 32 digital
+decimal: A method of numeric representation          oscillators, each of which can generate a sound
+using a base-10 system. Valid digits are 0 through   from stored digital waveform data in a
+9. Compare hexadecimal, binary.                      wavetable.
+
+delete key: A key on the upper-right corner of       DIN: Acronym for Deutsche Industrie Normal, a
+the Apple He, Apple lie, and Apple IlGS              European standards organization.
+keyboards that erases the character immediately
+                                                     DIN connector: A type of connector with
+preceding (to the left of) the cursor. Similar to
+                                                     multiple pins inside a round outer shield.
+the Macintosh Backspace key.
+                                                     direct memory access (DMA): A means of fast
+desk accessories: Small, special-purpose             data transfer into or out of computer memory to
+programs that are available to the user regardless   or from a computer peripheral. A peripheral
+of which application is running. The Control
+                                                     device, usually a card in a peripheral I/O
+Panel is an example of a desk accessory.
+                                                     expansion slot, puts the 65C816 microprocessor
+                                                     in an idle state, and takes control of the
+
+
+
+284      Apple IlGS Hardware Reference
+

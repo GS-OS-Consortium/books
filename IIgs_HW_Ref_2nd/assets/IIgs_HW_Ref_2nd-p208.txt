@@ -1,0 +1,55 @@
+    The memory spaces allocated for the peripheral cards are described below. These
+                                                                                            memory
+    spaces are used for small dedicated programs such as I/O drivers. Peripheral cards
+                                                                                             that
+    contain their own driver routines in firmware are called intelligent periphera
+                                                                                   ls. They make it
+    possible for you to add peripheral hardware to your Apple IlGS without having
+                                                                                        to change
+    your programs, provided that your programs follow normal practice for data input
+    output.                                                                                  and
+
+
+  Peripheral-card I/O space
+
+  Each expansion slot has the exclusive use of l6 memory locations for data input
+                                                                                   and output
+  m the memory space beginning at location $C090. Slot 1 uses locations $C090 through
+                                                                                        $C09F
+  slot 2 uses locations $COAO through $COAF, and so on through location $COFF as
+  Table 8-3.                                                                      shown in
+
+ These memory locations are used for different I/O functions, depending
+                                                                               on the design of
+ each peripheral card. Whenever the Apple IlGS addresses one of the 16 I/O location
+                                                                                         s
+ allocated to a particular slot, the signal on pin 41 of that slot, called /DEVSEL
+                                                                                   , switches to
+ the active (low) state. This signal can be used to enable logic on the peripher
+                                                                                  al card that uses
+ the four low-order address lines (AO through A3) to determine which of its
+ being accessed.                                                                 16 I/O locations is
+
+
+
+      Table 8-3        Peripheral-card I/O memory locations enabled by /DEVSEL
+ Slot             Locations           Slot         Locations
+
+1               $C090-$C09F           5            $CODO-$CODF
+2               $COAO-$COAF           6            $COEO-$COEF
+3               $COBO-$COBF           7            $COFO-$COFF
+4               $COCO-$COCF
+
+
+Peripheral-card ROM space
+
+One 256-byte page of memory space is allocated to each accessor}' card. This space
+normally used for read-only memory (ROM or PROM) on the card, and contains           is
+                                                                              driver
+programs that control the operation of the peripheral device connected to the card
+
+
+
+
+184       Apple IlGS Hardware Reference
+

@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 282
+folio: "258"
+---
+
+Use Table D-3 to determine the decimal weight of a hexadecimal digit in each of four places.
+
+:::{table} Hexadecimal and decimal powers
+| Digit | `$x000` | `$0x00` | `$00x0` | `$000x`
+| --- | --- | --- | --- | ---
+| F | 61,440 | 3,840 | 240 | 15
+| E | 57,344 | 3,584 | 224 | 14
+| D | 53,248 | 3,328 | 208 | 13
+| C | 49,152 | 3,072 | 192 | 12
+| B | 45,056 | 2,816 | 176 | 11
+| A | 40,960 | 2,560 | 160 | 10
+| 9 | 36,864 | 2,304 | 144 | 9
+| 8 | 32,768 | 2,048 | 128 | 8
+| 7 | 28,672 | 1,792 | 112 | 7
+| 6 | 24,576 | 1,536 | 96 | 6
+| 5 | 20,480 | 1,280 | 80 | 5
+| 4 | 16,384 | 1,024 | 64 | 4
+| 3 | 12,288 | 768 | 48 | 3
+| 2 | 8,192 | 512 | 32 | 2
+| 1 | 4,096 | 256 | 16 | 1
+:::
+
+To convert a hexadecimal number to a decimal number, find the decimal numbers corresponding to the positions of each hexadecimal digit. Write them down and add them up. For example:
+
+$`$3C` = ?
+$`$30` = 48
+`$0C` = 12
+--
+$`$3C` = 60
+
+$`$FD47` = ?
+$`$F000` = 61440
+$$ D00 = 3328
+$ 40 = 64
+$ 7 = 7
+--
+$`$FD47` = 64839
+
+To convert a decimal number to hexadecimal, subtract from the decimal number the largest decimal entry in the table that is less than it. Write down the hexadecimal digit (noting its place value) also. Now subtract the largest decimal number in the table that is less than the decimal remainder, and write down the next hexadecimal digit. Continue until you have 0 left. Add up the hexadecimal numbers. For example:

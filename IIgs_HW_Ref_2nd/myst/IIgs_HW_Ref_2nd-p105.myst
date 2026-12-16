@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 105
+folio: "81"
+---
+
+### Color text
+
+New to the {iigs}`Apple IIGS` is the ability to display the text, background, and border in color. These colors may be set manually through the Control Panel, or under program control, via **control registers**.
+
+#### Text and background color
+
+The {iigs}`Apple IIGS` provides the capability of colored text on a colored background on an RGB monitor. To select colors for text and background, write the appropriate color values to the Screen Color register located at `$C022`.
+
+The Screen Color register is an 8-bit dual-function register. First, the most significant 4 bits determine the text color. Second, the least significant 4 bits determine the background color. You can choose these colors from the 16 available Apple II colors given in Table 4-3. The user can also select these colors from the Control Panel. Figure 4-13 shows the format of the Screen Color register. Table 4-11 gives a description of each bit in the register.
+
+:::{figure} figures/screen-color-register.png
+:label: fig-screen-color-register
+Screen Color register at `$C022`
+:::
+
+:::{table} Bits in the Screen Color register
+| Bit | Value | Description
+| --- | --- | ---
+| 7–4 | – | Text color
+| 3–0 | – | Background color
+:::
+
+#### Border color
+
+The colored border area surrounds the video display text area. You may select a color for the border by writing the appropriate color value to the Border Color register located at `$C034`. You can choose this color from the 16 Apple II colors listed in Table 4-3. Alternately, the user can select the border color from the Control Panel.

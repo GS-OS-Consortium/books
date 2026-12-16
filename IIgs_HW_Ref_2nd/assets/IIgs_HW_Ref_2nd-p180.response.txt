@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 180
+folio: "156"
+---
+
+:::{table} Bits in the Mode register
+| Bit | Value | Description
+|---|---|---|
+| 7 | — | Reserved; do not modify.
+| 6–5 | — | Reserved; always write 0.
+| 4 | 1 | 8-MHz read-clock speed selected.
+| | 0 | 7-MHz read-clock speed selected. Set this bit to 0 for all {iigs}`Apple IIGS` disk accesses.
+| 3 | 1 | Bit-cells are 2 microseconds; used in accesses to Apple 3.5-inch drives.
+| | 0 | Bit-cells are 4 microseconds; used in accesses to SmartPort devices and all Apple 5.25-inch disk drives.
+| 2 | 1 | One-second timer is disabled.
+| | 0 | One-second timer is enabled. When the current disk drive is deselected, the drive will remain enabled for 1 second if this bit is set.
+| 1 | 1 | Asynchronous handshake protocol selected; for all except Apple 5.25-inch Apple disk drives.
+| | 0 | Synchronous handshake protocol selected; for Apple 5.25-inch disk drives.
+| 0 | 1 | Latch mode is enabled; read-data byte remains valid for full byte time (16 microseconds if using 2-microsecond bit-cells; 32 microseconds if using 4-microsecond bit-cells).
+| | 0 | Latch mode is disabled; read-data byte remains valid for approximately 7 microseconds.
+:::
+
+:::{figure} figures/figure-7-4.png
+:label: fig-7-4
+Mode register
+:::

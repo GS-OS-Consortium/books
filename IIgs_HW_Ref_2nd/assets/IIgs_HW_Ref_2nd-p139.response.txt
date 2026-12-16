@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 139
+folio: "115"
+---
+
+#### The Wavetable Pointer registers ($80–$9F)
+
+This set of registers contains the beginning page number of the oscillator's wavetable. All wavetables must begin on a page boundary (that is, the first byte of the page) and cannot wrap around to low memory addresses. The value in this register is used in the final address calculation.
+
+Figure 5-7 shows how the final address that is used to obtain the next wavetable data byte is calculated. The bits from the accumulator and the Wavetable Pointer register are concatenated in a varying ratio depending on the table size and address bus resolution parameters in the Wavetable Size register. The final address is used by the DOC to fetch the next wavetable data byte for conversion to an analog value by the digital-to-analog converter.
+
+## Making sound with the DOC
+
+The oscillators in the DOC are not oscillators in the traditional sense: they do not generate a signal or tone. Instead, each oscillator acts as an address generator, pointing to a data byte in Sound RAM that, together with others, represents a signal that is to be generated. The data byte is then converted to an analog voltage by the digital-to-analog converter. These sequential series of voltages make up the output signal, which is then filtered and amplified and used to drive a speaker.
+
+The data residing in the Sound RAM can be placed there either byte by byte, by manually building the wavetable (trial-and-error method works best here; try a sound, and modify it as you prefer), or by filling memory with a digitized input signal.
+
+The waveshape of the signal is determined by the actual values of the data bytes that make up the wavetable. The pitch of the signal is determined by the speed with which the wavetable is scanned by the DOC. This scan rate is the value contained in the Wavetable Size register of each oscillator, and is arrived at by using several factors. Figure 5-8 shows the process used to calculate the scan rate. As shown in Figure 5-7 and Figure 5-8, each address's calculation is determined by the Frequency High and Frequency Low registers and the Wavetable Size register (made up of table size and address bus resolution data) associated with each oscillator.

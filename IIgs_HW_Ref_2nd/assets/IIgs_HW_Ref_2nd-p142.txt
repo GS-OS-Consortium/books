@@ -1,0 +1,29 @@
+Digitized soundwaves are built by using consecutive data bytes (known collectively as a
+wavetable) in dedicated Sound RAM. Each of the 32 oscillators reads these bytes in
+sequential order at a speed that is programmable. This speed determines the frequency at
+which the waveform is reproduced, while the actual data in
+                                                         "IfRAM determine the shape of the   ~]
+output waveform. The volume for each oscillator is also programmable.
+
+
+
+      Figure 5-9            Combined output of time-domain multiplexed oscillators
+
+                 Oscillator        Oscillator        Oscillator       Oscillator
+                      A                 B                 C               D
+
+             r
+                              If                ir
+                                                                  I
+                                                                  I
+
+
+
+
+                   1.2 ps
+
+
+
+
+118       Apple IIGS Hardware Reference
+

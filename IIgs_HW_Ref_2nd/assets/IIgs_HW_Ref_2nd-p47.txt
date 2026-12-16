@@ -1,0 +1,50 @@
+      Table 2-2          Bits in the Speed register
+Bit                   Value                Description
+
+
+                                           System operating speed. When this bit is 1, the system
+                                           operates at 2.8 MHz.
+                                           When this bit is 0, the system operates at 1.024 MHz (as
+              7*                           in other Apple II computers).
+                                           Power-on status (available only on the 1 MB logic
+                                           board): This bit is set to 1 when the system is turned on
+                                           using the power switch. A boot initiated by any key
+                                            combination will not alter this bit. This is a read-write
+
+                                           vbit.
+                                            Reserved; do not modify.
+                                            Bank shadowing bit: This bit determines memory
+                                            shadowing in the RAM banks. Shadow register bits 0
+                                                 n/g- 4 will determine which portion, if any, of the
+                                            through
+                                            banks will be shadowed. To enable shadowing in all
+                                            RAM banks, $00 through $7F, set this bit to 1.
+                                            To enable shadowing in banks $00 and $01 only, clear
+                                            this bit. For proper operation of the Apple IIGS
+ 0-3t                                       operating system, this bit must always be set to 0.
+                                            Disk II motor-on address detectors: To retain Apple II
+                                            peripheral compatibility, the motor-on detectors
+                                            change the system speed to 1.024 MHz whenever a
+                                            Disk II motor-on address is detected.i: When the disk
+                                            motor-off address is accessed, the system speed
+                                            increases to 2.8 MHz again. For example, when bit 1 is
+                                            1, the FPI switches to 1.024 MHz when address $C0D9 is
+                                            accessed, and returns to 2.8 MHz following a $C0D8
+                                            access. (See list of addresses below.)
+
+       Drives designed for the Apple IIGS system should use the speed bit (Speed register bit 7) to change the
+       processor speed when accessing disks, rather than the disk motor-on detectors (Speed register bits 0
+       through 3). By using bit 7, you access drives in slots other than slots 4 through 7 by changing the system
+       speed manually. Be aware that central processor speed changes for drive compatibility may affect
+       application program timing; avoid using the motor addresses unless they are used in a fashion                23
+       consistent with the drive's central processor speed requirements.
+       For compatibility with future Apple products, use firmware calls only to manipulate bits 0 to 3 of the
+       Speed register.
+       Drives designed for previous Apple II computers will function as Apple IIGS peripherals only if the
+       system speed is changed to 1.024 MHz before disk access is attempted.
+                                                                                                   (Continued)
+
+
+
+                                                                        Chapter 2 The Core of the Apple IlGS
+

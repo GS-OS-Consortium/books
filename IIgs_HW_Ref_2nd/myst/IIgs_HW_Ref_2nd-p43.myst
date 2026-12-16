@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 43
+folio: "19"
+---
+
+The purpose of shadowing is to provide optimum system speed. By shadowing the I/O and video buffer locations in the high-speed FPI address space, only write instructions to the video locations require the system to operate at 1.024 MHz. A write instruction actually writes to an address in both banks, the Mega II bank, `$E0` or `$E1`, and the shadow-enabled bank, `$00` or `$01`. Read instructions access the high-speed shadowed bank, `$00` or `$01`. Shadowing, therefore, helps minimize the impact of video display updates on the overall system speed. (See "I/O Space Addresses," later in this chapter, for more information on the impact of I/O read operations and write operations on system speed.)
+
+The shadowing options are
+
+- Enable shadowing in banks `$00` and `$01` only.
+- Enable shadowing in all RAM banks (not recommended).
+
+:::{note} Note
+Although shadowing is possible in other banks, shadowing in banks other than `$00` and `$01` should not be attempted under normal operating circumstances; firmware operating in other banks will be corrupted if shadowing is enabled in those banks, resulting in a system crash.
+:::
+
+Note that slowing of the system for each write operation is very brief and won't affect program execution speed significantly. Only continuous write accesses would actually be noticeable.
+
+### The Shadow register
+
+The Shadow register, located at `$C035`, determines which address ranges of each shadowed 1.024-MHz RAM bank are duplicated in the FPI RAM display areas. The Shadow register also determines whether or not the I/O space and language-card (IOLC) areas for each bank are activated. Figure 2-5 shows the format of the Shadow register. Table 2-1 is a list of the bits and their functions.
+
+:::{warning}
+Be careful when changing bits within this register. Use only a read-modify-write instruction sequence when manipulating bits. See the warning in the preface.
+:::

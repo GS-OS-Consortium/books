@@ -1,0 +1,43 @@
+Video display pages
+
+The Apple IlGS generates its video displays by using data stored in specific areas in
+memory. These areas, called display pages, serve as buffers where your programs can put
+data to be displayed. Each byte in a display buffer controls an object at a certain location
+on the display. In text mode, the object is a single character; in Lo-Res graphics mode, the
+object is two stacked colored blocks; and in Hi-Res and Double Hi-Res modes, it is a line
+of seven adjacent pixels.
+
+The 40-column text and Lo-Res graphics modes use two display pages of 1024 bytes each.
+These are called text Page 1 and text Page 2, and they are located at 1024 through 2047
+($0400 through $07FF) and 2048 through 3071 ($0800 through $0BFF) in main memory.
+Normally, only text Page 1 is used, but you can put text or graphics data into text Page 2
+and switch displays instantly. Either page can be displayed as 40-column text, Lo-Res
+graphics, or mixed mode (four rows of text at the bottom of a graphics display).
+
+The 80-column text mode displays twice as much data as the 40-column mode— 1920
+bytes — but it cannot switch pages. The 80-column text display uses a combination page
+made up of text Page 1 in main memory plus another page in auxiliary memory. This
+additional memory is not the same as text Page 2— in fact, it occupies the same address
+space as text Page 1, and there is a special soft switch that enables you to store data into
+it. (See the next section, "Display Mode Switching.'") The built-in firmware I/O routines,
+described in the Apple IlGS Firmware Reference, take care of this extra addressing
+automatically; that is one reason to use these routines for all your normal text output.
+
+The Hi-Res graphics mode also has two display pages, but each page is 8192 bytes long. In
+the 40-column text and Lo-Res graphics modes, each byte controls a display area 7 pixels
+wide by 8 pixels high. In Hi-Res graphics mode each byte controls an area 7 pixels wide by
+1 pixel high. Thus, a Hi-Res display requires 8 times as much data storage, as shown in
+Table 4-6.
+
+The Double Hi-Res graphics mode uses Hi-Res graphics Page 1 in both main and auxiliary
+memory. Each byte in those pages of memory controls a display area 7 pixels wide by 1
+pixel high. This gives you 560 pixels per line in black and white, and 140 pixels per line in
+color. A Double Hi-Res display requires twice the total memoiy of Hi-Res graphics, and l6
+times as much as a Lo-Res display.
+
+
+
+
+                                                                   Chapter 4 The Video Displays
+                                                                                                  71
+

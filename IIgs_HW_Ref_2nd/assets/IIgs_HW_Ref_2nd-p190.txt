@@ -1,0 +1,45 @@
+The hand-control signals
+
+Several inputs and outputs are available at the l6-pin IC connector on the main logic board:
+four 1-bit inputs, or switches (SWO through SW3); four analog inputs (PDLO through PDL3);
+and four 1-bit outputs (ANO through AN3). You can access all these inputs and outputs from
+your application program. Note that the SW3 input is new to the Apple IIGS.
+Ordinarily, you connect a pair of hand controls to the l6-pin connector. The rotary controls
+use two analog inputs, and the push buttons use two 1-bit inputs. But you can also use these
+inputs and outputs for many other jobs. For example, two analog inputs can be used with a
+two-axis joystick. Figure 7-10 shows the connector pin numbers.
+The Apple Desktop Bus will accept ADB hand controls, joysticks, and graphics tablets as well
+as those keyboards and mouse devices specifically designed for the ADB. The ADB
+microcontroller handles mouse and keyboard input devices transparendy; that is, simply
+reading the standard locations will return the current values of these devices. See Chapter 6
+for more information.
+
+Annunciator outputs: The four 1-bit outputs (ANO through AN3) are called annunciators.
+Each annunciator can be used to turn a lamp, a relay, or some similar electronic device on and
+off.
+
+
+▲ Warning           When driving a device with the annunciator outputs, be sure not to load
+                    any one output with more than one standard TTL load. ▲
+
+
+Each annunciator is controlled by a soft switch, and each switch uses a pair of memory
+locations. These memory locations are shown in Table 7-14. Any reference to the lower
+address of an address pair turns the corresponding annunciator off; a reference to the higher
+address turns the annunciator on. You can determine the state of only one annunciator, AN3.
+To do this, read the RDDHIRES switch at location $C064 and test bit 5. If this bit is a 0, then
+AN3 is cleared. If this bit is a 1, then AN3 is set.
+Annunciator 3 serves a dual purpose in the Apple IlGS: It also serves as a switch, allowing you
+to toggle between two display modes. Refer to Chapter 4 for more information about the
+role of annunciator 3 in video. Table 7-14 shows the annunciator memory locations.
+Switch inputs: The four 1-bit inputs (SWO through SW3) can be connected to the output of
+another electronic device or to a push button. When you read a byte from one of these
+locations, only the high-order bit— bit 7— is valid information; the rest of the byte is
+undefined. The soft switch locations that reflect the state of these switch inputs are 49249
+through 49251 ($C060 through $C063), as shown in Table 7-15.
+
+
+
+
+l66     Apple IlGS Hardware Reference
+

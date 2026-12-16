@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 55
+folio: "31"
+---
+
+#### Memory bank allocation
+
+The memory in the {iigs}`Apple IIGS` is addressed as 64K banks, as shown in Figure 3-2. Bank numbers are in hexadecimal. The built-in memory banks are shown with solid outlines: banks `$00` and `$01`, `$E0` and `$E1`, and `$FE` and `$FF` in the 256K {iigs}`Apple IIGS`. The parts of the memory space from bank `$02` to bank `$7F` and from bank `$F0` to bank `$FD` are allocated for memory expansion; banks `$F8` through `$FF` are reserved for current system and future expansion of system firmware. Memory spaces from `$80` through `$EF` are not available in the {iigs}`Apple IIGS`.
+
+The memory bank distribution in the 1 MB {iigs}`Apple IIGS` is similar to that of the 256K system, with a few variations. The built-in banks are banks `$00` through `$0F`, `$E0` and `$E1`, and `$FC` through `$FF`. Banks `$10` through `$7F`, and `$F0` through `$FB` in the 1 MB system are available for memory expansion.
+
+#### Address wrapping
+
+In general, the 65C816 microprocessor used in the {iigs}`Apple IIGS` addresses memory as continuous across bank boundaries, but there are exceptions. One kind of exception involves the 65C816's instructions themselves. For data at the highest address in a bank, the next byte is the lowest one in the next bank, but instructions themselves wrap around on bank boundaries, rather than advancing to the next bank. That means that the maximum size of a program segment is normally limited to 64K. For more information about the 65C816, refer to Chapter 10.
+
+Another exception to the continuity of memory arises from the way certain banks are used for special purposes. For example, parts of banks `$E0` and `$E1` are set aside as video display buffers and are not normally used for program code, although the hardware doesn't prevent such use. The **Memory Manager**, which is part of the {iigs}`Apple IIGS` **Toolbox**, takes such restrictions into account. For information about the Memory Manager, refer to the *Apple IIGS Toolbox Reference*.
+
+#### ROM memory
+
+The two highest banks in the 256K system, and the four highest banks in the 1 MB system, are used for built-in ROM that contains system programs and part of the {iigs}`Apple IIGS` **Toolbox**. Additional memory in banks `$F0` to `$FD` (`$FB` in the 1 MB system) is available for ROM on a memory expansion card. Of that memory, part is available for application programs stored as a **ROM disk**, and part is reserved for future expansion of system programs. For information about ROM disks, refer to the *Apple IIGS ProDOS 16 Reference*.

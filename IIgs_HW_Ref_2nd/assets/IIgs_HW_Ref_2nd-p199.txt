@@ -1,0 +1,54 @@
+       Table 8-1           Expansion slot signals (Continued)
+Fin                                       Description
+                       Signal
+                       /I  RQ
+                                          Intermpt request to 65C816: Pulling this line low starts an
+30                                        interrupt cycle only if the interrupt-disable (I) flag in the
+                                          65C816 is not set. Uses the interaipt-handling routine at
+                                          location $03FE. This line has a 3300-ohm pullup resistor to
+                                          +5 volts.
+                       /RST               Pulling this line low initiates a reset routine.
+31                     /INH               Pulling this line low during ol inhibits (disables) the memory
+32                     -12V               on the main circuit board. This line has a 3300-ohm pullup
+                                          resistor to +5 volts.
+33                      -5V
+                                          -12-volt power supply; A total of 200 niA is available for all
+                                          peripheral cards.
+                                          -5-volt power supply: A total of 200 mA is available for all
+  34                                      peripheral cards.
+35                     CHEF               3.58-MHz color-reference signal.: slot 7 only. This line can
+                                          drive 2 LS TTL loads.*
+                       M2B0
+35                                        Mega II bank 0 signal. 256K Apple IIGS: slot 3 only; 1 MB Apple
+                                          IIGS: slots 1—6. This signal is the bank address bit and is valid
+                                          only during Mega II accesses.
+                      7M                  System 7-MHz clock: This line can drive 2 LS TTL loads,*
+36
+37                                        System 2-MHz asymmetrical clock: This line can drive 2 LS TTL
+                      Q3
+                                          0lloads.*
+                                              clock: This line can drive 2 LS TTL loads.*
+39
+38                     01
+                      /M2SEL              The Mega II select signal: This signal goes low whenever the
+                                          Mega II is addressing a location within the 128K of Mega II
+                                          RAM.
+40                                        00 clock: This line can drive 2 LS TTL loads.*
+                      00
+                      /DEVSEL
+41                                        Normally high; goes low during 0O when the 65C816 addresses
+                                          location $C0nx, where n is the connector number plus 8. This
+                                          line can drive 10 LS TTL loads.*
+42-49                 D7-D0               Three-state buffered bidirectional data bus: Data become
+                                          valid during 0O high and remain valid until 0O goes low.
+                      +12V                Each data line can drive 1 LS TTL load.*
+50                                        +12-volt power supply: A total of 250 mA is available for all
+                                          peripheral cards.
+
+      Loading limits are for each card.
+                                                                                                              175
+
+
+
+                                                                         Chapter 8 I/O Expansion Slots
+

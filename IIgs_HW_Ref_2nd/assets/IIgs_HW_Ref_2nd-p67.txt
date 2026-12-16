@@ -1,0 +1,48 @@
+♦ Note: The soft switches for the language-card memory, described in the previous
+  section, do not change when you switch to auxiliary RAM. In particular, if ROM is
+  enabled in the language-card space before you switch to auxiliary memory, the ROM
+  will still be enabled after you switch. Any time you switch the language-card section of
+  auxiliary memory in and out, you must also make sure that the bank switches are set
+  properly.
+
+When you switch in the auxiliary RAM in the language-card space, you also switch in the
+first two pages, from 0 to 511 ($0000 through $01FF). This part of memory contains the
+direct page and the 65C816 stack when running in 6502 emulation mode. The stack and
+direct page are switched this way so that standard Apple II system software running in
+the language-card space can maintain its own stack and direct page while it manipulates
+the 48K address space (from $0200 to $BFFF) in either main memory or auxiliary memory.
+
+Bank switching for auxiliary memory
+
+Switching the 48K section of memory is performed by two soft switches: The switches
+named RDMAINRAM and RDCARDRAM select main or auxiliary memory for reading, and
+the switches named WRMAINRAM and WRCARDRAM select main or auxiliary memory for
+writing. As shown in Table 3-3, there are two switches for each function: one to select main
+memory, and the other to select auxiliary memory. Enabling the read and write functions
+independently makes it possible for a program whose instructions are being fetched from
+one memory space to store data into the other memory space.
+
+
+▲ Warning           Do not use these switches without careful planning. Careless switching
+                    between main and auxiliary memories is almost certain to have
+                    catastrophic effects on the operation of your program, ▲
+
+
+Writing to the soft switch at location $C003 turns RDCARDRAM on and enables auxiliary
+memory for reading; writing to location $C002 turns RDMAINRAM on and enables main
+memory for reading. Writing to the soft switch at location $C005 turns WRCARDRAM on
+and enables the auxiliary memory for writing; writing to location $C004 turns
+WRMAINRAM on and enables main memory for writing. By setting these switches
+independently, you can use any of the four combinations of reading and writing in main or
+auxiliary memory.
+
+You can use auxiliary memory corresponding to text Page 1 and Hi-Res graphics Page 1 as
+part of the address space from $0200 to $BFFF by using RAM read and RAM write soft
+switches as described above. You can also control these areas in auxiliary RAM separately
+by using the switches named SET80COL, TXTPAGE2, and HIRES.
+
+
+
+
+                                                                            Chapter 3 Memory   43
+

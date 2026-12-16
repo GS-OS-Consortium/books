@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 146
+folio: "122"
+---
+
+:::{figure} figures/adb-components-in-the-apple-iigs.png
+:label: fig-6-1
+ADB components in the {iigs}`Apple IIGS`
+:::
+
+The ADB microcontroller controls devices on the bus by receiving commands from the 65C816 microprocessor, and then sending appropriate ADB commands to and receiving data from the input devices on the bus. Microcontroller commands (those received from the 65C816) are located in ROM. Figure 6-2 shows the relationship of ADB components in the host computer to the bus devices (keyboards, mouse devices, and so on).

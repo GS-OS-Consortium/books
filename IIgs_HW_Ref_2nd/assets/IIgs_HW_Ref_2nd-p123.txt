@@ -1,0 +1,47 @@
+   Figure 4-23     Examples of dithering
+
+                     Color
+                     White
+                      Red
+
+Minipalette 1 -       Blue
+                     Black
+                     White
+                      Red
+Minipalette ;         Blue                    Selecting the red palette color
+                                              will result in a red scan line
+                     Black
+                     White                 -*-00©00©00©
+                      Red                                          Scan line
+Minipalette 3 ■       Blue
+                     Black
+                     White
+                      Red
+Minipalette 4 ■       Blue
+                     Black
+
+                     Color
+                     White
+
+                     Yellow
+iMinipalette 1 -     Green
+                     Black
+                     White
+                      Red
+Minipalette 2 -       Blue                    Selecting alternate red and yellow palette
+                                              color will result in an orange scan line
+                     Black
+                     White                 Pixels— Q0Q000Q00
+                     Yellow                                        Scan line
+Minipalette 3 ■      Green
+                     Black
+                     White
+                      Red
+Minipalette 4 ■       Blue
+                     Black
+
+
+
+
+                                                          Chapter 4 The Video Displays     99
+

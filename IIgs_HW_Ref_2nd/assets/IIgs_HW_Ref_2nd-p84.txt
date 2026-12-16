@@ -1,0 +1,41 @@
+      Table 4-1       Bits in the VGC Interrupt register
+Bit               Value             Description
+
+
+                                    VGC interrupt status: This bit is set when the interrupt
+                                    bit and the status bit are set for one or more of the
+                                    interrupts.
+                  0                 This bit is 0 when all interrupts have been cleared.
+6                 1                 One-second interrupt status: 1 = interrupt has occurred.
+                  0                 0 = interrupt is cleared.
+5                 1                 A scan-line interrupt status: 1 = interrupt has occurred.
+                  0                 0 = interrupt is cleared.
+4-3               -                 Reserved; do not modify.
+2                 1                 One-second interrupt is enabled.
+                  0                 Interrupt is disabled.
+1                 1                 Scan-line interrupt is enabled.
+                  0                 Interrupt is disabled.
+0                 _
+                                    Reserved; do not modify.
+
+
+
+The VGC Interrupt-Clear register
+
+Once an interrupt has occurred, the interrupt routine must proceed to clear the interrupt
+and take some predetermined interrupt-handling action. To clear the scan-line and one-
+second status bits, write a 0 into the corresponding bit position in the VGC Interrupt-
+Clear register at $C032. Bit 5 clears the scan-line interrupt, and bit 6 clears the one-second
+interrupt in the VGC Interrupt-Clear register. Writing a 1 into these positions or writing
+into the other bit positions has no effect. Figure 4-4 shows the format of the VGC
+Interrupt-Clear register. Table 4-2 gives a description of each bit.
+
+▲ Warning             Be careful when changing bits within this register. Use only a read-
+                      modify-write instruction sequence when manipulating bits. See the
+                      warning in the preface. ▲
+
+
+
+
+60       Apple IIGS Hardware Reference
+

@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 220
+folio: "196"
+---
+
+:::{note} All clock signals present on the I/O slots are buffered by the Slotmaker custom IC. These clock signals are delayed somewhat from the corresponding signals on the main logic board because of this buffering. All timing parameters in the timing diagrams in this chapter have been adjusted to account for this delay.
+:::
+
+The standard {iigs}`Apple IIGS` slot I/O timing is shown in Figure 8-9. The timing parameters are given in Table 8-9. When the computer is running in high-speed mode (2.8 MHz), the address bus to the I/O slots is not valid during the entire Ø0 cycle, and therefore cannot be used to perform unqualified address decoding. The /M2SEL signal (which replaces the µSYNC signal found at pin 39 in previous Apple II models), indicates when a 1.024-MHz, synchronized memory cycle is taking place and, therefore, when the value on the address bus will remain valid during the current Ø0 cycle. This means that cards that use the Apple II technique of "phantom slotting" to put multiple I/O devices on one card must use /M2SEL to qualify their address decoding.
+
+:::{figure} figures/8-9.png
+:label: fig-8-9
+I/O read and write timing
+:::

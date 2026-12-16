@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 78
+folio: "54"
+---
+
+### Address multiplexing
+
+The FPI multiplexes the RAM addresses onto either eight, nine, or ten RAM address lines to provide support for RAM with 64-kilobit, 256-kilobit, or 1-megabit RAM ICs. On the 256K {iigs}`Apple IIGS`, the main logic board RAMs (banks $00 and $01) are 64-kilobit chips, requiring eight address lines. On the 1 MB {iigs}`Apple IIGS`, the main logic board RAMs (banks $00 through $0F) are 1-megabit chips requiring ten address lines. The RAM expansion slot can support cards using 256-kilobit-by-1-bit, 256-kilobit-by-4-bit, 1-megabit-by-1-bit, or 1-megabit-by-4-bit RAMs. The expansion-card manufacturer indicates **word** size of the RAMs on the memory card by the MSIZE signal from the card. (See "The MSIZE Signal," earlier in this chapter.)

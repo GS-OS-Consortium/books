@@ -1,0 +1,47 @@
+■   Table 8-2          Bits in the Slot register
+Bit                 Value                Description
+
+
+7                   0                    Selects the internal-device (AppleTalk) ROM code for
+                                         slot 7.
+                    1                    Enables both the slot-card ROM space (location $C700 to
+                                         $C7FF) and I/O space $COFO to $COFF.
+6                   0                    Selects the internal-device (5.25-inch disk drive) ROM
+                                         code for slot 6.
+                    1                    Enables both the slot-card ROM space (location $C600 to
+                                         $C6FF) and I/O space $COEO to $COEF.
+5                   0                    Selects the internal-device (3.5-inch disk drive) ROM code
+                                         for slot 5.
+                    1                    Enables both the slot-card ROM space (location $C500 to
+                                         $C5FF) and I/O space $CODO to $CODF.
+4                   0                    Selects the internal-device (mouse) ROM code for slot 4.
+                    1                    Enables the slot-card ROM space (location $C400 to
+                                         $C4FF).
+3                   -                    Reserved; do not modify.
+2                   0                    Selects the internal-device (serial port B, the modem port)
+                                         ROM code for slot 2.
+                    1                    Enables both the slot-card ROM space (location $C200 to
+                                         $C2FF) and I/O space $COAO to $COAF.
+1                   0                    Selects the internal-device (serial port A, the printer port)
+                                         ROM code for slot 1.
+                    1                    Enables both the slot-card ROM space (location $C100 to
+                                         $C1FF) and I/O space $C090 to $C09F.
+0                   -                    Reserved; do not modify.
+
+Note: I/O space for slots 3 ($COBO to $COBF) and 4 ($COCO to $COCF) is always enabled.
+
+
+
+
+Peripheral-card memory spaces
+
+Because the Apple IlGS microprocessor does all its I/O through memory locations, portions
+of the memory space have been allocated for the exclusive use of the cards in the expansion
+slots. In addition to the memory locations used for actual I/O, there are memory spaces
+available for programmable memory (RAM) in the main memory and for read-only memory
+(ROM or PROM) on the peripheral cards themselves.
+
+
+
+                                                                           Chapter 8 I/O Expansion Slots   183
+

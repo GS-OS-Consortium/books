@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 192
+folio: "168"
+---
+
+### Summary of secondary I/O locations
+
+Table 7-15 shows the memory locations for all of the built-in I/O devices except the keyboard and the video display and other primary I/O locations. As explained earlier, some soft switches should be accessed only by means of read operations; those switches are marked.
+
+:::{table} Secondary I/O memory locations
+| Soft switch | Address | | Definition
+| --- | --- | --- | ---
+| | Hex | Dec |
+| SPKR | `$C030` | 49200 | Toggle speaker (read only).
+| CLRAN0 | `$C058` | 49240 | Clear annunciator 0.
+| SETAN0 | `$C059` | 49241 | Set annunciator 0.
+| CLRAN1 | `$C05A` | 49242 | Clear annunciator 1.
+| SETAN1 | `$C05B` | 49243 | Set annunciator 1.
+| CLRAN2 | `$C05C` | 49244 | Clear annunciator 2.
+| SETAN2 | `$C05D` | 49245 | Set annunciator 2.
+| CLRAN3 | `$C05E` | 49246 | Clear annunciator 3.
+| SETAN3 | `$C05F` | 49247 | Set annunciator 3.
+| BUTN3 | `$C060` | 49248 | Read switch 3 (read only).
+| BUTN0 | `$C061` | 49249 | Read switch 0 (read only).
+| BUTN1 | `$C062` | 49250 | Read switch 1 (read only).
+| BUTN2 | `$C063` | 49251 | Read switch 2 (read only).
+| PADDL0 | `$C064` | 49252 | Read analog-input 0.
+| PADDL1 | `$C065` | 49253 | Read analog-input 1.
+| PADDL2 | `$C066` | 49254 | Read analog-input 2.
+| PADDL3 | `$C067` | 49255 | Read analog-input 3.
+| PTRIG | `$C070` | 49264 | Analog-input reset.
+:::

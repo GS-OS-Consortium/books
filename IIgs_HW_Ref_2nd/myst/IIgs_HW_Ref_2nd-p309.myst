@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 309
+folio: "285"
+---
+
+computer for a short period of time. Data in memory may be directly accessed without the time-consuming usual **handshaking** and **protocol.**
+
+**directory:** A file that contains a list of the names and locations of other files stored on a disk. Directories are either volume directories or subdirectories. A directory is sometimes called a *catalog*.
+
+**directory file:** A directory. One of the two principal categories of ProDOS 16 files. Directory files contain specially formatted entries that give the names and disk locations of other files.
+
+**direct page:** A page (256 bytes) of bank `$00` of {iigs}`Apple IIGS` memory, any part of which can be addressed with a short (1-byte) address because its high-address byte is always `$00` and its middle-address byte is the value of the 65C816 direct register. Coresident programs or routines can have their own direct pages at different locations. The direct page corresponds to the 6502 processor's zero page. The term *direct page* is often used informally to refer to any part of the lower portion of the direct-page/stack space.
+
+**direct-page/stack space:** A portion of bank `$00` of {iigs}`Apple IIGS` memory reserved for a program's direct page and stack. Initially, the 65C816 processor's direct register contains the base address of the space, and its stack register contains the highest address. In use, the stack grows downward from the top of the direct-page/stack space, and the lower part of the space contains direct-page data.
+
+**direct register:** A hardware register in the 65C816 processor that specifies the start of the direct page.
+
+**disk drive:** A computer peripheral device that stores digital data on a revolving magnetic surface. Disk drives may be floppy disk drives (which use a removable, flexible mylar disk as the medium) or hard disk drives (which use a fixed aluminum platter as the medium). Disk drives retain the information after the computer is turned off, but are capable of altering the data as requested by the computer program.
+
+**disk operating system:** An operating system whose principal function is to manage files and communication with one or more disk drives. DOS and ProDOS are two families of Apple II disk operating systems.
+
+**Disk II drive:** A type of disk drive made and sold by Apple Computer, Inc. for use with the Apple II, Apple II Plus, and Apple IIe. It uses 5.25-inch disks.
+
+**dithering:** A technique for alternating the values of adjacent pixels to create the effect of intermediate values. Dithering can give the effect of shades of gray on a black-and-white display, or more colors on a color display.
+
+**DMA:** See **direct memory access**.
+
+**DOC:** See **Digital Oscillator Chip**.
+
+**DOS:** Acronym for *disk operating system*. An Apple II disk operating system.
+
+**Double Hi-Res:** A high-resolution graphics display mode on Apple II computers with at least 128K of RAM, consisting of an array of points 560 wide by 192 high with 16 colors.
+
+**dynamic ROM:** A form of read-only memory (ROM) in which data is retained in memory while the computer power is off, but is lost as soon as the system is turned on.

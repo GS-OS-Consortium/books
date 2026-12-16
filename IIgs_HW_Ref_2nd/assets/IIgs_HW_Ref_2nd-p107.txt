@@ -1,0 +1,57 @@
+If you are using a monochrome monitor, set bit 7 to 1. Displaying text in black-and-white
+results in a better-looking, more readable display. In text mode, all color information is
+removed from the composite video signal, resulting in a monochrome text display. The
+exception to this is the mixed text and graphics mode, which results in color text and
+color fringing.
+
+The remaining bits in the Monochrome/Color register are reserved; do not modify them
+when writing to this location. You can also select color or monochrome video from the
+Control Panel. Figure 4-15 shows the format of the Monochrome/Color register. Table 4-13
+gives a description of each bit in the register.
+
+
+A Warning               Be careful when changing bit 7 in this register. Use only a read-modify-
+                        write instaiction sequence when manipulating bit 7. See the warning in
+                        the preface. ▲
+
+
+
+
+      Figure 4-15        Monochrome/Color register at $C021
+
+                                                   Reserved; do not modify
+                                                              1
+                                           f                                     N
+
+                                       7       6    5     4    3    2    1   0
+
+
+ Color or monochrome video select — '
+
+
+
+
+      Table 4-13         Bits in the Monochrome/Color register
+Bit                  Value                 Description
+
+
+                                           Composite gray-scale video output
+                                           Composite color video output
+6-0         7*                             Reserved; do not modify
+
+*     Changing bit 7 does not affect the RGB outputs,
+
+
+♦ Note: Reading the Monochrome/Color register returns a meaningless value. Bit 7,
+  therefore, can be referred to as write-only.
+
+
+
+
+                                                                                 Chapter 4 The Video Displays   «
+
+
+
+
+                                                                                                                    .^
+

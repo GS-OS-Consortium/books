@@ -1,0 +1,64 @@
+    Table D-1           What a bit can represent
+Context                               Representing
+
+
+Binary number                         Place value                  0                 1 X place power
+Logic                                 Condition                    False             True
+Any switch                            Position                     Off               On
+Any switch                            Position                                       Set
+                                                                                     Carrier only
+Serial transfer                       Beginning
+                                      Parity                       Start
+Serial transfer                       Data                         0 value 0 =        1 value
+Serial transfer                                                    SPACE             MARK
+                                                                                               1=
+Serial transfer                       End                            Clear*          Stop bit(s)
+Serial transfer                       Communication state          BREAK             Carrier
+Program   Status register bitN                                     No                Yes
+                                      Neg. result?
+Program   Status register bit V       Overflow?                    No                Yes
+                                                                                     Yes
+Program   Status register bitB        BRK command?                 No                Yes
+Program   Status register bitd        Decimal mode?
+Program   Status register bit I       IRQ interrupts               Enabled
+                                                                   No                Disabled
+                                                                                     Yes
+Program   Status register bitZ        Zero result?                                   Yes
+Program   Status register bit c       Carry required?              No
+
+   Sometimes ambiguously termed reset.
+
+
+
+
+Hexadecimal and decimal numbers
+
+Use Table D-2 to find the binary equivalent of a known hexadecimal or decimal number.
+
+    Table D-2           Binary, hexadecimal, and decimal   equivalents
+                                                      Binary
+Binary                        Dec
+                  Hex                                                    Hex        Dec
+                                                                                    13
+
+0000                          0                         1000                         8
+                                                                                    10
+0001              $0          1                         1001             $9          9
+0010              $3          2                         1010
+                  $1
+0011                          3                         1011                        11
+                                                                                    15
+0100              $2
+                  $4          4                         1100             $8         12
+0101              $5          5                         1101
+                                                                         $A
+Olio              $6          6                         1110                        14
+0111                          7                         nil
+                  S7                                                           $B
+                                                                         $C
+                                                                         $D
+
+                                                                         $E D Conversion Tables
+                                                                  Appendix                             257
+                                                                     $F
+

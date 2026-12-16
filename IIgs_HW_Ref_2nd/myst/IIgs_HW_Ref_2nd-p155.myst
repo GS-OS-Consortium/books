@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 155
+folio: "131"
+---
+
+:::{figure} figures/figure-6-6.png
+:label: fig-6-6
+Modifier Key register at `$C025`
+:::
+
+:::{figure} figures/figure-6-7.png
+:label: fig-6-7
+Mouse Data register at `$C024`
+:::
+
+:::{table} Bits in the Mouse Data register
+| Bit | Value | Description
+| --- | --- | ---
+| 7 | 1 | Current mouse status: When this bit is 1, the mouse button is up.
+| | 0 | When this bit is 0, the mouse button is down.
+| 6 | 1 | Delta sign bit: if this bit is 1, the delta value is negative.
+| | 0 | If this bit is 0, the delta value is positive.
+| 5–0 | — | The relative mouse movement data are returned here.
+:::

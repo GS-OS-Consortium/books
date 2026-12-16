@@ -1,0 +1,55 @@
+                                                                                                       I
+
+
+
+Any number of modifier keys may be held down and an additional key pressed will be
+recognized. This is called n-key rollover. The alphanumeric keys do not have this ability. Any
+two alphanumeric keys pressed simultaneously will be recognized. A third key pressed will
+not be recognized. This is called 2-key lockout.
+Apple IlGS computers manufactured for sale outside the United States have slightly different
+standard keyboard arrangements. The different keyboards are shown in Appendix B.
+                                                                                                       \
+
+
+
+ADB and the upgraded Apple lie
+
+The Apple IlGS can be used with a standard Apple He keyboard when an Apple He is
+upgraded with an Apple IlGS logic board. The Apple lie keyboard is then used as the primary
+input device, rather than the ADB keyboard. The Apple He keyboard is read just like the
+standard keyboard in an Apple He, and is not subject to the Apple Desktop Bus protocols.
+
+
+
+Reading the keyboard
+
+The ADB microcontroller generates all 128 ASCII codes, so all the special character codes in
+the ASCII character set are available. Application programs obtain character codes from the
+keyboard by reading a byte from the keyboard data location shown in Table 6-2 (the
+Keyboard Data register).
+
+
+
+    Table 6-2       Keyboard Data locations
+   Location
+
+Hex       Dec                     Description
+
+
+$C000     49152                   Keyboard Data register and strobe
+$C010     49168                   Any-key-down flag and clear-strobe switch
+
+
+Your programs can get the code for the last key pressed by reading the Keyboard Data
+register located at $C000. Table 6-2 gives this location in two different forms: The
+hexadecimal value, indicated by a preceding dollar sign ($), is used in assembly language; the
+decimal value is used in Applesoft BASIC.
+
+The low-order seven bits of the byte at the keyboard data location contain the character
+code; the high-order bit of this byte is the strobe bit, described below.
+
+
+
+
+                                                            Chapter 6 The Apple Desktop Bus      125
+

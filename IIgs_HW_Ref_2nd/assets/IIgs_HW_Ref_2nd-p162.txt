@@ -1,0 +1,42 @@
+Attention and Sync
+
+The start of every command is indicated by a long low Attention signal that the host sends on
+the bus. This signal is followed by a short high Sync pulse that signals the beginning of the
+initial bus timing. The falling edge of the sync pulse is used as a timing reference, after which
+the first command bit follows. Figure 6-11 shows the format of the Attention and Sync
+signals.
+
+
+      Figure 6-11    Attention and Sync signals
+
+                    Attention
+
+                                 IfSync    1
+ • • •
+
+
+
+
+Global Reset
+
+When the bus is held low for a minimum of 2.8 milliseconds, a Global Reset is initiated. Only
+the host may issue this signal, which forces all bus devices to reset. Note that the Global
+Reset signal differs from the Device Reset command: The Device Reset command addresses
+one specific device, and resets that device. The Global Reset signal is received by all devices
+and forces all devices to reset.
+
+
+Service Request
+
+A Service Request signal is used to inform the host that a device requires service, as, for
+example, when there are data to send to the host. Only a device can issue a Service Request.
+Following any command packet, a requesting device can signal a Service Request by holding
+the bus low during the low portion of the stop bit of the last command transaction. Holding
+the bus low in this manner lengthens the stop by a minimum of 140 microseconds beyond its
+normal bit-cell boundary. Figure 6-12 shows the format of the Service Request signal.
+
+
+
+
+138       Apple IlGS Hardware Reference
+

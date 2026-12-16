@@ -1,0 +1,73 @@
+---
+title: ""
+pdf_page: 251
+folio: "227"
+---
+
+:::{table} Table 2. W65C802 and W65C816 Instruction Set—Alphabetical Sequence
+| |
+| ADC | Add Memory to Accumulator with Carry | PHA | Push Accumulator on Stack
+| AND | "AND" Memory with Accumulator | PHB | Push Data Bank Register on Stack
+| ASL | Shift One Bit Left, Memory or Accumulator | PHD | Push Direct Register on Stack
+| BCC | Branch on Carry Clear ($P_c = 0$) | PHK | Push Program Bank Register on Stack
+| BCS | Branch on Carry Set ($P_c = 1$) | PHP | Push Processor Status on Stack
+| BEQ | Branch if Equal ($P_z = 1$) | PHX | Push Index X on Stack
+| BIT | Bit Test | PHY | Push Index Y on Stack
+| BMI | Branch if Result Minus ($P_n = 1$) | PLA | Pull Accumulator from Stack
+| BNE | Branch if Not Equal ($P_z = 0$) | PLB | Pull Data Bank Register from Stack
+| BPL | Branch If Result Plus ($P_n = 0$) | PLD | Pull Direct Register from Stack
+| BRA | Branch Always | PLP | Pull Processor Status from Stack
+| BRK | Force Break | PLX | Pull Index X from Stack
+| BRL | Branch Always Long | PLY | Pull Index Y from Stack
+| BVC | Branch on Overflow Clear ($P_v = 0$) | REP | Reset Status Bits
+| BVS | Branch on Overflow Set ($P_v = 1$) | ROL | Rotate One Bit Left (Memory or Accumulator)
+| CLC | Clear Carry Flag | ROR | Rotate One Bit Right (Memory or Accumulator)
+| CLD | Clear Decimal Mode | RTI | Return from Interrupt
+| CLI | Clear Interrupt Disable Bit | RTL | Return from Subroutine Long
+| CLV | Clear Overflow Flag | RTS | Return from Subroutine
+| CMP | Compare Memory and Accumulator | SBC | Subtract Memory from Accumulator with Borrow
+| COP | Coprocessor | SEC | Set Carry Flag
+| CPX | Compare Memory and Index X | SED | Set Decimal Mode
+| CPY | Compare Memory and Index Y | SEI | Set Interrupt Disable Status
+| DEC | Decrement Memory or Accumulator by One | SEP | Set Processor Status Bit
+| DEX | Decrement Index X by One | STA | Store Accumulator in Memory
+| DEY | Decrement Index Y by One | STP | Stop the Clock
+| EOR | "Exclusive OR" Memory with Accumulator | STX | Store Index X in Memory
+| INC | Increment Memory or Accumulator by One | STY | Store Index Y in Memory
+| INX | Increment Index X by One | STZ | Store Zero in Memory
+| INY | Increment Index Y by One | TAX | Transfer Accumulator to Index X
+| JML | Jump Long | TAY | Transfer Accumulator to Index Y
+| JMP | Jump to New Location | TCD | Transfer C Accumulator to Direct Register
+| JSL | Jump Subroutine Long | TCS | Transfer C Accumulator to Stack Pointer Register
+| JSR | Jump to New Location Saving Return Address | TDC | Transfer Direct Register to C Accumulator
+| LDA | Load Accumulator with Memory | TRB | Test and Reset Bit
+| LDX | Load Index X with Memory | TSB | Test and Set Bit
+| LDY | Load Index Y with Memory | TSC | Transfer Stack Pointer Register to C Accumulator
+| LSR | Shift One Bit Right (Memory or Accumulator) | TSX | Transfer Stack Pointer Register to Index X
+| MVN | Block Move Negative | TXA | Transfer Index X to Accumulator
+| MVP | Block Move Positive | TXS | Transfer Index X to Stack Pointer Register
+| NOP | No Operation | TXY | Transfer Index X to Index Y
+| ORA | "OR" Memory with Accumulator | TYA | Transfer Index Y to Accumulator
+| PEA | Push Effective Absolute Address on Stack (or Push Immediate Data on Stack) | TYX | Transfer Index Y to Index X
+| PEI | Push Effective Indirect Address on Stack (or Push Direct Data on Stack) | WAI | Wait for Interrupt
+| PER | Push Effective Program Counter Relative Address on Stack | WDM | Reserved for Future Use
+| | | XBA | Exchange B and A Accumulator
+| | | XCE | Exchange Carry and Emulation Bits
+:::
+
+For alternate mnemonics, see Table 7.
+
+:::{table} Table 3. Vector Locations
+| | | | | | |
+| --- | --- | --- | --- | --- | ---
+| `$E` = 1$ | | | `$E` = 0$ | |
+| 00FFFE,F | IRQ, BRK | Hardware Software | 00FFFE,F | IRQ | Hardware
+| 00FFFC,D | RESET | Hardware | 00FFEC,D | (Reserved) |
+| 00FFFA,B | NMI | Hardware | 00FFEA,B | NMI | Hardware
+| 00FFF8,9 | ABORT | Hardware | 00FFE8,9 | ABORT | Hardware
+| 00FFF6,7 | (Reserved) | | 00FFE6,7 | BRK | Software
+| 00FFF4,5 | COP | Software | 00FFE4,5 | COP | Software
+:::
+
+The VP output is low during the two cycles used for vector location access.
+When an interrupt is executed, `$D` = 0$ and $I = 1$ in Status Register P.

@@ -1,0 +1,53 @@
+♦     Note: In banks $E0 and $E1, language-card mapping, I/O space, and display buffers
+      are always active.
+
+      Figure 3-7        Memory map of banks $E0 and $E1
+                   Bank $E0                                                Bank $E1
+    $FFFF
+
+                                          ■ Language-card space -
+    $E000
+
+
+
+    $C000                                        I/O space -
+
+                                            — Applications, —
+                                               by calls to the
+    $A000                                    IVlemory Manager
+
+
+
+
+    $6000                                                                                    video buffer
+                                               Hi-Res Page 2                                 Super Hi-Res
+
+                                     - (Double Hi-Res graphics Page 2) -
+    $4000                                      Hi-Res Page 1
+
+                                     ■ (Double Hi-Res graphics Page 1)
+    $2000                                         Reserved
+
+                                              Text Pages 1 & 2 ■
+    $0000                                    — Reserved
+
+
+
+The display buffers
+
+The display buffers are permanently assigned to locations in banks $E0 and $E1 because
+they are tied directly to the hardware — the Mega II IC— that reads the data stored there
+and generates the display signals. Display-memory shadowing makes it possible to run old-
+style Apple II programs that store display data in banks $00 and $01, as described earlier
+in this chapter in the section "Shadowed Display Spaces," and in Chapter 2.
+The primary text and Lo-Res graphics display buffers occupy memory locations $0400
+through $07FF in banks $E0 and $E1. The 1024-byte area in bank $E0 is text Page 1, the
+display buffer for 40-column text mode. The 80-column text display uses text Page 1
+locations in both bank $E0 and bank $E1. The Control Panel and other firmware programs
+use these display buffers, so applications must not use them for program or data storage.
+
+
+
+
+46          Apple IlGS Hardware Reference
+

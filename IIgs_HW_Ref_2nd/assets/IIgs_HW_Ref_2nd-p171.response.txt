@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 171
+folio: "147"
+---
+
+## 1 MB Apple {iigs}`Apple IIGS`
+
+The 1 MB {iigs}`Apple IIGS` main logic board includes a redesigned ADB microcontroller. This IC has RAM expanded to 96 bytes, and ROM expanded to 4K. The new ROM code supports sticky keys and the ADB mouse functions. This information is provided here for developers who may have need to provide these functions in a third-party ADB device. For complete instructions on using sticky keys and ADB mouse, see the *Apple IIGS Owner's Guide*.
+
+### Sticky keys
+
+The new ADB microcontroller provides a new feature useful to anyone who is limited to pressing only one key at a time. By enabling sticky keys, any combination of modifier keys (Shift, Command, Option, Control) can be achieved by pressing the keys sequentially rather than simultaneously. Table 6-15 lists these functions and the action required to implement each.
+
+:::{table} Sticky keys functions
+| Function | Action
+| Enable sticky keys | Press Shift key five times
+| Enable a modifier key | Press the modifier key once
+| Lock down modifier key | Press the modifier key twice
+| Disable a modifier key | Press the modifier key a total of three times
+| Disable sticky keys | Press Shift key five times
+:::
+
+### ADB mouse
+
+The ADB microcontroller provided with the 1 MB {iigs}`Apple IIGS` includes the ADB mouse feature. This feature allows users to use the numeric keypad on the ADB keyboard to control mouse functions. Figure 6-16 shows the key functions, and Table 6-16 lists the mouse functions and the keys that implement these functions.

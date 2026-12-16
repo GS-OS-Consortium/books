@@ -1,0 +1,108 @@
+                                                         INDEX X
+                                                          ""'"' Kn/
+                                                         (16 BITS)
+
+                                                                                                                                     ABORT (816)
+                                                                                                                                     iflO
+
+
+
+
+                                         c
+                                                       ftCK116POINTER
+                                                       SI      BITS) ^^\
+                                                                      |\j-,y^     ±J?
+
+
+
+
+                                                           ALU          Vt/       i
+
+
+
+
+                                                                        D                                       Z\
+
+                                                                                                                iz
+                             \r i                   ACCUMULATOR
+                                                                                                                                                                 ^2|IN)
+
+
+                                                       (At (16
+                                                            (8 BITS)                                                                               CLOCK
+                                                      (C)       BITS'                                                                                            ^1 (OUT) (802)
+                                                      (B) (8 BITS)
+                                                                                                                                               ERATOR
+                                                                                                                                                                 ^2 (OUT) (802)
+
+                                                      (PC) (16
+                                                    PROG       SITS)
+                                                            COUNTER     \
+                                                                        /^              \.y                                    95
+
+                                                         IHECT(O)       /   ^           ^^
+                                                                                                                                                   GEN-          R/W
+                                                                                                                                                                 SYNC (802)
+                                                   PROG. BANK (PBR)                                                                                              VPA (816)
+
+
+
+                                               n                                                                                    7%
+                                                        (8 BITS)
+                                                                                                                                                                 VDA(S16)
+                                                   DATA BANK (
+                                                             ""
+                                                             NK (DBR)   Ki
+                                                                        /^              ^\,                        STATUS (P)                                    ML (816)
+                                                                                                                  PROCESSOR
+                                                                                                                                                                 VP (816)
+         DO-0? (802)
+DO/BA0-D7/BA7  (816]   \/'    >                                                                           ^         (8 BITS)
+                                                          DATA                                                                                                   E (816)
+                                                                            PREDECODE                                                                            M/X (816)
+                                                      PREDECODE
+                                                        LATCH'
+
+
+
+                              BE (816)
+                                                                                                          ^
+                                                                                                                                    iz
+                                                                                                                                                           Q "
+
+
+
+
+                                               Figure 1. Block Diagram — Internal Architecture
+
+
+  Signal Description
+ The following Signal Description applies to both the W65C802               and the           Bus Enable (BE)— W65C816
+ W65C816 except as otherwise noted                                                            The Bus Enable input signal aljows external control of the Address arid^
+ Abort (ABORT)— W65C816                                                                       Data Buffers, as well as the R/W signal With Bus Enable high, the R/W
+                                                                                              and Address Buffers are active. The Data/Address Buffers are active
+ The Abort input is used to abort instructions (usually due to an Address
+ Bus condition), A negative transition will inhibit modification of any in-                   during the first half of every cycle and the second half of a write cycle.
+         ternal register during the current instruction Upon completion of this               When BE is low, these buffers are disabled. Bus Enable is an asynchro-
+                                                                                                    nous signal.
+ instruction, an interrupt sequence is initiated. The location of the aborted
+ opcode is stored as the return address in stack memory The Abort vector
+                                                                                          Data Bus (D0-D7)— W65C802
+ address IS 00FFF8. 9 (Emulation mode) or 00FFE8.9 (Native mode), tMote
+                                                                                          The eight Data Bus lines provide an 8-bit bidirectional Data Bus for use
+ tfiat ABORT IS a pulse-sensitive signal: ie.an abort will occur whenever
+                                                                                          during data exchanges between the microprocessor and external mem-
+ there is a negative pulse (or level) on the ABORT pin during a <*2 clock
+                                                                                          16-bitory orvalues.
+                                                                                                       peripherals. Two memory cycles are required for the transfer of
+ Address Bus (A0-A15)
+ These sixteen output lines form the Address Bus for memory and I/O
+ exchange on the Data Bus When using the W65C816. the address lines                       Data/ Address Bus (D0/BA0-D7/BA7)— W65C816
+ may be set to the high impedance state by the Bus Enable (BE) signal                     These eight lines multiplex address bits BA0-BA7 with the data value. The
+
+
+
+
+                                                                                                                                                                                  221
+                                                                                                   Chapter 10 The 65C816 Microprocessor
+

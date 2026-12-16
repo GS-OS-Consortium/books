@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 312
+folio: "288"
+---
+
+**integrated circuit (IC):** A miniature electronic circuit consisting of many thousands of transistors and other electronic components by processing a chip of semiconductor material. This chip is then cast in a plastic or ceramic package with metal leads or "legs" used to connect it to a circuit board. Categories of ICs are labeled due to their construction process: *monolithic*, *hybrid*, and *thin-film* are some. Almost any electronic circuit may be miniaturized and made into an integrated circuit.
+
+**interrupt:** A request made of the microprocessor by a device, either built-in or external, to receive urgent data or respond to a recent event. Disk drives make interrupt requests of the microprocessor, as do the real-time clock and the mouse firmware in the {iigs}`Apple IIGS`.
+
+**interrupt handler:** A program, associated with a particular external device, that executes whenever that device sends an interrupt signal to the computer. The interrupt handler performs its tasks during the interrupt, then returns control to the computer so it may resume program execution.
+
+**interrupt vector table:** A table maintained in memory by ProDOS 16 that contains the addresses of all currently active (allocated) interrupt handlers.
+
+**I/O:** See **input/output**.
+
+**I/O expansion slots:** The seven rectangular connectors located on {iigs}`Apple IIGS` main logic board. These slots will accept standard Apple II peripheral cards and allow the computer to communicate with peripherals such as printers and disk drives. See also **peripheral card**.
+
+**IWM:** Abbreviation for *Integrated Woz Machine*, the custom chip used in built-in disk ports on Apple computers.
+
+**joystick:** A type of hand control that has a movable stick to provide x-axis and y-axis inputs to the computer.
+
+**jump table:** A table constructed in memory by the System Loader from all jump-table segments encountered during a load. The jump table contains all references to dynamic segments that may be called during execution of the program.
+
+**K:** Abbreviation for the prefix *kilo-,* meaning 1024. A kilobyte (expressed 1K) of memory is 1024 memory locations.
+
+**kilobit:** 1024 bits, commonly used in specifying the capacity of memory ICs. Not to be confused with **kilobyte**.
+
+**kilobyte:** 1024 bytes, usually used to describe a range or size of memory. Compare **kilobit**.
+
+**kilohertz (KHz):** A unit of measurement of frequency, equal to 1000 hertz. See also **megahertz**.
+
+**language card:** Memory with addresses between $D000 and $FFFF on any Apple II-family computer. It includes two RAM banks in the $Dxxx space, called *bank-switched memory*. The language card was originally a peripheral card for the 48K Apple II or Apple II Plus that expanded its memory capacity to 64K and provided space for an additional dialect of BASIC.
+
+**local area network:** A high-speed data communication channel that provides connections between computers, disk drives, printers, and other peripherals in a limited geographic area, such as within a single building or campus.

@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 252
+folio: "228"
+---
+
+:::{table} Opcode Matrix
+| M S D | LSD | | | | | | | | | | | | | | | | M S D
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F | |
+| 0 | BRK s <br> 2 8 | ORA (d,x) <br> 2 6 | COP s <br> 2 8 | ORA d,s <br> 2 4 | TSB d <br> 2 5 | ORA d <br> 2 3 | ASL d <br> 2 5 | ORA [d] <br> 2 6 | PHP s <br> 1 3 | ORA # <br> 2 2 | ASL A <br> 1 2 | PHD s <br> 1 4 | TSB a <br> 3 6 | ORA a <br> 3 4 | ASL a <br> 3 6 | ORA al,x <br> 4 5 | 0
+| 1 | BPL r <br> 2 2 | ORA (d),y <br> 2 5 | ORA (d) <br> 2 5 | ORA (d,s),y <br> 2 7 | TRB d <br> 2 5 | ORA d,x <br> 2 4 | ASL d,x <br> 2 6 | ORA [d],y <br> 2 6 | CLC i <br> 1 2 | ORA a,y <br> 3 4 | INC A <br> 1 2 | TCS i <br> 1 4 | TRB a <br> 3 6 | ORA a,x <br> 3 4 | ASL a,x <br> 3 7 | ORA al,x <br> 4 5 | 1
+| 2 | JSR a <br> 3 6 | AND (d,x) <br> 2 6 | JSL al <br> 4 8 | AND d,s <br> 2 4 | BIT d <br> 2 3 | AND d <br> 2 3 | ROL d <br> 2 5 | AND [d] <br> 2 6 | PLP s <br> 1 4 | AND # <br> 2 2 | ROL A <br> 1 2 | PLD s <br> 1 5 | BIT a <br> 3 4 | AND a <br> 3 4 | ROL a <br> 3 6 | AND al <br> 4 5 | 2
+| 3 | BMI r <br> 2 2 | AND (d),y <br> 2 5 | AND (d) <br> 2 5 | AND (d,s),y <br> 2 7 | BIT d,x <br> 3 7 | AND d,x <br> 2 3 | ROL d,x <br> 2 6 | AND [d],y <br> 2 6 | SEC i <br> 1 2 | AND a,y <br> 3 4 | DEC A <br> 1 2 | TSC i <br> 1 4 | BIT a,x <br> 3 4 | AND a,x <br> 3 4 | ROL a,x <br> 3 7 | AND al,x <br> 4 5 | 3
+| 4 | RTI s <br> 1 7 | EOR (d,x) <br> 2 6 | WDM <br> 2 2 | EOR d,s <br> 2 4 | MVP xyc <br> 3 7 | EOR d <br> 2 3 | LSR d <br> 2 4 | EOR [d] <br> 2 6 | PHA s <br> 1 3 | EOR # <br> 2 2 | LSR A <br> 1 2 | PHK s <br> 1 3 | JMP a <br> 3 3 | EOR a <br> 3 4 | LSR a <br> 3 6 | EOR al <br> 4 5 | 4
+| 5 | BVC r <br> 2 2 | EOR (d),y <br> 2 5 | EOR (d) <br> 2 5 | EOR (d,s),y <br> 2 7 | MVN xyc <br> 3 7 | EOR d,x <br> 2 4 | LSR d,x <br> 2 6 | EOR [d],y <br> 2 6 | CLI i <br> 1 2 | EOR a,y <br> 3 4 | PHY s <br> 1 3 | TCD i <br> 1 2 | JMP al <br> 4 4 | EOR a,x <br> 3 4 | LSR a,x <br> 3 6 | EOR al,x <br> 4 5 | 5
+| 6 | RTS s <br> 1 6 | ADC (d,x) <br> 2 6 | PER s <br> 3 6 | ADC d,s <br> 2 7 | STZ d <br> 2 4 | ADC d <br> 2 3 | ROR d <br> 2 5 | ADC [d] <br> 2 6 | PLA s <br> 1 4 | ADC # <br> 2 2 | ROR A <br> 1 2 | RTL s <br> 1 6 | JMP (a) <br> 3 5 | ADC a <br> 3 4 | ROR a <br> 3 6 | ADC al <br> 4 5 | 6
+| 7 | BVS r <br> 2 2 | ADC (d),y <br> 2 5 | ADC (d) <br> 2 5 | ADC (d,s),y <br> 2 7 | STZ d,x <br> 2 4 | ADC d,x <br> 2 3 | ROR d,x <br> 2 6 | ADC [d],y <br> 2 6 | SEI i <br> 1 2 | ADC a,y <br> 3 4 | PLY s <br> 1 4 | TDC i <br> 1 4 | JMP (a,x) <br> 3 6 | ADC a,x <br> 3 4 | ROR a,x <br> 3 7 | ADC al,x <br> 4 5 | 7
+| 8 | BRA r <br> 2 2 | STA (d,x) <br> 2 6 | BRL rl <br> 3 3 | STA d,s <br> 2 4 | STY d <br> 2 3 | STA d <br> 2 3 | STX d <br> 2 3 | STA [d] <br> 2 6 | DEY i <br> 1 2 | BIT # <br> 2 2 | TXA i <br> 1 2 | PHB s <br> 1 3 | STY a <br> 3 4 | STA a <br> 3 4 | STX a <br> 3 5 | STA al,x <br> 4 5 | 8
+| 9 | BCC r <br> 2 2 | STA (d),y <br> 2 6 | STA (d) <br> 2 5 | STA (d,s),y <br> 2 7 | STY d,x <br> 2 4 | STA d,x <br> 2 4 | STX d,y <br> 2 4 | STA [d],y <br> 2 6 | TYA i <br> 1 2 | STA a,y <br> 3 5 | TXS i <br> 1 2 | TXY i <br> 1 4 | STZ a <br> 3 4 | STA a,x <br> 3 5 | STZ a,x <br> 3 5 | STA al,x <br> 4 5 | 9
+| A | LDY # <br> 2 2 | LDA (d,x) <br> 2 6 | LDX # <br> 2 2 | LDA d,s <br> 2 4 | LDY d <br> 2 3 | LDA d <br> 2 3 | LDX d <br> 2 3 | LDA [d] <br> 2 6 | TAY i <br> 1 2 | LDA a,y <br> 3 5 | TAX i <br> 1 2 | PLB s <br> 1 4 | LDY a <br> 3 4 | LDA a <br> 3 4 | LDX a <br> 3 4 | LDA al <br> 4 5 | A
+| B | BCS r <br> 2 2 | LDA (d),y <br> 2 6 | LDA (d) <br> 2 5 | LDA (d,s),y <br> 2 7 | LDY d,x <br> 2 4 | LDA d,x <br> 2 4 | LDX d,y <br> 2 4 | LDA [d],y <br> 2 6 | CLV i <br> 1 2 | LDA a,y <br> 3 5 | TSX i <br> 1 2 | TYX i <br> 1 4 | LDY a,x <br> 3 4 | LDA a,x <br> 3 4 | LDX a,x <br> 3 4 | LDA al,x <br> 4 5 | B
+| C | CPY # <br> 2 2 | CMP (d,x) <br> 2 6 | REP # <br> 2 3 | CMP d,s <br> 2 7 | CPY d <br> 2 3 | CMP d <br> 2 3 | DEC d <br> 2 5 | CMP [d] <br> 2 6 | INY i <br> 1 2 | CMP a,y <br> 3 4 | DEX i <br> 1 2 | WAI i <br> 1 3 | CPY a <br> 3 4 | CMP a <br> 3 4 | DEC a <br> 3 4 | CMP al <br> 4 5 | C
+| D | BNE r <br> 2 2 | CMP (d),y <br> 2 5 | PEI s <br> 3 5 | CMP (d,s),y <br> 2 7 | CPY d,x <br> 2 4 | CMP d,x <br> 2 4 | DEC d,x <br> 2 6 | CMP [d],y <br> 2 6 | CLD i <br> 1 2 | CMP a,y <br> 3 4 | PHX s <br> 1 3 | STP i <br> 1 3 | JML (a) <br> 3 6 | CMP a,x <br> 3 4 | DEC a,x <br> 3 4 | CMP al,x <br> 4 5 | D
+| E | CPX # <br> 2 2 | SBC (d,x) <br> 2 6 | SEP # <br> 2 3 | SBC d,s <br> 2 4 | CPX d <br> 2 3 | SBC d <br> 2 3 | INC d <br> 2 5 | SBC [d] <br> 2 6 | INX i <br> 1 2 | SBC a,y <br> 3 4 | NOP i <br> 1 2 | XBA i <br> 1 3 | CPX a <br> 3 4 | SBC a <br> 3 4 | INC a <br> 3 4 | SBC al <br> 4 5 | E
+| F | BEQ r <br> 2 2 | SBC (d),y <br> 2 5 | PEA s <br> 3 5 | SBC (d,s),y <br> 2 7 | CPX d,x <br> 2 4 | SBC d,x <br> 2 4 | INC d,x <br> 2 6 | SBC [d],y <br> 2 6 | SED i <br> 1 2 | SBC a,y <br> 3 4 | PLX s <br> 1 3 | XCE i <br> 1 2 | JSR (a,x) <br> 3 6 | SBC a,x <br> 3 4 | INC a,x <br> 3 4 | SBC al,x <br> 4 5 | F
+| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F | |
+:::
+
+:::{grid}
+symbol | addressing mode | symbol | addressing mode
+`#` | immediate | [d] | direct indirect long
+A | accumulator | [d],y | direct indirect long indexed
+r | program counter relative | a | absolute
+rl | program counter relative long | a,x | absolute indexed (with x)
+i | implied | a,y | absolute indexed (with y)
+s | stack | al | absolute long
+d | direct | al,x | absolute long indexed
+d,x | direct indexed (with x) | d,s | stack relative
+d,y | direct indexed (with y) | (d,s),y | stack relative indirect indexed
+(d) | direct indirect | (a) | absolute indirect
+(d),y | direct indirect indexed | al | absolute indexed indirect
+(d,x) | direct indexed indirect | xyc | block move
+:::
+
+Op Code Matrix Legend
+
+INSTRUCTION MNEMONIC | ADDRESSING MODE
+--- | ---
+* New W65C816 802 Opcodes |
+• New W65C02 Opcodes |
+Blank NMOS 6502 Opcodes |
+BASE NO BYTES | BASE NO CYCLES

@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 31
+folio: "7"
+---
+
+#### Serial ports
+
+The two **RS-232-C** and **RS-422** compatible serial ports use mini-DIN (Deutsche Industrie Normal) 8-pin connectors. To transmit and receive data to and from a device connected to a serial port, use the firmware calls in the system **read-only memory (ROM)**. The serial ports are described in Chapter 7, "Built-in I/O Ports and Clock." (To read about how to use the firmware in the {iigs}`Apple IIGS` ROM, refer to the *Apple IIGS Firmware Reference*.)
+
+#### Disk drive port
+
+This connector will accept either 5.25-inch or 3.5-inch Apple disk drives made for the Apple II. This 19-pin connector is similar in function to the one on the Apple IIc. For more information on the disk drive port, see Chapter 7, "Built-in I/O Ports and Clock."
+
+#### RGB video connector
+
+This connector provides analog red, green, and blue (**RGB**) video signals for an analog-input RGB **video monitor**. Use only an analog-input RGB monitor with this 15-pin connector. See Chapter 4, "The Video Displays," for more information.
+
+#### Composite video connector
+
+**Composite video** is available at this connector. A standard Apple composite color monitor can be used to display video. A television may be used to display 40-column text or graphics: This requires a video modulator to connect the {iigs}`Apple IIGS` to a television. See Chapter 4, "The Video Displays," for a description of composite video.
+
+#### Apple Desktop Bus
+
+Connect **Apple Desktop Bus (ADB)** devices to this connector. These devices may be ADB keyboards, ADB mouse devices, ADB graphics tablets, or any other input device designed to the ADB specification. Do not attempt to adapt input devices not designed for ADB to this connector. See Chapter 6, "The Apple Desktop Bus," for more information on using this connector.
+
+#### Game connector
+
+Connect a **standard Apple II** hand control or joystick to this connector. Do not adapt an ADB device to this connector. ADB devices are completely different, and should not be used. See Chapter 7, "Built-in I/O Ports and Clock," for more information on game connectors and signals.

@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 175
+folio: "151"
+---
+
+:::{important}
+**Warning** Using means other than documented entry points and {iigs}`Apple IIGS` ROM firmware routines to communicate with the disk drives is extremely dangerous. Not only do you run the risk of crashing the operating system, but the potential for damaging data on your system disk is high. It is recommended that you use firmware calls when accessing all disk devices connected to your {iigs}`Apple IIGS`.
+:::
+
+### Apple II compatibility
+
+The {iigs}`Apple IIGS` uses the same disk drive interface as the Apple IIc and IIe. Programs written for both of these earlier computers will run on the {iigs}`Apple IIGS`. The firmware recognizes ProDOS block device calls and **SmartPort** interface calls to both the Apple UniDisk™ 3.5-inch and Apple DuoDisk® 5.25-inch disk drives.
+
+To find out how to use the ProDOS block device calls, see the *ProDOS 8 Technical Reference Manual*. To find out how to use the SmartPort interface calls, see the *{iigs}`Apple IIGS` Firmware Reference*.
+
+### The disk-port connector
+
+The disk-port connector is located at the rear of the {iigs}`Apple IIGS` case. It is a 19-pin connector. Figure 7-2 shows the connector. Table 7-1 gives a description of each pin.
+
+:::{figure} figures/figure-7-2.png
+:label: fig-7-2
+Disk-port connector
+:::

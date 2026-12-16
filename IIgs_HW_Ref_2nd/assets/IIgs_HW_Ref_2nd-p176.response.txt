@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 176
+folio: "152"
+---
+
+:::{table} Pins on the disk-port connector
+| Pin | Signal | Description
+| 1,2,3 | GND | Ground reference and supply
+| 4 | -12V | -12-volt supply
+| 5 | +5V | +5-volt supply
+| 6 | +12V | +12-volt supply
+| 7,8 | 3.5DISK | 3.5- or 5.25-inch drive select
+| 9 | DR2 | Drive 2 select
+| 10 | WRPROTECT | Write-protect input
+| 11 | Phase 0 | Motor phase 0 output
+| 12 | Phase 1 | Motor phase 1 output
+| 13 | Phase 2 | Motor phase 2 output
+| 14 | Phase 3 | Motor phase 3 output
+| 15 | WREQ | Write request
+| 16 | HDSEL | Head select
+| 17 | DR1 | Drive 1 select
+| 18 | RDDATA | Read data input
+| 19 | WDATA | Write data output
+:::
+
+:::{important}
+The power connections on this disk port are for use by the disk drive only. Do not use them for any other purpose. Any other use of these connections may damage the computer's voltage regulator.
+:::
+
+## The Disk Interface register
+
+The Disk Interface register ($C031) serves as a control register for the disk drive. By writing to this register, you select the type of disk drive being used and the side of the disk to be accessed.
+
+This register uses only two bits, which are both cleared on reset. When the Disk Interface register is read, 0's are returned in the unused positions (bits 5 through 0). Figure 7-3 shows the format for this register. Descriptions of each bit are listed in Table 7-2.
+
+:::{important}
+Be careful when changing bits within this register. Use only a read-modify-write instruction sequence when manipulating bits. See the warning in the preface.
+:::

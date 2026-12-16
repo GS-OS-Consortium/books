@@ -1,0 +1,75 @@
+       Figure 5-7             Final address calculation in the Wavetable Size register
+                                                                Final address
+
+                  A15   A14    A13   A12    All AlO        A9      A8    A7     A6    A5       A4         A3   A2    Al     AO
+                                                                                                                             A15
+                                                                                                                                Resolution
+  Table size                  Pointer register bits                                         Accumulator bits
+                                                                                                                            A14 R2 Rl RO
+                                                                                                                            A13
+                                                                        A23     A22   A21      throughA19
+                                                                                              A20              A18   A17   A16          1   1   1
+                                                                        A22                                                 A12
+                                                                                               through                                  1   1   0
+                                                                                                                            All
+                                                                                                                            AlO         1   0   1
+                                                                        A19                     through
+                                                                        A21                     through                                 1   0   0
+                                                                        A20                                                     A9
+       256        P7     P6     P5     P4    P3       P2   PI     PO                            through                                 0   1   1
+                                                                        A18
+                                                                                                through                                 0   1   0
+                                                                                                through
+                                                                  A23   Al6
+                                                                        A17                                                             0   0   1
+                                                                                                                                        0   0   0
+                                                                                                through
+                                                                                                                           A15          1   1   1
+                                  through
+                  P7                                        PI
+       512                                                                                      through
+                                                           A23
+                                                                  A16                           through                    AB           0   0   0
+
+                                                                                                                           Al4          1   1   1
+
+      1024        P7           through                P2                                        through                    A13
+                                                  A23 A16
+                                                                                                                           A7           0   0   0
+                                                                                                through
+                                                                                                                                        1   1   1
+
+      2048
+                  P7 — - through —           P3                                                 through                    A5
+                                            A23 A16                                                                        A6           0   0   0
+                                                                                                through
+                                                                                                                           A12          1   1   1
+
+      4096        P7    through        P4
+                                                                                                through                          ■AlO
+                                     A23 A16                                                                                            0   0   0
+                                                                                                through
+                                                                                                                           All          1   1   1
+
+      8192        P7    P6      P5                                                             through
+                                                                                                                           A9
+                                                                                                                           A3
+                                      A16                                                                                               0   0   0
+                               A23                                                             through
+                                                                                                                           A4
+                                                                                                                                        1   1   1
+
+      16384       P7    P6                                                                     through
+                               Al6
+                                                                                                                                        0   0   0
+                        A23                                                                    through
+                                                                                                                                        1   1   1
+
+      32768       P7                                                                           through
+                        Al6                                                                                                A2           0   0   0
+
+
+
+
+116           Apple IlGS Hardware Reference
+

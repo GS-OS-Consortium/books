@@ -1,0 +1,51 @@
+      Figure 7-3           Disk Interface register at $C031
+
+                                          Reserved; do not modify
+
+
+                             7    6   5      4    3       2   10
+
+
+  Read/write head select
+
+             Disk drive select — '
+
+
+
+
+      Table 7-2            Bits in the Disk Interface register
+Bit                 Value                   Description
+
+
+                                            Read/write head select bit: A 1 in this position selects
+                                            head 1.
+                                            A 0 selects head 0.
+                                            Disk drive select bit: A 1 in this position selects 3.5-inch
+                                            disks.
+                                            A 0 selects 5.25-inch disks.
+                                            Reserved; do not modify.
+5-0
+
+
+ThelWM
+
+The disk-port interface is enhanced by the Integrated Woz Machine (IWM), which simplifies
+the microprocessor's task of reading and writing senal group-code recording (GCR) encoded
+data to and from the disk drives. To perform disk operations, the microprocessor simply
+reads or writes control and data bytes to or from the IWM.
+
+
+▲ Warning                  Writing directly to the IWM is extremely dangerous. Not only do you run
+                           the risk of crashing the operating system, but the potential for damaging
+                           data on your system disk is high. It is recommended that you use
+                           firmware calls when accessing all disk devices connected to your
+                           Apple IIGS. ▲
+
+The IWM contains several typical disk support circuits, which make writing data to the disk
+possible. These are the discriminator, the phase-locked loop, the data separator, and the
+write current circuitry.
+
+
+
+                                                                    Chapter 7 Built-in I/O Ports and Clock   153
+

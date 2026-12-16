@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 61
+folio: "37"
+---
+
+When RAM is not enabled for reading, the ROM in this address space is enabled. Even when RAM is not enabled for reading, it can still be written to if it is write-enabled.
+
+:::{table} Language-card bank-select switches
+| Name | Action | Location | Function
+| --- | --- | --- | ---
+| | R | `$C080` | Read this location to read RAM, write-protect RAM, and use `$D000` bank 2.
+| ROMIN | RR | `$C081` | Read this location twice to read ROM, write-enable RAM, and use `$D000` bank 2.
+| | R | `$C082` | Read this location to read ROM, write-protect RAM, and use `$D000` bank 2.
+| LCBANK2 | RR | `$C083` | Read this location twice to read RAM, write-enable RAM, and use `$D000` bank 2.
+| | R | `$C088` | Read this location to read RAM, write-protect RAM, and use `$D000` bank 1.
+| | RR | `$C089` | Read this location twice to read ROM, write-enable RAM, and use `$D000` bank 1.
+| | R | `$C08A` | Read this location to read ROM, write-protect RAM, and use `$D000` bank 1.
+| | RR | `$C08B` | Read this switch twice to read RAM, write-enable RAM, and use `$D000` bank 1.
+| RDLCBNK2 | R7 | `$C011` | Read this location and test bit 7 for switch status: `$D000` bank 2 (1) or bank 1 (0).
+| RDLCRAM | R7 | `$C012` | Read this location and test bit 7 for switch status: RAM (1) or ROM (0).
+| SETSTDZP | W | `$C008` | Write this location to use main bank, page 0 and page 1.
+| SETALTZP | W | `$C009` | Write this location to use auxiliary bank, page 0 and page 1.
+| RDALTZP | R7 | `$C016` | Read this location and test bit 7 for switch status: auxiliary (1) or main (0) bank.
+:::

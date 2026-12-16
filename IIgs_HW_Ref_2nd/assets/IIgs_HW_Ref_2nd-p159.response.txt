@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 159
+folio: "135"
+---
+
+of a command packet sent by the host followed by a data packet of several bytes by either the host or a device. A command packet consists of
+
+- an attention/sync signal
+- one command byte
+- one stop bit
+
+A data packet consists of
+
+- a start bit
+- two to eight (8-bit) data bytes
+- one stop bit
+
+Figure 6-10 shows a typical transaction on the Apple Desktop Bus, consisting of a command packet followed by a data packet.
+
+:::{figure} figures/figure-6-10.png
+:label: fig-6-10
+A typical transaction
+:::
+
+To indicate the end of the command packet, the command ends with a stop bit after the last command bit-cell. Then the transaction is complete and the host releases its control of the bus. (The bus is always floating in a high state until a device or the host initiates a transaction.) The identical scheme is used for the data packet.
+
+Note that the stop-bit-to-start-bit time is critical; the host requires this minimum turnaround delay to allow for internal overhead. Table 6-8 lists the timing maximum and minimum parameters for ADB signals.

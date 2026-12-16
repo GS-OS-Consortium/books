@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 32
+folio: "8"
+---
+
+### A closer look
+
+You can think of the {iigs}`Apple IIGS` system as containing two separate and unique subsystems. These subsystems are not mutually exclusive; on the contrary, the subsystems share several components without which they could not function. In particular, both share the **microprocessor**, **input/output (I/O)**, **memory**, **video**, and expansion support circuitry.
+
+#### The Mega II subsystem
+
+The first subsystem, referred to as the **Mega II** portion of the system because of the controlling device, consists of the parts of the computer that make the {iigs}`Apple IIGS` compatible with other Apple II products. These are
+
+- the 65C816 microprocessor
+- the Mega II custom integrated circuit (IC)
+- 128K of standard Apple II memory
+- the **Video Graphics Controller (VGC)** and video generation circuitry
+- built-in devices and external I/O slots
+
+Although the **Digital Oscillator Chip (DOC)** sound **synthesizer** and support circuitry are new to the Apple II family of computers, they also fall under control of the Mega II side of the computer.
+
+#### The Fast Processor Interface (FPI) subsystem
+
+The second subsystem, referred to as the **FPI** portion of the system because of the controlling device, consists of components of the computer that are unique to the {iigs}`Apple IIGS`. These are
+
+- the 65C816 microprocessor
+- the Fast Processor Interface (FPI) custom IC
+- 128K of dynamic **random-access memory (RAM)**; the 1 MB {iigs}`Apple IIGS` has 1 MB of RAM
+- 128K of read-only memory (ROM); the 1 MB {iigs}`Apple IIGS` has 256K of ROM
+
+Note that the 65C816 microprocessor is listed as a component of both subsystems. Being a new microprocessor, it has many new instructions that provide this computer with new capabilities. Also, the 65C816 emulates the 6502 microprocessor and will recognize the 6502 instruction set, which means it will run most existing Apple II software.

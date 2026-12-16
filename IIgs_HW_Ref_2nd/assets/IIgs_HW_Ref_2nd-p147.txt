@@ -1,0 +1,34 @@
+For the remainder of this chapter, the computer will be referred to as the host, and the input
+devices (for example, a keyboard or a mouse) connected to the bus as devices.
+
+
+
+    Figure 6-2      ADB components
+
+
+
+
+                                                                                             Mouse
+
+
+
+
+♦   Note: To keep compatibility with future Apple II products using the ADB, use the Apple
+    Desktop Bus Tool Set in ROM. Directly accessing some of the ADB registers may cause
+    the system to crash. (For more information on the ADB Tool Set, refer to the Apple IlGS
+    Toolbox Reference.)
+
+
+
+
+The input bus
+
+All input devices share the input bus with the host. This bus consists of a 4-wire cable and
+uses 4-pin mini-DIN jacks at the host and at each device. Figure 6-3 shows the pin
+configuration of the ADB connectors and Table 6-1 lists the description of each pin. ADB
+devices may use the +5-volt power supplied by the bus, but must not draw more than 500 mA
+
+
+
+                                                            Chapter 6 The Apple Desktop Bus          123
+

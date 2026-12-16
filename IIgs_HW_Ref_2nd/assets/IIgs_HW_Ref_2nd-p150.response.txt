@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 150
+folio: "126"
+---
+
+Your program can find out whether any key is down, except the Reset, Control, Shift, Caps
+Lock, Command, and Option keys, by reading from location 49152 ($C000). The high-order
+bit (bit 7) of the byte you read at this location is called *any-key-down*; it is 1 if a key is down
+and 0 if no key is down. The value of this bit is 128; if a BASIC program gets this information
+with a PEEK, the value is 128 or greater if any key is down, and less than 128 if no key is
+down.
+
+The strobe bit is the high-order bit of the Keyboard Data register. After any key has been
+pressed, the strobe bit is high. It remains high until you reset it by reading or writing at
+location $C010. This location is a combination flag and soft switch; the flag tells whether any
+key is down, and the switch clears the strobe bit. In this case, it doesn't matter whether the
+program reads or writes, and it doesn't matter what data the program writes: The only action
+that occurs is the resetting of the keyboard strobe. (See the *Apple IIGS Firmware Reference*
+for information on firmware for reading the keyboard.)
+
+:::{note} Note
+Any time you read the *any-key-down* flag, you also clear the keyboard strobe. If
+your program needs to read both the flag and the strobe, it must read the strobe bit first.
+:::
+
+After the keyboard strobe has been cleared, it remains low until another key is pressed. Even
+after you have cleared the strobe, you can still read the character code at the keyboard
+location. The data byte has a different value, because the high-order bit is no longer set, but
+the ASCII code in the seven low-order bits is the same until another key is pressed. Appendix
+D contains the ASCII codes for the keys on the keyboard.
+
+There are several special function keys that do not generate ASCII codes. For example,
+pressing the Control, Shift, or Caps Lock key directly alters the character codes produced by
+the other keys. In the {iigs}`Apple IIGS`, you can determine the state of these modifier keys by
+reading the modifier key register within the ADB microcontroller, described later in this
+chapter.
+
+The Control-Command-Reset key combination is different from all other key combinations
+on the ADB keyboard in that it generates a special key code. When the ADB microcontroller
+detects the reset key combination, the program currently running in memory is halted and the
+system asserts the RESET line and restarts the computer. This restarting process is called the
+*reset routine*. (To read about the reset routine, see the *Apple IIGS Firmware Reference*.)

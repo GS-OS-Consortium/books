@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 167
+folio: "143"
+---
+
+#### Register 1
+
+Register 1, like register 0, is a data register, but it is device specific. The function of this register is not defined for use by the ADB protocol, but it may be used by the application program for any data function.
+
+#### Register 2
+
+This register is a data register and is device specific. In response to the Talk register 2 command, the device will send the contents of this register onto the bus. In response to the Listen register 2 command, the device will store the data sent to the device, as defined by the device's specification.
+
+#### Register 3
+
+This register is a status and command register that contains a handler code and the device address. The host may change the contents of this register with a Listen register 3 command. Figure 6-15 shows the format of register 3, and a description of each bit follows in Table 6-12.
+
+:::{figure} figures/figure-6-15.png
+:label: fig-6-15
+Device register 3
+:::

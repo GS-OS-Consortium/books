@@ -1,0 +1,49 @@
+ Collision detection
+
+All devices must be able to detect collisions. If a device is attempting to output a bit and
+the data line is forced low by another device, it has lost a bit in collision with the other
+device. If another device sends data before the device is able to assert its start bit, it has
+lost a collision. The losing device should immediately stop transmitting and preserve the
+data that were being sent. A device sets an internal flag if it loses a collision.
+
+
+♦     Note: Devices using internal clocks that operate within ±1 percent should attempt to
+      assert their start bit at a random time within the limits of the bus turnaround time.
+
+
+To aid in collision detection, the address field of register 3 is replaced with a random number
+in response to a Talk register 3 command. A device will change its device address to this new
+address as long as it has not detected a collision. A device that has detected a collision will
+not change its address during the next Listen register 3 command.
+
+At the systems level, a host can change the addresses of normal devices by using this
+technique. By issuing a Talk register 3 command and following it with a Listen R3 command
+with a new address in bits 8 to 11 of the data packet, the host moves all devices that did not
+detect a collision to the new address. Typically, only one device will not detect a collision.
+This technique can be repeated at new addresses until the response to the Talk register 3
+command is a time-out (no response). This process can be used to identify and relocate
+multiple devices of the same type after system initialization.
+
+A normal device may have an optional activator on it. The activator can be a special key on a
+keyboard or a mouse button. At the application level, addresses can be changed by the
+host's displaying a message requesting a user to use the activator (hold down a key). By using
+the Listen register 3 command, the host can move the device with the activator pressed to a
+new address. This method can be used by an application program to identify and locate
+individual devices in multi-user applications. Also, certain reserved handlers are used to
+facilitate both address-changing methods.
+
+
+
+Service Request enable/disable
+
+It is possible to control the ability of a device to transmit a Service Request. To disable a
+device's ability to send a Service Request, set bit 12 in register 3 to 0; to enable it, set this bit
+to 1. This feature is useful in an application where the Service Request response time in a
+polled system is longer than desired. When only specific devices are required for an
+application, the others can be disabled.
+
+
+
+
+146      Apple IIGS Hardware Reference
+

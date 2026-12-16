@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 96
+folio: "72"
+---
+
+:::{table} Video display locations
+| Display mode | Display page | Lowest address | | Highest address |
+| | | Hex | Dec | Hex | Dec
+| 40-column text, <br> Lo-Res graphics | 1 <br> 2* | $0400 <br> $0800 | 1024 <br> 2048 | $07FF <br> $0BFF | 2047 <br> 3071
+| 80-column text | 1 <br> 2* | $0400 <br> $0800 | 1024 <br> 2048 | $07FF <br> $0BFF | 2047 <br> 3071
+| Hi-Res graphics | 1 <br> 2 | $2000 <br> $4000 | 8192 <br> 16384 | $3FFF <br> $5FFF | 16383 <br> 24575
+| Double High-Res <br> graphics | 1† <br> 2† | $2000 <br> $4000 | 8192 <br> 16384 | $3FFF <br> $5FFF | 16383 <br> 24575
+:::
+
+* Lo-Res graphics on Page 2 is not supported by firmware; for instructions on how to switch pages, refer to the next section, "Display Mode Switching."
+† See the section "Double Hi-Res Graphics" later in this chapter.
+
+### Display mode switching
+
+You select the display mode that is appropriate for your application by reading or writing to a reserved memory location called a soft switch. In the {iigs}`Apple IIGS`, most soft switches have three memory locations reserved for them: one for turning the switch on, one for turning it off, and one for reading the current state of the switch.
+
+Table 4-7 shows the reserved locations for the soft switches that control the display modes. For example, to switch from mixed mode to full-screen graphics in an assembly-language program, you could use the instruction
+`STA`         `$C052`
+
+To do this in a BASIC program, you could use the instruction
+`POKE`        `49234,0`
+
+Some of the soft switches in Table 4-7 must be read, some must be written to, and for some you can use either action. When writing to a soft switch, it doesn't matter what value you write; the action occurs when you address the location, and the value is ignored.

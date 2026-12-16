@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 241
+folio: "217"
+---
+
+:::{table} Absolute Maximum Ratings: (Note 1)
+| Rating | Symbol | Value
+| --- | --- | ---
+| Supply Voltage | $\text{V}_{\text{DD}}$ | -0.3V to +7.0V
+| Input Voltage | $\text{V}_{\text{IN}}$ | -0.3V to $\text{V}_{\text{DD}}$ +0.3V
+| Operating Temperature | $\text{T}_{\text{A}}$ | 0°C to +70°C
+| Storage Temperature | $\text{T}_{\text{S}}$ | -55°C to +150°C
+:::
+
+This device contains input protection against damage due to high static voltages or electric fields; however, precautions should be taken to avoid application of voltages higher than the maximum rating.
+
+Notes:
+1. Exceeding these ratings may cause permanent damage. Functional operation under these conditions is not implied.
+
+:::{table} DC Characteristics (All Devices): $\text{V}_{\text{DD}} = 5.0\text{V} \pm 5\%$, $\text{V}_{\text{SS}} = 0\text{V}$, $\text{T}_{\text{A}} = 0^\circ\text{C}$ to $+70^\circ\text{C}$
+| Parameter | Symbol | Min | Max | Unit
+| --- | --- | --- | --- | ---
+| Input High Voltage <br> $\overline{\text{RES}}$, $\text{RDY}$, $\overline{\text{IRQ}}$, Data, $\overline{\text{SO}}$, $\text{BE}$ <br> $\phi2\text{ (IN)}$, $\text{NMI}$, $\overline{\text{ABORT}}$ | $\text{V}_{\text{IH}}$ | 2.0 <br> `$0`.7\text{ V}_{\text{DD}}$ | $\text{V}_{\text{DD}} + 0.3$ <br> $\text{V}_{\text{DD}} + 0.3$ | $\text{V}$ <br> $\text{V}$
+| Input Low Voltage <br> $\overline{\text{RES}}$, $\text{RDY}$, $\overline{\text{IRQ}}$, Data, $\overline{\text{SO}}$, $\text{BE}$ <br> $\phi2\text{ (IN)}$, $\text{NMI}$, $\overline{\text{ABORT}}$ | $\text{V}_{\text{IL}}$ | -0.3 <br> -0.3 | 0.8 <br> 0.2 | $\text{V}$ <br> $\text{V}$
+| Input Leakage Current ($\text{V}_{\text{IN}} = 0\text{ to }\text{V}_{\text{DD}}$) <br> $\overline{\text{RES}}$, $\text{NMI}$, $\overline{\text{IRQ}}$, $\overline{\text{SO}}$, $\text{BE}$, $\overline{\text{ABORT}}$ (Internal Pullup) <br> $\text{RDY}$ (Internal Pullup, Open Drain) <br> $\phi2\text{ (IN)}$ <br> Address, Data, $\text{R}/\overline{\text{W}}$ (Off State, $\text{BE} = 0$) | $\text{I}_{\text{IN}}$ | -100 <br> -100 <br> -1 <br> -10 | 1 <br> 10 <br> 1 <br> 10 | $\mu\text{A}$ <br> $\mu\text{A}$ <br> $\mu\text{A}$ <br> $\mu\text{A}$
+| Output High Voltage ($\text{I}_{\text{OH}} = -100\mu\text{A}$) <br> $\text{SYNC}$, Data, Address, $\text{R}/\overline{\text{W}}$, $\text{ML}$, $\text{VP}$, $\text{M}/\overline{\text{X}}$, $\text{E}$, $\text{VDA}$, $\text{VPA}$, <br> $\phi1\text{ (OUT)}$, $\phi2\text{ (OUT)}$ | $\text{V}_{\text{OH}}$ | `$0`.7\text{ V}_{\text{DD}}$ | | $\text{V}$
+| Output Low Voltage ($\text{I}_{\text{OL}} = 1.6\text{mA}$) <br> $\text{SYNC}$, Data, Address, $\text{R}/\overline{\text{W}}$, $\text{ML}$, $\text{VP}$, $\text{M}/\overline{\text{X}}$, $\text{E}$, $\text{VDA}$, $\text{VPA}$, <br> $\phi1\text{ (OUT)}$, $\phi2\text{ (OUT)}$ | $\text{V}_{\text{OL}}$ | | 0.4 | $\text{V}$
+| Supply Current (No Load) | $\text{I}_{\text{DD}}$ | | 4 | $\text{mA/MHz}$
+| Standby Current (No Load, Data Bus = $\text{V}_{\text{SS}}$ or $\text{V}_{\text{DD}}$ <br> $\overline{\text{RES}}$, $\text{NMI}$, $\overline{\text{IRQ}}$, $\overline{\text{SO}}$, $\text{BE}$, $\overline{\text{ABORT}}$, $\phi2 = \text{V}_{\text{DD}}$) | $\text{I}_{\text{SB}}$ | — | 10 | $\mu\text{A}$
+| Capacitance ($\text{V}_{\text{IN}} = 0\text{V}$, $\text{T}_{\text{A}} = 25^\circ\text{C}$, $\text{f} = 2\text{ MHz}$) <br> Logic, $\phi2\text{ (IN)}$ <br> Address, Data, $\text{R}/\overline{\text{W}}$ (Off State) | $\text{C}_{\text{IN}}$ <br> $\text{C}_{\text{TS}}$ | | 10 <br> 15 | $\text{pF}$ <br> $\text{pF}$
+:::
+
+:::{table} Pin Function Table
+| Pin | Description | Pin | Description
+| --- | --- | --- | ---
+| A0–A15 | Address Bus | NC | No Connection
+| $\overline{\text{ABORT}}$ | Abort Input | $\overline{\text{NMI}}$ | Non-Maskable Interrupt
+| $\overline{\text{BE}}$ | Bus Enable | $\text{RDY}$ | Ready
+| $\phi2\text{ (IN)}$ | Phase 2 In Clock | $\overline{\text{RES}}$ | Reset
+| $\phi1\text{ (OUT)}$ | Phase 1 Out Clock | $\text{R}/\overline{\text{W}}$ | Read/Write
+| $\phi2\text{ (OUT)}$ | Phase 2 Out Clock | $\overline{\text{SO}}$ | Set Overflow
+| D0–D7 | Data Bus (G65SC802) | $\text{SYNC}$ | Synchronize
+| D0/BA0–D7/BA7 | Data Bus, Multiplexed (G65SC816) | $\text{VDA}$ | Valid Data Address
+| $\text{E}$ | Emulation Select | $\text{VP}$ | Vector Pull
+| $\overline{\text{IRQ}}$ | Interrupt Request | $\text{VPA}$ | Valid Program Address
+| $\overline{\text{ML}}$ | Memory Lock | $\text{V}_{\text{DD}}$ | Positive Power Supply (+5 Volts)
+| $\text{M}/\overline{\text{X}}$ | Mode Select ($\text{P}_{\text{M}}$ or $\text{P}_{\text{X}}$) | $\text{V}_{\text{SS}}$ | Internal Logic Ground
+:::

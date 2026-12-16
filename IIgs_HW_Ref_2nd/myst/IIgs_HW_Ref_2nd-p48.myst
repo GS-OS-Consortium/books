@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 48
+folio: "24"
+---
+
+**Table 2-2** Bits in the Speed register (Continued)
+
+| Bit | Value | Description
+|---|---|---
+| | 0 | When this bit is 0, the Disk II motor detectors are turned off.
+
+Bits 0 through 3 detect the following addresses:
+
+Bit | Slot | Motor on | Motor off
+--- | --- | --- | ---
+0 | 4 | `$C0C9` | `$C0C8`
+1 | 5 | `$C0D9` | `$C0D8`
+2 | 6 | `$C0E9` | `$C0E8`
+3 | 7 | `$C0F9` | `$C0F8`
+
+### RAM control
+
+The FPI alone controls the high-speed RAM. This high-speed memory consists of a minimum of 128K of RAM (1 MB in the 1 MB {iigs}`Apple IIGS`) on the main logic board and additional expansion RAM on the extended memory card, for a total of 4.3 MB in the 256K logic board, and 5 MB in the 1 MB version of the board.
+
+The FPI provides memory refresh for the high-speed RAM, which incorporates internal refresh-address counters. This refresh scheme frees the address bus so that the FPI can execute ROM cycles while RAM refresh cycles are occurring, thus allowing full-speed operation in the ROM. These cycles occur approximately every 3.5 microseconds and reduce the 2.8-MHz processing speed by approximately 8 percent for programs that run in RAM. When running at 1.024 MHz, refresh cycles are executed during an unused portion of the processor cycle and do not affect the processor speed.
+
+### I/O space addresses
+
+The I/O space in the {iigs}`Apple IIGS` consists of all the addresses from `$C000` through `$CFFF`. All internal device addresses, register addresses, soft switch addresses, and slot addresses fall within this 4K address range. Any of these addresses can be accessed through banks `$E0`, `$E1`, `$00`, and `$01`. Access from banks `$E0` and `$E1` is always enabled; access from banks `$00` and `$01` is controlled by bit 6 of the Shadow register, and must always be enabled for correct system operation.

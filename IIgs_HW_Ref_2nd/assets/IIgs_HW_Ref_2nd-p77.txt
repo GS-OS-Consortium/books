@@ -1,0 +1,59 @@
+   Figure 3-9           Extended RAM mapping
+
+                  Memory bank mapping of a                                                      Memory bank mapping of a
+                1 MB expansion card in a 1 MB                                                 1 MB expansion card in a 256K
+                      Apple IIGS system                                                               Apple IIGS system
+                                                                                            Bank SO
+                 S2                                                       Main
+                                                                          RAM lioard-                                     Ghost addresses:
+                 $0
+                 SI
+                 $3                                                                                                       $12,$22,$32,$42,$52,$62,$72
+                                                                                                 SI                       $13,$23,$33,$43,$53,$63,$73
+                                                                                                                          $14,$24,$34,$44,$54,$64,$74
+                  $5
+                  $4
+Main board -
+RAM               S8
+                  $6
+                  $7
+                  $9                                                          card RAM
+                                                                              Expansion ■
+
+                  $A
+
+                  $B
+                  $C                                                                                                      $1E,$2E.$3E,S4E,$5E,$6E,$7E
+                  $D                                                                                                      $1F,$2F,$3F,$4F,$5F,$6F,$7F
+                                               Ghost addresses:
+                  $E
+                  $F                                                                                                      $20,$30,$40,$50,$60,$70
+                  $10                          $20, $30, $40, $50, $60. $70
+                            .   .. .                                                                                      $21,$31,$41,$51,S6l,$71
+                                               S21,$31, $4l,$51, $61,$71
+                  Sll
+                  $13
+                          ^^^S^SI              S22, $32, $42, $52. $62, $72
+                  S12
+                  $14 V-           '•"•-
+                  S15
+
+                  $16
+                  sr
+ Expansion
+ card RAM —       S18
+                      ^
+                  $19 L
+                  SIA
+                  SIB L
+
+                  $1C                          S2D,$3D,$4D,$5D,S6D
+                  $1D
+                  $1E :                        S2E,$3E,$4E,$5E,$6E
+                  SIF ^                    ^   S2F,$3F,$4F,$5F,$6F
+
+
+
+
+                                                                                                         Chapter 3 Memory                   53
+

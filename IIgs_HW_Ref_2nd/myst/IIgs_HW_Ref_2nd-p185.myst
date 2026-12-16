@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 185
+folio: "161"
+---
+
+:::{figure} figures/zilog-serial-communications-controller-chip.png
+:label: fig-7-8
+Zilog Serial Communications Controller chip (Reproduced by permission. © 1986 Zilog, Inc. This material may not be reproduced without the consent of Zilog, Inc.)
+:::
+
+To communicate with the SCC, you must address one SCC Command register and one SCC Data register for each of the two serial ports. These register addresses are listed in Table 7-10.
+
+:::{table} SCC Command and SCC Data register addresses
+| Register | Channel A | Channel B
+| --- | --- | ---
+| SCC Command | `$C039` | `$C038`
+| SCC data | `$C03B` | `$C03A`
+:::

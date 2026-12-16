@@ -1,0 +1,54 @@
+e flag: One of three flag bits in the 65C816          firmware: Programs stored permanently in read-
+processor that programs use to control the                  only memory (ROM); most provide an interface
+processor's operating modes. The setting of the       to system hardware. Such programs (for example,
+e flag determines whether the processor is in         the Control Panel and the Monitor program) are
+native mode or emulation mode. See also m flag,       built into the computer at the factory. They can
+X flag.                                               be executed at any time but cannot be modified
+                                                      or erased from main memory. Compare
+8-bit Apple U: Another way of saying standard         hardware, software.
+Apple II, that is, any Apple II with an 8-bit
+microprocessor (6502 or 65C02).                       FPI: Abbreviation for Fast Processor Interface. A
+                                                      custom integrated circuit that incorporates most
+80-column text card: A peripheral card that
+allows the Apple II, Apple II Plus, and Apple He      of the memory organization and address-
+                                                      decoding functions of the Apple IlGS. One of
+to display text in 80 columns (in addition to the
+standard 40 columns).                                 this IC's functions is to slow the system clock to
+                                                      1.024 MHz whenever access to banks $E0 and El
+emulate: To operate in a way identical to a           is detected.
+different system. For example, the 65C816
+                                                      frequency: The rate at which a repetitive event
+microprocessor in the Apple IIGS can carry out all    recurs. In alternating current (AC) signals, the
+the instructions in a program originally written      number of cycles per second. Frequency is usually
+for an Apple II that uses a 6502 microprocessor,
+                                                      expressed in hertz (cycles per second), kilohertz,
+thus emulating the 6502.
+                                                      or megahertz.
+emulation mode: The 8-bit configuration of the        fringing: Also known as color fringing. The
+65C816 processor in which it functions like a         undesirable effect of rainbow-like colors
+6502 processor in all respects except clock
+                                                      obscuring text on the video monitor. Occurs
+speed.                                                when 80-column text is displayed in color.
+event-driven program: A program that waits in         General Logic Unit: A class of custom
+a loop until it detects an event such as a click of
+the mouse button. The occurrence of the event         integrated circuits used as interfaces between
+                                                      different parts of the computer.
+causes the program to take a specific action
+based on the event.                                   GLU: See General Logic Unit.
+external device: See device.                          graphics: The display by a computer on a video
+                                                      monitor of data in memory, to visually represent
+external reference: A reference to a symbol that
+                                                      figures, charts, graphs, or icons. In the
+is defined in another segment. External
+                                                      Apple IlGS, each pixel on the monitor screen is
+references must be to global symbols.
+                                                      directly controllable by bits in the screen. See
+                                                      also bit map.
+fatal error: An error serious enough that the
+computer must halt execution.
+
+
+
+
+286      Apple IlGS Hardware Reference
+

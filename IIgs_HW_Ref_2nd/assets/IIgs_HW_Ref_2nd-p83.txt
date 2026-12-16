@@ -1,0 +1,52 @@
+                                                                                                        !
+
+
+
+
+The VGC Interrupt register                                                                                  I
+The VGC Interrupt register ($C023) contains a status bit and an enable bit for each of the
+two interrupts. When an interrupt occurs, the interrupt status bit for that interrupt is set.
+The VGC interrupt bit (bit 7) is set and the interrupt request (IRQ) line is asserted if the
+interrupt status bit and interrupt enable bit are set for one or more interrupts.
+You enable an interrupt by writing to the appropriate positions in the VGC Interrupt
+register; the interrupt source hardware sets the status bits. Software can directly
+manipulate only the enable bits in the VGC Interrupt register; writing to the other bit
+positions has no effect. Figure 4-3 shows the format of the VGC Interrupt register.
+Table 4-1 gives a description of each register bit.
+
+
+A Warning               Be careful when changing bits within this register. Use only a read-
+                        modify-write instruction sequence when manipulating bits. See the
+                        warning in the preface. ▲
+                                                                                                        I
+    Figure 4-3          VGC Interrupt register at $C023
+
+                         7                     3          1    0
+
+
+  VGC Intermpt status
+
+   1-second Interrupt status — '
+
+        Scan-line Interrupt status — '
+              Reserved; do not modify
+
+                    Reserved; do not modify
+
+                        1-second Interaipt enable
+
+                              Scan-line Interrupt enable — '
+
+                                     Reserved; do not modify —^
+
+
+
+
+                                                                                                   59
+
+                                                                    Chapter 4 The Video Displays
+
+
+
+                                                                                                        ^
+

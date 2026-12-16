@@ -1,0 +1,16 @@
+---
+title: Memory
+pdf_page: 51
+folio: "27"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 3
+:::
+
+# Memory
+
+This chapter describes the internal memory of the {iigs}`Apple IIGS`, and shows the RAM and ROM memory layout and how the memory is controlled. There is a memory map for the entire system, and there are individual maps for special features like standard Apple II compatibility and memory shadowing.
+
+The memory in the {iigs}`Apple IIGS` is divided into several portions. Figure 3-1 is a block diagram showing the different parts of memory in relation to the rest of the hardware; Figure 3-2 is a memory map showing the addresses of the different parts of memory. As described in Chapter 2, the greater part of the memory is controlled by the FPI, while two 64K banks ($E0 and $E1) are controlled by the Mega II so that the {iigs}`Apple IIGS` may function like a standard Apple II.

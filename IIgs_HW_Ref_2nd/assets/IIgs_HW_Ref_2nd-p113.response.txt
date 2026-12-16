@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 113
+folio: "89"
+---
+
+## Super Hi-Res graphics
+
+The {iigs}`Apple IIGS` has two graphics modes that are new to the Apple II family. These are the 320-pixel and 640-pixel Super Hi-Res graphics modes, which increase horizontal resolution to either 320 or 640 pixels and increase vertical resolution to 200 lines. The VGC is primarily responsible for implementing the Super Hi-Res video graphics, which provide these capabilities:
+
+- 320- or 640-pixel horizontal resolution
+- 200-line vertical resolution
+- 12-bit color resolution that allows choices from 4096 available colors
+- 16 colors for each of the 200 lines—up to 256 colors per frame
+- Color Fill mode
+- scan-line interrupts
+- all new video mode features, programmable for each scan line
+- linear display buffer
+- pixels contained within byte boundaries
+
+### The New-Video register
+
+When a standard Apple II video mode (Lo-Res, Hi-Res, or Double Hi-Res graphics) is enabled, the Mega II accesses the video memory buffers and generates video. When Super Hi-Res graphics is enabled, the Video Graphics Controller has sole access to the video buffers. The bit to enable this access, along with the memory map configuration switch, is in the New-Video register located at $C029. The bit descriptions for this register are shown in Figure 4-17. Table 4-17 gives a description of each bit.
+
+:::{important}
+Be careful when changing bits within this register. Use only a read-modify-write instruction sequence when manipulating bits. See the warning in the preface.
+:::

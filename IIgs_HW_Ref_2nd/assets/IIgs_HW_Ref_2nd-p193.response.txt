@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 193
+folio: "169"
+---
+
+### Built-in real-time clock
+
+The real-time clock (RTC) chip provides the system with calendar and clock information as
+well as parameter RAM preserved by battery power. These functions are performed through
+two read/write registers: the control and data registers.
+
+:::{note} The parameter RAM in the RTC is used for system parameters, and is not available to, nor should it be used by, programs other than the system.
+:::
+
+The control register (located at $C034), shown in Figure 7-11, serves a dual function: as the
+control register for the RTC and as the Border Color register. Refer to "Border Color" in
+Chapter 4 for more information on controlling the color of the display border.
+
+Serial data communication to and from the RTC is carried out one byte at a time. (The terms
+*read* and *write* are used in perspective of the system: A read transfers data from the clock
+chip, while a write transfers data to the clock chip.) To write to the clock chip, the program
+must first write the data into the Data register ($C033), then set the appropriate bits in the
+control register ($C034). To read from the clock chip, set the appropriate control register
+bits, and then read the data from the Data register.
+
+:::{note} To remain compatible with future Apple II products, use the firmware calls to read and write data to the RTC. See the *Apple IIGS Firmware Reference* for how to use the firmware.
+:::
+
+:::{important}
+**Warning:** Be careful when changing bits within this register. Use only a read-
+modify-write instruction sequence when manipulating bits. See the
+warning in the preface.
+:::

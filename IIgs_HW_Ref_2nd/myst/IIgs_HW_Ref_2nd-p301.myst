@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 301
+folio: "277"
+---
+
+:::{table} The IWM states
+| Q7 | Q6 | Spindle motor | Operation
+| --- | --- | --- | ---
+| 0 | 0 | 1 | Read Data register
+| 0 | 1 | x | Read Status register
+| 1 | 0 | x | Read Handshake register
+| 1 | 1 | 0 | Write Mode register
+| 1 | 1 | 1 | Write Data register
+:::
+
+\* Table 7-4
+
+:::{table} SCC Command and SCC data register addresses
+| Register | Channel A | Channel B
+| --- | --- | ---
+| SCC Command | `$C039` | `$C038`
+| SCC data | `$C03B` | `$C03A`
+:::
+
+\* Table 7-10
+
+:::{table} Annunciator memory locations
+| Annunciator | | | Address |
+| --- | --- | --- | ---
+| Number | Pin† | State | Hex | Dec
+| 0 | 15 | Off | `$C058` | 49240
+| | | On | `$C059` | 49241
+| 1 | 14 | Off | `$C05A` | 49242
+| | | On | `$C05B` | 49243
+| 2 | 13 | Off | `$C05C` | 49244
+| | | On | `$C05D` | 49245
+| 3 | 12 | Off | `$C05E` | 49246
+| | | On | `$C05F` | 49247
+:::
+
+\* Table 7-14
+
+† Pin numbers given are for the 16-pin IC connector on the circuit board.

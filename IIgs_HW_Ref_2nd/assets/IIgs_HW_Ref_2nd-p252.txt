@@ -1,0 +1,225 @@
+                                                                                              Table 4. Opcode Matrix
+      M
+                                                                                                                                                                                                                                             M
+      S
+                                                                                                                                                                                                                                             S
+      0                                                                                                               LSD                                                                                                                    D
+            0            1              2                 3          4
+                                                                   TSBd
+                                                                                  5                 6            ORA 7 |dl            8
+                                                                                                                                    PHPs
+                                                                                                                                                         9          A         B
+                                                                                                                                                                            PHDs          c
+                                                                                                                                                                                        TSBa
+                                                                                                                                                                                                       D              E
+                                                                                                                                                                                                                    ASLa               F
+          BRK s   ORA        (d.«)            ORAd.s                            ORAd                                                                                                                                 3 6
+      0                               COPs                                                      ASLd5
+                                                                                                 2                                   1 3             2 2         ASLA2
+                                                                                                                                                                  1                               ORA          a
+           2 8      2         6       2*8                                                                       ORAIdl.y                           ORAa.y#
+                                                                                                                                                    ORA                                                                             ORAal    0
+                                                                   2*5           2       3                                                                                                                         ASL a.x
+                  ORA        (d),y   ORA (d| ORA2*4
+                                                  ld,s).y          TRBd                                                                                                                TRBa
+                                                                                                                                                                                       3*6                                         ORAal.x
+          BPLr                                                                 ORA       d.x ASLd.x               2 *6
+                                                                                                                 AND|d|
+                                                                                                                                                                            1*4                  ORA a.x
+      1                                                                                                                              1 2                         INC A      TCSi                   3 4                               4*5
+                                                                                                                                                                                                                                       *5
+          2 2        2        5                                                  2 4             2 6                                CLCl             3       4              PLDs                                                             1
+                                       2*5                            2*5                                                                                                                          3 4               3 7
+                                               ANDd.s                                           ROLd              2*6               PLPs                                                3*6       AND a             ROL a
+          JSRa    AND(d,x)                      2*7                             ANDd                                                               AND ay
+                                      JSLal                           BlTd       2 3                                                                             ROL^22A
+                                                                                                                                                                  11            1*5
+                                                                                                                                                                                 *2     BIT a                                       ANDal
+      2             2 6                                                                                         ANDIdl.y                                                                                                             4*5
+           3 6                        4*8                             2 3                      2 5                                    1       4     AND«2
+                                                                                                                                                     2                                                                                       2
+                                                                                                                                                                                                                     3 6           ANDal.x
+                  AND        (dl.y   AND (dl ANDld.sKy
+                                                2*4                                                               2*6                                                                  BITa.x
+          BMI r                                                   BIT d.x      AND       d.x ROL d.x                                SECi2                                                        AND a.x           ROL a.x
+      3                                                                                        2 6                                   1                           DEC A TSC,             3 4        3 4                              4*5
+          2 2       2 5                                                                                          EORldl                              3       4                                                                               3
+                                      2*5                        MVP xyc                                                                                                                                            3        7
+                                                                                                                                                                            PHKs
+          RTI s   EOR (d.x)
+                                      WDM         2*7
+                                                 EORd.s                         EORd4
+                                                                                 2
+                                                                                  LSR d
+                                                                                                                                    PHA s
+                                                                                                                                                                  t 2                   3 3
+      4                                                               2*4                                         2*6                1 3                                               JMPa       EOR 4 a
+                                                                                                                                                                                                   3                LSR a            4*5
+           1 7      2 6                                                    2 3     2 5                          EOR *6
+                                                                                                                     Idl.y                         EORa.y
+                                                                                                                                                     2 2
+                                                                                                                                                                 LSR'2A
+                                                                                                                                                                  1
+                                                                                                                                                                         1 *2                      3 4               3 6
+                                                                                                                                                                                                                                    EORal    4
+                                      2*2                                                                                                           EOR»
+                  EOR Idl.y          EOR (d) EOR2*4
+                                                  Id.sj.y        MVN xyc                                                              1       2                   1*3 s TCDi
+                                                                                                                                                                 PHY     1 *3           3*4      EOR a.x           LSR a.x         EORal.x
+          BVCr                                                           EOR d.x LSR
+                                                                                   2 6
+                                                                                      d.x
+      5                                                            3 *7                                         ADCIdl                                                  1*2           JMP(a|
+                                                                                                                                                                                      JMPal                                          4*5
+           2 2      2         5                                                                                                     PLAs                                                                                                     5
+                                       2*5 s                                                                                                                            RTLs                       3       4        3 7
+                  ADC        (d.x)    PER                          ST^d
+                                                                   3*7          ADCd4
+                                                                                 2             ROR          d                       CLh                                                                            ROR a
+          RTSs                                  ADCds                                                                                                3 4                                                            3 6
+      6                                          2 *7                                                             2 *6                             ADC
+                                                                                                                                                    ADC«ay         1 2                           ADC           a                     4*5
+                                                                                                                                                                                                                                    ADCal
+           1 6      2         6                                     2*3                                         ADCIdl. y                                        ROR
+                                                                                                                                                                  PLY sA                                                                     6
+                                                                                 2 3     2 5                                          1       4      2 2
+                  ADC        (d),y   ADC
+                                      3 *6Id) ADC (d.sl.y                                                                                                                               43 *45
+                                                                                                                                                                                      JMP(a.x)   ADC       a.x                     ADCal.x
+          BVSr                                   2*4              STZd.x       ADC d.x ROR d.x                                      1 2                                                                            ROR       a.x
+      7                                                                                  2 6                     STA  |d|                                                   TDCi
+                                                                                                                                                                             1 *6                  3 4                               4*5
+           2 2      2        5                                                                                    22*6
+                                                                                                                     *6                                                                                                                      7
+                                       2*5        2*7                                                                               SEI 1                                   PHBs                  STA a              3 7
+                                                 STAds                           2 4                                                                             1*4                   3*6
+                  STA (d,x|           BRL rl                       2*4
+                                                                   STYd                                                                              3 4
+                                                                                                                                                   STA a.y                             STY a                        STX a
+      8   BRAr                                                                  STAd3
+                                                                                 2              STXd                                 1 2                         TXA 2 I
+                                                                                                                                                                  1         1*3
+                                                                                                                                                                             *2                    3       4
+                    2 6                                                                        STX d.y          STAJdI.y                                                                                                             4*5
+                                                                                                                                                                                                                                    STAal    8
+          2*2                        STA
+                                      3*3(d)      2*4               2 3                          2 3                                DEY 1            2'2
+                                                                                                                                                     BIT.                                                            3 4
+                  STA (dl.y                    STA (d,s),y                                                                                                                  TXY 1                STA a.x                             4*5
+                                                                  STY d.x      STA d.x                                                                                                                             STZ a.x         STAal.x
+          BCCr                                                                                                   LDA|d|             TYAi2                        TXSi2
+                                                                                                                                                                  1                    STZa
+                                                                                                                                                                                        3 4        3 4
+      9                                                                                                           2 *6               1                                      PLBs
+                                                                                                                                                                            1*2
+           2 2      2        6                                                                   2 4                                                 3 5                                                                                     9
+                                      2*5
+                                                                                                                                    TAY 1                                                         LDA 5a
+                                                                                                                                                                                                   3               LDX
+                                                                                                                                                                                                                    3*5a.y
+                  LDAtdx)                        LDA d,s          LDYd4
+                                                                   2             2 4            LDXd                                               LDA ay                                                                           LDAal
+      A 1 LDY »                                   2 *7                          LDAd3
+                                                                                 2                                                   1 2                         TAXi2
+                                                                                                                                                                  1                    LDY a                        LDX a
+          2 2                         LDX 2•                                                   LDX d.y            2 *6                              LDA 2 •                            3*4                                           4*5     A
+                    2 6                2                              2   3                      2 3                                                 2                                  3 4a.x
+                  LDA (d) y          LDA (d)
+                                                                                                                LDAJdl.y
+                                                                                                                  2*6                                                       TYXl      LDY          3 4
+                                               LDA2 *4
+                                                    (d,s).y       LDY d.x      LDA d.x
+          BCSr                                                                                                                                                                                   LDA a.x
+      B                                           2* 7                                                                                1       2                   1 2                                               3 4            LDAal.x
+           2 2      2        5                                                                  2       4
+                                                                                                                 2*6
+                                                                                                                CMP|d|                                           TSX 1      1*2                                                     4*5      B
+                                      2*5                                                                                           CLVi                                    1 *4        3 4                        DEC a
+                                                                   2 4         CMPd4
+                                                                                2                                                   INY 1
+                  CMPld.xl                      CMPds                                                                                                3 4                               CPY a
+      C                                                           CPYd3
+                                                                   2                           DECd                                  1 2           CMP a.y       DEX 2 1
+                                                                                                                                                                  1         WAI 1     JML(a)     CMP 4 a
+                                                                                                                                                                                                  3                  3 4           CMPal
+          CPY
+           2 2»                       REP«                                                                      CMP       |d| y                                                                                                     4*5      C
+                    2         5        2*3                        PEIs          2        3      2 5                                                 CMP»
+                                                                                                                                                     2 2                                                             3 6
+                                                  2*4
+                                               CMPJd.s).y                                                                                                                   1*3
+                  CMP        (d).y   CMPldl                                                                                                                      PHX s                           CMP a.x           DEC a.x
+          BNEt                                                                 CMP       d.x DEC
+                                                                                               2 6d.x            2 *6                                                       1*3
+                                                                                                                                                                            STPi        33*64                                      CMPal.x
+      D                                                                                                         SBC|d|               1 2                          1*3                              3 4
+           2 2      2        5                                                                                                                                                                                                       4*5     D
+                                      2*5        2*7                                                                                CLDi             3       4                                                      INC 7a
+                                                                                                                                                                                                                     3
+                                                                                2 4             INCd              2*6
+          CPX B   SBC (d.x)                     SBC d.s           CPXd
+                                                                  2 *6         SBCd
+      E    2 2                                                                                  2 5                                 1INX 2 1       SBC ay
+                                                                                                                                                                 NOP.2
+                                                                                                                                                                  1
+                                                                                                                                                                            XBA 1
+                                                                                                                                                                                     CPX a       SBC 4a
+                                                                                                                                                                                                  3                                SBCal
+                    2 6               SEP.
+                                       2*3                         2 3          2 3                             SBC|d|.y                             2 2                                                                                     E
+                                                  2*4             PEAS                                                                                                             JSR (a.x)                        3 6
+                  SBC (dly           SBC (d)   SBC Id.sl.y                                                                                          SBC«         PLX s                                             INC a.x
+                                                                                               INC d.x                                                                                           SBC
+      F   BEOr                                                                 SBC d.x                            2 *6               1 2                                    1 *3 1
+                                                                                                                                                                            XCE       3 4          3 4a.x                          SBCal.x
+                                                                                                                                                                                                                                     4*5
+                                                                                                                                                                                                                                     4 *5
+           2 2      2        5                                                   2 4            2       6                           SEDi                                    1 *2                                                             F
+                                      2*5                          3*5                                                                                            1*4                                               3        7
+            0            1                           2 *7                                                                   a.y                      3 94                              3*6
+                                        2              3            4                5              6                 7                   8                        A            B       C         3 D4                   E            F
+
+
+
+                                                                 addressing mode                                                                  addressing mode
+                                                "symbol          inirnediale                                               symbol
+                                                                                                                            W
+                                                                                                                                                  direct indirect long
+                                                  A              accumulalor                                                Idl.y                 direct indirect long indexed
+                                                  '              prograin counter relative                                  a
+                                                                                                                                                  absolute
+                                                dy
+                                                rl                                                                                                absolute indexed (with x)
+                                                                 pcograin counter relahve long
+                                                 1               implied                                                                          absolute indexed (witl- y)
+                                                                                                                                                  absolute long
+                                                 s               black
+                                                                 direct                                                     al.x
+                                                                                                                            ax
+                                                 d                                                                                                absolute long indexed
+                                                                                                                            (d.s),y
+                                                 d.x             direct indexed (witti x)                                   d.s                   stack relative
+                                                                 direct indexed (with y)                                                          stack relative indirect irwlexed
+                                                 (d)             direct indirect                                            (a)                   absolute indirect
+                                                 (d),y
+                                                 (d.x)           direcl indexed indirect                                    xyc
+                                                                                                                            al                    absolute indexed indirect
+                                                                 direct indirect indexed                                    ta.x)                 block move
+
+
+
+
+                                                                                             Op Code Matrix Legend
+                                                INSTRUCTION                                                                                                              ADDRESSING
+                                                                                                                                                                            MODE
+                                                 MNEMONIC
+                                                                                             * New W65C8 1 6.. 802 Opcodes
+                                                                                             • New W65C02 Opcodes
+                                                          BASE                               Blank NMOS 6502 Opcodes                                                             BASE
+                                                     NO       BYTES                                                                                                        NO     CYCLES
+
+
+
+
+228             Apple IlGS Hardware Reference
+

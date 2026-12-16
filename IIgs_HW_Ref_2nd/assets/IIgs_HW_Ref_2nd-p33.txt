@@ -1,0 +1,84 @@
+Figure 1-5 shows the Apple IIGS computer in block form. Note the dashed line separating
+the two subsystems. Although this is a logical division, it is not absolute; The FPI portion
+has access to the expansion slots, the Video Graphics Controller, and other components
+on the Mega II side.
+
+
+
+    Figure 1-5                 Block diagram of the Apple IlGS
+
+                                                       Slots   1
+
+
+     Game
+                     Multiplexer
+
+         port
+
+
+         mm^
+                NE558
+                                               Slotmaker
+ V\ ooooo
+     oooo /)-
+   Game
+    I/O                                                                                                   Digital-to-analog
+                                                                                                             converters
+ Mega II                                                                                                                                         Analog
+                                                                                                                                                    videoRGB
+ FPI                                                                                                                            Video
+                                                                                                Video
+                                                                   128K RAM
+                                           Mega 1                                            Graphics                         amplifiers
+                                                                                            Controller
+                                                                                                                                NTSC       N
+                Buffers
+                                                                     Real-time
+                                                                       dock
+                                                                                                                              generator        Composite
+                                                                                                                                                 video
+
+
+
+                                                                                                                                           1
+                                                                                                                      only)
+
+                                                                                                                (256K Apple IIGS               Sound
+                                                                                                        ADB
+                                                                                                        GLU         Retrofit                   GLU          i64K
+
+
+                                                                                                                      m
+                                                                                                                    keypad
+65C816            FPI     t£                                Serial
+                                                      Communications
+                                128Kor                   Controller
+                               1MB RAM                                            IWM
+                                                                                                    ADB
+                                                                                                                                                            IRAM
+                                                                                                                           only) (g).
+                                                                                                  controller
+                                                                                                                                                Ensoniq
+
+                                                                                                    micro-
+                                                                            (oo
+                                                                                  Disk                               Retrofit
+                                                                   Serial                                                                         DOC
+                 128Kor
+                                                                                                   Desktop          keyboard                   Audio
+                256k ROM        Memory                                                                          (256K Apple IIGS
+
+                               expansion                                                                                        External
+                                  slot                              portB                                                                  amplifier
+                                                                                                    Apple
+                                                                                                     Bus                                                       Speaker
+                                                                                                                                speaker
+
+
+                                                                                         port                                                              ifspea
+
+
+
+
+                                                                            Chapter 1 Introduction to the Apple IlGS
+

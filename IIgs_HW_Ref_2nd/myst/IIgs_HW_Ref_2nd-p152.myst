@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 152
+folio: "128"
+---
+
+#### ADB Command/Data register
+
+The ADB Command/Data register is a dual-function register used to communicate with ADB devices. To send a command to a device on the bus, write the command byte to this register at address `$C026`. To check the status of an ADB device, read this register at the same address. Figure 6-4 shows the format of the ADB Command/Data register when it is read. Table 6-3 gives a description of each bit.
+
+:::{figure} figures/adb-commanddata-register-at-c026.png
+:label: fig-6-4
+ADB Command/Data register at `$C026`
+:::
+
+#### Keyboard Data register
+
+The Keyboard Data register contains the ASCII value of the last key pressed on the keyboard. The high bit is set when a new key has been pressed. Figure 6-5 shows the format of this register. Table 6-4 gives a description of each bit.
+
+:::{figure} figures/keyboard-data-register-at-c000.png
+:label: fig-6-5
+Keyboard Data register at `$C000`
+:::

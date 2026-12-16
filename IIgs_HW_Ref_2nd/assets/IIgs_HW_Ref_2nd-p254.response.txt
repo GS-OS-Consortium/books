@@ -1,0 +1,116 @@
+---
+title: ""
+pdf_page: 254
+folio: "230"
+---
+
+:::{table} Detailed Instruction Operation
+| ADDRESS MODE | CYCLE | $\overline{\text{VP}}$ | $\overline{\text{ML}}$ | VDA | VPA | ADDRESS BUS | DATA BUS | R/$\overline{\text{W}}$ | ADDRESS MODE | CYCLE | $\overline{\text{VP}}$ | $\overline{\text{ML}}$ | VDA | VPA | ADDRESS BUS | DATA BUS | R/$\overline{\text{W}}$
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---
+| 1 Immediate # | 2 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | 7 Direct indirect indexed (d),y | 2 | 1 | 1 | 1 | 0 | PBR, PC | Op Code | 1
+| (LDY, CPX, CPX, LDX, ORA | 2 | 1 | 1 | 1 | 0 | PBR, PC+1 | ID | 1 | (ORA AND EOR ADC | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | DO | 1
+| AND, EOR, ADC, BIT, LDA, | 1, 6 | 2a | 1 | 1 | 0 | PBR, PC+2 | IDH | 1 | STA, LDA, CMP, SBC) | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| CMP, SBC, REP, SEP) | | | | | | | | | 8 Op Codes, | 3 | 1 | 1 | 1 | 0 | 0, D-DO | AAL | 1
+| 14 op Codes | | | | | | | | | 2 bytes, | 4 | 4a | 1 | 1 | 0 | 0, D-DO+1 | AAH | 1
+| 2 and 3 bytes, | | | | | | | | | 5, 6, 7 and 8 cycles | 5 | 1 | 1 | 1 | 0 | DBR, AA+AAL | YL | 1
+| 2 and 3 cycles | | | | | | | | | | 5 | 1 | 1 | 1 | 0 | DBR, AA+Y | Data Low | 1
+| 2a Absolute # | 2 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | | 5a | 1 | 1 | 1 | 0 | DBR, AA+Y+1 | Data High | 0
+| (BIT, STZ, STY, LDY, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | AAL | 1 | | | | | | | | | |
+| CPV, CPX, STX, LDX, | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | AAH | 1 | 8 Direct indirect | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| ORA, AND, EOR ADC, | 4 | 1 | 1 | 1 | 0 | DBR, AA | Data Low | 1 | indexed long (d),y | 2 | 1 | 1 | 1 | 0 | PBR, PC+1 | DO | 1
+| STA, LDA, CMP, SBC) | 1 | 4a | 1 | 1 | 0 | DBR, AA+1 | Data High | 0 | (ORA AND EOR ADC, | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| 18 Op Codes, | | | | | | | | | STA, LDA, CMP, SBC), | 3 | 1 | 1 | 0 | 0 | 0, D-DO | AAL | 1
+| 3 bytes, | | | | | | | | | 8 Op Codes, | 4 | 1 | 1 | 1 | 0 | 0, D-DO+1 | AAH | 1
+| 4 and 5 cycles | | | | | | | | | 3 bytes, | 5 | 1 | 1 | 1 | 0 | 0, D-DO+2 | AAB | 1
+| 2b Absolute (R-M-W) # | 3 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | 6, 7 and 8 cycles) | 6 | 1 | 1 | 0 | 0 | AAB, AA+Y | Data Low | 1
+| | 4 | 1 | 1 | 1 | 1 | PBR, PC+1 | AA, | 1 | | 6a | 1 | 1 | 0 | 0 | AAB, AA+Y+1 | Data High | 0
+| ASL, ROL, LSR, ROR, | 4 | 1 | 1 | 1 | 1 | PBR, PC+2 | NEW PCL | 1 | | | | | | | | | |
+| DEC, INC, TSB, TRB | 4 | 1 | 1 | 1 | 0 | DBR, AA | Data Low | 1 | 9 Direct indexed indirect (d,x) | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| 6 Op Codes, | 5 | 1 | 1 | 0 | 1 | DBR, AA+1 | Data High | 1 | (ORA AND EOR ADC, | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | DO | 1
+| 3 bytes, | 6 | 1 | 1 | 0 | 1 | DBR, AA | Data Low | 1 | STA, LDA CMP SBC), | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| 6 and 8 cycles | 6 | 6a | 1 | 1 | 0 | DBR, AA-1 | Data High | 0 | 8 Op Codes, | 3 | 1 | 1 | 0 | 0 | 0, D-DO+X | AAL | 1
+| | 7 | 1 | 0 | 1 | 0 | DBR, AA | Data Low | 1 | 2 bytes, | 4 | 1 | 1 | 1 | 0 | 0, D-DO+X+1 | AAH | 1
+| | 8 | 1 | 0 | 1 | 0 | DBR, AA-1 | Data High | 0 | 6, 7 and 8 cycles | 5 | 1 | 1 | 1 | 0 | DBR, AA | Data Low | 1
+| 2c Absolute (JUMP # | 3 | 1 | 1 | 0 | 1 | PBR, PC | Op Code | 1 | | 5a | 1 | 1 | 1 | 0 | DBR, AA+1 | Data High | 0
+| JMP), 4G | 3 | 1 | 1 | 1 | 0 | PBR, PC+1 | AAL | 1 | | | | | | | | | |
+| 1 Op Code | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | NEW PCL | 1 | 10a Direct X,d,x | 2 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| 3 bytes, | 3 | 1 | 1 | 1 | 1 | PBR, PC | NEW PCH | 1 | (BIT, STZ, STY, LDY, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | DO | 1
+| 3 cycles | 3 | 1 | 1 | 1 | 1 | PBR, NEW PC | Op Code | 1 | ORA AND EOR ADC, | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| | | | | | | | | | STA, LDA, CMP, SBC), | 3 | 1 | 1 | 1 | 0 | 0, D-DO+X | AAL | 1
+| 2d Absolute (Jump to | 3 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | (11 Op Codes), | 4 | 1 | 1 | 1 | 0 | 0, D-DO+X | Data Low | 1 |
+| subroutine), al | 4 | 1 | 1 | 1 | 1 | PBR, PC+1 | NEW PCL | 1 | 2 bytes | 4a | 1 | 1 | 1 | 0 | 0, D-DO+X+1 | Data High | 1 |
+| JSR), | 4 | 1 | 1 | 1 | 1 | PBR, PC+2 | NEW PCH | 1 | | | | | | | | | |
+| 1 Op Code, | 4 | 1 | 1 | 1 | 1 | PBR, PC | PBR | 0 | 10b Direct X (R-M-W) d,x | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| (3 bytes), | 3 | 1 | 0 | 1 | 0 | OS | PCH | 7 | (ASL, ROL, LSR, ROR, | 2 | 1 | 1 | 1 | 0 | PBR, PC+1 | DO | 1
+| (6 cycles, | 4 | 1 | 1 | 1 | 1 | PBR, PC+1 | PCL | 1 | DEC, INC), | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| idifferent order from N6502), | 5 | 1 | 1 | 1 | 1 | PBR, NEW PC | Next Op Code | 1 | 6 Op Codes, | 3 | 1 | 1 | 1 | 0 | 0, D-DO+X | AAL | 1
+| *3a Absolute Long, al | 2 | 1 | 1 | 1 | 0 | PBR, PC | Op Code | 1 | 2 bytes, | 4 | 1 | 0 | 1 | 0 | 0, D-DO+X | Data Low | 1 |
+| (ORA AND EOR ADC, | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | AAL | 1 | 6, 7 and 9 cycles | 4 | 3a | 1 | 0 | 1 | 0 | 0, D-DO+X+1 | Data High | 1 |
+| STA, LDA, CMP, SBC), | 3 | 1 | 1 | 1 | 0 | PBR, PC+2 | AAH | 1 | | 5 | 1 | 0 | 1 | 0 | 0, D-DO | Data Low | 1 |
+| 8 Op Codes, | 4 | 1 | 1 | 1 | 0 | PBR, PC+3 | AAB | 1 | | 6a | 1 | 0 | 1 | 0 | 0, D-DO+X | Data High | 0 |
+| 4 Bytes, | 5 | 1 | 1 | 1 | 0 | AAB, AA | Data Low | 1 | | 6 | 1 | 0 | 1 | 0 | 0, D-DO+X | Data Low | 0 |
+| 5 and 6 cycles | 5a | 1 | 1 | 1 | 0 | DBR, AA+1 | Data High | 0 | 11 Direct Y d,y | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| *3b Absolute Long (JUMP), al | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | (STY, LDX), | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | DO | 1
+| JMP), | 1 | 1 | 1 | 1 | 1 | PBR, PC+1 | NEW PCL | 1 | 2 Op Codes | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| 1 Op Code | 1 | 1 | 1 | 1 | 1 | PBR, PC+2 | NEW PCH | 1 | 2 bytes | 3 | 1 | 1 | 0 | 0 | 0, D-DO+Y | AAL | 1
+| 4 bytes, | 1 | 1 | 1 | 1 | 1 | PBR, PC+3 | NEW BR | 0 | 4 and 5 cycles | 4 | 1 | 1 | 1 | 0 | 0, D-DO+Y | Data Low | 1
+| 4 cycles | 1 | 1 | 1 | 1 | 1 | NEW, PBR, PC | Op Code | 1 | | 4a | 1 | 1 | 1 | 0 | 0, D-DO+Y+1 | Data High | 1 |
+| | | | | | | | | | 12a Absolute X, a,x | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| *3c Absolute Long (Jump to | 2 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | (BIT, STZ, LDY, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | AAL | 1
+| Subroutine Long), al | 3 | 1 | 1 | 1 | 1 | PBR, PC+1 | NEW PCL | 1 | ORA AND EOR ADC, | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | AAH | 1
+| JSL), | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | NEW PCH | 1 | STA, LDA, CMP, SBC), | 4 | 3a | 1 | 1 | 0 | DBR, AA+AAL, XL, ) | XL | 1
+| 1 Op Code, | 4 | 1 | 1 | 1 | 1 | PBR, PC+3 | PBR | 0 | 11 Op Codes | 4 | 3a | 1 | 1 | 0 | DBR, AA+X | Data Low | 1
+| (4 bytes), | 4 | 1 | 0 | 1 | 0 | OS | PCL | 7 | 3 bytes, | 4 | 4 | 1 | 1 | 0 | DBR, AA+X | Data High | 0 |
+| (7 cycles) | 5 | 1 | 1 | 1 | 1 | PBR, PC+3 | NEW PBR | 1 | 4 and 6 cycles | | | | | | | | |
+| | 6 | 1 | 0 | 1 | 0 | OS | PCH | 7 | 12b Absolute R, M, W, a,x | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| | 7 | 1 | 1 | 1 | 1 | PBR, PC+3 | NEW PBR, PC | Next Op Code | (ASL, ROL, LSR, ROR, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | AAL | 1
+| 4a Direct, d | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | DEC, INC) | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | AAH | 1
+| (BIT, STZ, STY, LDY, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | DO | 1 | (6 Op Codes) | 4 | 1 | 0 | 1 | 0 | DBR, AA+AAL, XL, ) | XL | 1
+| CPV, CPX, STX, LDX, | 2 | 2a | 1 | 1 | 0 | PBR, PC+2 | AAH | 1 | 3 bytes, | 5 | 1 | 0 | 1 | 0 | DBR, AA+X | Data Low | 1
+| ORA AND EOR ADC, | 3 | 1 | 1 | 1 | 0 | 0, D-DO | Data Low | 1 | and 8 cycles | 5a | 1 | 0 | 0 | 0 | DBR, AA+X+1 | IO | 1
+| STA, LDA, CMP, SBC), | 3 | 3a | 1 | 1 | 0 | 0, D-DO+1 | Data High | 1 | | 6 | 1 | 0 | 0 | 0 | DBR, AA+X-1 | IO | 1
+| 18, Op Codes | | | | | | | | | | 6b | 1 | 0 | 1 | 0 | DBR, AA+X | Data High | 0
+| 2 bytes, | | | | | | | | | | 7 | 1 | 0 | 1 | 0 | DBR, AA+X | Data Low | 0
+| 3, 4 and 5 cycles, | | | | | | | | | *13 Absolute Long X, al,x | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| 4b Direct R, M, W, d | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | (ORA AND EOR ADC, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | AAL | 1
+| (ASL, ROL, LSR, ROR, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | DO | 1 | STA, LDA, CMP, SBC), | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | AAH | 1
+| DEC, INC, TSB, TRB | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1 | (8 Op Codes) | 4 | 1 | 1 | 1 | 1 | PBR, PC+3 | AAB | 1
+| 6 Op Codes, | 3 | 1 | 1 | 1 | 0 | 0, D-DO | Data Low | 1 | 4 bytes, | 5 | 1 | 1 | 1 | 0 | AAB, AA+X | Data Low | 1
+| 2 bytes, | 3 | 3a | 1 | 0 | 1 | 0, D-DO+1 | Data High | 1 | 5 and 6 cycles | 5a | 1 | 1 | 1 | 0 | AAB, AA+X+1 | Data High | 0 |
+| 5, 6, 7 and 8 cycles | 4 | 1 | 0 | 1 | 0 | 0, D-DO+1 | IO | 1 | | 6 | 1 | 1 | 1 | 0 | (LDX, ORA, AND, EOR, ADC, | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| | 5 | 1 | 0 | 1 | 0 | 0, D-DO | IO | 1 | STA, LDA, CMP, SBC), | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | AAL | 1
+| | 6 | 1 | 0 | 1 | 0 | 0, D-DO | Data Low | 0 | (9 Op Codes) | 2 | 2a | 1 | 1 | 0 | PBR, PC+2 | AAH | 1
+| 5 Accumulator A | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | 3 bytes, | 3 | 1 | 1 | 1 | 0 | AAB, AA+X | Data High | 1
+| (ASL, INC, ROL, DEC, LSR, ROR | 2 | 1 | 1 | 1 | 0 | PBR, PC+1 | IO | 1 | 4, 5 and 6 cycles | 4 | 1 | 1 | 1 | 0 | AAB, AA+X-1 | DBR, AAH, AAL | 1
+| 16 Op Codes, | | | | | | | | | | 4a | 1 | 1 | 1 | 0 | DBR, AAH, AAL | PBR, PC-1 | Data High | 0 |
+| 1 byte, | | | | | | | | | | 15 Relative, r | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| 2 cycles, | | | | | | | | | (BPL, BMI, BVC, BVS, BCC, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | Offset | 1
+| 6a Implied I | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | BCS, BNE, BEQ, BRA) | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| (DEY, INY, INX, DEX, NOP, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | IC | 1 | (9 Op Codes) | 2b | 2b | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| XCE, TYA, TAY, TXA, TXS, | | | | | | | | | 2 bytes, | 3 | 1 | 1 | 1 | 0 | PBR, PC+1 | IO | 1
+| TAX, TSX, TCS, TSC, TCD, | | | | | | | | | 2, 3 and 4 cycles | 4 | 1 | 1 | 1 | 0 | PBR, PC+Offset | Op Code | 1
+| TDC, TXV, TYX, CLC, SEC, | | | | | | | | | *16 Relative Long, rl | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| CLI, SEI, CLV, CLD, SED), | | | | | | | | | (BRL), | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | Offset Low | 1
+| (25 Op Codes), | | | | | | | | | 1 Op Code | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | Offset High | 1
+| (1 byte), | | | | | | | | | (3 bytes) | 4 | 1 | 1 | 1 | 0 | PBR, PC+3 | Op Code | 1
+| (2 cycles) | | | | | | | | | (4 cycles) | 5 | 1 | 1 | 1 | 0 | PBR, PC+Offset | Op Code | 1
+| | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | 17a Absolute Indirect ((a)) | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| | 1 | 1 | 1 | 1 | 1 | PBR, PC+1 | IC | 1 | (JMP), | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | AAL | 1
+| | 1 | 1 | 1 | 1 | 1 | PBR, PC+1 | IC | 1 | 1 Op Code | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | AAH | 1
+| (1 Op Code), | 1 | 1 | 1 | 1 | 1 | PBR, PC+1 | IC | 1 | 3 bytes | 4 | 1 | 1 | 1 | 1 | 0, AA | NEW PCL | 1
+| (1 byte), | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | RDY | 1 | (5 cycles) | 5 | 1 | 1 | 1 | 1 | 0, AA+1 | NEW PCH | 1
+| (3 cycles) | | | | | | | | | | | | | | | | | |
+| *6c Wait for Interrupt | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | 17b Absolute Indirect (a) | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| WAI, | 1 | 1 | 1 | 1 | 1 | PBR, PC+1 | IC | 1 | JML, | 2 | 1 | 1 | 1 | 1 | PBR, PC+1 | AAL | 1
+| 1 Op Code, | 9 | 2 | 1 | 1 | 1 | PBR, PC+1 | IC | 1 | (1 Op Code) | 3 | 1 | 1 | 1 | 1 | PBR, PC+2 | AAH | 1
+| 1 byte | 3 | 1 | 1 | 0 | 0 | PBR, PC+1 | IC | 1 | (3 bytes) | 4 | 1 | 1 | 1 | 1 | 0, AA | NEW PCL | 1
+| (3 cycles | IRQ, NMI | 3 | 1 | 1 | 1 | 1 | PBR, PC+1 | IRQ(BRK) | 1 | 6 cycles) | 5 | 1 | 1 | 1 | 1 | 0, AA+1 | NEW PCH | 1
+| *6d Stop-The-Clock | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1 | | 6 | 1 | 1 | 1 | 1 | 0, AA+2 | NEW PBR | 1
+| (STP) | 2 | 1 | 1 | 0 | 1 | PBR, PC+1 | IO | 1 | | 7 | 1 | 1 | 1 | 1 | PBR, NEW, PC | Op Code | 1
+| (1 Op Code), | 3 | 1 | 1 | 1 | 0 | PBR, PC+1 | IO | 1 | *8 Direct indirect (d) | 1 | 1 | 1 | 1 | 1 | PBR, PC | Op Code | 1
+| 1 byte, | RES | 1 | 1 | 1 | 0 | 0 | PBR, PC+1 | RES(BRK) | 1 | (ORA AND EOR ADC, | 2 | 2a | 1 | 1 | 0 | PBR, PC+1 | DO | 1
+| 3 cycles) | RES | 0 | 1 | 0 | 0 | PBR, PC+1 | RES(BRK) | 1 | STA, LDA, CMP SBC), | 3 | 1 | 1 | 1 | 0 | 0, D-DO | AAL | 1
+| | RES | 0 | 1 | 0 | 0 | PBR, PC+1 | BEGIN | 1 | 8 Op Codes) | 4 | 1 | 1 | 1 | 0 | 0, D-DO+1 | AAH | 1
+| | | | | | | | | | 2 bytes, | 5 | 1 | 1 | 1 | 0 | DBR, AA | Data Low | 1
+| | | | | | | | | | (5, 6 and 7 cycles) | 5a | 1 | 1 | 1 | 0 | DBR, AA+1 | Data High | 1
+:::

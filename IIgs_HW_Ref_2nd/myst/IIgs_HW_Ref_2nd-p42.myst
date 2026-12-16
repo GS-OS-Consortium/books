@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 42
+folio: "18"
+---
+
+### Memory shadowing
+
+Memory shadowing is the process of reading or writing at one memory location in two different banks. Enabling shadowing duplicates the I/O locations and portions of the video buffers you select (via the Shadow register) in the shadow-enabled RAM banks. Writing into those locations in banks for which shadowing has been enabled results in duplicate writes to those locations in banks `$E0` or `$E1`. Direct access to I/O and the video buffers is not inhibited and may still be obtained through banks `$E0` and `$E1`. (See "I/O Space Addresses," later in this chapter, for more information on I/O addresses.)
+Figure 2-4 shows banks `$E0` and `$E1`.
+
+:::{figure} figures/shadowed-areas-of-memory.png
+:label: fig-shadowed-areas-of-memory
+Shadowed areas of memory
+:::

@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 46
+folio: "22"
+---
+
+You can turn shadowing on and off for areas within each shadow-enabled 64K bank by setting the corresponding bit or bits in the Shadow register. You can turn off shadowing (no banks shadowed) by setting all bits in the Shadow register. When the Shadow register is cleared on reset, it defaults to shadowing all video areas.
+
+Each bit in the Shadow register is active high, which means that the shadowing of the selected area is inhibited if the corresponding bit is set. Programs that use the Shadow register can turn off shadowing in unused video areas by setting the appropriate bits, thus reclaiming the memory space in the unused video buffers in Mega II banks $00 and $01.
+
+### The Speed register
+
+The Speed register, located at $C036, contains bits that control the speed of operation and that determine whether a specific area within a bank is shadowed. The Speed register is cleared on reset or power up, except for bit 6, which on power up is set. Figure 2-6 shows the format of the Speed register. Table 2-2 contains a description of the bits.
+
+:::{important}
+Be careful when changing bits within this register. Use only a read-modify-write instruction sequence when manipulating bits. See the warning in the preface.
+:::
+
+:::{figure} figures/speed-register.png
+:label: fig-speed-register
+Speed register at $C036
+:::

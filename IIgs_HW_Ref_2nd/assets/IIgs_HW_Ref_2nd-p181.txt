@@ -1,0 +1,47 @@
+                                                                                                                           1
+
+
+The Status register
+
+The Status register is a read-only register and contains bits that refleet the current state of
+the disk interface. These bits are shown in Figure 7-5. Table 7-7 gives a description of each
+bit. To read from the Status register, set the appropriate soft switches required to access the
+Status register. (See Table 7-4). Reading from any even IWM address ($COEO through $COEF)
+will read from this register.
+
+
+
+      Figure 7-5              Status register
+
+                                          Same as Mode register bits 0-4
+
+                          7      6    5       4     3     2     10
+
+
+
+            Sense input — '
+    Reserved; do not modify -
+
+                   Drive enabled -
+
+
+
+
+      Table 7-7               Bits in the Status register
+Bit                   Value                       Description
+
+
+                                                  Sense input line from disk device. Multifunction input; use
+                                                  determined by disk device. (Used as a write-protect sense
+                                                  in some Apple disk drives.)
+6                                                 Reserved; do not modify.
+5                     1                           Either drive 1 or drive 2 is selected and the drive motor is on.
+                      0                           No drive is currently selected.
+4-0                   1                           Same as Mode register bits 4-0. (See Figure 7-4 and
+                                                  Table 7-6).
+
+
+
+
+                                                                           Chapter 7 Built-in I/O Ports and Clock    157
+

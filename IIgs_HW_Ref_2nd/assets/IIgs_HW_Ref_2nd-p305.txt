@@ -1,0 +1,48 @@
+ Glossary
+
+
+accumulator: The register in a computer's            AppleTalk connector: A piece of equipment-
+central processor or microprocessor where most       consisting of a connection box, a short cable,
+computations are performed.                          and an 8-pin miniature DIN connector— that
+                                                     enables an Apple IlGS to be part of an AppleTalk
+ACIA: Acronym for Asynchronous                       network.
+Communications Interface Adapter, a type of
+communications IC used in some Apple                 AppleTalk local area network: Apple s local
+computers. Converts data from parallel to serial     area network for Apple II and Macintosh
+form and vice versa. An ACIA handles serial
+                                                     personal computers and the LaserWriter® and
+transmission and reception and RS-232-C signals      ImageWriter® II printers. Like the Macintosh,
+under the control of its internal registers, which   in. Apple IlGS has the AppleTalk interface built
+                                                     the
+can be set and changed by firmware or software.
+Compare Serial Communications Controller.
+                                                     Apple U: A family of computers, including the
+ADB: See Apple Desktop Bus.                          original Apple II, the Apple II Plus, the Apple lie,
+address: A number that specifies the location of     the Apple lie, and the Apple IlGS. Compare
+                                                     standard Apple II.
+a single byte of memory. Addresses can be given
+as decimal or hexadecimal integers. The
+                                                     Apple IlGS Programmer's Workshop (APW):
+Apple IlGS has addresses ranging from 0 to           The development environment for the Apple IlGS
+16,777,215 (in decimal) or from $000000 to           computer. It consists of a set of programs that
+$FFFFFF (in hexadecimal). A complete address         facilitate the writing, compiling, and debugging
+consists of a 4-bit bank number ($00 to $FF)         of Apple IlGS application programs.
+followed by a l6-bit address within that bank
+($0000 to $FFFF).                                    Apple IlGS toolbox: A collection of built-in
+                                                     routines on the Apple IlGS that programs can call
+analog RGB: A type of color video monitor that       to perform many commonly needed functions.
+accepts separate analog signals for red, green,      Functions within the toolbox are grouped into
+and blue. The magnitude of each signal can vary      tool sets.
+continuously, making possible many shades and
+tints of color.                                      application program or application: (1) A
+                                                     program that performs a specific task useful to
+Apple Desktop Bus (ADB): An input bus and            the computer user, such as word processing,
+protocol for connecting keyboards, mouse             database management, or graphics. Compare
+devices, and graphics tablets to the Apple IlGS.     controlling program, software, system
+Chapter 6 provides details of the ADB.               software.
+
+
+
+
+                                                                                                     281
+

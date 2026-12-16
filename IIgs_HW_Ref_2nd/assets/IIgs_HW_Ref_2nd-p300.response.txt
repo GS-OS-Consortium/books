@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 300
+folio: "276"
+---
+
+:::{table} Table E-13* DOC register addresses (Continued)
+| Oscillator number | Frequency Low register | Frequency High register | Volume register | Data register | Wavetable Pointer register | Control register | Wavetable Size register
+|---|---|---|---|---|---|---|---
+| $1A | $1A | $3A | $5A | $7A | $9A | $BA | $DA
+| $1B | $1B | $3B | $5B | $7B | $9B | $BB | $DB
+| $1C | $1C | $3C | $5C | $7C | $9C | $BC | $DC
+| $1D | $1D | $3D | $5D | $7D | $9D | $BD | $DD
+| $1E† | $1E | $3E | $5E | $7E | $9E | $BE | $DE
+| $1F† | $1F | $3F | $5F | $7F | $9F | $BF | $DF
+:::
+
+* Table 5-4
+
+† These oscillators are reserved for system use. Use of these oscillators by the user may result in a system crash.
+
+:::{table} Table E-14* Disk-port soft switches
+| Address | Description
+|---|---
+| $C0E0 | Stepper motor phase 0 low
+| $C0E1 | Stepper motor phase 0 high
+| $C0E2 | Stepper motor phase 1 low
+| $C0E3 | Stepper motor phase 1 high
+| $C0E4 | Stepper motor phase 2 low
+| $C0E5 | Stepper motor phase 2 high
+| $C0E6 | Stepper motor phase 3 low
+| $C0E7 | Stepper motor phase 3 high
+| $C0E8 | Spindle motor enabled
+| $C0E9 | Spindle motor disabled
+| $C0EA | Drive 0 select
+| $C0EB | Drive 1 select
+| $C0EC | Q6 select bit low
+| $C0ED | Q6 select bit high
+| $C0EE | Q7 select bit low
+| $C0EF | Q7 select bit high
+:::
+
+* Table 7-3

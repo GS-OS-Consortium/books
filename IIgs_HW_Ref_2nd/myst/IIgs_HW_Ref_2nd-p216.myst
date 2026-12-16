@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 216
+folio: "192"
+---
+
+### Switching I/O memory
+
+The built-in firmware uses two sets of soft switches to control the allocation of the I/O memory space from `$C000` to `$CFFF`. The locations of these soft switches are given in Table 8-7.
+
+:::{note} 
+Like the display switches described earlier in this chapter, these soft switches share their locations with the keyboard data and strobe functions. The switches are activated only by writing, and the states can be determined only by reading, as indicated in Table 8-7.
+:::
+
+:::{table} I/O memory switches
+| | | Location | |
+| --- | --- | --- | ---
+| Name | Function | Hex | Dec | Notes
+| SETSL0TC3R0M | Enable slot ROM at `$C300` | `$C00B` | 49163 | Write
+| SETINTC3R0M | Enable internal ROM at `$C300` | `$C00A` | 49162 | Write
+| RDC3R0M | Read SLOTC3R0M switch | `$C017` | 49175 | Read (1 = slot 3 ROM enabled, 0 = internal ROM enabled)<br>Write
+| SETSLOTCXROM | Enable slot ROM at `$Cx00` | `$C006` | 49159 | Write
+| SETINTCXROM | Enable internal ROM at `$Cx00` | `$C007` | 49158 | Write
+| RDCXROM | Read SLOTCXROM switch | `$C015` | 49173 | Read (1 = slot ROM enabled, 0 = internal ROM enabled)
+:::
+
+When SETSL0TC3R0M is on, the 256-byte ROM area at `$C300` is available to a peripheral card in slot 3, which is the slot normally used for a terminal interface. Turning SETINTC3R0M on disables peripheral-card ROM in slot 3 and enables the built-in 80-column firmware. The 80-column firmware is assigned to the slot 3 address space because slot 3 is normally used with a terminal interface, so the firmware built into the {iigs}`Apple IIGS` will work with programs that use slot 3 this way.
+
+The bus and I/O signals are always available to a peripheral card in slot 3, even when the 80-column hardware and firmware are operating. Thus it is always possible to use this slot for any I/O peripheral that does not have built-in firmware.

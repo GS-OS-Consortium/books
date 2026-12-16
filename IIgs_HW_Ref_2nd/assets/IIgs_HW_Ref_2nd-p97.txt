@@ -1,0 +1,48 @@
+       Table 4-7        Display soft switches
+Name                                  Location        Function
+                   Action'
+CLR80COL           W                  $C000 (49152)   Disable 80-column store.
+SET80COL           W                  SCOOl (49153)   Enable 80-colurnn store.
+CLR80VID           W                  $COOC (49164)   Disable 80-column hardware.
+SET80VID           W                  $COOD (49165)   Enable 80-colurnn hardware.
+CLRALTCHAR         W                  $COOE (49166)   Normal lowercase character
+                                                      set; flashing uppercase
+                                                      character set.
+SETALTCHAR         W                  $COOF (49167)   Normal, inverse character set;
+                                                      no flashing.
+
+RD80COL            R7                 SC018 (49176)   Read CLR/SET80COL switch:
+                                                      1 = 80-column store enabled.
+RDVBL BAR          R7                 $C019 (49177)   Read vertical blanking
+                                                      (VBL): 1 = not VBL.
+RDTEXT             R7                 $C01A (49178)   Read TXTCLR/TXTSET
+                                                      switch: 1 = text mode
+                                                      enabled.
+                   R7
+RDMIX                                 $C01B (49179)   Read MIXCLR/MIXSET
+                                                      .switch: 1 = mixed mode
+                                                      enabled.
+RDPAGE2            R7                 SCOIC (49180)   Read TXTPAGE1/TXTPAGE2
+                                                      switch: 1 = text Page 2
+                                                      selected.
+RDHIRES            R7                 $C01D (49181)   Read HIRES switch:
+                                                      1 = Hi-Res mode enabled.
+ALTCHARSET         R7                 $C01E (49182)   Read
+                                                      CLRALTCHAR/SETALTCHAR
+                                                      switch: 1 = alternate
+                   R7                                 character set in use.
+RD80VID                               $C01F (49183)   Read CLR80VID/SET80VID
+                                                      switch: 1 = 80-column
+                                                      hardware in use.
+RDDHIRES           R5                 $C046 (49222)   Read SETAN3/CLRAN3
+                                                      switch: 0 = Double Hi-Res
+                                                      graphics mode selected.
+
+
+                                                                        (Continued)
+
+
+
+
+                                                         Chapter 4 The Video Displays   73
+

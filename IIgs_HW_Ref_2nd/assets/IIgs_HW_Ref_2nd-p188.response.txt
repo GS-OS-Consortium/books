@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 188
+folio: "164"
+---
+
+:::{figure} figures/data-paths-in-the-zilog-scc.png
+:label: fig-data-paths-in-the-zilog-scc
+Data paths in the Zilog SCC (Reproduced by permission. © 1986 Zilog, Inc. This material may not be reproduced without the consent of Zilog, Inc.)
+:::
+
+## The game I/O port
+
+All Apple II computers have a game I/O port to which joysticks or hand-controls can connect. These controls allow users to provide mechanical input to a game program, which analyzes these inputs and responds accordingly.
+
+Four digital switch inputs (SW0 through SW3) are provided, as well as four analog hand control inputs (PDL0 through PDL3) and four digital annunciator outputs (AN0 through AN3). The following sections describe these inputs and outputs in detail.

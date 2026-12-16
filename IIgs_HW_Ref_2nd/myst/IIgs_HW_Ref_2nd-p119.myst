@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 119
+folio: "95"
+---
+
+The color palettes are located in video buffer locations `$9E00` through `$9FFF` in bank `$E0`. There are 16 color palettes in this space, with 32 bytes per palette. Each color palette represents 16 colors, with 2 bytes per color. The palette indicated in the scan-line control byte is used to display the pixels in color on the scan line. The starting address for each of the color palettes and the colors within them are listed in Table 4-20. The 16 colors within a palette have numbers `$0` through `$F`. Note that each color begins on an even address.
+
+Once you have filled the palettes with the colors to be used and selected the display modes within each of the scan-line control bytes, you must choose which of the 16 colors you are going to display for each pixel.
+
+:::{table} Palette and color starting addresses
+| Palette number | Color `$0` | Color `$1` | ... | Color `$E` | Color `$F`
+| --- | --- | --- | --- | --- | ---
+| `$0` | `$9E00`–01 | `$9E02`–03 | ... | `$9E1C`–1D | `$9E1E`–1F
+| `$1` | `$9E20`–21 | `$9E22`–23 | ... | `$9E3C`–3D | `$9E3E`–3F
+| `$2` | `$9E40`–41 | `$9E42`–43 | ... | `$9E5C`–5D | `$9E5E`–5F
+| . | . | . | . | . | .
+| . | . | . | . | . | .
+| . | . | . | . | . | .
+| `$F` | `$9FE0`–E1 | `$9FE2`–E3 | ... | `$9FFC`–FD | `$9FFE`–FF
+:::
+
+#### Pixels
+
+The Super Hi-Res graphics color information for each pixel is different for each of the two resolution modes: 4 bits represent each pixel color in 320-pixel mode; 2 bits represent the pixel color in 640-pixel mode. Higher resolution comes with a slight penalty, however: Although in 320 mode a pixel may be any of 16 colors chosen from the palette, a pixel may be one of only 4 colors in 640 mode.
+
+The pixel data are located in the display buffer in a linear and contiguous manner; `$2000` corresponds to the upper-left corner of the display, and `$9CFF` corresponds to the lower-right corner. Each scan line uses 160 (`$A0`) bytes. Figure 4-21 shows the format in which the pixel color data are stored in both the 320-pixel and 640-pixel modes.

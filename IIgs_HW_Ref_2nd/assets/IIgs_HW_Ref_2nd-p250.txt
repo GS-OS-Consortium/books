@@ -1,0 +1,62 @@
+  19. Direct Indirect Long— [d]                                                      23. Stack Relative Indirect Indexed— (d,s),y
+         The second byte of the instruction is added to the Direct Register to           The second byte ot the instruction is added to the Stack Pointer to
+         form a pointer to the 24-biI effective address.                                 form a pointer to the low-order 16-bit base address in Bank 0. The
+         Instruction:     opcode                                                         Data Bank Register contains the high-order 8 bits ot the base ad-
+                                                                                                dress. The effective address is the sum of the 24-bit base address
+                                                                                         and the Y Index Register.
+                                             Direct Register                                                                   offset
+                                                                                         Instruction:
+                                                     I       offset                                             opcode
+                                                                                                                                   Stack Pointer
+                                             direct address
+         then:
+                                                                                                                                    I    offset
+         Operand                                                                                                               S ♦ offset
+         Addrett:                    (direct address)
+
+                                                                                                                               S * offset
+  20. Absolute Indexed lndirect~(a,x)
+         The second and third byles of the instruction are added to the                                                                  Y Reg
+         X Index Registerto form a l6-bit pomterm BankO The contents of
+         this pointer are loaded in the Program Counter The Program Bank
+         Register is not changed
+                                                                                                                      base address
+           Instruction:     opcode                             addrh
+                                            addrl
+                                                               XReg
+                                                               addrl                     Address:                   effective address
+                                                                                         Operand
+
+                                                                                     24. Block Source Bank, Destination Bank— xyc
+                                                                                         This addressing mode is used by the Block Move instructions. The
+                                                                                         second byteof the instruction contains the high-order 8 bits of the
+                                                                                         destination address. The Y index Register contains the low-order 16
+                          PC - (address)                                                 bits of the destination address The third byte of the instruction
+                                                                                         contains the high-order 8 bits of the source address. The X Index
+      21. Slack— s                                                                       Register contains the low-order 16 bits of the source address, The
+          Stack addressing refers to all instructions that push or pull data             C Accumulator contains one less than the number of bytes to move.
+           from the stack, such as Push, Pull, Jump to Subroutine. Return from           The second byte of the block move instructions is also loaded into
+                                                                                                                                            XReg
+           Subroutine, Interrupts, and Return from Interrupt. The bank ad-               the Data Bank Register,
+                 dress IS always 0 Interrupt Vectors are always fetched from BankO                                                 -   DBR
+                                                                                         Instruction: I opcode                              Y Reg
+                                                                                                                       dstbnk
+      22. Slack Relative— d,s                                                                                             dslbnk
+           The tow-order 16 btts of the effective address is formed from the             Source
+           sum of the second byte of the instruction and the Stack Pointer The           Address:
+                                                                                                                          srcbnk
+           high-order 8 bits of the effective address is always zero The relative        Destination                        DBR      i
+           offset IS an unsigned 8-bit quantity in the range of 0 to 255.                Address:
+           Instruction:     opcode          offset                                                     Increment (MVN) or decrement (MVP) X and Y.
+
+                                                Stack Pointer                                          Decrement C (if greater than zero), then PC ■•■3 - PC.
+
+                                                         I     offset
+           Operand
+           Address:                            effective address
+
+
+
+
+226              Apple IIGS Hardware Reference
+

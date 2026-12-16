@@ -1,0 +1,47 @@
+ ♦    Selecting your target: You must make sure that you get an appropriate value into the
+      index register when you address I/O locations this way. For example, starting with 1 in
+      the accumulator, the instructions in the above example perform an LDA from location
+      $C090, the first I/O location allocated to slot 1. If the value in the accumulator
+      (discussed in detail in Chapter 10) had been 0, the LDA would have accessed location
+      $C080, thereby setting the soft switch that selects the second bank of RAM at location
+      $D000 and enables it for reading,
+
+
+
+
+RAM      addressing
+
+A program on a peripheral card can use the eight base addresses shown in Table 8-5 to access
+the eight RAM locations allocated for its use. The program does this by putting its slot
+number into the Y Index register (discussed in detail in Chapter 10) and using indexed
+addressing mode with the base addresses. The base addresses can be defined as constants
+because they are the same no matter which slot the peripheral card occupies.
+
+If you start with the correct slot number in the accumulator (by using the example shown
+eariier in this chapter, in the section /'Finding the Slot Number With ROM Switched In"), then
+the following example uses all eight RAM locations allocated to the slot:
+TAY
+LDA       $0478, Y
+STA       $04F8, Y
+LDA       $0578, Y
+STA       $05F8, Y
+LDA       $0678, Y
+STA       $06F8, Y
+LDA       $0778, Y
+STA       $07F8, Y
+
+
+
+A Warning            You must be very careful when you have your peripheral-card program
+                     store data at the base-address locations themselves because they are
+                     temporary storage locations; the RAM at those locations is used by the
+                     disk operating system. Always store the first byte of the ROM location
+                     of the expansion slot that is currently active ($Cn) in location S07F8
+                     (MSLOT), and the first byte of the ROM location of the slot holding the
+                     controller card for the startup disk drive in location $05F8. ▲
+
+
+
+
+190      Apple IIGS Hardware Reference
+

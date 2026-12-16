@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 208
+folio: "184"
+---
+
+The memory spaces allocated for the peripheral cards are described below. These memory spaces are used for small dedicated programs such as I/O drivers. Peripheral cards that contain their own driver routines in firmware are called *intelligent peripherals*. They make it possible for you to add peripheral hardware to your {iigs}`Apple IIGS` without having to change your programs, provided that your programs follow normal practice for data input and output.
+
+### Peripheral-card I/O space
+
+Each expansion slot has the exclusive use of 16 memory locations for data input and output in the memory space beginning at location `$C090`. Slot 1 uses locations `$C090` through `$C09F`, slot 2 uses locations `$C0A0` through `$C0AF`, and so on through location `$C0FF`, as shown in Table 8-3.
+
+These memory locations are used for different I/O functions, depending on the design of each peripheral card. Whenever the {iigs}`Apple IIGS` addresses one of the 16 I/O locations allocated to a particular slot, the signal on pin 41 of that slot, called /DEVSEL, switches to the active (low) state. This signal can be used to enable logic on the peripheral card that uses the four low-order address lines (A0 through A3) to determine which of its 16 I/O locations is being accessed.
+
+:::{table} Peripheral-card I/O memory locations enabled by /DEVSEL
+| Slot | Locations | Slot | Locations
+|---|---|---|---|
+| 1 | `$C090`–`$C09F` | 5 | `$C0D0`–`$C0DF`
+| 2 | `$C0A0`–`$C0AF` | 6 | `$C0E0`–`$C0EF`
+| 3 | `$C0B0`–`$C0BF` | 7 | `$C0F0`–`$C0FF`
+| 4 | `$C0C0`–`$C0CF` | |
+:::
+
+### Peripheral-card ROM space
+
+One 256-byte page of memory space is allocated to each accessory card. This space is normally used for read-only memory (ROM or PROM) on the card, and contains driver programs that control the operation of the peripheral device connected to the card.

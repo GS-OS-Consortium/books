@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 179
+folio: "155"
+---
+
+:::{table} IWM states
+| Q7 | Q6 | Spindle motor | Operation
+|---|---|---|---
+| 0 | 0 | 1 | Read Data register
+| 0 | 1 | x | Read Status register
+| 1 | 0 | x | Read Handshake register
+| 1 | 1 | 0 | Write Mode register
+| 1 | 1 | 1 | Write Data register
+:::
+
+The drive-enable soft switches and the drive-select switches control the state of the disk-select signals DR1 and DR2 located at the disk-port connector. Table 7-5 shows how these soft switches determine the state of the disk-select signals.
+
+:::{table} Controlling the disk select signals
+| Soft switches | | | | Disk port signals
+| --- | --- | --- | --- | ---
+| `$C0E8` | `$C0E9` | `$C0EA` | `$C0EB` | DR1 | DR2
+| 1 | – | – | – | 0 | 0
+| – | 1 | 1 | – | 1 | 0
+| – | 1 | – | 1 | 0 | 1
+:::
+
+#### The Mode register
+
+The Mode register is a write-only register and contains bits that control the state of the IWM. These bits are shown in Figure 7-4. Table 7-6 gives a description of these bits. To write to the Mode register, set the appropriate soft switches required to access the Mode register. (See Table 7-4.) Writing to any odd IWM address (`$C0E0` through `$C0EF`) will write to this register.
+
+:::{note}
+Writing to the Mode register will succeed only after the one-second timer has timed out.
+:::

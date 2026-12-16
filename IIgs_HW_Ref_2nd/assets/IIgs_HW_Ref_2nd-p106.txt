@@ -1,0 +1,48 @@
+The Border Color register is an 8-bit read/write register serving two functions. First, the
+least significant 4 bits determine the border color. Second, the most significant 4 bits are
+the control bits for the real-time clock chip interface logic. See the section on the real-
+     time clock interface in Chapter 7, "Built-in I/O Ports and Clock," for more information on
+the RTC. Figure 4-14 shows the Border Color register format. Table 4-12 gives a description
+of each bit.
+
+
+A Warning                        Be careful when changing bits within this register. Use only a read-
+                                 modify-write instruction sequence when manipulating bits. See the
+                                 warning in the preface, a
+
+
+
+
+          Figure 4-14            Border Color register at $C034
+
+      Real-time clock                Border color
+              I                            I
+                            ^r
+      7      6     5    4        3      2    1      0
+
+
+
+
+          Table 4-12             Bits in the Border Color register
+Bit                         Value                   Description
+
+
+7-4                                                     Real-time clock control bits;
+                                                        do not modify bits 7-4
+                                                        when changing bits 3-0
+                                                        Border color
+3-0
+
+
+Monochrome/Color register
+
+The Apple IlGS video is displayed in either color or black-and-white. Located at $C021,
+the Monochrome/Color register controls whether the composite video signal consists of
+color or gradations of gray. If bit 7 is a 1, video displays in black-and-white; if it is a 0,
+video displays in color.
+
+
+
+
+82               Apple IlGS Hardware Reference
+

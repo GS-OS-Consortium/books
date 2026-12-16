@@ -1,0 +1,57 @@
+The Double Hi-Res graphics display uses main and auxiliary memory to display an array of
+pixels, 560 wide by 192 high. (See the map in Figure 4-9.) All the pixels are visible in black
+and white. If color is used, the display is 140 pixels wide by 192 high with 16 colors
+available. If monochrome video is desired, the display is 560 pixels wide by 192 high. In
+mixed mode, the four lines of text replace the bottom 32 rows of pixels, leaving I60 rows
+of 140 (or 560) pixels each. In mixed mode, the text lines can be 80 columns wide only.                       --TT
+
+
+
+
+   Figure 4-5              Map of 40-coiumn text Page 1 display (Add 1024 [$400] to
+                                                                                 P5 getR? Page 2
+                           addresses.)
+                                                                                ro
+
+                                                                                                         00          C3   r^                             ?s
+                                                                                          U-\ sO
+                                                        00
+                            r^                                           rvj
+                 ty=3--t/3- -6/5-^^3- -&e- -exa- ^/^ «^^ 5^ 5^ ^^5- -e^^ -&^ -eyg- <J^ ^^3- ^/5- -{^5- -ey^ -^^3- ^^ &i^ t/3- -t/^ ^^^ -e^3- -t^s- -exj <^3- ^^ ^^5- -«^5- ^^3- ^^5- -6^3- -<b^ -&^ *^3- -€/^ -e/3-
+                 o    "                    ^r^^.D                 o    ^                                                                                        c:>.— .rs^^o•v:ru-^^o^-GOGN
+ Row                              ro-^f                                                                                                                         CO rC\ oO f~0 pO cO rO trO r<~i o(~i
+
+   0 $400 1024                                               CN
+                                                                                                               ON
+
+   1 $480 1152
+   2 $500 1280
+   3 $580 1408                                     r^
+   4 $600 1536
+   5 $680 1664
+                                                                                                    r-
+   6 $700 1792
+   7 $780 1920
+   8 $428 1064
+  9 $4A8 1192
+  10 $528 1320
+  11 $5A8 1448
+  12 $628 1576
+  13 $6A8 1704
+  14 $728 1832
+ 15 $7A8 I960
+ 16 $450 1104
+ 17 $4D0 1232
+ 18 $550 1360
+ 19 $5D0 1488
+ 20 $650 I6l6
+ 21 $6D0 1744
+ 22 $750 1872
+ 23 $7D0 2000
+                                                                                                                                                                                                          65
+
+
+
+
+                                                                                                                               Chapter 4 The Video Displays
+

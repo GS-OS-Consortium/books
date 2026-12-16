@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 137
+folio: "113"
+---
+
+### The Frequency High and Frequency Low registers ($00–$3F)
+
+The Frequency High registers and Frequency Low registers are concatenated to create a 16-bit value for each oscillator. This frequency value determines the speed at which the wavetable is read from memory. This speed indirectly determines the frequency of the output signal at the speaker. The relationship between output signal frequency, wavetable scan rate, and the Frequency High and Frequency Low register values is
+
+$$\text{Output frequency} = \frac{\text{SR}}{2^{(17 + \text{RES})}} * \text{F}_{\text{HL}}$$
+
+where the scan rate $\text{SR} = \frac{894.886\text{KHz}}{\text{OSC} + 2}$ and where $\text{RES}$ is the resolution value in the Wavetable register, $\text{F}_{\text{HL}}$ is the 16-bit frequency value concatenated from the Frequency High and Frequency Low registers, and $\text{OSC}$ is the number of enabled oscillators.
+
+### The Wavetable Size registers ($C0–$DF)
+
+The Wavetable Size registers control the size of the individual wavetable each oscillator will access. Figure 5-6 shows the format of the Wavetable Size register. Table 5-6 gives a description of each bit. The size of the wavetable for each oscillator can vary from 256 bytes to 32K in eight discrete steps, as shown in Table 5-7.
+
+:::{figure} figures/wavetable-size-register.png
+:label: fig-wavetable-size-register
+Wavetable Size register
+:::

@@ -1,0 +1,64 @@
+■    Table 4-l6          Double Hi-Res graphics colors
+                                                                      inb3
+Repeated
+color
+                   abO                fibl               ab2                           Bit
+pattern
+
+Black                                                                                  0000
+                   $00
+Deep red                               $00               $00                           0001
+Brown              $08                                               $00               0010
+Orange                                 $11
+                                       $08               $22
+                                                         $33
+                   $44                 $19                           $44               0011
+                                                         $11         $22               0100
+Dark green         $4C                                               $66
+Dark gray          $22                 $55               $08         $55
+                   $2A                 $44                           $33               0101
+Green                                                    $19         $11               Olio
+Yellow             $66                                   $2A
+                                      $4C                                              0111
+Dark blue          $6e                                                                 1000
+                                      $5D
+                                      $33                $3B
+Purple             $19
+                   $11                                               $77               1001
+                                      $22                $44         $08               1010
+Light gray         $55                                   $55         $4C
+Pink                                                     $66         $19
+                                      $2A                                              1011
+Medium blue        $5D
+                   $33                                   $77         $2A               1100
+                                      $3B                            $6E
+Light blue                            $66                                              1101
+                   $3B                $77                $4C                           1110
+Aquamarine         $77                                   $6E                           1111
+White                                 $6e                            $5D
+                                                                     $3B
+                   $7F                $7F                $5D
+                                                         $7F         $7F
+Double Hi-Res graphics is a bit-mapping of the low-order 7 bits of the bytes in the main-
+memory and auxiliary-memory pages at $2000 through $3FFF. The bytes in the main-
+memory and auxiliary-memory pages are interieaved in exactly the same manner as the
+characters in 80-column text: Of each pair of identical addresses, the auxiliary-memory
+byte is displayed first, and the main-memory byte is displayed second. Horizontal
+resolution is 560 pixels when displayed on a monochrome monitor.
+Unlike Hi-Res color, Double Hi-Res color has no restrictions on which colors can be
+adjacent. Color is determined by any 4 adjacent pixels along a line. Think of a 4-pixel-wide
+window moving across the screen: At any given time, the color displayed will correspond
+to the 4-bit value from Table 4-16 that corresponds to the window's position (Figure 4-9).
+Effective horizontal resolution with color is 140 (560 divided by 4) pixels per line.
+
+To use Table 4-16, divide the display column number by 4, and use the remainder to find
+the correct column in the table: abO is a byte residing in auxiliary memory, corresponding
+to a remainder of zero (byte 0, 4, 8, and so on); mbl is a byte residing in main memory,
+corresponding to a remainder of one (byte 1, 5, 9 and so on), and similarly for ab3
+and mb4.
+
+
+
+
+88         Apple IlGS Hardware Reference
+

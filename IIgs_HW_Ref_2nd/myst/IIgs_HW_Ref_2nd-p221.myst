@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 221
+folio: "197"
+---
+
+:::{table} I/O read and write timing parameters
+| Number | Description | Minimum* | Maximum*
+| --- | --- | --- | ---
+| 1 | /M2SEL low from ø0 low | 0 | 160
+| 2 | /M2SEL hold time | -10 | 
+| 3 | I/O enable low from ø0 high <br>(DEVn, /IOSELn, /IOSTRB) | 0 | 15
+| 4 | I/O enable high from ø0 low <br>(DEVn, /IOSELn, /IOSTRB) | 10 | 
+| 5 | Address and A2R/W valid from ø0 low | 0 | 100
+| 6 | Address and A2R/W hold time | 15 | 
+| 7 | Write data valid delay | 0 | 30
+| 8 | Write data hold time | 30 | 
+| 9 | Read data setup time to ø0 | 140 | 
+| 10 | Read data hold time | 10 | 
+:::
+
+* Time in nanoseconds.
+
+Read and write cycles that are directed to the I/O slots by /INH have the same timing parameters as normal I/O read and write cycles, as shown in Figure 8-10 and Table 8-10. When /INH is asserted, the computer responds as if a Mega II memory cycle were being performed.
+
+:::{table} I/O read and write timing parameters with /INH active
+| Number | Description | Minimum* | Maximum*
+| --- | --- | --- | ---
+| 1 | /INH valid after ø0 low | 0 | 175
+| 2 | /INH hold time | 15 | 
+| 3 | /INH low to /M2SEL low delay | 0 | 30
+| 4 | /INH high to /M2SEL high delay | 0 | 30
+| 5 | Address and A2R/W valid from ø0 low | 0 | 100
+| 6 | Address and A2R/W hold time | 15 | 
+| 7 | Write data valid delay | 30 | 
+| 8 | Write data hold time | 30 | 
+| 9 | Read data setup time to ø0 | 140 | 
+| 10 | Read data hold time | 10 | 
+:::
+
+* Time in nanoseconds.

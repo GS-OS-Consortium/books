@@ -1,0 +1,29 @@
+Chapter 2 The Core of the Apple IIGS
+
+
+         The design of the Apple IlGS is radically different from that of the
+         standard Apple II. The difference arises primarily from three major
+         components:
+         ■ the 65C816 microprocessor
+         ■ the Mega II custom IC
+         ■ the FPI (Fast Processor Interface) custom IC
+
+         The most obvious of these is the 65C816 microprocessor, which is more
+         powerful than the 6502 used in the standard Apple II, yet maintains the
+         ability to execute programs written for the 6502. The 65C816 micro-
+                     proces or ismportant enough to have an entire chapter, Chapter 10,
+         devoted to it.
+
+         The 65C816 has a larger address space, bigger registers, and the ability to
+         run faster than the standard 1.024-MHz speed of an Apple II. How can
+         the Apple IlGS take advantage of all these capabilities and still be able
+         to run programs written for a standard Apple 11? The answer to that
+         question is two custom integrated circuits: the Mega II and the FPI. This
+         chapter describes the way those two ICs work together in the
+         Apple IlGS.
+
+
+
+
+                                                                                          11
+

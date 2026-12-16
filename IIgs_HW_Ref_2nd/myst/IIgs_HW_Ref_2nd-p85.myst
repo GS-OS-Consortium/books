@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 85
+folio: "61"
+---
+
+:::{figure} figures/vgc-interrupt-clear-register-at-c032.png
+:label: fig-vgc-interrupt-clear-register-at-c032
+VGC Interrupt-Clear register at `$C032`
+:::
+
+:::{table} Bits in the VGC Interrupt-Clear register
+| Bit | Value | Description
+| --- | --- | ---
+| 7 | — | Reserved; do not modify.
+| 6 | 1 | Undefined result.
+| | 0 | Write a 0 here to clear the one-second interrupt.
+| 5 | 1 | Undefined result.
+| | 0 | Write a 0 here to clear the scan-line interrupt.
+| 4–0 | — | Reserved; do not modify.
+:::
+
+### Video outputs
+
+The {iigs}`Apple IIGS` shares several display modes with previous Apple II computers. The {iigs}`Apple IIGS` supports and enhances these existing Apple II video modes:
+- 40-column and 80-column text modes
+- mixed text/graphics mode
+- Lo-Res graphics mode
+- Hi-Res graphics mode
+- Double Hi-Res graphics mode

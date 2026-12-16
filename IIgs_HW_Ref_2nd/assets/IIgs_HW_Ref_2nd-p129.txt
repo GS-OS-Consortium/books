@@ -1,0 +1,61 @@
+                                                                                                                        1
+                                                                                                                    1
+
+
+
+
+          Figure 5-2           Sound Control register at $C03C
+                                       7          5    4
+
+
+                     DOC busy Hag
+
+                     DOC or RAM access
+
+        Address pointer auto-increment enable
+
+                             Reserved; do not modify — '
+
+
+
+
+                                                           Volume -
+
+
+
+          Table 5-2            Bits in the Sound Control register
+    Bit                   Value                 Description
+
+
+                                                When this read-only bit is 1, the DOC is busy. Loop on this
+                                                bit until it is clear.
+                                                When this bit is 0, the DOC is free. The DOC will respond
+                                                to register reads and writes.
+    6                     1                     All accesses are to the dedicated 64K RAM.
+I                         0                     All accesses are to the DOC.
+I   5                     1                     Address auto-incrementing is enabled.
+f
+                          0                     Address auto-incrementing is disabled; Address Pointer
+■
+                                                registers hold the last value.
+    4                    _                      Reserved; do not modify.
+                         _
+;   3-0                                         Volume control: $0 is low volume, $F is high volume.
+
+
+
+    Data register
+
+    To load values into the DOC registers, write to the data register at $C03D. You also write to
+    this register when you want to place values in Sound RAM. If the Sound Control register is set
+    to access the DOC, writes to the data register will result in data bytes' being loaded into the
+    DOC register indicated by the Address Pointer registers. If the Sound Control register is set
+    to access the Sound RAM, writes to the data register will result in data bytes' being loaded
+    into the Sound RAM address indicated by the Address Pointer registers.
+
+                                                                                                              105
+
+
+
+                                                                               Chapter 5 Apple IlGS Sound
+

@@ -1,0 +1,22 @@
+---
+title: The Core of the Apple IIGS
+pdf_page: 35
+folio: "11"
+---
+
+:::{div}
+:class: chapter-banner
+Chapter 2
+:::
+
+# The Core of the {iigs}`Apple IIGS`
+
+The design of the {iigs}`Apple IIGS` is radically different from that of the standard Apple II. The difference arises primarily from three major components:
+
+- the 65C816 microprocessor
+- the Mega II custom **IC**
+- the FPI (Fast Processor Interface) custom IC
+
+The most obvious of these is the 65C816 microprocessor, which is more powerful than the 6502 used in the standard Apple II, yet maintains the ability to execute programs written for the 6502. The 65C816 microprocessor is important enough to have an entire chapter, Chapter 10, devoted to it.
+
+The 65C816 has a larger address space, bigger registers, and the ability to run faster than the standard 1.024-MHz speed of an Apple II. How can the {iigs}`Apple IIGS` take advantage of all these capabilities and still be able to run programs written for a standard Apple II? The answer to that question is two custom integrated circuits: the Mega II and the FPI. This chapter describes the way those two ICs work together in the {iigs}`Apple IIGS`.

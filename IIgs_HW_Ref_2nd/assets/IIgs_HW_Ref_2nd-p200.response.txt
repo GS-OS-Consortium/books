@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 200
+folio: "176"
+---
+
+### Apple II compatibility
+
+The seven I/O slots in the {iigs}`Apple IIGS` are almost identical to the slots in the Apple IIe, the only exceptions being signals /M2SEL and M2B0. /M2SEL replaces $\mu$PSYNC on pin 39, and M2B0 is available at pin 35, only at slot 3; CREF is still available at pin 35, at slot 7.
+
+The slots behave like their counterparts in the Apple II with only a few differences, the most important being the behavior of the address bus. Since the {iigs}`Apple IIGS` computer can operate at 2.8 MHz and has a 24-bit address, the address bus to the slots is not always valid as it was in the Apple II. The signal /M2SEL indicates when a valid address for banks 224 or 225 (\$E0 or \$E1) is present on the address bus and so should be used to qualify any address decoding that does not use /IOSEL. Since these memory spaces contain video buffers and I/O addresses, peripheral video cards can make extensive use of these two signals.
+
+### Direct memory access
+
+Direct memory access (DMA) supports the address range \$00 through \$4F. This means that any peripheral card using DMA may have direct address control of all memory (main and expansion memory). Be sure to load the DMA bank register, located at address \$C037, with the 8 most-significant bits of the address before performing DMA.
+
+During DMA cycles (memory access cycles that are controlled by a DMA peripheral card), the address bus is turned off until the bank address has been latched. When that happens, the address bus is enabled, pointing "in" toward the FPI and 65C816. The FPI decodes the address and stored DMA bank address to determine whether the cycle is to RAM, ROM, or Mega II. If the cycle is a DMA to the Mega II (or slots), the Mega II select line is asserted by the FPI, and the FPI data buffers are turned off if the R/W line is high. If the access is to the high-speed RAM, the data buffers are enabled while $\phi$0 is high.
+
+:::{note} Note
+To increase read/write data timing margins to the high-speed RAMs, the FPI generates an early CAS (card address strobe) signal for read cycles and a late CAS signal for write cycles. This makes read data available earlier and requires less write data setup time.
+:::

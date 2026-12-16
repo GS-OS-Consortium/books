@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 120
+folio: "96"
+---
+
+:::{figure} figures/pixel-data-byte-format.png
+:label: fig-pixel-data-byte-format
+Pixel data byte format
+:::
+
+In 320-pixel mode, four bits determine each pixel color, and data are stored two pixels to a byte of the display buffer. Since four bits determine the pixel color, in 320 mode each pixel can be any of the 16 colors from that palette.
+
+In 640-pixel mode, color selection is more complicated. The 640 pixels in each horizontal line occupy 160 adjacent bytes of memory, each byte representing 4 pixels that appear side-by-side on the screen. The 16 colors in the palette are divided into four groups of 4 colors each. The first pixel in each horizontal line can select one of 4 colors from the third group of 4 in the palette. The second pixel selects from the fourth group of 4 colors in the palette. The third pixel selects from the first group of 4 colors, and the fourth pixel selects from the second group, as shown in Table 4-21. The process repeats for each successive group of 4 pixels in a horizontal line. Thus, even though a given pixel can be one of 4 colors, different pixels in a line can take on any of the 16 colors in a palette.
+
+:::{table} Color selection in 640 mode
+| Pixel | Value | Palette color | Pixel | Value | Palette color
+| --- | --- | --- | --- | --- | ---
+| 3 | 0 | $0 | 1 | 0 | $8
+| | 1 | $1 | | 1 | $9
+| | 2 | $2 | | 2 | $A
+| | 3 | $3 | | 3 | $B
+| 4 | 0 | $4 | 2 | 0 | $C
+| | 1 | $5 | | 1 | $D
+| | 2 | $6 | | 2 | $E
+| | 3 | $7 | | 3 | $F
+:::

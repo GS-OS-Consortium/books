@@ -1,0 +1,44 @@
+VGC interrupts
+
+Video display in the Apple IIGS is enhanced by VGC-generated interrupts. The VGC
+generates two internal interrupts: the one-second interrupt and the scan-line interrupt.
+
+A 1-Hz input signal from the real-time clock (RTC) chip sets the one-second interrupt
+status bit. The scan-line interrupt occurs at the beginning of a video display scan line that
+has the generate-interrupt bit set in the corresponding scan-line control byte. Scan-line
+interrupts are generated when the computer is operating in the Super Hi-Res video
+graphics modes only, and are not available in other video modes.
+
+Figure 4-2 depicts the video screen, consisting of the text display area and the display
+border. The scan-line interrupt occurs at the beginning of the scan line, which is defined as
+the beginning of the right-hand border area.
+
+
+     Figure 4-2     Scan-line interrupt
+
+                                                                                    Scan-line interrupt occurs
+                                                                     VN             liere for eacii .scan line
+
+
+                                                                                    First scan line begins here
+                                                                                    And ends here
+
+
+
+
+                              Text display area
+
+
+
+
+                               Border area
+
+
+                           Video display screen
+
+
+
+
+         Apple IlGS Hardware Reference
+58
+

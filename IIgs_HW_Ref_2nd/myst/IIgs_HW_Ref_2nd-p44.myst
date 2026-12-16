@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 44
+folio: "20"
+---
+
+:::{figure} figures/shadow-register-at-c035.png
+:label: fig-shadow-register-at-c035
+Shadow register at `$C035`
+:::
+
+:::{table} Bits in the Shadow register
+| Bit | Value | Description
+| 7 | – | Reserved; do not modify.
+| 6 | 0 | The I/O and language-card (IOLC) inhibit bit: This bit controls whether the 4K range from `$C000` to `$CFFF` in banks `$00` and `$01` acts as RAM or as I/O. When this bit is 0, I/O is enabled in the `$Cxxx` space and the RAM that would normally occupy this space becomes a second `$Dxxx` RAM space in banks `$00` and `$01`, forming a **language card**. Note that the I/O space and language card in banks `$E0` and `$E1` are not affected by this bit; this space is always enabled.
+| | 1 | When this bit is 1, the I/O space and language card are inhibited, and contiguous RAM is available from `$0000` through `$FFFF`. (For more information on I/O and language-card memory spaces, see Chapter 3, "Memory.")
+| 5 | 1 | Text Page 2 inhibit (available only on the 1 MB logic board): When this bit is 1, shadowing is disabled for text Page 2 and auxiliary text Page 2.
+:::

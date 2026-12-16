@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 210
+folio: "186"
+---
+
+:::{figure} figures/expansion-rom-enable-circuit.png
+:label: fig-expansion-rom-enable-circuit
+Expansion ROM enable circuit
+:::
+
+A program on a peripheral card can get exclusive use of the expansion ROM memory space by referring to location $CFFF in its initialization phase. This location is special: All peripheral cards that use expansion ROM must recognize a reference to $CFFF as a signal to disable their expansion ROMs. Of course, doing so also disables the expansion ROM on the card that is about to use it, but the next instruction in the initialization code sets the expansion ROM enable circuit on the card.
+
+A card that needs to use the expansion ROM space must first insert its slot address ($Cn) in location $07F8 (known as MSLOT) before it refers to $CFFF. This allows interrupting devices to re-enable the card's expansion ROM after interrupt handling is finished. Once its slot address has been written in MSLOT, the peripheral card has exclusive use of the expansion memory space and its program can jump directly into the expansion ROM.
+
+As described earlier, the expansion ROM disable circuit resets the enable flip-flop whenever the microprocessor addresses location $CFFF. To do this, the peripheral card must detect the presence of $CFFF on the address bus. You can use the /IOSTRB signal for part of the address decoding, since it is active for addresses from $C800 through $CFFF. If you can afford to sacrifice some ROM space, you can simplify the address decoding even further and save circuitry on the card. For example, if you give up the last 256 bytes of expansion ROM space, your disable circuit needs to detect only addresses of the form $CFxx, and you can use the minimal disable decoding circuitry shown in Figure 8-6.
+
+:::{figure} figures/rom-disable-address-decoding.png
+:label: fig-rom-disable-address-decoding
+ROM disable address decoding
+:::

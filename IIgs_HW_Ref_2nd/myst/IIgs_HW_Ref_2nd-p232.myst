@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 232
+folio: "208"
+---
+
+:::{table} Some 6500 family ties
+| Characteristic | 6502 | 65C02 | 65C816
+| --- | --- | --- | ---
+| | 1975\* | 1983\* | 1985\*
+| Construction | NMOS | CMOS | CMOS
+| ALU bits | 8 | 8 | 16
+| Address bus bits | 16 | 16 | 24†
+| Data bus bits | 8 | 8 | 8
+| Maximum memory | 64K | 64K | 16M
+| Largest stack | 256 | 256 | 64K
+| Defined **opcodes** | 151 | 178 | 256
+| Addressing modes | 13 | 15 | 24
+| Relocatable direct (zero) page? | No | No | Yes
+| 6502 software compatible? | Yes | Yes | Yes
+| Fast block-move instructions? | No | No | Yes
+:::
+
+\* Year available.
+† High 8 bits multiplexed onto data bus.
+
+### The 16-bit 65C816
+
+In the {iigs}`Apple IIgs`, the 65C816 normally operates in either of two modes: 6502 emulation mode or 65C816 native mode. Figure 10-2 shows the sizes of the 65C816's internal registers in emulation mode and in native mode. In emulation mode, the accumulator and Index registers are 8 bits wide, and existing Apple II programs run the same as they do on any other Apple II model. In native mode, the accumulator and Index registers are 16 bits wide. The 65C816 also has several new and more powerful addressing modes that take advantage of its 24-bit addressing. The new addressing modes operate in either native mode or emulation mode, although the shorter registers in emulation mode make some of the new addressing modes ineffective.
+
+:::{note} Native mode
+Native mode can also work with 8-bit data registers with an additional accumulator, the B register. Apple does not recommend 8-bit native mode, but some internal routines use it, and developers are free to use it if they choose.
+:::

@@ -1,0 +1,46 @@
+   Figure 10-2           65C816 registers
+
+       6502 emulation mode                                                               65C8I6 native mode
+
+                                                     - Accumulator —
+
+                    00                               ■ X Index register —
+
+                    00               Y
+                                                        Y Index register —
+
+      00                                            1                                  DBR
+                                                    Data bank register -
+
+      00            01
+                                                         Stack pointer —
+
+                                                 ■ Program Status register -                                  PC
+                           PC
+                                                        Program counter ■               00
+     PBR                                                                               PBR
+                                                   Program bank register -
+
+                                                        - Direct register
+
+
+
+ 24           16            8            0                                         24            16            8        0
+
+           Register length in bits                                                           Register length in bits
+
+
+                These bits are the values shown and cannot be changed
+
+
+
+
+Microprocessor differences
+The 65C8I6 microprocessor differs from the 6502 in several ways. This section describes
+some of those differences and their impact on program execution,
+
+
+
+
+                                                                     Chapter 10 The 65C816 Microprocessor              209
+

@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 122
+folio: "98"
+---
+
+#### Dithering
+
+In Super Hi-Res graphics mode using 640-pixel resolution, colors other than the available 4 palette colors may be displayed by a means called **dithering**. By choosing 2 adjacent pixel colors that mix to obtain a third desired color, you can increase the number of hues available. For example, in Figure 4-23, when red is selected from the available colors, the scan line appears as red. Alternating red and yellow results in orange, and so on. Through the use of dithering, as many as 16 colors can be generated.
+
+#### Color Fill mode
+
+Another feature of {iigs}`Apple IIGS` video graphics is Color Fill, an option that simplifies the task of painting continuous color on any one line. Color Fill, which is available in 320-pixel mode only, is used to fill rapidly a large area of the video display with single color. In this mode, color $0 in the palette takes on a unique definition. Any pixel data byte containing the color value $0 causes that pixel to take on the color of the previous pixel instead of displaying a palette color. This means that only 15 unique palette colors ($1 through $F) are available for each scan line, rather than 16 colors. For example, assume that A, B, and C represent 3 different palette colors, 4 bits per pixel. These colors do not include color $0. The desired color pattern for a series of pixels on a line might be as follows without Color Fill mode:
+
+`AAAAAAAAAAAABBBBBBBBBBBBCCCCCCCCCCCC`
+
+The same color pattern would be created by using Color Fill mode as follows:
+
+`AOOOOOOOOOOOBOOOOOOOOOOOCOOOOOOOOOOO`
+
+Method 2 would save time: The program only needs to fill the pixel area of the scan line once with 0, and then to write a color value into those locations where a color should begin or change. In the example just given, only one byte needs to be written to implement each new color on the scan line using the Color Fill method, as opposed to six bytes per color without Color Fill.
+
+The only restriction of the Color Fill mode is that the first pixel value on a scan line must not be 0; if the first pixel value is 0, then an undetermined color results.

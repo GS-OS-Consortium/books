@@ -1,0 +1,86 @@
+---
+title: ""
+pdf_page: 250
+folio: "226"
+---
+
+19. Direct Indirect Long—[d]
+The second byte of the instruction is added to the Direct Register to form a pointer to the 24-bit effective address.
+Instruction:     opcode          offset
+
+:::{div}
+Direct Register
+      |    offset
+00             direct address
+:::
+
+then
+Operand
+Address:                     (direct address)
+
+20. Absolute Indexed Indirect—(a,x)
+The second and third bytes of the instruction are added to the X Index Register to form a 16-bit pointer in Bank 0. The contents of this pointer are loaded in the Program Counter. The Program Bank Register is not changed.
+
+Instruction:     opcode          addrl          addrh
+                                 addrh          addrl
+                                                X Reg
+
+:::{div}
+PBR            address
+:::
+
+then
+                   PC ← (address)
+
+21. Stack—s
+Stack addressing refers to all instructions that push or pull data from the stack, such as Push, Pull, Jump to Subroutine, Return from Subroutine, Interrupts, and Return from Interrupt. The bank address is always 0. Interrupt Vectors are always fetched from Bank 0.
+
+22. Stack Relative—d,s
+The low-order 16 bits of the effective address is formed from the sum of the second byte of the instruction and the Stack Pointer. The high-order 8 bits of the effective address is always zero. The relative offset is an unsigned 8-bit quantity in the range of 0 to 255.
+
+Instruction:     opcode          offset
+
+:::{div}
+Stack Pointer
+       |       offset
+00             effective address
+:::
+
+Operand
+Address:
+
+23. Stack Relative Indirect Indexed—(d,s),y
+The second byte of the instruction is added to the Stack Pointer to form a pointer to the low-order 16-bit base address in Bank 0. The Data Bank Register contains the high-order 8 bits of the base address. The effective address is the sum of the 24-bit base address and the Y Index Register.
+
+Instruction:     opcode          offset
+
+:::{div}
+Stack Pointer
+       |       offset
+00             S + offset
+       |       S + offset
+   |   DBR
+               base address
+       |       Y Reg
+:::
+
+Operand
+Address:                     effective address
+
+24. Block Source Bank, Destination Bank—xyc
+This addressing mode is used by the Block Move instructions. The second byte of the instruction contains the high-order 8 bits of the destination address. The Y Index Register contains the low-order 16 bits of the destination address. The third byte of the instruction contains the high-order 8 bits of the source address. The X Index Register contains the low-order 16 bits of the source address. The C Accumulator contains one less than the number of bytes to move. The second byte of the block move instructions is also loaded into the Data Bank Register.
+
+Instruction:     opcode          dstbnk         srcbnk
+
+:::{div}
+                 dstbnk      ←  DBR
+srcbnk                         X Reg
+    DBR                        Y Reg
+:::
+
+Source
+Address:
+Destination
+Address:
+Increment (MVN) or decrement (MVP) X and Y.
+Decrement C (if greater than zero), then PC+3 → PC.

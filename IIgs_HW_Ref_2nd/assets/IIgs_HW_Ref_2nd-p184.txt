@@ -1,0 +1,44 @@
+       Table 7-9      Pins on a serial-port connector
+Ffal
+                   Signal           Description
+
+
+1                  DTR              Data terminal ready
+2                  HSKI             Handshake in
+3                  TX Data -        Transmit data -
+4                  GND              Ground reference and supply
+5                                   Receive data -
+                   RX Data -
+6                  TX Data +        Transmit data +
+7                  GPI              General purpose input
+8                  RX Data +        Receive data +
+
+
+
+Noncompatibility with ACIA
+
+Previous Apple II computers use an asynchronous communications interface adapter (ACIA)
+chip, either built into the computer (as in the Apple lie), or on a peripheral card (as used in
+the Apple He), to control the serial ports in the computer. Due to the great difference in
+internal architecture of the ACIA and the Serial Communications Controller (SCC) chip,
+previous Apple II programs that do not use the serial-port firmware calls but rather
+communicate directly to the ACIA will be incompatible with the Apple IlGS serial ports.
+Existing Apple II programs not using the serial-port firmware calls must be rewritten, using
+firmware routines or SCC commands.
+
+
+
+The Serial Communications             Controller
+
+The Apple IlGS uses a Zilog 8530 Serial Communications Controller (SCC) chip to control the
+two serial ports. The SCC is a programmable, dual-channel, multiprotocol data
+communications chip as well as a parallel-to-serial/serial-to-parallel converter and controller.
+The SCC has on-chip baud-rate generators and phase-locked loops, which reduce the need for
+additional support circuitry. Figure 7-8 is a block diagram showing major functional
+segments of the Zilog SCC.
+
+
+
+
+l60       Apple IlGS Hardware Reference
+

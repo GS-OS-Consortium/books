@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 157
+folio: "133"
+---
+
+**Table 6-7** Bits in the ADB Status register (Continued)
+
+| Bit | Value | Description
+| --- | --- | ---
+| | 0 | When this bit is 0, the data interrupt is disabled.
+| 3 | 1 | When this bit is 1, the Keyboard Data register is full (read-only bit). This bit is set when the Keyboard Data register is written to.
+| | 0 | When this bit is 0, the Keyboard Data register is empty. This bit is cleared when the Keyboard Data register is read or the ADB Status register is read.
+| 2 | 1 | When this bit is 1, the keyboard data interrupt is enabled (read/write bit), and an interrupt is generated when the Keyboard Data register contains valid data
+| | 0 | When this bit is 0, the keyboard data interrupt is disabled.
+| 1 | 1 | When this bit is a 1, mouse X-coordinate data is available in the Mouse Data register (read-only bit)
+| | 0 | When this bit is a 0, mouse Y-coordinate data is available in the Mouse Data register.
+| 0 | 1 | Command register full (read-only bit). This bit is set when the Command/Data register is written to.
+| | 0 | Command register empty. This bit is cleared when the Command/Data register is read.
+
+
+### Bus communication
+
+The host communicates with the devices on the bus by sending commands and/or data to a device. A device may respond to commands by sending data back to the host. This form of communication uses strings of bits, each making up a packet. A data transfer or transaction consists of a complete communication between the host and a device; for example, it may be a command packet sent by the host to request data from a device, followed by a data packet sent from the device to the host. Depending upon the type of command sent by the host, the device will send two to eight data bytes back.
+
+Figure 6-9 shows how duty-cycle modulation represents bits on the bus. A low period of less than 35 percent of the bit-cell time is interpreted as a 1. A low period of greater than 65 percent of the bit-cell time is interpreted as a 0.

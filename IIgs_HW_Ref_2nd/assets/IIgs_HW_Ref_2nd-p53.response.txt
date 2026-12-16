@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 53
+folio: "29"
+---
+
+### Built-in memory
+
+The original {iigs}`Apple IIGS` comes with 256K of main memory mounted on the circuit board, and the 1 MB {iigs}`Apple IIGS` has 1 MB. Additional memory can be added by means of an optional memory expansion card you can plug into the memory expansion slot, which is described in the latter part of this chapter.
+
+As you can see by looking at the block diagram in Figure 3-1, memory in the {iigs}`Apple IIGS` is divided into several portions. The original {iigs}`Apple IIGS` uses ten 64K-by-4-bit RAM ICs on the main logic board. Four RAM ICs make up the 128K controlled by the Mega II, and four more are the 128K of fast system memory controlled by the FPI. The 1 MB {iigs}`Apple IIGS` varies from this configuration slightly, using eight 1-megabit RAM ICs for fast system memory. Besides the main memory, there are also two RAM ICs for the 64K of RAM dedicated to sound generation. The sound RAM is not directly addressable by application programs; for more information about the sound memory, refer to Chapter 5.
+
+### Memory map
+
+The 65C816 microprocessor is capable of addressing up to 16 MB of memory, but only portions of this memory space are utilized in the {iigs}`Apple IIGS`. Figure 3-2 shows how that memory space is allocated in the {iigs}`Apple IIGS`. A portion of the lower memory space—a maximum of 5 MB—is available for fast RAM under the control of the FPI. The first 128K is built into the original {iigs}`Apple IIGS`, 1 MB in the 1 MB {iigs}`Apple IIGS`; the rest can be added by means of a memory expansion card.
+
+The 128K of RAM controlled by the Mega II occupies banks $E0 and $E1. No further expansion of this part of memory is possible.
+
+The highest 16 banks are allocated to ROM under the control of the FPI. The top 128K of ROM is built into the original {iigs}`Apple IIGS`; the uppermost 256K of ROM is built into the 1 MB {iigs}`Apple IIGS`. Additional ROM can be added by means of a memory expansion card.

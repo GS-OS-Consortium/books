@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 237
+folio: "213"
+---
+
+:::{table} Bits in the Program Status register (Continued)
+| Bit | Value | Description
+| 3 | 0 | d (decimal mode): Setting this bit to 0 instructs the microprocessor to carry out mathematical calculations in hexadecimal, representing values in hex values between \$0 and \$F.
+| | 1 | Setting this bit to 1 instructs the microprocessor to treat all mathematical computations as binary-coded decimal, limiting the represented values to numbers between 0 and 9.
+| 2 | 0 | i (interrupts disabled): Setting this bit to 0 allows interrupt requests to be serviced.
+| | 1 | Setting this bit to 1 disables all interrupt requests that are made.
+| 1 | 0 | z (zero result): This bit will be 0 if the last operation resulted in a nonzero value. This flag is not limited to use with arithmetic calculations.
+| | 1 | This bit will be 1 if the last operation resulted in a value of 0.
+| 0 | 0 | c (carry generated): This bit will be 0 if the last arithmetic calculation did not result in a carry.
+| | 1 | This bit will be 1 if the last arithmetic calculation generated a carry.
+| | 0 | e (emulation mode): This bit sits "behind" the carry bit and is exchanged with the carry bit. Setting this bit to 1 places the microprocessor in 6502 emulation mode. In this mode, the Index registers (X and Y) become 8 bits. Stack commands and arithmetic calculations are 8-bit operations. All others remain 16-bit operations.
+| | 1 | Setting this bit to 1 places the microprocessor in native, 16-bit mode. All operations in this mode are 16-bit operations.
+:::

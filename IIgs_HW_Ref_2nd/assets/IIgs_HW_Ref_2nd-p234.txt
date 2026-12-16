@@ -1,0 +1,47 @@
+ The registers
+
+The 65C816 contains all the registers found in the 6502. In addition, the new
+microprocessor has three additional registers that make it a more powerful chip. These
+new registers provide additional addressing capability and greater data-handling
+capability. The nine registers within the 65C816 are described below. (To learn how to use
+the registers in the 65C816, see the Apple IlGS Programmer's Workshop Assembler
+Reference.)
+
+The accumulator
+
+The accumulator (also known as the Arithmetic Logic Unit— ALU) is a 16-bit register that
+holds all values while arithmetic and logical calculations are performed. The entire 16 bits
+of the accumulator in the 65C816 is available in both emulation mode as well as native
+mode. The low half of the accumulator is called the A register, while the upper half is
+referred to as the B register. Some documentation on the 65C816 refers to the entire 16-
+bit register as the C register, but within this manual, we will refer to the register as the
+accumulator (all l6 bits), or the A or B register (8-bit values within the accumulator).
+
+The results of calculations within this register affect the status bits in the Program Status
+register.
+
+
+X Index register
+
+The X Index register is a l6-bit register that is used as an address offset value when
+calculating an effective address. When the Program Status register x bit is set, the upper 8
+bits of the X Index register are filled with O's that cannot be altered.
+
+Y Index register
+
+The Y Index register is a l6-bit register that is used as an address offset value when
+calculating an effective address. When the Program Status register x bit is set, the upper 8
+bits are filled with O's that cannot be altered.
+
+Data bank register
+
+In native mode, the data bank register is an 8-bit register that contains the most
+significant byte of the effective 24-bit address specified in the X or Y Index registers
+when only 16 bits of the address are provided. In emulation mode, it contains O's that
+cannot be altered.
+
+
+
+
+210     Apple IlGS Hardware Reference
+

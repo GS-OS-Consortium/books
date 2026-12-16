@@ -1,0 +1,51 @@
+Game I/O
+
+The Mega II supports hand-control inputs PDLO through PDL3 and switch inputs SWO through
+SW3. These inputs are available through the l6-pin DIP game connector (J21) located below
+slot 4, and through the 9-pin connector (J9) that is located at the rear panel. Annunciator
+outputs ANO through AN3 are provided by the Slotmaker IC and are available only through
+the l6-pin DIP connector. Unlike previous Apple II computers, the STROBE output is not
+available on the game I/O port. Figure 7-10 shows the two Apple IIGS game connectors.
+Table 7-13 lists the locations of the game I/O signals.
+
+
+       Figure 7-10       Game I/O connectors
+
+
+     .©©©©©.
+      ,©©©©,
+
+       Table 7-13        Game I/O signals
+Kn number
+
+                                Description
+                     Signal
+                     +5V
+ J21
+1         2J9                   +5 volts
+2         7          SWO        Switch input 0
+3         1          SWl        Switch input 1
+4         6          SW2        Switch input 2
+                     +5V        +5-volt puUup
+5         -
+6         5          PDLO       Analog input 0
+7         4          PDL2       Analog input 2
+8         3          GND        Power and signal ground
+                     SW3
+9         -                     Switch input 3
+10        8          PDLl       Analog input 1
+                     PDL3
+11        9          AN3        Analog input 3
+12        -
+13                              Digital output 3
+          -          AN2        Digital output 2
+14        -          ANl        Digital output 1
+15
+          -          ANO        Digital output 0
+16        -          N.C.       No connection
+
+
+
+
+                                                          Chapter 7 Built-in I/O Ports and Clock   l65
+

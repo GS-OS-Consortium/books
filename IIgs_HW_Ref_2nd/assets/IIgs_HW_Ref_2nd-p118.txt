@@ -1,0 +1,47 @@
+The location of the scan-line control byte for each scan line is $9Dxx, where xx is the
+hexadecimal value of the line. For example, the control byte for the first scan line (line 0) is
+located in memory location $9D00; the control byte for the second scan line (line 1) is in
+location $9D01, and so forth.
+
+
+♦ Note: The first 200 bytes of the 256 bytes in the memory page beginning at $9D00 are
+  scan-line control bytes, and the remaining 56 bytes are reserved for future expansion.
+  For compatibility with future Apple products, do not modify these 56 bytes.
+
+
+
+Color palettes ($9E00-$9FFF)
+
+A color palette is a group of 16 colors to be displayed on the scan line. Each scan line can
+have one of 16 color palettes assigned to it. You can choose the 16 colors in each palette
+from any of the 4096 possible colors. You can draw each pixel on the scan line in any of
+these l6 colors.
+
+These colors are determined by a 12-bit value made up of three separate 4-bit values. (12
+bits allows 2^^ or 4096 possible combinations for each palette color.) Each 4-bit quantity
+represents the intensity of each red, green, and blue. The combination of the magnitudes
+of each of the three primary colors determines the resulting color. Figure 4-20 shows the
+format of each of these 4-bit values that make up a palette color.
+                                   ~\r
+
+    Figure 4-20       Color palette format
+
+                     Green                 Blue
+
+
+ Even byte      7    6       5   4     3   2         1   0
+
+
+
+
+             Reserved; do not modify           Red
+                                                I
+
+
+ Odd byte       7    6       5   4     3   2         1   0
+
+
+
+
+%        Apple IIGS Hardware Reference
+

@@ -1,0 +1,47 @@
+      Table 6-12      Bits in device register 3
+Bit                Value            Description
+15
+                                     Reserved; must be 0.
+14                                   Exceptional event, device specific. In the ADB keyboard,
+                                     this bit indicates that the Reset key has been pressed.
+13                                   No exceptional event has occurred.
+                                     Service Request enable: When this bit is 1, the device may
+                                     transmit a Service Request. See the section "Service
+                                     Request
+                                     details onEnable/Disable,"
+                                                 this function. later in this chapter, for more
+                                     When this bit is 0, the device may not transmit a Service
+                                     Request.
+12                                   Reserved; must be 0.
+11-8                                 Device address: This field contains the device's unique bus
+                                     address. The possible addresses are listed in Table 6-14.
+7-0                                  Device handler: This field contains the special handler
+                                     code that defines the function of the device. See the next
+                                     section, "Device Handlers," for a list of unique handlers.
+
+
+Device handlers
+
+Device handlers provide a means for a device to function in more than one manner. By
+sending a new handler ID, the device can be instructed to perform a new function.
+There are two kinds of handlers: reserved, and all others. There are four reserved device
+handlers, listed in Table 6-13. Other handlers may be used for special device functions, but
+new device handlers defined by third-party developers must first be registered with Apple
+Computer, Inc.
+
+Upon receiving a resen'ed device handler, the device will immediately perform the new
+function. The device will not store the reserved handler in register 3: only device-defined
+handler codes are stored. All unrecognized handlers are ignored.
+
+
+
+Device addresses
+
+Each peripheral device is preassigned a 4-bit command address, which identifies its device
+type. For example, all relative devices, such as a mouse, power up at address 3- Most devices
+have movable addresses. That is, the host can assign a new address to the device. The host
+
+
+
+144       Apple IlGS Hardware Reference
+

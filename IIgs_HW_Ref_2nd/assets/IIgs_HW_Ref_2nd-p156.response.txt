@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 156
+folio: "132"
+---
+
+#### ADB Status register
+
+The ADB Status register, located at $C027, contains flags that relate to mouse and keyboard data and status. Figure 6-8 shows the format of the ADB Status register. Table 6-7 gives a description of each bit.
+
+:::{figure} figures/figure-6-8.png
+:label: fig-6-8
+ADB Status register at $C027
+:::
+
+:::{table} Bits in the ADB Status register
+| Bit | Value | Description
+| 7 | 1 | When this bit is 1, the Mouse Data register at $C024 is full (read-only bit)
+| | 0 | When this bit is 0, the Mouse Data register is empty.
+| 6 | 1 | When this bit is 1, the mouse interrupt is enabled (read/write bit), and an interrupt is generated when the Mouse Data register contains valid data.
+| | 0 | When this bit is 0, the mouse interrupt is disabled.
+| 5 | 1 | When this bit is 1, the Command/Data register contains valid data (read-only bit)
+| | 0 | When this bit is 0, the Command/Data register contains no valid data.
+| 4 | 1 | When this bit is 1, the Command/Data interrupt is enabled (read/write bit), and an interrupt is generated when the Command/Data register contains valid data.
+:::

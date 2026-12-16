@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 102
+folio: "78"
+---
+
+### Text displays
+
+The {iigs}`Apple IIGS`, like all standard Apple II computers, can display text in two ways: 40 columns wide by 24 rows, or 80 columns wide by 24 rows. Many character sets are available, including standard alphanumeric characters, special characters, and MouseText characters.
+
+Text on the {iigs}`Apple IIGS` can also be displayed in color: The text, background, and border each can be a different color. The following sections give details about the text displays.
+
+### Text modes
+
+The text characters displayed include the uppercase and lowercase letters, the ten numerical digits, punctuation marks, and special characters. Each character is displayed in an area of the screen that is seven pixels wide by eight pixels high. The characters are formed by a pixel matrix five pixels wide, leaving two blank columns of pixels between characters in a row, except for MouseText characters, some of which are seven pixels wide. Except for lowercase letters with descenders and some MouseText characters, the characters are only seven pixels high, leaving one blank line of pixels between rows of characters.
+
+The normal display has white pixels on a medium blue background. (Other color text on other color backgrounds is also possible, as described later in this chapter.) Characters can also be displayed in inverse format with blue pixels on a white background.
+
+#### Text character sets
+
+The {iigs}`Apple IIGS` can display either of two selected text character sets: the primary set or an alternate set. The forms of the characters in the two sets are actually the same, but the available display formats are different. The display formats are
+- normal
+- inverse
+- flashing, alternating between normal and inverse
+
+With the primary character set, the {iigs}`Apple IIGS` can display uppercase and special characters in all three formats: normal, inverse, and flashing. Lowercase letters can be displayed in normal format only. The primary character set is compatible with most software written for other Apple II models, which can display text in flashing format but which don't have lowercase characters.

@@ -1,0 +1,52 @@
+      Table 6-9            Command byte syntax
+                                Co mmanc 1 Register
+      Device address       A, Ancode           code                      ro
+                                                                         •"i
+Bit   7    6    5      4        3   2      1      0   tommand                   ■"o
+
+      X    X    X      X      0A 0         0      0   Send Reset
+                           Ai   o
+      A3   A,                 0 Ao0        0      1   Flush
+                           Ai
+      X    X    X      X      0 0          1      0   Reserved
+      X    X    X      X      0 0          1      1   Reserved
+      X    X    X      X      0 1          X      X   Reserved
+                              1 0                     Listen
+      A3   A,
+      A3   A,                 1 1          h          Talk
+
+
+Note: X = ignored; r = register number; A3 through AO = bits 1 1 through 8 of register 3.
+
+
+Listen
+
+The Listen command is a request of the device to store the data being transmitted in one of
+the internal registers (0 through 3). When the host addresses a device to Listen, the device
+receives the next data packet from the host and places it in the appropriate register. After
+the stop bit following the data is received, the transaction is complete and the host releases
+the bus. If the addressed device detects another command on the bus before it receives any
+data, the original transaction is immediately considered complete.
+
+Send Reset
+
+When a device receives a Send Reset command, it will clear all pending operations and data,
+and will initialize to the power-on state. The Send Reset is not device specific; it is sent to
+all devices on the bus simultaneously.
+
+Flush
+
+This is a device-specific command that will clear all pending commands from the device.
+
+
+
+Broadcast signals
+
+Broadcast signals are transmitted on the bus but do not address any specific device. This
+way, all devices receive the signals and respond simultaneously. There are four broadcast
+signals: Attention, Sync, Global Reset, and Service Request.
+
+
+
+                                                                         Chapter 6 The Apple Desktop Bus   137
+

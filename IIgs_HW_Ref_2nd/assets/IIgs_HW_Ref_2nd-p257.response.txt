@@ -1,0 +1,78 @@
+---
+title: ""
+pdf_page: 257
+folio: "233"
+---
+
+:::{table} Address Mode Formats
+| Addressing Mode | Format | Addressing Mode | Format
+| --- | --- | --- | ---
+| Immediate | #d | Absolute Indexed by Y | 'd,y
+| | #a | | d,y
+| | #al | | a,y
+| | #EXT | | 'a,y
+| | # d | | 'al,y
+| | # a | | 'EXT,y
+| | # .al | | EXT,y
+| | # EXT | Absolute Long Indexed | d,x
+| | # d | by X | a,x
+| | # .a | | al,x
+| | # .al | | al,x
+| | # EXT | | EXT,x
+| | #^d | Program Counter | d | (the assembler calculates
+| | #^a | Relative and | a | **r** and **rl**)
+| | #^al | Program Counter | al |
+| | #^EXT | Relative Long | EXT |
+| Absolute | 'd | Absolute Indirect | (d)
+| | 'a | | ('d)
+| | a | | (a)
+| | 'al | | ('a)
+| | 'EXT | | ('al)
+| | EXT | | (EXT)
+| Absolute Long | d | Direct Indirect | (d)
+| | a | | ( .a)
+| | al | | ( al)
+| | al | | ( EXT)
+| | EXT | Direct Indirect Long | [d]
+| Direct Page | d | | [ a]
+| | d | | [ al]
+| | a | | [ EXT]
+| | al | | Absolute Indexed | (d,x)
+| | EXT | | ('d,x)
+| Accumulator | A | | (a,x)
+| Implied Addressing | (no operand) | | ('a,x)
+| Direct Indirect | (d),y | | ('al,x)
+| Indexed | ( d).y | | (EXT,x)
+| | ( .a).y | | ('EXT x)
+| | ( al),y | Stack Addressing | (no operand)
+| | ( EXT),y | Stack Relative | (d,s),y
+| Direct Indirect | |d|,y | Indirect Indexed | (.d,s).y
+| Indexed Long | [ d].y | | (. a,s).y
+| | [ a]y | | ( al,s).y
+| | [ al].y | | ( EXT,s).y
+| | [ EXT].y | Block Move | d,d
+| Direct Indexed | (d,x) | | d a
+| Indirect | ( ^d,x) | | d,al
+| | ( .a,x) | | d,EXT
+| | ( .al,x) | | a,d
+| | ( .EXT,x) | | a a
+| Direct Indexed by X | d,x | | a,al
+| | d,x | | a EXT
+| | a,x | | al,d
+| | .al,x | | al,a
+| | EXT,.x | | al,al
+| Direct Indexed by Y | d y | | al,EXT
+| | d,y | | EXT,d
+| | .a,y | | EXT,a
+| | al,y | | EXT,al
+| | .EXT,y | | EXT,EXT
+| Absolute Indexed by X | d,x | |
+| | 'd,x | |
+| | la,x | |
+| | 'a,x | |
+| | 'al,x | |
+| | 'EXT,x | |
+| | EXT,x | |
+:::
+
+Note: The alternate ! (exclamation point) is used in place of the | (vertical bar).

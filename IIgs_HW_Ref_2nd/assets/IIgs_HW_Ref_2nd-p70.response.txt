@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 70
+folio: "46"
+---
+
+:::{note}
+In banks $E0 and $E1, language-card mapping, I/O space, and display buffers are always active.
+:::
+
+:::{figure} figures/memory-map-banks-e0-e1.png
+:label: fig-memory-map-banks-e0-e1
+Memory map of banks $E0 and $E1
+:::
+
+#### The display buffers
+
+The display buffers are permanently assigned to locations in banks $E0 and $E1 because they are tied directly to the hardware—the Mega II IC—that reads the data stored there and generates the display signals. Display-memory shadowing makes it possible to run old-style Apple II programs that store display data in banks $00 and $01, as described earlier in this chapter in the section "Shadowed Display Spaces," and in Chapter 2.
+
+The primary text and Lo-Res graphics display buffers occupy memory locations $0400 through $07FF in banks $E0 and $E1. The 1024-byte area in bank $E0 is text Page 1, the display buffer for 40-column text mode. The 80-column text display uses text Page 1 locations in both bank $E0 and bank $E1. The Control Panel and other firmware programs use these display buffers, so applications must not use them for program or data storage.

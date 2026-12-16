@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 194
+folio: "170"
+---
+
+:::{figure} figures/figure-7-11.png
+:label: fig-7-11
+Control register at `$C034`
+:::
+
+:::{table} Bits in the control register
+| Bit | Value | Description
+| --- | --- | ---
+| 7 | 1 | A read or write to the the clock chip begins by setting this bit to 1.
+| | 0 | This bit is set to 0 automatically by the RTC when the data exchange is complete. The program can detect that the exchange has been completed by polling bit 7 for a 0.
+| 6 | 1 | The read/write bit: Set this bit to 1 prior to a read from the RTC.
+| | 0 | Set this bit to 0 prior to a write to the RTC.
+| 5 | 1 | The last-byte control bit: After the last byte has been read or written, this bit must be set to 1. This last step is necessary to avoid corrupting the data in the clock chip after the transactions are completed.
+| | 0 | A data transfer typically involves an exchange of two or three bytes. Set this bit to 0 before transferring any bytes to or from the RTC.
+| 4 | — | Reserved; do not modify.
+| 3–0 | — | Border Color register; See "Border Color" in Chapter 4 for details on selecting the video display border color.
+:::

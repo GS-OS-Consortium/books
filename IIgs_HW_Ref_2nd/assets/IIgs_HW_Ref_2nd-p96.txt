@@ -1,0 +1,64 @@
+T
+
+
+
+
+          Table 4-6          Video display locations
+
+                                Display       Lowest address
+                                                                            Highest address
+    Display mode                              Hex        Dec                Hex       Dec
+
+                                page
+    40-column text,             1                        1024
+                                               S0400                        $07FF 2047
+                                                         2048
+    Lo-Res graphics                            $0800                        $0BFF 3071
+    80-column text              1      It                1024                $07FF 2047
+                                       2t      $0400     2048
+                                                                             $OBFF 3071
+                                               $0800
+    Hi-Res graphics             1                        8192                $3FFF 16383
+                                               $2000
+                                2                        16384               $5FFF    24575
+                                               $4000
+                                                         8192                $3FFF    16383
+    Double High-Res                            $2000
+                                                         16384
+                                                            2*               $5FFF    24575
+    graphics                                   $4000
+
+                                                            2*
+    '     Lo-Res graphics on Page 2 is not supported by firmware; for instructions on how to switch
+          pages, refer to the next section, "Display Mode Switching."
+    t     See the section "Double Hi-Res Graphics" later in this chapter.
+
+
+
+
+    Display mode switching
+
+    You select the display mode that is appropriate for your application by reading or writing
+    to a reserved memory location called a soft switch. In the Apple IlGS, most soft switches
+    have three memory locations reserved for them: one for turning the switch on, one for
+    turning it off, and one for reading the current state of the switch.
+
+    Table 4-7 shows the reserved locations for the soft switches that control the display
+    modes. For example, to switch from mixed mode to full-screen graphics in an assembly-
+    language program, you could use the instruction
+    STA         $C052
+
+    To do this in a BASIC program, you could use the instruction
+    POKE        49234,0
+
+    Some of the soft switches in Table 4-7 must be read, some must be written to, and for
+
+    some you can use either action. When writing to a soft switch, it doesn't matter what
+    value you write; the action occurs when you address the location, and the value is ignored.
+
+
+
+
+               Apple IlGS Hardware Reference
+    72
+

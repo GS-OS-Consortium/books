@@ -1,0 +1,67 @@
+Use Table D-3 to determine the decimal weight of a hexadecimal digit in each of four
+places.
+
+      Table D-3            Hexadecimal and decimal powers
+                                                        15 13
+Digit
+                  $xOOO           $0x00
+                                                $00x0   $000x
+F                                               240
+                  61,440
+E                                               224
+                                  3,840                 14
+                  57,344                        208
+D                                 3,584
+C                 53,248                        192     12
+                  49,152          3,328         176
+B                 45,056          3,072                 10
+                                                        11
+A                                 2,816         160
+                  40,960
+                                  2,560
+9                                               144         9
+8                 36,864          2,304         128
+                  32,768                                    8
+7                                 2,048         112
+                  28,672                                    7
+                                  1,792
+6                 24,576          1,536                     6
+5                 20,480                        80          5
+                                  1,280
+4                 16,384                        64
+                                                48          4
+                                  1,024
+3                 12,288          768           96          3
+2                                                           2
+                   8,192
+1                  4,096           256
+                                   512          16          1
+
+
+To convert a hexadecimal number to a 32
+                                      decimal number, find the decimal numbers
+corresponding to the positions of each hexadecimal digit. Write them down and add
+them up. For example:
+
+          2
+$3C       48         $FD47
+                     $F000         61440
+$30
+$0C       12         $ DOO          3328
+                     $      40            647
+$3C       60
+                     $        7
+
+          $FD47      = 64839
+                                                                 7>
+To convert a decimal number to hexadecimal, subtract from the decimal number the
+largest decimal entry in the table that is less than it. Write down the hexadecimal digit
+(noting its place value) also. Now subtract the largest decimal number in the table that is
+less than the decimal remainder, and write down the next hexadecimal digit. Continue
+until you have 0 left. Add up the hexadecimal numbers. For example:
+
+
+
+
+258       Apple IlGS Hardware Reference
+

@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 59
+folio: "35"
+---
+
+:::{note} Text Page 2
+The original {iigs}`Apple IIGS` doesn't shadow text Page 2. To make it possible to run Apple II programs that use text Page 2 for their displays, the firmware includes a desk accessory, Alternate Display Mode, that automatically transfers data from text Page 2 of bank $00 into text Page 2 of bank $E0, where it can be displayed. Refer to the *Apple IIGS Firmware Reference* for more information. Note that the 1 MB {iigs}`Apple IIGS` has available a Shadow register bit that allows you to shadow Text Page 2.
+:::
+
+When the primary Hi-Res graphics display buffer, Hi-Res graphics Page 1, is shadowed, it uses memory locations $2000 through $3FFF. If your program doesn't use Hi-Res graphics, this area is usable for programs or data.
+
+Hi-Res graphics Page 2 uses memory locations $4000 through $5FFF. Most programs do not use Hi-Res graphics Page 2, so they can use this area for program or data storage.
+
+The primary Double Hi-Res graphics display buffer, called Double Hi-Res graphics Page 1, uses memory locations $2000 through $3FFF in both main and auxiliary memory (banks $00 and $01). If your program doesn't use Hi-Res or Double Hi-Res graphics, this area of memory is usable for programs or data.
+
+### Language-card memory space
+
+:::{note} Apple II note
+The language-card space is a carryover from earlier models of the Apple II and is normally used only by programs written for those machines and running in emulation mode. Like the bank $00 shadowing of the display buffers, the peculiar features of the language-card space are enabled by a switch in the Shadow register, which is described in Chapter 2.
+:::
+
+:::{note} Memory banks
+The language-card space is a feature both of bank $00 and of bank $01. Refer to the section "Bank $01 (Auxiliary Memory)," later in this chapter, for more information.
+:::
+
+When the language-card feature is enabled, the memory address space from $D000 through $FFFF is doubly allocated: It is used for both ROM and RAM. The 12K of ROM in this address space contains the Monitor program and the Applesoft BASIC interpreter. Alternatively, there are 16K of RAM in this space. The RAM is normally used by the disk **operating system.**
+
+You may be wondering why this part of memory has such a split personality. Some of the reasons are historical: The {iigs}`Apple IIGS` is able to run software written for a standard Apple II because it uses this part of memory in the same way a standard Apple II does. It's convenient to have the Applesoft BASIC interpreter in ROM, but the {iigs}`Apple IIGS` is also able to use that address space for other things when Applesoft is not needed.
+
+You may also be wondering how 16K of RAM are mapped into only 12K of address space. The usual answer is that it's done with mirrors, and that isn't a bad analogy: The 4K address space from $D000 through $DFFF is used twice.

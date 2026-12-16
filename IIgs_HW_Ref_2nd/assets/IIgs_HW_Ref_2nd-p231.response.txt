@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 231
+folio: "207"
+---
+
+This chapter describes the new features of this microprocessor and its capability to emulate the 6502. Also, each of the 65C816 internal registers is described briefly.
+
+## The features of the 65C816
+
+The 65C816 microprocessor shares many characteristics with the 6502 and 65C02 used in other Apple II-family computers. It also introduces new features not found in other Apple II computers. These are
+
+- the 16-bit accumulator
+- the 16-bit X and Y Index registers
+- the relocatable direct page
+- the relocatable stack
+- the 24-bit internal address bus
+- the 8-bit data address bank register
+- the 8-bit program address bank register
+- 11 new addressing modes
+- 36 new instructions, for a total of 91 (all 256 **operation codes**)
+- fast block-move instructions
+- the ability to emulate the 6502 8-bit microprocessor
+
+For detailed descriptions of these features, refer to the manufacturers' data sheets at the end of this chapter. To learn how to implement these features, refer to the *Apple {iigs}`IIGS` Workshop Assembler Reference*.
+
+The 65C816 microprocessor shares some features with the 6502 and 65C02 micro-processors used in previous Apple II models. Table 10-1 lists some of these features.
+
+The 65C816 is software compatible with the 6502 family of microprocessors. Actually, the 65C816 has an emulation mode, in which it becomes an 8-bit 6502. By emulating the 6502, the 65C816 can execute most programs written for Apple II computers.

@@ -1,0 +1,46 @@
+          Figure 4-4            VGC Interrupt-Clear register at $C032
+
+                                                       Reserved; do not modify
+
+
+                                     7     6     5      4    3     2    10
+
+
+        Reserved; do not modify
+
+        Clear bit for l-second interrupt
+*
+             Clear bit for scan-line interrupt — '
+
+
+
+
+          Table 4-2             Bits in the VGC Interrupt-Clear register
+    Bit                     Value                    Description
+
+
+    7                       -                        Reserved; do not modify.
+    6                       1                        Undefined result.
+                            0                        Write a 0 here to clear the one-second intermpt
+    5                       1                        Undefined result.
+                            0                        Write a 0 here to clear the scan-line interrupt.
+    4-0                     -                        Reserved; do not modify.
+
+
+
+
+    Video outputs
+
+    The Apple IlGS shares several display modes with previous Apple II computers. The
+    Apple IlGS supports and enhances these existing Apple II video modes:
+    ■ 40-column and 80-column text modes
+    ■ mixed text/graphics mode
+    ■ Lo-Res graphics mode
+    ■ Hi-Res graphics mode
+    ■ Double Hi-Res graphics mode
+
+
+
+
+                                                                                     Chapter 4 The Video Displays   6l
+

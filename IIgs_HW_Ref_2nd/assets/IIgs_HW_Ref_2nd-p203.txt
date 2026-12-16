@@ -1,0 +1,59 @@
+                                                                                                              1
+
+The slot data bus
+
+The Apple IlGS has three versions of the microprocessor data bus (shown in Figure 8-3):
+■ the internal data bus, DBUS, connected directly to the microprocessor and the FPI chip
+    and all main RAM
+■ the Mega II data bus, MDBUS, connecting the Mega II, VGC, Serial Communications
+  Controller (SCO, Integrated Woz Machine (IWM), ADB and Sound General Logic Units
+  (GLUs), and the Mega II RAM main bank
+■ the slot data bus, SDBUS, common to all expansion slots
+
+   Figure 8-3           Data buses within the Apple IlGS
+
+                                            Sound GLU
+
+
+
+
+                                            ADB GLU
+
+
+
+
+                                                  T\V   \/l
+  Main RAM < 8Mb
+                                                                                                     slots
+                                                                                                  Expansion
+
+                           DBUS       74HCT245                MDBUS      74HCT245      SDBUS
+      65C816
+  microprocessor   -^                   buffer                             buffer
+
+
+
+
+        FI^I
+
+
+
+
+                                                 Mega 11
+
+
+                                  ADBUS           VGC
+
+
+
+                                             auxiliary
+                                              Mega II
+                                                 bank
+                                             Megabank
+                                            main   II
+
+
+
+
+                                                                      Chapter 8 I/O Expansion Slots     179
+

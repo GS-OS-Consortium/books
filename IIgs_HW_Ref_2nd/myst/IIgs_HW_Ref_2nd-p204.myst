@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 204
+folio: "180"
+---
+
+The 65C816 is fabricated with MOS (Metal Oxide Semiconductor) circuitry, so it can drive
+capacitive loads of up to about 130 picoFarads. If peripheral cards are installed in all seven
+slots, the loading on the data bus can be as high as 500 pF, so the 74HCT245 buffer is used to
+drive the data bus peripheral-card loads. The same situation occurs if you use MOS devices
+on peripheral cards: They can't provide enough drive current for the fully loaded bus, so you
+should add buffers. A peripheral card must have the capacity to drive two LS TTL loads per
+slot pin, plus additional capacitance for the {iigs}`Apple IIGS` data bus.
+
+### Interrupt and DMA daisy chains
+
+The interrupt requests (/IRQ and /NMI) and the direct memory access (/DMA) signal are
+available at all seven expansion slots. A peripheral card requests an interrupt or a DMA
+transfer by pulling the appropriate output line (pin 24) low. If two peripheral cards request an
+interrupt or a DMA transfer at the same time, they will contend for the data and address
+buses. To prevent this contention, two pairs of pins on each connector are wired as a priority
+daisy chain. The daisy-chain pins for interrupts are INT IN (pin 28) and INT OUT (pin 23),
+and the pins for DMA are DMA IN (pin 27) and DMA OUT (pin 24), as shown in Figure 8-2.
+
+Each daisy chain works like this: The output from each connector goes to the input of the next
+higher numbered one. For these signals to be useful for cards in lower numbered connectors, all
+the higher numbered connectors must have cards in them, and all those cards must connect
+DMA IN to DMA OUT and INT IN to INT OUT. Whenever a peripheral card uses pin /DMA, it
+must do so only if its DMA IN line is active, and it must disable its DMA OUT line while it is
+using /DMA. The INT IN and INT OUT lines must be used the same way: Enable the card's
+interrupt circuits with INT IN, and disable INT OUT whenever /IRQ or /NMI is being used.
+
+### Loading and driving rules
+
+Do not overload any pin on the expansion slots; the driving capability of each pin is listed
+under each signal description in Table 8-1. The address bus, the data bus, and the A2R/W line
+should be driven by three-state buffers; remember that there is considerable distributed
+capacitance on these buses and that you should plan on tolerating the added load of up to
+six additional peripheral cards. MOS devices such as PIAs (peripheral interface adapters) and
+ACIAs (asynchronous communications interface adapters) cannot switch such heavy
+capacitive loads; connecting such devices directly to the bus will lead to possible timing and
+level errors. Buffer all MOS output signals.

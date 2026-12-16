@@ -1,0 +1,49 @@
+The scan-line control byte bits and their functions are listed in Figure 4-19. Table 4-19 gives
+a description of each bit.
+
+
+▲ Warning                   Be careful when changing bits within this byte. Use only a read-
+                            modify-write instruction sequence when manipulating bits. See the
+                            warning in the preface. ▲
+
+
+      Figure 4-19           Scan-line control byte format
+
+                                            Palette select code
+                                                      I
+
+
+                      7       6     5   4   3     2       10
+
+
+    320 or 640 mode
+
+       Generate interrupt
+
+               Color Fill mode —^
+            Reserved; do not modify — '
+
+
+
+      Table 4-19            Bits in a scan-line control byte
+Bit                   Value                 Description
+
+7                     1                     Horizontal resolution = 640 pixels.
+                      0                     Horizontal resolution = 320 pixels.
+6                     1                     Interrupt enabled for this scan line. (When this bit is a 1,
+                                            the scan-line interrupt status bit is set at the beginning
+                                            of the scan line.)
+                                            Scan-line interrupts disabled for this scan line.
+                                            Color Fill mode enabled. (This mode is available in Super
+                                            Hi-Res graphics 320-pixel resolution mode only; in 640-
+                                            pixel mode, Color Fill mode is disabled.)
+                                            Color Fill mode disabled.
+4                                           Reserved; write 0.
+0-3
+                                            Palette chosen for this scan line.
+
+
+
+
+                                                                           Chapter 4 The Video Displays    93
+

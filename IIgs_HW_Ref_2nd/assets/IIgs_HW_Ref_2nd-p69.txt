@@ -1,0 +1,48 @@
+ If you are using both the auxiliary RAM control switches (SET80COL, CLR80COL,
+ TXTPAGEl, TXTPAGE2, and HIRES) and the auxiliary display page control switches
+ (RDMAINRAM, RDCARDRAM, WRMAINRAM, and WRCARDRAM), the display page
+ control switches take priority. That is, if CLR80COL is on, the RAM read and write
+ switches toggle the entire auxiliary and main memory space from $0200 to $BFFF.
+
+ If SET80COL is on, the RAM switches have no effect on the display page; if SET80COL is
+ on and LORES is on, the TXTPAGEl and TXTPAGE2 switches control text Page 1,
+ regardless of the settings of the RAM read and write switches. Likewise, if SET80COL and
+ HIRES are both on, TXTPAGEl and 'rXTPAGE2 control both text Page 1 and Hi-Res
+ graphics Page 1, again regardless of the RAM read and RAM write switches.
+ A single soft switch named ALTZP (for alternate zero page) switches the bank-switched
+ memory and the associated stack and direct-page area between main and auxiliary
+ memory. As shown in Table 3-3, writing to location $C009 turns ALTZP on and selects
+ auxiliary memory stack and direct page; writing to the soft switch at location $C008 turns
+ ALTZP off and selects main memory stack and direct page for both reading and writing.
+There is a third soft switch (RDRAMRD and RDRAMWRT) associated with each pair of
+auxiliary memory switches listed above. The high-order bits of the byte you read at this
+location tell you the setting of the associated soft switches. For example, the byte you
+read at location $C013 has its high bit set to 1 if the auxiliary memory is read-enabled, or
+to 0 if the 48K block of main memory is read-enabled.
+
+
+♦   Sharing memory: In order to have enough memory locations for all the soft switches
+    and to remain compatible with the Apple II and Apple II Plus, the soft switches listed
+    in Table 3-3 share their memory locations with the keyboard functions listed in
+    Table 6-2. The read or other operations shown in Table 3-3 for controlling the auxiliary
+    memory are just the ones that are not used for reading the keyboard and clearing the
+    strobe.
+
+
+
+
+Banks $E0 and $E1
+
+Banks $E0 and $E1 are the memory banks controlled by the Mega II. These banks have
+special characteristics that make it appropriate to use them in special ways. First, they
+contain the display buffers, so they have to nin at the standard 1.024-MHz speed! Second,
+because these banks are broken up by the special allocations shown in Figure 3-7, they are '
+the logical place for working storage used by the toolbox and other firmware programs.
+Using banks $E0 and $E1 for such purposes leaves all the higher-speed memory in the low-
+numbered banks for application programs and data.
+
+
+
+
+                                                                            Chapter 3 Memory   45
+

@@ -1,0 +1,44 @@
+       Table 10-2       Bits in the Program Status register
+ Bit                Value             Description
+
+
+                                      n (negative result): This bit reflects the high bit of the
+                                      accumulator (bit 7 or bit 15, depending upon the state of
+                                      the m bit). When it is 0, the value in the register is a signed
+                                      positive value.
+                                      This bit will be set to 1 if the last operation in the
+                                      accumulator resulted in a negative value, which will set the
+                                      accumulator high bit.
+                                      V (accumulator overflow): This bit indicates whether or
+                                      not an overflow condition has occurred. An overflow is
+                                      when an arithmetic result is greater than can be
+                                      represented by the register (either 8 or l6 bits, depending
+                                      upon the state of the m bit). The overflow bit is set when
+                                      the carry out of the most significant bit is different from
+                                      the carry out of the next most significant bit. The value of
+                                      the overflow bit may also be described as the exclusive-
+                                      OR of the carry into and out of the most significant bit.
+                                      When this bit is 0, no overflow has occurred.
+                    1                 This bit will be set to 1 if the last operation in the
+                                      accumulator resulted in an overflow,
+                    0                 m (memory and accumulator size): Setting this bit to 0 will
+                                      set the accumulator size to l6 bits.
+                    1                 Setdng this bit to 1 will set the accumulator size to 8 bits.
+                                      In emulation mode, this bit is permanently set to 1.
+                    0                 X (Index register size): Setting this bit to 0 will set the X
+                                      and Y Index register sizes to l6 bits. The Index register
+                                      size cannot be determined by reading this bit. (See "break
+                                      flag," below).
+                                      Setting this bit to 1 will set the X and Y Index register
+                                      sizes to 8 bits. In emulation mode this bit is permanently
+                                      set to 1.
+                                     b (break flag): Reading bit 4 will reflect the state of an
+                                     interrupt. If a 0 is read in this bit position, the current
+                                     interrupt was caused by software. If a 1 is read in this bit
+                                     position, the current interrupt was caused by hardware.
+
+
+
+
+212       Apple IIGS Hardware Reference
+

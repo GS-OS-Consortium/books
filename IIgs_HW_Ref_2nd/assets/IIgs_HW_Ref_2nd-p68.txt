@@ -1,0 +1,67 @@
+      Table 3-3        Auxiliary-memory select switches
+
+                                                              Location
+Name                Function                                Hex      Dec        Notes
+
+                                                            $C003      49155
+RDCARDRAM           Read auxiliary memory                                       Write
+RDMAINRAM           Read main memory                                   49154    Write
+RDRAMRD             Read switch status                      $C013
+                                                            $C002               Read and test bit 7
+                                                                       49171
+                                                                                (l=auxiliary, 0=main)
+WRCARDRAM           Write auxiliary memory                   $C005     49157    Write
+WRMAINRAM           Write main memory                                  49156    Write
+RDRAMWRT            Read switch status                       $C004              Read and test bit 7
+                                                                       49172
+                                                             $C014              (l=auxiliary, 0=main)
+                                                                       49153
+SET80COL            Access display page                      SCOOl              Write
+CLR80COL                                                                        Write
+RD80COL
+                    Use RAM switches ($C002-5,13,14)
+                    Read switch status
+                                                             scooo     49152
+                                                                                Read and test bit 7
+                                                                       49176
+                                                             $C018              (l=80-column access on,
+                                                                                 0=80-coiumn access ofO
+
+TXTPAGE2                                                     $C055     49237    Read or write
+                    Text Page 2 on (auxiliary memory)*                 49236
+TXTPAGEl                                                     $C054              Read or write
+                    Text Page 1 on (main memory)*                               Read and test bit 7
+RDPAGE2             Read switch status
+                                                                       49180
+                                                             $C01C               (l=Page 2, 0=Page 1)
+                                                                       49239
+HIRES                Access Hi-Res pagesf                    $C057               Read or write
+LORES                Use RAM switches ($C002-5,13,l4)t                 49238     Read or write
+                                                             $C056
+RDHIRES              Read switch status                      SCOID               Read and test bit 7
+                                                                       49181
+                                                                                 (1=HIRES on, 0=ofO
+
+SETALTZP             Auxiliary stack and direct page         $C009               Write
+                                                                       49161     Write
+SETSTDZP             Main stack and direct page
+RDALTZP              Read switch status                      $C008     49160     Read and test bit 7
+                                                             SC016     49174
+                                                                                 (l=auxiliary, 0=main)
+
+*      When SET80COL is enabled, TXTPAGE2 and TXTPAGEl select main or auxiliar>' display memory.
+t      When SET80COL is enabled, HIRES and LORES enable you to use TXTPAGE2 and TXTPAGEl to switch
+       between the Hi-Res Page 1 area in main memory or auxiliary memory.
+
+
+As shown in Table 3-3, the SET80COL switch functions as an enabling switch: With it on,
+you can select main memory or auxiliary memory by writing to either TXTPAGEl or
+TXTPAGE2. With the HIRES switch off, the memory space switched by TXTPAGE2 is text
+Page 1 ($0400 to $07FF); with HIRES on, TXTPAGE2 switches both text Page 1 and Hi-Res
+graphics Page 1 ($2000 to $3FFF).
+
+
+
+
+ 44         Apple IlGS Hardware Reference
+

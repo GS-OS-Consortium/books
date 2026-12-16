@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 287
+folio: "263"
+---
+
+:::{table} Control characters, high bit off
+| Binary | Dec | Hex | ASCII character | Interpretation | What to type | Primary | Alternate
+|---|---|---|---|---|---|---|---
+| 0000000 | 0 | `$00` | NUL | Blank (null) | Control-@ | @ | @
+| 0000001 | 1 | `$01` | SOH | Start of Header | Control-A | A | A
+| 0000010 | 2 | `$02` | STX | Start of Text | Control-B | B | B
+| 0000011 | 3 | `$03` | ETX | End of Text | Control-C | C | C
+| 0000100 | 4 | `$04` | EOT | End of Transm. | Control-D | D | D
+| 0000101 | 5 | `$05` | ENQ | Enquiry | Control-E | E | E
+| 0000110 | 6 | `$06` | ACK | Acknowledge | Control-F | F | F
+| 0000111 | 7 | `$07` | BEL | Bell | Control-G | G | G
+| 0001000 | 8 | `$08` | BS | Backspace | Control-H or Left-Arrow-H | H | H
+| 0001001 | 9 | `$09` | HT | Horizontal Tab | Control-I or Tab | I | I
+| 0001010 | 10 | `$0A` | LF | Line Feed | Control-J or Down-Arrow-J | J | J
+| 0001011 | 11 | `$0B` | VT | Vertical Tab | Control-K or Up-Arrow | K | K
+| 0001100 | 12 | `$0C` | FF | Form Feed | Control-L | L | L
+| 0001101 | 13 | `$0D` | CR | Carriage Return | Control-M or Return | M | M
+| 0001110 | 14 | `$0E` | SO | Shift Out | Control-N | N | N
+| 0001111 | 15 | `$0F` | SI | Shift In | Control-O | O | O
+| 00010000 | 16 | `$10` | DLE | Data Link Escape | Control-P | P | P
+| 00010001 | 17 | `$11` | DC1 | Device Control 1 | Control-Q | Q | Q
+| 00010010 | 18 | `$12` | DC2 | Device Control 2 | Control-R | R | R
+| 00010011 | 19 | `$13` | DC3 | Device Control 3 | Control-S | S | S
+| 00010100 | 20 | `$14` | DC4 | Device Control 4 | Control-T | T | T
+| 00010101 | 21 | `$15` | NAK | Neg. Acknowledge | Control-U or Right-Arrow | U | U
+| 00010110 | 22 | `$16` | SYN | Synchronization | Control-V | V | V
+| 00010111 | 23 | `$17` | ETB | End of Text Blk. | Control-W | W | W
+| 00011000 | 24 | `$18` | CAN | Cancel | Control-X | X | X
+| 00011001 | 25 | `$19` | EM | End of Medium | Control-Y | Y | Y
+| 00011010 | 26 | `$1A` | SUB | Substitute | Control-Z | Z | Z
+| 00011011 | 27 | `$1B` | ESC | Escape | Control-{ or Escape | [ | [
+| 00011100 | 28 | `$1C` | FS | File Separator | Control-\ | \ | \
+| 00011101 | 29 | `$1D` | GS | Group Separator | Control-] | ] | ]
+| 00011110 | 30 | `$1E` | RS | Record Separator | Control-^ | ^ | ^
+| 00011111 | 31 | `$1F` | US | Unit Separator | Control-_ | — | —
+:::

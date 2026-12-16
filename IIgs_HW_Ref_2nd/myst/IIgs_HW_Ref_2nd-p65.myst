@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 65
+folio: "41"
+---
+
+### Bank `$01` (auxiliary memory)
+
+:::{note} Apple II note
+The following sections describe the operation of the auxiliary memory (bank `$01`) as it applies to programs originally written for the Apple IIc or for 128K versions of the Apple IIe. Programs written specifically for the {iigs}`Apple IIGS` don't normally use bank `$01` in this fashion, but use the Memory Manager to obtain whatever memory space they need, without specifying whether it is in bank `$00`, bank `$01`, or expansion memory in higher banks.
+:::
+
+When display shadowing is on, some of the display modes use memory in auxiliary memory (bank `$01`). Specifically, half of the 80-column text display page is there, along with half of each of the Double Hi-Res graphics display pages and all of the Super Hi-Res display buffer, if those displays are shadowed. For descriptions and memory maps of those display pages, refer to Chapter 4. Apple II programs that use one of those display modes cannot use the corresponding pages of bank `$01` for program and data storage.
+
+:::{important}
+Do not attempt to switch in the auxiliary memory from a BASIC program. The BASIC interpreter uses several areas in main RAM, including the stack and the direct page. If you switch to alternate memory in these areas, the BASIC interpreter fails and you must reset the system and start over.
+:::
+
+As you can see by studying the memory map in Figure 3-6, the auxiliary memory is divided into two large sections and one small one. The largest section is switched into the memory address space from 512 to 49151 (`$0200` through `$BFFF`). This space includes the display buffer pages: Space in auxiliary memory is used for one-half of the 80-column text display and the Double Hi-Res graphics display. You can switch to the auxiliary memory for this entire memory space, or you can switch just the display pages: See the section "Bank Switching for Auxiliary Memory," later in this chapter.
+
+:::{important}
+A program that uses auxiliary memory only for the 80-column display can write into the display page in auxiliary memory by using the SET80COL and TXTPAGE2 soft switches described in the section "Display Mode Switching" in Chapter 4.
+:::

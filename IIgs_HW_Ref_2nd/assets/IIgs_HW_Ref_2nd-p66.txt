@@ -1,0 +1,36 @@
+The other large section of auxiliary memory is the language-card space, which is switched
+into the memory address space from 52K to 64K ($D000 through $FFFF). This memory
+space and the switches that control it are described eariier in this chapter in the section
+"Language-Card Memory Space." The language-card soft switches have the same effect on
+the auxiliary RAM that they do on the main RAM: The language-card bank switching is
+independent of the auxiliary RAM switching.
+
+
+
+      Figure 3-6       Memory map of main and auxiliary memory
+
+                  Main64K                                                  Auxiliary 64K
+                 (Bank $00)                                                 (Bank $01)
+  $FFFF
+                                                                                              $FFFF
+
+                                             Language-card space
+
+
+  $D000                                                                                       $D000
+                                                  I/O space
+  $cooo
+                                                                                              $C000
+
+
+
+
+                                             Stack and direct page
+     $0000
+                                                                                              $0000
+
+
+
+
+42           Apple IlGS Hardware Reference
+

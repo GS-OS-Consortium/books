@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 294
+folio: "270"
+---
+
+:::{table} Standard Apple II video display specifications
+| Display modes | 40-column text; map: Figure 4-5.
+| --- | ---
+| | 80-column text; map: Figure 4-6.
+| | Lo-Res color graphics; map: Figure 4-7.
+| | Hi-Res color graphics; map: Figure 4-8.
+| | Double Hi-Res color graphics; map: Figure 4-9.
+| Text capacity | 24 lines by 80 columns (character positions).
+| Character set | 128 ASCII characters. (See Appendix C for a list of display characters.)
+| Display formats | Normal, inverse, flashing, MouseText (Table 4-10).
+| Lo-Res color graphics | 16 colors (Table 4-15): 40 horizontal by 48 vertical; map: Figure 4-7.
+| Hi-Res color graphics | 6 colors (Table 4-14): 140 horizontal by 192 vertical (restricted). Black-and-White: 280 horizontal by 192 vertical; map: Figure 4-8.
+| Double Hi-Res color graphics | 16 colors (Table 4-16): 140 horizontal by 192 vertical (no restrictions). Black-and-White: 560 horizontal by 192 vertical; map: Figure 4-9.
+:::
+
+* Table 4-4
+
+:::{table} Video display locations
+| Display mode | Display page | Lowest address | Highest address
+| --- | --- | --- | ---
+| | | Hex | Dec | Hex | Dec
+| 40-column text, | 1 | `$0400` | 1024 | `$07FF` | 2047
+| Lo-Res graphics | `$2`^\dagger$ | `$0800` | 2048 | `$0BFF` | 3071
+| 80-column text | 1 | `$0400` | 1024 | `$07FF` | 2047
+| | `$2`^\dagger$ | `$0800` | 2048 | `$0BFF` | 3071
+| Hi-Res graphics | 1 | `$2000` | 8192 | `$3FFF` | 16383
+| | 2 | `$4000` | 16384 | `$5FFF` | 24575
+| Double High-Res | `$1`^\ddagger$ | `$2000` | 8192 | `$3FFF` | 16383
+| graphics | `$2`^\ddagger$ | `$4000` | 16384 | `$5FFF` | 24575
+:::
+
+* Table 4-6
+$\dagger$ Lo-Res graphics on Page 2 is not supported by firmware; for instructions on how to switch pages, refer to the section "Display Mode Switching" in Chapter 4.
+$\ddagger$ See the section "Double Hi-Res Graphics" in Chapter 4.

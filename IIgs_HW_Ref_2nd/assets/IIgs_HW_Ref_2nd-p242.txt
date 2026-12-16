@@ -1,0 +1,124 @@
+                                                                                                  °C to *70°C                                                                                                       nS
+       AC      Characteristics              (W65C816):        vdd = 5 ov - 5%, vss = ov. Ta = c
+                                                                                                                                  Min                        Min                               10
+                                                                                                          2 MHz                      4 MHz 10                   6 MHz 10                8 MHz
+                                      Parameter                                                                       10          250                                                125                             nS
+                                                                                                    Min              Ma>                  Max                         Max             60     Max
+                                                                                                                                                                                     Min                            Unit
+             Cycle Time                                                               Symbol        500              DC                     DC                167     DC            0.060     DC                     nS
+                                                                                        tcvc                                                 10
+             Clock Pulse Width Low                                                     tPWL                           10          0.120                      0.080                    10                             nS
+                                                                                                   0.240                                                       10
+                                                                                                                                    10
+             Clock Pulse Width High                                                    tPWH           10
+                                                                                                    240               3C           120          75
+                                                                                                                                                X              80      3C                             3C            nS
+             Fall Time, Rise Time                                                      tF. tR        -                             -10                        -10           5        —                  5
+             A0-A15 Hold Time
+                                                                                       tADS
+                                                                                                     10               -
+                                                                                                                     100                        -                     -                               —
+                                                                                                                                                                                                      45            nS
+             A0-A15 Setup Time                                                          tAH          -               100           —                          -        60            _70              40
+                                                                                                                                                                                                                    nS
+             BA0-BA7 Hold Time                                                          tBH
+                                                                                       tBAS
+                                                                                                                      -                     -                  10     —               10
+                                                                                                                                                                                      10              —             nS
+             BA0-BA7 Setup Time                                                                      -10                          -130          90            -        65            —15
+             Access Time                                                               tACC          40
+                                                                                                    365                -                    -                         -                               —             nS
+             Read Data Hold Time                                                       tDHR                            -                    -                  10     -              10               —             nS
+                                                                                                                                                                                                                    nS
+                                                                                                                                   10
+             Read Data Setup Time                                                      tDSR
+                                                                                                     10              -100          30       -                 20      -              15               ^             nS
+                                                                                                                                                                                                                    nS
+             Write Data Delay Time                                                     twos          -                             —            70            -1087    60            —10              40
+                                                                                                                                                                                                                    //S
+                                                                                                                                                                                                                    nS
+             Write Data Hold Time
+                                                                                      tOHW
+                                                                                      tPCS
+                                                                                                     10                -           10
+                                                                                                                                             -                        -                               -             nS
+                                                                                                                                   10
+             Processor Cpntrol Setup Time
+                                                                                                     10
+                                                                                                     40                -           30        -                20      —              15                             nS
+             Processor Control Hold Time                                               tPCH                            -                     -                        —                               -
+             E.MX Output Hold Time                                                                                     -                     -                    5   ~                  5            -
+             E.MX Output Setup Time                                                    tES
+                                                                                       tEH           50              -100          50      -100               25      -                               -             nS
+         Capacitive Load (Address. Data, and R/W)                                      "v           -                              -                          —       35             —                35
+         BE to High Impedance State                                                   Cext
+                                                                                      tBMZ
+                                                                                                    -                 30           -            30            -       30             -                30            nS
+         BE to Valid Data                                                              tBVD         -                 30           -        30                -       30             -                30
+
+                                                                                                     —     tc
+                                                                                                                                                             10-
+
+      Timing Diagram (W65C816)
+
+                                             m                                                                  *c                                                                               ^.
+                      *2(IN)                                                                      — -J
+                                             .                                                                                                                                                        \
+                               ,p      ^.                                                                  ^
+
+                                                                V/A
+      R/W, ML. VP
+      A0-A1S. VDA, VPA
+
+
+
+              READ DATA.                                                  /                                                 \-m — IBH
+                                                   ^                      <\           BA0-BA7
+              BA0-BA7
+                                                   f
+                               tDHR     fc- -«
+
+
+                                                         wm \
+                                                       tBAS          »-
+             WRITE    DATA.                                                                                                                                                                                                       pF
+                                                                                       BA0-BA7
+             BA0-BA7
+                                                                                                                           ,...
+                                                       U—
+                                                                                                                                                                                                           -«     IPCS
+                               !DHW     »-                                                                                                1-*         IMOS                      ^                               -^ IPCH
+
+      IRQ.
+      RDY
+               NMI.    RES.
+                                                                               '//m                                         J(//m                    W«-OATA
+                                                                                                                                                                                                                y
+                                                                                                                                                                                                                           '"■"
+                                                                                                                                                                                                                     "
+                                                                                                                                                                                                                I
+                                                          vi-                                        S
+                                                                                                                _^ -
+                                                 w//////////
+                                                  U-,.„                          m//m     tES   wA
+                                                                                          IPCS — ^
+                                                                                                     X
+                                                                                                                          \ m////m/////m//m                                                  M
+                                                                                                                                                                                                          -a        lES
+
+
+
+
+                                                                                                                            (/////////////////////////m
+       Timing Notes:
+             1 Voltage levels are Vl .. 0 4V. Vh         ■ 2 4V
+             2 Timing measurement points are 0 8V and 2 OV
+
+
+
+
+                                                                                                                                                              x^
+
+
+218      Apple IlGS Hardware Reference
+

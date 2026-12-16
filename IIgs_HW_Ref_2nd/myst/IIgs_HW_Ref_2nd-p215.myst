@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 215
+folio: "191"
+---
+
+### Other uses of I/O memory space
+
+The portion of memory space from location `$C000` through `$CFFF` is normally allocated to I/O and program memory on the peripheral cards, but this computer has built-in functions that also use this memory space. Figure 8-7 shows the division of the address spaces assigned to the built-in and peripheral devices. The soft switches that control the allocation of this memory space are described in the next section.
+
+:::{figure} figures/8-7.png
+:label: fig-8-7
+I/O memory map
+:::

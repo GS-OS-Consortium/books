@@ -1,0 +1,48 @@
+    Figure 4-17        New- Video register
+
+                                                            Reserved; do not modify
+
+
+                                            7      6    5      4       3    2     10
+
+
+
+       Enable Super Hi-Res graphics mode — '
+
+ Linearize Super Hi-Res graphics video memory — '
+
+    Color or black-and-white Double Hi-Res graphics -
+
+                                                                   Enable bank latch -
+
+
+
+    Table 4-18         Memory bank selection using bit 0 of the New- Video register
+New-Video register
+       Bit 0             Data bit 0             Memory bank enabled
+                                                Auxiliary
+                         1
+                         0                      Determined by state of memory configuration soft
+                                                switches
+
+                         Ignored
+
+
+
+The Super Hi-Res graphics buffer
+
+The Super Hi-Res graphics display buffer contains three types of data: scan-line control
+bytes, color palettes, and pixel data. Figure 4-18 shows a memory map of the display
+buffer. This buffer resides in contiguous bytes of the auxiliary 64K bank of the slow RAM
+($E1) from $2000 through $9FFF. Note that this display buffer uses memory space used for
+the Apple II Double Hi-Res graphics buffers, but leaves the other graphics and text display
+buffers untouched.
+
+The next three sections describe the scan-line control bytes, color palettes, and pixel data
+bytes used in Super Hi-Res graphics mode.
+
+
+
+
+                                                                                  Chapter 4 The Video Displays
+

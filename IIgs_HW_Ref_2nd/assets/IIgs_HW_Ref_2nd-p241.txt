@@ -1,0 +1,107 @@
+                                                                                                                                                                                 ^
+
+
+
+
+Absolute      Maximum
+              Rating           Ratings: (Note 1)
+                                                                   Value           This device contains input protection against damage due to high static
+                                              Vdd
+                                            Symbol
+  Supply Voltage
+                                                                -0.3V to +7.0V     voltages or electric fields; however, precautions should be taken to avoid
+                                                                                   application of voltages higher than the maximum rating.
+  Input Voltage                               ViN             -0.3V to Vdd +0.3V
+                                              Ts                                   Notes:
+  Operating       Temperature                 Ta                0°Clo+7Q°C
+                                                                                   1. Exceeding these ratings may cause permanent-1 damage. Functional
+  Storage Temperature                                         -55°Cto+150°C
+                                                                                      operation under these conditions is not implied.
+
+
+
+
+                                                                                                            -0.3
+
+                                                                                                            -0.3
+DC Characteristics (All Devices): Vdd = s.ov ±5%, Vss = ov, Ta = o^c to +70° c
+                                  Parameter                                                                 Min       -10               Ma>
+                                                                                                                                                         Unit
+                                                                                      VI H
+                                                                                    Symbol                   -100
+  Input High Voltage                                                                                        -100
+    RES. RDY, IRQ, Data, SO, BE.                                                                              2.0                  Vdd + 0,3               V
+                                                                                                           0.7 Vdd                 Vdd + 0.3               V
+       02 (IN). NMI, ABORT
+  Input Low Voltage                                                                   VIL
+    RES. RDY. IRQ, Data, SO, BE.                                                                                                         0.8               V
+                                                                                                                                         0.2               V
+       <pZ (IN). NMI. ABORT
+  Input Leakage Current (Vin = 0 to Voo)                                               llN
+    RES. NMI. IRQ, SO. BE. ABORT (Internal Pullup)                                                                                         1
+     RDY (Internal Pullup. Open Drain)                                                                                                   10
+    02 (IN)            _                                                                                                                  1
+       Address.    Data. R/W    (Off State. BE = 0)                                                                                       10
+
+  Output High Voltage (Iqh = -tOOtiA)                                                 VOH
+    SYNC, Data, Address, R/W, ML. VP. M/X. E. VDA. VPA.
+    01 (OUT). «2 (OUT)                                                                Vol                                                                  V
+                                                                                                          0.7 Vdd
+  Output Low Voltage (Iol = 1.6mA)
+    SYNC. Data, Address. R/W. ML. VP M/X. E. VDA. VPA.
+                                                                                      Idd                                                                  V
+       01 (OUT), 02 (OUT)
+                                                                                      ISB                                                10
+                                                                                                                                         4              mA/MHz
+  Supply Current (No Load)
+
+  Standby Current (No Load, Data Bus =Vss or Vdd                                                             -                           0.4
+    RES, NMI, IRQ, SO, BE. ABORT, 02 = Vdd)                                                                                               10              (/A
+
+  Capacitance (Vin = OV, Ta = 25°C. f = 2 MHz)
+    Logic, 02 (IN)
+                                                                                                             -                                            J-A
+
+    Address, Data, R/W (Off State)                                                    Cts                                                15
+                                                                                      CiN
+
+                                                                                                                                                          ^A
+                                                                                                                                                                       nA
+
+
+
+
+Pin Function Table
+  Pin                                                                                Pin                     Detcrlptlon
+                                                                                                                                                          ^,^
+                                Detcrlptlon
+  A0-A15                        Address   Bus                                        NC                      Ready
+                                                                                                             No Connection
+  ABORT                         Abort Input                                          nmT                     Non-Maskable      Interrupt
+  BE                            Bus Enable                                           RDY
+                                                                                     RES
+                                                                                                              Reset
+  02 (IN)                       Phase   2 In Clock
+
+  01 (OUT)                      Phase   1 Out Clock                                  R/W                      Read/Write                                                    pF
+                                Phase   2 Out Clock                                                                                                                         pF
+  02 (OUT)                                                                           SO                      Set Overflow
+  D0-D7                         Data Bus (G65SC802)                                  SYNC
+                                                                                                             Synchronize
+  D0/BA0-D7/BA7                 Data Bus, Multiplexed       (G65SC816)               VDA                     Valid Data Address
+
+  E                             Emulation     Select                                                         Vector Pull
+  IRQ
+                                Interrupt Reguest                                    VPA                     Valid Program     Address
+  ML
+                                                                                     Vss
+                                                                                     VP
+                                                                                     Vdd
+                                Memory    Lock                                                                Positive Power   Supply      (+5 Volts)
+  M/X                           Mode    Select (Pm or Px)                                                     Internal Logic Ground
+
+
+
+
+                                                                                           Chapter 10 The 65C816 Microprocessor                                  217
+

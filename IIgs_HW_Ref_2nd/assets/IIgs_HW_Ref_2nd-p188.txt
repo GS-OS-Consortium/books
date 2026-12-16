@@ -1,0 +1,62 @@
+      Figure 7-9         Data paths in the Zilog SCC (Reproduced by permission. © 1986 Zilog,
+                         Inc. This material may not be reproduced without the consent of
+                         Zilog, Inc.)
+
+                                                                                 Vl
+                                                                    Baud Rate
+                                                                    Generator
+                                                                                                                      Sync
+                                                                        A                                       ' J-Serial Data
+
+                                                                                                Channel A
+                                                                                      ^
+                                         Internal                   Channel A                                   _- J- Channel Clocks
+                                                                                                                      Wait/Request
+                                         Control
+                                          Logic                      Registers
+
+                                                                     7T               ^J\J      Discrete
+                                                                                                                   - Modem, DMA, or
+
+
+
+                                     c
+ Address/                                                                                           A               other Controls
+                        CPU                                                           I— i/ Control  & Status
+     Data
+             <A5 >y   Bus I/O                        Internal Bus
+  Control^
+                                         Iz                                              N       Discrete
+                                                                                                                   ■ Modem, DMA, or
+                                                                                                                    other Controls
+                         Interaipt       Interaipt
+                                                                    Channel B         I— i/ Control & Status
+                         Control         Control                                                                     Sync
+                          Lines           Logic                     Registers
+
+
+
+                 ttl
+                                                                                                                 j-Serial Data
+                                                                                                                 J- Channel Clocks
+                                                                                                                    Wait/Request
+               +5 V GND PCLK
+
+
+
+
+The game I/O port
+
+All Apple II computers have a game I/O port to which joysticks or hand-controls can
+connect. These controls allow users to provide mechanical input to a game program, which
+analyzes these inputs and responds accordingly.
+
+Four digital switch inputs (SWO through SW3) are provided, as well as four analog hand
+control inputs (PDLO through PDL3) and four digital annunciator outputs (ANO through AN3).
+The following sections describe these inputs and outputs in detail.
+
+
+
+
+l64         Apple IlGS Hardware Reference
+

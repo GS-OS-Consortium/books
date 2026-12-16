@@ -1,0 +1,45 @@
+                                                                                                        i
+The total power-supply current available for all seven expansion slots is
+■ 500 mA at +5 volts
+■ 250 mA at +12 volts
+■ 200 niA at -5 volts
+■ 200 mA at -12 volts
+
+The support circuitry for the slots is designed to handle a DC load of two LS TTL loads per
+slot pin and an AC load of no more than 15 pF per slot pin.
+
+
+
+
+Peripheral programming
+The seven expansion slots on the main logic board are used for installing circuit cards
+containing the hardware and firmware needed to interface peripheral devices to the
+Apple IlGS. These slots are not simple I/O ports; peripheral cards can access the computer's
+address and control lines via these slots. The expansion slots are numbered from 1 to 7, and
+certain signals, described below, are used to select a specific slot.
+
+
+
+Selecting a device
+
+The Apple IlGS supports several built-in devices and traditional slot devices, with each
+device taking up one logical slot. Each built-in device is assigned to a slot, and peripheral
+cards are plugged into any of the seven peripheral slots. However, only one device (either the
+built-in device or the peripheral device) can be selected at a time for each slot. For example,
+you can choose either the peripheral device in slot 2 or the internal device that is associated
+with slot 2 but built into the main logic board, the serial port.
+
+
+
+The Slot register
+
+The Slot register, located at $C02D, is used to select which device is enabled for each of the
+seven slots. That device can be either the internal or a peripheral-card device. If the enable
+bit for a slot is 1, accesses for that slot's ROM space (SCnxx) are directed to the ROM on the
+peripheral card. If the enable bit is cleared, the built-in I/O device is selected, and the
+
+
+
+
+                                                                Chapter 8 I/O Expansion Slots     181
+

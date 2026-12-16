@@ -1,0 +1,60 @@
+Memory location $21 holds the width of the text window. For a 40-column display, it is
+normally $28; for an 80-column display, it is normally $50.
+
+▲ Warning                Be careful not to let the sum of the window width and the leftmost
+                         position in the window exceed the width of the display you are using
+                         (40 or 80). If this happens, it is possible to put characters into
+                         memory locations outside the display page, which might destroy
+                         programs or data. ▲
+
+Memory location $22 contains the number of the top line of the text window. This is
+normally 0, the topmost line in the display. Its maximum value is $17.
+Memory location $23 contains the number of the bottom line of the screen, plus 1. It is
+normally $18 for the bottom line of the display. Its minimum value is $01.
+After you have changed the text window boundaries, nothing is affected until you send a
+character to the screen.
+
+
+A Warning                Any time you change the boundaries of the text window, you should
+                         make sure that the current cursor horizontal position (CH, stored at
+                         $24) and cursor vertical position (CV, stored at $25) are within the new
+                         window values. If they are outside, it is possible to put characters into
+                         memory locations outside the display page, which might destroy
+                         programs or data. ▲
+
+Table 4-9 summarizes the memory locations and the possible values for the window
+parameters.
+
+
+■   Table 4-9            Text window memory locations
+                                                        Normal values                 Maximimi values
+                                   Mimmum
+                Location           value          40-colunin      80-column          23
+                                                                                40-column      80-column
+Window                                                                          Dec
+               Dec         Hex     Dec                                                           Dec       Hex
+parameter                                   Hex   Dec     Hex     Dec     Hex            Hex
+
+
+Left edge                          00             00
+                                                  40              00
+                                                                  80            40
+Width                                                                                            79
+                                                                                                 80        $4F
+                                                                                                           $50
+               33          $20     00                      $00                  39       $27
+                                            $00
+                                            $00
+Top edge            32     $21     00             00              00
+                                                           $28            $00                    23        $17
+                           $23              $00            $00            $50            $28     24        $18
+Bottom edge                $22                    24              24      $00   24       $17
+               34
+               35                  01
+                                            $01            $18            $18
+                                                                                         $18
+
+
+
+                                                                        Chapter 4 The Video Displays             77
+

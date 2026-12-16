@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 165
+folio: "141"
+---
+
+:::{figure} figures/keyboard-register-0.png
+:label: fig-keyboard-register-0
+Keyboard register 0
+:::
+
+:::{table} Bits in keyboard register 0
+| Bit | Value | Description
+| 15 | 1 | Key released indicator: When this bit is 1, the key represented by keycode 2 is up.
+| | 0 | When this bit is 0, the key represented by keycode 2 is down.
+| 14–8 | — | Keycode 2: The 7-bit ASCII value of the last key pressed.
+| 7 | 1 | Key released indicator: When this bit is 1, the key represented by keycode 1 is up.
+| | 0 | When this bit is 0, the key represented by keycode 1 is down.
+| 6–0 | — | Keycode 1: The 7-bit ASCII value of the last key pressed.
+:::

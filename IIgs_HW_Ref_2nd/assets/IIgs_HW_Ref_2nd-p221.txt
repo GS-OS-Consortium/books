@@ -1,0 +1,53 @@
+                                                                               -10
+
+       Table 8-9         I/O read and write timing parameters                                    15
+Number                Description
+                                                                                                160
+   1                 /M2SEL low from 0O low                             Min0imum*            Maximum*
+   2                 /M2SEL hold time
+   3                 I/O enable low from 0O high                          0
+                     (DEVn, /lOSELn, /lOSTRB)                            10
+                                                                         15
+  4                  I/O enable high from 0O low
+                     (DEVn, /lOSELn, /lOSTRB)                                                   100
+  5                  Address and A2R/W valid from 0O low                  0
+  6                  Address and A2R/W hold time
+  7                  Write data valid delay                               0
+  8                  Write data hold time
+                                                                    140
+  9                  Read data setup time to 0O                      10
+ 10                  Read data hold time
+                                                                         30
+       Time in nanoseconds.
+                                                                                                 30
+Read and write cycles that are directed to the I/O slots by /INH have the same timing
+parameters as normal I/O read and write cycles, as shown in Figure 8-10 and Table 8-10. When
+/INH is asserted, the computer responds as if a Mega II memory cycle were being performed.
+
+
+       Table 8-10        I/O read and write timing parameters with 15
+                                                                   /INH active
+Numljer              Description                                 Minimum*              175
+                                                                                     Maximum*
+
+  1                  /INH valid after 0O low                        0
+  2                  /INH hold time
+  3                  /INH low to /M2SEL low delay                  150
+  4                  /INH high to /M2SEL high delay                  0
+                                                                                       100
+  5                  Address and A2R/W valid from 0O low             0
+  6                  Address and A2R/W hold time
+                                                                                        30
+  7                  Write data valid delay
+  8                  Write data hold time                                               30
+                                                                  140
+  9                  Read data setup time to 0O                    10
+ 10                  Read data hold time
+                                                                   30
+       Time in nanoseconds.
+
+
+
+
+                                                                CHAPTER 8           I/O Expansion Slots   197
+

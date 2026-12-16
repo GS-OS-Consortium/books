@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 218
+folio: "194"
+---
+
+The main purpose of the **interrupt handler** is to support interrupts in any memory configuration. You can best handle interrupts by saving the machine's state at the time of the interrupt, placing the {iigs}`Apple IIGS` in a standard memory configuration before calling your program's interrupt handler, then restoring the original state when your program's interrupt handler is finished.
+
+### What is an interrupt?
+
+An interrupt is a hardware signal that tells the computer to stop what it is currently doing and devote its attention to a more important task. Print spooling and mouse handling are examples of interrupt use: things that don't take up all the time available to the system, but that should be taken care of promptly to be most useful.
+
+For example, the {iigs}`Apple IIGS` mouse can send an interrupt to the computer every time it moves. If you handle that interrupt promptly, the mouse pointer's movement on the screen will be smooth instead of jerky and uneven.
+
+Interrupt priority is handled by a daisy-chain arrangement using two pins, INT IN and INT OUT, on each peripheral-card slot. Each peripheral card breaks the chain when it makes an interrupt request. On peripheral cards that don't use interrupts, these pins should be connected together.
+
+The daisy chain gives priority to the peripheral card in slot 7: If this card opens the connection between INT IN and INT OUT, or if there is no card in this slot, interrupt requests from cards in slots 1 through 6 can't get through. Similarly, slot 6 controls interrupt requests (IRQ) from slots 1 through 5, and so on down the line.
+
+When the /IRQ line on the {iigs}`Apple IIGS` microprocessor is activated (pulled low), the microprocessor transfers control through the vector in locations $FFFE to $FFFF. This vector is the address of the Monitor firmware's interrupt handler, which determines whether the request is due to an external IRQ or a BRK instruction and transfers control to the appropriate routine via the vectors stored in memory Page 3. (For further details on handling interrupts in the {iigs}`Apple IIGS`, see the *Apple IIGS Firmware Reference*.)
+
+The interrupt ROM code is available when shadowing is enabled *and* the inhibit I/O and language-card operation (IOLC) bit in the Shadow register is set. The SETINTCXROM and SETSLOTCXROM soft switches do not affect interrupt ROM accesses.
+
+### Timing diagrams
+
+The following pages contain timing diagrams for the slot signals required to handle DMA and general slot I/O.

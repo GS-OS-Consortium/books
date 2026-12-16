@@ -1,0 +1,44 @@
+The FPI custom IC
+
+The FPI (Fast Processor Interface) custom IC supports the 65C816 microprocessor and its
+large, fast memory. Its name is doubly descriptive: The FPI controls the fast memory
+itself, and also mediates its interaction with the Mega II side of the machine.
+Independent control of the two sides enables the Apple IIGS to run programs at 2.8 MHz
+while maintaining the 1.024-MHz operation required for compatibility with the standard
+video and I/O circuitry.
+
+For the 65C816 and its fast memory, the FPI provides address multiplexing and control
+signals. Memory under the control of the FPI includes 128K of built-in RAM (1 MB on the 1
+MB Apple IIGS logic board), 128K of built-in ROM (256K on the 1 MB Apple IIGS logic
+board), up to 4 MB of expansion RAM, and up to 1 MB of expansion ROM. The FPI also
+generates the refresh cycles needed by the fast dynamic RAM devices. The time required
+for the refresh cycles reduces the effective processor speed for programs in RAM by about
+8 percent. Programs in ROM am at the full 2.8-MHz speed.
+The additional 128K of ROM storage on the 1 MB Apple IlGS logic board is used for
+storing toolbox utilities as well as enhancements to the system firmware. For complete
+information on the Apple IlGS firmware, refer to the Apple IlGS Firmware Reference For
+information on the toolbox utilities, see the Apple IlGS Toolbox Reference.
+
+
+
+
+Synchronization
+whenever data have to be transferred between the FPI side and the Mega II side, the FPI
+IC must first synchronize itself with the 1.024-MHz Mega II. Synchronization may consist
+of a single Mega II cycle, as when a single I/O location in the Mega II must be accessed, or
+consecutive Mega II cycles, as when Apple II software must be run at 1.024 MHz for
+compatibility. For a single Mega II cycle, there is a delay of up to 1 microsecond (average
+0.5 microsecond) while waiting for the beginning of the next cycle. For consecutive
+Mega II cycles, the FPI generates one processor cycle for each Mega II cycle, thus running
+the processor at 1.024 MHz.
+
+In all Apple II computers, every 65th processor cycle is elongated, or stretched, by 140
+nanoseconds. This practice is required for correct colors in the NTSC (National Television
+Standards Committee) video display. Figure 2-2 shows how every 65th clock cycle in all
+Apple II computers is stretched.
+
+
+
+
+14       Apple IIGS Hardware Reference
+

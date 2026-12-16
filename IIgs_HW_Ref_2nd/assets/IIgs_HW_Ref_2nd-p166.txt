@@ -1,0 +1,55 @@
+                                    13
+      Figure 6-14            Mouse register 0
+                    15
+                                                     10
+                             14          12   11            9    8    7       6        5   4   3   2   1   0
+                                    ^                             J                ^                       J
+
+
+    Button pressed —^
+              Moved up —
+
+
+
+                                  Y move value —
+
+
+
+                                                          Always      -^ —
+                                                                  a 1 right
+                                                              Movec
+
+
+
+                                                                                  X move value -
+
+
+
+
+      Table 6-11             Bits in mouse register 0
+Bit                     Value                  Description
+15
+                                               Button pressed indicator: Wlien tliis bit is 1, tiie mouse
+                                               button is up.
+                                               When tiiis bit is 0, the mouse button is down.
+14                                             Movement indicator: When this bit is 1, the mouse has
+                                               moved up along the Y axis.
+                                               When this bit is 0, the mouse has moved down along the Y
+                                               axis.
+                                               Y movement value: This field contains the value of the
+13-8
+                                                   relative mouse movement along the Y (vertical) axis.
+7                                              Always a 1.
+6                        1                     Movement indicator: When this bit is 1, the mouse has
+                                               moved left along the X axis.
+                         0                     When this bit is 0, the mouse has moved right along the X
+                                               axis.
+                                               X movement value: This field contains the value of the
+5-0
+                                                   relative mouse movement along the X (horizontal) axis.
+
+
+
+
+142        Apple IlGS Hardware Reference
+

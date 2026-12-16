@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 129
+folio: "105"
+---
+
+:::{figure} figures/sound-control-register.png
+:label: fig-sound-control
+Sound Control register at `$C03C`
+:::
+
+:::{table} Bits in the Sound Control register
+| Bit | Value | Description
+| --- | --- | ---
+| 7 | 1 | When this read-only bit is 1, the DOC is busy. Loop on this bit until it is clear.
+| | 0 | When this bit is 0, the DOC is free. The DOC will respond to register reads and writes.
+| 6 | 1 | All accesses are to the dedicated 64K RAM.
+| | 0 | All accesses are to the DOC.
+| 5 | 1 | Address auto-incrementing is enabled.
+| | 0 | Address auto-incrementing is disabled; Address Pointer registers hold the last value.
+| 4 | — | Reserved; do not modify.
+| 3–0 | — | Volume control: `$0` is low volume, `$F` is high volume.
+:::
+
+### Data register
+
+To load values into the DOC registers, write to the data register at `$C03D`. You also write to this register when you want to place values in Sound RAM. If the Sound Control register is set to access the DOC, writes to the data register will result in data bytes' being loaded into the DOC register indicated by the Address Pointer registers. If the Sound Control register is set to access the Sound RAM, writes to the data register will result in data bytes' being loaded into the Sound RAM address indicated by the Address Pointer registers.

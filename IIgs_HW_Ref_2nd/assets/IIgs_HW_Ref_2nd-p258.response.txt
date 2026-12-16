@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 258
+folio: "234"
+---
+
+:::{table} Addressing Mode Summary
+| Address Mode | Instruction Times<br>In Memory Cycles | Memory Utilization<br>In Number of Program<br>Sequence Bytes
+| | Original<br>8 Bit NMOS<br>6502 | New<br>W65C816 | Original<br>8 Bit NMOS<br>6502 | New<br>W65C816
+| 1. Immediate | 2 | 2(3) | 2 | 2(3)
+| 2. Absolute | 4(5) | 4(3,5) | 3 | 3
+| 3. Absolute Long | — | 5(3) | — | 4
+| 4. Direct | 3(5) | 3(3,4,5) | 2 | 2
+| 5. Accumulator | 2 | 2 | 1 | 1
+| 6. Implied | 2 | 2 | 1 | 1
+| 7. Direct Indirect Indexed (d),y | 5(1) | 5(1,3,4) | 2 | 2
+| 8. Direct Indirect Indexed Long [d], y | — | 6(3,4) | — | 2
+| 9. Direct Indexed Indirect (d,x) | 6 | 6(3,4) | 2 | 2
+| 10. Direct, X | 4(5) | 4(3,4,5) | 2 | 2
+| 11. Direct, Y | 4 | 4(3,4) | 2 | 2
+| 12. Absolute, X | 4(1,5) | 4(1,3,5) | 3 | 3
+| 13. Absolute Long, X | — | 5(3) | — | 4
+| 14. Absolute, Y | 4(1) | 4(1,3) | 3 | 3
+| 15. Relative | 2(1,2) | 2(2) | 2 | 2
+| 16. Relative Long | — | 3(2) | — | 3
+| 17. Absolute Indirect (Jump) | 5 | 5 | 3 | 3
+| 18. Direct Indirect | — | 5(3,4) | — | 2
+| 19. Direct Indirect Long | — | 6(3,4) | — | 2
+| 20. Absolute Indexed Indirect (Jump) | — | 6 | — | 3
+| 21. Stack | 3-7 | 3-8 | 1-3 | 1-4
+| 22. Stack Relative | — | 4(3) | — | 2
+| 23. Stack Relative Indirect Indexed | — | 7(3) | — | 2
+| 24. Block Move X, Y, C (Source, Destination, Block Length) | — | 7 | — | 3
+:::
+
+NOTES:
+1. Page boundary, add 1 cycle if page boundary is crossed when forming address
+2. Branch taken, add 1 cycle if branch is taken
+3. $M = 0$ or $X = 0$, 16 bit operation, add 1 cycle, add 1 byte for immediate
+4. Direct register low (DL) not equal zero, add 1 cycle
+5. Read-Modify-Write, add 2 cycles for $M = 1$, add 3 cycles for $M = 0$.

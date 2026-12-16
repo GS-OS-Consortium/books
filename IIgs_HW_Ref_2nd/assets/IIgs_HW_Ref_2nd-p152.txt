@@ -1,0 +1,52 @@
+ADB Command/Data register
+
+The ADB Command/Data register is a dual-function register used to communicate with ADB
+devices. To send a command to a device on the bus, write the command byte to this register
+at address $C026. To check the status of an ADB device, read this register at the same
+address. Figure 6-4 shows the format of the ADB Command/Data register when it is read.
+Table 6-3 gives a description of each bit.
+
+
+      Figure 6-4          ADB Command/Data register at $C026
+
+                      7           5       4             1   0
+
+
+
+ Response/status ■
+  Abort/CTRLSTB flush ■
+
+         Reset key sequence — '
+         Buffer flush key sequence
+
+                     Service request valid -
+
+
+
+                     Number of data bytes returned ■
+
+
+Keyboard Data register
+
+The Keyboard Data register contains the ASCII value of the last key pressed on the
+keyboard. The high bit is set when a new key has been pressed. Figure 6-5 shows the format
+of this register. Table 6-4 gives a description of each bit.
+
+
+      Figure 6-5          Keyboard Data register at $C000
+
+                                 ASCII code
+                                      I
+
+
+               7     6     5     4     3       2   10
+
+
+
+ Key strobe — '
+
+
+
+
+128       Apple IlGS Hardware Reference
+

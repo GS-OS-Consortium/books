@@ -1,0 +1,44 @@
+▲ Warning          Several of the built-in programs use RAM areas in banks $E0 and $E1.
+                   To avoid conflicts with those programs, applications must not use
+                   these areas; instead, applications should request memory from the
+                   Memory Manager. Refer to the Apple IlGS Toolbox Reference for
+                   information about the Memory Manager. ▲
+
+
+
+
+Apple II program memory use
+
+Eadier models of the Apple II use a microprocessor, the 6502, that can address only 65536
+bytes (64K) of memory. The Apple He and the Apple lie double this, to 128K, by
+switching to an auxiliary 64K bank. In order for programs written for these machines to run
+on an Apple IlGS, all of the Apple II features must be present in the part of memory that
+corresponds to main and auxiliary memory— banks $00 and $01. This section describes
+those features.
+
+
+Banks $00 and $01
+
+For standard Apple II programs, banks $00 and $01 take on the features of the main and
+auxiliary banks. With the 65C816 microprocessor nmning in emulation mode and
+shadowing set appropriately, all of the standard features are present, including
+■ direct (zero) page, from $0000 to $OOFF of bank $00
+■ stack, from $0100 to $01FF of bank SOO
+■ text Page 1, from $0400 to $07FF of both banks
+■ only)
+  text Page 2, from $0800 to $OBFF of both banks (available in the 1 MB Apple IlGS
+
+■ Hi-Res graphics Page 1, from $2000 to $3FFF of bank $00
+■ Hi-Res graphics Page 2, from $4000 to $5FFF of bank $00
+■ Double Hi-Res graphics Page 1, from $2000 to $3FFF of both banks
+■ Double Hi-Res graphics Page 2, from $4000 to $5FFF of both banks
+■ I/O space, from $C000 to $CFFF of either bank
+■ language-card space, from $D000 to $FFFF of both banks
+Figure 3-3 is a memory map of banks $00 and $01 showing these features.
+
+
+
+
+48
+         Apple IlGS Hardware Reference
+

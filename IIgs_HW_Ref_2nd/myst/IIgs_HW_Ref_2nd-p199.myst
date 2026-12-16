@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 199
+folio: "175"
+---
+
+**Table 8-1** Expansion slot signals (Continued)
+
+| Pin | Signal | Description
+| --- | --- | ---
+| 30 | /IRQ | Interrupt request to 65C816: Pulling this line low starts an interrupt cycle only if the interrupt-disable (I) flag in the 65C816 is not set. Uses the interrupt-handling routine at location `$03FE`. This line has a 3300-ohm pullup resistor to +5 volts.
+| 31 | /RST | Pulling this line low initiates a reset routine.
+| 32 | /INH | Pulling this line low during ø1 inhibits (disables) the memory on the main circuit board. This line has a 3300-ohm pullup resistor to +5 volts.
+| 33 | –12V | –12-volt power supply: A total of 200 mA is available for all peripheral cards.
+| 34 | –5V | –5-volt power supply: A total of 200 mA is available for all peripheral cards.
+| 35 | CREF | 3.58-MHz color-reference signal.: slot 7 only. This line can drive 2 LS TTL loads.\*
+| 35 | M2B0 | Mega II bank 0 signal. 256K {iigs}`Apple IIGS`: slot 3 only; 1 MB {iigs}`Apple IIGS`: slots 1–6. This signal is the bank address bit and is valid only during Mega II accesses.
+| 36 | 7M | System 7-MHz clock: This line can drive 2 LS TTL loads.\*
+| 37 | Q 3 | System 2-MHz asymmetrical clock: This line can drive 2 LS TTL loads.\*
+| 38 | ø1 | ø1 clock: This line can drive 2 LS TTL loads.\*
+| 39 | /M2SEL | The Mega II select signal: This signal goes low whenever the Mega II is addressing a location within the 128K of Mega II RAM.
+| 40 | ø0 | ø0 clock: This line can drive 2 LS TTL loads.\*
+| 41 | /DEVSEL | Normally high; goes low during ø0 when the 65C816 addresses location `$C0nx`, where `n` is the connector number plus 8. This line can drive 10 LS TTL loads.\*
+| 42–49 | D7–D0 | Three-state buffered bidirectional data bus: Data become valid during ø0 high and remain valid until ø0 goes low. Each data line can drive 1 LS TTL load.\*
+| 50 | +12V | +12-volt power supply: A total of 250 mA is available for all peripheral cards.
+
+* Loading limits are for each card.

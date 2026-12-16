@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 28
+folio: "4"
+---
+
+## 1 MB {iigs}`Apple IIGS` additional features
+
+In mid-1989, Apple introduced the 1 MB main logic board for the {iigs}`Apple IIGS`. This logic board incorporates several features not found on the original logic board. These new functions of the 1 MB {iigs}`Apple IIGS` computer are as follows:
+
+* The main logic board RAM has been expanded to 1 MB. A memory expansion card containing up to 4 MB may be added to expand usable memory.
+* The main logic board ROM has been expanded to 256K. The ROM now includes all of the toolbox utilities, previously resident on disk. (Refer to the *{iigs}`Apple IIGS` Toolbox Reference* for information on the {iigs}`Apple IIGS` Toolbox utilities.) With a ROM expansion card, an additional 768K of ROM can be addressed.
+* A new version of the Apple Desktop Bus (ADB) microcontroller IC provides two new features:
+  * Sticky keys
+  * Keyboard mouse
+  
+  Also, the new board revision no longer supports the built-in (Apple IIe) keyboard; only the ADB keyboards are supported by the 1 MB {iigs}`Apple IIGS`. The Apple Desktop Bus is covered in Chapter 6.
+* Shadowing of text Page 2 memory is available for the 1 MB {iigs}`Apple IIGS`. A **bit** in the Shadow register ($C035) controls whether or not this address space in banks $00 and $01 is shadowed into banks $E0 and $E1. Chapter 3 describes memory shadowing in the {iigs}`Apple IIGS`.
+* The new {iigs}`Apple IIGS` logic board provides a reliable means for programs to determine under what circumstances a cold boot sequence was initiated: a bit in the Speed register is set when the power switch is turned on. The Speed register is covered in Chapter 2.
+
+:::{figure} figures/1-2.png
+:label: fig-1-2
+Releasing the snap locks to remove the cover
+:::

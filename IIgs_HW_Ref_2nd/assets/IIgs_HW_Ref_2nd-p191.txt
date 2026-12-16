@@ -1,0 +1,49 @@
+    Table 7-14             Annunciator memory locations
+         Annunciator                          Address
+
+Number                   State          Hex             Dec
+             15
+
+0                        Off            $C058           49240
+                  Pin'                  $C059
+                         On
+                                                        49241
+1            14          Off            $C05A
+             13                                         49242
+                                                        49243
+                         On             $C05B
+2                        Off            $C05C           49244
+                                                        49245
+                         On             $C05D
+3            12                         $C05E
+                         Off                            49246
+                                        $C05F           49247
+                         On
+*   Pin numbers given are for the l6-pin IC connector on the circuit board.
+
+Analog inputs: The four analog inputs (PDLO through PDL3) are designed for use with
+150,000-ohm variable resistors or potentiometers. The variable resistance is connected
+between the +5-volt supply and each input, so that it makes up part of a timing circuit. The
+circuit changes state when its time constant has elapsed, and the time constant varies as the
+resistance varies. Your program can measure this time by counting in a loop until the circuit
+changes state, or times out.
+
+Before a program can read the analog inputs, it must first reset the timing circuits. Accessing
+memory location 49264 ($C070) does reset these circuits. As soon as you reset the timing
+circuits, the high bits of the bytes at locations 49252 through 49255 ($C064 through $C067)
+are set to 1. Within about 3 milliseconds, these bits will change back to 0 and remain there
+until you reset the timing circuits again. The exact time each of the four bits remains high is
+directly proportional to the resistance connected to the corresponding input. If these inputs
+are open— no resistances are connected— the corresponding bits may remain high
+indefinitely.
+
+To read the analog inputs, use a program loop that resets the timers and then increments a
+counter until the bit at the appropriate memory location changes to 0. High-level languages,
+such as BASIC, also include convenient means of reading the analog inputs: Refer to your
+language manuals.
+
+
+
+
+                                                                Chapter 7 Built-in I/O Ports and Clock   l67
+

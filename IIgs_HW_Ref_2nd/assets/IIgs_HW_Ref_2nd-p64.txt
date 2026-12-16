@@ -1,0 +1,40 @@
+     Table 3-2       Bits in the State register
+Bit              Value              Description
+
+
+                                    ALTZP: If this bit is 1, then bank-switched
+                                     memory,
+                                     memory. stack, and direct page are in main
+
+                                    If this bit is 0, then bank-switched memory,
+                                     stack, and direct page are in auxiliary memory.
+6                1                  PAGE2: If this bit is 1, text Page 2 is selected.
+                 0                  If this bit is 0, text Page 1 is selected.
+5                1                  RAMRD: If this bit is 1, auxiliary RAM bank is
+                                    read-enabled.
+                 0                  If this bit is 0, main RAM bank is read-enabled.
+4                1                  RAMWRT: If this bit is 1, auxiliary RAM bank is
+                                    write-enabled.
+                 0                 If this bit is 0, main RAM bank is write-enabled.
+3                1                 RDROM: If this bit is 1, the selected language-
+                                   card ROM is read-enabled.
+                 0                 If this bit is 0, the selected language-card RAM
+                                    bank is read-enabled.
+2                1                 LCBNK2: If this bit is 1, language-card RAM bank
+                                    1 is selected.
+                 0                 If this bit is 0, language-card RAM bank 2 is
+                                    selected.
+                                   ROMBANK: The ROM bank select switch must
+                                   always be 0. To maintain system integrity, do
+                                   not modify this bit.
+                 1                 INTCXROM: If this bit is 1, the internal ROM at
+                                   $CxOO is selected.
+
+                 0                 If this bit is 0, the peripheral-card ROM at CxOO is
+                                    selected.
+
+
+
+
+40      Apple IlGS Hardware Reference
+

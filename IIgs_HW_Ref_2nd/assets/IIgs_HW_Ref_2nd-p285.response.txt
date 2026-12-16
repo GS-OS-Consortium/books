@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 285
+folio: "261"
+---
+
+:::{table} Codes for PIN numbers
+| PIN number digit | Codes | PIN number digit | Codes
+| Mode | 1 = Printer mode<br>2 = Communication mode* | Parity | 1 = No parity<br>2 = Even parity (total on = even)<br>3 = Odd parity (total on = odd)<br>4 = MARK parity (parity bit = 1)<br>5 = SPACE parity (parity bit = 0)
+| Data bits | | |
+| Stop bits | 1 = 6 data bits, 1 stop bit<br>2 = 6 data bits, 2 stop bit<br>3 = 7 data bits, 1 stop bit<br>4 = 7 data bits, 2 stop bits<br>5 = 8 data bits, 1 stop bit<br>6 = 8 data bits, 2 stop bits | Echo/<br>No echo | 1 = Do not echo output on screen<br>2 = Echo output on screen
+| Bits per second | 1 = 110 bits per second<br>2 = 300 bits per second<br>3 = 1200 bits per second<br>4 = 2400 bits per second<br>5 = 4800 bits per second<br>6 = 9600 bits per second<br>7 = 19200 bits per second | Line feed/<br>No line feed | 1 = Do not generate LF after CR<br>2 = Generate LF after CR
+| | | Carriage<br>returns | 1 = Do not generate CR*<br>2 = Generate CR after 40 characters<br>3 = Generate CR after 72 characters<br>4 = Generate CR after 80 characters<br>5 = Generate CR after 132 characters
+:::
+
+* If you select communication mode, then the seventh digit must be 1.
+
+For example, 252/1111 means:
+
+2 = Communication mode | 1 = No parity
+--- | ---
+5 = 8 data bits, 1 stop bit | 1 = Do not echo output to display
+2 = 300 baud (bits per second) | 1 = No line feed after carriage return
+| 1 = Do not generate carriage returns

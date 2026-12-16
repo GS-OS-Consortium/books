@@ -1,0 +1,70 @@
+The VGC generates all video output in all video modes, whereas the Mega II is responsible                                                                          I
+for maintaining the video RAM. All write operations to the video display buffers in bank
+$E0 and bank $E1 are done via the Mega II. Figure 4-1 shows the relationships of the VGC,
+Mega II, main RAM, and auxiliary RAM.
+
+
+       Figure 4-1           Video components in the Apple IlGS
+
+                                                       Slots
+
+
+       Game
+        port        Multiplexer                                                -T
+
+
+               NE558
+ Cooooo) —                                     Slotmaker
+ \ OOQQ    /
+   Game
+    I/O                                                                                                    Digital-to-analog
+                                                                                                              converters
+ Mega 11                                                                                                                                      Analog RGB
+                                                                                                                                 Video           video
+                                                                                                                                              oooooooo   ,
+ FPI
+                                                                                                  Video                                      \ ooooooo /
+                                                                    128K RAM                   Graphics                     amplifiers
+                                           Mega II                                            Controller
+               Buffers
+                                                                     Real-time                                                   NTSC
+
+                                                                       clock                                                generator         video
+                                                                                                                                            Composite
+                                                                                                                        only)
+                                                                                                                 (2%K Apple IIGS
+                                                                                                                                            Sound
+                                                                                                                      Retrofit               GLU
+                                                           Serial                                                     keypad
+ 65C816           FPI                                 Communications
+                               128Kor
+                                                                                                                                                         2)(wK
+                                                         Controller
+                              1 MB RAM
+                                                                                                                                                             RAM
+                                                                                                                                             Ensoniq
+
+
+
+                                                       Serial                                                         Retrofit
+                                                                                                                        only)                  DOC
+                128Kor                                                              Disk
+               256k ROM           Memory                                                             Desktop     (256Kkeyboard
+                                                                                                                         Apple IIGS
+
+                              expansion                    port A                                                                External
+                                 slot                                                                  Bus
+                                                                                                      Apple
+                                                                                                                                     3)H amptr KJ^P-^^"-'
+                                                                                                                                 speaker
+                                                                                           port
+
+
+
+
+                                                                                                  Chapter 4 The Video Displays
+
+
+
+                                                                                                                                                        57
+

@@ -1,0 +1,86 @@
+      Figure 10-1            65C816 in the Apple IlGS system
+
+                                                         Slots   1
+
+
+       Game
+
+
+       If^
+        port        Multiplexer
+
+
+                NE558
+ \\ ooooo                                        Slotmaker
+     oooo //—
+      Game
+       I/O                                                                                                  Digital-to-analog
+                                                                                                               converters
+                                                                                                                                                           oooo
+                                                                                                                                                      Analog  RGB /}
+ Mega II                                                                                                                                                 video
+                                                                                                                                                           DOOOO
+ FPI
+                                                                                                 Video                             Video
+
+                                                                     128KRAM
+                                             Mega 1                                             Graphics                        amplifiers
+                                                                                               Controller
+
+                Buffers '                                                                                                          NTSC        I—
+                                                                     Real-time
+                                                                       clock
+                                                                                                                              generator             Composite
+                                                                                                                                                      video
+                                                                                                                         only)
+
+
+                                                                                                                  (256K Apple IIGS
+                                                                                                         ADB
+                                                                                                                       Retrofit                      GLIJ
+                                                                                                                                                    Sound
+
+                                                                                                                         m
+                                                                                                         GUI           keypad
+                                                               Serial
+ 65C816            FPI      Ti                           Communications
+                                  128Kor                    Controller
+                                 1MB RAM                                         IWM
+                                                                                                         ADB
+                                                                                                                                                                  iRAM
+                                                                                                    controller                                       Ensoniq
+
+                                                                                                      micro-
+                                                                           t oooooooooo }                                only)
+                                                                            \ ooooooooo /                               Retrofit                       DOC
+                  128K or                                                        Disk
+                                  Memory                                                             Desktop          keyboard                                    |64K
+                 256K ROM                                                                                         (256K Apple IIGS
+                                                                                                                                '' External
+                                                                                                                                     (§)—       ampHfier ^ Speak.
+                                 expansion
+                                    slot                                                                 Apple
+                                                                                                          Bus                      F.xternal              ^
+
+
+                                                                                                                                   speaker
+                                                                                        port
+
+
+The Apple IlGS uses the l6-bit 65C816 microprocessor, a CMOS design based on the 6502
+chip. The microprocessor provides this computer with greater computing power in these
+ways:
+■ It can operate as a l6-bit 65C816 or an 8-bit 6502.
+■ The 4 MB address range increases the potential program and data size.
+
+■ The l6-bit internal data registers increase the computer's data-handling capability.
+■ The 2.8-MHz processor speeds computations.
+
+
+
+206           Apple IIGS Hardware Reference
+
+
+
+                                                                                                                                                                         I
+

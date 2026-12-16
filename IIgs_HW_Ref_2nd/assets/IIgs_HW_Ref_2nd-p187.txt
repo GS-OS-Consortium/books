@@ -1,0 +1,35 @@
+       Table 7-12      SCC write register functions
+Write register      Functions
+
+ 0                  Register pointers
+                    CRC initialization
+                    Mode resets
+ 1                  Interrupt conditions
+                    Wait/DMA request control
+ 2                  Interrupt vector
+ 3                  Receive byte format
+                    Receive CRC enable
+ 4                  Transmit/receive clock rate, sync byte format
+ 5                  Transmit byte format
+                    Transmit CRC enable
+ 6                  Sync/SDLC byte format
+ 8                  Transmit buffer
+ 9                  Master interrupt bits
+                    Reset bits
+                    Interrupt daisy chain
+10
+                    Transmit/receive control
+                    Data encoding format
+11                  Receive and transmit clock control
+1213                Baud-rate generator time constant, low byte
+                    Baud-rate generator time constant, high byte
+14                  Baud-rate generator control
+                    Phase-locked loop control
+15                  Echo and loopback
+                    External interrupt control status
+
+
+
+
+                                                         Chapter 7 Built-in I/O Ports and Clock   163
+

@@ -1,0 +1,95 @@
+ AC Characteristics (W65C802): vdd = s.ov ±5%, vss = ov, Ta = o°c to t70°c                                                                MIn       10
+                                                                                                                                                                nS
+                                                                        MIn2 MHz                 4 MHz                                             DC
+                                                                                                                             6 MHz 10        8 MHz
+                                                                                    DC
+                                                                                     10                 10                                125
+                      Parameter                                                     Max       250     Max          MIn           Max              Max            nS
+                                                                                              MIn                                                               Unit
+                                                      Symbol            500                            DC          167            DC
+   Cycle Time                                            tCYC
+                                                         tPWL
+   Clock Pulse Width Low                                                240             10   0.120
+                                                                                                                   0,080                  0.060                 nS
+                                                                       0-240
+   Clock Pulse Width High                                                            oo      120            30          80         40
+                                                                                                                                   3C      60         40
+                                                                                                                                                      =c
+                                                         tPWH
+   Fall Time. Rise Time                                  tF, tR         ~               40    -            40
+                                                                                                           10       -10               5    -10          5       nS
+   Delay Time, <t>2 (IN) to 01 (OUT)
+                                                         1001
+                                                         tD02           -10             20    -10          20       -              20      -          40
+                                                                                                                                                      20        nS
+                                                                                                           75
+   Delay Time, 02 (IN) to (p2 (OUT)                                     -                     -                     -                      —70                  nS
+   Address Hold Time                                     lAH                        -100                   -            10
+                                                                                                                                  -        10         —         nS
+   Address Setup Time                                    tADS
+                                                         tACC
+                                                                        -                    -13010                 -              60      15                   nS
+   Access Time                                                          40
+                                                                       365            -                    -70                    -                   -40
+   Read Data Hold Time                                   tDHR            10           -                    -        10
+                                                                                                                                  -                   -
+   Read Data Setup Time                                  tDSR            10         -100       30          -        20            -        15         —         nS
+                                                                                                                                                                ^S
+   Write Data Delay Time                                 twos           -                     -                     -
+                                                                                                                    87
+                                                                                                                    10             60      -                    nS
+                                                                                               10
+   Write Data Hold Time                                  tPCS            10         -          10           -                     -        10        —          nS
+   Processor Control Setup Time                          tDHW
+                                                                        40          -         30            -                     -                  -35    1   pF
+   Processor Control Hold Time                           tPCH                       -                     -100      -             35       10        -
+   Capacitive Load (Address, Data, and R/W)            Cext
+                                                                                1
+                                                                                    100       -                                            -
+
+                                                    '\
+
+Timing Diagram (W65C802)
+
+
+
+
+                                                                            f                                                                       1,.
+
+
+
+     *1 (OUT) -
+                                                                                    V                                                                       J
+     «2(0UT)-
+
+
+
+
+   R/W, SYNC,
+   A0-A15
+                                           wmc
+                                  >                                                                                                             c
+                                                                                             1
+  WRITE DATA                                                                                          WRITE DATA
+
+
+
+
+                                                                                                                                                            ;c
+                                       ^
+                                                                  \_
+
+IRQ, NMI, RES,
+                                                                                     f
+ROY                                                                                                                                                                          /"
+                                                                                                                                      ^
+
+Timing Notes:
+  1. Voltage levels are Vl< 0.4V, Vh > 2.4V
+  2. Timing measurement points are 0.8V and 2.0V
+
+
+
+
+                                                                                    Chapter 10 The 65C816 Microprocessor                                               219
+

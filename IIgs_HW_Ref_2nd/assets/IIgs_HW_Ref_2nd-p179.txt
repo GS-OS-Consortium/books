@@ -1,0 +1,56 @@
+    Table 7-4             IWM states
+
+
+                                           Spindle
+                                           motor
+                                                               Operation
+
+0 Q7                 0                     1                   Read Data register
+0                    1      Q6             X                   Read Status register
+1                    0                     X                   Read Handsliake register
+1                    1                     0                   Write Mode register
+1                    1                     1                   Write Data register
+
+
+The drive-enable soft switches and the drive-select switches control the state of the disk-
+select signals DRl and DR2 located at the disk-port connector. Table 7-5 shows how these
+soft switches determine the state of the disk-select signals.
+
+
+>      Table 7-5          Controlling the disk select
+                                                           signals
+            Soft switches
+                                                     Disk port signals
+
+$C0E8       $C0E9                                    DRl       DR2
+                         $COEA     SCOEB
+
+                                                      0              0
+                                                      1              0
+                                                      0              1
+
+
+
+The Mode register
+
+The Mode register is a write-only register and contains bits that control the state of the IWM.
+These bits are shown in Figure 7-4. Table 7-6 gives a description of these bits. To write to the
+Mode register, set the appropriate soft switches required to access the Mode register. (See
+Table 7-4.) Writing to any odd IWM address ($COEO through $COEF) will write to this register.
+
+
+♦      Note: Writing to the Mode register will succeed only after the one-second timer has
+       timed out.
+
+
+
+
+                                                                                                                  155
+
+
+
+                                                                         Chapter 7 Built-in I/O Ports and Clock
+
+
+                                                                                                                        i,,i
+

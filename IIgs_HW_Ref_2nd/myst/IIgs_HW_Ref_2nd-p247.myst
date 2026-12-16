@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 247
+folio: ""
+---
+
+:::{table} W65C816 Compatibility Issues
+| | W65C816/802 | W65C02 | NMOS 6502
+| --- | --- | --- | ---
+| 1. S (Stack) | Always page 1 (E = 1), 8 bits<br>16 bits when (E = 0) | Always page 1, 8 bits | Always page 1, 8 bits
+| 2. X (X Index Register) | Indexed page zero always in<br>page 0 (E = 1),<br>Cross page (E = 0) | Always page 0 | Always page 0
+| 3. Y (Y Index Register) | Indexed page zero always in<br>page 0 (E = 1),<br>Cross page (E = 0) | Always page 0 | Always page 0
+| 4. A (Accumulator) | 8 bits (M = 1), 16 bits (M = 0) | 8 bits | 8 bits
+| 5. P (Flag Register) | N, V, and Z flags valid in<br>decimal mode.<br>D = 0 after reset or interrupt | N, V, and Z flags valid in<br>decimal mode<br>D = 0 after reset and<br>interrupt | N, V, and Z flags invalid<br>in decimal mode.<br>D = unknown after reset,<br>D not modified after interrupt.
+| 6. Timing<br>A. ABS, X ASL, LSR, ROL,<br>ROR With No Page Crossing<br>B. Jump Indirect<br>Operand = XXFF<br>C. Branch Across Page<br>D. Decimal Mode | 7 cycles<br><br>5 cycles<br><br>4 cycles (E = 1)<br>3 cycles (E = 0)<br>No additional cycle | 6 cycles<br><br>6 cycles<br><br>4 cycles<br>Add 1 cycle | 7 cycles<br><br>5 cycles and invalid page<br>crossing<br>4 cycles<br>No additional cycle
+| 7. BRK Vector | 00FFFE,F (E = 1) BRK bit 0<br>on stack if IRQ, NMI, ABORT<br>00FFE6, 7 (E = 0) X = X on<br>Stack always | FFFE,F BRK bit 0 on stack<br>if IRQ, NMI | FFFE,F BRK bit 0 on stack<br>if IRQ, NMI
+| 8. Interrupt or Break<br>Bank Address | PBR not pushed (E = 1)<br>RTI PBR not pulled (E = 1)<br>PBR pushed (E = 0)<br>RTI PBR pulled (E = 0) | Not available | Not available
+| 9. Memory Lock ($\overline{\text{ML}}$) | $\overline{\text{ML}} = 0$ during Read, Modify and<br>Write cycles | $\overline{\text{ML}} = 0$ during Modify and Write | Not available
+| 10. Indexed Across Page<br>Boundary (d),y; a,x, a,y | Extra read of invalid address<br>(Note 1) | Extra read of last instruction<br>fetch | Extra read of invalid address
+| 11. RDY Pulled During Write<br>Cycle | Ignored (E = 1) for W65C802 only<br>Processor stops (E = 0) | Processor stops | Ignored
+| 12. WAI and STP Instructions | Available | Available | Not available
+| 13. Unused OP Codes | One reserved OP Code specified<br>as WDM will be used in future<br>systems The W65C816 performs<br>a no-operation | No operation | Unknown and some "hang<br>up" processor
+| 14. Bank Address Handling | $\text{PBR} = 00$ after reset or interrupts | Not available | Not available
+| 15. R/W During Read-Modify-<br>Write Instructions | $\text{E} = 1, \text{R}/\overline{\text{W}} = 0$ during Modify and<br>Write cycles<br>$\text{E} = 0, \text{R}/\overline{\text{W}} = 0$ only during<br>Write cycle | $\text{R}/\overline{\text{W}} = 0$ only during Write cycle | $\text{R}/\overline{\text{W}} = 0$ during Modify and<br>Write cycles
+| 16. Pin 7 | W65C802 -- SYNC<br>W65C816 -- $\text{VPA}$ | SYNC | SYNC
+| 17. COP Instruction<br>Signatures 00-7F user defined<br>Signatures 80-FF reserved | Available | Not available | Not available
+:::
+
+Note 1. See Caveat section for additional information

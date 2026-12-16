@@ -1,0 +1,227 @@
+                                                                                      Table 6. Detailed Instruction Operation                                                                                        DATA BUS
+                ADDRESS      MODE                                                                                                       ADDRESS        MODE
+                                                        CYCLE   VP. ML.VDA.VPA    ADDRESS        BUS     DATA BUS                                                     CYCLE   VP. ML,VDA.VPA    ADDRESS       BUS
+                                                                                                                                         Direci Indued indexed
+              1 immeaiaie «                              '       1111             PBR PC                 OpCodp
+                                                                                                                                        lORA AND EOR ADC                              1    1    PBR.PC
+                 iLDV CPv cpx LDX OI                     2       110        1     PBR PC-1               iOL                            STA,LDACMPSBC)
+                AND EOR ADC BIT lC                                                                                                                                                                                   Op Code
+                                                   .)    2a      110        1     PBR PC-2               iDH                                                                          3    1    PBR, PC-1
+                CMP SBC RE" SEP]                                                                                                        (8 Op Codesi                                  )    0    PBR PC-1
+                (U Od CoOesj                                                                                                            (2 byles)                                     1    0    O.D-OO
+                                                                                                                                        (b6 7  and e cycles)
+                I? ana 3 Dylesi                                                                                                                                                       3    0    DBR AAH A
+                i?and3cvclesi                                                                                                                                                         I    0    0,D-DO-i
+                                                                                  PBR PC                 Qd Code                                                                      I    0    DBRAA-Y              Data High
+            2a ADSoiuTe ■                                                                                                               InOe.eO Long [(l).y
+                (BITSTY STZLDV                                                    PBR PC- 1              AAl                          8 Diiecl indirecl
+                                                                                                                                                                                      I[   )
+                                                                                                                                                                                           0    PBR, PC
+                                                                                                                                                                                                DBRAA-y-
+                CPV CPX STX LDX                                                   P8RPC-2                AAH                                                                                                         AA8
+                OHA ANDEOH ADC                                                                                                          lORA,ANDEOR ADC                                                              Op Code
+                                                                                                                   igh                  STA LDA CWPSBC)                               )    1    PBR.PC'1
+                STA.lOA CMPSBCj                                                   OBR AA
+                (18 Op Codes)                                                                                                           (8 Op Codes ]                                 )    0    PBR.PC- 1
+                                                                                                                                                                                           0    OD-DO
+                (3 0yle5)                                                         DBR AA-1                                                                                                                           Data L(
+                                                                                                                                        (2 7byles)
+                                                                                                                                        (6    ana a Cycles)                                0    OD-DD-I
+                                                                                  PBR PC                AAL
+                                                                                                        10
+                                                                                                                                                                                           0    0,D-DO-2
+        2d     Absolute (R-M-Wj •                                                                                                                                                                                    Data Hi
+                                                                                                                                     9 Oifecl Indened Indirecl (d,i                        0    AABAA-y
+                                                                                                                                                                                                PBR PC
+                                                                                                        Op Code
+               (ASl ROl lSR hop                                                   PBR PC-1              AAH                            (ORA AND EOR ADC                                                              Op Cot
+               DEC INC TSa IRBl                                                   PBR PC -2                                            STA LDA, CMP SBC)
+                                                                                                        Data LOW                                                                                PBR PC-1
+               |6 Op Codesi                                                       DBR AA
+                                                                                                        Daia Higri                      (8 Op Codes)
+               i3 byiest
+                                                                                  DBR AA-1                                                                                                      PBR, PC-1
+               i6 and B cycles)                                                                         Daia Higfi                      (6 7 and 8 cycles)                                      OD-DO-X
+                                                                                                                                                                                                PBR  PC-1            Data
+                                                                                                                                                                                                                     Data High
+                                                                                                                                                                                                                          Low
+                                                                                 DBRAA-i
+                                                                                 DBR AA-)               Data Low
+                                                                                 PBR PC                                                                                                         DBR.AA
+                                                                                 DBRAA                                                                                                          O.D-DQ-X-t
+               (JMPudCp                                                                                 NEWPCL
+                                                                                                        Op Code                 10a     Direct Xd.Ji                                            PBR, PC
+               li Op Codei                                                       PBR PC'1                                               (BIT ST2 STV lDY
+               (3 Dyles)                                                         PBR PC                 NEWPCH                          ORA AND«.¥EOR ADC                                                            Opcode
+                                                                                 PBR  NEW-2 PC          10                                                                                      DBR, AA-1
+                                                                                                                                        5TALDA,CMPSBC|
+               (3 Cycles)                                                        PBR PC                 Opcode                                                                                  PBR, PC-1
+                                                                                                                                                                                                PBR  PC-1
+                                                                                                                                        ( 1 1 Op Codes)
+        26     Absotule (Jump 10
+                                                                                                        Op Code
+                                                                                                        NEWPCL                                                                                  PBR.PC-1
+                                                                                                                                        (4 5 and 6 cycles)
+               (JSfl)                                                            PBR PC-1               PCM                                                                                     OD-DO-X
+                                                                                                                                                                                                OD'DO-X-1
+                                                                                 PBR PC -2              NEW       PCH                                                                           PBR.PC
+               (1 Do Code I                                                                             PCL                    10D      Direcl X(RM-W| d,I
+               (3 nyles)                                                         OS                                                     (ASl.HOL LSR ROR
+                                                                                 /=aRPC-2                                               DEC INC)
+               (6 cycles)        Ifom N6502)                                                                                                                                                   PBR.PC- 1
+                                                                                 PBR )NEW PC
+                                                                                 OS                     NexOpCode
+               (d'lfereni ore.ngil                                                                      AAL                             16 Op Codes)                                           PBR.PC- 1
+      *3a      Absoiui                                                           PBR PC                                                 |2 byles)
+                                                                                                                                        16 7 8 and 9 cycles]                                   PBR PC'l
+                                                                                                                                                                                               OD-DO'X
+               lORA AND.EOR                                                                             AA8 Code
+                                                                                                        Op
+               STA LDA CMP SBC)                                                  PBR.PC-I               AAH
+                                                                                                                                                                                               OD-DO-X-1
+               (B Op Codesi                                                      PBR PC -2                                              Difeci,                                                0 D-DO-X-1            Data Low
+               (4 byles)                                                         PBR
+                                                                                 AABAAPC -3             Daia Low
+               (Sand 6cyclesi                                                                           Data High                                                                              PBR, PC
+                                                                                                                                                                                               O.D-DO-X
+                                                                                                                                                                                               O.D-DO-X-1
+                                                                                 PBR PC                                                 |STX,L0XI
+      *3B      ADsolule Long (JUMP;                                              AAB,AA-l               NEW PCL                                                                                                      Op Code
+                                                                                                        Op Code                                                                                PBR.PC- 1
+               (JMPl                                                                                                                    (2 Op  Codi
+               (1 Op Code I                                                                                                             (2 byles)                                              PBR.PC-1
+                                                                                 PBR.PC-1               NEW PCH                                                                                PBR PC                Daia Low
+                                                                                                                                                                                                                     Data High
+               (4 byies)                                                         PBR PC -2              NEW BR
+                                                                                 PBR
+                                                                                 NEW PC
+                                                                                      PBR-3 PC
+                                                                                                                               12a      Absolute X u.»
+                                                                                                                                        (4,5 3.    cycle                                       PBR.PC-1
+                                                                                                       ID                               (BIT LOYSTZ                                            O.D-DO-V
+                                                                                                       Op Code                          ORA    AND.EOR, AOC                                    O.D-DO-Y-1            Op Code
+      *3c      Absolule Long (Ju                                                 PBR PC                                                                                                        PBR, PC-1
+                                                                                                        NEW   PCL                       STA,LDA,CMP,SBC)                                       PBR.PC-2
+                                                                                                        PBR Code
+                                                                                                        Op
+              {JSL|                                                              PBR PC-1                                               (11 Op Codes)                                          DBR AAH AAL-
+                                                                                                        NEW      PCH                                                                                                AAL
+              (1 Op Code)                                                        PBR.PC-2                                               (3 byles)
+                                                                                 0,S                                                                                                           DBR AA-X
+              (4 fiyies)                                                                                                                (4 5 and 6 cycles)
+                                                                                 OS                                                                                                            PBR.PC
+              (7 cycles)                                                                                NEW
+                                                                                                        PCL      PBR                                                                           DBR  AA-X-1
+                                                                                                                               12b      Absolule X^R-M-W) ■.>
+                                                                                 PBR PC-3              10                               (ASL, ROL
+                                                                                                                                        DEC   INC] LSR, ROR,
+                                                                                                       PCH
+                                                                                 OS )                                                                                                                               Op Code
+                                                                                 NEW PBR PC            Next Op Code                     (6 Op Codes]
+                                                                                 PBR.PC                                                 13 bytes]                                              PBR.PC-1-2
+                                                                                                                                                                                               PBR.PC
+                                                                                 O.S-2                                                                                                         DBR AAH.AAL-
+               IBITSTZSTVLDY                                                                           Op
+                                                                                                       DO Code
+               CPV CPX, STX, LDX                                                 PBR PC-1                                                                                                                           AAH
+                                                                                                                                                                                               DBR.AA-X             AAL
+               ORA AND EOR ADC                                                   PBR PC-1
+                                                                                 OD'DO                 Dala Lo«
+                                                                                                       Daia High                                                                               PBR.PC
+               STA LDA CMP SBC)                                                                                                                                                                OBR,AA-X-l
+                                                                                                                                                                                               DBRAA-X-l
+                                                                                                                              *13      Absolute LongX ■l.x
+               ( 18 Op Codes)                                                    OD-DO-1                                                                                                       DBR,AA-X-)
+               (2 Oytes)                                                                                                               (ORA AND EOR ADC                                        DBR.AA-X
+                                                                                                                                       STA LDA.CMPSBC)                                                              Op Code
+                                                                                                                                                                                                                    AAH
+                                                                                 PBR PC                                                (8 Op Codes)                                            PBR.PC- 1
+                                                                                                                                                                                               PBR,PC-2
+              (ASL ROL LSRROn                                                                                                                                                                  PBR. PC-3
+                                                                                                                                       (5 and 6 cycles)
+              DEC IMCTSB TRB)                                                                                                                                                                  PBR, PC
+                                                                                                                                                                                               AAB.AA-X
+              (6 Op Codes]                                                       PBR, PC-1
+                                                                                 PBR,PC'1
+              (2 bytesi                                                          0,D'DO                                                (LDX ORA, AND.EOR, ADC,
+                                                                                                                                       STA lDACMPSBC)                                                               Op Code
+              (5 6,7 and 8 cycles]                                                                                                                                                             AAB, AA-X-1
+                                                                                 0,D-DO-1                                              (9 Op Codes)                                            DBR,  AAH, AAL
+                                                                                                                                                                                               PBfl,PC-1            Data High
+                                                                                 0,D-DO-i                                                                                                      PBR,PC-2
+                                                                                 OD-DO
+                                                                                 0,0-DO-l                                              (4,5 and 6 cycles)
+             - Accumulaio' A                                                                                                                                                                   PBR.PC
+               (ASL )NC ROL DEC LSR.ROR)                                                                                        15     Reiaiive F                                                                   10
+               (6 Op Codes)                                                                                                            (BPl BMIBVC.DVSBCC,
+                                                                                                                                       BCS.BNE.BEQBRA)                                         DBR.AA-V
+                                                                                                                                                                                               DBH.AA-V-1
+                                                                                                                                                                                               PBR.PC- 1            Op CoQe
+              (2 cycles)                                                                                                               19 Op Codes)                                            PBR.PC -1
+                                                                                                                                       (2 byles)
+              Implied I                                                                                                                                                                        PBR.PC-Otfsel
+                                                                                                                                                                                                    PC
+                                                                                                                                       |2 3and 4 cycles)
+              (OEY INY INX DEX, NOP                                                                                                                                                            PBR.PC-1
+                                                                                                                             *16       Relative Long ri                                                             Op Code
+              XCe. TYA, TAYTXA, TXS                                                                                                    (BRL)                                                                        Offset High
+              TAX TSX.TCS TSC TCD,
+              TDC.TXVTyxCLCSEC                                                                                                         ( 1 Op Code)                                                                 OKset Low
+                                                                                                                                                                                                                    Op Code
+                                                                                                                                                                                                                    AAL
+              CLI,SElCLV,CLD.SED]                                                                                                      (3 bytes)
+                                                                                                                                                                                               PBR.PC-2
+                                                                                                                                                                                               PBR.PC-1
+              (25 Op Codes)                                                                                                                                                                    PBR,PC-2
+                                                                                                                                       (4 cycles)                                              PBR, PC* Offset
+              (I byle)                                                                                                        1 7a     Absolule Indirect (■)                                   PBR.PC
+              i2cyctesl                                                          PBR PC                                                IJMP]                                                                        Op Code
+                                                                                                                                                                                                                    Op
+                                                                                                                                                                                                                    NEW Code
+                                                                                                                                                                                                                          PCL
+                                                                                                                                       ( 1 Op Code)                                                                 AAH
+                                                                                                                                       (3 bytes)                                               PBR.PC-I
+                                                                                                                                                                                               0 AA
+                                                                                 PBRPC-l                                               (5 cycles)                                              PBR,PC'2             AAL
+              (1 Op Code)                                                                                                                                                                                           NEW PCH
+              (1 Oyte)                                                           PBR PC-)                                                                                                      PBR, NEW PC
+                                                                                                                                                                                                                    10
+                                                                                                                                                                                               PBR, PC
+              (3 Cycles)
+                                                                                                                                                                                                                    Op Code
+                                                                                                                                                                                               0 AA- 1
+  • 6c        WailFo: lnier<upl                                                                                                                                                                                     DO
+                                                                                                                                                                                                                    Op  Code
+                                                                                                                                                                                                                    NEWPCL
+                                                                                      PBR PC                                                                                                                        AAH
+                                                                                                                                                                                               PBR, PC- 1
+                                                                                                       Op Code           1             (1
+                                                                                                                                       (3 Op  Code)
+                                                                                                                                          bytes]
+              (1 Op Codei                                                                              10                1                                                                     PBR PC-2
+              (1 bytei                                                                                                                                                                                              NEW   PCH
+                                                                                      PBR, PC- 1       10                I             (6 cycles)
+                                       IRQ.NMI                                                                                                                                                 PBR.PCPBR.PC
+                                                                                                                                                                                               NEW                  NEW   PBR
+              (3 cycles)                     19)                                      PBRPC-l          )RQ(BRK)          1
+                                                                                      PBR.PC                                                                                                                        AAL
+  • 6d        Stop-The-CiocK                                                          PBR, PC-1                              • )B      Direct indirecl |d)
+              ISTP)                                                                                                                    (ORA ANDEORADC                                                               Op Code
+              (1 Op Code)                                                                              Op Code           1                                                                                          Op Code
+              (1 Dyle]                                                                                 10                1             STA LDA,CMP,SBC)                                        OD-DO
+                                                                                                                                                                                               PBR.PC-1
+                                         RES 1                                        PBRPC-l
+                                         RES 0                                                         10                1             (8 Op Codes)
+              (3 cycles)                 RES 0                                        PBR.PC- 1
+                                                                                      PBR.PC-1         RESlBRK)          1             12 bytes)                                               PBR.PC-1             AAH
+                                                                                      PBR PC-1         RES(BRK)          1             (5,6 and 7 cycles)                                      DBR AA               Data LOW
+                                                                                                       RESlBRK)          1                                                                     O.D-DO-1
+                                                                                      PBR PC-1         BEGIN             1
+                                                                                      PBRPC-l
+                                                                                                                                                                                               DBR AA-1
+
+
+
+
+230                   Apple IIGS Hardware Reference
+

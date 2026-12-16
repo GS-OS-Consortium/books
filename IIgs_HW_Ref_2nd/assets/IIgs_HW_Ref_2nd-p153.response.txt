@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 153
+folio: "129"
+---
+
+:::{table} Bits in the ADB Command/Data register
+| Bit | Value | Description
+| 7 | 1 | When this bit is 1, the ADB microcontroller has received a response from an ADB device previously addressed.
+| | 0 | No response.
+| 6 | 1 | When this bit is 1, and only this bit in the register is 1, the ADB microcontroller has encountered an error and has reset itself. When this bit is 1 and bit 4 is also 1, the ADB microcontroller should clear the key strobe (bit 7 in the Keyboard Data register at $C000).
+| | 0 | –
+| 5 | 1 | When this bit is 1, the Control, Command, and Reset keys have been pressed simultaneously. This condition is usually used to initiate a cold **start up**.
+| | 0 | Reset key sequence has not been pressed.
+| 4 | 1 | When this bit is 1, the Control, Command, and **Delete keys** have been pressed simultaneously. This condition will result in the ADB microcontroller's flushing all internally buffered commands.
+| | 0 | Buffer flush key sequence has not been pressed.
+| 3 | 1 | When this bit is 1, a valid service request is pending. The ADB microcontroller will then poll the ADB devices and determine which has initiated the request.
+| | 0 | No service request pending.
+| 2–0 | – | The number of data bytes to be returned from the device is listed here.
+:::
+
+:::{table} Bits in the Keyboard Data register
+| Bit | Value | Description
+| 7 | – | This bit is 1 when a key has been pressed, and indicates that the ASCII value in bits 6 through 0 are valid. This bit must be cleared after reading the data by reading or writing to any address from $C010 through $C01F.
+| 6–0 | – | ASCII data from the keyboard.
+:::

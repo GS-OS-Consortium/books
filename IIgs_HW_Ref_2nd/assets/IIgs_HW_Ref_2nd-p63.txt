@@ -1,0 +1,53 @@
+Reading bank switches: You can find out which language-card bank is currently
+switched in by reading the soft switch at $C011. You can find out whether the language
+card or ROM is switched in by reading $C012. The only way that you can find out whether
+or not the language-card RAM is write-enabled is by trying to write some data to the card's
+RAM space.
+
+
+The State register
+
+The State register is a read/write register containing eight commonly used standard
+Apple II soft switches. Compared to the use of separate soft switches, the single-byte
+format of the State register simplifies the process of interrupt handling. Reading and
+storing this byte before executing interrupt routines allows you to restore the system soft
+switches to the previous state in minimum time after returning from the interrupt routine.
+Write operations to the State register will slow the system momentarily. (See Figure 3-5
+and Table 3-2.)
+
+
+   Warning               Be careful when changing bits within this register. Use only a read-
+                         modify-write instruction sequence when manipulating bits. See the
+                         warning in the preface. ▲
+
+
+
+   Figure 3-5            State register at $C068
+
+
+            7        5          3          1    0
+
+
+
+
+  ALTZP-J
+
+     PAGE 2—1
+
+            RAMRD-
+                RAMWRT-
+
+
+                     RDROM-i
+
+                           LCBNK2 -
+
+                             ROMBANK-i
+                                    INTCXROM-
+
+
+
+
+                                                                                                   39
+                                                                                Chapter 3 Memory
+

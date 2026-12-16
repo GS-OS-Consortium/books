@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 143
+folio: "119"
+---
+
+## Sound input and output specifications
+
+The 7-pin molex connector is used for sound input and output to and from the {iigs}`Apple IIGS`.
+The electrical specifications for these inputs and outputs are listed in Table 5-8.
+
+:::{table} Sound input and output electrical specifications for connector J-25
+| Signal | Pin | Maximum | Units
+| A/D converter input | 1 | 2.5 | Volts peak-to-peak, full-scale conversion
+| Input impedance | 1 | 3,000 | ohms
+| Analog GND | 2 | — | —
+| Analog output | 3 | -5 to +5 | Volts peak-to-peak
+| Output load | 3 | 10,000 | ohms, minimum
+| Channel address 0 | 4 | 1 | LS TTL load
+| Channel address 1 | 5 | 1 | LS TTL load
+| Channel strobe* | 6 | 1 | LS TTL load
+| Channel address 2 | 7 | 1 | LS HL load
+:::
+
+* Channel strobe goes low when the channel address is valid.
+
+Figure 5-10 shows an example of a demultiplexer circuit that can be designed to produce stereo (two-channel) sound, using the analog output from the DOC. The sound output at pin 3 will be demultiplexed according to addresses supplied by pins 4, 5, and 7. These addresses are those specified by each Oscillator Control register. A more complex circuit could handle as many as eight unique sound channels. For correct sound-channel demultiplexing, be sure to set the channel bits in each Oscillator Control register to the appropriate value.

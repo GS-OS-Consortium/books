@@ -1,0 +1,55 @@
+128K Apple II: Any standard Apple II with both       oscillator: Traditionally, an electronic circuit
+main and auxiliary 64K banks of RAM. That            that generates a constant or variable frequency
+includes all models of the Apple lie and some        signal. As used in the Digital Oscillator Chip in
+models of the Apple lie, including those with the    the Apple IlGS, the oscillators are actually
+Extended 80-Column Text Card installed. The          address generators, pointing to data bytes in
+Apple IlGS is not a 128K Apple II in the strict      sound memory.
+sense, even though it includes both 64K banks of
+RAM and is capable of running programs               page: (DA portion of memory 256 bytes long
+                                                     and beginning at an address that is an even
+designed for a 128K Apple II.
+                                                     multiple of 256. Memory blocks whose starting
+opcode: See operation code.                          addresses are an even multiple of 256 are said to
+
+Open Apple: A modifier key on some Apple II          be page-aligned. (2) (Usually capitalized.) An
+                                                     area of main memory containing text or graphics
+keyboards. On the Apple IlGS keyboard, the
+                                                     information being displayed on the screen.
+equivalent key is called the Command key; it is
+marked with both an Apple icon and a propeller,      PAL: Acronym for phase alternating lines. A video
+the icon used on some Macintosh keyboards.           standard originated in England and used in other
+                                                     European countries.
+operand: (1) In assembly language, the part of an
+instruction that follows the operation code. The     parallel: (1 ) The simultaneous occurrence of
+operand is used as a value or an address, or to      more than one phenomenon. (2) The connection
+calculate a value or an address. (2) In object       of a group of wires for the purpose of
+module format, an operation code that is             conducting bits of data simultaneously, rather
+followed by a single value that constitutes part     than one at a time (via a serial connection).
+of an expression. The value following the
+operand opcode is acted on by an operator.           peripheral card: A removable printed-circuit
+                                                     board that plugs into one of the seven I/O
+operating system: A general-purpose program          expansion slots, allowing the computer to use a
+that organizes the actions of the various parts of   peripheral device or to perform some subsidiary
+the computer and its peripheral devices. See also    or peripheral function. These cards may be self-
+disk operating system.                               contained (such as a clock card) or an interface
+                                                     card (such as a disk interface card) with a cable
+operation code: The part of a machine-language       connecting the card and the peripheral.
+instruction that specifies the operation to be
+performed. Often called opcode.                      peripheral device: An input or output (or
+                                                     input/output) device, usually external to the
+operator: In object module format, an
+                                                     computer (but which may reside on a card in a
+operation code that specifies an arithmetic or
+logical operation in an expression to be             peripheral-expansion slot), that performs some
+                                                     secondary function for the computer. Printers,
+performed on one or two variables that precede       disk drives, modems, and video monitors are
+it. The variables acted on by an operator are
+                                                     examples of peripheral devices.
+identified by operand opcodes that precede
+them.
+
+
+
+
+                                                                                      Glossary       291
+

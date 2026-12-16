@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 39
+folio: "15"
+---
+
+:::{figure} figures/stretched-clock-cycle.png
+:label: fig-stretched-clock-cycle
+Stretched ø0 clock cycle
+:::
+
+### The Mega II cycle
+
+A Mega II cycle is needed for any central processor or **direct memory access (DMA)** operation that requires access to the 1.024-MHz side of the system. (Refer to Chapter 8, "I/O Expansion Slots," for more information about direct memory access.) These operations are
+
+- all external and most internal I/O operations
+- shadowed video-write operations (described in "Memory Shadowing," later in this chapter)
+- inhibited memory accesses
+- Mega II memory accesses to **banks** `$E0` and `$E1`
+
+A Mega II cycle consists of these steps:
+
+1. A Mega II cycle begins when the FPI recognizes an address that requires access to the 1.024-MHz side of the system—one of the operations just listed.
+2. Approximately 90 nanoseconds after the processor ø2 clock signal goes low, the location address and bank address from the processor become valid. The FPI decodes these addresses and determines the type of cycle to be executed before the ø2 clock rises.
+3. If the cycle is a Mega II cycle, the FPI holds the ø2 clock high until it synchronizes itself with the Mega II.
+4. Memory or I/O access begins.

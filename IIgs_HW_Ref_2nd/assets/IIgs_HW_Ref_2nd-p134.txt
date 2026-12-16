@@ -1,0 +1,104 @@
+      Table 5-4              DOC register addresses
+                 Frequency        Frequency                                         Wavetable                       Wavetable
+                                  High                                                                              Size
+Oscillator       Low                                Volume        Data              Pointer         Control
+nuffllKr         register         register          register      register          register        register        register
+
+
+$00              $00
+$01              $01              $20               $40                               $80
+                                                                    $60
+$02
+$03              $02
+                 $03              $21
+                                  $23               $41
+                                                    $43             $61
+                                                                    $63
+                                                                                      $83             $A0
+                                                                                                      $A3           $co
+                                                                                                                    $C3
+                                                                                                                    $C1
+                                  $22               $42                               $81
+                                                                    $62                               $A1           $C5
+                                                                                                                    $C2
+$04                                                                                   $82
+                                                                                      $85             $A5
+                                                                                                      $A2
+$05              $05
+                 $04              $25
+                                  $24               $45
+$06                                                 $44             $65
+                                                                    $64               $84             $A4           $C4
+                 $06
+$07              $07              $26               $47             $66               $86             $a6           $C6
+$08              $08              $27               $46             $67               $87             $A7           $C9
+$09                                                 $49             $69               $89             $A9           $C7
+                 $09              $29               $48                               $88             $A8
+                                  $28                               $68
+$0A              $0A                                                                                                $C8
+$0B              $0B              $2A               $4A             $6a
+                                  $2B               $4B                               $8A             $AA
+$0C              $0C                                                $6B               $8B             $AB
+                                  $2C               $4C             $6C               $8C                           $CA
+$0D                                                                                                                 $CB
+$0E
+                 $0C              $2D               $4D             $6D
+                                                                                                      $AC           $cc
+                 $0E              $2E               $4E                                               $AD
+$0F              $0F                                                                  $8D
+                                                                                      $8E
+                                  $2F                               $6E                               $AE           $CD
+$10              $10
+                                  $30               $4F             $6f               $8F             $AF           $CE
+$11              $11                                                $70               $90
+                                                    $50             $73               $93             $B0
+                                                                                                      $B3           $D3
+                                                                                                                    $D0
+                                                                                                                    $CF
+$12
+$13              $13              $31               $53
+                 $12              $33               $51             $71                                             $D1
+                                  $32                                                 $91             $B1
+                                                                    $72               $92             $B2
+$14              $14                                $52                                               $B5           $D5
+$15              $15                                $55                                                             $D2
+                                  $35               $54             $75               $95
+$16                               $34                               $74                                             $D4
+                 $16                                                                  $94             $B4
+$17              $17              $36               $56                               $99
+                                                                                      $97             $B7           $D7
+                                  $37               $57             $76               $96             $B6
+                                                                                                      $B9           $D6
+$18              $18
+                 $19              $39               $59             $77               $98
+$19                                                                 $79                               $B8           $D9
+                                  $38               $58
+$1A                                                                 $78                                             $D8
+                 $1A              $3A
+$1B                                                 $5A
+$1C              $1B                                $5B             $7A               $9A                           $DA
+                 $1C              $3B                                                                 $BA
+$1D                               $3C               $5C             $7C
+                                                                    $7B                                             $DB
+                                                                                      $9B             $BB
+                 $1D                                                                  $9C             $BC           $DC
+                                  $3D               $5D             $7D
+                 $1E                                                                  $9D
+                                  $3E               $5E                                               $BD           $DD
+      $1E*       $1F                                                $7E               $9E
+                                  $3F                                                                 $BE           $DE
+      $1F*                                          $5F             $7F
+'                                                                                      $9F may result in a system
+       These oscillators are reserved for system use. Use of these oscillators by the user                          $DF
+       crash.                                                                                          $BF
+
+The oscillator may function in one of several modes:
+■ Free Run mode: The oscillator begins at the beginning of the wavetable and repeats the
+  same wavetable. The oscillator will halt when the halt bit is set or when a 0 is encountered
+  in the table data.
+
+
+
+
+110          Apple IIGS Hardware Reference
+

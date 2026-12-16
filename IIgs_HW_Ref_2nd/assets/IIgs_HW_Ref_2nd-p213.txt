@@ -1,0 +1,67 @@
+I/O addressing
+
+Once your peripheral-card program has the slot number, the card can use the number to
+address the I/O locations allocated to the slot. Table 8-6 shows how these locations are
+related to l6 base addresses starting with $C080. Notice that the difference between the
+base address and the desired I/O location has the form $nO, where n is the slot number.
+Starting with the slot number in the accumulator, the following example computes this
+difference by four left shifts, then loads it into an index register and uses the base address
+to specify one of 16 I/O locations.
+ASL                       get n into . . .
+ASL
+ASL
+ASL                        . . .high-order nibble. . .
+TAX                        ...of index register.
+LDA       $C080,X          load from first I/O location
+
+
+
+      Table 8-6         Peripheral-card I/O base addresses
+                                                    Slot number
+Base
+address             1          2          3         4             5      6            7
+
+$C080                        SCOAO      SCOBO
+               $C090                             $coco       $CODO      $C0EO        $COFO
+$C081          $C091         SCOAl      $C0B1                $C0D1
+               $C092                             $C0C1                  $C0E1
+                                                                        SC0E3
+                                                                        $C0E2
+$C082                        $C0A2      $C0B2    SC0C3
+                                                 $C0C2                               $C0F1
+$C083          $C093         $C0A3      $C0B3                $C0D2
+                                                             $C0D3                   $C0F3
+                                                                                     $C0F2
+$C084          $C094                             SC0C4
+                             $C0A4      $C0B4                $C0D4      $C0E4
+$C085          $C095         $C0A5      $C0B5    $C0C5       $C0D5      $C0E5        $C0F4
+                                                                                     $C0F5
+$C086          $C096         SC0A6               $C0C6
+                                        $C0B6                $C0D6
+$C087          $C097         $C0A7      SC0B7    $C0C7                  $C0E6        $C0F6
+                                                             $C0D7      $C0E7
+$C088          $C098                                                                 $C0F7
+                             $C0A8      $C0B8    $C0C8       $C0D8      $C0E8
+$C089          $C099         $C0A9      $C0B9    $C0C9       $C0D9      $C0E9        $C0F9
+                                                                                     $C0F8
+$C08A          $C09A         $COAA      $COBA    $COCA       $CODA      $COEA
+$C08B          $C09B                    $COBB                                        $COFA
+                             $COAB               $COCB       $CODB      $COEB
+$C08C          $C09C                    $COBC                $CODC                   $COFB
+                             $COAC               $COCC                  $COEC
+SC08D          $C09D                                                                 $COFC
+                             $COAD      $COBD    $COCD       $CODD      $COED        $COFD
+$C08E          $C09E                    $COBE                $CODE
+                             $COAE               $COCE                  $COEE
+                                                                        SCOEF        $COFE
+$C08F          $C09F         $COAF      $COBF    $COCF       SCODF
+                                                                                     $COFF
+
+
+                                                                                                      189
+
+
+
+
+                                                                  CHAPTER 8     I/O Expansion Slots
+

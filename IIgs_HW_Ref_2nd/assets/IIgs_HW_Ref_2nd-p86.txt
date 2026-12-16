@@ -1,0 +1,50 @@
+Enhancements to the existing Apple II video modes include the following:
+■ The ability to select unique text and background colors from the list in Table 4-3.
+■ The ability to select the border color for the perimeter of the video image on an RGB
+  monitor; you can choose this color from the list in Table 4-3.
+■ The ability to display gray-scale video; you can display color video output on
+  monochrome monitors in shades of gray rather than in dot patterns that represent
+  color, which increases contrast between graphics colors on a monochrome monitor.
+
+
+
+■ Table 4-3         Text and background colors
+Color                             Color
+value            Color            value             Color
+
+
+                 Black                              Brown
+$0                                 $9               Orange
+                 Deep red
+                 Dark blue                          Light gray
+$1                                 $8
+$2
+$3               Purple                             Pink
+                 Dark green                        Green
+$5               Dark gray         $A
+$4                                 $B              Yellow
+                 Medium blue       $C
+$6                                 $D              Aquamarine
+                                                   White
+$7               Light blue
+                                   $E
+                                   $F
+Removing color from the composite video signal in 40-column and 80-column text modes
+makes text more readable. Color is not removed when the computer is running in mixed
+text/graphics modes, and the four lines of text at the bottom of the display will exhibit
+color fringing on composite color monitors.
+
+
+
+
+Apple II video
+
+All Apple II computers can display video in several different ways, displaying text as well
+as color graphics. The standard Apple II text and graphics modes are discussed here, while
+the new Super Hi-Res graphics modes are discussed later in this chapter.
+
+
+
+
+62      Apple IlGS Hardware Reference
+

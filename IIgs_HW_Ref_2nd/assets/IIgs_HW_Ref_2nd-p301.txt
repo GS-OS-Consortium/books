@@ -1,0 +1,55 @@
+    Table E-15*          The IWM states
+
+                                        spindle motor         Operation
+
+0 Q7                0                   1                     Read Data register
+0                   1                   X                     Read Status register
+                          Q6
+1                   0                   X                     Read Handsliake register
+1                   1                   0                     Write Mode register
+1                   1                   1                     Write Data register
+
+  Table 7-4
+
+
+
+    Table E-l6*          SCC Command and SCC data register addresses
+
+Register                                Channel A             Channel B
+
+
+SCC Command                             $C039
+                                                              $C038
+SCC data                                $C03B
+                                                              $C03A
+• Table 7-10
+
+
+
+
+    Table E-17*          Annunciator memory locations
+               Pi nt
+           Annunciator                              Address
+                                                              Dec
+Number         15          State            Hex
+
+                          Off               $C058
+                                            $C059             49240
+                          On                                  49241
+               14
+               13         Off               $C05A             49243
+                                                              49242
+                          On                $C05B
+                          Off               $C05C             49244
+                                                              49245
+                          On                $C05D
+               12         Off               $C05E             49246
+                          On                $C05F             49247
+' Table 7-14
+t Pin numbers given are for the l6-pin IC connector on the circuit board.
+
+
+
+
+                                                                      Appendix E    Frequently Used Tables   277
+

@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 222
+folio: "198"
+---
+
+Cards that use the /INH signal will function properly only if the computer is running at 1.024 MHz. If the computer is running at high speed, the addresses that are seen by cards in the I/O slots are not guaranteed to be valid during an entire Ø0 cycle. Also, since the upper 8 bits of the memory address are not available to cards (only 16 address lines are available at the slots), the potential of /INH is greatly reduced in this machine.
+
+:::{figure} figures/figure-8-10.png
+:label: fig-8-10
+I/O read and write timing with /INH active
+:::
+
+DMA devices will work in the {iigs}`Apple IIGS` computer only in 1.024-MHz mode. If the computer is running at high speed (2.8 MHz), only DMA accesses to the high-speed memory banks 0 through 127 will work. Accesses to all I/O and video memory must be done at 1.024 MHz. To slow the system, set the processor speed bit in the Speed register at location $C036 before requesting DMA.
+
+DMA can be performed to or from any part of the {iigs}`Apple IIGS` memory map, provided that the DMA bank register is first set to the appropriate bank. DMA read and write timing is shown in Figure 8-11 and Table 8-11.

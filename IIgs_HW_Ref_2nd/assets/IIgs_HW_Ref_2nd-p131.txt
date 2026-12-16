@@ -1,0 +1,44 @@
+♦ Note: Do not use indexed addressing mode when reading data from or writing data to the
+  data register. Indexed addressing mode generates a false read, which will cause the sound
+  GLU to lose synchronization.
+
+
+
+Read operation
+
+The Sound RAM read operation is the same as the write operation with one exception:
+Reading from the data register lags by one read cycle. For example, if you want to read 10
+bytes from the Sound RAM, select the RAM by setting the Sound Control register bit and
+enabling auto-incrementing. Then set the Address Pointer register to the starting address and
+read the data register 11 times, discarding the first byte read.
+
+
+
+
+The Ensoniq DOC
+
+The Apple IlGS uses the Ensoniq 5503 Digital Oscillator Chip, a programmable sound
+synthesizer chip with 32 independent oscillators, volume control, and digitizing capability.
+The synthesizer uses 64K of RAM dedicated to sound waveform storage, and interfaces with
+the 65C816 microprocessor via the Sound GLU. Commands and data are transferred to the
+DOC via the GLU, and sound is output via the built-in speaker, external speaker jack, or
+molex connector on the main logic board.
+
+The DOC contains three registers common to all oscillators. These are
+■ the Oscillator Interrupt register ($E0)
+■ the Oscillator Enable register ($E1)
+■ the Analog-to-Digital (A/D) Converter register ($E2)
+Also, each oscillator has one of each of the following registers dedicated to it:
+■ an Oscillator Control register
+■ an Oscillator Data register
+■ a Volume register
+■ a Frequency Low register
+■ a Frequency High register
+■ a Wavetable Size register
+■ a Wavetable Pointer register
+
+
+
+
+                                                                   Chapter 5 Apple IlGS Sound   107
+

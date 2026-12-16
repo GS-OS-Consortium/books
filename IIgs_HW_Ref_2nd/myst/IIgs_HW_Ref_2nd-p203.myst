@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 203
+folio: "179"
+---
+
+### The slot data bus
+
+The {iigs}`Apple IIGS` has three versions of the microprocessor data bus (shown in Figure 8-3):
+
+- the internal data bus, DBUS, connected directly to the microprocessor and the FPI chip and all main RAM
+- the Mega II data bus, MDBUS, connecting the Mega II, VGC, Serial Communications Controller (SCC), Integrated Woz Machine (IWM), ADB and Sound General Logic Units (GLUs), and the Mega II RAM main bank
+- the slot data bus, SDBUS, common to all expansion slots
+
+:::{figure} figures/data-buses-within-the-apple-iigs.png
+:label: fig-data-buses-within-the-apple-iigs
+Data buses within the {iigs}`Apple IIGS`
+:::

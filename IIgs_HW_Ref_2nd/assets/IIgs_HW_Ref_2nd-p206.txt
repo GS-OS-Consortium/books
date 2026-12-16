@@ -1,0 +1,48 @@
+ system ROM code associated with the slot is executed. The user can select the appropriate
+ slot device through the Control Panel. The user can access the Control Panel by pressing the
+ Command-Control-Esc keys simultaneously. The Slot register format is given in Figure 8-4.
+ Table 8-2 gives a description of each bit.
+
+ ♦ Note: Slot 3 device hardware addresses are always available. However, the slot 3 ROM
+   space is controlled by the SETSL0TC3R0M and SETINTC3R0M soft switches to
+   maintain compatibility with existing Apple II products.
+
+
+
+ A Warning                   You are encouraged not to manipulate the Slot register bits under
+                             software control; you nin a great risk of crashing the operating system. ▲
+
+
+
+▲ Warning                    Be careful when changing bits within this register. Use only a read-
+                             modify-write instniction sequence when manipulating bits. See the
+                             warning in the preface. ▲
+
+
+
+      Figure 8-4             Slot register at $C02D
+
+                         7       6    5     4     3            1
+
+
+  Slot 7 device select — '
+
+        Slot 6 device select —
+
+             Slot 5 device select -
+
+                   Slot 4 device select — '
+
+                   Reserved; do not modify —^
+
+                                 Slot 2 device select —^
+
+                                      Slot 1 device select -
+
+                                      Reserved; do not modify -
+
+
+
+
+182       Apple IIGS Hardware Reference
+

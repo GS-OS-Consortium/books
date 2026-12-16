@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 71
+folio: "47"
+---
+
+Text Page 2, the alternate text and Lo-Res graphics display buffer, occupies memory locations $0800 through $0BFF. Most programs do not use text Page 2 for displays, and the original Apple {iigs}`IIGS` doesn't shadow it. The 1 MB Apple {iigs}`IIGS` has a bit in the Shadow register that allows you to enable shadowing of text Page 2.
+
+There are two Hi-Res graphics buffers, each of which requires 8192 bytes (8K) of memory. Hi-Res graphics Page 1 occupies memory locations $2000 through $3FFF in bank $E0. Hi-Res graphics Page 2 occupies memory locations $4000 through $5FFF in bank $E0.
+
+The Double Hi-Res graphics buffers require a total of 16384 bytes each, 8192 in each bank. Double Hi-Res graphics Page 1 occupies memory locations $2000 through $3FFF in banks $E0 and $E1. Double Hi-Res graphics Page 2 occupies memory locations $4000 through $5FFF in banks $E0 and $E1.
+
+The Super Hi-Res graphics display buffer, with its associated palette and scan-line control data storage, occupies 32K of memory at locations $2000 through $9FFF in bank $E1. Note that, unlike the other Hi-Res graphics displays, it doesn't use any space in bank $E0.
+
+In principle, programs that don't use specific displays can use the corresponding display buffers for data storage. In practice, programs call on the Memory Manager to allocate space for data storage, and the Memory Manager keeps track of which display spaces are available. If you try to load your programs and data directly into display memory in banks $E0 and $E1, you risk interference from **desk accessories** or other programs that may be resident in memory along with your programs.
+
+### Firmware workspace
+
+As described in the previous section, banks $E0 and $E1 are always broken up by display buffers, so they are the logical place for working storage used by the toolbox and other system programs. Figure 3-7 shows the memory areas reserved for those programs.
+
+Several different system programs use RAM space in banks $E0 and $E1, including
+
+- the Monitor program
+- desk accessories
+- the Memory Manager
+- the Tool Locator
+- the Apple Desktop Bus **tool set**
+- the AppleTalk driver
+
+In addition, portions of banks $E0 and $E1 are reserved for future use. For specific uses of these programs and utilities, refer to the *Apple IIGS Firmware Reference*.

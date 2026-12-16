@@ -1,0 +1,51 @@
+Switching I/O memory
+
+The built-in firmware uses two sets of soft switches to control the allocation of the I/O
+memory space from $C000 to $CFFF. The locations of these soft switches are given in
+Table 8-7.
+
+
+♦      Note: Like the display switches described earlier in this chapter, these soft switches share
+       their locations with the keyboard data and strobe functions. The switches are activated
+       only by writing, and the states can be determined only by reading, as indicated in
+       Table 8-7.
+
+
+
+
+       Table 8-7       I/O memory switches
+                                                              Location
+                                                                 Dec
+Name                  Function                         Hex               Notes
+
+
+SETSL0TC3R0M          Enable slot ROM at $C300         $COOB 49163       Write
+SETINTC3R0M           Enable internal ROM at $C300 $COOA 49162           Write
+RDC3R0M               Read SL0TC3R0M       switch      $C017 49175                   slot 3 ROM enabled,
+                                                                         Read (10 ■ internal ROM enabled)
+                                                                                   ■■
+                                                                         Write
+SETSLOTCXROM          Enable slot ROM at $CxOO         $C006 49159
+SETINTCXROM           Enable internal ROM at $CxOO $C007 49158           Write
+                                                                         Read (1     slot ROM enabled,
+RDCXROM               Read SLOTCXROM       .switch     $C015 49173
+                                                                                 0   internal ROM enabled)
+
+
+
+When SETSL0TC3R0M is on, the 256-byte ROM area at $C300 is available to a peripheral
+card in slot 3, which is the slot normally used for a terminal interface. Turning SETINTC3R0M
+on disables peripheral-card ROM in slot 3 and enables the built-in 80-column firmware. The
+80-column firmware is assigned to the slot 3 address space because slot 3 is normally used
+with a terminal interface, so the firmware built into the Apple IlGS will work with programs
+that use slot 3 this way.
+
+The bus and I/O signals are always available to a peripheral card in slot 3, even when the 80-
+column hardware and firmware are operating. Thus it is always possible to use this slot for any
+I/O peripheral that does not have built-in firmware.
+
+
+
+
+192        Apple IlGS Hardware Reference
+

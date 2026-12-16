@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 116
+folio: "92"
+---
+
+:::{figure} figures/figure-4-18.png
+:label: fig-4-18
+Super Hi-Res graphics display buffer
+:::
+
+#### Scan-line control bytes (`$9D00`–`$9DC7`)
+
+An added advantage of the new {iigs}`Apple IIGS` video graphics is the ability to select the Super Hi-Res graphics horizontal resolution for each video scan line. The 200 scan-line control bytes (located from `$9D00` through `$9DC7` as shown in Figure 4-18) control the features for each scan line. There is one 8-bit control byte for each of the 200 scan lines. For each line, you can select
+- the palette (16 colors) to be used on the scan line
+- Color Fill mode on the scan line
+- an interrupt to be generated on the scan line
+- either 320-pixel or 640-pixel resolution for the scan line

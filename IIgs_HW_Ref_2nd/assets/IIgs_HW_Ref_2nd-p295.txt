@@ -1,0 +1,64 @@
+          Table E-5*           Display soft switches
+   Name                    Actionf     Location                   Function
+
+   CLR80COL               W            SCOOO        (49152)       Disable 80-column store.
+   SET80COL               W                         (49153)       Enable 80-column store.
+                                       $C001
+   CLR80VID               W            $COOC        (49164)       Disable 80-column hardware.
+   SET80VID               W            $COOD        (49165)       Enable 80-column hardware.
+   CLRALTCHAR             W            $COOE        (49166)       Normal lowercase character set; flashing uppercase
+                                                                  character set.
+  SETALTCHAf (            W
+                          R7                        (49167)       Normal, inverse character set; no flashing.
+                                       $COOF
+  RD80COL                                           (49176)       Read CLR/SET80COL switch:
+                                       $C018
+                         R7                                       1 = 80-column store enabled.
+  RDVBL BAR                           $C019        (49177)        Read vertical blanking(VBL):
+                         R7                                       1 = not VBL.
+  RDTEXT                                           (49178)       Read IKTCL
+                                                                 enabled. R/'DCTSET switch: 1 = text mode
+                                      $C01A
+                         R7
+  RDMIX                                            (49179)
+                                      $C01B                      Read MIXCLR/MIXSET switch: 1 = mixed mode
+                         R7                                      enabled.
+  RDPAGE2
+                                      SCOIC        (49180)       Read TXTPA
+                                                                 selected. GE1/TXTPAGE2 switch: 1 = text Page 2
+ RDHIRES                 R7
+                         R7           $C01D        (49181)       Read HIRES switch: 1 = Hi-Res mode enabled.
+ ALTCHARSET                                        (49182)       Read CLRALTCHAR/SETALTCHAR switch:
+                                      $C01E
+                        R7                                       1 = alternate character set in use.
+ RD80VID                                           (49183)       Read CLR80VID/SET80VID switch:
+                                      $C01F
+                        R7                                       1 = 80-column hardware in use.
+ RDDHIRES                                         (49279)        Read SETAN3/CLRAN3 switch:
+                                      $C07F
+                                                                 1 = Double Hi-Res graphics mode selected.
+ TXTCLR                 R/W          $C050        (49232)       Select standard Apple II graphics mode or, if
+                                                                MIXSET on, mixed mode.
+TXTSET                                            (49233)
+                        R/W          $C051                      Select text mode only.
+MIXCLR                 R/W           $C052        (49234)       Clear mixed mode.
+                                     $C053
+MIXSET                 R/W                        (49235)       Select mixed mode.
+TXTPAGEl               R/W           $C054        (49236)       Select text Page 1.
+TXTPAGE2               R/W           $C055        (49237)
+                                                                Select text Page 2, or, if SET80COL on, text Page 1
+                                                                in auxiliary memory.
+LORES                  R/W           $C056        (49238)       Select Lo-Res graphics mode.
+HIRES                                             (49239)
+                       R/W           $C057                      Select Hi-Res graphics mode, or, if SETAN3 is on,
+                                                                select Double Hi-Res graphics mode.
+SETAN3                 R/W                      (49246)
+                                     $C05E                      Enable Double Hi-Res graphics mode.
+CLRAN3                                          (49247)
+                       R/W           $C05F                      Disable Double Hi-Res graphics mode.
+' Table 4-7      f     W means write anytliing to tlie locati
+                       ^7 means read tiie location and then
+
+
+                                                                        Appendix E    Frequently Used Tables        271
+

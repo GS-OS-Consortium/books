@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 286
+folio: "262"
+---
+
+## ASCII code conversion
+
+Tables D-6 through D-9 show the first 128 ASCII characters ($0 through $7F). Note that only the low 7 bits of each character value are shown. The next 128 ASCII characters ($80 through $FF), not shown here, are identical to the one listed here, only with the high bit set. Unless otherwise noted, every ASCII character value above $7F (127 decimal) generates the same character as that value with the high bit off. Here is how to interpret these tables:
+
+- The "Binary" column has the 7-bit code for each ASCII character.
+- The "ASCII character" column gives the ASCII character name.
+- The "Interpretation" column spells out the meaning of special symbols and abbreviations, where necessary.
+- The "What to type" column indicates what keystrokes generate the ASCII character (where it is not obvious).
+- The columns marked "Primary" and "Alternate" indicate what displayed character results from each code when using the primary or alternate display character set, respectively. Boldface is used for inverse characters; italic is used for flashing characters.
+
+Note that the values $40 through $5F (and $C0 through $DF) in the alternate character set are displayed as MouseText characters (Figure C-2) if the firmware is set to do so, or if the firmware is bypassed .
+
+:::{note} The primary and alternate displayed character sets in Tables D-6 through D-9 are the result of firmware mapping. See "Text Displays," in Chapter 4, for more details on character sets.
+:::

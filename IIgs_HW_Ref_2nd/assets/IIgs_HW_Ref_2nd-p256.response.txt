@@ -1,0 +1,80 @@
+---
+pdf_page: 256
+folio: "232"
+---
+
+### Recommended W65C816 and W65C802 Assembler Syntax Standards
+
+#### Directives
+
+Assembler directives are those parts of the assembly language source program which give directions to the assembler; this includes the definition of data area and constants within a program. This standard excludes any definitions of assembler directives.
+
+#### Comments
+
+An assembler should provide a way to use any line of the source program as a comment. The recommended way of doing this is to treat any blank line, or any line that starts with a semi-colon or an asterisk as a comment. Other special characters may be used as well.
+
+#### The Source Line
+
+Any line which causes the generation of a single W65C816 or W65C802 machine language instruction should be divided into four fields: a label field, the operation code, the operand, and the comment field.
+
+**The Label Field—** The label field begins in column one of the line. A label must start with an alphabetic character, and may be followed by zero or more alphanumeric characters. An assembler may define an upper limit on the number of characters that can be in a label, so long as that upper limit is greater than or equal to six characters. An assembler may limit the alphabetic characters to upper-case characters if desired. If lower-case characters are allowed, they should be treated as identical to their upper-case equivalents. Other characters may be allowed in the label, so long as their use does not conflict with the coding of operand fields.
+
+**The Operation Code Field—** The operation code shall consist of a three character sequence (mnemonic) from Table 3. It shall start no sooner than column 2 of the line, or one space after the label if a label is coded.
+
+Many of the operation codes in Table 3 have duplicate mnemonics; when two or more machine language instructions have the same mnemonic, the assembler resolves the difference based on the operand.
+
+If an assembler allows lower-case letters in labels, it must also allow lower-case letters in the mnemonic. When lower-case letters are used in the mnemonic, they shall be treated as equivalent to the upper-case counterpart. Thus, the mnemonics LDA, Ida, and Ld A must all be recognized, and are equivalent.
+
+In addition to the mnemonics shown in Table 3, an assembler may provide the alternate mnemonics shown in Table 6.
+
+:::{table} Alternate Mnemonics
+| Standard | Alias
+| BCC | BLT
+| BCS | BGE
+| CMP A | CMA
+| DEC A | DEA
+| INC A | INA
+| JSL | JSR
+| JML | JMP
+| TCD | TAD
+| TCS | TAS
+| TDC | TDA
+| TSC | TSA
+| XBA | SWA
+:::
+
+JSL should be recognized as equivalent to JSR when it is specified with a long absolute address. JML is equivalent to JMP with long addressing forced.
+
+**The Operand Field—** The operand field may start no sooner than one space after the operation code field. The assembler must be capable of at least twenty-four bit address calculations. The assembler should be capable of specifying addresses as labels, integer constants, and hexadecimal constants. The assembler must allow addition and subtraction in the operand field. Labels shall be recognized by the fact that they start alphabetic characters. Decimal numbers shall be recognized as containing only the decimal digits 0–9. Hexadecimal constants shall be recognized by prefixing the constant with a "$" character, followed by zero or more of either the decimal digits or the hexadecimal digits "A"–"F". If lower-case letters are allowed in the label field, then they shall also be allowed as hexadecimal digits.
+
+All constants, no matter what their format, shall provide at least enough precision to specify all values that can be represented by a twenty-four bit signed or unsigned integer represented in two's complement notation.
+
+Table 8 shows the operand formats which shall be recognized by the assembler. The symbol *d* is a label or value which the assembler can recognize as being less than $100. The symbol *a* is a label or value which the assembler can recognize as greater than $FF but less than $10000; the symbol *al* is a label or value that the assembler can recognize as being greater than $FFFF. The symbol EXT is a label which cannot be located by the assembler at the time the instruction is assembled. Unless instructed otherwise, an assembler shall assume that EXT labels are two bytes long. The symbols *r* and *rl* are 8 and 16 bit signed displacements calculated by the assembler.
+
+Note that the operand does not determine whether or not immediate addressing loads one or two bytes; this is determined by the setting of the status register. This forces the requirement for a directive or directives that tell the assembler to generate one or two bytes of space for immediate loads. The directives provided shall allow separate settings for the accumulator and index registers.
+
+The assembler shall use the `<`, `>`, and `^` characters after the `#` character in immediate address to specify which byte or bytes will be selected from the value of the operand. Any calculations in the operand must be performed before the byte selection takes place. Table 7 defines the action taken by each operand by showing the effect of the operator on an address. The column that shows a two byte immediate value show the bytes in the order in which they appear in memory. The coding of the operand is for an assembler which uses 32 bit address calculations, showing the way that the address should be reduced to a 24 bit value.
+
+:::{table} Byte Selection Operator
+| Operand | One Byte Result | Two Byte Result
+| #$01020304 | 04 | 04 03
+| #`>`$01020304 | 04 | 04 03
+| #`&lt;`$01020304 | 03 | 03 02
+| #`^`$01020304 | 02 | 02 01
+:::
+
+In any location in an operand where an address, or expression resulting in an address, can be coded, the assembler shall recognize the prefix characters `.i`, `,`, and `'`, which force one byte (direct page), two byte (absolute) or three byte (long absolute) addressing. In cases where the addressing mode is not forced, the assembler shall assume that the address is two bytes unless the assembler is able to determine the type of addressing required by context, in which case that addressing mode will be used. Addresses shall be truncated without error if an addressing mode is forced which does not require the entire value of the address. For example,
+
+```markdown
+LDA    $0203        LDA     !$010203
+```
+
+are completely equivalent. If the addressing mode is not forced, and the type of addressing cannot be determined from context, the assembler shall assume that a two byte address is to be used. If an instruction does not have a short addressing mode (as in LDA, which has no direct page indexed by Y) and a short address is used in the operand, the assembler shall automatically extend the address by padding the most significant bytes with zeroes in order to extend the address to the length needed. As with immediate addressing, any expression evaluation shall take place before the address is selected; thus, the address selection character is only used once, before the address of expression.
+
+The `!` (exclamation point) character should be supported as an alternative to the `|` (vertical bar).
+
+A long indirect address is indicated in the operand field of an instruction by surrounding the direct page address where the indirect address is found by square brackets; direct page addresses which contain sixteen-bit addresses are indicated by being surrounded by parentheses.
+
+The operands of a block move instruction are specified as source bank, destination bank—the opposite order of the object bytes generated.
+
+**Comment Field—** The comment field may start no sooner than one space after the operation code field or operand field depending on instruction type.

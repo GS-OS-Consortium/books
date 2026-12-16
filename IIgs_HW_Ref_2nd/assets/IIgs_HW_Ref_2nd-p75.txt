@@ -1,0 +1,53 @@
+      Table 3-4      Memory-card interface signals
+Fin                               Description
+                  Signal
+
+
+                  FRAO-9           10 bits of multiplexed RAM address for RAM cycles—
+                                   the 10 least significant bits of the ROM address
+12                FR/W             Write enable to RAMs; R/W from microprocessor or
+                                   DMA
+17
+                  /CCAS            RAM column address strobe
+18-19                              2 bits select one of four RAM rows
+                  CROWO-1
+20
+                  /CROMSEL         Card ROM select; low for accesses to banks $F0-$FD
+26                                 Card data buffer direction control; signal goes high
+                  /CSEL
+                                   when reading card data
+27
+                  MSIZE            Output from card; indicates RAM row size
+                  D0-D7            8 bits of bidirectional data— microprocessor data bus
+31                02CLK            Microprocessor clock; rising edge indicates valid bank
+                                   address on D0-D7
+                  AlO-15           The 6 high-order address bits; used to decode ROM
+                                   address
+                  ABOR             Connects to 65C816 ABORT pin
+3532              /CRAS
+                  +5V              RAM row address strobe
+                                   +5 volts ± 5 percent; 600 mA maximum
+
+
+
+Extended RAM
+
+Using dynamic RAM ICs available when the Apple IIGS was introduced, up to 4 MB of RAM
+can be installed in the extended memory card. That much memory corresponds to 64
+banks of 64K each. The memory on the card is organized as 4 rows of 8 ICs each. With 256-
+kilobit-by-1-bit RAMs, each row would hold 256K for a total of 1 MB; with 1 megabit by 1
+bit RAMs, each row would hold 1 MB for a total of 4 MB.
+
+While the memory expansion slot has sufficient address lines available to decode
+addresses up to 8 MB, memory expansion cards of greater than 4 MB are not
+recommended. This is because memory expansion locations beyond 4 MB cannot be
+accessed via direct memory access (DMA), and also must provide on-board memory
+refresh support circuitry for the additional memory chips.
+To control and select individual rows of RAM, the FPI provides /CRAS (card row address
+strobe), /CCAS (card column address strobe), CROWO (card row select 0), and CROWl
+(card row select 1) signals. Signals /CRAS and /CCAS are the basic memory timing signals
+
+
+
+                                                                           Chapters Memory
+

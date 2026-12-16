@@ -1,0 +1,53 @@
+                                                                                                            I
+    Mixing address modes
+
+It is possible to display combinations of modes on the video display. The combination
+can be any mode of graphics combined with either 40-column or 80-column text, graphics
+only, or text-only modes. Table 4-8 lists the possible combinations, and the state of the
+soft switches to achieve the display modes.
+
+
+      Table 4-8         Video display mode combinations
+                  AN3
+                                 TEXT        HIRES        80COL
+New-Video reg.
+($C029) bit 5     ($C046)        ($C01C)                              Video mode
+                                             (SCOID)      ($C018)
+
+-                 -              1           _            0           40-column text
+-                 -              1           -            1           80-column text
+-                 1              0           0            0           Lo-Res graphics and 40-column text
+-                 1              0           0            1           Lo-Res graphics and 80-column text
+-                 0              0           0            1           Medium-Res (80-column) graphics
+-                 1              0           1            0           Hi-Res graphics and 40-column text
+-                 1              0           1            1           Hi-Res graphics and 80-column text
+0                 0              0           1            1           Double-Hi-Res, l6-color
+1                 0              0           1            1           Double-Hi-Res, black-and-white
+
+
+
+Addressing display pages directly
+
+Before you decide to use the display pages directly, consider the alternatives. Most high-
+level languages enable you to write statements that control the text and graphics displays.
+Similarly, if you are programming in assembly language, you may be able to use the display
+features of the built-in I/O firmware. You should store directly into display memory only if
+the existing programs can't meet your requirements.
+The display memory maps are shown in Figures 4-5, 4-6, 4-7, 4-8, and 4-9. All the different
+display modes use the same basic addressing scheme: Characters or graphics bytes are
+stored as rows of 40 contiguous bytes, but the rows themselves are not stored at locations
+corresponding to their locations on the display. Instead, the display address is
+transformed so that three rows that are eight rows apart on the display are grouped
+together and stored in the first 120 locations of each block of 128 bytes ($80
+hexadecimal). By folding the display data into memory this way, the Apple IlGS stores all
+960 characters of displayed text within IK of memory.
+                                                                                                       75
+
+
+
+                                                                    Chapter 4 The Video Displays
+
+
+
+                                                                                                            J
+

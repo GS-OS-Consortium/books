@@ -1,0 +1,85 @@
+Figure 2-1 is a simplified block diagram of the Apple IlGS, showing all its major
+components. The Mega II and the FPI are shaded gray. The dashed line separates the part
+of the Apple IlGS controlled primarily by the Mega II from the part controlled primarily by
+the FPI.
+
+
+
+     Figure 2-1                 Mega II and FPI subsystems in the Apple IlGS
+
+                                                         Slots         1
+
+
+      Game
+                       Multiplexer
+
+
+          port
+
+
+            mm^
+                  NE558
+ \\ ooooo                                        Slotmaker
+     oooo //—
+     Game
+      I/O                                                                                                          Digital-to-analog
+                                                                                                                      converters
+                                                                                                                                                                  OOP   /
+ Mega II                                                                                                                                                Analog  RGB )
+                                                                                                                                                               DOOO
+                                                                                                                                                           video
+ FPI                                                                                                                                      Video
+                                                                                                         Video
+                                                                           128KRAM                   Graphics
+                                              Megan                                                 Controller                         amplifiers
+
+                  Buffers                                                                                                                 NTSC
+                                                                                Real-time
+                                                                                  clock
+                                                                                                                                       generator          9
+                                                                                                                                                       video
+                                                                                                                                only)                Composite
+                                                                                                                                                     Sound       I ,
+
+                                                                                                                         (256K Apple IlGS
+                                                                                                                 ADB
+                                                                                                                 GLU          Retrofit
+
+ 65C816              FPI    ^
+                                  128Kor
+                                                               Serial
+                                                         Communications
+                                                            Controller
+                                                                                                                               m
+                                                                                                                              keypad                  GLU
+
+                                 1MB RAM                                                    IWM                  ADB
+
+                                                                                                            controller
+                                                                                                                                                                        RAM
+                                                                                                                                  only) Q_              Ensoniq
+
+                                                                                                             micro-
+                                                             ^   . ,       J^      ,   \ oooooooooo /                          Retrofit
+                                                         Serial            Serial \ ooooooooo /
+                   128Kor                                port A            port B      Disk                                                              DOC
+
+                                                                                                                                                                  M
+                                     Memory                                                                 Desktop      (236keyboard
+                                                                                                                                Apple IlGS
+                  256KROM
+                                                                                                                                                      Audio                 J64K
+                                 expansion                                                                                                External   amplifier
+                                    slot                                                                          Bus
+                                                                                                                 Apple
+                                                                                                                                                                        Speaker
+                                                                                                                                          speaker
+
+
+                                                                                                  port
+
+
+
+
+12               Apple IlGS Hardware Reference
+

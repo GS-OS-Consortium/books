@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 269
+folio: "245"
+---
+
+### The programming-language reference manuals
+
+Apple currently provides a 65C816 assembler and a C compiler. Other compilers can be used with the workshop, provided that they follow the standards defined in the *Apple IIGS Programmer's Workshop Reference*.
+
+There is a separate reference manual for each programming language on the {iigs}`Apple IIGS`. Each manual includes the specifications of the language and of the {iigs}`Apple IIGS` libraries for the language, and describes how to use the assembler or compiler for that language. The manuals for the languages Apple provides are the *Apple IIGS Programmer's Workshop Assembler Reference* and the *Apple IIGS Programmer's Workshop C Reference*.
+
+The *Apple IIGS Programmer's Workshop Reference* and the two programming-language manuals are available through the Apple Programmer's and Developer's Association (APDA™).
+
+### The operating-system reference manuals
+
+There are three operating systems that run on the {iigs}`Apple IIGS`: GS/OS™, ProDOS® 16, and ProDOS 8. Each operating system is described in its own manual: the *GS/OS Reference*, *Apple IIGS ProDOS 16 Reference*, or the *ProDOS 8 Technical Reference Manual*. GS/OS uses the full power of the {iigs}`Apple IIGS` and is not compatible with earlier models of the Apple II. The *GS/OS Reference* describes the features of GS/OS and also includes information agbout the System Loader, which works closely with GS/OS to load programs into memory. If you are writing a program that does any file manipulation or that writes to or reads from a disk, you must have the *GS/OS Reference*. It is a rare applications programmer who will not need this book at some time; for system programmers, it is essential.
+
+GS/OS maintains a complete set of ProDOS 16 calls and implements them just as ProDOS 16 does. Therefore, it is unlikely that you will need to refer to the *Apple IIGS ProDOS 16 Reference*.
+
+ProDOS 8, previously called *ProDOS*, is the standard operating system for most Apple II computers with 8-bit CPUs. ProDOS also runs on the {iigs}`Apple IIGS`, but it cannot access certain advanced {iigs}`Apple IIGS` features. You need the *ProDOS 8 Technical Reference Manual* only if you are writing programs that can run on 8-bit Apple II computers.

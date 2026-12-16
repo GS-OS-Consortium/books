@@ -1,0 +1,38 @@
+Apple Desktop Bus peripheral devices
+All devices on the Apple Desktop Bus are slaves; only the host (the computer) may send
+commands. Devices transmit on the bus only after they have been requested by the host.
+A device that receives a Talk command (and has data to send) sends the data and then
+releases control of the bus. If a device has been addressed but has no data to send, it does
+not respond and allows the host to time out (waiting for data, none arrives). The host may
+also send a Listen command to the addressed device followed by data in a separate packet.
+
+
+
+Device registers
+
+All devices have four locations to receive data. These are
+      Register 0
+      Talk:      Data register, device specific
+      Listen:    Data register, device specific
+      Register 1
+      Talk;      Data register, device specific
+      Listen:    Data register, device specific
+      Register 2
+      Talk:      Data register, device specific
+      Listen:    Status or data, device specific
+      Register 3
+      Talk:      Status information, including the device address handler
+      Listen:    Status information, including the device address handler
+
+
+Register 0
+
+Register 0 is a data register and contains data that will be sent to the host in response to a
+Talk register 0 command. Figures 6-13 and 6-14 show the format of register 0 as used in a
+keyboard and a mouse device, and Tables 6-10 and 6-11 describe each bit in these registers.
+
+
+
+
+140       Apple IlGS Hardware Reference
+

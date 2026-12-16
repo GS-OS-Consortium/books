@@ -1,0 +1,38 @@
+Bits and bytes
+
+This section discusses the relationships between bit values and their position within a
+byte. Here are some rules of thumb regarding the 65C816:
+      A bit is a binary digit; it can be either a 0 or a 1.
+      A bit can be used to represent any two-way choice. Some choices that a bit can
+      represent in the Apple IIGS are listed in Table D-1.
+      Bits can also be combined in groups of any size to represent numbers. Most of the
+      commonly used sizes are multiples of four bits.
+      Four bits constitute a nibble (sometimes spelled nybhle).
+      One nibble can represent any of 16 values. Each of these values is assigned a number
+      from 0 through 9 or a letter from A through F.
+      Eight bits (two nibbles) make a byte.
+      One byte can represent any of l6 times l6 or 256 values. The value can be specified by
+      exactly two hexadecimal digits.
+      Bits within a byte are numbered from bit 0 on the right to bit 7 on the left.
+      The bit number is the same as the power of 2 that it represents, in a manner completely
+      analogous to the digits in a decimal number.
+      Each memory location in the Apple IlGS contains one 8-bit byte of data.
+      How byte values are interpreted depends on whether the byte is an instruction in a
+      language, part or all of an address, an ASCII code, or some other form of data.
+      Tables D-6 through D-9 list some of the ways bytes are commonly interpreted.
+      Two bytes make a word. The l6 bits of a word can represent any one of 256 times 256
+      or 65,536 different values.
+      Three bytes make an address. The 24 bits of an address can represent any one of
+      256 times 65,536 or 16,777,216 different values.
+      The 65C816 uses a 24-bit address to identify a memory location. It can therefore
+      distinguish among 16,777,216 (16 MB) locations at any given time.
+      A memory location is 1 byte of a 256-byte page. The low-order byte of an address
+      specifies the location in the page. The middle byte specifies the memory page in a
+      65536-byte (64K) memory bank. The high-order byte specifies which 64K memory
+      bank the byte is in.
+
+
+
+
+256        Apple IIGS Hardware Reference
+

@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 81
+folio: "57"
+---
+
+The VGC generates all video output in all video modes, whereas the Mega II is responsible for maintaining the video RAM. All write operations to the video display buffers in bank `$E0` and bank `$E1` are done via the Mega II. Figure 4-1 shows the relationships of the VGC, Mega II, main RAM, and auxiliary RAM.
+
+:::{figure} figures/video-components-in-the-apple-iigs.png
+:label: fig-4-1
+Video components in the {iigs}`Apple IIGS`
+:::

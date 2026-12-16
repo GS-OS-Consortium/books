@@ -1,0 +1,45 @@
+    Figure 6-12     Service Request
+
+                                               Normal stop bit cell
+
+                                                   f          1
+
+
+                       •
+
+
+
+
+                                                   L                    J
+                                                   Stop bit extended by
+                                                 140 microseconds, which
+                                                indicates a Service Request
+
+
+
+
+A device will signal a Seirice Request repeatedly until it is served. When a device has
+requested service (at which point the host does not know which device sent the request),
+the host will poll each of the devices by sending a Talk register 0 command (discussed later in
+this chapter), beginning with the last active device. Only the device that has data to send
+(the device that sent the Service Request) will respond to the Talk command.
+When the host commands the requesting device to Talk, the device is considered served and
+does not send a Ser\'ice Request signal again until it needs to be served again. The ho,st can
+enable and disable the ability of a device to send a Service Request at any time. ADB mouse
+devices are prohibited by the Apple IlGS from issuing Ser\'ice Requests. All other ADB
+devices may issue Service Requests, as long as the device has not been prohibited from
+sending a Service Request. (See description of register 3, later in this chapter.)
+
+
+
+Error conditions
+
+If the bus level remains low for a significant time period, all devices reset themselves and
+output a L If a command transaction is incomplete by .staying high beyond the maximum
+bit-cell time, all devices ignore the command and wait for an Attention signal.
+
+
+
+
+                                                                  Chapter 6 The Apple Desktop Bus   139
+

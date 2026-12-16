@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 209
+folio: "185"
+---
+
+The page of memory allocated to each expansion slot begins at location $CnOO, where *n* is the slot number, as shown in Table 8-3 and Table 8-4. Whenever the {iigs}`Apple IIGS` addresses one of the 256 ROM memory locations allocated to a particular slot, the signal on pin 1 of that slot, called /IOSEL, switches to the active (low) state. This signal enables the ROM or PROM devices on the card, and the eight low-order address lines determine which of the 256 memory locations is being accessed.
+
+:::{table} Peripheral-card I/O memory locations enabled by /IOSEL
+| Slot | Locations | Slot | Locations
+|---|---|---|---
+| 1 | $C100–$C1FF | 5 | $C500–$C5FF
+| 2 | $C200–$C2FF | 6 | $C600–$C6FF
+| 3 | $C300–$C3FF | 7 | $C700–$C7FF
+| 4 | $C400–$C4FF | |
+:::
+
+#### Expansion ROM space
+
+In addition to the small areas of ROM memory allocated to each expansion slot, peripheral cards can use the 2K memory space from $C800 to $CFFE for larger programs in ROM or PROM. This memory space is called expansion ROM space. (See the memory map in Figure 8-7, shown later in this chapter.) Besides being larger, the expansion ROM memory space is always at the same locations, regardless of which slot is occupied by the card, making programs that occupy this memory space easier to write.
+
+This memory space is available to any peripheral card that needs it. More than one peripheral card can use the expansion ROM space, but only one of them can be active at a time.
+
+Each peripheral card that uses expansion ROM must have a circuit on it to enable the ROM. The circuit does this by a two-stage process: First, it sets a flip-flop when the /IOSEL signal, pin 1 on the slot, becomes active (low); the /IOSEL signal on a particular slot becomes active whenever the {iigs}`Apple IIGS` microprocessor addresses a location in the 256-byte ROM address space allocated to that slot. Second, the circuit enables the expansion ROM devices when the /IOSTRB signal, pin 20 on the slot, becomes active (low); the /IOSTRB signal on all the expansion slots becomes active (low) when the microprocessor addresses a location in the expansion ROM memory space, $C800 to $CFFE. The /IOSTRB signal is then used to enable the expansion ROM devices on a peripheral card. Figure 8-5 shows a typical ROM enable circuit.

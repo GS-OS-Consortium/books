@@ -1,0 +1,52 @@
+ADB Status register
+
+The ADB Status register, located at $C027, contains flags that relate to mouse and keyboard
+data and status. Figure 6-8 shows the format of the ADB Status register. Table 6-7 gives a
+description of each bit.
+
+
+
+      Figure 6-8            ADB Status register at $C027
+
+                                  7     6    5       4    3    2    10
+
+
+      Mouse Data register full — '
+
+  Mouse interrupt enable/disable — '
+                        Data register full
+
+                 Data interrupt enable/disable — ^
+
+                           Keyboard Data register full — '
+                      Keyboard interrupt enable/disable
+
+                Mouse X- and Y-Coordinate registers available — '
+
+                                                  Command register full — '
+
+
+
+      Table 6-7              Bits in the ADB Status register
+Bit                    Value                     Description
+
+
+                                                 When this bit is 1, the Mouse Data register at $C024 is full
+                                                 (read-only bit)
+                                                 When this bit is 0, the Mouse Data register is empty.
+                                                 When this bit is 1, the mouse interrupt is enabled
+                                                 (read/write bit), and an interrupt is generated when the
+                                                 Mouse Data register contains valid data.
+                       0                         When this bit is 0, the mouse interrupt is disabled.
+                       1                         When this bit is 1, the Command/Data register contains
+                                                 valid data (read-only bit)
+                       0                         When this bit is 0, the Command/Data register contains no
+                                                 valid data.
+                       1                         When this bit is 1, the Command/Data interrupt is enabled
+                                                 (read/write bit), and an interrupt is generated when the
+                                                 Command/Data register contains valid data.
+
+
+
+132          Apple IlGS Hardware Reference
+

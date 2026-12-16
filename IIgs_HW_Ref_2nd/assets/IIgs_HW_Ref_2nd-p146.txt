@@ -1,0 +1,71 @@
+       Figure 6-1            ADB components in the Apple IIGS
+                                                      Slots
+
+
+       Game
+                     Multiplexer
+
+          port
+                 NE558
+  \ ooooo /—                                  Siotmaker
+  \ oooo /                                                                                                                                 \'ideo
+      Game
+       I/O                                                                                             Digital-to-analog
+                                                                                                          converters
+ Mega 11                                                                                                                                                Analog RGB
+ FPl                                                                                                                                                       video
+                                                                                                                                                        oooooooo J
+                                                                                            Video
+                                                                                                                                                       \ OQOOOOO      /
+                                                               128KRAM                     Graphics
+                                          Mega I                                          Controller                                   amplifiers
+
+                                                                                                                                         NTSC
+                                                                 Real-time
+                 Buffers '                                         clock                                                                                 9
+                                                                                                                                   generator         Composite
+                                                                                                                                                       video
+                              -ri
+                                                                                                                               only)
+                                                                                                 ADB         256K Apple IIGS                         Sound
+                                                                                                                        Retrofit
+                                                                                                                        ke\pad                        GLi;
+                                                           Serial
+
+                                                                                                                               m
+                                                                                                    GUI
+ 65C816            FPI                               Communications
+                               128K or                  Controller
+                              1 MB RAM                                       IWM
+                                                                                                 ADB                                                                 64K
+                                                                                                               control er L.                           Ensoniq      I RAM
+                                                                                                micro-
+                                                                                                                           only)          ^:^            DOC
+                                                     ,-. . ,   n ■ 1 \ OOOOOOOOOO )                                      Retrofit
+                                                     Serial    Serial \ ooooooooo /
+                  128Kor                             port A    port B      Disk
+                               Memory                                                          Desktop      (2S6Kkeyboard
+                                                                                                                   Apple IIGS
+
+                                                                                                                                                                K
+                 256K ROM
+                                                                                                                                                     Audio
+                              expansion                                                                                                External     amplifier
+                                   slot                                                         Apple
+                                                                                                 Bus                                                                 Speaker
+                                                                                                                                        speaker
+
+                                                                                   port
+
+
+The ADB microcontroller controls devices on the bus by receiving commands from the
+65C816 microprocessor, and then sending appropriate ADB commands to and receiving data
+from the input devices on the bus. Microcontroller commands (those received from the
+65C816) are located in ROM. Figure 6-2 shows the relationship of ADB components in the
+host computer to the bus devices (keyboards, mouse devices, and so on).
+
+
+
+
+122          Apple IlGS Hardware Reference
+

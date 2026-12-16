@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 45
+folio: "21"
+---
+
+**Table 2-1** Bits in the Shadow register (Continued)
+
+| Bit | Value | Description
+| --- | --- | ---
+| | 0 | When this bit is 0, shadowing is enabled for text Page 2 and auxiliary text Page 2.
+| 4 | 1 | Inhibit shadowing for auxiliary Hi-Res graphics pages: When this bit is 1, shadowing is disabled for Hi-Res graphics pages 1 and 2 (as determined by bits 0 through 3 in this register) in all auxiliary (odd) banks. Shadowing of Hi-Res graphics pages in the main bank remains unaffected.
+| | 0 | When this bit is 0, shadowing is enabled for Hi-Res graphics pages (as determined by bit 1).
+| 3 | 1 | **Super Hi-Res** graphics buffer inhibit: When this bit is 1, shadowing is disabled for the entire 32K video buffer.
+| | 0 | When this bit is 0, shadowing is enabled for the Super Hi-Res graphics buffer.
+| 2 | 1 | Hi-Res graphics Page 2 inhibit: When this bit is 1, shadowing is disabled for Hi-Res graphics Page 2 and auxiliary Hi-Res graphics Page 2.
+| | 0 | When this bit is 0, shadowing is enabled for Hi-Res video Page 2 and auxiliary Hi-Res video Page 2, unless auxiliary Hi-Res graphics Page 2 shadowing is prohibited by bit 4 of this register.
+| 1 | 1 | Hi-Res graphics Page 1 inhibit: When this bit is 1, shadowing is disabled for Hi-Res graphics Page 1 and auxiliary Hi-Res graphics Page 1.
+| | 0 | When this bit is 0, shadowing is enabled for Hi-Res graphics Page 1 and auxiliary Hi-Res graphics Page 1, unless auxiliary Hi-Res graphics Page 1 shadowing is prohibited by bit 4 of this register.
+| 0 | 1 | Text Page 1 inhibit: When this bit is 1, shadowing is disabled for text Page 1 and auxiliary text Page 1.
+| | 0 | When this bit is 0, shadowing is enabled for text Page 1 and auxiliary text Page 1.

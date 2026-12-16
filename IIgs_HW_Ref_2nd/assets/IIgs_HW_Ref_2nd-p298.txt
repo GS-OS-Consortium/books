@@ -1,0 +1,82 @@
+                                                                               am
+
+      Table E-10*         Double Hi-Res graphics colors                                        Bit
+Repeated color pattern       abO              mbl              ab2
+
+
+Black                                                                                          0000
+                             $00
+Deep red                                      $00              $00                             0001
+Brown                        $08                                                   $00         0010
+                                              $11              $33
+                                                               $22
+Orange                       %AA              $19
+                             $4C              $08                                  $44         0011
+                                                                                               0100
+Dark green                                                     $11
+Dark gray                                                                          $22
+                                                                                   $66
+                             $22              $44
+                                              $55              $08                 $55         0101
+Green                        $2A                               $19                 $11
+                                                                                   $33         Olio
+Yellow                       $66                               $2A
+                                              $4C                                  $77         0111
+Dark blue                    $6E                                                               1000
+Purple
+                             $19
+                             $11              $5D
+                                              $33
+                                              $22
+                                                               m
+                                                               $3B                             1001
+                                                                                               1010
+Light gray                   $55                                                   $08
+                                                               $55
+                                                               $44                 $4C
+Pink                                          $2A                                              1011
+                                                                                               1100
+                             $33
+Medium blue                  $5D                               $77                 $19
+                                              $3B
+                                              $66                                  $2A         1101
+Light blue                                                     $4C                 $6E         1110
+Aquamarine                   $3B              $77              $6e
+White                        $77                                                   $5D
+                                                               $5D
+                                              $6e                                  $3B         nil
+* Table 4-16                 $7F              $7F
+                                                               $7F                 $7F
+■     Table Ell*          Palette and color starting addresses
+                                          Color $1                      Color $E         Color $F
+Palettenumber          Color $0
+
+
+
+
+$0                     $9E00-01           $9E02-03
+                                                                        $9E1C-1D         $9E1E-1F
+                       $9E20-21           $9E22-23
+$1                                                                      $9E3C-3D         $9E3E-3F
+                       $9E40-41           $9E42-43
+    $2                                                                  $9E5C-5D         $9E5E-5F
+
+
+
+
+                       $9FE0-E1           $9FE2-E3
+• $F
+   Table 4-20                                                           $9FFC-FD         $9FFE-FF
+
+         Table E-12*      GLU registers
+GLU registers                                        Address     Type
+
+
+Sound Control register                               $C03C       R/W
+Data register                                        $C03D       R/W
+Address Pointer register, low byte                   $C03E       R/W
+Address Pointer register, high byte                  $C03F       R/W
+* Table 5-1
+
+274          Apple JIGS Hardware Reference
+

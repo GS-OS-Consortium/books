@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 284
+folio: "260"
+---
+
+moment). The resulting number, with a minus sign in front of it, is the desired negative-
+decimal number. For example:
+
+$C010 = — ?
+$C000: -12288 $ 000: - 3840 $ 10: - 224 $ 0: - 16
+_________________
+$C010 -16368
+
+To convert a negative-decimal number directly to a positive-decimal number, add it
+to 65,536. (This addition ends up looking like subtraction.) For example:
+
+-151 = + ?
+65536 + (-151) = 65536 - 151 = 65385
+
+To convert a negative-decimal number to a hexadecimal number, first convert it to a
+positive-decimal number, then use Table D-3.
+
+## Peripheral identification numbers
+
+Many Apple products now use peripheral identification numbers (called PIN numbers) as
+shorthand to designate serial device characteristics. The Apple II series *Universal Utilities*
+disk presents a menu from which to select the characteristics of, say, a printer or modem.
+From the selections made, it generates a PIN for the user. Other products have a ready-
+made PIN that the user can simply type in.
+
+Figure D-1 shows the format of a PIN number. Table D-5 is a definition of the PIN number
+digits. When communication mode is selected, the seventh digit is ignored.
+
+:::{figure} figures/figure-d-1.png
+:label: fig-figure-d-1
+Format of PIN numbers
+:::

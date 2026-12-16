@@ -1,0 +1,62 @@
+           Table 6-13            Reserved device handlers
+     Handler               Definition
+
+
+                           Initiates a self-test in the device.
+     $FF
+     $FE                   As Listen register 3 data, instructs the device to change the address field to
+                           the new address sent by the host if no collision has been detected.
+     $FD                   As Listen register 3 data, instructs the device to change the address field to
+                           the new address sent by the host if the activator is pressed.
+     $00                   As Listen register 3 data, instnicts the device to change the address and
+                           enable fields to the new values sent by the host.
+                           As data sent in response to a Talk register 3 command, indicates that the
+     $00
+                           device failed a self-test.
+
+
+     must assign a new address when two devices have the same default address (such as two
+     mouse devices); one must be moved to a new address. A device will always default to its
+     assigned address upon power-on or after it detects an ADB reset. Currently, eight addresses
+     are predefined or reserved. The other eight addresses are available for movable devices. This
+     means that ADB can support up to nine mouse devices, keyboards, or graphics tablets at the
+     same time, each one with a unique address. Table 6-14 lists all the possible device addresses.
+
+     ■     Table 6-14            Device addresses
+                        Device                      Device
+     Address            class                                     Example
+                                                    type
+
+                        Keseiveu
+                        Reserved                    _
+     $01                Encoded devices             Movable
+     $02                                            Movable       Keyboard
+                                                                  Mouse
+                                                                     Any
+     $03                Relative devices
+                        Absolute devices            Movable           Any tablet
+     $04                                                          Graphics
+     $05                Reserved                    -             -   Any
+                        Reserved                    -             -   Any
+     $06                                            -             -
+     $07                Reserved                                      Any
+     $08                Soft address                Movable           Any
+     $09                Soft address                Movable           Any
+                        Soft address                Movable           Any
+     $0A
+                        Soft address                Movable
+     $0B
+                        Soft address                Movable
+     $0C
+     $0D                Soft address                Movable
+                        Soft address                Movable
+     $0E                Soft address                Movable
+     $0F
+
+
+                                                                            Chapter 6 The Apple Desktop Bus   145
+
+
+
+I.
+

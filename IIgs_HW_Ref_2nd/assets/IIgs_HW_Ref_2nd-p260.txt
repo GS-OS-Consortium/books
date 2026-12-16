@@ -1,0 +1,84 @@
+      IS received after an ABORT which occurs during the WAI instruction, the        MVN and MVP Affects on the Data Bank Register
+      processor will return to the WAI instruction. Other than RES (highest          The MVN and MVP instructions change the Data Bank Register to the
+      priority). ABORT is the next highest priority, followed by NMI or IRQ          value of the second byte of the instruction (destination bank address)
+      interrupts,
+                                                                                     Interrupt Priorities
+      STP Instruction                                                                The following interrupt priorities will be in effect should more than one
+      The STP instruction disables the 02 clock to ail circuitry When disabled,      interrupt
+                                                                                         RES occur at the same time:
+      the02 clock IS held in the high slate In this case, the Data Bus will remain                       Highest Priority
+                                                                                         IRQ
+      in the data transfer state and the Bank address will not be multiplexed            ABORT
+      onto the Data Bus Upon executing the STP instruction, the RES signal is
+      the only input which can restart the processor The processor is restarted                            Lowest Priority
+      by enabling the «2 clock, which occurs on the falling edge of the RES             NMI
+      input. Note thatihe external oscillator must be stable and operating prop-
+           erly before RES goes high,                                                Transfers from 8-Bit to 16-Bit, or 16-Bit to 8-Bit Registers
+                                                                                     All transfers from one register to another will result in a full 16-bit output
+  COP Signatures                                                                     from the source register. The destination register stze will determme thie
+                                                                                     number of bits actually stored in the destination register and the values
+  Signatures 00-7F may be user defined, while signatures 80-FF are re-               stored in the processor Status Register. The following are always 16-bit
+           served for instructions on future microprocessors (i,e,. W65C832), Con-   transfers, regardless of the accumulator size:
+       tact WDC for software emulation of future microprocessor hardware
+  functions,                                                                                                   TCS; TSC;TCD; TDC
+
+  WDM Opcode Use                                                                     Stack Transfers
+  TheWDf^ opcode will be used on future microprocessors. For exam pie,               When in the Emulation mode, a 01 is forced into SH. In this case, the B
+  the new W65C832 uses this opcode to provide 32-bit floating-point and              Accumulator will not be loaded into SH during a TCS instruction When
+  other 32-bit math and data operations. Note mat the W65C832 will be a              in the Native mode, the B Accumulator is transferred to SH Note that in
+  plug-to-plug replacement for the W65C816, and can be used where high-              both the Emulation and Native modes, the full 16 bits of the Stack Regis-
+          speed, 32-bit math processing is required The W65C832 will be available        ter are transferred to the A, B and C Accumulators, regardless of the
+  in the near future                                                                 state of the W bit in the Status Register.
+
+  RDY Pulled During Write
+  The NMOS 6502 does not stop during a write operation In contrast, both
+  the W65C02 and the W55C816 do stop during write operations. The
+  W65C802 stops during a write when in the Native mode, but does not
+  stop when in the Emulation mode,
+
+  WDC Toolbox System-Emulator
+  Features
+  • Real-Time emulation of the W65C802/816 and the W65C02
+  • Uses an inexpensive Apple Me Computer as host (software provided)
+  • 18K bytes of Emulation RAM, mappable in 2K blocks
+  • Optional RAM expansion to 256K
+  • Optional hardware Real-Time Trace Board
+  • Optional 802/816 Emulation Pod Unit
+  • Single-Step
+  • 48 bit trace memory of up to 2048 machine cycles
+  • Three 40-bit breakpoint control registers providing:
+    — Break on Address
+    —Break on Data
+    —Break on Control
+    — Break on User Status
+    —Break on Nth Occurance
+    —Coast Mode
+  • Microsecond execution timer
+  • Also available in ln-Circuit-Evalua!ion chip or system test configuration
+  Product Overview
+  The Toolbox System-Emulator consists of a Main Unit and Interface Card
+  that plugs into one of the Apple Computer's expansion slots The Main
+  Unit provides all necessary logic for breakpointmg, single-stepping and
+  mapping In this configuration the user may perform basic debug opera-
+        tions or use the Toolbox in the Evaluation Mode,
+  With the optional Real-Time Trace Board, the user now has 40 bits of
+  trace memory within a window of 2048 machine cycles A optional
+  Emulation RAM Expansion Board is also available which increases the
+  users emulation RAM by 64K bytes or 256K bytes, with memory configur-
+        ation under software control.
+  The Toolbox may be used with or without the optional Pod Unit With the
+  Pod Unit, the user can plug into the prototype microprocessor socket for
+  hardware debug. Since the Main Unit remains the same regardless of
+  the microprocessor used, the user does not have to learn a new set of
+  Toolbox commands for each type of processor,
+  Apple lie is a trademark of Apple Computer, Inc,
+
+
+
+
+236            Apple IIGS Hardware Reference
+
+
+
+                                                                                                                                                                      i
+

@@ -1,0 +1,58 @@
+♦     Note: Display buffers in bank $00 are normally used only by programs written for earlier
+      models of the Apple II, except for text Page 1, which is also used by the Control Panel
+      desk accessory. Shadowing of the display buffers is enabled by a switch in the Shadow
+      register, described in Chapter 2.
+
+
+
+      Figure 3-3        Shadowed display spaces in banks $00 and $01 (Shading indicates
+                        shadowed memory locations.)
+
+                   Bank $00                                                   Bank $01
+    SFFFF
+
+
+                                             Language-card space -
+
+
+
+    SCOOO
+                                                   I/O space "                                   $C000
+
+                                                                                                 SAOOO
+
+
+
+
+                                                                                                          Super
+    $6000                                                                                                . video
+                                                                                                           Hi-Res
+                                                                                                 $6000     buffer
+                                            Hi-Res graphics Page 2 ■
+    $4000
+                                                                                                 $4000
+                                            Hi-Res grapiiics Page 1 ■
+    $2000
+                                                                                                 $2000
+    S0800
+                                                 Text Pages 1                                    $0800
+    $0400
+    $0000                                                                                        $0400
+                                                                                                 $0000
+
+
+
+
+The primary text and Lo-Res graphics display buffer uses memory locations $0400 through
+$07FF. This 1024-byte area is called text Page 1, and it is not usable for program and data
+storage when shadowing is on. There are 64 locations in this area that are not displayed on
+the screen; these locations, called screen holes, are reserved for use by the peripheral
+cards and the built-in ports. See the section "Peripheral-Card RAM Space," in Chapter 8,
+for the locations of the screen holes.
+
+
+
+
+            Apple IlGS Hardware Reference
+34
+

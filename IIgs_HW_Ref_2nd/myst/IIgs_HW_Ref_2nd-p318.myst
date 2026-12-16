@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 318
+folio: "294"
+---
+
+**screen holes:** Locations in the text display buffer (text Page 1) used for temporary storage either by I/O routines running in peripheral-card ROM or by firmware routines addressed as if they were in card ROM. Text Page 1 occupies memory from `$0400` to `$07FF`; the screen holes are locations in that area that are neither displayed nor modified by the display firmware.
+
+**SECAM:** A French acronym meaning "sequential color with memory." A video standard originating in France and used in the USSR and other countries.
+
+**sector:** A division of a track on a disk. When a disk is formatted, its surface is divided into tracks and sectors.
+
+**semiconductor:** A class of materials whose resistivity lies between that of conductors and insulators, for example, germanium and silicon. Solid-state electronics is based on the use of semiconductors.
+
+**serial:** A single-wire connection for the purpose of transferring bits of data one at a time, usually between a computer and a peripheral device. Compare **parallel**.
+
+**Serial Communications Controller (SCC):** A type of communications IC used in the {iigs}`Apple IIGS`. The SCC can run synchronous data transmission protocol and thus transmit data at faster rates than the ACIA. Compare **ACIA**.
+
+**serial port:** The two connectors located at the back of the {iigs}`Apple IIGS` main logic board that provide a means for communicating with peripherals (such as printers and local area networks) using a serial interface.
+
+**shadowing:** The process whereby any changes made to one part of the {iigs}`Apple IIGS` memory are automatically and simultaneously copied into another part. When shadowing is on, information written to bank `$00` or `$01` is automatically copied into equivalent locations in bank `$E0` or `$E1`. Likewise, any changes to bank `$E0` or `$E1` are immediately reflected in bank `$00` or `$01`.
+
+**silicon:** The semiconductor used in a majority of solid-state electronic components and integrated circuits.
+
+**68000:** The microprocessor used in the Macintosh and Macintosh Plus. The 68000 has 32-bit data and address registers.
+
+**65C816:** The microprocessor used in the {iigs}`Apple IIGS`. The 65C816 is a CMOS device with 16-bit data registers and 24-bit address registers.
+
+**65C02:** A CMOS version of the 6502; the microprocessor used in the Apple IIc and in the enhanced Apple IIe.
+
+**6502:** The microprocessor used in the Apple II, in the Apple II Plus, and in early models of the Apple IIe. The 6502 is a MOS device with 8-bit data registers and 16-bit address registers.
+
+**64K Apple II:** Any standard Apple II that has at least 64K of RAM. That includes the Apple IIc, the Apple IIe, and an Apple II or Apple II Plus with 48K of RAM and the language card installed.
+
+**SmartPort:** A set of firmware routines supporting multiple block devices connected to the {iigs}`Apple IIGS` disk port.
+
+**soft switch:** A location in memory that produces some specific effect whenever its contents are read or written.

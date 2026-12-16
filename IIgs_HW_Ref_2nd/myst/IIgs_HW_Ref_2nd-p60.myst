@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 60
+folio: "36"
+---
+
+Switching different blocks of memory into the same address space is called *bank switching*. There are actually two examples of bank switching going on here: First, the entire address space from `$D000` through `$FFFF` is switched between ROM and RAM, and second, the address space from `$D000` to `$DFFF` is switched between two different blocks of RAM. If the language card is not enabled, the first of these blocks of RAM, block 1, occupies address space from `$C000` to `$CFFF`, as shown in Figure 3-4. (Note that the banks involved here are not the same as the 64K memory banks.)
+
+:::{figure} figures/language-card-memory-map.png
+:label: fig-language-card-memory-map
+Language-card memory map
+:::
+
+**Setting language-card bank switches:** You switch banks in the language-card space in the same way you switch other functions in a standard Apple II: by using soft switches. Read operations to the soft-switch locations do three things: select either RAM or ROM in this memory space, enable or inhibit writing to the RAM, and select the first or second 4K bank of RAM in the address space `$D000` to `$DFFF`.
+
+:::{important}
+Do not use these switches without careful planning. Careless switching between RAM and ROM is almost certain to have catastrophic effects on your program.
+:::
+
+Table 3-1 shows the addresses of the soft switches for enabling all combinations of reading and writing in this memory space. All the hexadecimal values of the addresses are of the form `$C08x`. Notice that several addresses perform the same function: This is because the functions are activated by single address bits. For example, any address of the form `$C08x` with a 1 in the **low-order** bit enables the RAM for writing. Similarly, bit 3 of the address selects which 4K block of RAM to use for the address space `$D000` to `$DFFF`; if bit 3 is 0, the first bank of RAM is used, and if bit 3 is 1, the second bank is used.

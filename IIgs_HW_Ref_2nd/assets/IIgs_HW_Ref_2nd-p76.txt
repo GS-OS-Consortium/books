@@ -1,0 +1,48 @@
+common to most dynamic RAMs. Signals CROWD and CROWl are row selects that, when
+taken as a pair, indicate the row number to be accessed. Typically, CROWD and CROWl
+are used as the select signals for a dual l-of-4 decoder (74F139 or equivalent) that
+demultiplexes /CRAS and /CCAS into a separate /RAS and /CAS for each 8-chip segment.
+
+Extended RAM mapping
+
+Figure 3-9 depicts a 1 MB extended RAM card using four rows of 256K per row, totaling 1
+MB. The RAM banks above bank $11 are ghosts (repeated images) of the RAM in banks $2
+through $11. A partially populated card causes holes in the memory map unless there is an
+option on the card to alter the address decoding. Therefore, contiguous memory for
+banks $2 through $11 is available only for 256K, 512K, and 1 MB expansion cards used with
+the 256k Apple IlGS. Memory expansion cards using 256K, 512K, 768K, and 1D24K may be
+used with the 1 MB system.
+
+The MSIZE signal: A signal on the memory expansion slot, MSIZE, flags the type of
+memory chips being used on the memory expansion card. If the MSIZE pin is not
+connected (when using 256-kilobit RAMs), the FPI multiplexes 18 address bits onto RAD
+through RA8 and generates the CROWD through CROWl row selects for rows of 256K. If the
+MSIZE pin is tied to ground (for 1-megabit RAMs), the FPI multiplexes 2D address bits
+onto RAD through RA9 and generates the CROWD and CROWl row selects for rows of 1 MB.
+
+Ghost addresses: A 1 MB expansion card is enabled for accesses in banks $2 through $8D
+in the 256K system, and banks $1D through $80 in the 1 MB system. The card provides only
+1 MB of actual RAM (banks $2 through $11 in the 256K system, and banks $10 through $19
+in the 1 MB system). CROW 0 and CROWl individually select four rows of RAMs on the
+card. For a 1 MB card with 256K rows (MSIZE =1), the selected RAM row number is given
+by the bank number modulo 4. For banks $00 and $01 (banks $00 through $0F in the 1 MB
+Apple IlGS system), the extended memory card is not accessed. This method of card and
+row selection causes multiple images or ghosts of the RAM areas on the card; whenever
+accessing addresses beyond the RAM expansion-card limit (hexadecimal address $FFFFF
+with a 1 MB card, and $3FFFFF with a 4 MB card), locations in a corresponding low bank
+are accessed.
+
+
+Extended ROM
+
+Additional ROM space (up to 896K in the 256K Apple IlGS, and up to 786K in the 1MB
+Apple IlGS) is available in banks $FD through $FD ($FD through $FB on the 1MB logic
+board). To obtain this additional space, an additional bank-address latch-decoder is
+required on the memory card. The FPI provides a signal (CROMSEL) that selects one bank;
+however, the card must provide the additional decoding to select individual ROMs within
+the selected bank.
+
+
+
+52      Apple IlGS Hardware Reference
+

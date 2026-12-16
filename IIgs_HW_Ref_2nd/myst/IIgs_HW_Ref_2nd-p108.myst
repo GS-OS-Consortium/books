@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 108
+folio: "84"
+---
+
+### Graphics displays
+
+The {iigs}`Apple IIGS` can produce standard Apple II video graphics in three different modes, as well as two new graphics resolutions. All the graphics modes treat the screen as a rectangular array of spots. Normally, your programs will use the features of some high-level language to draw graphics dots, lines, and shapes in these arrays; this section describes the way the resulting graphics data are stored in memory.
+
+### Standard Apple II graphics modes
+
+{iigs}`Apple IIGS` graphics can be displayed in several different resolutions. All standard Apple II graphics modes are supported:
+
+- Lo-Res graphics mode
+- Hi-Res graphics mode
+- Double Hi-Res graphics mode
+
+Each of these graphics modes is described in the following sections.
+
+#### Lo-Res graphics
+
+In the Lo-Res graphics mode, the {iigs}`Apple IIGS` displays an array of 48 rows by 40 columns of colored blocks. Each block can be any of 16 colors, including black-and-white. On a black-and-white monitor or television set, these colors appear as black, white, and three shades of gray. There are no blank pixels between blocks; adjacent blocks of the same color merge to make a larger shape.
+
+Data for the Lo-Res graphics display are stored in the same part of memory as the data for the 40-column text display. Each byte contains data for two Lo-Res graphics blocks. The two blocks are displayed one atop the other in a display space the same size as a 40-column text character, 7 pixels wide by 8 pixels high.
+
+Half a byte—4 bits, or 1 nibble—is assigned to each graphics block. Each nibble can have a value from 0 to 15, and this value determines which one of 16 colors appears on the screen. The colors and their corresponding nibble values are shown in Table 4-14. In each byte, the low-order nibble sets the color for the top block of the pair, and the high-order nibble sets the color for the bottom block. Thus, a byte containing the hexadecimal value `$D8` produces a brown block atop a yellow block on the screen.

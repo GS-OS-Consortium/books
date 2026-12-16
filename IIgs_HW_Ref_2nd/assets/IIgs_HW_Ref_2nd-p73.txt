@@ -1,0 +1,41 @@
+shadowing
+
+The display buffers in tfie Apple IlGS are located in banks $E0 and SEl, as described eariier
+in this chapter. For compatibility with standard Apple II programs, shadowing must be
+switched on for the display buffers needed by those programs. For more information
+about shadowing, refer to Chapter 2 and to the section "Shadowed Display Spaces" eariier
+in this chapter.
+
+Screen holes
+
+When shadowing is on for text Page 1, programs and peripheral cards that use the text
+Page 1 locations known as the screen holes run normally. For more information about the
+screen holes, refer to the section "Peripheral-Card RAM Space" in Chapter 8.
+
+
+
+
+Memory expansion
+The original Apple IlGS has 256K of RAM and 128K of ROM built in, and the 1 MB Apple
+IlGS has 1 MB RAM and 256K of ROM. This memory can be expanded to a total of 5 MB of
+RAM (4 MB RAM on a memory expansion card), and 1 MB total ROM (768K ROM on a
+memory expansion card). Memory expansion up to 8 MB of RAM is possible by using the
+memory expansion slot, but complications requiring memory support logic keep this
+expansion from being practical. The hardware and firmware in the Apple IlGS are designed
+to support only a 5 MB maximum memory space. Addresses above 8 MB are not available
+to applications programs.
+
+
+
+The memory expansion slot
+
+The extended memory-card slot enables you to expand the niemoiy of your Apple IlGS by
+adding a memory card holding up to 4 MB of RAM and 786K of ROM memory. The slot
+supports additional memory only and is not to be used for any other purpose. RAM cards
+of 1 MB or 4 MB can be constructed by using 256K rows or 1 MB rows of RAM ICs.
+
+
+
+
+                                                                             Chapters Memory    49
+

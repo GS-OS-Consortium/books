@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 109
+folio: "85"
+---
+
+:::{table} Lo-Res graphics colors
+| Dec | Hex | Color | Dec | Hex | Color
+| --- | --- | --- | --- | --- | ---
+| 0 | `$00` | Black | 8 | `$08` | Brown
+| 1 | `$01` | Deep red | 9 | `$09` | Orange
+| 2 | `$02` | Dark blue | 10 | `$0A` | Light gray
+| 3 | `$03` | Purple | 11 | `$0B` | Pink
+| 4 | `$04` | Dark green | 12 | `$0C` | Light green
+| 5 | `$05` | Dark gray | 13 | `$0D` | Yellow
+| 6 | `$06` | Medium blue | 14 | `$0E` | Aquamarine
+| 7 | `$07` | Light blue | 15 | `$0F` | White
+:::
+
+:::{note} Colors may vary, depending on the controls on the monitor or television set.
+:::
+
+As explained earlier in this chapter in the section "Video Display Pages," the text display and the Lo-Res graphics display use the same area in memory. Most programs that generate text and graphics clear this part of memory when they change display modes, but it is possible to store data as text and display them as graphics, or vice versa. All you have to do is change the mode switch, described earlier in this chapter in the section "Display Mode Switching," without changing the display data. This usually produces meaningless jumbles on the display, but some programs have used this technique to good advantage for producing complex Lo-Res graphics displays quickly.
+
+#### Hi-Res graphics
+
+In the Hi-Res graphics mode, the {iigs}`Apple IIGS` displays an array of 192 rows of 280 monochrome pixels, or 140 colored pixels. The smaller number of pixels in color is due to the fact that it takes two bits in display memory to make one color pixel on the screen; in monochrome, one bit makes one pixel. The colors available are black, white, purple, green, orange, and blue.
+
+Data for the Hi-Res graphics displays are stored in either of two 8192-byte areas in memory. These areas are called Hi-Res graphics Page 1 and Page 2. It is in these buffer areas that your high-level language program creates and manipulates the bit images that will appear on the screen. This section describes the way the graphics data bits are converted to pixels on the screen.

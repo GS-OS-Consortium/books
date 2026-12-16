@@ -1,0 +1,61 @@
+                                                                                                                 1
+
+
+
+
+      Table 4-14       Lo-Res graphics colors
+Nibble value                            Nibble V alue
+
+Dec      Hex        Color                          Hex       Color
+                                        Dec
+
+0                   Black                 8                  Brown
+                                                             Orange
+         $00                                       $08
+1                   Deep red             109       $09
+         $01                                                 Light gray
+2                   Dark blue
+         $03
+         $02                             13
+3                   Purple               11        $0A       Pink
+4                   Dark green           12        $0C
+                                                   $0B
+         $04        Dark gray                                Light green
+5        $05                             15                  Yellow
+6                   Medium blue          14        $0D
+         $06                                                 Aquamarine
+7        $07        Light blue                     $0E       White
+                                                   $0F
+Note: Colors may vary, depending on tiie controls on the monitor or television set.
+
+
+
+As explained eariier in this chapter in the section "Video Display Pages," the text display
+and the Lo-Res graphics display use the same area in memory. Most programs that
+generate text and graphics clear this part of memory when they change display modes, but
+it is possible to store data as text and display them as graphics, or vice versa. All you have
+to do is change the mode switch, described eariier in this chapter in the section "Display
+Mode Switching," without changing the display data. This usually produces meaningless
+jumbles on the display, but some programs have used this technique to good advantage
+for producing complex Lo-Res graphics displays quickly.
+
+
+Hi-Res graphics
+
+In the Hi-Res graphics mode, the Apple IlGS displays an array of 192 rows of 280
+monochrome pixels, or 140 colored pixels. The smaller number of pixels in color is due to
+the fact that it takes two bits in display memory to make one color pixel on the screen; in
+monochrome, one bit makes one pixel. The colors available are black, white, purple,
+green, orange, and blue.
+
+Data for the Hi-Res graphics displays are stored in either of two 8192-byte areas in
+memory. These areas are called Hi-Res graphics Page 1 and Page 2. It is in these buffer
+areas that your high-level language program creates and manipulates the bit images that
+will appear on the screen. This section describes the way the graphics data bits are                        85
+converted to pixels on the screen.
+
+
+
+
+                                                                             Chapter 4 The Video Displays
+

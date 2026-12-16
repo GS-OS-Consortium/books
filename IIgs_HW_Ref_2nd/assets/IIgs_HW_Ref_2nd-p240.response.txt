@@ -1,0 +1,70 @@
+---
+title: ""
+pdf_page: 240
+folio: "216"
+---
+
+WDC
+
+# CMOS W65C816 and W65C802
+## 16-Bit Microprocessor Family
+
+### Features
+
+- Advanced CMOS design for low power consumption and increased noise immunity
+- Single 3–6V power supply, 5V specified
+- Emulation mode allows complete hardware and software compatibility with 6502 designs
+- 24-bit address bus allows access to 16 MBytes of memory space
+- Full 16-bit ALU, Accumulator, Stack Pointer, and Index Registers
+- Valid Data Address (VDA) and Valid Program Address (VPA) output allows dual cache and cycle steal DMA implementation
+- Vector Pull (VP) output indicates when interrupt vectors are being addressed. May be used to implement vectored interrupt design
+- Abort (ABORT) input and associated vector supports virtual memory system design
+- Separate program and data bank registers allow program segmentation or full 16-MByte linear addressing
+- New Direct Register and stack relative addressing provides capability for re-entrant, re-cursive and re-locatable programming
+- 24 addressing modes—13 original 6502 modes, plus 11 new addressing modes with 91 instructions using 255 opcodes
+- New Wait for Interrupt (WAI) and Stop the Clock (STP) instructions further reduce power consumption, decrease interrupt latency and allows synchronization with external events
+- New Co-Processor instruction (COP) with associated vector supports co-processor configurations, i.e., floating point processors
+- New block move ability
+
+### General Description
+
+WDC's W65C802 and W65C816 are CMOS 16-bit microprocessors featuring total software compatibility with their 8-bit NMOS and CMOS 6500-series predecessors. The W65C802 is pin-to-pin compatible with 8-bit devices currently available, while the W65C816 extends addressing to a full 16 megabytes. These devices offer the many advantages of CMOS technology, including increased noise immunity, higher reliability, and greatly reduced power requirements. A software switch determines whether the processor is in the 8-bit "emulation" mode, or in the native mode, thus allowing existing systems to use the expanded features.
+
+As shown in the processor programming model, the Accumulator, ALU, X and Y Index registers, and Stack Pointer register have all been extended to 16 bits. A new 16-bit Direct Page register augments the Direct Page addressing mode (formerly Zero Page addressing). Separate Program Bank and Data Bank registers allow 24-bit memory addressing with segmented or linear addressing.
+
+Four new signals provide the system designer with many options. The ABORT input can interrupt the currently executing instruction without modifying internal register, thus allowing virtual memory system design. Valid Data Address (VDA) and Valid Program Address (VPA) outputs facilitate dual cache memory by indicating whether a data segment or program segment is accessed. Modifying a vector is made easy by monitoring the Vector Pull (VP) output.
+
+:::{note} Note
+To assist the design engineer, a Caveat and Application Information section has been included within this data sheet.
+:::
+
+### W65C816 Processor Programming Model
+
+### Pin Configuration
+
+:::{figure} figures/w65c816-processor-programming-model.png
+:label: fig-w65c816-processor-programming-model
+W65C816 Processor Programming Model
+:::
+
+:::{figure} figures/pin-configuration.png
+:label: fig-pin-configuration
+Pin Configuration
+:::
+
+### Status Register Coding
+
+:::{figure} figures/status-register-coding.png
+:label: fig-status-register-coding
+Status Register Coding
+:::
+
+For notes, refer to Packaging Information section.
+
+Design Engineer William D Mensch Jr
+
+THE WESTERN DESIGN CENTER, INC.
+2166 East Brown Road • Mesa, Arizona 85203 • 602 962 4545
+
+Advance Information Data Sheet:
+This is advanced information and specifications are subject to change without notice.

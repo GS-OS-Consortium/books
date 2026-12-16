@@ -1,0 +1,44 @@
+ Apple IIGS display features
+
+ The Apple IlGS brings new features to the existing Apple 11 video modes. These include
+ ■ selectable screen border color
+ ■ selectable background color
+ ■ selectable text color
+
+ ■ selectable color or black-and-white composite video
+ These enhancements are described in this chapter. The new graphics modes— Super
+ Hi-Res graphics and Color Fill mode— are also described in this chapter.
+
+
+
+
+Video from the Mega II IC
+
+The Mega II generates all video information in standard Apple II video modes. The Mega
+11 outputs a 4-bit linear-weighted binary code, which represents one of the 16 possible
+standard Apple II colors. This digital value is input into the Video Graphics Controller
+(VGC) and is used as a look-up address for an equivalent 12-bit resolution RGB color
+output value.
+
+A digital-to-analog converter changes the 12-bit color code into three analog RGB video
+signals. The RGB output signals drive the video amplifiers and the NTSC video generator
+chip. The output of the video amplifier boosts the the RGB signals, while the NTSC chip
+mixes the RGB and sync signals, resulting in a composite video signal.
+
+
+
+
+The Video Graphics Controller
+
+The Video Graphics Controller (VGC) custom IC is responsible for generating all video
+output. The VGC provides these functions:
+■ takes standard Apple II video information from the Mega II and generates the video
+  output
+■ adds enhancements to existing Apple II video modes
+■ supports the new video modes
+■ provides interrupt handling for two interrupt sources
+
+
+
+56      Apple IlGS Hardware Reference
+

@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 88
+folio: "64"
+---
+
+:::{table} Standard Apple II video display specifications
+| Display modes | 40-column text; map: Figure 4-5.<br>80-column text; map: Figure 4-6.<br>Lo-Res color graphics; map: Figure 4-7.<br>Hi-Res color graphics; map: Figure 4-8.<br>Double Hi-Res color graphics; map: Figure 4-9.
+| Text capacity | 24 lines by 80 columns (character positions).
+| Character set | 128 ASCII characters. (See Appendix C for a list of display characters.)
+| Display formats | Normal, inverse, flashing, MouseText (Table 4-10).
+| Lo-Res color graphics | 16 colors (Table 4-14): 40 horizontal by 48 vertical; map: Figure 4-7.
+| Hi-Res color graphics | 6 colors (Table 4-15): 140 horizontal by 192 vertical (restricted). Black-and-white: 280 horizontal by 192 vertical; map: Figure 4-8.
+| Double Hi-Res color graphics | 16 colors (Table 4-16): 140 horizontal by 192 vertical (no restrictions). Black-and-white: 560 horizontal by 192 vertical; map: Figure 4-9.
+:::
+
+The 40-column and 80-column text modes can display all 128 ASCII (American Standard Code for Information Interchange) characters: uppercase and lowercase letters, numbers, and symbols. (See the display maps in Figures 4-5 and 4-6.) The {iigs}`Apple IIGS` can also display MouseText characters.
+
+Any of the graphics displays can have four lines of text at the bottom of the screen. The text may be either 40-column or 80-column, except that Double Hi-Res graphics may have only 80-column text at the bottom of the screen. Graphics displays with text at the bottom are called *mixed-mode displays*.
+
+The Lo-Res graphics display is an array of colored blocks, 40 wide by 48 high, in any of 16 colors. (See the map in Figure 4-7.) In mixed mode, 4 lines of text replace the bottom 8 rows of blocks, leaving 40 rows of 40 blocks each.
+
+The Hi-Res graphics display is an array of pixels, 280 wide by 192 high. (See the map in Figure 4-8.) There are six colors available in Hi-Res displays, but a given pixel can use only four of the six colors. If color is used, the display is 140 pixels wide by 192 high. If monochrome video is desired, the display is 280 pixels wide by 192 high. In mixed mode, the four lines of text replace the bottom 32 rows of pixels, leaving 160 rows of 140 (or 280) pixels each.

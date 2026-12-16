@@ -1,0 +1,71 @@
+                                                       Table 10. Addressing Mode         Summary
+
+                                                                                                                      Memory Utilization
+                                                                                    Instruction Times               In Number of Program
+                                                                                    In Memory Cycles
+                                                                                                                          Sequence Bytes
+                                                                                                   New                                 New
+                               Address Mode                               SBItNMOS
+                                                                           Original                              Original
+                                                                                                                SBItNMOS
+                                                                                                 W6SCS16                             W65CS16
+                                                                             6S02
+        1. tmmediate                                                            2                                    2
+                                                                                                                   6502
+        2. Absolute                                                                                                  3                      3
+                                                                                                                                            4
+        3. Absolute Long
+        4. Direct                                                                                                    2                      2
+                                                                                2                   4(35)
+                                                                                                      2              1                      1
+        5. Accumulator
+                                                                                2                        2           1                      1
+        6. Implied
+                                                                                                   3(34.5)           2                      2
+        7. Direct Indirect Indexed (d),y
+                                                                              4(5)                                                          2
+        8 Direct Indirect Indexed Long [d], y
+                                                                                6                       2(3)         2                       2
+        9, Direct Indexed Indirect {d,x)                                                                                                   2(3)
+       10, Direct, X                                                                                                 2                       2
+                                                                              3(5)                 5(1.3 4)
+                                                                                4                    5(31            2                       2
+       11, Direct, Y
+                                                                                                                     3                       3
+       12, Absolute, X                                                                              6(34)
+                                                                              5('l                 4(345)                                   4
+       13- Absolute Long, X
+       14. Absolute, Y                                                                                               3                      3
+                                                                                                     4(34)
+                                                                                                    4(1  3,5)
+       15. Relative                                                           4(1 5)                                 2                      2
+                                                                                                     6(3.4)
+                                                                               4(51                                                         3
+       16. Relative Long
+       17. Absolute Indirect (Jump)                                             5                         5          3                       3
+       18. Direct Indirect                                                                           4(1.31                                  2
+                                                                              2(1
+                                                                               4(1)Z)                                                        2
+       19. Direct Indirect Long
+       20. Absolute Indexed Indirect (Jump)                                                               6                                  3
+                                                                                                      5(31          1-3                    1-4
+       21. Stack                                                                                      3-8
+                                                                                                      2(2)
+       22. Stack Relative                                                                            5I31)                                  2
+                                                                               3-7
+       23. Stack Relative Indirect Indexed                                                                                                  2
+                                                                                                        3(2)
+                                                                                                          7                                 3
+      1 24- Block Move X, Y, C (Source, Destination. Block Length)
+
+        1 . Page boundary, add 1 cycle if page boundary is crossed when forming address.
+        2. Branch taken, add 1 cycle if branch is taken
+        3. M = 0 or X = 0. 16 bit operation, add 1 cycle, add 1 byte for immediate
+        4. Direct register low (DL) not equal zero, add 1 cycle                                         4(3)
+        5. Read-lVlodify-Whte. add 2 cycles for M = 1 , add 3 cycles for fyl = 0.                       7(3)
+
+
+
+
+234           Apple IlGS Hardware Reference
+

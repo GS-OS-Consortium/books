@@ -1,0 +1,83 @@
+    Table D-6          Control characters, high bit off
+                                                                                          Primary
+Binary                       ASCII                            Wliat to type
+           Dec        Hex    character                                                              Alternate
+                                          Interpretation
+
+0000000    0                 NUL          Blank (null)                                         @      @
+0000001    1          $00    SOH          Start of Header     Control-®                        A      A
+0000010    2          $01                 Start of Text       Control-A                        B      B
+                             STX
+           3          $03
+                      $02     ENQ
+                             ETX          End of Text         Control-B                        C      C
+0000011
+0000100    4                 EOT          End of Transm.      Control-C                        D      D
+           5                              Enquiry             Control-D                        E      E
+0000101               $04
+                      $05
+0000110    6                 ACK          Acknowledge         Control-E                        F      F
+0000111    7          $06    BEL                              Control-F                        G      G
+                      $07                 Bell
+0001000    8                 BS           Backspace           Control-G                        H      H
+                      $08                                     Control-H or Left-Arrow-H
+0001001    9          $09    HT           Horizontal Tab                   Tab                 I      I
+           10                                                 Control-I or
+0001010                      LP
+                             VT
+                                          Line Feed           Control-J or Down-Arrow-J        J      J
+0001011    11
+           13         $0A                 Vertical Tab                                         K      K
+                                                              Control-K or
+0001100    12         $0B     FF          Form Feed                        Up-Arrow            L      L
+                      $0C                                     Control-L                        M      M
+0001101                       CR                              Control-M or Return
+                                          Carriage Return
+0001110    15
+           14         $0D     SO          Shift Out                                            N      N
+0001111               $0E                 Shift In            Control-N                        0      0
+           16                 SI
+                              DIE                             Control-0                        P      P
+0010000               $0F                 Data Link Escape
+           17         $10                                     Control-P                        Q      Q
+0010001                       DCl         Device Control 1    Control-Q
+           18
+           19                                                                                  R      R
+0010010               $11     DC3
+                              DC2         Device Control 2
+0010011               $13
+                      $12                 Device Control 3    Control-R                        S      S
+0010100    20                 DC4         Device Control 4    Control-S                        T      T
+0010101    2123       $14
+                      $15     NAK                             Control-T                        U      U
+                                          Neg. Acknowledge    Control-U or Right-Arrow
+0010110    22                                                                                  V      V
+                              SYN          Synchronization
+ 0010111   25         $16     ETB          End of Text Blk.   Control-V                        w      w
+ 0011000   24         $17                                     Control-W                        X      X
+                              CAN          Cancel
+ 0011001              $19
+                      $18                  End of Medium      Control-X                        Y      Y
+                              EM
+ 0011010   26                 SUB          Substitute
+                                           Escape
+                                                              Control-Y Escape                 z      Z
+           27                 ESC                             Control-Z                        [      [
+ 0011011   29         $1A     FS                              Control-[ or
+ 0011100   28         $1B                                                                      \      \
+                                           File Separator
+ 0011101              $1C                                      Control-\                       ]      ]
+                              OS           Group Separator
+ 0011110              $1D     RS                               Control-]                        A      A
+                                           Record Separator
+ 0011111              $1E     US                                                                       _
+                                           Unit Separator      Control-_
+            30                                                  Control-A
+                       $1F
+                 31
+
+
+
+
+                                                                 Appendix D Conversion Tables              263
+

@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 138
+folio: "114"
+---
+
+:::{table} Bits in the Wavetable Size register
+| Bit | Value | Description
+| 7 | – | Reserved; do not modify.
+| 6 | 0 | Extended addressing: The {iigs}`Apple IIGS` uses only 64K for the Sound RAM and has no high memory bank available. Therefore, this bit must always be set to 0.
+| 5–3 | – | Table size: The wavetables may extend up to 32K in size, but in discrete steps only. Wavetables must begin on a page boundary ($0C00, $0D00, and so forth). Table 5-7 shows the possible sizes of wavetables. Unused locations within a wavetable should begin with a minimum of eight zeros. Otherwise, the oscillator will not halt when it encounters these bytes and will interpret them as data.
+| 2–0 | – | Address bus resolution: The wavetable is played back by using every byte as data, or only intermittent bytes, as desired. The address resolution bits determine whether or not every byte is used during playback. Figure 5-7 shows how these bits effect wavetable scanning.
+:::
+
+:::{table} Wavetable size determination
+| Bit ||| Table size
+| 5 | 4 | 3 |
+| 0 | 0 | 0 | 256
+| 0 | 0 | 1 | 512
+| 0 | 1 | 0 | 1024
+| 0 | 1 | 1 | 2048
+| 1 | 0 | 0 | 4096
+| 1 | 0 | 1 | 8192
+| 1 | 1 | 0 | 16384
+| 1 | 1 | 1 | 32768
+:::

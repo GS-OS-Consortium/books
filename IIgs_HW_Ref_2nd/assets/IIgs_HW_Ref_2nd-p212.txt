@@ -1,0 +1,45 @@
+A     Important     To function properly no matter which slot a peripheral card is installed in,
+                    the program in the card's 256-byte memory space must not make any
+                    absolute references to itself. Instead of using jump instructions, you
+                    should force conditions on branch instructions, which use relative
+                    addressing.
+
+
+The first thing a peripheral card u.sed as an I/O device must do when called is to save the
+contents of the microprocessor's registers. (Peripheral cards not being used as I/O devices
+do not need to save the registers.) The device should save the registers' contents on the
+stack, and restore them just before returning control to the calling program. If there is RAM
+on the peripheral card, the information may be stored there.
+
+
+
+Finding the slot number with ROM switched in
+
+The memory addresses used by a program on a peripheral card differ depending on which
+expansion slot the card is installed in. Before it can refer to any of those addresses, the
+program must somehow determine the correct slot number. One way to do this is to execute
+a JSR (jump to subroutine) to a location with an RTS (return from subroutine) instruction in
+it, and then derive the slot number from the return address saved on the stack, as shown in
+the following example.
+
+
+A     Important     Make sure the return address is located in Apple IlGS RAM, not the
+                    memory on the peripheral card.
+
+PHP                     save status
+SEI                     inhibit interrupts
+JSR KNOWNRTS            ->a known RTS instruction...
+                      . . .that you set up
+TSX                     get high byte of the...
+LDA $0100, X            ...return address from stack
+AND #$0F                low-order digit is slot no.
+PLP                     restore status
+
+The slot number can now be used in addressing the memory allocated to the peripheral card,
+as shown in the next section.
+
+
+
+
+188      Apple IlGS Hardware Reference
+

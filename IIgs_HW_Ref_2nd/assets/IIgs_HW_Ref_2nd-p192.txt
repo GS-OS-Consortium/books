@@ -1,0 +1,50 @@
+     Summary of secondary I/O locations
+
+     Table 7-15 shows the memory locations for all of the built-in I/O devices except the
+     keyboard and the video display and other primary I/O locations. As explained eariier, some
+     soft switches should be accessed only by means of read operations; those switches are
+     marked.
+
+
+
+          Table 7-15         Secondary I/O memory locations
+                               Address
+
+    Soft switch                          Dec      Definition
+                       Hex
+
+
+    SPKR               $C030             49200    Toggle speaker (read only).
+    CLRANO             $C058             49240    Clear annunciator 0.
+    SETANO             $C059                      Set annunciator 0.
+                                         49241
+    CLRANl             $C05A             49242    Clear annunciator 1.
+    SETANl                               49243    Set annunciator 1.
+                       $C05B
+    CLRAN2             $C05C                     Clear annunciator 2.
+                                         49244
+    SETAN2                               49245   Set annunciator 2.
+                       $C05D
+    CLRAN3             $C05E             49246   Clear annunciator 3.
+    SETAN3                                       Set annunciator 3.
+                       $C05F             49247
+    BUTN3                                        Read switch 3 (read only).
+                       $C060             49248
+    BUTNO                                49249   Read switch 0 (read only).
+                       $C06l
+    BUTNl                                49250   Read switch 1 (read only).
+                       $C062
+    BUTN2              SC063             49251   Read switch 2 (read only).
+    PADDLO                               49252   Read analog-input 0.
+                       $C064             49253
+    PADDLl             $C065                     Read analog-input 1.
+    PADDL2             $C066             49254   Read analog-input 2.
+    PADDL3                               49255
+1                      $C067                     Read analog-input 3.
+    PTRIG              $C070             49264   Analog-input reset.
+
+
+
+
+    l68      Apple IIGS Hardware Reference
+

@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 187
+folio: "163"
+---
+
+:::{table} SCC write register functions
+| Write register | Functions
+| 0 | Register pointers<br>CRC initialization<br>Mode resets
+| 1 | Interrupt conditions<br>Wait/DMA request control
+| 2 | Interrupt vector
+| 3 | Receive byte format<br>Receive CRC enable
+| 4 | Transmit/receive clock rate, sync byte format
+| 5 | Transmit byte format<br>Transmit CRC enable
+| 6 | Sync/SDLC byte format
+| 8 | Transmit buffer
+| 9 | Master interrupt bits<br>Reset bits<br>Interrupt daisy chain
+| 10 | Transmit/receive control<br>Data encoding format
+| 11 | Receive and transmit clock control
+| 12 | Baud-rate generator time constant, low byte
+| 13 | Baud-rate generator time constant, high byte
+| 14 | Baud-rate generator control<br>Phase-locked loop control<br>Echo and loopback
+| 15 | External interrupt control status
+:::

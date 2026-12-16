@@ -1,0 +1,51 @@
+The alternate character set displays characters in either normal or inverse format. In normal
+format, you can get
+■ uppercase letters
+■ lowercase letters
+■ numbers
+■ special characters
+In inverse format, you can get
+■ MouseText characters
+■ uppercase letters
+■ lowercase letters
+■ numbers
+■ special characters
+
+You select the character sets by means of the alternate-text soft switch, SETALTCHAR,
+described earlier in this chapter in the section "Display Mode Switching." Table 4-10 shows
+the character codes in hexadecimal for the primary and alternate character sets in normal,
+inverse, and flashing formats.
+
+Each character on the screen is stored as one byte of display data. The low-order six bits
+make up the ASCII code of the character being displayed. The remaining two (high-order)
+bits select inverse or flashing format and uppercase or lowercase characters. In the primary
+character set, bit 7 selects inverse or normal format and bit 6 controls character flashing.
+In the alternate character set, bit 6 selects between uppercase and lowercase, according
+to the ASCII character codes, and flashing format is not available.
+
+
+■   Table 4-10      Display character sets
+                          Primary character set                  Alternate character set
+Hex
+values           Character type                            Character type          Format
+                                            Format
+
+                                            Inverse                                Inverse
+$00-$ IF         Uppercase letters
+                                            Inverse        Uppercase letters       Inverse
+$20-$3F          Special characters         Flashing       Special characters
+$40-$5F                                                    MouseText               Inverse
+                 Uppercase letters          Flashing
+$60-$7F          Special characters                        Lowercase letters       Inverse
+$80-$9F          Uppercase letters          Normal                                 Normal
+                                            Normal         Uppercase letters
+$AO-$BF          Special characters                        Special characters      Normal
+$CO-$DF          Uppercase letters
+                                            Normal                                 Normal       79
+                                                           Uppercase letters
+$EO-$FF          Lowercase letters          Normal         Lowercase letters       Normal
+
+
+
+                                                                 Chapter 4 The Video Displays
+
