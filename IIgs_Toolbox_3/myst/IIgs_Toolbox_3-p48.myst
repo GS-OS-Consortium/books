@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 48
+folio: "27-8"
+---
+
+::::{routine} $031D ACEShutDown
+Performs any housekeeping that is required to shut down the ACE Tool Set. Applications that use the ACE tools should always make this call before quitting. The application, not the ACE Tool Set, must allocate and deallocate direct-page space in bank zero.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+$1D03 | aceNotActive | ACE Tool Set not started up.
+:::
+
+:::{c}
+extern pascal void ACEShutDown();
+:::
+::::

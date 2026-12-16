@@ -1,0 +1,26 @@
+                 ResourceIDs in the $07FF rangeare reserved for system use. Ranges
+                 from $0800 through $FFFE are invalid. The following list summarizes
+                 the valid values for IDRange:
+
+                 IDRange        Lowest possible ID returned Highest possible ID returned
+
+                  $0000         $00000001 (zero is invalid)      $0000FFFF
+                  $0001         $00010000                        $0001FFFF
+                  $0002         $00020000                        $0002FFFF
+
+
+                                (and so on)
+
+
+                  $07FE         $07FE0000                        $07FEFFFF
+                  $07FF         Reserved for system use
+                  $0800-$FFFE Invalid range values
+                  $FFFF       $00000001                          $07FEFFFF
+                                (directs Resource Managerto allocate from any
+                                application range)
+
+
+
+
+45-74   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,54 @@
+Task record
+
+Figure 52-5 defines the new formatfor the task record. This new record layout includes
+several new fields, each of which is set by TaskMaster every time your program calls
+TaskMaster. For information on the old fields, see Chapter 25, “Window Manager,”in
+Volume2 of the Toolbox Reference.
+TaskMasterstill accepts task records in the old format; however, if your program uses any
+of the new TaskMasterfeatures (see description of wmTaskMask On next page), it must
+use the new record layout.
+
+
+   Figure 52-5 Task record definition
+
+
+
+ $00             wmWhat        —   Word—Sameas before
+ $02
+                wmMes sage         Long—Sameas before
+
+ $06
+                 wmWhen            Long—Sameasbefore
+
+ SOA
+                 wmWhere           Long—Sameas before
+ SOE           wmModifiers         Word—Sameas before
+ $10
+               wmTaskData          Long—Sameas before
+
+ $14
+       it]
+               wmTaskMask          Long—Flags controlling TaskMasterfunction
+
+ $18
+       rtd
+             wmLastClickTick       Long—System tick valueatlast mouseclick
+
+ $1C          wmClickCount         Word—Typeoflast click (single, double, triple)
+ SIE
+       IT]
+              wmTaskData2          Long—Additional TaskMaster retum data
+
+ $22
+              wmTaskData3          Long—aAdditional TaskMaster retum data
+
+ $26
+              wmTaskData4          Long—Additional TaskMaster return data
+
+ $2A         wmLastClickPt         Point—Location of last mouseclick
+
+
+
+
+                                                                 Chapter 52 Window Manager Update   52-17
+

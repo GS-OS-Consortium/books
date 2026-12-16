@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 919
+folio: "F-11"
+---
+
+## List Manager
+
+The following sections correct errors or omissions in Chapter 11, “List Manager,” in Volume 1 of the *Toolbox Reference*.
+
+### Clarifications
+
+The following items provide additional information about features previously described in Volume 1 of the *Toolbox Reference*.
+
+- The *Toolbox Reference* states that a disabled item of a list cannot be selected. In fact, a disabled item can be selected, but it cannot be highlighted. The List Manager provides the ability to select disabled (dimmed) items so that a user can, for instance, select a disabled command as part of a help dialog box. To make an item unselectable, make it inactive (see “List Manager Definitions” later in this appendix).
+- Any List Manager tool call that draws will change fields in the GrafPort record. If you are using List Manager tool calls, you must set up the GrafPort correctly and save any valuable GrafPort data before issuing the call.
+- Item text is now drawn in 16 colors in both 320 and 640 mode.
+- Previous versions of List Manager documentation do not clearly define the relationship between the `listView`, `listMemHeight`, and `listRect` fields in the list record. To understand this relationship, note that the following formula must be true for values in any list record:
+
+  (listView * listMemHeight) + 2 = listRect.v2 = listRect.v1
+
+  If you set `listView` to 0, the List Manager automatically adjusts the `listRect.v2` field and sets the `listView` field so that this formula holds. Note that if you pass a 0 value for `listView`, the bottom boundary of `listRect` may change slightly.

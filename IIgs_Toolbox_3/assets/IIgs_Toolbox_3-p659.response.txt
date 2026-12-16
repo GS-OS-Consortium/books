@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 659
+folio: "49-41"
+---
+
+#### TEStyle
+
+This structure defines the font and color characteristics of a style of text in the TextEdit record.
+
+The `TEFormat` structure contains one or more `TEStyle` structures, each of which defines a unique text style used somewhere in the record text. Figure 49-5 shows the layout of the `TEStyle` structure.
+
+:::{figure} figures/testyle-layout.png
+:label: fig-testyle-layout
+TEStyle layout
+:::
+
+:::{record} TEStyle layout
+:label: fig-testyle-layout-record
+- ["$00", long, fontID, ""]
+- ["$04", word, foreColor, ""]
+- ["$06", word, backColor, ""]
+- ["$08", long, userData, ""]
+:::
+
+**fontID:** Font Manager font ID record identifying the font of the text. See Chapter 8, “Font Manager,” in Volume 1 of the *Toolbox Reference* for more information about font IDs.
+
+**foreColor:** Foreground color for the text. Note that all bits in TextEdit color words are significant. TextEdit generates QuickDraw II color patterns by replicating a color word the appropriate number of times for the current resolution (8 times for 640 mode, 16 times for 320 mode). See Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for more information on QuickDraw II patterns and dithered colors.
+
+**backColor:** Background color for the text.
+
+**userData:** Application-specific data.

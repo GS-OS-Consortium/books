@@ -1,0 +1,29 @@
+C                 extern pascal void SFPMultiGet2 (whereX,                   whereyY,
+                                 itemDrawPtr,       promptRefDesc,        promptRef,
+                                 filterProcPtr,        typeListPtr,       dialogTempPtr,
+                                 dialogHookPtr,        replyPtr);
+
+                  Pointer        itemDrawPtr,       filterProcPtr,        typeListPtr,
+                                 dialogTempPtr,        dialogHookPtr,        replyPtr;
+                  Word           wherexX,    whereY,    promptRefDesc;
+                  Long           promptRef;
+
+itemDrawPtr       Pointer to a custom item-drawing routine, as described in “Custom
+                  Item-Drawing Routines”earlier in this chapter.
+promptRefDesc     Thetype of reference in promptRef.
+                  $0000        Reference in promptRef is a pointer to a Pascal string
+                  $0001        Reference in promptRefis a handle of a Pascalstring
+                  $0002        Reference in promptRefis the resource ID of a Pascal string
+
+filterProcPtr     Pointer to a new-style filter procedure, as described in “New Filter
+                  Procedure Entry Interface” earlier in this chapter.
+dialogTempPtr, dialogHookPtr
+                  For more information about these fields, see the discussion of the
+                  SFPPutFile call in Chapter 22, “Standard File Operations ToolSet,”
+                  in Volume2 of the Toolbox Reference.
+
+
+
+
+                                    Chapter 48 Standard File Operations Tool Set Update      48-35
+

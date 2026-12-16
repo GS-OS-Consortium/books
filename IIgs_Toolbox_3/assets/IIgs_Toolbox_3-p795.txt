@@ -1,0 +1,46 @@
+New Window Managercalls
+
+The following tool calls have been added to the Window Managersince the publication of
+the first two volumes of the Toolbox Reference.
+
+
+
+
+AlertWindow                $590E
+
+Creates an alert window that displays a message referred to by alertStrRef. The subStrPtr
+parameter points to an array of substitution strings for use with substitution characters.
+The substitution strings can be either C or Pascal strings, as specified by alertFlags. For
+more detailed information, see “Alert Windows” earlier in this chapter.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+               Space               Word—Spacefor result
+             alertFlags            Word—Flag word forcall
+    —-      subStrPtr        —-    Long—Pointer to substitution array
+
+    -        alertStrRef     -     Long—Referenceto alert string; alertFlags indicates type
+                                   <—SP
+
+Stack after call
+
+
+         Previous contents
+
+              Result               Word—Button numberselected (0 relative, in order created)
+                                   <—SP
+
+
+
+Errors                 None
+
+
+
+
+                                                        Chapter 52 Window Manager Update       52-21
+

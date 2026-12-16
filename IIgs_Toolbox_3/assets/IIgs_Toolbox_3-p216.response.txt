@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 216
+folio: "33-2"
+---
+
+## Clarification
+
+This section presents new information about the {call}`Long2Dec` Integer Math tool call.
+
+- The {call}`Long2Dec` Integer Math tool call now correctly handles input long values whose low-order three bytes are set to zero.

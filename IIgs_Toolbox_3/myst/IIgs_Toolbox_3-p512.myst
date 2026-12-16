@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 512
+folio: "45-40"
+---
+
+::::{routine} $091E CreateResourceFile
+Initializes a resource fork with no resources. If necessary, `CreateResourceFile` creates the file to contain the resource fork. The specific actions performed by this call depend on the state of the specified input file.
+
+:::{grid}
+No file of specified name | Create file with specified *auxType*, *fileType*, *fileAccess*, and *fileName*. Create and initialize resource fork.
+File with no resource fork | Create and initialize resource fork.
+File with empty resource fork | Initialize resource fork.
+File with nonempty resource fork | Return `resForkUsed` error.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, auxType, "GS/OS auxiliary file type (used only if file does not exist)"]
+- [word, fileType, "GS/OS file type (used only if file does not exist)"]
+- [word, fileAccess, "GS/OS file access (used only if file does not exist)"]
+- [long, fileName, "Pointer to GS/OS class 1 input pathname for resource file"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E01 | resForkUsed | Resource fork not empty.
+GS/OS errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void CreateResourceFile (auxType, fileType, fileAccess, fileName);
+
+Long auxType, fileName;
+Word fileType, fileAccess;
+:::
+::::

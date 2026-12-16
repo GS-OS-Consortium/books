@@ -1,0 +1,28 @@
+resource   rControlTemplate      (MainText)     {
+       MainText,                      /* control id */
+       {2,4,42, 456},                 /* control rectangle */
+       EditTextControl { {            /* control type */
+              0x0000,                 /* flag */
+              fCtlCanBeTarget+fCtlWantEvents+fctlProcRefNotPtr+
+                      fCtliIsMultiPart,
+                                      /* more flags */
+              0,                      /*   ref con */
+              fReadOnly+fDrawBounds,
+                                      /*   text flags */
+              {OxFFFF, OxFFFF, OxFFFF, OxFFFF},
+                                      /*   indent rect */
+              OxFFFFFFFF,             /* vert bar */
+              0,                      /* vert amount */
+              0,                      /* hor bar */
+              0,                      /*   hor amount */
+              0,                      /* style ref */
+              dataIsTextBlock+RefIsResource*8,
+                                      /* text descriptor */
+              MainText,               /* text ref */
+              0                       /* text size (not used)   */
+
+
+
+
+G-10   Apple IIGS Toolbox Reference, Volume 3
+

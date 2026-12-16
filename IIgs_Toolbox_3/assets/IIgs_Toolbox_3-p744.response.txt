@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 744
+folio: "49-126"
+---
+
+:::{table} Table 49-2 TextEdit data structures
+| Name | Offset/Value Type | Description
+|---|---|---
+:::
+
+TEColorTable
+
+:::{record} TextEdit data structures
+- ["$0000", word, contentColor, "Color used for inside of boundary rectangle"]
+- ["$0002", word, outlineColor, "Color used for outline drawn around text"]
+- ["$0008", word, vertColorDescriptor, "Type of reference in vertColorRef"]
+- ["$000A", long, vertColorRef, "Reference to color table for vertical scroll bar"]
+- ["$000E", word, horzColorDescriptor, "Type of reference in horzColorRef"]
+- ["$0010", long, horzColorRef, "Reference to color table for horizontal scroll bar"]
+- ["$0014", word, growColorDescriptor, "Type of reference in growColorRef"]
+- ["$0016", long, growColorRef, "Reference to color table for size box"]
+:::
+
+:::{note} All of the bits in each TEColorTable color word are significant. TextEdit forms color patterns by replicating the appropriate color word the appropriate number of times to form a QuickDraw II pattern.
+:::
+
+TEFormat (format structure)
+
+:::{record} TextEdit data structures
+- ["$0000", word, version, "Version number of format structure—value must be $0000"]
+- ["$0002", long, rulerListLength, "Size in bytes of theRulerList array"]
+- ["$0006", word, theRulerList, "Array of TERuler structures"]
+- ["$0008", long, styleListLength, "Size in bytes of theStyleList array"]
+- ["$000C", word, theStyleList, "Array of TEStyle structures"]
+- ["$000E", long, numberOfStyles, "Number of entries in theStyles array"]
+- ["$0012", word, theStyles, "Array of StyleItem structures"]
+:::

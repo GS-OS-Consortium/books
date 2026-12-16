@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 259
+folio: "37-15"
+---
+
+## New Menu Manager data structures
+
+The new Menu Manager calls allow you to define menus using **templates**, analogous to the templates used by the {call}`NewControl2` Control Manager tool call. These templates can be stored in fixed memory, in allocated memory referenced by handle, or in resources. When using any of these new calls, your program must specify the input data with the appropriate templates. The type of reference you use when you specify data for the Menu Manager governs how that data is later accessed. For example, if you originally specify the title for a menu with a handle, then anytime the system returns a reference to that menu title, the reference is a handle; similarly, your application must always refer to that title with a handle.
+
+:::{note} Note
+Any strings referenced in these data structure descriptions are Pascal strings. Note as well that all flag bit definitions are backward compatible. That is, no existing bits have been redefined. In addition, the `menuFlag` field is now defined as a word rather than a byte. The byte following the old `menuFlag` byte, `menuRes`, was never used and has been collapsed into `menuFlag`.
+:::
+
+### Menu item template
+
+Figure 37-7 shows the template that defines the characteristics of a menu item. Use it with new Menu Manager calls that require menu item templates.
+
+:::{record} MenuItemTemplate layout
+:label: fig-menuitemtemplate-layout
+- ["$00", word, version, "Version number for template; must be set to 0"]
+- ["$02", word, itemID, "Menu item ID"]
+- ["$04", byte, itemChar, "Primary keystroke equivalent character"]
+- ["$05", byte, itemAltChar, "Alternate keystroke equivalent character"]
+- ["$06", word, itemCheck, "Character code for checked items"]
+- ["$08", word, itemFlag, "Menu item flag word"]
+- ["$0A", long, itemTitleRef, "Reference to item title string"]
+:::
+
+**version** Identifies the version of the menu item template. The Menu Manager uses this field to distinguish between different revisions of the menu item template. Must be set to 0.

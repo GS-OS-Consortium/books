@@ -1,0 +1,50 @@
+Extended radio button control record
+
+Figure 28-26 shows the format of the extended control record for radio button controls.
+
+
+=     Figure 28-26                Extended radio button control record
+
+    S00 -                         _
+           —         ct lNext     — Long—Handle to next control; NIL for last control
+
+    S04                           4
+           —        ct lOwner     — Long—Pointer to window to whichcontrol belongs
+           —                      7
+    $08 !                             :
+        :            ctlRect          - Rectangle—Radio button boundary rectangle
+    $10              ctlFlag            Byte—Button visibility and family affinity
+    S11             ctlHilite           Byte—Currenttype ofhighlighting
+    $12 +           ctlvalue      + Word— if off; 1 if on
+    $14 -                         4
+        at           ctlProc      — Long—radioCont ro1=$84000000
+               —                  —
+
+    $18                           _
+      —             ctlAction     — Long—Pointerto custom procedure; NIL if none
+
+    s1C                           =
+               —     ctlData      — lLong—Referenceto radio buttontitle string
+
+    $20 -                         -
+        —           ct1RefCon     — Long—Reserved for application use
+
+
+               —     ctlColor     — Long—Optional color table reference; NIL if none
+
+    $28 |                                                          ;
+           ;         keyEquiv         : Block, $06 Bytes—Key equivalent record
+    sor |
+           .       ctlReserved        : Block, SOA bytes—Reserved
+
+    $38 L                         a
+        —             ctlID       — Long—Application-assigned ID
+
+    S3C }-         ct.MoreFlags   — Word—Additional controlflags
+    S$3E            ctlVersion    |     Word—Setto 0
+
+
+
+
+28-110 Apple IIGs Toolbox Reference, Volume3
+

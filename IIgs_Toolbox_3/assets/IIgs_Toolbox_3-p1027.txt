@@ -1,0 +1,46 @@
+BEGIN
+        num    := 1;
+        Size    := 0;
+        Long2Dec (num,      @str,     19,    true);
+        FOR count       := 1 to 19 DO
+           BEGIN
+                  IF   (strf{count]   =     '-')   OR
+                          ((str({count]       >=   '0')    AND   (strf[count]   <=   '9'))   THEN
+                         BEGIN
+                                  size      := size + 1;
+                                  LongToString[size])            := str[count];
+                         END;
+           END;
+        LongToString[(0]        := char(size);
+END;
+
+
+
+
+FUNCTION    IsToolError:        BOOLEAN;
+BEGIN
+        IsToolError      := FALSE;
+        if ToolErrorNum <> 0 then
+        IsToolError      := TRUE;
+END;
+
+
+PROCEDURE INC(VAR anIndex :            Integer);          {increase integer param by 1}
+BEGIN
+        anIndex    := anIndex +       1;
+END;
+
+
+PROCEDURE Dec(VAR anIndex:            Integer);         {decrease   integer param by         1}
+BEGIN
+        anIndex    := anIndex -       1;
+END;
+
+
+END.
+
+
+
+
+                                                          Appendix G Toolbox Code Example         G-91
+

@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 79
+folio: "28-19"
+---
+
+#### Tab routine
+
+Your control definition procedure receives the `ctlHandleTab` message when the user presses the Tab key while another control is the target. That control's definition procedure issues the {call}`MakeNextCtlTarget` tool call before sending this control message (see “Event Routine” earlier in this chapter). Your definition procedure receives the `ctlChangeTarget` control message before it receives the `ctlHandleTab` message.
+
+The control definition procedure should perform the appropriate actions in response to becoming the target as a result of a Tab keystroke rather than a mouse click. For example, in response to this message, LineEdit and TextEdit control definition procedures select all the text in the control in preparation for user input.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, ctlMessage, "ctlHandleTab message"]
+- [long, ctlParam, "Undefined"]
+- [long, theControlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::
+:::

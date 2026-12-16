@@ -1,0 +1,50 @@
+Using the MIDI Tool Set
+
+This section describes the basic steps involved in using the MIDI ToolSet to interact with
+external musical instruments. Following the initial overview discussion are several code
+examples demonstrating techniques for performing many key MIDI ToolSet functions.
+
+Figure 38-1 illustrates some ofthe relationships between a typical MIDI application, the
+MIDI Tool Set, MIDI device drivers, and the Apple MIDI Interface card.
+
+a Figure 38-1 MIDI application environment
+
+
+                                  Application
+                                                            ;
+                        !
+             MidiWritePacket                     MidiReadPacket
+
+
+
+
+                               Internal I/O buffers     !
+                        v
+
+                      Output                          Input
+                 buffering routine              buffering routine
+                                                        j
+
+           " pT |
+)                MIDI character                  MIDI character                   |
+|                output routine                   input routine                   |
+[| ____o poo oo gone Z
+ Device driver
+                                                                        MIDI                    “
+                                                                      interface
+
+
+
+                                                                aD
+                                                                    0 00 0c0000       oooo000   =—=C—
+
+
+
+
+                                                      External MIDI device
+
+
+
+
+                                                                                        Chapter 38 MIDI Tool Set   38-5
+

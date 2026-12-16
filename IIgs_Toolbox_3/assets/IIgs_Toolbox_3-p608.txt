@@ -1,0 +1,44 @@
+SFPGetFile2               $1017
+
+Displays a custom OpenFile dialog box and returns information aboutthe file selected by
+the user. This call differs from sFGet File in that it uses class 1 GS/OScalls, thereby
+allowing selection ofa file with a full name length of up to 763 characters.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             whereX                    Word—x coordinate of upper-left corner of dialog box
+             whereY                    Word—y coordinate of upper-left corner of dialog box
+    -     itemDrawPtr -                Long—Pointer to item-drawing routine; NIL for none
+         promptRefDesc                 Word—Typeof reference in promptRef
+    -      promptRef        -          Long—Reference to Pascal string for file prompt
+
+    — ffilterProcPtr -                 Long—Pointerto filter procedure; NIL for none
+
+    —      typelistPtr      -          Long—Pointerto type list record; NIL for none
+
+    — dialogTempPtr -                  Long—Pointer to dialog box template
+
+    — dialogHookPtr -                  Long—Pointerto routine to handle item hits
+
+    -        replyPtr       —-         Long—Pointer to new-style reply record
+                                       <—SP
+Stack aftercall
+
+
+    | Previous contents |
+    |                            |     <—SP
+
+Errors                   $1701       badPromptDesc             Invalid promptRefDescvalue.
+                         $1704       badReplyNameDesc          Invalid nameRefDesc valuein
+                                                               the reply record.
+                         $1705       badReplyPathDesc          Invalid pathRefDesc value in
+                                                               the reply record.
+                         GS/OSerrors                           Returned unchanged.
+
+ 48-32     Apple IIGs Toolbox Reference, Volume3
+

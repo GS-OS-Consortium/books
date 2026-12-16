@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 87
+folio: "28-27"
+---
+
+::::{routine} $3010 GetCtlHandleFromID
+Retrieves the handle to the control record for a control with a specified `ctlID` field value.
+The `ctlID` field is an application-defined tag for a control. Set the `ctlID` field with the
+{call}`SetCtlID` or {call}`NewControl2` tool call; read the contents of the `ctlID` field with
+{call}`GetCtlID`.
+
+If an error occurs, the returned handle is undefined.
+
+This call is valid only for extended controls.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [long, ctlWindowPtr, "Pointer to window for control list search; NIL = top window"]
+- [long, ctlID, "ID value for desired control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlHandle, "Handle for specified control"]
+- sp
+:::
+:::
+
+:::{errors}
+$1004 | noCtlError | No controls in window.
+$1005 | noExtendedCtlError | No extended controls in window.
+$1009 | noSuchIDError | The specified ID cannot be found.
+$100C | noFrontWindowError | There is no front window.
+:::
+
+:::{c}
+extern pascal Long GetCtlHandleFromID (ctlWindowPtr,
+             ctlID);
+
+Pointer      ctlWindowPtr;
+Long         ctlID;
+:::
+::::

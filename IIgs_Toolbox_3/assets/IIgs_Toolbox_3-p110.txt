@@ -1,0 +1,41 @@
+Check box control template
+
+Figure 28-4 shows the template that defines a check box control.
+
+
+a     Figure 28-4 Control template for check box controls
+
+    $00               pCount             Word—Parameter countfor template: 8, 9, or 10
+    $02                             a
+          pare          ID          =    Long—Application-assigned control ID
+    $06
+          :            rect             - Rectangle—Boundary rectangle for control
+    SOE |L                          —
+              —       procRef       7     Long— checkBoxCont rol =$82000000
+
+                                          Word—Highlightand controlflags for control
+    $14              moreFlags      =     Word—Additionalcontrolflags
+    $16                             7
+              C        refCon       _     Long—Application-defined value
+    SIA[_                           a
+              —      titleRef       =     Long—Referencetotitle of box
+    SIE             initialValue    —     Word—Initial box setting: 0 for clear, 1 for checked
+    $20                             —
+              —    *colorTableRef   —     Long—Referenceto colortable for control (optional)
+
+    $24
+                   *keyEquivalent         Block, 6 bytes—Keystroke equivalent data (optional)
+
+
+
+
+Defined bits for flag are
+Reserved                                 bits 15-8         Must besetto 0.
+ctlinvis                                 bit 7             0 = Visible, 1 = Invisible.
+Reserved                                 bits 6-0          Mustbesetto 0.
+
+
+
+
+28-50             Apple IIGs Toolbox Reference, Volume 3
+

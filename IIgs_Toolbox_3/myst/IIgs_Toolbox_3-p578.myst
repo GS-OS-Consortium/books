@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 578
+folio: "48-2"
+---
+
+### New features of the Standard File Operations Tool Set
+
+This section explains new features of the Standard File Operations Tool Set.
+
+- The Standard File Operations Tool Set now uses class 1 calls to fully support GS/OS. As a result, new tool set calls accept full {iigs}`Apple IIGS` GS/OS filenames and pathnames:
+
+  - A total of 13,107 files, with a total of up to 64 KB of name strings, can reside in a single folder.
+  - A filename can now contain up to 253 characters.
+  - A pathname can now contain up to 508 characters.
+
+  New applications should use the new tool set calls to gain access to this functionality.
+
+:::{note} Since old Standard File Operations Tool Set calls use the new, longer filenames and pathnames internally, it is possible for an old-style Get or Put call to access an AppleShare file with a name that is more than 15 characters long. In this case, the system truncates the filename in the reply record. If necessary, the pathname is also truncated. Note, however, that if the pathname will fit in the reply record, then it is returned intact, regardless of the length of the filename portion of the path. As a result, this representation of the filename may exceed 15 characters. Although this allows the application to open the file, programs that cannot accept a filename with more than 15 characters may not function predictably.
+:::
+
+- The Standard File Operations Tool Set now uses the List Manager for some internal functions, freeing up memory for application use.
+- The Standard File Operations Tool Set now requires that there be at least four pages of RAM available on the application stack (three for the List Manager and one for the Standard File Operations Tool Set itself).
+- The new tool calls use prefixes differently. These calls first check prefix 8 for a valid path. If prefix 8 is valid, the routines use that path. If not, they check prefix 0. If prefix 0 is valid, the routines copy it to prefix 8, then use it. If prefix 0 is also invalid, the search continues to the next volume.
+
+  Whenever the user changes the pathname, even in a Standard File dialog box that is subsequently canceled, the new path is placed in prefix 8. In addition, this current path is placed into prefix 0, if it fits. If the path will not fit, prefix 0 is left unchanged and contains the last legitimate pathname entered.
+
+  Internally, both old and new Standard File calls use prefix 8, allowing up to 508 characters in the pathname. However, the Standard File Operations Tool Set displays a warning if, as a result of an old call, a pathname longer than 64 characters will be created.

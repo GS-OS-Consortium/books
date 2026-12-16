@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 711
+folio: "49-93"
+---
+
+::::{routine} $1A22 TEInsert
+Inserts a block of text before the current selection in a TextEdit record and redraws the text screen. Your program specifies the text and style data to be inserted and the `TERecord` for the record. {call}`TEInsert` then inserts the text and style data at the current selection.
+
+This call does not affect the Clipboard.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, textDescriptor, "Word—The format for text stored at textRef"]
+- [long, textRef, "Long—Reference to the input text buffer"]
+- [long, textLength, "Long—Length of the buffer referred to by textRef"]
+- [word, styleDescriptor, "Word—The type of reference stored in styleRef"]
+- [long, styleRef, "Long—Reference to TEFormat structure defining style for text"]
+- [long, teH, "Long—Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The `teH` parameter does not refer to a valid `TERecord`.
+$220C | teInvalidTextBox2 | The `LETextBox2` format codes were inconsistent.
+Memory Manager errors | | Returned unchanged.
+:::
+::::

@@ -1,0 +1,18 @@
+SeqAllNotesOff              SODIA
+
+Switches off all notes that are playing but does not stop the sequence. Thus, any notes
+that are held are turned off, but the sequence continues. Usethis call to silenceall
+instrument voices temporarily while a sequenceis active. If the high bit of the mode
+parameter to the SeqStartUpcall wasset to 1, then the Note Sequenceralso turnsoffall
+external MIDI notes of whichit is aware.
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+Errors             None
+
+C                  extern pascal void SegAllNotesOff () ;
+
+
+
+
+ 40-48   Apple IIGs Toolbox Reference, Volume 3
+

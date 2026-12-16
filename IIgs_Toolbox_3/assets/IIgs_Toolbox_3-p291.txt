@@ -1,0 +1,50 @@
+TLStartUp();                                         /* Tool Locator startup */
+AppID = MMStartUp();                                 /* Memory Manager startup */
+
+/* allocate direct pages for tools */
+ZeroPageHandle = NewHandle((long)                  TotalDP,
+                               (word)        AppID,
+                               (word)        attrBank    |    attrPage   |   attrFixed
+                                        |}    attrLocked,
+                               (long)        0);
+ZeroPagePtr = *ZeroPageHandle;
+
+
+EMStartUp ( (word) (ZeroPagePtr + DPForEventMgr),                  (word)    0,
+               (word)   0,
+               (word)   640,
+               (word)   0,
+               (word)   200,
+               (word)   AppID );
+
+
+LoadTools (&ToolTable) ;                            /* load RAM-based tools */
+
+
+SoundStartUp( (word) (ZeroPagePtr + DPForSound) );
+NSStartUp(0,   OL);
+MidiStartUp(AppID,      (word) (ZeroPagePtr + DPForMidi) );
+                                                    /* load device driver */
+DriverInfo.slot = 2;                                /* use the modem port */
+DriverInfo.external = 0;                            /* internal slot */
+strcpy (DriverInfo.file,       "\p*/system/drivers/apple.midi") ;
+MidiDevice (miLoadDrvr, &DriverInfo) ;
+
+/* allocate input and output buffers */
+InBufInfo.bufSize = 0;                              /* default size */
+InBufInfo.address       0;                          /* MIDI Tool Set will
+                                                       allocate the buffer and
+                                                       set its actual address */
+MidiControl (miSetInBuf,       &InBufInfo) ;
+OutBufInfo.bufSize = 0;                             /* default size */
+OutBufInfo.address = 0;                             /* MIDI Tool Set will
+                                                       allocate the buffer and
+                                                       set its actual address */
+MidiControl (miSetOutBuf,       &OutBufInfo) ;
+/* end of StartupTools()        */
+
+
+
+
+                                                         Chapter 38 MIDI Tool Set    38-15
+

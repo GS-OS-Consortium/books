@@ -1,0 +1,50 @@
+TESetSelection                    $1D22
+
+Sets the current selection for a TextEdit record. Your program specifies the starting and
+ending text byte offsets for the selection and the TERecordfor the record.
+TESetSelection then updates the record accordingly.
+If the ending offset value is less than the starting value, TESet Selection automatically
+swaps them.If either offset is beyond the end ofthe text for the record,it is reset to the
+offset for the last character.
+
+Parameters
+
+Stack before call
+
+
+          Previous contents
+
+      — selectionStart -               Long—Starting offset value
+
+      — selectionEnd -                 Long—Endingoffset value
+
+      -         teH           ~        Long—Handle of TERecord in memory;NIL for active record
+                                       <—SP
+
+Stack after call
+
+
+          Previous contents |
+
+                                       <—SP
+
+
+
+Errors                 $2202        teNotStarted              TextEdit has not been started.
+                       $2203        teInvalidHandle           The teH parameter does notrefer
+                                                              to a valid TERecord.
+
+C                      extern pascal void TESetSelection(selectionStart,
+                                       selectionEnd,     teH);
+
+                       Pointer         selectionStart,      selectionEnd;
+                       Long            teH;
+
+teH                    The TextEdit record for the operation. If your program specifies a
+                       NIL value, TextEdit works with the target TextEdit record.If there is
+                       no target record, TextEdit does nothing and returns immediately to
+                       your program.
+
+
+49-116 Apple IIGs Toolbox Reference, Volume 3
+

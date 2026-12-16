@@ -1,0 +1,60 @@
+Starting up the MIDI ToolSet
+
+The MidiStartUpcall takes two arguments: a word containing the Memory Manager ID
+numberof the application that is starting up the tools and a word containing the address
+of a three-page memory block in bank zero. The three-page block is used as the MIDI
+Tool Set’s direct-page area, and it must be aligned on a page boundary.
+
+ F
+
+ HF   StartupTools ()
+ FF
+
+ +    Starts up the MIDI Tool Set and all of the tools it
+ +       requires.     For readability,         this subroutine is presented
+ +       without the error-checking that would normally be performed
+ +       after each tool         is   started   (call?).
+ +
+
+
+
+
+/* direct page use */
+#define DPForSound                    0x0000               /*   needs 1 */
+#define DPForMidi                     0x0100               /*
+                                                                needs 3 */
+#define DPForEventMgr                 0x0400               /*
+                                                                needs 1 */
+#define TotalDP                       0x0500               /*   total direct page use */
+
+static word AppID;                                              Apps Memory Manager ID */
+
+void
+StartupTools ()
+ {
+         static struct       {
+                 word NumberOfTools;
+                 word Table[5*2]);
+         } ToolTable = {
+                 Sy                                        /*
+                                                                number of tools in list */
+                 1,    0x0101,                             /*
+                                                                Tool Locator */
+                 2,    0Ox0101,                            /*
+                                                                Memory Manager */
+                 8,    miSTVer,                            /*   Sound Tools */
+                 25,   miNSVer,                            /*   Note Synthesizer */
+                 miToolNum,       0x0000                   /*
+                                                                Midi Tool Set */
+         he
+         MiDriverInfo DriverInfo;                          /*   device driver info         */
+         MiBufInfo InBufInfo, OutBufInfo;                  /*
+                                                                I/O buffer information */
+         handle ZeroPageHandle;
+         ptr ZeroPagePtr;
+
+
+
+
+ 38-14   Apple IIGs Toolbox Reference, Volume 3
+

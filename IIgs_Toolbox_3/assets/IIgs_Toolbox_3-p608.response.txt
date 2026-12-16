@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 608
+folio: "48-32"
+---
+
+::::{routine} $1017 SFPGetFile2
+Displays a custom Open File dialog box and returns information about the file selected by the user. This call differs from {call}`SFGetFile` in that it uses class 1 GS/OS calls, thereby allowing selection of a file with a full name length of up to 763 characters.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whereX, "x coordinate of upper-left corner of dialog box"]
+- [word, whereY, "y coordinate of upper-left corner of dialog box"]
+- [long, itemDrawPtr, "Pointer to item-drawing routine; NIL for none"]
+- [word, promptRefDesc, "Type of reference in promptRef"]
+- [long, promptRef, "Reference to Pascal string for file prompt"]
+- [long, filterProcPtr, "Pointer to filter procedure; NIL for none"]
+- [long, typeListPtr, "Pointer to type list record; NIL for none"]
+- [long, dialogTempPtr, "Pointer to dialog box template"]
+- [long, dialogHookPtr, "Pointer to routine to handle item hits"]
+- [long, replyPtr, "Pointer to new-style reply record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1701 | badPromptDesc | Invalid {iigs}`promptRefDesc` value.
+$1704 | badReplyNameDesc | Invalid {iigs}`nameRefDesc` value in the reply record.
+$1705 | badReplyPathDesc | Invalid {iigs}`pathRefDesc` value in the reply record.
+GS/OS errors | | Returned unchanged.
+:::
+::::

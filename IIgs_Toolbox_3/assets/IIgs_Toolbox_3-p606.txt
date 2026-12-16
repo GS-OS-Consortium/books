@@ -1,0 +1,49 @@
+SFMultiGet2              $1417
+
+Displays the standard Open Multifile dialog box and returns information aboutthefile or
+files selected by the user. The call returnsfile selection information in a multifile reply
+record. Note that folders may be includedin thelist of returned files; your program should
+check the file type field before using any retumedfilenames.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             whereX                   Word—x coordinate of upper-left corner of dialog box
+             whereY                   Word—y coordinate of upper-left corner of dialog box
+         promptRefDesc                Word—Typeof reference in promptRef
+    -      promptRef        -         Long—Reference to Pascalstring for file prompt
+
+    - filterProcPtr —-                Long—Pointertofilter procedure; NIL for none
+
+    -      typelistPtr      —-        Long—Pointerto typelist record; NIL for none
+
+    -       replyPtr        -         Long—Pointer to multifile reply record
+                                       <—SP
+
+Stack after call
+
+
+    | Previous contents |
+                                 |     <—SP
+
+
+
+Errors                 $1701         badPromptDesc            Invalid promptRefDesc value.
+
+C                      extern pascal void SFMultiGet2(wherexX, wherey,
+                                       promptRefDesc,      promptRef,     filterProcPtr,
+                                       typeListPtr,     replyPtr);
+
+                       Pointer         filterProcPtr,      typeListPtr,        replyPtr;
+                       Word            whereX,   whereY,    promptRefDesc;
+                       Long            promptRef;
+
+
+
+
+48-30     Apple IIcs Toolbox Reference, Volume 3
+

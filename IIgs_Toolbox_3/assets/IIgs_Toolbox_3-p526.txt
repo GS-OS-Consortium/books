@@ -1,0 +1,48 @@
+LoadAbsResource                   S$271E
+
+
+Loads a resource into a specified absolute memory location. Your program specifies the
+type and ID ofthe resource to load, the memory location into which the Resource
+Manageris to load the resource, and the maximum numberofbytes to load. Note that the
+resAbsLoad flag in theattributes word for the desired resource mustbesetto 1.
+
+
+@ Note: This call does not respect the disk load setting maintained by the
+  SetResourceLoadtoolcall.
+
+
+
+A Warning              Most applications will not have to issue this call. To usethis call you
+                       must have a thorough understanding of absolute memory.Issuing this
+                       call with an incorrectly set loadAddress parameterwill corrupt system
+                       memory. a
+
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+     -        Space          -        Long—Spacefor result
+
+     -     loadAddress       -        Long—Address at which to load resource
+
+     -       maxSize         -        Long—Maximum numberofbytes to load
+           resourceType               Word—Type of resource to find
+     -       resourceID      -        Long—ID ofresourceto find
+                                      <—SP
+ Stack after call
+
+
+         Previous contents
+
+     -      resourceSize     —-       Long—Size of resource on disk
+                                      <—SP
+
+
+
+
+ 45-54     Apple IIcs Toolbox Reference, Volume3
+

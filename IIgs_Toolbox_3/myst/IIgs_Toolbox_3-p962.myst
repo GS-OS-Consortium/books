@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 962
+folio: "G-26"
+---
+
+```
+resource rControlTemplate (Radio3) {
+       Radio3,                          /* control id */
+       {BLine4+20,LeftEdge3,0,0},
+                                 /* control rect */
+       RadioControl{{                   /* control type */
+              0,                /* flag */
+              fCtlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                        /* more flags */
+              0,                        /* ref con */
+              Radio3,                   /* title ref */
+              0,                        /* initial value */
+              0,                        /* color table not used */
+              {"K","k",0,0}             /* key equiv */
+       }};
+};
+
+resource rpString (Radio3) {
+       "Radio Three (K)"
+};
+
+resource rControlTemplate (Radio4) {
+       Radio4,                          /* control id */
+       {BLine4+30,LeftEdge3,0,0},
+                                        /* control rect */
+       RadioControl{{                   /* control type */
+                 0,                     /* flag */
+                 fCtlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                        /* more flags */
+                 0,                     /* ref con */
+                 Radio4,                /* title ref */
+                 0,                     /* initial value */
+                 0,                     /* color table not used */
+                 {"L","l",0,0}          /* key equiv */
+       }};
+};
+
+resource rpString (Radio4) {
+        "Radio Four (L)"
+};
+```

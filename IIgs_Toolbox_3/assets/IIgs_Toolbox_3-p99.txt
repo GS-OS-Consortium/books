@@ -1,0 +1,43 @@
+SetCtlID               $2B10
+
+Sets the ct 11D field in the control record of a specified control. The ct 11D field is an
+application-defined tag for a control. Your application can usethis field in many ways.
+For example, since the value of ct LID is known at compile time, you can construct
+efficient routing code for handling control messages for many different controls.
+Use the Get Ct LID Control Managercall to retrieve the contents ofthis field.
+If the specified control is not an extended control, an error is returned.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -        newID          -         Long—New ct 11D valuefor the control
+
+        -      ctlHandle        -         Long—Handle to control
+                                          <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |     <—SP
+
+
+Errors                   $1004          noCtlError                 No controls in window.
+                         $1007          notExtendedCtlError Action valid only for extended
+                                                                   controls.
+
+C                        extern pascal void SetCtlID(newID, ctlHandle) ;
+
+                         Long             newID;
+                         Handle           ctlHandle;
+
+
+
+
+                                                             Chapter 28 Control Manager Update   28-39
+

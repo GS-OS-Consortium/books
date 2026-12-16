@@ -1,0 +1,43 @@
+Patterns and phrases
+
+A pattern is any series of seqItems. The Note Sequencer plays melodies by carrying out the
+seqitem commands in specified patterns. A phrase is an ordered set of pointers to
+patterns or to other phrases. Because a phrase can contain pointers to other phrases, it is
+possible to nest phrases. The Note Sequencer supports up to 12 levels of phrase nesting.
+Phrases and patterns have a similar layout. Both phrases and patterns are preceded by a
+long word header. For phrases, this headeris set to 1; for patterns, the headeris setto 0.
+The Note Sequencercan distinguish between phrases and patterns by examiningthis
+headervalue. The last long word in both phrases and patterns mustbe set to $FFFFFFFF
+andis called the phrase doneflag.
+When a program calls the Note Sequencerto play a sequence, the program passes a
+parameter containing a handleto thefirst byte of the top-level phrase. This phrase
+consists of an ordered series of pointers to the patterns or phrases to be played, followed
+by a phrase doneflag marking the end of the phrase.
+
+Each pattern consists of an ordered series of seqitems. The seqltems describe the
+characteristics of each note to be played in the sequence. Control and register commands
+allow the characteristics of the notes to be modified and also allow the programmerto
+build complex sequences by using conditional looping and branching.
+The following paragraphs introduce a sample phrase and a samplepattern, so that you can
+see the similarities in their structure.
+A phraseis identified by a header value of1.
+topPhrase          dc       i12'0001'                ;   low word
+                   dc       i2'0000'                 ; high word
+
+The phrase bodyconsists of a series of pointers. Each pointer can point either to other
+phrasesor to patterns, which are sequences of executable seqItems. Here is an example:
+                   dc       i4'phrasel'
+                   dc       i4'patterni'
+                   dc       14'phrase2'
+
+ A phrase always ends with a phrase doneflag.
+                  de      i4'SFFFFFFFF'!
+ A pattern is identified by a header value of0.
+ patternl          dc       i12'0000'                ;   low word
+                   dc       i2'0000'                 ; high word
+
+
+
+
+ 40-26    Apple IIGs Toolbox Reference, Volume 3
+

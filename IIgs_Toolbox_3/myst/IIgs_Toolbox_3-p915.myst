@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 915
+folio: "F-7"
+---
+
+#### Dialog Manager
+
+The following section corrects errors or omissions in Chapter 6, “Dialog Manager,” in Volume 1 of the *Toolbox Reference*.
+
+### Error corrections
+
+This section documents errors in Chapter 6, “Dialog Manager,” in Volume 1 of the *Toolbox Reference*.
+
+- A statement about {call}`SetDItemType` on page 6-82 of Volume 1 of the *Toolbox Reference* is in error. This call is *not* used to change a dialog item to a different type. In fact, {call}`SetDItemType` should be used only to change the *state* of an item from enabled to disabled or vice versa.
+- An entry in Table 6-3 on page 6-12 of Volume 1 of the *Toolbox Reference* is incorrect. The Dialog Manager does *not* support dialog item type values of `picItem` or `iconItem`.

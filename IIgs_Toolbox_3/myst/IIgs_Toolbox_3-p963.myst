@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 963
+folio: "G-27"
+---
+
+```
+resource rControlTemplate (Icon1) {
+      Icon1,                               /* control id */
+      {BLine4+20,LeftEdge1,BLine4+20+40,LeftEdge1+100},
+                                           /* control rect */
+      IconButtonControl { {                /* control type */
+            SquareButton,                  /* flag */
+    fCtlProcRefNotPtr+fCtlWantEvents+RefIsResource+tRefIsResource*$0010,
+                                           /* more flags */
+               0,                          /* ref con */
+               Icon1,                      /* icon ref */
+               Icon1,                      /* title ref */
+               0,                          /* color table not used */
+               0,                          /* display mode */
+                {"M","™m",0,0}             /* key equiv */
+      }};
+};
+
+resource rpString (Icon1) {
+      "Icon One (M)"
+};
+
+resource riIcon (Icon1) {
+      0x8000,                             /* kind */
+      20,                                 /* height */
+      28,                                 /* width */
+```

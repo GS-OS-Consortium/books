@@ -1,0 +1,49 @@
+Now,here are the templates for 320 mode:
+GetDialog320
+
+
+       dc.w       0,0,114,260                  Ne   drect of dialog    (320 mode)
+       dc.w       -1
+       dc.w       0,0                          =e   reserved word
+       dc.l       OpenBut 320                  me   item 1
+       dc.l       CloseBut320                  ~e   item 2
+       dc.l       NextBut320                   ™e   item 3
+       dce.l      CancelBut320                 =e   item 4
+       dc.l       Scro11320                    we   dummy item or ACCEPT button
+       dce.l      Path320                      ™e   item 6
+       dc.l       Files320                     me   item 7
+       dc.l       Prompt 320                   re   item 8
+       dc.l       0
+
+
+OpenBut 320
+       dc.w       1                            zitem #
+       dc.w       53,160,65,255                ;drect
+       dc.w       ButtoniItem                  ztype of item
+       dc.l       OpenStr                      z;item descriptor
+       dc.w       0,0                          j;item value & bit flags
+       dc.l       0                            s;color table ptr      (nil is default)
+
+
+CloseBut 320
+       dc.w       2                            zitem #
+       dc.w       71,160, 83,255               ;drect
+       dc.w       ButtonItem                   type of item
+       dc.l       CloseStr                    z;item descriptor
+       dc.w       0,0                         s;item value & bit flags
+       dc.l       0                           ;color table ptr       (nil is default)
+
+
+Next But 320
+       dc.w       3                           zitem #
+       dc.w       27,160,39,255               ;drect
+       dc.w       ButtonItem                  stype of item
+       dc.l       DriveStr                    sitem descriptor
+       dc.w       0,0                         zitem value & bit flags
+       dc.l       0                           ;color table ptr       (nil is default)
+
+
+
+
+                                   Chapter 48 Standard File Operations Tool Set Update   48-15
+

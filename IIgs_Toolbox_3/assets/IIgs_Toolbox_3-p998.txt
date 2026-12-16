@@ -1,0 +1,49 @@
+resource rMenu               (AppleMenulID)         {
+      AppleMenulID,
+      RefIsResource*MenuTitleRefShift+RefIsResource*ItemRefShift+
+                         fALlLowCache,
+      AppleMenulD,
+      { AboutID               };
+
+
+
+resource rMenu               (FileMenuID)       {
+      FileMenulID,
+      RefIsResource*MenuTitleRefShift+RefIsResource*ItemRefShift+
+                         fAllowCache,
+      FileMenulID,
+      { CloseID,
+      QuitID };
+
+
+
+resource rMenu               (EditMenuID)       {
+      EditMenulID,
+      RefIsResource*MenuTitleRefShift+RefIsResource*ItemRefShift+
+                         fALlLowCache,
+      EditMenulID,
+      {
+                         UndolID,
+                         Cut ID,
+                         CopyID,
+                         PastelID,
+                         ClearID
+
+
+
+
+resource        rMenulItem          (AboutID)       {
+      AboutID,
+      it)       ee
+            a        a
+
+
+      0,
+      RefIsResource*ItemTitleRefShift+fDivider,
+      About ID
+
+
+
+
+G62   Apple IIGs Toolbox Reference, Volume 3
+

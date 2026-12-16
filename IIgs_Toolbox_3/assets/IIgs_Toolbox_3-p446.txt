@@ -1,0 +1,33 @@
+PrGetPrinterDvrName                   $2813
+
+Returns the namestring for the currently selected printer driver.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -      Long—Spaceforresult
+                                   <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    — prtDurNamePtr -              Long—Pointerto printer driver namestring (Pascal string)
+                                   <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Pointer PrGetPrinterDvrName() ;
+
+
+
+
+42-12     Apple IIcs Toolbox Reference, Volume 3
+

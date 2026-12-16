@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 676
+folio: "49-58"
+---
+
+#### SuperItem
+
+Defines an individual item within a SuperBlock. Figure 49-11 shows the layout of the SuperItem structure.
+
+:::{record} SuperItem layout
+:label: fig-49-11
+- ["$00", long, length, "length"]
+- ["$04", long, data, "data"]
+:::
+
+**length** The number of text characters in the TextEdit record that are affected by this SuperItem. A value of $FFFFFFFF indicates that this item is not currently used.
+
+**data** The actual data for the item.

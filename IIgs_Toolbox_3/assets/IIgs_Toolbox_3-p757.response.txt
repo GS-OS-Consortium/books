@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 757
+folio: "51-3"
+---
+
+### Tool set startup and shutdown
+
+The Tool Locator now provides calls that automatically start and stop specified tool sets in the correct order. These calls, `StartUpTools` and `ShutDownTools`, are documented in "New Tool Locator Calls" later in this chapter.
+
+The `StartUpTools` call performs the following steps during startup processing:
+
+1. It starts the Resource Manager.
+2. It opens the resource fork for the current application in read-only mode.
+3. It obtains memory for the application's direct page.
+4. It starts the tools specified in the input `StartStop` record; then it updates the `StartStop` record as appropriate.
+5. It returns the `StartStop` record reference to the calling program.
+
+Your application must pass this returned `StartStop` record reference to `ShutDownTools` at tool shutdown time.
+
+The `StartUpTools` call sets some tool set default values for you. If these values are not appropriate for your application, you should change them by issuing the appropriate tool calls after `StartUpTools` has returned:
+
+QuickDraw II | Started with the video mode from the input `StartStop` record—the {call}`QDStartUp` `maxWidth` parameter is set to 160 bytes.
+---|---
+QuickDraw II Auxiliary | System calls {call}`WaitCursor`; your application must change the cursor to an arrow before accepting user input.
+Event Manager | Queue size set to 20, maximum mouse clamp set to either 320 or 640, depending on the video mode specified in the `StartStop` record.
+Note Sequencer | Update rate set to 0 (use default Note Synthesizer rate), increment set to 20, and interrupts have been disabled (the system calls {call}`StopInts`). Your program must use {call}`StartInts` to enable interrupts. The Note Sequencer automatically starts the Sound Tool Set and the Note Synthesizer if you have not included them in your `StartStop` record.

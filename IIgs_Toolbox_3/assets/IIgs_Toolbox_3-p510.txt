@@ -1,0 +1,43 @@
+CountResources                  $221E
+
+Counts the numberofresources of a specified typein all resource files available to the
+calling program in its search sequence. Your program specifies the resource type to be
+counted. The Resource Managercounts all resources of that type in open resourcefiles
+available to your program,including the system resourcefile,if it is in the search
+sequence.
+
+@ Note: This call can be very slow when you have manyresourcesor resource files. Do not
+  issue this call in time-critical procedures.
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -      Long—Spacefor result
+          resourceType              Word—Resource type to be counted
+                                    <—SP
+Stack after call
+
+
+        Previous contents
+
+    — totalResources —-             Long—Numberof resources of specified type
+                                    <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Long CountResources (resourceType) ;
+
+                     Word           resourceType;
+
+
+
+
+45-38     Apple IIGs Toolbox Reference, Volume 3
+

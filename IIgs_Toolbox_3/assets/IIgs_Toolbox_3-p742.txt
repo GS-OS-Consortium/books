@@ -1,0 +1,42 @@
+TextEdit summary
+
+Tables 49-1, 49-2, and 49-3 summarize the constants, data structures, and error codes
+(respectively) used by TextEdit.
+
+
+=   Table 49-1 TextEdit constants
+
+Name                              Value            Description
+
+Justification values
+
+leftJust                          $0000            Left-justify all text
+rightJust                         $FFFF            Right-justify all text
+centerJust                        $0001            Centerall text
+fullJust                          $0002            Fully justify all text (both left and right
+                                                   margins)
+
+TERuler tabType field values
+
+noTabs                            $0000            No tabs defined—t abTypeis last
+                                                   field in TERuler structure
+stdTabs                           $0001            Tabs every tabTerminator pixels—
+                                                   tabTerminator is lastfield in the
+                                                   TERuler structure; theTabs is
+                                                   omitted
+absTabs                           $0002            Tabs at absolute locations specified
+                                                   by theTabs array
+
+TEParamBlock flags field values
+
+ fCtlinvis                        $0080            Controls visibility of the record
+ fRecordDirty                     $0040            Indicates whether text or style data
+                                                   have changedsince the last save
+
+
+
+
+                                                                                    [continued]
+
+49-124 Apple IIGs Toolbox Reference, Volume 3
+

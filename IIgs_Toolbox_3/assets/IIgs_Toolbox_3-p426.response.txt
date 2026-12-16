@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 426
+folio: "41-20"
+---
+
+::::{routine} $0919 AllocGen
+Requests a sound generator. Returns a generator number from 0 to 13. The call reallocates a generator if all generators are allocated and the specified *requestPriority* exceeds that of one of the previously allocated generators.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, requestPriority, "Desired generator priority"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genNum, "Number of allocated generator"]
+- sp
+:::
+:::
+
+:::{errors}
+$1921 | nsNotAvail | No generators available to allocate.
+$1923 | nsNotInit | Note Synthesizer not started up.
+:::
+
+:::{c}
+extern pascal Word AllocGen(requestPriority);
+
+Word        requestPriority;
+:::
+::::

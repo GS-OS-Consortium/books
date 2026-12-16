@@ -1,0 +1,48 @@
+Note commands
+
+Note commands switch notes on and off. These commandsare not the same as the Note
+Synthesizer Not eOn and NoteOff tool calls. You can use note commands in two ways.
+Youcanissue a pair of noteOn and noteOff commands,tuminga specified note onat a
+certain point and then explicitly turningit off, or you can issue a noteOn commandwith a
+duration specified. In this case the Note Sequencerplays the note for a numberofticks
+equal to the value of the duration parameter and then turns the note off, without the need
+for an explicit not eof£ command.Eachtick occurs at an interval set by the Note
+Synthesizer’s update rate (see Chapter 41, “Note Synthesizer,” in this book for details).
+The format of note commands is shownin Figure 40-2.
+
+
+= Figure 40-2 Note command format
+
+    Bits
+    31 30         27 26                           16 15 14                 8     7     6            0
+    | d |   trk     |         duration              |   n   |    pitch         chord       volume   |
+
+
+
+
+volume                    Specifies note volume. Corresponds to MIDI velocity. A value of 0
+                          indicates a noteOff command.
+
+chord                     Indicates that the seqItem is to be played simultaneously with the
+                          next seqitem. Do not set both the chordbit andthe a bit in the same
+                          item.
+
+pitch                     Selects the pitch to be played. Values may rangefrom 0 to 127. A value
+                          of 60 selects middle C (261.6 Hz). Adjacent values are one semitone
+                          apart. A value of 0 specifies a filler note (see “Filler Notes”later in this
+                          chapter for details).
+
+n                         Alwaysset to 1 for note commands.If this bit is not set to 1 in a
+                          seqltem, then the seqltem is not a note command.
+duration                  Specifies the duration of the note to be played by the Note
+                          Sequencer. Values may range from 0 to 2047 andindicate the duration
+                          of the note in numberofticks.
+
+                          A duration of 0 identifies the seqltem as a noteOn command. A
+                          noteOnseqltem is played continuously until the Note Sequencer
+                          finds a matching noteOFf.
+
+
+
+40-8        Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,51 @@
+Menu template
+
+Figure 37-8 shows the menu template, which defines the characteristics of a menu,
+including its menu item references. Use it with new Menu Managercalls that require menu
+templates.
+
+
+es Figure 37-8 MenuTemplate layout
+
+ $00          version                Word—Version numberfor template; must be set to 0
+ $02 [L  menuID              _| Word—MenuID
+ S04 [nenuF lag              _| Word—Menuflag word
+ S06 +                       -
+     —-   menuTitleRef       — Long—Reference to menutitle string
+
+ SOA :      itemRefArray         - nlongs—References to menuitems
+     l                           J
+
+
+
+
+version                 Identifies the version of the menu template. The Menu Manageruses
+                        this field to distinguish between different revisions of the template.
+                        Mustbesetto 0.
+
+menuID                  Unique identifier for the menu. See Chapter 13, “Menu Manager,” in
+                        Volume1 of the Toolbox Reference for information on valid values for
+                        menulD.
+
+menuF lag               Bit flags controlling the display and processing attributes of the menu.
+                        Valid values for menuFlag are
+
+titleRefType                bits 15-14        Defines the type of reference in menuTitleRef.
+                                       00 = Reference is by pointer
+                                       01 = Reference is by handle
+                                       10 = Reference is by resource ID
+                                       11 = Invalid value
+itemRefType                 bits 13-12 Defines the type of reference in each entry of
+                                       itemRefArray (all array entries must be of the same
+                                       type).
+                                              00 = References are pointers
+                                              01 = References are handles
+                                              10 = References are resource IDs
+                                              11 = Invalid value
+ Reserved                    bits 11-9        Mustbeset to 0.
+
+
+
+
+ 37-18    Apple IIGs Toolbox Reference, Volume 3
+

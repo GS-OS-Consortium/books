@@ -1,0 +1,42 @@
+Error corrections
+
+  On page 8-4 of Volume1 of the Toolbox Reference, the font family numberfor the
+  Shaston font is given as 65,524. This is incorrect. The correct decimal value is 65,534
+  ($FFFE).
+  Page 8-24, Volume 1 of the Toolbox Referenceincorrectly describes the newSpecs
+  parameter, indicating that it contains a word of Font SpecBits. Actually, this
+  parameter contains Font StatBits for the new font.
+  Contrary to the call description in the Toolbox Reference, the FMSet SysFonttoolcall
+  does not load orinstall the indicated font.
+
+
+
+
+New features of the Font Manager
+  The current version of the Font Managerincorporates several changes. In previous
+  versions, FMSt art Up openedeachfontfile in the FONTS folder and constructedlists
+  of information for all available fonts. These lists contained font IDs, font names, and
+  so forth for every font in the FONTS folder. The present version of the Font Manager
+  does this same workthefirst time it starts up but cachesall the information it
+  compilesin a file called FONT.LISTS in the FONTS folder.
+  The next time the Font Managerstarts up, it checksall the creation and modification
+  dates and times in fontfiles against the information in FONT.LISTS.It compiles new
+  FONT.LISTS information only if it finds new font files or other evidence of change.
+  Otherwise, it simply starts up with the information stored in the FONT.LISTSfile. In
+  most cases, because it doesn’t have to open every fontfile, the Font Managercanstart
+  up much more quickly.
+  A bughas beenfixed in the ChooseFontcall. Previously, chooseFont would hang
+  the system if any update events were pending when the call was made. Now,
+  ChooseFontwill not hang the system under these circumstances; the system leaves
+  update events in the event queue for processing by the application.
+  In addition, the Choose Font dialog box now uses NewWindow2, with a control
+  template that can be kept in a resourcefile. As a result, this dialog box can be
+  translated to languages other than English moreeasily.
+  Scaled fonts may now contain more than 65,535 bytes of data. See Chapter43,
+  “QuickDraw II Update,” in this book for the layout of the new font record.
+
+
+
+
+32-2    Apple IIGs Toolbox Reference, Volume 3
+

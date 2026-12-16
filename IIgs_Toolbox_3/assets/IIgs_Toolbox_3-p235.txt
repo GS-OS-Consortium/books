@@ -1,0 +1,44 @@
+ When the Memory Manager encounters a low-memory condition,it performs the following
+ steps:
+ 1. Invokes each out-of-memory routine until a routine reports that it has freed enough
+    memory to satisfy the request. If a routine does free enough memory, the Memory
+    Managerthenallocates the handle and returns controlto the calling application.
+ 2. Compacts memory andretries theallocation. If the allocation is successful, the
+    Memory Managerreturns control to the calling application.
+3. Purges level 3 handles. If this frees enough memory, the Memory Manager compacts
+    memory,allocates the handle, and returnsto the calling application.
+4. Purges level 2 handles. If this frees enough memory, the Memory Manager compacts
+   memory,allocates the handle, and returns to the calling application.
+5. Purges level 1 handles. If this frees enough memory, the Memory Manager compacts
+    memory, allocates the handle, and returns to the calling application.
+6. Again invokes each out-of-memory routine.If a routine frees enough memory,the
+   Memory Managerallocates the handle andreturns to the application. Otherwise, the
+   Memory Managerreports an out-of-memory condition to the application.
+
+Note that the Memory Manager may invoke an out-of-memory routine twice during the
+same low-memory condition. In the invocation parameter block for an out-of-memory
+routine, the Memory Managerpassesa flag indicating whetherthisis the first or second
+time through the out-of-memory queue. By examining this flag, routines can react
+differently based upon the urgency of the low-memory condition.
+
+Any application, desk accessory, or initialization resource thatinstalls an out-of-memory
+routine must also removethat routine from the out-of-memory queue. Add routines to the
+queue with the AddToOOMQueue tool call; remove them with the
+RemoveF romOOMQueuetoolcall.
+
+Out-of-memory routines may use any Memory Managertool call. However, routines issuing
+calls that allocate memory (such as NewHand1e)should reserve the needed memory at
+initialization, so that the space will be available during a low-memory condition. For
+example, if you want your out-of-memory routine to save someuser data to disk before
+purging a memory block, your application should reserve enough memory forthefile open
+before installing the routine. When the routine gains control, it can then free the reserved
+memory,issue the file system calls, and purge the unneeded application memory without
+creating a recursive low-memory condition. See the code example (shownin “Out-of-
+Memory Routine Example”later in this chapter) for sample application and out-of-
+memory routine code.
+
+
+
+
+                                                       Chapter 36 Memory Manager Update        363
+

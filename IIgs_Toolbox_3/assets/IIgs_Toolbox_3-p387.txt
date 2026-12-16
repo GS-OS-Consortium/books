@@ -1,0 +1,46 @@
+    Note Sequencercalls
+
+    The following sections discuss the Note Sequencertoolcalls.
+
+
+
+ ClearIncr             SQAI1A
+
+Sets the Note Sequencer’s incrementvalueto 0, halting the current sequence, and returns
+the previous incrementvalue. Setting the increment to 0 does not disable the Note
+Sequencer’s interrupts, so envelopesarestill updated. This meansthat, although the
+sequencewill not progress, notes being played whenthe incrementwassetto 0 may hang.
+This call is valid only while a sequenceis playing.
+
+You mighttry using SeqAl1NotesOff and ClearIncr when you wantto stop a
+sequence and beabletostart it again easily. A sequence stopped in this way can easily be
+restarted with a call to SetIncr.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+              Space                 Word—Spacefor result
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+              Result               Word—Previous increment value
+                                   <—SP
+
+
+
+Errors                 None
+
+C                      extern pascal Word ClearIncr();
+
+
+
+
+                                                                  Chapter 40 Note Sequencer   40-45
+

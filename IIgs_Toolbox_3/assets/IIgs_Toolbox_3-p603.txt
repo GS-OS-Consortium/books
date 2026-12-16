@@ -1,0 +1,40 @@
+New or changed Standard File calls
+
+The following sections discuss several new or changed Standard File toolcalls.
+
+
+
+SFAl11Caps          $0D17
+
+This call has been disabled so thatfilenames will appear exactly as entered. Existing
+programs maystill issue the call, but it will have no effect.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+           allCapsFlag             Word—Not used
+                                   <—SP
+
+Stack after call
+
+
+    |   Previous contents |
+
+                            |      <—SP
+
+
+Errors               None
+
+C                    extern pascal void SFA11Caps (allCapsFlag) ;
+
+                     Boolean       allCapsFlag;
+
+
+
+
+                                       Chapter 48 Standard File Operations Tool Set Update   48-27
+

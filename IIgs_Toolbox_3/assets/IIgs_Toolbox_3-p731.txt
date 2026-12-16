@@ -1,0 +1,38 @@
+scrollDescriptor   The nature ofthe scroll operation, and the use of and units for
+                   vertAmount and horzAmount.
+      $0000              Scroll to absolute text position, place at top of window. The
+                         vertAmount parameter contains the byte offset value for the
+                         text character to place at the top of the TextEdit display
+                         window.The horzAmount parameteris ignored.
+      $0001              Scroll to absolute text position, center in window. The
+                         vertAmountparametercontains the byte offset value for the
+                         text character to place in the center of the TextEdit display
+                         window. The horzAmountparameteris ignored.
+      $0002             Scroll to line, place at top of window. The vertAmount parameter
+                        contains a line numberspecifying which text line to place at the
+                        top of the TextEdit display window. The horzAmount
+                        parameteris ignored.
+      $0003             Scroll to line, center in window. The vertAmount parameter
+                        contains a line numberspecifying which text line to center in the
+                        TextEdit display window. The horzAmountparameteris
+                        ignored.
+      $0004             Scroll to absolute unit position, place at top of window. The
+                        vertAmount parametercontains a value defining how far the top
+                        of the TextEdit window shouldscroll, in units defined by the
+                        value of the vertScrollAmountfield of the TERecordfor the
+                        record. The horzAmount parameter mustbesetto 0.
+      $0005             Scroll to relative unit position, place at top of window. The
+                        vertAmountparameter contains a value to add to contents of
+                        the vertScrollPosfield of the TERecord forthe record, in units
+                        defined by the value of the vertScrollAmountfield of that
+                        TERecord. The horzAmount parameter mustbesetto 0.
+teH                The TextEdit record for the operation. If your program specifies a
+                   NIL value, TextEdit works with the target TextEdit record. If there is
+                   no target record, TextEdit does nothing and returns immediately to
+                   your program.
+
+
+
+
+                                                             Chapter 49 TextEdit Tool Set 49-113
+

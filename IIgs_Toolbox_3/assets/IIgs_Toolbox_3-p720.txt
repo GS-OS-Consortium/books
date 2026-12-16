@@ -1,0 +1,17 @@
+                 extern pascal void TEOffsetToPoint (textOffset,
+                                 vertPosPtr,    horzPosPtr,      teH);
+
+
+                 Long            textOffset,    teH;
+                 Pointer         vertPosPtr,    horzPosPtr;
+
+teH              The TextEdit record for the operation. If your program specifies a
+                 NIL value, TextEdit works with the target TextEdit record. If there is
+                 no target record, TextEdit does nothing and returns immediately to
+                 your program.
+
+
+
+
+49-102 Apple IIGs Toolbox Reference, Volume 3
+

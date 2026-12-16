@@ -1,0 +1,38 @@
+ACEStatus $061D
+Returns a Boolean flag, which is TRUE (nonzero) if the tool set has been started up and
+FALSE(zero)if it has not. This call can be made before a call to ACEStartUp.
+
+
+@ Note: If your program issues this call in assembly language,initialize the result space on
+    the stack to NIL. Upon return from ACESt atus, your program need only check the
+    value of the returned flag. If the ACE ToolSet is not active, the returned value will be
+    FALSE (NIL).
+
+
+Parameters
+
+Stack before call
+
+      Previous contents
+
+             Space                 Word—Spacefor result
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents
+          activeFlag              Word—Boolean value indicating whether tool set is active
+                                  <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Boolean ACEStatus();
+
+
+
+
+                                    Chapter 27    Audio Compression and Expansion Tool Set     27-11
+

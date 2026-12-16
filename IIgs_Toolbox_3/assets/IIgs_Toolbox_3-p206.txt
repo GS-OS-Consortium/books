@@ -1,0 +1,40 @@
+SetAutoKeyLimit                  $1A06
+
+Controls how repeated keystrokes are inserted into the event queue. The default value for
+the limit is 0, which specifies that auto-key events are inserted only if no other events are
+already in the queue. The newLimit parameter determines how many auto-key events must
+be in the event queue before PostEventceases to add them. For example, if newLimitis
+0, then the default condition is maintained: Post Event will not add auto-key events
+unless the queue is empty. However, if newLimit is 5, then PostEventwill add five auto-
+key events to the queue beforeit reverts to the rule that no more auto-key events are to
+be posted.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+           newLimit                Word—Limit for inserted auto-key events
+                                   <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+    |                        |     <—SP
+
+
+
+Errors                None
+
+C                     extern pascal void SetAutoKeyLimit (newLimit) ;
+
+                      Word          newLimit;
+
+
+
+
+ 314       Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,31 @@
+mapOffset         Offset, in bytes, to the resource map from the beginning of the
+                  resourcefile.
+mapSize           Size, in bytes, of the resource map on disk. Note that the memory
+                  image of the map may havea different size due to changes in the
+                  resource or resource file made during program execution.
+
+mapToIndex        Offset, in bytes, from the beginning of the mapto the beginning of
+                  the map Index array of resource reference records.
+
+mapFileNum        GS/OSfile reference number. Thisfield is valid only in memory.
+mapID             Resource Managerfile ID for the open resourcefile. This field is valid
+                  only in memory.
+mapIndexSize      Total numberof resource reference records in mapIndex.
+
+mapIndexUsed      Numberof used resource reference records in mapIndex.
+
+mMapFreeListSize
+                  Total numberofresource free blocks in mapFreeList.
+
+mapFreeListUsed
+                  Numberof used resource free blocks in mapFreeList.
+mapFreeList       Array of resource free blocks, which describe free space in the
+                  resourcefile.
+mapIndex          Array of resource reference records, which contain control information
+                  about the resources in the resourcefile.
+
+
+
+
+45-18   Apple IIGs Toolbox Reference, Volume 3
+

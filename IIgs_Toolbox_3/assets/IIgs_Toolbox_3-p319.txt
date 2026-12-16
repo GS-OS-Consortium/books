@@ -1,0 +1,42 @@
+MidiDevice                   $0A20
+
+Allows an application to select, load, and unload device drivers for use with the tools. The
+MidiDevice toolcall loads and unloads MIDI device drivers, which allow the MIDItools
+to drive a particular MIDIinterface. The present version of the MIDI Tool Set supports
+the Apple MIDI Interface and ACIA 6850 MIDI Interface cards.
+Thecall interprets the driverInfo parameteras the address of the driver to be loaded. The
+funcNumparameter specifies whether the driver is to be loaded or unloaded.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+               funcNum                  Word—Specifies MidiDevicefunction number
+        -      4@riverInfo      -       Long—Pointer to device driver information
+
+                                        <—SP
+
+Stack after call
+
+
+    Previous contents |
+
+    |                               |   <—SP
+
+
+Errors                   See the MidiDevice function descriptions.
+
+C                        extern pascal void MidiDevice(funcNum,               driverInfo) ;
+
+                         Word           funcNum;
+                         Pointer        driveriInfo;
+
+funcNum                  Specifies the MidiDevice function to be performed.
+0                        Not yet implemented
+
+
+
+
+                                                                     Chapter 38 MIDI Tool Set   38-43
+

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 687
+folio: "49-69"
+---
+
+::::{routine} $1922 TEClear
+Clears the current selection in the active TextEdit record and redraws the screen. If there is no current selection, then this call does nothing and returns immediately. This call does not affect the Clipboard.
+
+Note that this call does not generate any update events; it directly redraws the active record.
+
+Your application need issue this call only if it is managing its own TextEdit records. If your program uses TextEdit controls and TaskMaster, it should not issue this call; TaskMaster manages the control automatically.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+
+:::{c}
+extern pascal void TEClear(teH);
+
+Long            teH;
+:::
+
+**teH** The TextEdit record for the operation. If your program specifies a NIL value, TextEdit works with the target TextEdit record. If there is no target record, then TextEdit does nothing and returns immediately to your program.
+::::

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 949
+folio: "G-13"
+---
+
+```
+/* The Pictures button */
+resource rControlTemplate   (ButPictures)   {
+     ButPictures,               /* control id */
+      {TopOfRow2, LeftEdge1, BottomOfRow2, RightEdge1},
+                                /* control rect */
+      SimpleButtonControl { {   /* button type */
+            NormalButton,       /* flag */
+            fCtlProcRefNotPtr+RefIsResource,
+                                /* more flags */
+            0,                  /* ref con */
+            ButPictures         /* title ref */
+      } };
+};
+
+resource rpString   (ButPictures)   {
+ "Pictures..."
+}
+
+/* The Pop-ups button */
+resource rControlTemplate   (ButPopUps)   {
+      ButPopUps,                /* control id */
+      {TopOfRow2, LeftEdge2, BottomOfRow2, RightEdge2},
+                                /* control rect */
+      SimpleButtonControl { {   /* button type */
+            NormalButton,       /* flag */
+            fCtlProcRefNotPtr+RefIsResource,
+                                /* more flags */
+            0,                  /* ref con */
+            ButPopUps           /* title ref */
+      } };
+};
+
+resource rpString (ButPopUps)   {
+ "Pop-up Menus..."
+}
+```

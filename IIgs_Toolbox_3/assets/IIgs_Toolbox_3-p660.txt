@@ -1,0 +1,60 @@
+Low-level TextEdit structures
+
+TextEdit uses several other structures for its internal processing. Typically, your
+application should not manipulate these structures. In addition, if your program does
+modify data in these structures, you should be careful to maintain the correct
+relationships between fields that affect other TextEdit structures.
+
+
+TERecord
+
+
+Figure 49-6 showsthe mainstructure for a TextEdit record. The TENew toolcall creates
+this structure partially based on the information specified in the TEParamBlock you
+supply to that call. In most cases, your program does not needto access fields in this
+structure directly. However, to use such advanced features as custom word wraproutines,
+your application will have to modify the TERecord.
+Note that this section describes only those TERecord fields that are currently defined
+and available to application programs. Your program should assumethat there are more
+fields beyond those described here, and it should not try to move or copy a TERecord
+directly.
+Most TextEdit tool calls require a handle to a TERecord as an entry parameter.
+
+
+=     Figure 49-6 TERecordlayout
+
+
+
+    $00
+         —         ctrlNext          Long
+
+
+    $04                          =
+         —          inPort       =   Long
+
+
+
+    $08 :         boundsRect      . Rectangle
+
+    or             ctrlFlag          Byte
+                  ctrlHilite         Byte
+    $12          lastErrorCode   4   Word
+
+    $14                          =
+      —            etrlProc      — Long
+
+    $18 |                        a
+            —     ctrlAction     =   Long
+
+
+    $1CL                         _
+            —     filterProc     —   Long
+
+
+                   continued
+
+
+
+
+4942            Apple IIcs Toolbox Reference, Volume 3
+

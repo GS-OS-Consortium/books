@@ -1,0 +1,38 @@
+Window change routine
+
+The Control Managercalls the control definition procedure with the
+ct lWindStateChange message to signalthat the state of the window containing the
+control has changed. For example, a control definition procedure receives this message
+wheneverthe control's window is activated or deactivated. At this time, the control
+definition procedure may draw dimmedcontrols in windows that have been unhidden.
+The low-order word of the ct/Param parameter contains the new state of the window.
+
+          $0000     The window has been deactivated
+          $0001     The window has been activated
+
+The high-order word is undefined.
+Parameter
+Stack before call
+
+
+        Previous contents
+    -        Space          -       Long—Spaceforresult
+           ctlMessage               Word—ct lWindStateChange message
+    -      ctlParam         -       Long—Low word contains new windowstate; high word undefined
+
+    —theControlHandle-              Long—Handle to control
+                                    <—SP
+Stack after call
+
+
+        Previous contents
+
+    -       retValue        -      Long—Undefined
+
+                                   <—SP
+
+
+
+
+                                                       Chapter 28    Control Manager Update   28-21
+

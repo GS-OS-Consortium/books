@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 448
+folio: "42-14"
+---
+
+::::{routine} $2513 PrGetZoneName
+Returns the name string for the currently selected AppleTalk print zone. If the user has selected a nonnetworked printer, the call returns a NIL pointer.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, zoneNamePtr, "Pointer to zone name string (Pascal string)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer PrGetZoneName () ;
+:::
+::::

@@ -1,0 +1,35 @@
+To add an undo capability to the paint bucket, specify a different destination, as in
+Figure 44-5.
+
+
+= Figure 44-5 Paint bucket tool with undo
+
+
+
+
+  v                                                                            wax
+                                                                          Ne
+
+
+                                                           nasil
+
+
+
+
+  Source image    Computed          Write pattern     Destination image          Destination now
+                  SeedFill shape                      containing anything        containsfilled
+                                                      (it will be completely     copy of source
+                                                      overwritten)
+
+
+
+
+For this operation, use the following call parameter values:
+destModeportion of resMode         %0000 (copy source to destination)
+patternPtr                         Pointerto fill color or pattern
+
+
+
+
+44-10    Apple lcs Toolbox Reference, Volume 3
+

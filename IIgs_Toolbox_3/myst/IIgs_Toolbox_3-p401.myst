@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 401
+folio: "40-59"
+---
+
+```
+pat2   dc   i4'00'                     ; it's a pattern
+       dc   i4'T1+Note+G4+Chord+115'   ; NoteOn
+       dc   i4'Notethlf'               ; filler note
+       dc   i4'Delay+T2+qtr+Note+F4+115'
+       dc   i4'Delay+T2+qtr+Note+D4+115'
+       dc   i4'T1+Note+G4+Chord+0'     ; NoteOff
+       dc   i4'$00000002'              ; AllNotesOff
+       dc   i4'$FFFFFFFF'              ; end of pat2
+```

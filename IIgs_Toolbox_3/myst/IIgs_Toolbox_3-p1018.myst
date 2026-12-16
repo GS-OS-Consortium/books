@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 1018
+folio: "G-82"
+---
+
+```pascal
+{ ************************************************************ }
+{                                                              }
+{ MainEvent                                                    }
+{                                                              }
+{ This is the main part of the program.  The program cycles in this }
+{ loop until the user chooses Select.                          }
+{                                                              }
+{ ************************************************************ }
+procedure MainEvent;
+
+
+
+var
+
+        code    :    integer;
+
+
+
+begin               {of MainEvent}
+        Event.wmTaskMask        := $001FFFFF;                   { Allow TaskMaster to do }
+                                                           { everything. }
+        Done        := false;                              { Done flag will be set by }
+                                                           { Quit item. }
+        LastWindow         := NIL;                         { Init this for CheckFrontW. }
+
+
+        repeat
+                    CheckFrontW;
+                    code   := TaskMaster ($FFFF,Event);
+                    case code of
+                           wInGoAway      : DoCloseTop;
+                           wInSpecial,
+                           wInMenuBar     : DoMenu;
+                           wInControl     : DoControls;
+                    end;
+        until Done;
+end;                {of MainEvent}
+
+
+
+
+END.
+```

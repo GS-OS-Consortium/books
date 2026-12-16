@@ -1,0 +1,46 @@
+WriteResource                           SI161E
+
+Directs the Resource Managerto write a modified resourceto its resourcefile. Your
+program specifies the type and ID ofthe resource. If that resource has been modified
+(resChanged flagset to 1 in the attributes word), the Resource Manager writes the
+resource to its resourcefile on disk. The AddResource, MarkResourceChange, or
+SetResourceAttr (with resChanged setto 1) toolcalls cause a resource to be
+marked as changed.
+
+
+@ Note: Most applications will not issue this call because the ResourceShutDown,
+    CloseResourceFile, and UpdateResourceFile toolcalls automatically write
+    all changed resources to the appropriate resource file (unless the resourceis
+    write-protected).
+
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+              resourceType                       Word—Type of resource to write
+        -       resourceID      -                Long—ID of resource to write
+                                                 <—SP
+Stack after call
+
+
+    | Previous contents |
+
+    |                               J            cs
+Errors                   $1E03              resNoConverter              No converter routine found for
+                                                                        resource type.
+                         $1E06.             resNotFound                 Specified resource not found.
+                         $1E0E             resDiskFull                  Volumefull.
+                         GS/OSerrors                                    Returned unchanged.
+C                        extern pascal void WriteResource (resourceType,
+
+                                                 resourcelID);
+
+
+                         Word                    resourceType;
+                         Long                    resourceID;
+
+45-76         Apple IIcs Toolbox Reference, Volume 3
+

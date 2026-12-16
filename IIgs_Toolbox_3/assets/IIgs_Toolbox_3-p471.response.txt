@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 471
+folio: "44-15"
+---
+
+::::{routine} $0C12 SpecialRect
+Frames and fills a rectangle in a single call, making separate calls to {call}`FrameRect` and {call}`FillRect` unnecessary.
+
+The pen used to draw the rectangle frame in 640 mode is 2 pixels wide and 1 pixel high; in 320 mode, the pen is 1 pixel wide and 1 pixel high.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, rectPtr, "Pointer to rectangle to draw"]
+- [word, frameColor, "Color of rectangle frame"]
+- [word, fillColor, "Color of rectangle interior"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SpecialRect (rectPtr, frameColor,
+                                fillColor);
+
+Pointer         rectPtr;
+Word            frameColor, fillColor;
+:::
+
+**frameColor, fillColor** The low-order 4 bits of each of these parameters specify the color.
+::::

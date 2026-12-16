@@ -1,0 +1,36 @@
+SortList2               $151C
+
+Alphabetizes a specified list by rearranging the array of memberrecords. This call accepts
+a control handle and a pointer to a custom comparison routine as input.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -     comparePtr        —       Long—Pointer to comparison routine; NIL for standard compare
+
+        -       ctlHandle       -       Long—Handle ofthe list control
+                                        <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |   <—SP
+
+
+Errors                   None
+
+C                        extern pascal void SortList2(comparePtr,               ctlHandle) ;
+
+                         Pointer        comparePtr;
+                         Handle         ctlHandle;
+
+
+
+
+                                                              Chapter 35   List Manager Update   35-11
+

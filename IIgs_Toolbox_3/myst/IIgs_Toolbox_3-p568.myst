@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 568
+folio: "47-14"
+---
+
+The DOC uses only part of each register, the accumulator and the address pointer, to determine where in memory to find the sounds that it will play next. For any table size greater than 256 bytes (1 page), it overwrites the lowest bits of the address pointer with bits from the accumulator. Figure 47-1 shows the correspondence between table size, resolution, and the portions of the Waveform Table Pointer register and accumulator used to determine the location of the next sample to be played.
+
+:::{figure} figures/figure-47-1.png
+:label: fig-47-1
+DOC registers
+:::
+
+The resolution acts as an offset value, determining which bit is the lowest accumulator bit to be appended to the Waveform Table Pointer register. The effect of these computations is that if you increase the resolution by 1, the pitch of the waveform will be one octave lower. If you increase the resolution value by 2, the pitch will be four octaves lower—and so on in powers of two.

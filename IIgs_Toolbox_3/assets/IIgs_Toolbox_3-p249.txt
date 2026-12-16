@@ -1,0 +1,42 @@
+m The Menu Manager nowcorrectly supports outline and shadowtext styles. As a result,
+  the existing Toolbox Reference description of the SetMItemSty1e toolcall and the
+   menu text style word defined in that description are now correct.
+   In addition, the Menu Manager now supports two newspecial characters for menu
+   definition:
+     O Outline the text
+     S Shadow thetext
+   Otherspecial characters are listed on page 13-14 of Volume 1 of the Toolbox Reference.
+   Note that this feature requires the QuickDraw II Auxiliary Tool Set.
+= Menus nowscroll up or downif their contents do notfit on the screen. Scrollable menus
+  have an arrow at the top and/or bottom, indicating in which directions the menuis
+   scrollable. See Figure 37-1.
+   The arrowindicatoris not highlighted, but the menu contents scroll when the user drags
+   onto the arrow indicator. When the previously hidden contents are displayed, the
+   indicator disappears.
+   Menusscroll at two speeds, depending on what part of the indicator is dragged.If the
+   user drags within thefirst five pixels of an indicator, scrolling occurs at slow speed.
+   Dragging anywhere beyondthis point results in fast scrolling.
+
+
+a Figure 37-1 Scrolling menus with indicator at bottom
+
+
+
+    2400
+    4800
+    9600
+                   a
+
+
+
+
+@ Note: If your application defines menus within a movable window,dragging that
+   window close to the bottom of the screen may force some of the menusto be
+   scrollable. If there is not enough room forthree visible items (up and downindicators
+   and one menuitem), then the menu dropsbelowthevisible screenarea.
+
+
+
+
+                                                         Chapter 37 Menu Manager Update      37-5
+

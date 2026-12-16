@@ -1,0 +1,50 @@
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    - srcLocInfoPtr -                Long—Pointer to source locInfo data record
+
+    -        srcRect        -        Long—Pointer to source rectangle data record
+
+    — destLocInfoPtr -               Long—Pointer to destination LocInfo data record
+
+    -        destRectt      -        Long—Pointer to destination rectangle data record
+
+            resMode                  Word—Resolution mode
+    -       patternPtr      -        Long—Pointerto fill pattern
+
+    -       leakTblPtr      -        Long—Pointer to leak-through colortable
+                                     <—SP
+
+Stack after call
+
+
+        Previous contents
+                                     <—SP
+
+
+
+Errors                   $0201     memErr                   NewHand1eerror occurred.
+                         $1211     badRect Size             Height or width is negative,
+                                                            destRectis not the samesize as
+                                                            srcRect, or the source or
+                                                            destination rectangle is not
+                                                            within its boundary rectangle.
+                         $1212     destModeError            destModeportion of resModeis
+                                                            invalid.
+
+C                        extern pascal void CalcMask(srcLocIinfoPtr,             srcRect,
+                                     destLocInfoPtr,     destRect,       resMode,
+                                     patternPtr,    leakTblPtr);
+
+                         Pointer     srcLocInfoPtr,     srcRect,       destLocInfoPtr,
+                                     destRect,    patternPtr,      leakTblPtr;
+                         Word        resMode;
+
+
+
+                                                   Chapter 44 QuickDraw II Auxiliary Update   44-5
+

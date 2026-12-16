@@ -1,0 +1,35 @@
+---
+title: rWindColor $8010
+pdf_page: 902
+folio: "E-72"
+---
+
+## rWindColor $8010
+
+Figure E-37 defines the layout of resource type `rWindColor` ($8010). Resources of this type define window color tables for the Window Manager.
+
+:::{record} Window color table, type rWindColor ($8010)
+:label: fig-e-37
+- ["$00", word, frameColor, "Color of the window frame and the alert frame."]
+- ["$02", word, titleColor, "Colors of inactive title bar, inactive title, and active title."]
+- ["$04", word, tBarColor, "Color and pattern information for active title bar."]
+- ["$06", word, growColor, ""]
+- ["$08", word, infoColor, ""]
+:::
+
+**frameColor** Color of the window frame and the alert frame.
+
+**Reserved** bits 15–8 Must be set to 0.
+**windowFrame** bits 7–4 Color of window frame—value is an index into the active color table.
+**Reserved** bits 3–0 Must be set to 0.
+
+**titleColor** Colors of inactive title bar, inactive title, and active title.
+**Reserved** bits 15–12 Must be set to 0.
+**inactiveTitleBar** bits 11–8 Color of inactive title bars—value is an index into the active color table.
+**inactiveTitle** bits 7–4 Color of inactive titles—value is an index into the active color table.
+**activeTitle** bits 3–0 Color of active titles, close box, and zoom box—value is an index into the active color table.
+
+**tBarColor** Color and pattern information for active title bar.
+**pattern** bits 15–8 Defines pattern of title bar.<br>00 = Solid<br>01 = Dithered<br>02 = Lined
+**patternColor** bits 7–4 Color of pattern—value is an index into the active color table.
+**backColor** bits 3–0 Background color—value is an index into the active color table.

@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 684
+folio: "49-66"
+---
+
+::::{routine} $0522 TEReset
+Resets TextEdit; called only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+None
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 91
+folio: "28-31"
+---
+
+::::{routine} $3710 InvalCtls
+Invalidates all rectangles for all controls in a specified window.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlWindowPtr, "Pointer to window for operation"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InvalCtls(ctlWindowPtr);
+
+Pointer     ctlWindowPtr;
+:::
+::::

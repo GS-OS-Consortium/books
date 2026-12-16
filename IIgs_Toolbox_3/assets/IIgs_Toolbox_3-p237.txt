@@ -1,0 +1,26 @@
+stage                 Indicates the stage of the low-memory condition. This flag allows the
+                      routine to determine whetherthis is the first or second invocation for
+                      this condition. If the field is set to 0, then this is the first invocation,
+                      and the Memory Managerhas not done anythingelse.If the field is set
+                      to 1, then this is the second invocation for this low-memory
+                      condition, and the Memory Managerreports an out-of-memory
+                      condition to the calling application if it cannot find enough memory
+                      to satisfy the request.
+The out-of-memory routine muststrip off the input parameters and return the numberof
+bytes freed in the space provided. On exit, therefore, the routine should format the stack
+as follows:
+
+
+        Previous contents
+
+    — amountFreed -                 Long—Numberof bytes of memory freed by routine
+
+    -      RTLAddr—         -       3 bytes—Return address
+
+                                    <—SP
+
+
+
+
+                                                          Chapter 36 Memory Manager Update           36-5
+

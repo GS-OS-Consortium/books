@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 393
+folio: "40-51"
+---
+
+::::{routine} $0E1A SetTrkInfo
+Assigns instruments in the current instrument table to logical tracks and determines the priorities of the instruments so that the Note Sequencer can correctly allocate generators to them. Before starting to play a sequence, an application should call {call}`SetTrkInfo` for each track it uses.
+
+If MIDI was enabled when the Note Sequencer was started up (see “SeqStartUp $021A” earlier in this chapter), then {call}`SetTrkInfo` can be used to enable MIDI output on particular tracks. If the most significant bit of the *trackNum* parameter is set to 1, then everything played on the specified track will produce MIDI output on the channel number specified by the second-most significant byte of *trackNum*. For example, a *trackNum* value of $8201 specifies that everything played on track 1 produces MIDI output on MIDI channel 2.
+
+The application may disable the internal voices of the {iigs}`Apple IIGS` for a specified track by issuing this call with the highest bit of the *instIndex* parameter set to 1.
+
+You must make a {call}`SetInstTable` call before issuing this call.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, priority, "Priority value"]
+- [word, instIndex, "Index number for instrument (first instrument is number 0)"]
+- [word, trackNum, "Track number for instrument"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1A06 | instBndsErr | The specified intrument number is out of the bounds of the instrument table.
+:::
+
+:::{c}
+extern pascal void SetTrkInfo(priority, instIndex,
+                             trackNum);
+
+Word                         priority, instIndex, trackNum;
+:::
+::::

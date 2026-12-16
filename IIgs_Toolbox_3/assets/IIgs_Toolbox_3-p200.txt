@@ -1,0 +1,17 @@
+Error corrections
+
+This section documents errors in Chapter 6, “Dialog Manager,” in Volume1 of the Toolbox
+Reference.
+= statement about SetDItemType on page 6-82 of Volume1 of the Toolbox Reference
+   is in error. This call is mot used to change a dialog item to a differenttype. In fact,
+   SetDItemTypeshould be used only to change thestate of an item from enabled to
+   disabled or vice versa.
+a An entry in Table 6-3 on page 6-12 of Volume1 of the Toolbox Referenceis incorrect.
+   The Dialog Manager does not support dialog item type values of picItem or
+   iconiItem.
+
+
+
+
+ 30-2        Apple IIs Toolbox Reference, Volume 3
+

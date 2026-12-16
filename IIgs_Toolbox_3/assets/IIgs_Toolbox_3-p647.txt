@@ -1,0 +1,39 @@
+contentColor   The colorof the entire boundary rectangle (in essence, defining the
+               background color of the text window).
+outlineColor   Thecolor of the box that surrounds thetext in the display window.
+vertColorDescriptor
+               The type of reference stored in vertColorRef.
+    refIsPointer       $0000      The vertColorRef field contains a pointer to the
+                                  color table for the vertical scroll bar
+    refIsHandle        $0004      The vertColorRef field contains a handle to the
+                                  color table for the vertical scroll bar
+
+    refIsResource      $0008      The vertColorRef field contains the resource ID
+                                  of the color table for the vertical scroll bar (resource
+                                  type of rct 1ColorTbl, $800D)
+vertColorRef
+               Reference to the color table for the vertical scroll bar. The
+               vertColorDescriptor field indicates the type of reference stored
+               here. This field must refer to a scroll bar color table, as defined in
+               Chapter 4, “Control Manager,” in Volume 1 of the Toolbox Reference.
+horzColorDescriptor
+               Thetype of reference stored in horzColorRef.
+    refIsPointer       $0000      The horzColorRef field contains a pointerto the
+                                  color table for the horizontal scroll bar
+
+    refIsHandle       $0004      The horzColorRef field contains a handle to the
+                                 color table for the horizontal scroll bar
+
+    refIsResource     $0008      The horzColorRef field contains the resource ID
+                                 of the color table for the horizontal scroll bar
+                                 (resource type of rct 1ColorTbl, $800D)
+horzColorRef   Referenceto the colortable for the horizontal scroll bar. The
+               horzColorDescriptor parameter indicates the type of reference stored
+               here. This field must refer to a scroll bar color table, as defined in
+               Chapter 4, “Control Manager,” in Volume 1 of the Toolbox Reference.
+
+
+
+
+                                                           Chapter 49 TextEdit Tool Set      49-29
+

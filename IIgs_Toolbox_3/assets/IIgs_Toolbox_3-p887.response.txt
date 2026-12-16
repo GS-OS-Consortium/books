@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 887
+folio: "E-57"
+---
+
+**itemFlag** Bit flags controlling the display attributes of the menu item. Valid values for itemFlag are
+
+**titleRefType** bits 15–14 Defines the type of reference in itemTitleRef.<br>00 = Reference is by pointer<br>01 = Reference is by handle<br>10 = Reference is by resource ID<br>11 = Invalid value
+
+**Reserved** bit 13 Must be set to 0.
+
+**shadow** bit 12 Indicates item shadowing.<br>0 = No shadow<br>1 = Shadow
+
+**outline** bit 11 Indicates item outlining.<br>0 = Not outlined<br>1 = Outlined
+
+**Reserved** bits 10–8 Must be set to 0.
+
+**disabled** bit 7 Enables or disables the menu item.<br>0 = Item enabled<br>1 = Item disabled
+
+**divider** bit 6 Controls drawing of a divider bar below item.<br>0 = No divider bar<br>1 = Divider bar
+
+**XOR** bit 5 Controls how highlighting is performed.<br>0 = Do not use XOR to highlight item<br>1 = Use XOR to highlight item
+
+**Reserved** bits 4–3 Must be set to 0.
+
+**underline** bit 2 Controls item underlining.<br>0 = Do not underline item<br>1 = Underline item
+
+**italic** bit 1 Indicates whether item is italicized.<br>0 = Not italicized<br>1 = Italicized
+
+**bold** bit 0 Indicates whether item is in boldface.<br>0 = Not bold<br>1 = Bold
+
+**itemTitleRef** Reference to title string of menu item. The titleRefType bits in itemFlag indicate whether itemTitleRef contains a pointer, a handle, or a resource ID. If itemTitleRef is a pointer, then the title string must be a Pascal string. Otherwise, the Menu Manager can retrieve the string length from control information in the handle.

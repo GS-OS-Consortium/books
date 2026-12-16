@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 931
+folio: "F-23"
+---
+
+**waveSize** The size in pages of the wave to be played. A value of 1 indicates that the wave is one page (256 bytes) in size, a value of 2 indicates that it is two pages (512 bytes) in size, and so on, as you might expect. The only anomaly is that a value of 0 specifies that the wave is 65,536 pages in size.
+
+**freqOffset** This parameter is copied directly into the Frequency High and Frequency Low registers of the DOC.
+
+**docBuffer** Contains the address in Sound RAM where buffers are to be allocated. This value is written to the DOC Waveform Table Pointer register. The low-order byte is not used and should always be set to 0.
+
+**bufferSize** The lowest 3 bits set the values for the table-size and resolution portions of the DOC Bank-Select/Table-Size/Resolution register.
+
+**nextWavePtr** This is the address of the next waveform to be played. If the field’s value is 0, then the current waveform is the last waveform to be played.
+
+**volSetting** The low byte of the volSetting field is copied directly into the Volume register of the DOC. All possible byte values are valid.
+
+**New error code** $0817      IRQNotAssignedErr            No master IRQ was assigned.

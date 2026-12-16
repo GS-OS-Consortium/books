@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 243
+folio: "36-11"
+---
+
+::::{routine} $0D02 RemoveFromOOMQueue
+Removes the specified out-of-memory routine from the queue as described earlier (see “Out-of-Memory Queue” earlier in this chapter). The *headerPtr* parameter should contain the address of the routine header block.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, headerPtr, "Pointer to out-of-memory routine"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0381 | invalidTag | Correct signature value not found in header.
+$0380 | notInList | Specified routine not found in queue.
+:::
+
+:::{c}
+extern pascal void RemoveFromOOMQueue (headerPtr) ;
+
+Pointer headerPtr;
+:::
+::::

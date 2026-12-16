@@ -1,0 +1,45 @@
+Keyboard input changes
+
+The system now processes keyboard input througha translation routine, allowing
+Apple IIcs and Macintosh® keystrokes to match. The translation routine uses a resource-
+based keystroke translation table, which is identified by a unique resource ID. You can
+assign other tables to suit the needs of a particular language or keyboard. The Event
+Managerprovides newcalls to read or write the current keyboardtranslation table
+resource ID.
+
+Note that the system translates keystrokes before performing dead key replacements. To
+modify dead key sequences, you mayfind it easier to modify the appropriate
+transTable entry thanthe entries in deadKeyTable and replacementTable, since
+the first table is more straightforward than the last two.
+The keystroke translation table must be formatted as shownin Figure 31-2.
+
+
+a Figure 31-2 Keystroke translation table
+
+     $000 ;|     transTable                                     , array
+                                  : 256 bytes—Keystroke translation
+           f                      j
+     $100 !     deadKeyTable
+                                                        «aes
+                                  : xx bytes—Deadkeyvalidation array
+           {                      i
+ $100+xx |-    replacementTable   : yy bytes—Dead key replacement array
+                                  J
+
+
+
+
+transTable          This is a packed array of bytes used to map the ASCII codes produced
+                    by the keyboard into the character value to be generated. Each cell in
+                    the array directly corresponds to the ASCII code that is equivalent to
+                    the cell offset. For example, the transTable cell at offset $0D (13
+                    decimal) contains the character replacement value for keyboard code
+                    $0D, which,for a straight ASCII translation table, is a carriage return
+                    character (CR). The transTable cells from 128 to 255 ($80 to $FF)
+                    contain values for Option-key sequences (such as Option-S).
+
+
+
+
+                                                              Chapter 31 Event Manager Update   31-3
+

@@ -1,0 +1,50 @@
+Each mun item must be preceded by a header formatted as in Figure 29-1.
+
+
+a     Figure 29-1 Run item header
+
+
+    $00 +
+        —      Reserved        — Long—wsedby system aslink to next run queueitem
+
+    $04 L      period          — Word (unsigned)—Period to wait,in ticks
+    $06 L     signature        — Word—Headersignature, to ensure integrity—set to SA55A
+    $08                        _
+               Reserved        — Long—Usedby system to determine whenitem waslast executed
+
+
+
+
+period                    Specifies the minimum numberofsystem ticks that are to elapse
+                          between runitem executions. Each system tick represents 1/60th ofa
+                          second. A value of 0 indicates that the item is to be called as often as
+                          possible. A value of $FFFF indicates that the item should never be
+                          called. Although the run queue supports call frequencies up to
+                          approximately 60 calls per second, the timing is less accurate for
+                          periods shorter than one second.
+
+
+Z\ Important              Runitem code must reset the periodfield before returning controlto
+                          the system.Failure to do so will result in a period of 0, which will
+                          cause the item to be called constantly. a
+
+
+signature                 Used by the system to ensure that the headeris well formed. The value
+                          of this field must be $A55A.
+The entry point must immediately follow the header. Run items need not check the busy
+flag, since the system is guaranteed to be free before any nun item is invoked. However,
+you must ensurethat run items save and restore the operating environment, since they may
+be invoked from TaskMaster, as well as from an application. You should also be careful to
+either unload yourrun itemsat application termination or ensure that remaining items are
+not purgeable.
+Although the run queue and heartbeat queue (see Chapter 14, “Miscellaneous ToolSet,” in
+Volume1 of the Toolbox Reference for information about the heartbeat queue) are quite
+similar, there are somesignificant differences. First, the run item header has an additional
+field (the second Reservedfield). Second, the system does not remove items from the run
+queue whentheir period reaches 0.
+
+
+
+
+    29-4    Apple IIGs Toolbox Reference, Volume 3
+

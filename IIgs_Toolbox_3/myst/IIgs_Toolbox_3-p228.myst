@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 228
+folio: "35-8"
+---
+
+::::{routine} $121C NextMember2
+Searches a specified list record, starting with a specified item, and returns the item number corresponding to the next selected item. This call accepts an item number and control handle as input. If you pass an item number of 0, the List Manager starts its search from the beginning of the list.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, itemNumber, "Number of item at which search begins"]
+- [long, ctlHandle, "Handle of the list control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemNumber, "Item number of selected member; 0 if no more"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word NextMember2 (itemNumber,
+            ctlHandle);
+
+Word        itemNumber;
+Handle      ctlHandle;
+:::
+::::

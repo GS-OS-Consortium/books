@@ -1,0 +1,49 @@
+rControlTemplate                             $8004
+
+Resources of type rCont rolTemplate ($8004) define control templates, used with the
+Control Manager NewCont ro12 toolcall to create controls. Youfill a type
+rControlTemplate resource according to the needs ofthe particular control you want
+to create. The system distinguishes between different control templates by examining the
+procRef field in the standard header portion that precedes each template.
+
+Control template standard header
+
+Each control template contains the standard header, which consists of seven fields.
+Following that header, some templates have additional fields, which further define the
+control to be created. Figure E-5 showsthe format and content of the standard template
+header.
+Custom control definition procedures establish their own item template layout. The only
+restriction placed on these templates is that the standard header be present and well
+formed. Custom data for the control procedure may follow the standard header.
+
+
+= Figure E-5 Control template standard header
+
+ $00         pCount         —+ Word
+ $02 L                      a
+     —         ID           — Long
+
+ $06          rect             : Rectangle
+ SOE |-                     a
+       —    procRef         =   Long
+
+
+ $12 -        flag         —    Word
+
+ $14 L     moreFlags       +    Word
+
+ $16 +                     4
+       —     refCon        =    Long
+
+
+
+
+pCount                Count of parameters in the item template, not including the pcount
+                      field. Minimum value is 6; maximum value varies depending on the
+                      type of control template.
+
+
+
+
+                                                                Appendix E   Resource Types   E-7
+

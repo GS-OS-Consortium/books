@@ -1,0 +1,49 @@
+resource rpString       (0x9010)       {
+       "Item Sixteen"
+
+
+
+
+[KKK IR KKK KIKI KKK IK KKK IK IKK IK IK IKK KKK KIKI KKK KKK KKK KKK KKEKKKKEKK KKK KKK EK /
+
+/*
+/* Menus
+/*
+[RK IK KK KI IKK KKK KIKI KKK KEKE KEKE KEKKEKKKKKKKAKKKKKKKKKKK KKK KKK KKK KKK /
+
+
+
+
+#define AppleMenuID                        $1100
+#define FileMenuID                         $1200
+#define EditMenuID                         $1300
+
+
+#define AboutID                            $1101
+
+
+#define CloseID                              255
+#define QuitID                             $1202
+
+
+
+#define UndoID                              250
+#define CutID                               251
+#define CopyID                              252
+#define PasteID                             253
+#define ClearID                             254
+
+
+
+
+resource rMenuBar      ($1000)     {
+       {
+               AppleMenulD,
+               FileMenulID,
+              EditMenulID,
+
+
+
+
+                                                   Appendix G Toolbox Code Example      6-61
+

@@ -1,0 +1,45 @@
+TEPaste             $1822
+
+Replaces the current selection with the contents of the Clipboard, including both text and
+style information. Your program specifies the TERecordfor the TextEdit record in which
+the operation is to take place. TEPaste then pastes the data from the Clipboard into the
+record text. If the Clipboard is empty, the current selection is untouched.
+Your application need issuethis call only if it is managing its own TextEdit records. If your
+program uses TextEdit controls, it should notissue this call; TaskMaster manages the
+control automatically.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -         teH           -      Long—Handle of TERecord in memory;NILfor active record
+                                       <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+                                    —
+Errors                   $2202      teNotStarted                TextEdit has not beenstarted.
+                         $2203      teInvalidHandle             The teH parameter does notrefer
+                                                                to a valid TERecord.
+                         Memory Managererrors                   Returned unchanged.
+C                        extern pascal void TEPaste (teH) ;
+
+                         Long          teH;
+
+ teH                     The TextEdit record for the operation. If your program specifies a
+                         NIL value, TextEdit works with the target TextEdit record. If there is
+                         no target record, TextEdit does nothing and returns immediately to
+                         your program.
+
+
+
+
+49-106 Apple Ilcs Toolbox Reference, Volume
+                                            3
+

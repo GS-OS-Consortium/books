@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 82
+folio: "28-22"
+---
+
+## New Control Manager calls
+
+The following sections describe new Control Manager tool calls, in alphabetical order by call name.
+
+::::{routine} $2C10 CallCtlDefProc
+This routine calls the specified control with the specified control message and parameter. Set the *ctlParam* parameter to 0 if the control definition procedure does not accept an input parameter (see “New Control Definition Procedure Messages” earlier in this chapter for information on input parameters for defProc messages).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result from control definition procedure"]
+- [long, ctlHandle, "Handle of control to be called"]
+- [word, ctlMessage, "Control message to send to control definition procedure"]
+- [long, ctlParam, "Parameter to pass to control definition procedure"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Result, "Result value from control definition procedure"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+::::

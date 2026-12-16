@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 78
+folio: "28-18"
+---
+
+#### Window size routine
+
+The Control *Manager* calls the control definition procedure with the `ctlWindChangeSize` message whenever the user changes the size of the control window. In response to this message, your control definition procedure should do what is necessary to maintain a consistent screen presentation. This may entail resizing multipart controls, moving size boxes, and so on.
+
+### Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, ctlMessage, "ctlWindChangeSize message"]
+- [long, ctlParam, "Undefined"]
+- [long, theControlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::

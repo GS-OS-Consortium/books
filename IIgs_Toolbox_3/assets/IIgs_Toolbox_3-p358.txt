@@ -1,0 +1,49 @@
+turnNotesOff command
+
+Turnsoff all notes currently being played, overriding any previous note commands.If
+MIDI support has been enabled, the system also turns off any active MIDI notes.
+
+cmd
+
+
+
+
+                    oo oo 0 OK bY
+chord
+vall
+n
+val2
+res
+trk
+d
+
+
+
+
+setVibratoDepth command
+
+Assigns a depth value to the vibrato effect used with the specified track. The vibrato
+effect is a modulation in the pitch of the voice assigned to the specified track. The val1
+value can range from 0 to 127, with larger values resulting in greater vibrato depth. A value
+of 0 disables vibrato, which conserves CPU cycles.
+
+cmd                        4
+chord                        1
+vali                        The new value for vibrato depth; the value may vary from 0 to 127
+n                            0
+val2                         Control numberif a MIDI commandis generated
+res                          Specifies MIDI usage; legal values are
+                             0     Internal and MIDI vibrato
+                             1     Internal only
+trk                          Track number
+d                             0
+
+If MIDI support has been enabled and the res field indicates that a MIDI commandis to
+be issued as well, va12 specifies the MIDI control number, and vali specifies the new
+vibrato value for the MIDI Control Change command.
+
+
+
+
+    40-16   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 273
+folio: "37-29"
+---
+
+::::{routine} $400F SetMenuTitle2
+Specifies the title of a menu. The reference to the title string can be by pointer, handle, or resource ID.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, refDesc, "Defines type of reference in titleRef"]
+- [long, [titleRef, titleRef], "Reference to title string of menu"]
+- [word, menuNum, "ID of menu to receive title"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMenuTitle2(refDesc, titleRef,
+                                 menuNum) ;
+
+Word        refDesc, menuNum;
+Long        menuItemTRef;
+:::
+::::
+
+**refDesc:** Indicates the type of reference stored in *titleRef*. Valid values are
+
+:::{grid}
+0 | Reference is by pointer
+1 | Reference is by handle
+2 | Reference is by resource ID
+:::

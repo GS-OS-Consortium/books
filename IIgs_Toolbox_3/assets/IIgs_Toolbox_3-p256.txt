@@ -1,0 +1,38 @@
+= Figure 37-6 Type 2 pop-up menu
+                    a,                                       |   ON
+
+Baud tate@           9000                   Baud rate:            Beit
+
+                                                                  9600
+
+
+
+
+By dragging overthe scroll indicator, the user can eventually scroll into view all menu items
+that will fit on the screen, regardless of the menu’s proximity to the top or bottom of
+screen.                                           :
+
+How to use pop-up menus
+
+Your application can define pop-up menusin two ways, as controls or menus.
+If your application defines its pop-up menusas controls, using the NewCont ro12 Control
+Managertoolcall, then drawing, updating, resizing, and trackingare all handled by
+TaskMaster and TrackCont rol automatically. TaskMaster also deals with any
+keystroke equivalents you have defined. See Chapter 28, “Control Manager Update,” for
+details on how to create a pop-up control template and invoke NewControl2.
+
+By contrast, if your application defines its pop-up menus as menus,it gains flexibility but
+has more responsibility. Your application must draw the pop-up box andtitle, highlight
+the title, recognize mouse-downevents in the pop-up boxortitle, and change the current
+entry in responseto user choices. Your application must also deal with keystroke
+equivalents. Once your program detects a mouse-downeventinside the pop-up box or
+ title, it must call PopUpMenuSelectto display the menu and track the mouse.Thiscall
+ returns the item ID ofthe selected item (0 if noneis selected). Your program can use this
+ item ID to determine which item was selected. Your program mustpassthis item ID to
+ PopUpMenuSelectthe next timethe userclicks in the pop-up menu.
+
+
+
+
+ 37-12    Apple IIGs Toolbox Reference, Volume 3
+

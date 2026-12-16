@@ -1,0 +1,46 @@
+                 extern pascal void TEInsert (textDescriptor,                        textRef,
+                                 textLength,        styleDescriptor,          styleRef,
+                                 teH) ;
+
+                 Long            textRef,      textLength,        styleRef,      teH;
+                 Word            textDescriptor,           styleDescriptor;
+
+textDescriptor   The format of the text to be inserted, and the type of reference
+                 stored in textRef
+
+Reserved             bits 15-5       Mustbesetto 0.
+refFormat            bits 4-3        Definesthe type of reference stored in textRef.
+                                     00 = textRef is a pointer to the text buffer; textLength
+                                     contains the length of the buffer (in bytes)
+                                     01 = textRef is a handle to the text buffer, textLength is
+                                     ignored
+                                     10 = textRefis a resource ID forthe text buffer,
+                                     textLength is ignored
+                                     11 = Invalid value
+dataFormat           bits 2-0        Defines the format of the text.
+                                     000 = Pascal string (resource type of rPSt ring,
+                                     $8006)
+                                     001 = string (resource type of rcst ring, $801D)
+                                     010 = Class 1 GS/OSinputstring (resource type of
+                                     rCliInput String, $8005)
+                                     011 = Class 1 GS/OS outputstring (resource type of
+                                     rCloOutput String, $8023)
+                                     100 = Text formatted for input to LineEdit
+                                     LETextBox2 tool call (resource type of
+                                     rTextForLETextBox2, $800B)—see Chapter 10,
+                                     “LineEdit Tool Set,” in Volume 1 of the Toolbox
+                                     Reference for details; style data in the text overrides
+                                     that specified by styleRef
+                                     101 = Unformatted text block (resource type of
+                                     rText, $8016)
+                                     110 = Invalid value
+                                     111 = Invalid value
+ textLength      Length of the buffer referenced by textRef. This field is valid only for
+                 reference types that do not contain length data (see textDescriptor).
+                 For other types of references,this field is ignored.
+
+
+
+
+49-94 Apple IIGs Toolbox Reference, Volume 3
+

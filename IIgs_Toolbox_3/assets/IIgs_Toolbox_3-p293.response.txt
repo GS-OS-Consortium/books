@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 293
+folio: "38-17"
+---
+
+```c
+BufIndex = 0;
+
+while ( Button(0) == 0 )                 /* until presses mouse */
+{
+        PacketSize = MidiReadPacket (SeqBuffer+BufIndex,
+                               BufSize-BufIndex);
+
+        if (_toolErr)
+        {
+               if (_toolErr == miArrayErr)
+                {
+                      break;             /* our buffer is full */
+                }
+                else
+                {
+                      printf("MIDI error $%4.4X\n",_toolErr);
+                }
+        }
+        else
+        {
+               BufIndex += PacketSize;
+        }
+}
+
+/* stop recording */
+MidiControl (miStopInput, OL);           /* stop MIDI input */
+MidiClock (miStopClock, OL);             /* stop the clock */
+
+/* show user recording statistics */
+
+printf("Bytes recorded:        %d\n",BufIndex);
+printf("Maximum bytes buffered: %1ld\n",
+        MidiInfo (miMaxInChars));
+}                                        /* end of RecordMIDI() */
+```

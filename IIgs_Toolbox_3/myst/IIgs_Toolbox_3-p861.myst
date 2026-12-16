@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 861
+folio: "E-31"
+---
+
+**rect:** The boundary rectangle for the pop-up menu and its title, before the menu is selected by the user. The Menu Manager calculates the lower-right coordinates of the rectangle for you if you specify them as (0,0).
+
+**titleWidth:** A parameter providing additional control over placement of the menu on the screen. The titleWidth field defines an offset from the left edge of the control (boundary) rectangle to the left edge of the pop-up rectangle. If you are creating a series of pop-up menus and you want to align them vertically, give all menus the same $x_1$ coordinate and titleWidth value. You may use titleWidth for this even if you are not going to display the title (`fDontDrawTitle` flag is set to 1 in `flag`). If you set titleWidth to 0, then the Menu Manager determines its value according to the length of the menu title, and the pop-up rectangle immediately follows the title string. If the width of your title exceeds the value of titleWidth, results are unpredictable.
+
+**menuRef:** Reference to menu definition (see Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* and Chapter 37, “Menu Manager Update,” in this book for details on menu templates). The type of reference contained in menuRef is defined by the menu reference bits in `moreFlags`.
+
+**initialValue:** The initial value to be displayed for the menu. The initial value is the default value for the menu and is displayed in the pop-up rectangle of unselected menus. You specify an item by its ID, that is, its relative position within the array of items for the menu (see Chapter 37, “Menu Manager Update,” for information on the layout and content of the pop-up menu template). If you pass an invalid item ID, then no item is displayed in the pop-up rectangle.

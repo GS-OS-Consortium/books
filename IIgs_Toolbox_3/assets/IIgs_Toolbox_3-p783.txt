@@ -1,0 +1,35 @@
+separator       A character that divides substrings in the remainder of the
+                AlertWindowinputstring. The separator field can contain any
+                character, but the character cannot appear in the messagetext or
+                button strings. The separator character differentiates the text of
+                the message from the title of the first button, and the buttontitles
+                from each other. For purposes of standardization, the slash (/)
+                character is recommended, unless you will be substituting pathnames.
+
+                Do not include a separator character in any substitution strings. The
+                Window Manager performs substitutions before scanning thealert
+                string for separators. For example,if the separator character is a slash
+                and a pathnamecontaining several slashes is substituted for thestring,
+                the resulting alert window will contain several more buttons than you
+                intended.
+messageText     The messageto be displayed in the alert window. Any characters
+                allowed by LEText Box2 are allowed in the message text. See “Special
+                Characters” later in this chapter for additional characteristics of
+                AlertWindow message text. The total size of message text, after
+                substitution of strings, is limited to 1000 characters.
+sep             A separator character.
+
+buttonStrings   Titles for up to three buttons to be displayed in the alert window.If
+                there is more than onetitle, then thetitles must be demarcated by a
+                separator character. These buttons will be evenly spaced and
+                centered at the bottom of the alert window. The width ofall buttons
+                is the same and is determined bythe longest buttontitle. The
+                maximum length of button text after substitution ofstrings is 80
+                characters.
+terminator      The end of the alert string. Must be set to 0 ($00).
+
+
+
+
+                                                    Chapter 52 Window Manager Update       52-9
+

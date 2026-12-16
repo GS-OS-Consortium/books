@@ -1,0 +1,42 @@
+{ 1 HK I HHH IKK IKK KKK KKK KK KKK KKK KEK EK KEK KEKE KKK KEK KKK EK KK KKK KKK KEKE }
+
+
+{
+{ SetUpWindows
+{
+{   Sets up WindowList       record for use throughout the program.
+{
+{ RAK RK KK KK KK KEK KKK KKK KKK KKK KK KKK KKK KKK KKK RIK KKK KK EK KEKE KEKKKKKKKEKKEKE |}
+
+procedure SetUpWindows;
+       var
+
+               k    :   integer;
+
+
+       begin              {of SetUpWindows}
+                {   Zero out the entries in the window list            }
+               for k      := 0 to NumWindows-1 do WindowList([k]           := NIL;
+
+
+                { Open the main window }
+               WindowList[0]       := NewWindow2 (NIL,
+                                       0,
+                                       @DrawThisWindow,
+                                       NIL,
+                                       2,
+
+                                       ref (MainWindowID),
+                                       rWindParaml1) ;
+        end;              {of SetUpWindows}
+
+
+
+
+END.
+
+
+
+
+G-96    Apple IIGs Toolbox Reference, Volume3
+

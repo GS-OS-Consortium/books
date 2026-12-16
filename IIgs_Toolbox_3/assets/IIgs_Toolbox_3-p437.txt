@@ -1,0 +1,37 @@
+New features of the Print Manager
+
+The following functions have been addedto the Print Manager:
+   The PRINTER.SETUPfile now saves separate settings for direct and network
+   connections to printers. Old versions of the PRINTER.SETUPfile are incompatible
+   with these changes, so the Print Managerdeletes suchfiles and creates new onesin the
+   correct format. Old settings are discarded, and the default settings are used to create
+   the new setupfile.
+   If the Print Manager attempts to load a driver andfinds that it is missing, it passes
+   control to a routine that (1) determines whatcall was being made tothe driver, (2)
+   pops the parameters off the stack, and (3) returns a missingDriver error ($1301).
+  The Print Manageralso displays an alert asking the user to makesure a printer and port
+   driver are selected, if your application calls PreJobDialog and PrSt1Dialog.
+  The PMStart up Call doesnot load any drivers into memory. Drivers are loaded only
+  when they are needed. The Print Manager does not require that the DRIVERSfolder be
+   present, andifit is present, does not require that there be any drivers in it.
+  The PrChoosePrinter call is no longer supported. Users should now use the Control
+  Panel desk accessory to choose newprinters. When an application issues the
+  PrChoosePrinter call, the Print Manager displays an alert directing the user to use
+  the Control Panel. New applications should neverissue this call and should not include
+  the Choose Printer commandin the file menu. Note that PMStart upstill loads the List
+  Managerifit has not already been loaded.
+  The Print Manager nowallows youto assign a name to a document. This feature is
+  primarily applicable to documents destined for AppleTalk printers and is used by
+  AppleShare® print servers for the print log.
+  If a user wants to print multiple copies of a documentin draft mode to an
+  ImageWriter®, ImageWriter LQ, or Epson printer, your application must run through
+  its print loop once for each copy. The draft mode flag (bjDocLoop) and copy count
+  field (copies) are located in the job subrecord ofthe print record.
+  The LaserWriter® driver will now use some PostScript® fonts that have been
+  downloadedinto the printer by another computer (such as a Macintosh computer).
+
+
+
+
+                                                            Chapter 42 Print Manager Update   42-3
+

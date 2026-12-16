@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 279
+folio: "38-3"
+---
+
+- **Error checks:** The MIDI Tool Set provides error-checking and reports a variety of error conditions, including reception of MIDI packets with an incorrect number of data bytes.
+- **Real-time and background commands:** The MIDI Tool Set can report real-time commands to an application immediately. This feature enables the application to process real-time commands as they occur, for interactive control of musical instruments.
+- **Intelligent NoteOff commands:** The tool set's NoteOff commands can turn off all notes that are playing or only those it has turned on. They can do this on all channels or only on specified channels.
+- **Variable clock frequency:** You can change the time base for MIDI time-stamps, thereby varying the tempo of played data (see the description of the `miSetFreq` function of the `MidiClock` tool call later in this chapter for more information).
+- **User-definable service routines:** You can enhance the functionality provided by the MIDI Tool Set by providing your own service routines. The MIDI Tool Set calls these routines under a variety of circumstances. See “MIDI Tool Set Service Routines” later in this chapter for more information.
+
+:::{note} Note
+The Note Synthesizer, the Note Sequencer, and the {iigs}`Apple IIGS` MIDI Tool Set refer to the software tools provided with the {iigs}`Apple IIGS`, not to any separate instrument or device. The MIDI tools are software tools for use in controlling external instruments, which may be connected through a MIDI interface device.
+:::
+
+The following list summarizes the capabilities of the MIDI Tool Set. The tool calls are grouped according to function. Later sections of this chapter discuss the tool set in greater detail and define the precise syntax of the MIDI tool calls.
+
+:::{grid}
+| Routine | Description
+| --- | ---
+| *Housekeeping routines* |
+| `MidiBootInit` | Called only by the Tool Locator—must not be called by an application
+| `MidiStartUp` | Initializes the MIDI Tool Set for use by an application
+| `MidiShutDown` | Informs the MIDI Tool Set that an application is finished using its tool calls
+| `MidiVersion` | Returns the MIDI Tool Set version number
+:::

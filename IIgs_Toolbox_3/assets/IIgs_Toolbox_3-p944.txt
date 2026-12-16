@@ -1,0 +1,34 @@
+/* The following define the controls for the main window.
+/* First I start with some constants.
+/* a wr a a we wr we ee ee
+                                                                     */
+
+#define ButWidth                     140
+#define ButHeight                    12
+#define ButSep                       8
+#define ButVSep                      5
+
+
+#define TopOfRowl                    50
+#define BottomOfRowl                 TopOfRow1+ButHeight
+#define TopOfRow2                    BottomOfRow1+ButVSep
+#define BottomOfRow2                 TopOfRow2+ButHeight
+#define TopOfRow3                    BottomOfRow2+But VSep
+#define BottomOfRow3                 TopOfRow3+ButHeight
+#define TopOfRow4                    BottomOfRow3+ButVSep+But VSep
+#define BottomOfRow4                 TopOfRow4+ButHeight
+#define TopOfRow5                    BottomOfRow4+ButVSep
+#define BottomOfRow5                 TopOfRow5+ButHeight
+
+#define LeftEdgel                    But Sep
+#define RightEdgel                   LeftEdgel+ButWidth
+#define LeftEdge2                    RightEdgel1+ButSep
+#define RightEdge2                   LeftEdge2+ButWidth
+#define LeftEdge3                    RightEdge2+But Sep
+#define RightEdge3                   LeftEdge3+ButWidth
+
+
+
+
+G-8   Apple IGS Toolbox Reference, Volume 3
+

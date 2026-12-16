@@ -1,0 +1,27 @@
+rcRepeatDelay           $0002       Byte          Repeat rate and delay.
+                                                  Low nibble = repeatrate
+                                                  High nibble = repeat delay
+
+
+Clarification
+
+This section presents new information about the AsyncADBReceivecall.
+If you call AsyncADBReceiveto poll a device using register2, it returns certain useful
+information aboutthe status of the keyboard. Thecall returns the following information
+in the specified bits of register 2:
+Bit 5: 0 = Caps Lock key down
+         1 = Caps Lock key up
+Bit 3:   0 = Control key down
+         1 = Control key up
+Bit 2:   0 = Shift key down
+         1 = Shift key up
+Bit 1:   0 = Option key down
+         1 = Option key up
+Bit 0:   0 = Command key down
+         1 = Command key up
+
+
+
+
+                                                                 Appendix F DeltaGuide   F-3
+

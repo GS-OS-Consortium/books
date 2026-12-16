@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 479
+folio: "45-7"
+---
+
+:::{grid}
+| ID range | Lowest possible ID returned | Highest possible ID returned
+| $0000 | $00000001 (zero is invalid) | $0000FFFF
+| $0001 | $00010000 | $0001FFFF
+| $0002 | $00020000 | $0002FFFF
+| . | (and so on) | 
+| . | | 
+| . | | 
+| $07FE | $07FE0000 | $07FEFFFF
+| $07FF | Reserved for system use | 
+| $0800–$FFFE | Invalid range values | 
+| $FFFF | $00000001 | $07FEFFFF
+| | (directs Resource Manager to allocate from any application range) | 
+:::
+
+#### Resource names
+
+As an alternative to identifying a resource of a given type by an ID, you may choose to assign it a **resource name**. Your application may then use the resource type and name to identify the resource uniquely. In some cases, this may be more convenient than using the numeric ID. The resource name must be unique within the context of a given resource type. You should note that the Resource Manager does not provide call-level support for resource names. However, the rResName resource ($8014) defines the standard layout for resource names. If you choose to use resource names, or you use developer tools that support named resources, be careful to use the standard data structures for defining those names.

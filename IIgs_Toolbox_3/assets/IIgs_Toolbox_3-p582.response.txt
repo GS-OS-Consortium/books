@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 582
+folio: "48-6"
+---
+
+The custom item-drawing routine must draw both the filename string and any associated icon. The Standard File Operations Tool Set assumes that the standard system font and character size are used for all list items; changing either the font or the character size is not recommended. Note that any icons must also comply with these restrictions (currently icons are eight lines high).
+
+## Standard File data structures
+
+The new StandardFile tool calls accept and return new-style reply records and type lists. The formats for these records follow.
+
+### Reply record
+
+Figure 48-1 defines the layout for the new-style Standard File reply record. You pass this record to many of the new tool calls. Those calls, in turn, update the record and return it to your program.
+
+:::{record} New-style reply record
+:label: fig-48-1
+- ["$00", word, good, "Boolean indicating the status of the request. TRUE indicates that the user opened the file; FALSE indicates that the user canceled the request."]
+- ["$02", word, fileType, ""]
+- ["$04", long, auxType, ""]
+- ["$08", word, nameRefDesc, ""]
+- ["$0A", long, nameRef, ""]
+- ["$0E", word, pathRefDesc, ""]
+- ["$10", long, pathRef, ""]
+:::

@@ -1,0 +1,7 @@
+---
+title: ""
+pdf_page: 706
+folio: "49-88"
+---
+
+**textLength** The number of bytes of text in the record. Note that this value may exceed the number of bytes returned at *bufferRef*, if the referenced buffer is too small to receive all the text. In this case, {call}`TEGetText` also returns a `teBufferOverflow` error code.

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 663
+folio: "49-45"
+---
+
+:::{record} 
+- ["$D6", word, theBufferHPos, ""]
+- ["$D8", keyrecord, theKeyRecord, ""]
+- ["$E6", long, cachedSelcOffset, ""]
+- ["$EA", word, cachedSelcVPos, ""]
+- ["$EC", word, cachedSelcHPos, ""]
+- ["$EE", rectangle, mouseRect, ""]
+- ["$F6", long, mouseTime, ""]
+- ["$FA", word, mouseKind, ""]
+- ["$FC", long, lastClick, ""]
+- ["$100", word, savedHPos, ""]
+- ["$102", long, anchorPoint, ""]
+:::
+
+:::{grid}
+**ctrlNext** | Handle of next control in the system-maintained control list.
+**inPort** | Pointer to the GrafPort for this TextEdit record.
+**boundsRect** | Boundary rectangle for the record, which surrounds the text window as well as its scroll bars and outline.
+**ctrlFlag** | Control flags for the TextEdit record. TextEdit obtains this field from the low-order byte of the *flags* field in the `TEParamBlock` passed to {call}`TENew`. The following flags are defined:
+:::
+
+:::{grid}
+fCtlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+fRecordDirty | bit&nbsp;6 | Indicates whether text or style information for the record has changed (TextEdit sets this bit but never clears it—your application must set the bit to 0 whenever it saves the record).<br>0 = No text or style information has changed<br>1 = Text or style information has changed
+Reserved | bits&nbsp;5&#x2011;0 | Must be set to 0.
+:::
+
+:::{grid}
+**ctrlHilite** | Reserved
+:::

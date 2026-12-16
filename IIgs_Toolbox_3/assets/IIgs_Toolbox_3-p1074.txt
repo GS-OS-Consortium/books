@@ -1,0 +1,56 @@
+MidiControl call 38-9, 38-16, 38-36      midiSysRealTime command                     code example 28-81 to 28-86
+     to 38-42, 40-5                           40-25                                  control templates 28-7
+MidiDevice call 38-43 to 38-45           MIDI Tool Set 38-1 to 38-53. See also       and data reference types 28-5
+MidiInfocall 38-46 to 38-48                     MIDI (Musical Instrument             icon button control 28-8
+MidiInputPoll call 38-22 to 38-23               Digital Interface)                   input templates 28-43 to 28-80
+MIDI (Musical InstrumentDigital              calls 38-3 to 38-4, 38-32 to 38-52      and keystroke equivalents 28-5
+      Interface) 38-2, GL-18. See also       dependencies 38-7                       LineEdit control 28-8 to 28-9
+      MIDI Tool Set and AppleTalk            error codes 38-53                       list control 28-9
+      38-22                                  fast access to routines 38-20 to        picture control 28-9 to 28-10
+   application considerations 38-22                  38-21                           pop-up menucontrol 28-10 to
+         to 38-25                            housekeeping calls 38-26 to 38-31              28-11
+   application environment 38-5              input data routine 38-12                radio button control 28-11
+   device drivers 38-6                       and other sound tool sets 38-23         scroll bar control 28-11
+   housekeeping routines 38-3 to             output data routine 38-13               simple button control 28-7
+         38-4                                real-time command routine 38-10         size box control 28-11
+   V/O buffer sizing 38-24 to 38-25          real-time error routine 38-11           Static text control 28-11 to 28-12
+   interfaces 38-25                          service routines 38-9 to 38-13          TextEdit control 28-12
+   and interrupts 47-16                      using 38-5 to 38-25                  new desk accessory (NDA), dialog box
+   loss of data 38-25                    MidiVersioncall 38-29                          support 29-2
+   Note Sequencer command format         MidiWritePacketcall 38-20 to             NewList2 call 35-6 to 35-7
+           40-20                                38-21, 38-23, 38-51 to 38-52      NewMenuBar call 37-4
+   Note Sequencer commands 40-20         Miscellaneous Tool Set 39-1 to 39-12     NewMenuBar2 Call 37-25 to 37-26
+          to 40-25                          calls 39-6 to 39-12                   NewMenu2 Call 37-24
+   packet format 38-7 to 38-8               error corrections 39-2, F-16          new-style reply record 48-6 to 48-7
+   reading time-stamped data 38-16       Modifier key GL-18                       NewWindow2 call 52-31 to 52-33
+          to 38-19                       moreF lags field, control template       NextMember2 call 35-8
+    Starting up 38-14 to 38-19                  standard header 28-46             note commands 40-8 to 40-10
+    using with the Note Sequencer        mouse event GL-18                           format 40-8 to 40-9
+         40-5                            MoveToCall 43-2, F-19                    NoteOff call 41-3, 41-22
+ midiNoteOff command 40-21               MPW (Macintosh Programmer's              noteOff command 40-9
+ midiNoteOn command 40-22                    Workshop) GL-17                      NoteOncall 41-3, 41-23 to 41-24
+ midiPitchBend command                   multifile calls 48-3                     noteOn command 40-9
+      40-14, 40-22                       multifile dialog boxes 48-3              Note Sequencer 40-1 to 40-63
+ midiPolyKey command 40-22               multifile reply record data structure       callRoutine command
+ midiProgChange command 40-23                  48-8 to 48-9                                 40-12
+ MidiReadPacketcall 38-23,               Musical InstrumentDigital Interface         as a commandinterpreter 40-6
+       38-49 to 38-50                           See MIDI                             completion routines 40-7
+          t call 38-30                   music tools, required versions 47-6         control commands 40-11 to 40-16
+midiSelChnlMode command                                                              decRegister command
+     40-23                               N                                                  40-18
+midiSetSysEx1 command                    names                                       error codes 40-63
+     40-23             .                     assigning to documents 42-3             error handling 40-7
+MidiShutDowncall 38-28                       resource 45-7                            housekeepingcalls 40-37 to 40-44
+MidiStartUpcall 38-14, 38-27             NewControl2 call 28-34 to 28-35              housekeeping routines 40-2
+MidiStatus call 38-31                       control records created by 28-87          ifGo command 40-18
+midiSysCommon command                               to 28-128                         incRegister command
+     40-24                                   creating a pop-up control with                 40-19
+midiSysExclusive command                           37-13                             introduction to 47-7
+     40-24                                   check box control 28-7                  jump command 40-13
+                                                                                     MIDI commands 40-20 to 40-25
+
+
+
+
+X-6       Apple IIs Toolbox Reference, Volume3
+

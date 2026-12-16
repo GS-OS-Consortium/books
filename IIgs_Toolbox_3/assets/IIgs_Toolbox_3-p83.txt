@@ -1,0 +1,12 @@
+extern pascal Long CallCtlDefProc(ctlHandle,
+          ctlMessage,   ctlParam) ;
+
+Handle    ctlHandle;
+Word     ctlMessage;
+Long     ctlParam;
+
+
+
+
+                          Chapter 28 Control Manager Update   28-23
+

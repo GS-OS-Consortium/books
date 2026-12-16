@@ -1,0 +1,32 @@
+a Figure 37-4 Dragging through a pop-up menu
+
+
+                                                                                        Pop-up item
+                                              Inverted                                    /
+                                              pop-uptitle
+
+
+
+                                                         Baud Fate
+
+
+
+
+Pop-up menuscrolling options
+
+There are two types of pop-up menus, which are distinguished by their support for
+scrolling: type 1 pop-up menus andtype 2 pop-up menus.
+The Menu Managerdeterminesthesize of the rectangle in which to draw a type 1 pop-up
+menu accordingto therelative position of the current item in the menu and the window
+constraints of the pop-up menu(see Figure 37-5). The Menu Manager draws the pop-up
+menu with the current item highlighted and positioned adjacent to the menutitle. The
+menu extends up and downonlyasfar as is necessary to display the remaining itemsin
+each direction, and indicators as appropriate, within the boundary rectangle for the
+window.Therefore, with type 1 pop-up menus,it is possible to obtain a display such as
+ that shownin Figure 37-5, in whichthe usercan display only a single item.
+
+
+
+
+ 37-10   Apple IIGs Toolbox Reference, Volume 3
+

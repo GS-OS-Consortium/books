@@ -1,0 +1,157 @@
+---
+title: ""
+pdf_page: 1074
+folio: "X-6"
+---
+
+MidiControl call 38-9, 38-16, 38-36
+     to 38-42, 40-5
+MidiDevice call 38-43 to 38-45
+MidiInfo call 38-46 to 38-48
+MidiInputPoll call 38-22 to 38-23
+MIDI (Musical Instrument Digital
+     Interface) 38-2, GL-18. {iigs}*See also*
+     MIDI Tool Set and AppleTalk
+     38-22
+   application considerations 38-22
+         to 38-25
+   application environment 38-5
+   device drivers 38-6
+   housekeeping routines 38-3 to
+         38-4
+   I/O buffer sizing 38-24 to 38-25
+   interfaces 38-25
+   and interrupts 47-16
+   loss of data 38-25
+   Note Sequencer command format
+         40-20
+   Note Sequencer commands 40-20
+         to 40-25
+   packet format 38-7 to 38-8
+   reading time-stamped data 38-16
+         to 38-19
+   starting up 38-14 to 38-19
+   using with the Note Sequencer
+         40-5
+midiNoteOff command 40-21
+midiNoteOn command 40-22
+midiPitchBend command
+      40-14, 40-22
+midiPolyKey command 40-22
+midiProgChange command 40-23
+MidiReadPacket call 38-23,
+      38-49 to 38-50
+         t call 38-30
+midiSelChnlMode command
+     40-23
+midiSetSysEx1 command
+     40-23
+MidiShutDown call 38-28
+MidiStartUp call 38-14, 38-27
+MidiStatus call 38-31
+midiSysCommon command
+     40-24
+midiSysExclusive command
+     40-24
+
+midiSysRealTime command
+     40-25
+MIDI Tool Set 38-1 to 38-53. {iigs}*See also*
+     MIDI (Musical Instrument
+     Digital Interface)
+ calls 38-3 to 38-4, 38-32 to 38-52
+ dependencies 38-7
+ error codes 38-53
+ fast access to routines 38-20 to
+     38-21
+ housekeeping calls 38-26 to 38-31
+ input data routine 38-12
+ and other sound tool sets 38-23
+ output data routine 38-13
+ real-time command routine 38-10
+ real-time error routine 38-11
+ service routines 38-9 to 38-13
+ using 38-5 to 38-25
+MidiVersion call 38-29
+MidiWritePacket call 38-20 to
+     38-21, 38-23, 38-51 to 38-52
+Miscellaneous Tool Set 39-1 to 39-12
+  calls 39-6 to 39-12
+  error corrections 39-2, F-16
+Modifier key GL-18
+moreFlags field, control template
+     standard header 28-46
+mouse event GL-18
+MoveTo call 43-2, F-19
+MPW (Macintosh Programmer's
+     Workshop) GL-17
+multifile calls 48-3
+multifile dialog boxes 48-3
+multifile reply record data structure
+     48-8 to 48-9
+Musical Instrument Digital Interface
+     {iigs}*See* MIDI
+music tools, required versions 47-6
+
+## N
+
+**names**
+   assigning to documents 42-3
+   resource 45-7
+NewControl2 call 28-34 to 28-35
+   control records created by 28-87
+          to 28-128
+   creating a pop-up control with
+          37-13
+   check box control 28-7
+
+code example 28-81 to 28-86
+control templates 28-7
+   and data reference types 28-5
+   icon button control 28-8
+   input templates 28-43 to 28-80
+   and keystroke equivalents 28-5
+   LineEdit control 28-8 to 28-9
+   list control 28-9
+   picture control 28-9 to 28-10
+   pop-up menu control 28-10 to
+          28-11
+   radio button control 28-11
+   scroll bar control 28-11
+   simple button control 28-7
+   size box control 28-11
+   Static text control 28-11 to 28-12
+   TextEdit control 28-12
+new desk accessory (NDA), dialog box
+     support 29-2
+NewList2 call 35-6 to 35-7
+NewMenuBar call 37-4
+NewMenuBar2 call 37-25 to 37-26
+NewMenu2 call 37-24
+new-style reply record 48-6 to 48-7
+NewWindow2 call 52-31 to 52-33
+NextMember2 call 35-8
+note commands 40-8 to 40-10
+   format 40-8 to 40-9
+NoteOff call 41-3, 41-22
+noteOff command 40-9
+NoteOn call 41-3, 41-23 to 41-24
+noteOn command 40-9
+Note Sequencer 40-1 to 40-63
+   callRoutine command
+          40-12
+   as a command interpreter 40-6
+   completion routines 40-7
+   control commands 40-11 to 40-16
+   decRegister command
+          40-18
+   error codes 40-63
+   error handling 40-7
+   housekeeping calls 40-37 to 40-44
+   housekeeping routines 40-2
+   ifGo command 40-18
+   incRegister command
+          40-19
+   introduction to 47-7
+   jump command 40-13
+   MIDI commands 40-20 to 40-25

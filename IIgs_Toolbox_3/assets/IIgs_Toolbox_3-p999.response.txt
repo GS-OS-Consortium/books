@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 999
+folio: "G-63"
+---
+
+```
+resource rMenuItem (UndoID) {
+    UndoID,
+    "","",
+    0,
+    RefIsResource*ItemTitleRefShift,
+    UndoID
+};
+
+resource rMenuItem (CutID) {
+    CutID,
+    "X","x",
+    0,
+    RefIsResource*ItemTitleRefShift,
+    CutID
+};
+
+resource rMenuItem (CopyID) {
+    CopyID,
+    "C","c",
+    0,
+    RefIsResource*ItemTitleRefShift,
+    CopyID
+};
+
+resource rMenuItem (PasteID) {
+    PasteID,
+    "V","v",
+    0,
+    RefIsResource*ItemTitleRefShift,
+    PasteID
+};
+
+resource rMenuItem (ClearID) {
+    ClearID,
+    "","",
+    0,
+    RefIsResource*ItemTitleRefShift,
+    ClearID
+};
+```

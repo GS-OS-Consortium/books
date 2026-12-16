@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 84
+folio: "28-24"
+---
+
+::::{routine} $3210 CMLoadResource
+This is an entry point to the internal Control Manager routine that loads resources. You specify the resource type and ID of the resource to be loaded. See Chapter 45, “Resource Manager,” for more information on resources.
+
+Any errors during resource load result in system death.
+
+:::{important}
+Applications must never issue this call.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, resourceType, "Type of resource to load"]
+- [long, resourceID, "ID of resource to load"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resourceHandle, "Handle of loaded resource"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Handle CMLoadResource (resourceType,
+                                    resourceID);
+
+Word       resourceType;
+Long       resourceID;
+:::
+<span></span>
+::::

@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 680
+folio: "49-62"
+---
+
+## TextEdit housekeeping routines
+
+The following sections describe the standard housekeeping calls in the TextEdit Tool Set.
+
+::::{routine} $0122 TEBootInit
+Initializes TextEdit; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+None
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+Call must not be made by an application.
+:::
+::::

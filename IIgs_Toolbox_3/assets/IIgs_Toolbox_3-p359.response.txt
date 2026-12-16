@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 359
+folio: "40-17"
+---
+
+## Register commands
+
+Register commands provide the Note Sequencer with program control capabilities. The Note Sequencer maintains eight 8-bit registers that can be used to implement looping and conditional branching structures. With register commands, an application can achieve the effect of control structures such as “if...then,” “do...while,” or “repeat...until” in sequences.
+
+Each register occupies 8 bits of memory, but not all the commands use the full register. The `ifGo` and `setRegister` commands treat each register as if it were only 4 bits in size, using only the least significant 4 bits of the byte.
+
+Bytes 2 through 9 of the Note Sequencer’s direct page contain the registers; these registers are numbered 0 through 7. Note that Note Sequencer direct-page space starts $100 bytes beyond the location specified at `seqStartUp` time. The intervening space is used by the Note Synthesizer and the Sound Tool Set. Figure 40-4 shows the format of register commands.
+
+:::{record} Register command format
+:label: fig-40-4
+- ["$0", four words, [d, trk, res, val2, n, vall, chord, cmd], "Bits<br>31 30 27 26 24 23 16 15 14 8 7 6 0"]
+:::
+
+**cmd** Command number.
+
+**chord** Should be set to 1 in a register command. Setting the chord bit to 0 can sometimes cause unwanted delays in the playing of a sequence.
+
+**val1** Contains data specific to each command. Generally specifies the register number for the command.
+
+**n** Always set this bit to 0 for register commands. Setting the n bit to 1 causes the `seqItem` to be processed as a note command instead of a register command.
+
+**val2** Contains data specific to each command.
+
+**res** Reserved for control. These bits should always be set to 0 unless otherwise specified.
+
+**trk** Always set to 0 for register commands.
+
+**d** Should always be set to 0 in register commands, since they have no duration.

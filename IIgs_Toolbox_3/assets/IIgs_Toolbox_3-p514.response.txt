@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 514
+folio: "45-42"
+---
+
+::::{routine} $141E GetCurResourceApp
+Returns the user ID for the application that is currently using the Resource Manager. If the
+Resource Manager is not in use, this call returns the Resource Manager's user ID ($401E).
+This call is used by desk accessories and application switchers (see "Application Switchers
+and Desk Accessories" earlier in this chapter for more information).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "User ID of current application; $401E if none"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetCurResourceApp();
+:::
+::::

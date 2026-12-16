@@ -1,0 +1,22 @@
+---
+pdf_page: 1021
+folio: "G-85"
+---
+
+```pascal
+procedure InitGlobals;                {Setup variables}
+
+
+IMPLEMENTATION
+
+
+procedure InitGlobals;
+       begin         {of InitGlobals}
+               MyMemoryID   := MMStartup;
+               StaggerCount   := 0;
+       end;          {of InitGlobals}
+
+
+
+END.
+```

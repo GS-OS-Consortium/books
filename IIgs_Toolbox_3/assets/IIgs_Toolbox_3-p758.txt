@@ -1,0 +1,38 @@
+The ShutDownTool1s call performs the following steps during tool set shutdown:
+1. It shuts downtools specified in input start Stop record.
+2. It disposes of the handle to the direct page.
+3. It disposes of the handle to start Stop record (unless pointer was passed).
+4. It shuts down the Resource Manager.
+Both these calls require that your application format a tool Start Stop record. That
+record is defined as shownin Figure 51-1.
+
+
+s    Figure 51-1 Tool set start Stop record
+
+    S00 /           flags      —| Word—Flag word—mustbe set to 0
+    $02 -         videoMode    + Word—Video mode for QuickDrawII
+    $04           resFileID    + Word—Set by StartUpTools
+    $06 [C                     _
+          --     dPageHandle   — Long—Setby StartUpTools
+
+    SOA           numTools     —{ Word—Numberofentries in toolArray
+
+    Soc           toolArray     - Afray—numTools ToolSpec records
+          l                     J
+
+
+
+
+videoMode                The video mode for QuickDraw II. See Chapter 16, “QuickDrawII,” in
+                         Volume2 of the Toolbox Referencefor valid values.
+resFileID                The StartUpToo1s Call sets this field, which ShutDownTools
+                         requires as input.
+
+dPageHandle              The StartUpTools call sets this field, which ShutDownTools
+                         requires as input.
+
+
+
+
+ 514           Apple Ils Toolbox Reference, Volume 3
+

@@ -1,0 +1,47 @@
+a Figure 41-4 Generator control block layout (GCBRecord)
+ $00        synthID               Byte—Identifies user of generator
+ $01         genNum               Byte—Identifies the generatoritself
+ $02        semitone              Byte—Note currently being played by the generator
+ $03         volume               Byte—Output volumefor currentnote
+ $04       pitchbend              Byte—Pitch bend value for current note
+ $05      vibratoDepth            Byte—Vibratofor current note
+ $06:        Reserved           : 10 bytes—Reserved for Note Synthesizer and Sound ToolSet
+     L                        _j
+
+
+
+synthID                 Identifies who is currently using the generator. Valid values are
+                        0               Not used
+                        1               Sound ToolSet free-form synthesizer
+                        2               Note Synthesizer
+                        3               Reserved for use by Apple Computer, Inc.
+                        4               MIDI Tool Set
+                        5-7             Reserved for use by Apple Computer, Inc.
+                        8-15            User defined
+ genNum                 Uniquely identifies the generator. Valid values lie in the range from 0
+                        through 13 ($00 through $0D). Your application uses this value to
+                        identify a specific generator to the Note Synthesizer. The tool set
+                        returnsthe identifier on the ALlocGen call.
+ semitone               Identifies the note currently being played. Contains a standard MIDI
+                        value in the range from 0 to 127, where middle C has a value of60.
+
+ volume                 Identifies the output volume for the current note specified by
+                         semitone. Valid values lie in the range from 0 through 127 and
+                         correspond to MIDIvelocity. A 16-step change in volume
+                         corresponds to a 6-decibel change in amplitude.
+ pitchbend               Identifies pitch bend to be applied to the note specified by
+                         semitone. Valid values lie in the range from 0 through 127; a value of
+                         64 specifies no pitch bend. The pit chbendRangefield of the
+                         instrumentrecord specifies the maximum allowable pitch bend in
+                         semitones (see “Instruments” earlier in this chapter).
+ vibratoDepth            Specifies the depth of vibrato for the note. Valid valueslie in the
+                         range from 0 through 127. A value of 0 indicates no vibrato (this is the
+                         recommendedvalue). A value of 127 yields maximum vibrato depth.
+ Reserved                   Area reserved for internal use by the Note Synthesizer and the Sound
+                            Tool Set.
+
+
+
+
+  41-12   Apple IIGs Toolbox Reference, Volume 3
+

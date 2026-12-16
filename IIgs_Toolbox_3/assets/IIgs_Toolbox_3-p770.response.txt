@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 770
+folio: "51-16"
+---
+
+::::{routine} $1601 SetDefaultTPT
+Sets the default Tool Pointer Table (TPT) to the current TPT. Used to install a tool patch permanently.
+
+:::{important}
+An application should not make this call.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{c}
+extern pascal void SetDefaultTPT();
+:::
+::::

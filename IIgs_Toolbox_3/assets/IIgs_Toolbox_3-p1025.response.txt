@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 1025
+folio: "G-89"
+---
+
+### The uUtils.p module
+
+This section contains the source code for `uUtils.p`. This Pascal module contains various utility routines for the BusyBox program.
+
+```pascal
+{******************************************************************************}
+{*                                                                            *}
+{* BusyBox uUtils (interface)                                                 *}
+{*                                                                            *}
+{* Copyright (c)                                                              *}
+{* Apple Computer, Inc. 1986-1990                                             *}
+{* All Rights Reserved.                                                       *}
+{*                                                                            *}
+{* This file contains the interface to the code that implements               *}
+{* various utility routines used by the BusyBox program.                      *}
+{*                                                                            *}
+{******************************************************************************}
+
+Unit uUtils;
+
+INTERFACE
+
+USES
+        types,
+        locator,
+        intMath;
+
+CONST
+        srcCopy          =          $0000;
+
+FUNCTION IntToString          (i    :   Integer):        STR255;
+FUNCTION LongToString          (l       : LongInt):      STR255;   { test   }
+FUNCTION IsToolError: BOOLEAN;
+PROCEDURE     INC(VAR anIndex           :    Integer);
+PROCEDURE Dec(VAR anIndex:                  Integer) ;
+
+IMPLEMENTATION
+
+{$R-}
+```

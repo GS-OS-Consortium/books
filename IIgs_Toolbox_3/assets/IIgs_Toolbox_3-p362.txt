@@ -1,0 +1,39 @@
+MIDI commands
+
+MIDI commands enable an executing sequence to send data directly to MIDI devices that
+are connected to the AppleIIcs. All the standard MIDI commandsare provided.
+For MIDI commands to be enabled,the high bit of the mode parameter mustbesetto 1
+when the SeqStart Upcall is made. To produce MIDI output, your application mustalso
+have loaded andstarted up the MIDI Tool Set. For further information on the MIDI Tool
+Set, see Chapter 38, “MIDI ToolSet,” in this book.
+
+These commands are based on version 1.0 of the MIDI specification, which is not
+described in this documentation. See Figure 40-5 for the format of MIDI commands.
+
+
+= Figure 40-5 MIDI command format
+
+ Bits
+    31              24 23               16 15 14              8    7      6           0
+         high                  low          n        vall         chord       cmd
+
+
+
+
+cmd                Command number.
+
+chord              The chordbit should be set to 1 in a MIDI command.Setting the
+                   chordbit to 0 can sometimes cause unwanted delays in playing a
+                   sequence.
+vall               Contains data specific to each command.
+n                  Alwaysset this bit to 0 for MIDI commands.Setting the n bit to 1
+                   causes the seqltem to be processed as a note commandinstead of a
+                   MIDI command.
+ low                Contains data specific to each command.
+ high               Contains data specific to each command.
+
+
+
+
+ 40-20   Apple IIGs Toolbox Reference, Volume 3
+

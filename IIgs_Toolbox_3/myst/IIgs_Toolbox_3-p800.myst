@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 800
+folio: "52-26"
+---
+
+::::{routine} $550E DrawInfoBar
+Redraws the information bar of the window specified by *grafPortPtr*. The routine that redraws the interior of the information bar is specified by the *winfoDefProc* field of the paramList passed to NewWindow when the window is created. The Window Manager automatically clips the drawing in the information bar to the dimensions of the information bar and to the visible region of the window.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, grafPortPtr, "Pointer to GrafPort for window"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawInfoBar(grafPortPtr);
+
+Pointer        grafPortPtr;
+:::
+::::

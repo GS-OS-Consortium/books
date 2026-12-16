@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 797
+folio: "52-23"
+---
+
+## CompileText $600E
+
+Combines source text provided by your program with either custom or standard strings to compile a result text string. For successful calls, this call allocates and correctly sizes a handle to the result text string. That result string is a simple character array. Your program must extract length information for the string from the handle. Note that your program must dispose of this handle.
+
+Control sequences in the source text direct the system to embed either custom or standard strings into the result text string. These control sequences consist of two ASCII characters: a flag character followed by a digit. The flag character indicates whether the desired substitution string is custom or standard.
+
+For standard strings, the flag character is `#`. The digit following the flag character designates one of the following strings:
+
+:::{grid}
+#0 | OK
+#1 | Cancel
+#2 | Yes
+#3 | No
+#4 | Try again
+#5 | Quit
+#6 | Continue
+:::
+
+For custom strings, the flag character is `*`. The {call}`CompileText` call obtains custom strings from a substitution array built by your program and provided to the system in the parameters for this call. The ASCII character following the flag character specifies which string to extract. Valid values for this ASCII character lie in the range 0 through 9. Thus, a control sequence of `*0` would cause the first string in your custom substitution array to be accessed.
+
+To include either of the flag characters as text in your compiled text, follow the flag character with a second flag character (for example, `**` causes `*` to be displayed in the compiled text string).

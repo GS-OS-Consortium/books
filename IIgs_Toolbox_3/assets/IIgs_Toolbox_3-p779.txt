@@ -1,0 +1,20 @@
+w The SizeWindow and ResizeWindowtoolcalls now invoke the NotifyCtls
+  Control Managertoolcall whenever the user changes the windowsize. This allows
+  applications to show a control in a constant position with respect to the lower or right
+   border of a window. For example, now the growCont rol control definition
+   procedure can automatically move controls in response to the dragging of the size box
+   by the user.
+ws The SetWTitle and Get WTit1e tool calls now allow you to store windowtitles in
+   handles. Set bit 31 (the high-order bit) of the titlePtr parameter to the Set WTit1e call
+   to 1 to indicate that the parameter contains a handle to thetitle string. Similarly, the
+   high-order bit in the value returned from Get WTit1e is set to 1 if it contains a handle
+   rather than a pointer. You mustset that bit to 0 before using the handle.
+   Note that once you havecalled Set wTitle, the Window Manager ownsthe handle
+   and disposesof it when youcloseorretitle the window. Your program must not
+   dispose of the handle or modify the data it contains.
+
+
+
+
+                                                       Chapter 52 Window Manager Update        52-5
+

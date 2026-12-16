@@ -1,0 +1,11 @@
+colorTableIsHandle       $04 Color table reference is by handle
+colorTableIsResource     $08 Color table reference is by resource ID (resource type
+                              of rct 1ColorTbl, $800D)
+refCon        Used to set the ct LRefCon field of the control record for the new
+              control. Reserved for application use.
+
+
+
+
+                                                       Appendix E    Resource Types   E-11
+

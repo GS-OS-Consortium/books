@@ -1,0 +1,42 @@
+Error corrections
+
+The parameter table for the ReadKeyMicroData toolcall ($0A09) in Volume 1 ofthe
+Toolbox Reference incorrectly describes the format for the readConfig command ($0B).
+The description should be as follows:
+
+Command         datalength       Name            Action
+
+$0B             3                readConfig Read configuration; dataPtrrefers to a
+                                                  3-byte data structure.
+                                                  Byte ADB keyboard and mouse
+                                                          addresses.
+                                                          Low nibble = keyboard
+                                                          High nibble = mouse
+                                                  Byte    Keyboard layout and display
+                                                          language.
+                                                          Low nibble = keyboard layout
+                                                          High nibble = display language
+                                                  Byte    Repeat rate and delay.
+                                                          Low nibble = repeatrate
+                                                          High nibble = repeat delay
+The description ofthis configuration record is also wrongin the tool set summary. The
+following list correctly describes ReadConfigRec, the configuration record for the
+ReadKeyMicroData toolcall.
+
+Name                   Offset       Type          Definition
+
+rcADBAddr              $0000        Byte          ADB keyboard and mouse addresses.
+                                                  Low nibble = keyboard
+                                                  High nibble = mouse
+rcLayoutOrLang         $0001        Byte          Keyboard layout and display language.
+                                                  Low nibble = keyboard layout
+                                                  High nibble = display language
+rcRepeatDelay          $0002        Byte          Repeat rate and delay.
+                                                  Low nibble = repeatrate
+                                                  High nibble = repeat delay
+
+
+
+
+ 26-2    Apple IGS Toolbox Reference, Volume 3
+

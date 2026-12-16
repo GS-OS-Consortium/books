@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 165
+folio: "28-105"
+---
+
+Valid values for `ctlMoreFlags` are
+
+`fCtlTarget`                  `bit 15`       Must be set to 0.
+`fCtlCanBeTarget`             `bit 14`       Must be set to 0.
+`fCtlWantEvents`              `bit 13`       Must be set to 0.
+`fCtlProcRefNotPtr`           `bit 12`       Must be set to 1.
+`fCtlTellAboutSize`           `bit 11`       Must be set to 0.
+Reserved                    `bits 10–2`    Must be set to 0.
+Picture reference           `bits 1–0`     Defines type of picture reference in `ctlData`.
+                                         `00` = Invalid value
+                                         `01` = Reference is by handle
+                                         `10` = Reference is by resource ID (resource of
+                                         type `rPicture`, `$8002`)
+                                         `11` = Invalid value
+
+`ctlHilite`         Specifies whether the control wants to receive mouse events. The values for `ctlHilite` are
+
+:::{grid}
+0 | Events are generated when the mouse button is pressed in the control
+255 | No events are generated when the mouse button is pressed in the control
+:::

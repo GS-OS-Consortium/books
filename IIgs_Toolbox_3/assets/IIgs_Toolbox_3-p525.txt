@@ -1,0 +1,47 @@
+HomeResourceFile               S$151E
+
+Returnsthefile ID of the resource file that contains a specified resource. Your program
+specifies the type and ID of the resource in question.
+
+@ Note: If multiple resources share the specified type and ID values, and your program
+    has changedthe resource search sequence (with the SetCurResourceFile or
+    SetResourceFileDepth toolcalls), the result of this call may be different from
+    those of previouscalls.
+
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space               Word—Spacefor result
+         resourceType            Word—Typeof resource to find
+          resourcelD             Long—ID ofresource to find
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+
+            fileID               Word—File ID of home resourcefile for resource; NIL if not found
+                                 <—SP
+
+
+
+Errors               $1E06    resNotFound                 Specified resource not found.
+
+                     extern pascal Word HomeResourceFile (resourceType,
+                                 resourcelID) ;
+
+
+                     Word        resourcetType;
+                     Long        resourcelID;
+
+
+
+
+                                                            Chapter 45 Resource Manager     45-53
+

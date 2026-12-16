@@ -1,0 +1,33 @@
+SuperiItem
+
+
+Defines an individual item within a SuperBlock. Figure 49-11 showsthe layout ofthe
+SuperItemStructure.
+
+
+
+a    Figure 49-11             SuperItem layout
+
+
+
+    $00 L
+       —        length         — Long
+       =                       —
+
+
+    $04                       4
+                 data         — Long
+
+
+
+
+length                   The numberof text characters in the TextEdit record that are affected
+                         by this SuperiItem.A value of $FFFFFFFF indicates that this item is
+                         not currently used.
+data                     The actual data for the item.
+
+
+
+
+49-58       Apple IIGs Toolbox Reference, Volume 3
+

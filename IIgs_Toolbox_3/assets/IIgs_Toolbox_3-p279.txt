@@ -1,0 +1,45 @@
+a Error checks
+    The MIDI Tool Set provides error-checking and reports a variety of error conditions,
+    including reception of MIDI packets with an incorrect numberof data bytes.
+= Real-time and background commands
+    The MIDI Tool Set can report real-time commands to an application immediately. This
+    feature enables the application to process real-time commandsas they occur, for
+    interactive control of musical instruments.
+s Intelligent NoteOff commands
+    Thetool set’s NoteOff commands can turn off all notes that are playing or only those it
+    has turned on. They can dothis on all channels or only on specified channels.
+s Variable clock frequency
+    You can changethe time base for MIDI time-stamps, thereby varying the tempo of
+    played data (see the description of the miSet Freq function of the MidiClock tool
+    call later in this chapter for more information).
+»   User-definable service routines
+    You can enhancethe functionality provided by the MIDI ToolSet by providing your
+    ownservice routines. The MIDI Tool Setcalls these routines undera variety of
+    circumstances. See “MIDI Tool Set Service Routines” later in this chapter for more
+    information.
+
+@ Note: The Note Synthesizer, the Note Sequencer, and the MIDI ToolSet refer to the
+    software tools provided with the Apple IIGS, not to any separate instrument or
+    device. The MIDItools are software tools for use in controlling external instruments,
+    which may be connected through a MIDIinterface device.
+
+
+The followinglist summarizes the capabilities of the MIDI Tool Set. The toolcalls are
+grouped according to function. Later sections of this chapter discuss the tool set in
+greater detail and define the precise syntax of the MIDItoolcalls.
+
+Routine                            Description
+
+Housekeeping routines
+
+MidiBootInit                       Called only by the Too! Locator—mustnotbe called by
+                                   an application
+MidiStartUp                        Initializes the MIDI Tool Set for use by an application
+MidiShutDown                       Informs the MIDI Tool Set that an application is
+                                   finished usingits tool calls
+Midiversion                        Returns the MIDI Tool Set version number
+
+
+
+                                                                   Chapter 38   MIDI Tool Set   383
+

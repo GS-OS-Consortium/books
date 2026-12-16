@@ -1,0 +1,45 @@
+ InsertMItem2                   S$3FOF
+
+Inserts an item into a menuafter a specified menu item or at the top of the menu. Thiscall
+accepts a menuitem template asits input specification.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+               refDesc                   Word—Definestype ofreference in menultemTRef
+        — menultemTRef —                 Long—Reference to menuitem template
+              insertAfter                Word—IDofitem after which to insert this item
+          menuNumber                     Word—ID of menuinto whichto insert this item
+                                         <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                           |        <—SP
+
+Errors                   None
+
+                         extern pascal void InsertMItem2 (refDesc,
+                                         menuItemTRef,      insertAfter,       menuNumber) ;
+
+                         Word            refDesc,     insertAfter,      menuNumber;
+                         Long            menulItemTRef;
+
+refDesc                  Indicates the type of reference stored in menuTRef. Valid values are
+                         0      Reference is by pointer
+                         1      ‘Reference is by handle
+                         2    Referenceis by resource ID
+insertAfter              Specifies ID of item after which the new item is to be inserted. To
+                         insert the new item at the top of the menu, setthis field to 0. To insert
+                         the new item at the end, set this field to $FFFF.
+
+
+
+
+                                                                Chapter 37 Menu Manager Update       37-23
+

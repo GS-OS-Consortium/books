@@ -1,0 +1,47 @@
+Introduction to sound on the Apple IGS computer
+
+This section provides some general background on the various sound-related toolsets
+available on the Apple IIGs. There are five sound tool sets: the Note Sequencer, the Note
+Synthesizer, the MIDI ToolSet, the Sound Tool Set, and the Audio Compression and
+Expansion (ACE) Tool Set. Although each provides distinct functionality, they can
+complement one another and generate fairly sophisticated sound applications.
+= The Sound ToolSet plays back a digitized sample of any length and at any frequency.
+  Note that the sample mustfit into system memory.
+= The Note Synthesizeralso plays digitized samples, but with much greater control over
+  the sound sample,including the ability to loop within the sample and control the sound
+  envelope. The Note Synthesizer, however,is limited to sound samples smaller than
+   65,536 bytes.
+s The MIDI ToolSet allows you to send and receive MIDI data.
+a The Note Sequencer combines the functionality of the Note Synthesizer and MIDI
+  Tool Set, allowing you to send MIDI data and drive the Note Synthesizer
+  simultaneously.
+a The Audio Compression and Expansion ToolSet provides dramatic reduction in
+   sound disk-storage requirements, with only slight degradation in sound quality.
+
+By combiningthefacilities offered by these tools, you can easily build impressive sound
+applications. For example, you could develop a program that reads MIDI data into the
+Note Synthesizer while also saving that data to disk for later input to the Note Sequencer.
+This program would turn the Apple IIGS computer into a MIDI sound source with the
+capability to save its songs for later playback.
+
+
+
+Note Sequencer
+
+The DOCinterrupts that drive the Note Synthesizer also drive the Note Sequencer. Before
+the Note Synthesizer handles an interrupt, the tool set passes it to the Note Sequencer and
+allows other interrupt handlers access to it before taking control. The Note Sequencer
+checksits increment value against its clock value to determine whether to take any
+action. If enough time has passed,it checks for delay; if a delay is specified, it checks to
+determine whetherit has waited long enoughto satisfy the delay requirement.If it hasn't,
+it simply returns.If it has waited long enough,then it checks all playing notesof specified
+durations to determine whether it is time to turn them off. If so, it turns those notesoff.
+It then parses the next seqItem in the current sequence and makes Note Synthesizer and
+MIDI ToolSetcalls to execute it. If the chord bit is set in the current seqltem, the Note
+Sequencer immediately fetches the next seqItem for execution.If the a (delay) bit is set,
+then it calculates the required delay andsets the delayflag. It then returns.
+
+
+
+                                                         Chapter 47   Sound Tool Set Update    47-7
+

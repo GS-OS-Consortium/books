@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 352
+folio: "40-10"
+---
+
+## Filler notes
+
+Filler notes are used to create silences in musical sequences. Intuitively, you might suppose that an application should use delays to create rests, but during a delay the Note Sequencer delays all its operations. It not only fails to play any notes until the delay period has elapsed but also fails to perform other services, such as turning notes off. Using delays to create rests could thus lead to unpredictable behavior in the creation of sequences.
+
+An alternative approach is to use filler notes. A filler note is simply a note command with a pitch value of 0. The Note Sequencer plays such a note as though it were an ordinary note but does not produce a tone. You can therefore use filler notes to fill out rests at points where you might have supposed a delay would be needed. For example, a passage may contain a chord consisting of notes of different duration, followed by a run of other notes. In this case, you need to place a filler note at the end of the chord so that you can easily vary the delay between the start of the chord and the start of the run.
+
+## fillerNote command
+
+Creates silences in musical sequences.
+
+:::{grid}
+volume | 0
+chord | 1
+pitch | Pitch value = 0
+n | 1
+duration | Desired delay time
+trk | 0
+d | Set to 1 if a delay is desired
+:::

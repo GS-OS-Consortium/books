@@ -1,0 +1,24 @@
+In general, applications ignore clicks in static text controls. However, the Control
+Managerprovidesfacilities to inform your application if the user clicks in the control. To
+makea static text control inactive, set the ct 1Hilite field to $FF; otherwise, the
+control is active and may receive user events.
+
+Note that static text controls require the LineEdit, QuickDraw II Auxiliary, and Font
+Managertoolsets.
+
+
+TextEdit control
+
+This controllets the user create, edit, or view multiline items in a window. You specify the
+boundary rectangle for the edit window, parameters governing the amountoftext to be
+entered, and, optionally, someinitial text to display. The TextEdit control does the rest.
+You can create TextEdit controls only with the NewContro12 toolcall.
+The TextEdit control uses the TextEdit tool set. This new tool set is completely described
+in Chapter 49, “TextEdit Tool Set.” You should familiarize yourself with the material in
+that chapter before using this control.
+
+
+
+
+28-12    Apple IIcs Toolbox Reference, Volume3
+

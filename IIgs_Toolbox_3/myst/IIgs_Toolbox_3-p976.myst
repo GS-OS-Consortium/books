@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 976
+folio: "G-40"
+---
+
+```
+resource rControlTemplate       (LineEdit4)   {
+      0,                            /* control id */
+      {LELine2, LELeft2, LELine2+LEHeight, LELeft2+LEWidth},
+                                    /* control rectangle */
+      EditLineControl { {           /* control type */
+             0,                     /* flag */
+             fctlProcRefNotPtr+RefIsResource,
+                                    /* more flags */
+             0,                     /* ref con */
+             40,                    /* max length */
+             LineEdit4              /* initial value ref */
+      }};
+};
+
+resource rPString    (LineEdit4)     {
+      "Fourth Line Edit Item"
+};
+
+resource rControlTemplate      (LineEdit5)    {
+      0,                            /* control id */
+      {LELine3, LELeft1, LELine3+LEHeight, LELeft1+LEWidth},
+                                    /* control rectangle */
+      EditLineControl { {           /* control type */
+             0,                     /* flag */
+             fctlProcRefNotPtr+RefIsResource,
+                                    /* more flags */
+             0,                     /* ref con */
+             40+$8000,              /* max length   (password field)   */
+             LineEdit5              /*   initial value   ref */
+      }};
+};
+
+resource rPString     (LineEdit5)    {
+      "Fifth Line Edit      Item"
+};
+```

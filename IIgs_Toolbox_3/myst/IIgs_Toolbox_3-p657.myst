@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 657
+folio: "49-39"
+---
+
+#### TERuler
+
+Defines the characteristics of a TextEdit ruler.
+
+The {call}`TEGetRuler` and {call}`TESetRuler` tool calls allow you to obtain and set the ruler information for a TextEdit record. Figure 49-4 shows the layout of the TERuler structure.
+
+:::{record} TERuler layout
+:label: fig-teruler-layout
+- ["$00", word, leftMargin, ""]
+- ["$02", word, leftIndent, ""]
+- ["$04", word, rightMargin, ""]
+- ["$06", word, just, ""]
+- ["$08", word, extraLs, ""]
+- ["$0A", word, flags, ""]
+- ["$0C", long, userData, ""]
+- ["$10", word, tabType, ""]
+- ["$12", word, theTabs, "Array of TabItem structures"]
+- ["$xx", word, tabTerminator, ""]
+:::
+
+**leftMargin** The number of pixels to indent from the left edge of the text rectangle (`viewRect` in `TERecord`) for all text lines except those that start paragraphs.
+
+**leftIndent** The number of pixels to indent from the left edge of the text rectangle for text lines that start paragraphs.
+
+**rightMargin** Maximum line length, expressed as the number of pixels from the left edge of the text rectangle.

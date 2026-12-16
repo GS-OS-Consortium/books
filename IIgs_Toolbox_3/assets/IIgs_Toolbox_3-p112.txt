@@ -1,0 +1,39 @@
+Icon button control template
+
+Figure 28-5 shows the template that defines an icon button control. For more information
+about icon button controls, see “Icon Button Control”earlier in this chapter.
+
+
+a     Figure 28-5 Control template for icon button controls
+
+    $00             pCount             Word—Parametercountfor template: 7, 8, 9, 10, or 11
+    ya                            _
+                                       Long—Application-assigned control ID
+
+    $06 :            rect             : Rectangle—Boundary rectangle for control
+    SOE
+            —       procRef       =     Long— iconButtonCont rol =$07FF0001
+
+    $12               flag        — Word—Highlight and controlflags for control
+    $14            moreF lags     4     Word—Additional controlflags
+    $16                           ~
+            ——       refCon       _     Long—Application-defined value
+
+    SIAL                          =
+            7       iconRef       =     Long—Referenceto icon for control
+
+    SIE                           —
+      —            *ctitleRef     — Long—Referencetotitle for control (optional)
+            L_                    —
+
+    $22 L                         =
+            r=   *colorTableRef   —     Long—Referenceto colortable for control (optional)
+
+    $26           *displayMode    =     Word—Bit flag controlling icon appearance (optional)
+    $28          *keyEquivalent         Block, 6 bytes—Key equivalent information (optional)
+
+
+
+
+2852             Apple IIGs Toolbox Reference, Volume 3
+

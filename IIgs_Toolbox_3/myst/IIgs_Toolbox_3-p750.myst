@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 750
+folio: "49-132"
+---
+
+:::{table} Table 49-2 TextEdit data structures [continued]
+| Name | Offset/Value | Type | Description
+|---|---|---|---
+| StyleItem (style reference structure) | | |
+| length | $0000 | Long | Number of text characters using the<br>style
+| offset | $0004 | Long | Byte offset into theStyleList to<br>entry that defines the style for this text
+| SuperBlock | | |
+| nextHandle | $0000 | Handle | Handle to next SuperBlock in list
+| prevHandle | $0004 | Handle | Handle to previous SuperBlock in list
+| textLength | $0008 | Long | Number of bytes of text for<br>this SuperBlock
+| | $000C | Long | Reserved
+| theItems | $0010 | SuperItem | Array of SuperItems for this block
+| SuperHandle | | |
+| cachedHandle | $0000 | Handle | Handle to the current SuperBlock
+| cachedOffset | $0004 | Long | Text offset of the start of the<br>current SuperBlock
+| cachedIndex | $0008 | Word | Index value for current SuperBlock
+| itemsPerBlock | $000A | Word | Number of SuperItems<br>per SuperBlock
+| SuperItem | | |
+| length | $0000 | Long | Number of bytes of text for<br>this SuperItem
+| data | $0004 | Long | Data for the SuperItem
+| TabItem (tab stop descriptor) | | |
+| tabKind | $0000 | Word | Must be set to $0000
+| tabData | $0002 | Word | Pixel offset to the tab stop from left<br>boundary of text rectangle
+:::

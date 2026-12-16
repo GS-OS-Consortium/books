@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 539
+folio: "45-67"
+---
+
+::::{routine} $131E SetCurResourceApp
+Tells the Resource Manager that another application will now be issuing Resource Manager calls. This call is used by desk accessories and application switchers (see “Application Switchers and Desk Accessories” earlier in this chapter for more information). Before issuing this call, your program must call {call}`ResourceStartUp` to register itself with the Resource Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "UserID of application that will be using Resource Manager"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E08 | resBadAppID | User ID not found; calling program has not issued {call}`ResourceStartUp` tool call.
+:::
+
+:::{c}
+extern pascal void SetCurResourceApp (userID) ;
+
+Word       userID;
+:::
+::::

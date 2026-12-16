@@ -1,0 +1,44 @@
+Error correction
+
+An error exists in the Apple IIGs Toolbox Reference Update (distributed by APDA™). The
+description of the ACEExpandtoolcall contains an incorrect parameter block. This book
+contains a corrected description.
+
+
+
+
+About Audio Compression and Expansion
+
+The Audio Compression and Expansion (ACE) tools are a set ofutility routines that
+compress and expanddigital audio data. The tool set is designed to support a variety of
+methods of audio signal compression, but at present only one method is implemented.
+With the present method of compression supported by the ACE tools, you can choose
+either of two compression ratios. You can compress a digital audio signal to halfits
+original size or to three-eighthsits original size. The ratio used is determined by a
+parameter of the ACE call that does the compression or expansion.
+
+The obvious advantages of compressing an audio signal are that it takes up less space on
+the disk, and less time is needed to transfer the data. A digital sample that is compressed
+to halfits original size occupies only half the space and takes only half as longto transfer.
+Such a samplecan load from the disk twice as fast as the uncompressed version and is
+much more economical to upload to or download from a commercial computer network.
+Note, however, that data compression and expansion require significant processor
+resources, and therefore take sometime.
+The followinglist summarizes the capabilities of the ACE ToolSet. The toolcalls are
+grouped according to function. Later sections of this chapter discuss audio compression
+and expansionin greater detail and define the precise syntax ofthe toolcalls.
+Routine                             Description
+
+Housekeeping routines
+
+ACEBoot Init                        Called only by the Tool Locator—mustnotbe called by
+                                    an application
+ACEStartUp                          Initializes the ACE Tool Set for use by an application
+ACEShut Down                        Informs the ACE ToolSet that an application is finished
+                                    using its tool calls
+ACEVersion                          Returns the ACE ToolSet version number
+
+
+
+27-2    Apple IIGs Toolbox Reference, Volume 3
+

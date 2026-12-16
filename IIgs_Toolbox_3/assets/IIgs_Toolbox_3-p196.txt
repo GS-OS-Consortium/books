@@ -1,0 +1,33 @@
+RemoveFromRung                       $2005
+
+Removes the specified run item from the run queue.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+    —-     runltemPtr        -           Long—Pointer to run item to remove
+                                         <—S§P
+
+Stack after call
+
+
+    | Previous contents |
+    |                            |       <—SP
+
+
+Errors                None
+
+C                     extern pascal void RemoveFromRunQ (runItemPtr) ;
+
+
+                      Pointer            runItemPtr;
+
+
+
+
+ 29-8       Apple IIcs Toolbox Reference, Volume 3
+

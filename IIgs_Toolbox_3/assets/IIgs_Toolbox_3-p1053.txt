@@ -1,0 +1,49 @@
+ interrupt: (1) An electronic attention-     journaling mechanism: A mechanism
+ getter; a signal sent to the                that allows a program to feed events to
+ microprocessorthat is intended to           the Toolbox Event Manager from some
+ force the microprocessorto stop its         source other than theuser.
+ current activity and accept input from
+                                             justification: The horizontal
+the device that sent the interrupt.
+(2) A temporary suspension in the            placementoflines of text relative to
+execution of a program that allows the       the edgesofthe rectangle in which the
+computer to perform someothertask,           text is drawn.
+typically in response to a signal from a     K: See kilobyte.
+peripheral device or other source
+external to the computer.                   Kbit: See kilobit.
+(3) An exception that’s signaled to the     Kbyte: See kilobyte.
+processor by a device, to notify the
+processor of a change in condition of       kern: To draw part of a character so
+the device, such as the completion of       that it overlaps an adjacent character.
+an I/O request.
+                                            kernel: (1) The central part of an
+IRQ: A 65C816 signal line that, when        operating system. ProDOS16 is the
+activated, causes an interrupt request      kernel of the Apple IIGS operating
+to be generated.                            system. (2) A program that manages
+                                            the system hardware. For example, the
+item: In dialog and alert boxes, a          kernel managesfiles, communicates
+control, icon, picture, or piece oftext,    with peripherals, and handles other low-
+each displayed inside its own display       level resource managementtasks.
+rectangle. See also menu item.
+                                           keyboard event: An event generated
+item list: A list of information about     whenthe user presses a character key
+all the items in a dialog oralert box.      on the keyboard. A key-down eventis
+IWM:“Integrated Woz Machine”; the          generated whenthe userpresses a
+custom chip that controls the Apple        character key; a key-up eventis
+3.5-inch disk drives.                      generated when the userreleases a
+                                           character key. Auto-key events are
+job: A process that can be stopped,        repeatedly generated when the user
+restarted, and moved between               holds down a character key.
+foreground and background processing
+from the C shell.                          key-down event: An event generated
+                                           whentheuserpresses a character key
+job dialog: A dialog box that sets         on the keyboard or keypad. Compare
+information about one printing job;        key-up event.
+associated with the Print command.
+                                           keystroke equivalent: A keystroke
+                                           that activates a control just as if the
+                                           user hadclicked in the control.
+
+
+                                                                               Glossary   GL-21
+

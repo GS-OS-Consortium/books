@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 809
+folio: "52-35"
+---
+
+::::{routine} $5A0E StartFrameDrawing
+Sets up Window Manager data to draw a window frame. This should be called only by window definition procedures and must be balanced by a call to {call}`EndFrameDrawing` when drawing is completed.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, windowPtr, "Pointer to the window to be drawn"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void StartFrameDrawing (windowPtr) ;
+
+Pointer windowPtr;
+:::
+<span></span>
+::::

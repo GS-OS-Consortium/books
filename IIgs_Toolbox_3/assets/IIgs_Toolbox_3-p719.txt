@@ -1,0 +1,48 @@
+TEOffsetToPoint                     $2022
+
+Converts a text byte offset into a pixel position expressed in the local coordinates of the
+GrafPort containing the TextEdit record. Your program specifies the byte offset to the
+character in question, the addresses of buffers to receive the pixel position information,
+and the TERecordfor the record. TEOf fset ToPoint then determines the pixel
+position of the character.
+The returned pixel position is expressed as two signed long integers. If the specified
+offset is beyond the end ofthe text for the record, TEOffsetToPoint retums the
+position of the last character. Note thatif the specified character lies above the display
+rectangle, the vertical position componentwill be a negative value. The pixel position is
+not expressed as a QuickDraw II point, because the TextEdit drawing spaceis larger than
+the QuickDraw II drawing space.
+The TEPointToOffset call performs the inverse operation, converting a pixel position
+into a text offset.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    ~       textOffset      -         Long—Byte offset to text
+
+    -       vertPosPtr      -         Long—Pointer to 4-byte buffer to receive vertical position
+
+    -     horzPosPtr        -         Long—Pointer to 4-byte buffer to receive horizontal position
+
+    -         teH           -         Long—Handle of TERecord in memory;NIL for active record
+                                      <—SP
+
+Stack after call
+
+   | Previous contents |
+                                |     <—SP
+
+
+
+Errors                   $2202      teNotStarted              TextEdit has not been started.
+                         $2203      teInvalidHandle           The teH parameter does notrefer
+                                                              toa valid TERecord.
+
+
+
+
+                                                                 Chapter 49   TextEdit Tool Set 49-101
+

@@ -1,0 +1,30 @@
+fSwitchAttributes
+                      bit 0        Controls attribute switching.
+                                   0 = Perform no attribute switching
+                                   1 = If the entire selection contains the font attributes
+                                   specified by the TESt yle structure font ID field,
+                                   these attributes are removed from the selection;
+                                   otherwise, the specified attributes are added to
+                                   those already defined for the selection (note that the
+                                   attributes are considered together, not individually)
+
+
+@ Note: The fReplaceaAttributes and fSwitchAttributes flags are mutually
+  exclusive. If both flags are set to 1, TESt yleChangereturns a teInvalidFlag
+  error code.
+
+
+stylePtr          Pointer to a formatted TESt y1le structure containing thestyle
+                  elements that are to be applied to the current selection. The flags
+                  parameterindicates which portions of this TESt yle structure
+                  contain valid data.
+teH               The TextEdit record for the operation. If your program specifies a
+                  NIL value, TextEdit works with the target TextEdit record. If there is
+                  no target record, TextEdit does nothing and returns immediately to
+                  your program.
+
+
+
+
+49-122 Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,29 @@
+TabItem
+
+
+Contains information defining an absolute tab position, expressed as a pixel offset from
+the left margin of the text rectangle (viewRect of the TERecord). The TERuler
+structure contains an array of TabItems wheneverthe user has defined absolutetabs.
+Figure 49-12 showsthe layout of the TabIt emstructure.
+
+
+= Figure 49-12             TabItem layout
+
+
+ $00 —      tabKind        +   Word
+
+ $02        tabData            Word
+
+
+
+
+tabKind               Mustbeset to $0000.
+tabData               Location of the absolute tab, expressed as the numberofpixels to
+                      indent from the left edge ofthe text rectangle (viewRect of
+                      TERecord).
+
+
+
+
+                                                              Chapter 49 TextEdit Tool Set   49-59
+

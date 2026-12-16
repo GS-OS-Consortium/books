@@ -1,0 +1,17 @@
+Integer Math ToolSet
+
+The following section describes a bug that has beenfixed in the Integer Math ToolSet.
+
+
+
+Clarification
+
+This section presents new information about the Long2Dec Integer Mathtoolcall.
+w The Long2Dec Integer Mathtool call now correctly handles input long values whose
+  low-order three bytesare set to zero.
+
+
+
+
+F-10     Apple IIGS Toolbox Reference, Volume 3
+

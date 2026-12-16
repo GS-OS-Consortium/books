@@ -1,0 +1,43 @@
+ResourceStatus               S061E
+
+Returnsa flag indicating whether the Resource Manageris active. If the Resource Manager
+was loaded andinitialized successfully at system startup, then this function returns a value
+of TRUE.If the Resource Manager was notsuccessfully loaded orinitialized, then the Tool
+Locator returns a funcNotFoundExrr error code ($0002).
+
+
+@ Note: If your program issues this call in assembly language,initialize the result space on
+  the stack to NIL. Upon retum from ResourceStatus, your program need only check
+    the value of the returned flag. If the Resource Manageris not active, the returned value
+    will be FALSE (NIL).
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             Space                Word—Spacefor result
+                                  <—SP
+
+Stack after call
+
+
+        Previous contents
+
+           activeFlag             Word—Boolean; TRUE if Resource Manageris active
+                                   <—SP
+
+
+
+Errors               $0002      funcNotFoundErr             Resource Manager notactive.
+
+C                    extern pascal Boolean ResourceStatus();
+
+
+
+
+45-34     Apple IIcs Toolbox Reference, Volume3
+

@@ -1,0 +1,58 @@
+---
+title: ""
+pdf_page: 1023
+folio: "G-87"
+---
+
+        uGlobals,
+        uUtils,
+        uWindow;
+
+
+
+procedure DoMenu;                  {Execute a menu item}
+procedure SetUpMenus;              {Install menus and redraw menu bar}
+
+
+
+IMPLEMENTATION
+
+
+{SR-}
+
+procedure DoQuitItem;
+
+
+        {Private routine to set Done flag if the "Quit" item was selected}
+
+
+        begin            {of DoQuitItem}
+                Done   := true;
+        end;             {of DoQuitItem}
+
+
+
+
+procedure DoAboutItem;
+                var
+                         ignore    :   integer;
+        begin            {of DoAboutItem}
+                ignore    := AlertWindow(4,NIL,Ptr(1));
+        end;             {of DoAboutItem}
+
+
+
+procedure DoMenu;
+
+
+        {Procedure to handle all menu selections.             Examines the      }
+        {Event.TaskData menu item ID word from TaskMaster               (from Event      }
+        {Manager)     and calls the appropriate       routine.      While the   routine      }
+        {is running the menu title is still highlighted.               After the     }
+        {routine returns,     we       remove the highlighting. }
+
+
+
+
+        var     menuNum :   integer;
+                itemNum :   integer;

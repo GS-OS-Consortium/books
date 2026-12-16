@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 905
+folio: "E-75"
+---
+
+:::{record} Window template, type rWindParam1 ($800E)
+:label: fig-e-38
+- ["$00", word, plLength, ""]
+- ["$02", word, plFrame, "See NewWindow wFrameBits parameter"]
+- ["$04", long, plTitle, ""]
+- ["$08", long, plRefCon, "See NewWindow wRefCon parameter"]
+- ["$0C", two words, plZoomRect, "Rectangle—See NewWindow wZoom parameter"]
+- ["$14", long, plColorTable, ""]
+- ["$18", word, plYOrigin, "See NewWindow wYOrigin parameter"]
+- ["$1A", word, plXOrigin, "See NewWindow wXOrigin parameter"]
+- ["$1C", word, plDataHeight, "See NewWindow wDataH parameter"]
+- ["$1E", word, plDataWidth, "See NewWindow wDataW parameter"]
+- ["$20", word, plMaxHeight, "See NewWindow wMaxH parameter"]
+- ["$22", word, plMaxWidth, "See NewWindow wMaxW parameter"]
+- ["$24", word, plVerScroll, "See NewWindow wScrollVer parameter"]
+- ["$26", word, plHorScroll, "See NewWindow wScrollHor parameter"]
+- ["$28", word, plVerPage, "See NewWindow wPageVer parameter"]
+- ["$2A", word, plHorPage, "See NewWindow wPageHor parameter"]
+- ["$2C", long, plInfoText, "See NewWindow winfoRefCon parameter"]
+- ["$30", word, plInfoHeight, "See NewWindow winfoHeight parameter"]
+- ["$32", long, plDefProc, "See NewWindow wFrameDefProc parameter"]
+- ["$36", long, plInfoDraw, "See NewWindow winfoDefProc parameter"]
+- ["$3A", long, plContentDraw, "See NewWindow wContDefProc parameter"]
+- ["$3E", two words, plPosition, "Rectangle—See NewWindow wPosition parameter"]
+- ["$46", long, plPlane, "See NewWindow wPlane parameter"]
+- ["$4A", long, plControlList, ""]
+- ["$4E", word, plInDesc, ""]
+:::

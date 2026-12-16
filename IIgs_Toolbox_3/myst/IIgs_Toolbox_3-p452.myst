@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 452
+folio: "43-2"
+---
+
+## Error corrections
+
+The following items provide corrections to the documentation for QuickDraw II in Volume 2 of the *Toolbox Reference*:
+
+- The documentation in the *Toolbox Reference* that explains pen modes is somewhat misleading. There are, in fact, 8 drawing modes, and you may set the pen to draw lines and other elements of graphics in any of these modes. There are also 16 modes used for drawing text, and they are completely independent of the graphic pen modes. The 8 drawing modes listed in Table 16-9 on page 16-235 are valid modes for either the text pen or the graphics pen. You can set either pen to any of these modes by using the appropriate calls. You can also set the text pen to 8 other modes. These modes are listed in the table on page 16-260 of the *Toolbox Reference*. The {call}`SetPenMode` call sets the mode used by the graphics pen; the {call}`SetTextMode` call sets the mode used by the text pen. Setting either one does not affect the other.
+
+- There are two versions of the {iigs}`Apple IIGS` standard 640-mode color tables, one on page 16-36 and one on page 16-159. The two tables are different; Table 16-7 on page 16-159 is correct.
+
+- Chapter 16 states that the coordinates passed to the {call}`LineTo` and {call}`MoveTo` calls should be expressed as global coordinates. In fact, the coordinates must be local and must refer to the GrafPort in which the drawing or moving takes place.
+
+- The pen state record shown in Figure 16-38 on page 16-238 of Volume 2 of the *Toolbox Reference* is incorrect. The correct record layout is shown in Figure 43-1.
+
+:::{record} Pen state record
+:label: fig-pen-state-record
+- ["$00", long, psPenLoc, "Point specifying pen location"]
+- ["$04", long, psPenSize, "Point specifying pen size"]
+- ["$08", word, psPenMode, "Pen mode"]
+- ["$0A", "32 bytes", psPenPat, "Pen pattern"]
+- "..."
+- ["$2A", "8 bytes", psPenMask, "Pen mask"]
+- "..."
+:::

@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 288
+folio: "38-12"
+---
+
+### Input data routine
+
+The MIDI Tool Set calls this routine during processing of the `miStartInput` function of the `MidiControl` tool call when the first packet is available in a previously empty input buffer. The service routine must not enable interrupts, and if it runs longer than 300 microseconds, it must call {call}`MidiInputPoll` at least every 270 microseconds. The only MIDI calls that the service routine should make are {call}`MidiReadPacket` and {call}`MidiWritePacket`.
+
+When the service routine is called, the data bank register is set to the value it had when {call}`MidiStartUp` was called, but the direct-page register points to one of the MIDI Tool Set's direct pages and must be preserved. The system calls the service routine immediately if a complete MIDI packet is available in the input buffer when the `miStartInput` function of the `MidiControl` tool call is made.
+
+You set the vector to this routine when you issue the `miStartInput` function of the `MidiControl` tool call.
+
+#### Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [three bytes, returnAddress, "RTL address"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [three bytes, returnAddress, "RTL address"]
+- sp
+:::

@@ -1,0 +1,40 @@
+SetResourceFileDepth                   §$251E
+
+Sets the numberoffiles the Resource Manageris to search during a search operation and
+returns the previous search depth setting. For more information about the Resource
+Manager’s search sequence, see “Resource File Search Sequence’earlier in this chapter.
+Parameters
+
+Stack before call
+
+
+      Previous contents
+              Space              Word—Spacefor result
+           searchDepth           Word—Numberoffiles to search
+                                  <—SP
+
+Stack aftercall
+
+
+         Previous contents
+          originalDepth           Word—Searchfile depth beforecall
+                                  <—SP
+
+
+Errors                None
+
+C                     extern pascal Word
+                                  SetResourceFileDepth (searchDepth) ;
+
+                      Word        searchDepth;
+
+searchDepth           Specifies the numberoffiles to search. SetResourceFileDepth
+                      accepts the following special values:
+                      NIL         Retum current search depth without changingit
+                      $FFFF       Searchallfiles
+
+
+
+
+ 45-70     Apple IIGs Toolbox Reference, Volume 3
+

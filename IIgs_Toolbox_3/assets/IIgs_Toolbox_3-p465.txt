@@ -1,0 +1,32 @@
+ SeedFill is a versatile tool. Most simply, you can useit to implement a paint bucket
+ tool, as in Figure 44-4.
+
+
+= Figure 44-4 Implementing a paint bucket tool with SseedFill
+
+
+
+
+  we
+  Source image    Computed
+                  SeedFill shape
+                                             _fey
+                                    Write pattem            Original source
+                                                            image (passed
+                                                            again as destination)
+                                                                                    Source image
+                                                                                    with pattern added
+
+
+
+
+For this operation, use the following call parameter values:
+destMode portion of resMode        %0001 (do not change destination image before
+                                   drawing)
+patternPtr                         Pointerto fill color or pattern
+
+
+
+
+                                                   Chapter 44 QuickDraw II Auxiliary Update        44-9
+

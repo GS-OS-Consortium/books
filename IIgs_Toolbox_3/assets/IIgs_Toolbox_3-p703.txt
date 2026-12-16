@@ -1,0 +1,47 @@
+TEGetText              $0C22
+
+Returns the text from a TextEdit record, including the style information associated with
+that text. Your program specifies the TERecordfor the record in question, the format of
+the returned text, and buffers to receive the text and style data. TEGet Text places the
+text in the return buffer in the format requested by your program;style information is
+retumed in a TEFormatstructure.
+
+In addition, TEGet Text retums a value indicating the total length of the text in the
+TextEdit record. This value represents the numberof bytesof text in the record, not the
+numberof bytes loadedinto the return buffer. If the return buffer is too small to receive
+all the record text, TEGet Text retums a teBuf ferOverf lowerror. This erroris also
+returned if the text is too large to be returned in the specified format (for example, the
+record contains 300 text characters and your program requested an outputPascalstring).
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -     Long—Spaceforresult
+         bufferDescriptor         Word—Formatoftext returned at bufferRef
+    -        bufferRef      -     Long—Reference to the output text buffer
+
+    -     bufferlength -         Long—Lengthofthe buffer referred to by bufferRef
+         styleDescriptor         Word—Type ofreference stored in styleRef
+    -       StyleRef        -    Long—Reference to buffer for TEFormat structure defining style
+
+    -         teH           -    Long—Handle of TERecord in memory;NIL for active record
+
+                                 <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -      textLength       -    Long—Totallength of all text in record
+                                 <—SP
+
+
+
+
+                                                              Chapter 49 TextEdit Tool Set   49-85
+

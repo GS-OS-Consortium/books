@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 1016
+folio: "G-80"
+---
+
+{
+{ DoControls
+{
+{ This procedure is called when an inControl message is returned
+{ by TaskMaster.
+{
+{ When this routine gets control, the ID of the control that was
+{ selected is in TaskData4. The control handle is in TaskData2,
+{ and the part code is in TaskData3.
+{
+procedure DoControls;
+var
+          TheID : integer;
+begin
+          TheID := Event.wmTaskData4;
+
+          if (ButButtonsID <= TheID) and (TheID <= Prog6ID) then
+                   OpenThisWindow(TheID);
+end;
+
+{
+{ CheckFrontW
+{
+{ This routine checks the front window to see if any changes need
+{ to be made to the menu items.
+{
+{ We do this so that the edit items are active only when a desk
+{ accessory is active.
+{
+procedure CheckFrontW;

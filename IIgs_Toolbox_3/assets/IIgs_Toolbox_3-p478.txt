@@ -1,0 +1,45 @@
+Resource types
+
+The resource type defines a class of resources that share a commonformat. The system
+defines several standard types for resources used to interact with system or Toolbox
+functions. These standard types and the formats of their associated resources are
+documented in Appendix E, “Resource Types,” in this book. In addition, your program
+may define unique resource types for its custom resources. Because the Resource Manager
+knows nothing about the format or contentof the resources it manages, you have
+complete freedom to define the resources you need.
+The resource type is a word value. The following list summarizes valid resource type values:
+
+Type value range                  Use
+
+$0000                             Invalid resource type; do not use
+$0001 through $7FFF               Available for application use
+$8000 through $FFFF               Reserved for system use
+
+Resource IDs
+
+
+The resource ID uniquely identifies a particular resource of a given typein a resourcefile.
+Every resource in a resourcefile must have an ID value that is unique within the context of
+its resource type. Resourcesof different type may, however, have the sameID value.
+
+The resource ID is a long value. Even thoughtheresource ID is meaningful only in the
+context of a given resource type, the system does placerestrictions on the ID values you
+can assign. The followinglist summarizes the allowable ranges for ID values:
+ID value range                    Use
+
+$00000000                          Invalid resource ID; do not use
+$00000001 through $07FEFFFF        Available for application use
+$07FF0000 through $07FFFFFF        Reserved for system use
+$08000000 through $FFFFFFFF        Invalid values; do not use
+Whencreating a new resource, use the UniqueResourcelI toolcall to obtain a resource
+ID. The Resource Managerwill allocate a new, unique resource ID for you. You can force
+the ID to fall within a desired range to group resourcesby resource ID within resource
+type. Each ID range contains 65,535 possible values. The ID range value providesthe high-
+order word of the long-word resource ID. The following list summarizes the allowable
+ranges:
+
+
+
+
+456      Apple IIGs Toolbox Reference, Volume 3
+

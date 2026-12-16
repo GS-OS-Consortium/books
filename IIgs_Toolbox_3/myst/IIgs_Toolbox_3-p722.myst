@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 722
+folio: "49-104"
+---
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid `TERecord`.
+$2209 | teInvalidLine | Starting line value is greater than the number of lines in the text (end-of-file).
+:::
+
+:::{c}
+extern pascal Long TEPaintText (grafPort,
+                        startingLine, rectPtr, flags, teH);
+
+Pointer       grafPort, rectPtr;
+Long          startingLine, teH;
+Word          flags;
+:::
+
+**grafPort:** Pointer to a QuickDraw II `GrafPort` definition that describes the destination for the print operation. For more information on the format, content, and use of the `GrafPort` structure, see Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference*.
+
+**startingLine:** The first line to be printed. A line is defined as the text that is displayed on a single line of the screen, based on the current display options. TextEdit numbers lines starting from 0.
+
+**rectPtr:** Pointer to a structure defining the destination rectangle for the print operation. This rectangle essentially defines the output page size and must lie in the output `GrafPort` specified by *grafPort*. Each print operation initiated by {call}`TEPaintText` ends when the rectangle described by the structure pointed to by *rectPtr* is filled. Refer to the description of the `PrOpenPage` tool call in Chapter 15, “Print Manager,” in Volume 1 of the *Toolbox Reference* for more information on this frame rectangle.

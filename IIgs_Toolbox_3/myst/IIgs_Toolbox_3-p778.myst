@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 778
+folio: "52-4"
+---
+
+The Window Manager now uses the same default desktop drawing scheme as the Finder. When the Window Manager starts up, it looks for a `DeskMessage` call in the message center. This `DeskMessage` is formatted as follows:
+
+:::{record} DeskMessage data
+- ["$00", long, Reserved, "Used by message center"]
+- ["$04", word, messageType, "Message type; must be set to $0002"]
+- ["$06", word, drawType, "Indicates content of drawData"]
+- ["$08", four words, drawData, "Data for desktop; type specified in drawType"]
+:::
+
+**drawType** The type of data stored in `drawData`.
+
+| 0 | Pattern information
+| 1 | Picture information
+
+**drawData** The pattern or picture data for the desktop image. If `drawType` is set to 0, then `drawData` contains 32 bytes of pattern data. The pattern defines 64 pixels arranged in an 8-by-8 array. In 320 mode, 4 bits are needed for each pixel; in 640 mode, the system requires 2 bits per pixel. The system uses this pattern to seed the desktop image.
+
+If `drawType` is set to 1, then `drawData` contains 32,000 bytes of picture data; the system copies this data directly to screen memory. See Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for details on pattern or picture images.
+
+By loading a correctly formatted `DeskMessage` into the message center, your program can set a custom desktop image.
+
+The Window Manager now supports a new entry point, `TaskMasterDA`, that allows desk accessories to use TaskMaster. Previously, desk accessories could not rely on TaskMaster, because they had to work with applications that do not use TaskMaster. Desk accessories obtain the data for their task record from the Desk Manager. TaskMaster processes task records for desk accessories in the same way that it processes application task records.

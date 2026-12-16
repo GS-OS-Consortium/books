@@ -1,0 +1,27 @@
+Valid values for ct lMoreFlagsare
+
+fCtlTarget                  bit 15       Must besetto 0.
+fCtlCanBeTarget             bit 14       Must be setto 0.
+fCtlWantEvents              bit 13       Mustbesetto 0.
+fCtlProcRefNotPtr           bit 12       Must besetto 1.
+fCtlTellAboutSize           bit 11       Must besetto 0.
+Reserved                    bits 10-2    Mustbesetto 0.
+Picture reference           bits 10      Defines type of picture reference in ct 1Data.
+                                         00 = Invalid value
+                                         01 = Reference is by handle
+                                         10 = Reference is by resource ID (resource of
+                                         type rPicture, $8002)
+                                         11 = Invalid value
+
+ctlHilite           Specifies whether the control wants to receive mouseevents. The
+                    values for ct lHilite are
+                    Q   Events are generated when the mouse button is pressed in the
+                        control
+                    255 No events are generated when the mouse buttonis pressed in the
+                        control
+
+
+
+
+                                                     Chapter 28 Control Manager Update 28-105
+

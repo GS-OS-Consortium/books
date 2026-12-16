@@ -1,0 +1,45 @@
+ACECompress                   $091D
+
+Compresses a numberof blocks of digital audio data and stores the compressed data at a
+specified location. Each input block contains 512 bytes of data to be compressed. Your
+program also specifies the compression method, using the method parameter.
+Before issuing the ACECompress toolcall, your program should call acEcompBegin to
+prepare the ACE ToolSet for audio compression.
+
+@ Note: Because ACECompress is guaranteed to reducethesize of every byte of source
+   data, the resulting data can be stored in the sameplace as the source data. Thatis, the
+   source and destination locations in RAM can bethe same.
+
+
+Parameters
+
+Stack before call
+
+            Previous contents
+
+        -          STC          -        Long—Handle to the source data
+
+        -        srcOffset      -        Long—Offset from src to the actual storage location
+
+        -         dest          -        Long—Handle to storage for the resulting data
+
+        —       destOffset      -        Long—Offset from dest to the actual storage location
+                  nBlks                  Word—Numberof 512-byte blocks of source data
+                method                   Word—Method of compression
+                                          <—SP
+
+Stack after call
+
+    |       Previous contents
+
+    |                               |     <—SP
+
+Errors                       $1D05      §aceBadMethod            Specified compression method
+                                                                 not supported.
+                             $1D06      aceBadSre                Specified source invalid.
+                             $1D07       aceBadDest              Specified destination invalid.
+                             $1D08      §aceDataOverlap          Specified source and destination
+                                                                 areas overlap in memory.
+
+27-14         Apple IIGs Toolbox Reference, Volume 3
+

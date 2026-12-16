@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 772
+folio: "51-18"
+---
+
+::::{routine} $1801 StartUpTools
+Starts and loads the tools specified in the input StartStop record. Upon successful
+return from StartUpTools, the specified tools are started, and the cursor is represented
+by the watch image (if QuickDraw II Auxiliary was loaded). Your program should change
+the cursor image before accepting user input.
+
+Your program must pass the StartStop record reference that was returned by
+StartUpTools to the ShutDownTools call at tool shutdown time.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, userID, "Application user ID for system calls"]
+- [word, startStopRefDesc, "Type of reference stored in startStopRef"]
+- [long, startStopRef, "Reference to the StartStop record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, startStopRefRet, "Reference to resulting StartStop record"]
+- sp
+:::
+:::
+
+:::{errors}
+$0103 | TLBadRecFlag | StartStop record invalid.
+$0104 | TLCantLoad | A tool cannot be loaded—check<br>input StartStop record for<br>valid tool numbers and versions,<br>and for correct numTools value.
+System Loader errors | | Returned unchanged.
+Memory Manager errors | | Returned unchanged.
+GS/OS errors | | Returned unchanged.
+:::
+::::

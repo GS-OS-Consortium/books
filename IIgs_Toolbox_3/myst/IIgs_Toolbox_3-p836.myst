@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 836
+folio: "E-6"
+---
+
+### rControlList $8003
+
+Figure E-4 defines the layout of resource type rControlList ($8003). The Control Manager stores lists of resource IDs in resources of this type.
+
+:::{record} Control list, type rControlList ($8003)
+:label: fig-e-4
+- ["$00", long, ctlList, "Array of longs"]
+:::
+
+**ctlList**                  List of resource IDs for control template definitions. The last entry must be set to NIL.

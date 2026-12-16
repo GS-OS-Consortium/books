@@ -1,0 +1,36 @@
+rC1loOutputString                        $8023
+
+Figure E-3 defines the layout of resource type rcloutput St ring ($8023). Resources of
+this type contain GS/OSclass 1 output strings (buffer size word and string length word
+followed by data).
+
+
+s Figure E-3 GS/OSclass 1 outputstring, type rcloutputString ($8023)
+
+
+ $00       buf ferSize      + Word
+ $02      stringLength      —   Word
+
+ $04 °                      :      ;
+     -   stringCharacters   -   stringLength bytes
+     L                      j
+
+
+
+
+bufferSize          The numberofbytes in the entire structure, including buf ferSize.
+stringLength        The numberofbytes stored at stringCharacters. This is an
+                    unsigned integer; valid values lie in the range from 1 to 65,535.If the
+                    returned string does notfit in the buffer, this field indicates the length
+                    of the string the system wants to return. Your program should add 4 to
+                    that value (to account for bufferSize and stringLength),resize
+                    the buffer, and reissue the call.
+
+stringCharacters
+                   Array of st ringLength characters.
+
+
+
+
+                                                                 Appendix E Resource Types       E-5
+

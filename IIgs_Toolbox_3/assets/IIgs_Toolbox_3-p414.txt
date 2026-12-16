@@ -1,0 +1,40 @@
+releaseSegment
+                 Defines the segmentat which release begins when a Not eOf £ callis
+                 made. Its value can be any numberfrom 0 to 7 and identifies which
+                 segment in the sequenceis the beginning of the release phase of the
+                 envelope. The release portion may thus occupy several segments, but
+                 the last breakpoint should always be 0. For example,if
+                 releaseSegmentis set to 5 and breakpoint7 has valueof 0, the
+                 Note Synthesizer progresses through segments 5, 6, and 7 before
+                 ending the note.
+priorityIncrement
+                 Subtracted from the generator’s priority value when the envelope
+                 reaches its sustain phase. The Note Synthesizer uses the changing
+                 priority values to reallocate generators, giving higherpriority to notes
+                 that are just starting. When an envelopereachesthe release portion,
+                 the priority value assigned to its generator is again reduced, this time
+                 to half its current value. Thus, the higherpriorities go to notes that are
+                 just starting; notes being sustained are accorded lowerpriority, and
+                 notes in their release phase receive lowestpriority. This is just a rule of
+                  thumb; the actualpriority values depend onthe priority that was
+                  specified when the generator wasallocated. For more information on
+                  generatorpriorities, see “Generators” later in this chapter.
+pitchBendRange
+                   Specifies the maximum pitch bendthatis possible for the note. The
+                  maximum possible value for a pitch bend is 127; pit chBendRange
+                  specifies how many semitonesthe pitch is raised whenthe pitch bend
+                  value is 127. The legal values are 1, 2, and 4 semitones. Note that the
+                  only way to changethepitch bendvalue of a notethat is playing is to
+                  change the pit chBendRangefield of the appropriate Generator
+                  Control Block (GCB) (see “Generators” later in this chapter for
+                  information on the format and content of the GCB).
+                  The pit chBendRangefield is used mainly by the Note Sequencer.It
+                  is possibleto setits value directly, but it is normally used by the Note
+                  Sequencer to pass information to the Note Synthesizer about how to
+                  play notes in a sequence.
+
+
+
+
+41-8   Apple IIGs Toolbox Reference, Volume 3
+

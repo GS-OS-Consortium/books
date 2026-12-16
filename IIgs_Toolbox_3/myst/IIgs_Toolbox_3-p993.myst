@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 993
+folio: "G-57"
+---
+
+```c
+/*---------------------------------------------------------------------------*/
+/*                                                                           */
+/* Lists...                                                                  */
+/*                                                                           */
+/* The List window uses IDs in the $9000 range.                              */
+/*                                                                           */
+/*---------------------------------------------------------------------------*/
+
+resource rWindParam1 (ListWindow) {
+      fTitle+fMove+fZoom+fGrow+fBScroll+fRScroll+fClose,
+                                  /* frame bits */
+      ListWindow,                 /* title id */
+      0,                          /* ref con */
+      {0,0,0,0},                  /* zoom rect */
+      0,                          /* color table id */
+      {0,0},                      /* origin */
+      {400,640},                  /* data size */
+      {200,640},                  /* max height-width */
+      {1,1},                      /* scroll amount, hor,ver */
+      {0,0},                      /* page amount */
+      0,                          /* wInfo ref con */
+      0,                          /* wInfo height */
+      {50,50,120,260},            /* window position */
+      infront,                    /* wPlane */
+      ListWindow,                 /* control ref */
+      refIsResource*0x0100+resourceToResource
+                                  /* descriptor */
+};
+
+resource rpString (ListWindow) {
+      "Lists Window"
+};
+
+#define ListID                      $9000
+#define ListTextID                  $9001
+```

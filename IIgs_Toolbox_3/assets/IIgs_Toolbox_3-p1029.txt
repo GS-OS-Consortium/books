@@ -1,0 +1,60 @@
+            uGlobals,
+            uUtils;
+
+
+var
+            TheMainWindow,
+            ButtonsWindow,
+            StatTextWindow,
+            LineEditWindow,
+            PicturesWindow,
+            PopUpsWindow,
+            TextEditWindow,
+            ListsWindow                : GrafPortPtr;
+
+
+procedure SetUpWindows;
+                               {Initialize variables for stacking windows}
+procedure DrawThisWindow;
+procedure DoCloseTop;
+procedure OpenThisWindow               (CtlID   :    integer);
+
+
+
+
+IMPLEMENTATION
+
+
+{$R-}
+
+
+const
+
+
+            MainWindowID = $2000;
+
+
+
+
+{HR KKK KKK KKK EKER KKK KKK KKK KKK KK EKK KE KKK KKK KEK KEKE K KEKE KK EKKKKEKEKKKEKKEKE }
+
+
+{
+{    DrawThisWindow
+
+{
+{    This    routine draws the contents of all the windows.
+{
+{*
+
+{* Warning: Do not make any calls that use the libraries or use
+{*    short addressing without      setting the dbr to ~globals.
+{*
+
+(a KR KH HR RK KK RR KK RRR KER K KKK KK KEK KKK KR KK KARR KK KKK KKK KK KK }
+
+
+
+
+                                                    Appendix G Toolbox Code Example     G-93
+

@@ -1,0 +1,46 @@
+TEStyleChange                   $1F22
+
+Changesthestyle information for the currentselection in a TextEdit record. Your program
+specifies the style information and the TERecord for the record. TESt yleChangethen
+applies that new informationtoall the styles in the current selection. If there is no current
+selection, then the new style applies to the null style record, which definesstyle
+information for newly inserted text.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+             flags                      Word—Controlflag for applying style data from TEStyle
+    -        StylePtr       -           Long—Pointer to TEStyle structure
+
+    -         teH           -           Long—Handle of TERecord in memory;NIL for active record
+                                        <—SP
+
+Stack after call
+
+
+        Previous contents
+
+                                        <—SP
+
+
+
+Errors                  $2202      teNotStarted                TextEdit has not been started.
+                        $2203      teInvalidHandle             The teH parameter doesnotrefer
+                                                               to a valid TERecord.
+                        $2205       teInvalidFlag              Specified flag wordis invalid.
+C                       extern pascal void TEStyleChange(flags,                 stylePtr,
+
+                                        teH) ;
+
+                        Word            flags;
+                        Pointer         stylePtr;
+                        Long            teH;
+
+
+
+
+49-120 Apple IIGs Toolbox Reference, Volume 3
+

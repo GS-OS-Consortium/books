@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 640
+folio: "49-22"
+---
+
+### Word wrap hook
+
+Your program may supply its own routine to handle word wrap. This *word wrap hook routine* determines whether a character string typed by the user fits on the current line (does not wrap) or needs to begin a new line (does wrap). TextEdit then displays the character string on the appropriate line.
+
+TextEdit determines whether to call a custom word wrap routine by examining the `wordWrapHook` field of the `TERecord`. If that field is NIL, TextEdit uses its standard word wrap routine. If that field is non-NIL, TextEdit calls the routine pointed to by that field whenever a word wrap decision is required. Your program sets this pointer by directly modifying the `wordWrapHook` field of the appropriate `TERecord`.
+
+Word wrap hook routines must follow many of the rules established for generic filter procedures.
+
+- The routine must preserve the direct-page and data bank registers, and must return in full native mode.
+- Word wrap routines must not issue TextEdit tool calls, move memory, or cause memory to be moved.
+
+TextEdit invokes the word wrap hook procedure in full native mode by executing a `JSL`. Entry parameters refer the procedure to the correct `TERecord` and character. On exit, the word wrap procedure returns a flag indicating whether the character caused a word wrap.
+
+On entry to the procedure, the stack is formatted as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [long, teH, "Handle to the appropriate TERecord"]
+- [word, theChar, "Character to check"]
+- [three bytes, RTL, "Return address"]
+- sp
+:::
+
+On exit, the filter procedure must format the stack as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wrapFlag, "Flag indicating wrap status"]
+- sp
+:::

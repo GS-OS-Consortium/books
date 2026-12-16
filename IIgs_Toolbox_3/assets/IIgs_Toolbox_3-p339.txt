@@ -1,0 +1,40 @@
+ GetInterruptState                $3103
+
+Copies the specified number of bytes into a specified input interrupt state record from
+the system interrupt variables. For information about record layouts, see “Interrupt State
+Information’ earlier in this chapter. The copy always starts from the beginning of the
+interrupt state record. Use the Set InterruptState call to set the contents ofthe
+system interrupt state record.
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+        — intStateRcdPtr -       Long—Pointer to interrupt state record
+           bytesDesired          Word—Numberof bytes to copy from system to record
+                                 <—SP
+
+Stack after call
+
+
+    |    Previous contents |
+
+    |                        |   <—SP
+
+
+Errors                None
+
+C                    extern pascal void GetInterruptState(intStateRcdPtr,
+
+                                 bytesDesired) ;
+
+                     Pointer     intStateRcdPtr;
+                     Word        bytesDesired;
+
+
+
+
+                                               Chapter 39 Miscellaneous Tool Set Update      39-9
+

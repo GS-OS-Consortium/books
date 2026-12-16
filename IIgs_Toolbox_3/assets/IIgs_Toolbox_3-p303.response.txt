@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 303
+folio: "38-27"
+---
+
+::::{routine} $0220 MidiStartUp
+Starts up the MIDI tools for use by an application. Applications should make this call before any other calls to the MIDI tools. Normally an application must next call `MidiDevice` to load a MIDI device driver, and then `MidiControl` to allocate any necessary input or output buffers.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "Application user ID (for the Memory Manager)"]
+- [word, dPageAddr, "Beginning of MIDI direct-page space"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0812 | noSAppInitErr | The Sound Tool Set has not been started up.
+:::
+
+:::{c}
+extern pascal void MidiStartUp(userID, dPageAddr);
+
+Word userID, dPageAddr;
+:::
+
+**dPageAddr:** Must specify three pages of page-aligned direct-page space for the MIDI tools.
+::::

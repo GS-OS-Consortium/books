@@ -1,0 +1,21 @@
+patternPtr              Pointer to thefill pattern for the operation, or flag specifying special
+                        fill pattern.
+     NIL                     Use an all 0’s pattern when writing to destination
+     $FFFFFFFF               Use an all 1’s pattern when writing to destination
+     Other                   Assumedto be valid pointertofill pattern
+
+leakTbIPtr              Pointer to a structure that defines the colors to be covered. The
+                        structure contains a count word, indicating the numberof color
+                        entries in the table, and a color entry for each color to be leaked. Each
+                        color entry contains the offset into the color table for that color.
+
+ S00            count             Word—Countof colorentries to follow
+ $02 °                                               .
+     :       colorEntries       - count words—Offset into colortable for each color
+                                J
+
+
+
+
+44-14    Apple IIcs Toolbox Reference, Volume 3
+

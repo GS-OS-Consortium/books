@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 801
+folio: "52-27"
+---
+
+::::{routine} $5B0E EndFrameDrawing
+Restores Window Manager variables after a call to {call}`StartFrameDrawing`.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void EndFrameDrawing();
+:::
+::::

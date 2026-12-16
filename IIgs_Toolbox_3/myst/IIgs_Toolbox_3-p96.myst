@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 96
+folio: "28-36"
+---
+
+::::{routine} $2D10 NotifyCtls
+Calls the control definition procedures for extended controls in a specified window, sending a specified control message and parameter. You determine which controls are to be called by setting up the *mask* parameter. This routine compares the value of *mask* with that of the *ctlMoreFlags* field of the control record for each control in the window. If any of the bits you have specified in *mask* are set to 1 in *ctlMoreFlags*, the control is sent the message you have specified (the system performs a bitwise AND operation with *mask* and *ctlMoreFlags*; a nonzero result yields a call to the control).
+
+Set the *param* parameter to 0 if the control definition procedure does not accept an input parameter (see “New Control Definition Procedure Messages” earlier in this chapter for information on input parameters for definition procedure messages).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, mask, "Bit mask to be compared with ctlMoreFlags"]
+- [word, message, "Control message to send to control definition procedures"]
+- [long, param, "Parameter to pass to control definition procedures"]
+- [long, window, "GrafPort of window whose control list is to be searched"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void NotifyCtls(mask, message, param,
+                window);
+
+Word          mask, message;
+Long          param, window;
+:::
+::::

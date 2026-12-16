@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 492
+folio: "45-20"
+---
+
+#### Resource reference record
+
+The resource reference record contains control information about a resource. The resource map contains a variable-sized array of these blocks, starting at the location specified in the mapToIndex field of the resource map (MapRec). Figure 45-6 shows the format of the resource reference record.
+
+:::{record} Resource reference record (ResRefRec)
+:label: fig-45-6
+- ["$00", word, resType, "Resource type. A NIL value indicates the last used entry in the array."]
+- ["$02", long, resID, "Resource ID."]
+- ["$06", long, resOffset, "Offset, in bytes, to the resource from the start of the resource file."]
+- ["$0A", word, resAttr, "Resource attributes. See “Resource Attributes” earlier in this chapter for bit flag definitions."]
+- ["$0C", long, resSize, "Size, in bytes, of the resource in the resource file. Note that the size of the resource in memory may differ, due to changes made to the resource by application programs or by resource converter routines."]
+- ["$10", long, resHandle, "Handle of resource in memory. A NIL value indicates that the resource has not been loaded into memory. Your program can determine the in-memory size of the resource by examining the size of this handle."]
+:::

@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 739
+folio: "49-121"
+---
+
+*flags* | Flags indicating which portions of the `TEStyle` structure pointed to by *stylePtr* are relevant.
+---|---
+Reserved | bits 15–7 | Must be set to 0.
+*fReplaceFont* | bit 6 | Controls use of font family defined by `fontID` field of `TEStyle` structure.<br>0 = Do not change font family<br>1 = Replace the font family for all styles in the current selection
+*fReplaceSize* | bit 5 | Controls use of font size defined by `fontID` field of `TEStyle` structure.<br>0 = Do not change font size<br>1 = Replace the font size for all styles in the current selection
+*fReplaceForeColor* | bit 4 | Controls use of `foreColor` field of `TEStyle` structure.<br>0 = Do not change the foreground color<br>1 = Replace the foreground color for all styles in the current selection
+*fReplaceBackColor* | bit 3 | Controls use of `backColor` field of `TEStyle` structure.<br>0 = Do not change the background color<br>1 = Replace the background color for all styles in the current selection
+*fReplaceUserData* | bit 2 | Controls the use of the `userData` field of the `TEStyle` structure.<br>0 = Do not change `userData` field<br>1 = Replace the `userData` field for all styles in the current selection with that in the supplied `TEStyle` structure
+*fReplaceAttributes* | bit 1 | Controls use of font attributes defined by the `fontID` field of `TEStyle` structure.<br>0 = Do not change font attributes<br>1 = Replace the font attributes for all styles in the current selection

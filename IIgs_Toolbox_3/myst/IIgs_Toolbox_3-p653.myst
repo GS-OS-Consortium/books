@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 653
+folio: "49-35"
+---
+
+:::{grid}
+**moreFlags** | More control flags for TextEdit record. Defined bits for *moreFlags* are as follows:
+:::
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Indicates whether this TextEdit record is the current target of user actions; must be set to 0 when a TextEdit record is created.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 1; TextEdit sets this bit to 0 if the `fDisableSelection` flag in *textFlags* is set to 1.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 1; TextEdit sets this bit to 0 if the `fDisableSelection` flag in *textFlags* is set to 1.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | If set to 1, TextEdit creates a size box in the lower-right corner of the window; whenever the window is resized, the edit text is resized and redrawn.
+fCtlIsMultiPart | bit&nbsp;10 | Must be set to 1.
+Reserved | bits&nbsp;9&#x2011;4 | Must be set to 0.
+Color table reference | bits&nbsp;3&#x2011;2 | Defines type of reference in *colorRef*.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+Style reference | bits&nbsp;1&#x2011;0 | Defines type of style reference in *styleRef*.<br>00 = Style reference is by pointer<br>01 = Style reference is by handle<br>10 = Style reference is by resource ID (resource type of `rStyleBlock`, `$8012`)<br>11 = Invalid value
+:::
+
+:::{important}
+Do not set `fCtlTellAboutSize` to 1 unless the TextEdit record also has a vertical scroll bar. This flag works only for TextEdit records that are controls.
+:::

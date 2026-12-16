@@ -1,0 +1,47 @@
+ SpecialRect                 $0C12
+
+
+Framesandfills a rectangle in a single call, making separate calls to FrameRect and
+ FillRect unnecessary.
+
+The pen used to drawthe rectangle frame in 640 modeis 2 pixels wide and1 pixel high;in
+320 mode, the penis 1 pixel wide and 1 pixel high.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -        rectPtr        -       Long—Pointer to rectangle to draw
+              frameColor                Word—Color of rectangle frame
+               fillColor                Word—Colorof rectangle interior
+                                        <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+    |                               |   <—SP
+
+
+
+Errors                     None
+
+C                          extern pascal void SpecialRect (rectPtr,           frameColor,
+                                        fillColor);
+
+
+                           Pointer      rectPtr;
+                           Word         frameColor,    £111Color;
+
+frameColor, fillColor
+                    The low-order 4 bits of each of these parameters specify the color.
+
+
+
+
+                                                      Chapter 44 QuickDrawII Auxiliary Update   44-15
+

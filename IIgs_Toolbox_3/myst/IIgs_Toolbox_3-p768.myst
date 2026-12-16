@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 768
+folio: "51-14"
+---
+
+:::{errors}
+$0111 | messageNotFound | No message found with specified name.
+$0112 | messageOvfl | No message numbers available.
+$0113 | nameTooLong | Message name too long.
+Memory Manager errors | | Errors from NewHandle returned unchanged.
+:::
+
+:::{c}
+extern pascal responseRecord
+            MessageByName (createItFlag,
+            recordPointer) ;
+
+Boolean           createItFlag;
+Pointer           recordPointer;
+:::
+
+**createItFlag:** Parameter determining whether to create a message containing the information from the input record. If there is no existing message with the specified name, then the setting of createItFlag governs whether to create a message. If there is already a message with the specified name, then the setting of createItFlag determines whether to replace that existing message with a new one based on the input record.
+
+**recordPointer:** Pointer to an input record defining the content and characteristics of the new message:
+
+:::{record} 
+- ["$00", word, blockLen, "Length of record (including blockLen)"]
+- ["$02", byte, nameString, "n Bytes—Identifier string for the message"]
+- ["$02+n", byte, dataBlock, "m Bytes—Optional data for message"]
+:::
+
+**blockLen:** The length, in bytes, of the input record. Note that the value for this field includes the length of blockLen.
+
+**nameString:** The identifier for the new message. This is a standard Pascal string (length byte followed by ASCII data) with a maximum length of 64 bytes (not including the length byte). To prevent message name conflict, this name string should contain the manufacturer’s name, followed by the product name or code, followed by a unique identifying string. You may set the high-order bits of each byte; note, however, that the system does not include these bits in name comparisons.

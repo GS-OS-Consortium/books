@@ -1,0 +1,24 @@
+C                  extern pascal Word AlertWindow(alertFlags,
+                                   subStrPtr,     alertStrRef) ;
+
+                  Word             alertFlags;
+                   Pointer         subStrPtr;
+                   Long            alertStrRef;
+
+alertFlags         Flags that indicate the type of strings referenced by subStrRef, as well
+                   as the type of reference contained alertStrRef:
+Reserved               bits 15-3    Must besetto 0.
+referenceType          bits 2-1     Indicate the type of reference stored in alertStrRef.
+                                    00 = alertStrRef is a pointer
+                                    01 = alertStrRefis a handle
+                                    10 = alertStrRefis a resource ID
+                                    11 = Invalid value
+stringType             bit 0        Indicates type of string referred to by subStrPtr.
+                                    0 = C string (null-terminated)
+                                    1 = Pascal string
+
+
+
+
+52-22    Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 853
+folio: "E-23"
+---
+
+#### List control template
+
+Figure E-11 shows the template that defines a list control. For more information about list controls, see “List Control” in Chapter 28, “Control Manager Update,” in this book.
+
+:::{record} Control template for list controls
+:label: fig-e-11
+- ["$00", word, pCount, "Parameter count for template: 14 or 15"]
+- ["$04", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "listControl=$89000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", word, listSize, "Number of members in list"]
+- ["$1C", word, listView, "Number of members in window"]
+- ["$1E", word, listType, "Type of list entries, selection options"]
+- ["$20", word, listStart, "First visible list member"]
+- ["$22", long, listDraw, "Pointer to member-drawing routine"]
+- ["$26", word, listMemHeight, "Height of each list item in pixels"]
+- ["$28", word, listMemSize, "Size of list entry in bytes"]
+- ["$2A", long, listRef, "Reference to list of member records"]
+- ["$2E", long, colorTableRef, "Reference to color table (optional)"]
+:::
+
+Defined bits for flag are
+
+**Reserved** | bits 15–8 | Must be set to 0.
+**ctlInvis** | bit 7 | 0 = Visible, 1 = Invisible.
+**Reserved** | bits 6–0 | Must be set to 0.

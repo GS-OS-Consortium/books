@@ -1,0 +1,23 @@
+listType            Valid values for 1ist Typeare as follows:
+Reserved                bits 15-3    Must besetto 0.
+fListScrollBar          bit 2        Allows you to control wherethe scroll barforthelist is
+                                     drawn.
+                                     0 = Scroll bar drawn on outside of boundary rectangle
+                                     1 = Scroll bar drawn on inside of boundary rectangle;
+                                     the List Managercalculates space needed, adjusts
+                                     dimensions of boundary rectangle, and resets this flag
+fListSelect             bit 1        Controls type of selection options available to the user.
+                                     0 = Arbitrary and rangeselection allowed
+                                     1 = Onlysingle selection allowed
+fListString             bit 0        Defines the type ofstrings used to definelist items.
+                                     0 = Pascalstrings
+                                     1 = C strings ($00-terminated)
+For details on the remaining custom fields in this template, see the discussion of“List
+Controls and List Records” in Chapter 11, “List Manager,” of Volume 1 of the Toolbox
+Reference.
+
+
+
+
+                                                                Appendix E Resource Types        E-25
+

@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 376
+folio: "40-34"
+---
+
+```text
+Triangle           dc     il'127'                ; envelope breakpoint 1
+                          dc     il'0,127'              ; increment value 1
+                          dc     il'120'                ; breakpoint 2
+                          dc     il'20,1'               ; increment 2
+                          dc     il'120'                ; sustain at 120
+                          dc     il'0,0'                ; zero increment is sustain
+segment
+                          dc     il'0'                  ; release to 0 volume
+                          dc     il'60,12'              ; slowly
+                          dc     il'0,0,0'              ; pad with extra breakpoint
+                          dc     il'0,0,0'              ; increment pairs till the
+                          dc     il'0,0,0'              ; total is 8
+                          dc     il'0,0,0'              
+                          dc     il'3'                  ; release segment is 3rd segment
+                          dc     il'32'                 ; priority increment
+                          dc     il'2,80,90,0,1,1'      ; pbrange,vibdep,vibf,spare,A,B
+                          dc     il'127,5,2,6,0,12'     ; topkey,addr,size,ctrl,pitch
+                          dc     il'127,5,2,1,0,12'     ; halt b,to be swapped in by a
+
+Noise              dc     il'127'                ; envelope breakpoint 1
+                   dc     il'0,127'              ; increment value 1
+                   dc     il'120'                ; breakpoint 2
+                   dc     il'20,1'               ; increment 2
+                   dc     il'120'                ; sustain at 120
+                   dc     il'0,0'                ; zero increment is sustain
+segment
+                   dc     il'0'                  ; release to 0 volume
+                   dc     il'60,12'              ; slowly
+                   dc     il'0,0,0'              ; pad with extra breakpoint
+                   dc     il'0,0,0'              ; increment pairs till the
+                   dc     il'0,0,0'              ; total is 8
+                   dc     il'0,0,0'              
+                   dc     il'3'                  ; release segment is 3rd segment
+                   dc     il'32'                 ; priority increment
+                   dc     il'2,80,90,0,1,1'      ; pbrange,vibdep,vibf,spare,A,B
+                   dc     il'127,7,2,6,0,12'     ; topkey,addr,size,ctrl,pitch
+                   dc     il'127,7,2,1,0,12'     ; halt b, to be swapped in by a
+```

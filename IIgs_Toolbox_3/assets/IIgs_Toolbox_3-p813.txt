@@ -1,0 +1,53 @@
+      Low word of wmTaskData =       ID of selected menu item.
+      High word of wmTaskData = ID of menu from which
+            selection was made.
+      Returns winMenuBar    ($0011).
+      }
+
+
+If low word of wmTaskData    (menu   item ID)      < 250:
+
+{
+      If TaskMask bit tmOpenNDA       (bit 4)     = 0:
+      {
+            Low word of wmTaskData = ID of selected menu
+                  item.
+            High word of wmTaskData = ID of menu from which
+                  selection was made.
+            Returns winDeskItem       ($0O01A).
+      }
+      Calls OpenNDA with item ID in low word of wmTaskData.
+      Unhilite menu title for menu item that was just
+            selected.
+      Low word of wmTaskData = wInDeskItem              (SOO1A).
+      Returns nullEvt   ($0000).
+
+
+
+If TaskMask bit tmSpecial    (bit 12)    = 0:
+{
+      Low word of wmTaskData = ID of selected menu item.
+      High word of wmTaskData = ID of menu from which
+            selection was made.
+     Returns wiInSpecial    ($0019).
+
+
+
+If top window is an application       (nonsystem)        window:
+{
+     If TaskMask bit tmControlMenu        (bit    18)    =   1:
+
+      {
+           Calls SendEventToctl with TargetOnlyFlag = True.
+           If result    from SendEventToCtl         = nonzero:
+            {
+                 wmTaskData2 = handle of control that took
+                          keystroke.
+                 wmTaskData3 = result passed back from
+                          defproc.
+
+
+
+
+                             Chapter 52 Window Manager Update      52-39
+

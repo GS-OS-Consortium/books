@@ -1,0 +1,44 @@
+ctlColor         This field contains a reference to the color table to use when the
+                 control is drawn.If the field is set to NIL, the Control Manageruses a
+                 default color table defined by the control’s definition procedure.
+                 Otherwise, ct 1Color references which colortable to use by a
+                 pointer, handle, or resource ID. Bits 2 and 3 of ct 1MoreFlags
+                 usually allow the Control Managerto discriminate between these
+                 different data types.
+ctlReserved      This space is reserved for use by the control definition procedure. In
+                 somecases,the use is prescribed by the system. For example,
+                 keyboard equivalent information is stored here for controls that
+                 support keyboard equivalents.
+ctlID            This field may be used bythe application to provide a straightforward
+                 mechanism for keeping track of controls. The control ID is a value
+                 assigned by your application with the 1D field of the control template
+                 used to create the control. Your application can use the ID, which has
+                 a knownvalue,to identify a particular control.
+
+ctlMoreFlags     This field contains bit flags that provide additional control
+                 information needed for new-style controls (those created with
+                 NewCont rol2). You can use the Get Ct 1MoreF lagsControl
+                 Managercall to read the valueofthis field from a specified control
+                 record. Use the Set Ct 1MoreF lags call to changethe value.
+
+                 The Control Manageruses the high-order byte to store its own control
+                 information. The control definition procedure uses the low-order byte
+                 to define reference types.
+                 The defined Control Managerflags are
+
+fCtlTarget               $8000           If this flag is set to 1, this control is currently the
+                                         target of any typing or editing commands.
+fCt1CanBeTarget          $4000           If this flag is set to 1, this control can be made
+                                         the target control.
+fCtlWantEvents           $2000           If this flag is set to 1, then this control can be
+                                         called when events are passed via the
+                                         SendEventToCt1 Control Managercall. Note
+                                         that if the fct 1CanBeTarget flagis setto 1,
+                                         this control receives events sent to it regardless
+                                         of the setting of this flag.
+
+
+
+
+                                                        Chapter 28     Control Manager Update      28-91
+

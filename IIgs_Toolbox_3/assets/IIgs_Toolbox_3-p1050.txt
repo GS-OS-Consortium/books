@@ -1,0 +1,55 @@
+fixed: Describes blocks that are not              format: (n.) (1) The form in which
+movable in memory onceallocated,                  information is organized or presented.
+also called unmovable. Program                    (2) The general shape and appearance
+segments that must not be moved are               of a printer’s output, including page
+placed in fixed memory blocks.                    size, character width and spacing,line
+Opposite of movable.                              spacing, and so on. (v.) To divide a
+                                                  disk into tracks and sectors where
+flag: A variable whosevalue indicates
+                                                  information can be stored. Blank disks
+whether some condition holds or
+                                                  must be formatted before you can save
+whether someeventhas occurred. A
+                                                  information on them forthefirst time;
+flag is used to control the program’s
+                                                  synonymous with initialize.
+actions at a later time. The value of a
+flag is usually 0 or1.                            free block: A memory block
+                                                  containing space available for
+flush: To update an openfile (write all
+                                                  allocation.
+information in the I/O buffer to a
+disk) withoutclosingit.                           free-form synthesizer: The part of the
+                                                  Sound Tool Set used to make complex
+font: A complete set of characters in
+                                                  music and speech.
+one design, size, andstyle. In
+traditional typography usage, font may            garbage:A string of meaningless
+be restricted to a particular size and            characters that bears no resemblance
+style or may comprise multiple sizes, or          to your document.It’s an indication
+multiple sizes and styles, of a                   that your computer and peripheral
+ypeface design.                                   device are using different transmission
+                                                  rates or data formats.
+fontclass: A group offonts thatall use
+the same method of implementing                   GB: See gigabyte.
+different font styles, such as italic or
+bold.                                             gigabyte (GB): A unit of measurement
+                                                  equal to 1024 (2!°) megabytes.
+font family: A complete set of                    Compare byte, kilobyte, megabyte.
+characters for one typeface design,
+includingall styles and sizes of the              GrafPort record: A data record used
+characters in that font. For example,             by QuickDraw to establish a
+the Geneva font family includes 9-                graphics port.
+point to 36-point characters in italic,           graphics port: A complete drawing
+bold, outlined, and otherstyles.                  environment in QuickDraw (data type
+font number: The numberby which                   GrafPort), including such elements as a
+you identify a font to QuickDraw or               bitmap, a character font, patterns for
+the Font Manager.                                 drawing and erasing, and other graphics
+                                                  characteristics. Sometimes called
+                                                  a GrafPort.
+
+
+
+
+GL-18    Apple IIGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,49 @@
+Extended scroll bar control record
+
+Figure 28-27 showsthe format of the extended control record for scroll bar controls.
+
+
+a Figure 28-27                 Extended scroll bar control record
+
+ $00                           —
+        —         ctlNext      =        Long—Handle to next control; NILforlast control
+
+ S04                           _
+        —
+        besos
+                 ctlOwner      =~
+                               —
+                                        Long—Pointerto window to which control belongs
+ $08 !
+        :         ctlRect          - Rectangle—Scroll bar boundary rectangle
+ $10              ctliFlag              Byte—Style ofscroll bar
+ $11             ctlHilite              Byte—Currenttype of highlighting
+ $12 L           ctlValue       _       Word—Thumbposition between 0 and (dataSize- viewSize)
+ $14                            _
+            —     ctlProc       7       Long—scrol1Cont ro1=$86000000
+
+            —    ctlAction      =       Long—Pointerto custom procedure; NIL if none
+
+ $1C                            4
+            —     ctlData       =       Long—High-order word= dat aSize, low-order word= viewSize
+ $20                            —
+            —    ctlRefCon      =       Long—Reserved for application use
+ $24                            _
+            —    ctlColor       =       Long—Optionalcolor table reference; NIL if none
+ $28 ! -
+        :        thumbRect          - Rectangle—Defines thumbrectangle
+        LL                          J
+ $30 !                         !: Rectangle—Defines page region, thumb. bounds
+        :       pageRegion
+
+ $38 LL                         _
+            —      ctliID       _       Long—Application-assigned ID
+
+ $3C [L         ctlMoreFlags    =       Word—Additional controlflags
+  $3E            ctlVersion     _       Word—Setto 0
+
+
+
+
+28-112 Apple IIGS Toolbox Reference, Volume 3
+

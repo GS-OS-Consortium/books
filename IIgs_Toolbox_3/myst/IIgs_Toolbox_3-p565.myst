@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 565
+folio: "47-11"
+---
+
+### Frequency registers
+
+Two 8-bit frequency registers, Frequency Low and Frequency High, are paired to produce a single 16-bit frequency value. The output frequency of a sample can be represented by
+
+$$O = \left(\frac{S}{2^{(17+R)}}\right) \bullet FHL$$
+
+where
+**O** is the output frequency in hertz, assuming that one cycle of the sound exactly fills the table size
+**S** is the sample rate (26.32 kHz) with all 32 oscillators enabled
+**R** is the resolution value in the Bank-Select/Table-Size/Resolution register; valid values lie in the range from 0 through 7
+**FHL** is the combined values of the Frequency Low and Frequency High registers; valid values lie in the range from 0 through 65,535
+
+This calculation assumes that the wave table contains exactly one cycle of the waveform. The resolution and the table size are 3-bit values, and this calculation assumes they are equal.
+
+If one cycle of the sound does not exactly fill the table size, then you can use the following formula to calculate the output frequency:
+
+$$O = \left(\frac{S}{SRi}\right) \bullet \left(\frac{Fi \bullet FHL}{2^{(9+R-TAB)}}\right)$$
+
+where
+**O** is the output frequency in hertz
+**Fi** is the frequency of the sampled waveform in hertz
+**SRi** is the rate at which you sampled the original sound (in samples per second)
+**S** is the {iigs}`Apple IIGS` sample rate (26.32 kHz) with all 32 oscillators enabled
+**FHL** is the combined values of the Frequency Low and Frequency High registers; valid values lie in the range from 0 through 65,535
+**R** is the resolution value in the Bank-Select/Table-Size/Resolution register; valid values lie in the range from 0 through 7
+**TAB** is the table size value in the Bank-Select/Table-Size/Resolution register; valid values lie in the range from 0 through 7

@@ -1,0 +1,41 @@
+ResizeWindow                    S5CO0E
+
+Moves, resizes, and draws the window specified by gra/PortPtr. The rectPtr parameteris a
+pointer to the window's content region. The hiddenFlag parameter is a Boolean value. A
+TRUE value specifies that those portions of the window that are covered should not be
+drawn.If the value is FALSE,all parts of the window,covered or not, are drawn.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+              hiddenFlag                 Word—Boolean; whetherto hide covered area
+        -        rectPtr        -        Long—Pointer to new contentrectangle
+
+        -     grafPortPtr       —-       Long—Pointer to window’s GrafPort
+
+                                         <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                                |   <—SP
+
+
+Errors                     None
+
+C                          extern pascal void ResizeWindow(hiddenFlag, rectPtr,
+                                         grafPortPtr);
+
+
+                           Word          hiddenFlag;
+                           Pointer       rectPtr,   grafPortPtr;
+
+
+
+
+ 52-34         Apple IIcs Toolbox Reference,Volume 3
+

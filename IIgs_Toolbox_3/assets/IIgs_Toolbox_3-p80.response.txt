@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 80
+folio: "28-20"
+---
+
+### Notify multipart routine
+
+The Control Manager calls the control definition procedure with the `ctlNotifyMultiPart` message to signal that a multipart control needs to be hidden, shown, or drawn. This message is relevant only to multipart controls, which include other displayable entities that do not fit within the boundary rectangle. For example, list controls consist of the list itself and a scroll control, which is separate, and are therefore multipart controls. By contrast, the scroll control itself is *not* a multipart control because its component parts (arrows, page regions, and thumb) are fully contained in the scroll control boundary rectangle, and are not separate functional entities. The `fCtlIsMultiPart` bit in the `moreFlags` field of the control template must be set to 1 for a control to receive this message. In response to this message, your definition procedure must do what is needed to hide or show the control completely.
+
+The low-order word of `ctlParam` tells the definition procedure what to do.
+
+:::{grid}
+0 | Hide the entire control
+1 | Erase the entire control
+2 | Show the entire control
+3 | Show one control
+:::
+
+#### Parameter
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, ctlMessage, "ctlNotifyMultiPart message"]
+- [long, ctlParam, "High word is undefined; low word contains option"]
+- [long, theControlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::

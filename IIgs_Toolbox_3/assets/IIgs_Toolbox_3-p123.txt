@@ -1,0 +1,45 @@
+Definedbits for flag are
+
+ctlHilite                  bits 15-8   Specifies whether the control wants to receive
+                                       mouse selection events. The values for
+                                       ctlHilite are
+                                       0 = Control is active
+                                       255 = Controlis inactive
+ctlInvis                   bit 7       0 = Visible, 1 = Invisible.
+£Type2PopUp                bit 6       Tells the Control Manager whetherto create a
+                                       pop-up menuwith white space for scrolling (see
+                                       Chapter 37, “Menu Manager Update,” for details
+                                       on type 2 pop-up menus).
+                                       0 = Draw normal pop-up menu
+                                       1 = Draw pop-up menuwith white space
+                                       (type 2)
+fDontHiliteTitle           bit 5       Controls highlighting of the menutitle.
+                                       0 = Highlighttitle
+                                       1 = Do nothighlighttitle
+fDontDrawTitle             bit 4       Allows you to prevent the title from being drawn
+                                       (note that you must supplya title in the menu
+                                       definition, whether or not it will be displayed);
+                                       if tit leWidth is defined andthis bit is set to
+                                       1, then the entire menuis offset to the right by
+                                       titleWidth pixels.
+                                       0 = Drawthetitle
+                                       1 = Do not drawthetitle
+fDontDrawResult            bit 3       Allows you to control whetherthe selection is
+                                       drawnin the pop-up rectangle.
+                                       0 = Draw theresult
+                                       1 = Do not draw the result in the result area after
+                                       a selection
+fInWindowOnly              bit 2       Controls how muchthe pop-up menu can
+                                       expand;this is particularly relevant to type 2
+                                       pop-up menus (see Chapter 37, “Menu Manager
+                                       Update,” for details on type 2 pop-up menus).
+                                       0 = Allow the pop-up menu to expandto the
+                                       size of the screen
+                                       1 = Keep the pop-up menuin the current
+                                       window
+
+
+
+
+                                                     Chapter 28 Control Manager Update       28-63
+

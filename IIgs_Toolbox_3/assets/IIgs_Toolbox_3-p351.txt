@@ -1,0 +1,42 @@
+ trk                 Track number. Assigns notes to synthesizer voices and MIDI channels
+                     by specifying their track numbers. Values from $0 to $F are legal. Refer
+                     to the description of the Set Trk Info call for more information.
+
+                     If the a (delay) bit is set to 1, the Note Sequencer mustfinish playing
+                     this seqItem before beginning to play the next one. The Note
+                     Sequencer cannot advanceto the next seqItem until the duration is
+                     past. Do notsetthis bit to 1 if the chordbitis setto 1.
+
+
+
+noteOff command
+
+Stops a note that was previously started with a noteOn command.
+
+volume               Note volume = 0
+chord                Set if the note is part of a chord
+pitch                127-0; must be the same as matching noteOn
+n                    1
+duration            0
+trk                 15-0; must be the same as matching noteOn
+d                   0
+
+
+
+noteOn command
+
+Starts a note playing.
+
+volume              Note volume; varies from 1 to 127
+chord               Set if the note is part of a chord
+pitch               Pitch value; varies from 0 to 127
+n                   1
+duration            0
+trk                 15-0
+d                   0
+
+
+
+
+                                                                Chapter 40 Note Sequencer       40-9
+

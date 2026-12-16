@@ -1,0 +1,37 @@
+---
+title: LoadAbsResource
+pdf_page: 526
+folio: "45-54"
+---
+
+## $271E LoadAbsResource
+
+Loads a resource into a specified absolute memory location. Your program specifies the type and ID of the resource to load, the memory location into which the Resource Manager is to load the resource, and the maximum number of bytes to load. Note that the `resAbsLoad` flag in the attributes word for the desired resource must be set to 1.
+
+:::{note}
+This call does not respect the disk load setting maintained by the {call}`SetResourceLoad` tool call.
+:::
+
+**Important** Most applications will not have to issue this call. To use this call you must have a thorough understanding of absolute memory. Issuing this call with an incorrectly set `loadAddress` parameter will corrupt system memory.
+
+### Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [long, loadAddress, "Address at which to load resource"]
+- [long, maxSize, "Maximum number of bytes to load"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resourceSize, "Size of resource on disk"]
+- sp
+:::

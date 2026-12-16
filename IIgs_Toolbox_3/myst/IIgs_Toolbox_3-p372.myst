@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 372
+folio: "40-30"
+---
+
+```
+Triangle2          inx                              ; start down slope
+                   dec          A
+                   sta          SoundBuffer,x
+                   cmp          #$01                ; don't want zeros
+                   bne          Triangle2
+                   inx                              ; pad 3 bytes with 1
+                   sta          SoundBuffer,x
+                   inx
+                   sta          SoundBuffer,x
+                   inx
+                   sta          SoundBuffer,x
+
+                   ldy          #2                  ; make 2 teeth
+MakeTooth          lda          #$ff                ; start high
+Sawtooth1          inx
+                   sta          SoundBuffer,x
+                   dec          A                   ; ramp down
+                   bne          Sawtooth1
+                   dey                              ; do 2nd tooth
+                   bne          MakeTooth
+                   lda          #1                  ; pad last 2 bytes
+                   inx
+                   sta          SoundBuffer,x
+                   inx
+                   sta          SoundBuffer,x
+
+                   ldy          #255                ; make a square wave
+                   lda          #1
+Square1            inx
+                   sta          SoundBuffer,x
+                   dey
+                   bne          Square1
+
+                   ldy          #255
+                   lda          #255
+Square2            inx
+                   sta          SoundBuffer,x
+                   dey
+                   bne          Square2
+```

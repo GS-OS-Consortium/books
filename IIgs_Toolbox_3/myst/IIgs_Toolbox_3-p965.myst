@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 965
+folio: "G-29"
+---
+
+```c
+resource rControlTemplate (Icon2) {
+      Icon2,                                    /* control id */
+      {BLine4+20, LeftEdge2, BLine4+20+40, LeftEdge2+100},
+                                                /* control rect */
+      IconButtonControl{{                       /* control type */
+                SquareButton,                   /* flag */
+     fctlProcRefNotPtr+fCtlWantEvents+RefIsResource+RefIsResource*$0010,
+                                                /* more flags */
+                0,                              /* ref con */
+                Icon2,                          /* icon ref */
+                Icon2,                          /* title ref */
+                0,                              /* color table not used */
+                0,                              /* display mode */
+                {"N","n",0,0}                   /* key equiv */
+      }};
+};
+
+resource rpString (Icon2) {
+      "Icon Two (N)"
+};
+
+resource riIcon (Icon2) {
+      0x8000,                      /*       kind */
+      20,                          /* height */
+      28,                          /* width */
+```

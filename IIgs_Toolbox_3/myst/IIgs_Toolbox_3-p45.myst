@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 45
+folio: "27-5"
+---
+
+## How ADPCM works
+
+The ADPCM method assumes that any particular digital sample in a block of audio data has a value that is relatively close to the values on either side of it. ADPCM predicts what the next value will be, and compares it with the value that is actually there. The difference is encoded in a value that is some number of bits in size, which is specified by the application code. With ADPCM the programmer can specify encoded values either 3 or 4 bits wide. Because the original data is stored in 8-bit samples, the compression rate is either 8 to 3 or 8 to 4, depending on which size a particular program specifies.
+
+Errors result when the difference between the original signal and the value that ADPCM predicts is greater than can be encoded in the specified number of bits. The encoded value then effectively becomes a random value, and so is perceived as audio noise. If the target code is 3 bits wide, then the difference observed by the compression algorithm is more likely to be out of range than if the code size is 4 bits. Greater compression, therefore, results in greater loss of fidelity.
+
+As stated earlier, the fidelity loss sounds like hiss, not like a gross distortion of the audio signal. Even using inaccurate predictive models, ADPCM tends to produce hiss rather than more offensive forms of distortion. The technique tracks the gross characteristics of audio signals well even when the rate of errors is high. At worst, an expanded signal sounds faithful to the original, though muffled by noise.
+
+:::{important}
+The noisier a sampled signal is, the noisier the sample compressed by using ADPCM will be. Any noise that is introduced into the signal produces discontinuities in the audio data and causes errors in the compression and expansion process. For this reason, any editing, equalization, or other sound-processing effects should be applied to the original signal before it is compressed. ADPCM compression should be the last process applied to an audio signal before it is stored on the final disk.
+:::

@@ -1,0 +1,17 @@
+New features of the Text Tool Set
+
+The Text Tool Set now supports the Slot Arbiter. All set device calls (such as
+SetOutput Device, Set InputDevice, and so forth) accept slot numbers 1 through 7
+or 9 through 15. Previously, the external slots, slots 9 through 15, were not valid for these
+calls. If your application specifies an external slot, the Text Tool Set routes the calls as
+appropriate. If your application specifies a slot from 1 through 7, the Text ToolSet
+determines whether theslot is internal or external and routes the calls to the appropriate
+firmware.
+Note that, to maintain compatibility with existing code, all get device calls still return slot
+numbersin the range from 1 through7.
+
+
+
+
+50-2     Apple Ics Toolbox Reference, Volume 3
+

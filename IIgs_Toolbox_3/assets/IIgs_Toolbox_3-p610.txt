@@ -1,0 +1,43 @@
+SFPMultiGet2                 $1517
+
+Displays a custom Open Multifile dialog box and returns information aboutthefile orfiles
+selected by the user. Thecall returnsfile selection information in a multifile reply record.
+Note that folders may be includedin the list of returned files; your program should check
+the file type field before using any retumed filenames.
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+              whereX                 Word—x coordinate of upper-left corner of dialog box
+              whereY                 Word—y coordinate of upper-left corner of dialog box
+    —      itemDrawPtr -             Long—Pointer to item-drawing routine; NIL for none
+          promptRefDesc              Word—Typeofreference in promptRef
+    -        promptRef       —-      Long—Reference to Pascal string for file prompt
+
+    — filterProcPtr -                Long—Pointertofilter procedure; NIL for none
+
+    —       typelistPtr      -       Long—Pointerto typelist record; NIL for none
+
+    — dialogTempPtr -                Long—Pointer to dialog box template
+
+    ~ dialogHookPtr -                Long—Pointerto routine to handle item hits
+
+    -        replyPtr        —       Long—Pointer to multifile reply record
+                                     <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+                                  —
+Errors                  $1701     badPromptDesc              Invalid promptRefDescvalue.
+
+
+
+
+ 48-34     Apple IIGs Toolbox Reference, Volume 3
+

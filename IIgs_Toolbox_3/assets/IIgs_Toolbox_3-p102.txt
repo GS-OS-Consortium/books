@@ -1,0 +1,28 @@
+Control Manager error codes
+
+Table 28-1 lists the error codes that may be returned by Control Managercalls.
+
+
+a   Table 28-1 Control Managererror codes
+
+Value            Name                              Definition
+
+$1001            wmNot StartedUp                   Window Managernotinitialized
+$1002            cmNot Initialized                 Control Manager notinitialized
+$1003            noCtlInList                       Control not in windowlist
+$1004            noCtlError                        No controls in window
+$1005            noExtendedCtlError                No extended controls in window
+$1006            noCt lTargetError                 No target extended control
+$1007            notExtendedCtlError               Action valid only for extended controls
+$1008            canNot BeTargetError              Specified control cannot be made the
+                                                   target
+$1009            noSuchIDError                     The specified ID cannot be found
+$100A            tooFewParmsError                  Too few parameters specified
+$100B            noCtlToBeTargetError              No contro! could be madethetarget
+$100C            noFrontWindowError                There is no front window
+
+
+
+
+2842     Apple Ics Toolbox Reference, Volume 3
+

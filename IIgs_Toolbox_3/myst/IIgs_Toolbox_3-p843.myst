@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 843
+folio: "E-13"
+---
+
+#### Simple button control template
+
+Figure E-7 shows the template that defines a simple button control.
+
+:::{record} Item template for simple button controls
+:label: fig-item-template-for-simple-button-controls
+- ["$00", word, pCount, "Parameter count for template: 7, 8, or 9"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "simpleButtonControl = $80000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, titleRef, "Reference to title of button"]
+- ["$1E", long, "*colorTableRef", "Reference to color table for control (optional)"]
+- ["$22", three words, "*keyEquivalent", "Keystroke equivalent data (optional)"]
+:::
+
+Defined bits for flag are
+**Reserved** bits 15–8 Must be set to 0.
+**ctlInvis** bit 7 0 = Visible, 1 = Invisible.
+**Reserved** bits 6–2 Must be set to 0.
+**Button type** bits 1–0 Describes button type.<br>0 = Single-outlined, round-cornered button<br>1 = Bold-outlined, round-cornered button<br>2 = Single-outlined, square-cornered button<br>3 = Single-outlined, square-cornered, drop-shadowed button

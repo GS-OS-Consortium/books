@@ -1,0 +1,44 @@
+SeqStartUp             $021A
+
+Starts up the Note Sequencer and performsall the necessary initializations for the toolset.
+This call also makes startup calls to the Sound Tool Set and the Note Synthesizer, so an
+application should notstart up those tool sets before making this call.
+Your application must makesure that the MIDI Tool Set has been started before issuing
+this call.
+Parameters
+
+Stack before call
+
+
+          Previous contents
+             dPageAddr                 Word—Beginning of Note Sequencer direct page
+                mode                   Word—MIDIflag
+             updateRate                Word—Rate of interrupt generation
+              increment                Word—Numberofinterrupts per system tick
+                                       <—SP
+
+ Stack after call
+
+
+      |   Previous contents |
+
+                               |       <—SP
+
+ Errors                   $1A03      startedErr               The Note Sequenceris already
+                                                              started.
+                          $1A07      nsWrongVer               The version of the Note
+                                                              Synthesizer is incompatible with
+                                                              the Note Sequencer.
+                          Sound Tool Set errors               Returned unchanged.
+                          Note Synthesizer errors             Returned unchanged.
+
+  C                       extern pascal void SeqStartUp (dPageAddr,             mode,
+                                        updateRate, increment) ;
+
+                          Word          dPageAddr,    mode,   updateRate,    increment;
+
+
+
+
+  40-38      Apple IIGs Toolbox Reference, Volume 3
+

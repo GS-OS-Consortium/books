@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 180
+folio: "28-120"
+---
+
+:::{record} 
+- ["$4C", four words, lineSuper, "SuperHandle—Cached link into text lines"]
+- ["$58", four words, styleSuper, "SuperHandle—Cached link into style list"]
+- ["$64", long, styleList, "Handle to array of TEStyle records"]
+- ["$68", long, rulerList, "Handle to array of TERuler records"]
+- ["$6C", word, lineAtEndFlag, "Line break flag"]
+- ["$6E", long, selectionStart, "Starting text offset for current selection"]
+- ["$72", long, selectionEnd, "Ending text offset for current selection"]
+- ["$76", word, selectionActive, "Flag indicating whether current selection is active"]
+- ["$78", word, selectionState, "State information about current selection"]
+- ["$7A", long, caretTime, "Blink interval for insertion point, in system ticks"]
+- ["$7E", word, nullStyleActive, "Flag indicating whether null style is active"]
+- ["$80", four words, nullStyle, "TEStyle—Null style definition"]
+- ["$8C", long, topTextOffset, "Offset to top line of displayed text"]
+- ["$90", word, topTextVPos, "Position of display window into text, in pixels"]
+- ["$92", long, vertScrollBar, "Handle to vertical scroll bar control record"]
+- ["$96", long, vertScrollPos, "Current position of vertical scroll bar"]
+- ["$9A", long, vertScrollMax, "Maximum allowable vertical scroll"]
+- ["$9E", word, vertScrollAmount, "Number of pixels to scroll on each click"]
+- ["$A0", long, horzScrollBar, "Currently not supported"]
+- ["$A4", long, horzScrollPos, "Currently not supported"]
+- ["$A8", long, horzScrollMax, "Currently not supported"]
+:::

@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 758
+folio: "51-4"
+---
+
+The ShutDownTools call performs the following steps during tool set shutdown:
+
+1. It shuts down tools specified in input StartStop record.
+2. It disposes of the handle to the direct page.
+3. It disposes of the handle to StartStop record (unless pointer was passed).
+4. It shuts down the Resource Manager.
+
+Both these calls require that your application format a tool StartStop record. That record is defined as shown in Figure 51-1.
+
+:::{record} Tool set StartStop record
+:label: fig-51-1
+- ["$00", word, flags, "Flag word—must be set to 0"]
+- ["$02", word, videoMode, "Video mode for QuickDraw II"]
+- ["$04", word, resFileID, "Set by StartUpTools"]
+- ["$06", long, dPageHandle, "Set by StartUpTools"]
+- ["$0A", word, numTools, "Number of entries in toolArray"]
+- ["$0C", array, toolArray, "numTools ToolSpec records"]
+:::
+
+**videoMode** The video mode for QuickDraw II. See Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for valid values.
+
+**resFileID** The StartUpTools call sets this field, which ShutDownTools requires as input.
+
+**dPageHandle** The StartUpTools call sets this field, which ShutDownTools requires as input.

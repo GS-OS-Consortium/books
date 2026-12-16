@@ -1,0 +1,31 @@
+TextList
+
+
+Identifies the current position within the text for the record, which is stored in
+TextBlocks. The TERecordcontains a Text List substructure. Figure 49-14 showsthe
+TextList Structure.
+
+
+
+= Figure 49-14             Text List layout
+
+
+ $00                       4
+            cachedHandle   = Long
+
+ $04                       —
+       Ts   cachedoffset   — Long
+
+
+
+
+cachedHandle         Handle to the Text Block containing the text corresponding to the
+                     current location.
+cachedOffset         Byte offset from thestart of the file to the start of the Text Block
+                     described by this Text List entry.
+
+
+
+
+                                                               Chapter 49 TextEdit Tool Set   49-61
+

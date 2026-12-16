@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 500
+folio: "45-28"
+---
+
+In the case where your program must first log into the Resource Manager, it must issue the {call}`ResourceStartUp` tool call before calling any other Resource Manager functions.
+
+```
+            (on entry to desk accessory task handler)
+
+            pushword #0                 ; Prime for FALSE if Resource Manager
+                                        ;   is not active
+            ResourceStatus              ; Check for active Resource Manager
+            pla
+            beq      NoResMgr           ; Exit if Resource Manager not active
+
+            pha                         ; Space for result
+            GetCurResourceApp
+                                        ; Get current app user ID, save on stack
+            pushword myUserID           ; Pass my user ID to Resource Manager
+            SetCurResourceApp
+
+                                        ; Switch to my resources and files
+            . . .
+
+            SetCurResourceApp
+
+                                        ; Restore original application user ID
+                                        ;   (saved on stack after GetCurResourceApp
+                                        ;   tool call)
+NoResMgr
+            (return to caller)
+```

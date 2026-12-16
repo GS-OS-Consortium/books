@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 255
+folio: "37-11"
+---
+
+:::{figure} figures/figure-37-5.png
+:label: fig-37-5
+Type 1 pop-up menu
+:::
+
+When the Menu Manager needs to make a type 2 pop-up menu scrollable, it creates a menu that is long enough to receive all the menu items, within the bounds of the screen. In this manner, the user never sees a menu with too few item lines to be useful. Figure 37-6 shows how the Baud Rate pop-up menu from Figure 37-5 would appear if it had been defined as a type 2 pop-up menu.

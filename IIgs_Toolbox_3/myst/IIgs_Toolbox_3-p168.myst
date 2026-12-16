@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 168
+folio: "28-108"
+---
+
+Valid values for `ctlMoreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 0.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 1 if the pop-up menu has any keystroke equivalents defined.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | Must be set to 0.
+Reserved | bits&nbsp;10&#x2011;5 | Must be set to 0.
+Color table reference | bits&nbsp;4&#x2011;3 | Defines type of reference in `colorTableRef` (the color table for a menu is described in Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference*).<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+fMenuDefIsText | bit&nbsp;2 | Defines type of data referred to by `menuRef`.<br>0 = `menuRef` is a reference to a menu template (See Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* for details on format and content of a menu template.)<br>1 = `menuRef` is a pointer to a text stream in `NewMenu` format (Again, see Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* for details.)
+Menu reference | bits&nbsp;1&#x2011;0 | Defines type of menu reference in `menuRef` (if `fMenuDefIsText` is set to 1, then these bits are ignored).<br>00 = Menu reference is by pointer<br>01 = Menu reference is by handle<br>10 = Menu reference is by resource ID (resource type of `rMenu`, `$8009`)<br>11 = Invalid value
+:::
+
+**ctlRect** Defines the boundary rectangle for the pop-up menu and its title, before the menu has been selected by the user. The Menu Manager calculates the lower-right coordinates of the rectangle for you if you specify those coordinates as (0,0).
+
+**ctlValue** Contains the item number of the currently selected item.

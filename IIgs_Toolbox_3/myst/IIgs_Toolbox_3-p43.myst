@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 43
+folio: "27-3"
+---
+
+:::{grid}
+{call}`ACEReset` | Called only when the system is reset—must not be called by an application
+{call}`ACEStatus` | Returns the operational status of the ACE Tool Set
+{call}`ACEInfo` | Returns information about the ACE Tool Set operating environment
+*Audio compression and expansion tool calls* |
+{call}`ACECompBegin` | Prepares the ACE tools to compress an audio sequence
+{call}`ACECompress` | Compresses an audio sequence
+{call}`ACEExpand` | Expands a previously compressed audio sequence
+{call}`ACEExpBegin` | Prepares the ACE tools to expand a previously compressed audio sequence
+:::

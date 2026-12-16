@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 262
+folio: "37-18"
+---
+
+#### Menu template
+
+Figure 37-8 shows the menu template, which defines the characteristics of a menu, including its menu item references. Use it with new Menu Manager calls that require menu templates.
+
+:::{record} MenuTemplate layout
+:label: fig-menu-template-layout
+- ["$00", word, version, "Version number for template; must be set to 0"]
+- ["$02", word, menuID, "Menu ID"]
+- ["$04", word, menuFlag, "Menu flag word"]
+- ["$06", long, menuTitleRef, "Reference to menu title string"]
+- ["$0A", four words, itemRefArray, "n longs—References to menu items"]
+:::
+
+**version** Identifies the version of the menu template. The Menu Manager uses this field to distinguish between different revisions of the template. Must be set to 0.
+
+**menuID** Unique identifier for the menu. See Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* for information on valid values for menuID.
+
+**menuFlag** Bit flags controlling the display and processing attributes of the menu. Valid values for menuFlag are
+
+**titleRefType** bits 15–14 Defines the type of reference in menuTitleRef.<br>00 = Reference is by pointer<br>01 = Reference is by handle<br>10 = Reference is by resource ID<br>11 = Invalid value
+
+**itemRefType** bits 13–12 Defines the type of reference in each entry of itemRefArray (all array entries must be of the same type).<br>00 = References are pointers<br>01 = References are handles<br>10 = References are resource IDs<br>11 = Invalid value
+
+**Reserved** bits 11–9 Must be set to 0.

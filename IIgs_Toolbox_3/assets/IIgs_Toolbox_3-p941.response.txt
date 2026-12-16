@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 941
+folio: "G-5"
+---
+
+```c
+#define AboutBusyAlert           1
+#define BusyBoxStartup           1
+
+/*----------------------------------- About Box -----------------------------------*/
+resource rAlertString (AboutBusyAlert) {
+     "\0\$19\$00\$A0\$00\$AA\$00\$E0\$01"
+     "0/"
+     TBCenterJust
+     TBStyleOutline
+     "BusyBox"
+     TBEndOfLine
+     TBStylePlain
+     "A sample program to demonstrate the new features of the "
+     "Apple IIGS toolbox."
+     TBEndOfLine
+     TBEndOfLine
+     "by"
+     TBEndOfLine
+     "Steven E. Glass"
+     TBEndOfLine
+     TBEndOfLine
+     "Copyright Apple Computer, Inc."
+     TBEndOfLine
+     "All Rights Reserved"
+     TBEndOfLine
+     "Version 1.1/^#6\$00"
+};
+```

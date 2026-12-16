@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 714
+folio: "49-96"
+---
+
+::::{routine} $1422 TEKey
+Processes a keystroke for a TextEdit record. Your program specifies the `TERecord` for the record and the event record for the keystroke; `TEKey` then processes the key. If the keystroke is a control key (one that requires special processing, as outlined in “Standard TextEdit Key Sequences” earlier in this chapter), `TEKey` performs the appropriate TextEdit action. If the keystroke is not a control key, `TEKey` inserts the corresponding character into the text of the target TextEdit record at the current selection.
+
+Your application need issue this call only if it is managing its own TextEdit records. If your program uses TextEdit controls, it should not issue this call; TaskMaster manages the control automatically.
+
+Your program should issue this call in response to `KeyDown` or `AutoKey` events.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, eventRecordPtr, "Pointer to event record for the key"]
+- [long, teH, "Handle of TERecord in memory"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid `TERecord`.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void TEKey(eventRecordPtr, teH);
+
+Pointer     eventRecordPtr;
+Long        teH;
+:::
+::::

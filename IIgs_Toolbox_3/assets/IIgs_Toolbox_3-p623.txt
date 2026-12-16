@@ -1,0 +1,40 @@
+Editing
+TEKey                        Inserts a character into the target TextEdit record
+TECut                        Cuts the current selection and places it in the Clipboard
+TECopy                       Copies the current selection into the Clipboard
+TEPaste                     Pastes the contents of the Clipboard into the text,
+                            replacing the current selection
+TEClear                     Clears the currentselection
+TEInsert                    Inserts the specified text before the current selection
+TEReplace                   Replaces the current selection with the specified text
+TEGetSelection              Returnsthe starting and ending character offsets for the
+                            current selection
+TESetSelection              Sets the current selection to the specified starting and
+                            ending character offsets
+Text display andscrolling
+TEGetSelectionStyle         Returns style information for the current selection
+TEStyleChange               Changesthestyle of the currentselection
+TEGetRuler                  Returns format information for a TextEdit record
+TESetRuler                  Sets format information for a TextEdit record
+TEScroll                    Scrolls to a specified line, text offset, or pixel position
+TEOffsetToPoint             Converts a text offset into a point (in local
+                            coordinates)
+TEPointToOffset             Converts a point (in local coordinates) into a text
+                            offset
+TEPaintText                 Paints TextEdit text into an off-screen port—usedfor
+                            printing
+Miscellaneous routines
+TEGetDefProc                Returns a pointer to the TextEdit custom control
+                            definition procedure
+TEGetInternalProc           Retums a pointer to the TextEdit low-level routine
+                            dispatcher
+TEGetLastError              Retumsthe last error code generated for a TextEdit
+                            record
+TECompactRecord             Compresses the data structures associated with a
+                            TextEdit record
+
+
+
+
+                                                         Chapter 49 TextEdit Tool Set     49-5
+

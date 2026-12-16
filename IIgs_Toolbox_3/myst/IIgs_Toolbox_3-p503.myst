@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 503
+folio: "45-31"
+---
+
+::::{routine} $031E ResourceShutDown
+Notifies the Resource Manager that an application is finished using its own resource files. The Resource Manager updates, closes, and frees memory for any open resource files. Unlike after other tool set shutdown calls, after this call the Resource Manager is still active. However, after calling {call}`ResourceShutDown`, your application can access only the system resource file.
+
+If your application called {call}`ResourceStartUp`, then it must issue a {call}`ResourceShutDown` call before quitting.
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ResourceShutDown () ;
+:::
+::::

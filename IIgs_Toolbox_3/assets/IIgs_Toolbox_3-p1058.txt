@@ -1,0 +1,49 @@
+null: (1) An undefined value. Null is          OR:A logical operator that produces a
+different from 0; 0 is a value just like       TRUEresult if either or both ofits
+other numbers, whereas null means no           operands are true, and a FALSEresult if
+value at all (of the expected type). A         both of its operandsare false.
+null string does not contain anything.         Compare AND, exclusive OR, NOT.
+For example, ' ' is nota null string
+because it contains a space character;         out-of-memory queue: A queue
+ '' represents a null string. (2) Any          maintained by the Memory Manager.
+character or character code that has no        Queue elements (out-of-memory
+                                               routines) refer to code to be executed
+meaning to the operating system or
+program interpreting it. (3) A type of         when the Memory Managerdetects an
+attention cycle.                               out-of-memory condition.
+
+null event: An event reported when             out-of-memory routines: Code
+there are no other events to report.           executed by the Memory Manager when
+                                               it detects an out-of-memory
+open: To makeavailable. You open               condition. The out-of-memory queue
+files or documents in order to work            consists of a list of these routines.
+with them.A file may not be read from
+or written to until it is open. In the         override: To modify or cancel an
+desktop interface, opening an icon             instruction by issuing another one. For
+causes a window with the contents of           example, you might override a DIP
+that icon to come into view. You may           switch setting on a printer with an
+then perform furtheractions in the             escape sequence.
+window whenit’s active.                        page: (1) The text and/orgraphics that
+option: (1) Something chosen or                fits on a sheet of paper whenprinted,
+available as a choice; for instance, one       depending on the page format. (2) A
+of several check box or radio button           screenful of information on a video
+options. (2) An argument whose                 display. In the AppleII family of
+provision is optional.                         computers, a page consists of 24 lines
+                                               of 40 or 80 characters each. (3) (usually
+Option key: A modifier key that gives          Page) An area of main memory
+a different meaning or action to               containing text or graphic information
+         key you press or to mouse             being displayed on the screen.(4) A
+actions you perform. For example, you          segment of main memory 256 bytes
+can useit to type foreign characters or        long and beginning at an addressthatis
+special symbols contained in the               an even multiple of 256. Memory
+optional character set. On the Apple           blocks whosestarting addresses are an
+IIGS and some models of the AppleIle,          even multiple of 256 are said to be
+the Option key replaces the Solid              page-aligned.
+Apple key.
+                                               page zero: See zero page.
+
+
+
+
+GL-26 Apple IIGS Toolbox Reference, Volume 3
+

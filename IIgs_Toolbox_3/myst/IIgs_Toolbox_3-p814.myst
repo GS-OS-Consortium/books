@@ -1,0 +1,54 @@
+---
+title: ""
+pdf_page: 814
+folio: "52-40"
+---
+
+```
+                                  wmTaskData4 = ID of control that took
+                                            keystroke.
+                                  Unhilite menu title for menu item that was
+                                            just selected.
+                                  Low word of wmTaskData = wInControlMenu
+                                             ($0022).
+                                  Returns nullEvt         ($0000).
+
+
+                  }
+                  Low word of wmTaskData = ID of selected menu item.
+                  High word of wmTaskData = ID of menu from which
+                          selection was made.
+                  Returns winSpecial          ($0019).
+
+
+
+          If low word of wmTaskData = 250,               251,   252,    253,    254
+                   (edit items):
+
+
+                  Calls SystemEdit with ID of special menu item.
+                  If SystemEdit returns False:
+                   {
+                          Low word of wmTaskData = ID of menu item
+                                  selected.
+                          High word of wmTaskData = ID of menu from which
+                                  selection was made.
+                          Returns wiInSpecial         ($0019).
+                   }
+                   (Top system window handled the special menu item
+                          selection.)
+                  Unhilite menu title          for menu item that was             just
+                          selected.
+                  Low word of wmTaskData = wCalledSysEdit                      ($001E).
+                  Returns nullEvt          ($0000).
+
+
+
+           If low word of wmTaskData = 255              (close item):
+           {
+                  Calls CloseNDAbyWinPtr for top window                   (system window).
+                  Unhilite menu title for menu item that was selected.
+                  Low word of wmTaskData = wCloseNDA                   ($001D).
+                  Returns nullEvt          ($0000).
+           }   (end menu selection)
+```

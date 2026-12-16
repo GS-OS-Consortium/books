@@ -1,0 +1,51 @@
+digit: (1) One of the characters 0             direct page: A page (256 bytes) of
+through 9, used to express numbersin           bank $00 of Apple IIGs memory, any
+decimal form. (2) One ofthe                    part of which can be addressed with a
+characters used to express numbersin           short (one-byte) address becauseits
+someother form, such as 0 and 1 in             high-order address byte is always $00
+binary or 0 through 9 and A throughF in        and its middle address byte is the value
+hexadecimal.                                   of the 65C816 direct register. Co-
+                                               resident programsorroutines can have
+Digital Oscillator Chip (DOC): An
+                                               their own direct pages at different
+integrated circuit in the Apple IIGs that
+                                               locations. The direct page corresponds
+contains 32 digital oscillators, each of
+                                               to the 6502 processor’s zero page. The
+which can generate a sound from
+                                               term direct page is often used
+stored digital waveform data.
+                                               informally to refer to any part of the
+dimmed: Used to describe words or              lower portion ofthe direct-
+icons that appearin gray. For example,         page/stack space.Seealso direct
+menu commands appear dimmed when               register, zero page.
+they are unavailable; folder icons are
+                                               direct-page/stack space: A portion
+dimmed whenthey are open.
+                                               of bank $00 of Apple IIGs memory
+dimmedicon: An icon that represents            reserved for a program’s direct page
+an opened disk or folder or a disk that        and stack. Initially, the 65C816
+has been ejected. Double-clicking a            processor's direct register contains the
+dimmeddisk or folder icon causes the           base address of the space, andits
+window for the disk or folderto                stack register contains the highest
+becomethe frontmost, active window.            address. In use, the stack grows
+You can select and open a dimmed               downward from the top ofthe direct-
+icon representing an ejected disk, but         page/stack space, and the lower part
+you cannot openthe folders or                  of the space contains direct-page
+documents onit unless youinsert                data. See also direct page, direct
+the disk.                                      register, stack, stack register.
+
+                                               direct register: A hardware register in
+                                               the 65C816 processor that specifies the
+                                               start of the direct page.
+                                               disabled: Describes a menu item or
+                                               menu that cannot be chosen; the menu
+                                               item or menutitle appears dimmed. A
+                                               disabled item in a dialog or alert box
+                                               has no effect when clicked.
+
+
+
+
+GL-14 Apple IIGs Toolbox Reference, Volume 3
+

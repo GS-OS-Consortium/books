@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 422
+folio: "41-16"
+---
+
+::::{routine} $0419 NSVersion
+Returns the version number of the Note Synthesizer. Refer to Appendix A, “Writing Your Own Tool Set,” in Volume 2 of the *Toolbox Reference* for information about the format and content of the *versionNum* return value.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionNum, "Note Synthesizer version number"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word NSVersion();
+:::
+::::

@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 907
+folio: "E-77"
+---
+
+plInDesc The type of reference stored in plColorTable and plTitle. This field also contains the referenceDesc value for NewControl2 that defines the contents of plControlList.
+
+Reserved bits 15–12 Must be set to 0.
+
+colorTableRef bits 11–10 Defines the type of reference stored in plColorTable.<br>00 = Reference is by pointer to color table<br>01 = Reference is by handle to color table<br>10 = Reference is by resource ID of rWindColor resource<br>11 = Invalid value
+
+titleRef bits 9–8 Defines the type of reference stored in plTitle.<br>00 = Reference is by pointer to Pascal string<br>01 = Reference is by handle to Pascal string<br>10 = Reference is by resource ID of rPString resource<br>11 = Invalid value
+
+controlRef bits 7–0 Defines the type of reference stored in plControlList; passed directly to the {call}`NewControl2` Control Manager tool call as the referenceDesc parameter. (For valid values, see the description of the {call}`NewControl2` tool call in Chapter 28, “Control Manager Update,” earlier in this book.)

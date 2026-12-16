@@ -1,0 +1,40 @@
+MIDI Tool Set error codes
+
+Table 38-1 lists the error codes that may be returned by MIDI Tool Setcalls.
+
+
+
+a   Table 38-1 MIDI ToolSet error codes
+
+Value            Name                  Definition
+
+$2000            miStartUpErr          MIDI Tool Set notstarted up.
+$2001            miPacketErr           Incorrect packet length received.
+$2002           miArrayErr             Array was an invalid size.
+$2003           miFullBufErr           MIDI data discarded because of buffer overflow.
+$2004           miToolsErr             Required tools inactive or incorrect version.
+$2005           miOutOffErr            MIDI output disabled.
+$2007           miNoBufErr             No buffer allocated.
+$2008           miDriverErr            Specified device driver invalid.
+$2009           miBadFregErr           Unable to set MIDI clock to the specified
+                                       frequency (use the MidiInfotoolcall to getthe
+                                       current value).
+$200A           miClockErr             MIDI clock wrappedto 0.
+$200B           miConflictErr          Two processes competing for MIDI input.
+$200C           miNoDevErr             No device driver loaded.
+$2080           miDevNotAvail          MIDIinterface not available.
+$2081           miDevSlotBusy          Specified slot not selected in Control Panel.
+$2082           miDevBusy              MIDIinterface already in use.
+$2083           miDevOverrun           MIDIinterface overrun by input data; interface
+                                       not serviced quickly enough.
+$2084           miDevNoConnect         No connection to MIDI interface.
+$2085           miDevReadErr           Error reading MIDIdata.
+$2086           miDevVersion           ROMversion or machine type incompatible with
+                                       device driver.
+$2087           miDeviIntHndlr         Conflicting interrupt handlerinstalled.
+
+
+
+
+                                                                  Chapter 38 MIDI Tool Set   38-53
+

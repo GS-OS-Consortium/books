@@ -1,0 +1,48 @@
+PrGetPrinterSpecs                      $1813
+
+Retumsinformation about the currently selected printer.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+              Space                    Word—Spacefor result
+              Space                    Word—Spacefor result
+                                       <—SP
+
+Stack after call
+
+
+      Previous contents
+         characteristics               Word—Word defining printer characteristics
+          printerType                  Word—Word indicating the type of printer connected
+                                       <—SP
+
+
+
+Errors                None
+
+C                     extern pascal PrinterSpecs PrGetPrinterSpecs();
+
+characteristics       Defines the features of the particular printer.
+Reserved                   bits 15-2     Must be setto 0.
+color                      bits 1-0      Indicates color capability.
+                                         00 = Can't determine
+                                         01 = Black and white only
+                                         10 = Color capable
+                                         11 = Reserved
+printerType           Indicates the type of printer selected.
+
+                      0      Undefined
+                      1      ImageWriter I or II
+                      2      ImageWriter LQ
+                      3.     __LaserWriter family printer that supports PostScript (LaserWriter,
+                             LaserWriter Plus, and LaserWriter IINT and JINTX)
+                      4      Epson
+
+
+
+428      Apple IIcs Toolbox Reference, Volume 3
+

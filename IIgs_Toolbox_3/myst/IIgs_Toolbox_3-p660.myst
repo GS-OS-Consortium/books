@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 660
+folio: "49-42"
+---
+
+## Low-level TextEdit structures
+
+TextEdit uses several other structures for its internal processing. Typically, your application should not manipulate these structures. In addition, if your program does modify data in these structures, you should be careful to maintain the correct relationships between fields that affect other TextEdit structures.
+
+#### TERecord
+
+Figure 49-6 shows the main structure for a TextEdit record. The {call}`TENew` tool call creates this structure partially based on the information specified in the `TEParamBlock` you supply to that call. In most cases, your program does not need to access fields in this structure directly. However, to use such advanced features as custom word wrap routines, your application will have to modify the `TERecord`.
+
+Note that this section describes only those `TERecord` fields that are currently defined and available to application programs. Your program should assume that there are more fields beyond those described here, and it should not try to move or copy a `TERecord` directly.
+
+Most TextEdit tool calls require a handle to a `TERecord` as an entry parameter.
+
+:::{record} TERecord layout
+:label: fig-terecord-layout
+- ["$00", long, ctrlNext, ""]
+- ["$04", long, inPort, ""]
+- ["$08", rectangle, boundsRect, ""]
+- ["$10", byte, ctrlFlag, ""]
+- ["$11", byte, ctrlHilite, ""]
+- ["$12", word, lastErrorCode, ""]
+- ["$14", long, ctrlProc, ""]
+- ["$18", long, ctrlAction, ""]
+- ["$1C", long, filterProc, ""]
+- ["", 1, continued, ""]
+:::

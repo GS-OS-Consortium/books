@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 413
+folio: "41-7"
+---
+
+### Instruments
+
+The Note Synthesizer's basic functional unit is an instrument. This is a data structure stored somewhere in the memory of the {iigs}`Apple IIGS` that defines the sound characteristics of a played note. When a program makes the {call}`NoteOn` call, it passes a pointer to an instrument, and that instrument is used while the sound is generated. Figure 41-3 shows the format of the instrument data structure.
+
+:::{record} Instrument data structure
+:label: fig-instrument-data
+- ["$00", three bytes, envelope, "24 bytes"]
+- ["$18", byte, releaseSegment, ""]
+- ["$19", byte, priorityIncrement, ""]
+- ["$1A", byte, pitchBendRange, ""]
+- ["$1B", byte, vibratoDepth, ""]
+- ["$1C", byte, vibratoSpeed, ""]
+- ["$1D", byte, inSpare, ""]
+- ["$1E", byte, aWaveCount, ""]
+- ["$1F", byte, bWaveCount, ""]
+- ["$20", three bytes, aWaveList, "aWaveCount Wave entries"]
+- ["$xx", three bytes, bWaveList, "bWaveCount Wave entries"]
+:::
+
+envelope
+: Specifies the envelope for the sound as a series of eight segments, each a breakpoint and increment value pair (see “Note Synthesizer Envelopes” earlier in this chapter for detailed information on these concepts). Each breakpoint is a 1-byte value specifying a target volume level in the range from 0 through 127. Each increment is a 2-byte value that determines the amount of time the Note Synthesizer will spend reaching the breakpoint volume (and, therefore, the slope of the segment).
+
+The envelope array has the following format:
+
+:::{record}
+- ["$00", byte, breakpoint0, "Breakpoint value for segment 0"]
+- ["$01", word, increment0, "Increment value for segment 0"]
+- ["$03", byte, breakpoint1, "Breakpoint value for segment 1"]
+- ["$04", word, increment1, "Increment value for segment 1"]
+- "..."
+- ["$15", byte, breakpoint7, "Breakpoint value for segment 7"]
+- ["$16", word, increment7, "Increment value for segment 7"]
+:::

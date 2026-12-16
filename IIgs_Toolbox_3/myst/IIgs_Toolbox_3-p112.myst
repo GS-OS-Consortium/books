@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 112
+folio: "28-52"
+---
+
+#### Icon button control template
+
+Figure 28-5 shows the template that defines an icon button control. For more information about icon button controls, see "Icon Button Control" earlier in this chapter.
+
+:::{record} Control template for icon button controls
+:label: fig-28-5
+- ["$00", word, pCount, "Parameter count for template: 7, 8, 9, 10, or 11"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", Rectangle, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "iconButtonControl = $07FF0001"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, iconRef, "Reference to icon for control"]
+- ["$1E", long, titleRef, "Reference to title for control (optional)"]
+- ["$22", long, colorTableRef, "Reference to color table for control (optional)"]
+- ["$26", word, displayMode, "Bit flag controlling icon appearance (optional)"]
+- ["$28", three bytes, keyEquivalent, "Key equivalent information (optional)"]
+:::

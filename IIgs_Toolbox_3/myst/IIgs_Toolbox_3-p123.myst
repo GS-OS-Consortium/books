@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 123
+folio: "28-63"
+---
+
+Defined bits for `flag` are
+
+:::{grid}
+ctlHilite | bits&nbsp;15&#x2011;8 | Specifies whether the control wants to receive mouse selection events. The values for `ctlHilite` are<br>0 = Control is active<br>255 = Control is inactive
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+fType2PopUp | bit&nbsp;6 | Tells the Control Manager whether to create a pop-up menu with white space for scrolling (see Chapter 37, “Menu Manager Update,” for details on type 2 pop-up menus).<br>0 = Draw normal pop-up menu<br>1 = Draw pop-up menu with white space (type 2)
+fDontHiliteTitle | bit&nbsp;5 | Controls highlighting of the menu title.<br>0 = Highlight title<br>1 = Do not highlight title
+fDontDrawTitle | bit&nbsp;4 | Allows you to prevent the title from being drawn (note that you must supply a title in the menu definition, whether or not it will be displayed); if `titleWidth` is defined and this bit is set to 1, then the entire menu is offset to the right by `titleWidth` pixels.<br>0 = Draw the title<br>1 = Do not draw the title
+fDontDrawResult | bit&nbsp;3 | Allows you to control whether the selection is drawn in the pop-up rectangle.<br>0 = Draw the result<br>1 = Do not draw the result in the result area after a selection
+fInWindowOnly | bit&nbsp;2 | Controls how much the pop-up menu can expand; this is particularly relevant to type 2 pop-up menus (see Chapter 37, “Menu Manager Update,” for details on type 2 pop-up menus).<br>0 = Allow the pop-up menu to expand to the size of the screen<br>1 = Keep the pop-up menu in the current window
+:::

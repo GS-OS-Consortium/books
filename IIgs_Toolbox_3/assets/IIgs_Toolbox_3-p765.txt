@@ -1,0 +1,47 @@
+= Table 51-2 Tool set dependencies[continued]
+
+Tool set and number               Dependencies
+
+@ Note: The LineEdit Tool Set and the Dialog Manager require the Font Manager and
+  QuickDrawII Auxiliary if you use LEText Box2 Or LongStat Text 2, which
+    sometimes require font styling (for example, outline, boldface, and so on).
+
+Scrap Manager (#22)               Tool Locator (#01)
+                                 Memory Manager(#02)
+Standard File Operations Tool Set (#23)
+                                 Tool Locator (#01)
+                                  Memory Manager(#02)
+                                  Miscellaneous ToolSet (#03)
+                                  QuickDraw II (#04)
+                                  Event Manager (#06)
+                                  Window Manager(#14)
+                                  Menu Manager(#15)
+                                  Control Manager (#16)
+                                  LineEdit Tool Set (#20)
+                                  Dialog Manager (#21)
+Note Synthesizer (#25)            Tool Locator (#01)
+                                  Memory Manager(#02)
+                                  Sound ToolSet (#08)
+Note Sequencer (#26)              Tool Locator (#01)
+                                  Memory Manager (#02)
+                                  Sound ToolSet (#08)
+                                  Note Synthesizer (#25)
+
+@ Note: The Note Sequencer automatically handles the startup and shutdown ofthe
+  Sound Tool Set (#08) and the Note Synthesizer (#25).
+
+Font Manager (#27)               Tool Locator (#01)
+                                 Memory Manager(#02)
+                                 Miscellaneous Tool Set (#03) (for CchooseFontonly)
+                                 QuickDraw II (#04)
+                                 Integer Math Tool Set (#11) (for CchooseFontonly)
+                                 Window Manager(#14)             (for ChooseFontonly)
+                                 Menu Manager(#15)               (for FixFontMenu only)
+                                 Control Manager(#16)           (for ChooseFontonly)
+                                 List Manager (#28)             (for FixFontMenu and
+                                                                ChooseFontonly)
+                                 LineEdit Tool Set (#20)        (for ChooseFont only)
+                                 Dialog Manager (#21)           (for ChooseFontonly)
+                                                                                  [continued]
+                                                            Chapter 51   Tool Locator Update    51-11
+

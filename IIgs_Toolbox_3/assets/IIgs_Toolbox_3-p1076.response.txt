@@ -1,0 +1,155 @@
+---
+pdf_page: 1076
+folio: "X-8"
+---
+
+PrGetNetworkName call 42-10
+PrGetPgOrientation call 42-7
+PrGetPortDvrName call 42-11
+PrGetPrinterDvrName call 42-12
+PrGetPrinterSpecs call 42-8
+PrGetUserName call 42-13
+PrGetZoneName call 42-14
+PRINTER.SETUP file 42-3
+printing multiple document copies
+      42-3
+Print Manager 42-1 to 42-15
+   error codes 42-15
+   error corrections 42-2, F-18
+   tool calls 42-4 to 42-14
+PrJobDialog call 42-2, F-18
+procRef field, control template
+      standard header 28-45
+programChange command
+     40-15
+PrPicFile call 42-2, F-18
+PrPixelMap call 42-2, F-18
+PrSetDocName call 42-9
+purgeable block GL-21
+purge status of installed fonts 32-4 to
+       32-5
+
+## Q
+
+QDStartUp call 43-4 to 43-5
+Quagmire register GL-21
+queue GL-21
+queue handling 39-3 to 39-4
+queue header layout 39-4
+QuickDraw GL-21
+QuickDraw picture, rPicture
+        resource type E-58
+QuickDraw picture header 43-3, F-20
+QuickDraw II 43-1 to 43-6
+    error corrections 43-2, F-19
+    speed enhancement 43-4 to 43-5
+    startup 51-3
+QuickDraw II Auxiliary 44-1 to 44-15
+    and the Font Manager 51-10
+    startup 51-3
+quoting mechanism GL-21
+
+## R
+
+radio button control 28-11
+   record (extended) 28-110 to
+          28-111
+template 28-67 to 28-68, E-32 to
+      E-33
+rAlertString resource type
+      E-3
+RAM, battery GL-4
+rClInputString resource type E-4
+rClOutputString resource type
+      E-5
+rControlList resource type
+      E-6
+rControlTemplate resource type
+      E-7 to E-45
+rCString resource type E-46
+rCtlColorTbl resource type
+      E-46
+ReadDOCreg call 47-19 to 47-20
+ReadKeyMicroData call
+ReadConfigRec 26-2, F-2
+readConfig command 26-2,
+      F-2
+ReadMouse Miscellaneous call
+      31-2
+ReadMouse2 call 39-11
+ReadResource call 45-22 to
+      45-23
+RealFreeMem call 36-10
+real-time command routine, MIDI
+      Tool Set 38-10
+real-time error routine, MIDI Tool Set
+      38-11
+record size control definition
+      procedure routine 28-14
+records. See control records
+record and text-management calls
+      49-4
+reference types GL-22
+   for Control Manager data 28-5
+register commands 40-17 to 40-19
+   format 40-17
+registers, DOC 47-10 to 47-15
+regular tabs 49-3
+ReleaseResource call 28-6, 45-63
+ReleaseROMResource call 39-12
+relocatable block GL-22
+RemoveCDA call 29-7
+RemoveFromOOMQueue call 36-11
+RemoveFromRunQ call 29-8
+RemoveNDA call 29-9
+RemoveResource call 45-64
+reply record data structure 48-6 to
+      48-7
+rErrorString resource type
+      E-47
+ResetMember2 call 35-9
+ResizeWindow call 52-5, 52-34
+resource access routines 45-3
+resource attributes 45-9 to 45-11
+ResourceBootInit call 45-29
+resource compiler GL-22
+ResourceConverter call
+      45-21, 45-65 to 45-66
+resource converter routines 45-21 to
+      45-26
+resource data structures 45-14 to
+      45-20
+resource file routines 45-4
+resource files 45-5, GL-22
+   file IDs 45-5 to 45-7, 45-12, GL-22
+   format 45-12
+   header 45-16
+   layout 45-14 to 45-20
+   search chain 45-13 to 45-14
+   search sequence 45-13 to 45-14
+resource fork GL-22
+resource free block 45-19
+resource maintenance routines 45-3
+Resource Manager 45-1 to 45-80
+   access routines 45-3
+   application-switching routines
+      45-4
+   constants 45-77
+   data structures 45-78 to 45-79
+   error codes 45-80
+   file routines 45-4
+   housekeeping routines 45-2, 45-29
+      to 45-34
+   maintenance routines 45-3
+   tool calls 45-35 to 45-76
+resource map 45-17 to 45-18, GL-22
+resource name array, rResName
+      resource type E-60
+resource names 45-7, GL-22
+resource reference record 45-20
+ResourceReset call 45-33
+resources 45-2, 45-5, GL-22
+   attributes word 45-9 to 45-11
+   and the Control Manager 28-5 to
+      28-6
+   identifying 45-5

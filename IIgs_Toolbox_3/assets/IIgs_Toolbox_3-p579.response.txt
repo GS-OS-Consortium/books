@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 579
+folio: "48-3"
+---
+
+- The Standard File Operations Tool Set now scans AppleShare volumes every eight seconds for changes. The system automatically updates the displayed file list.
+- The Standard File Operations Tool Set now returns error codes. For many internal errors, the Standard File Operations Tool Set displays a detailed information dialog box and allows the user to cancel the operation.
+- When displaying a complete path, the system now uses the separator character found in either prefix 8 or 0. Previously, the separator was always a slash (/), but now it is typically a colon (:).
+- The system now disables the Save and New Folder buttons in Put dialog boxes referencing write-protected volumes. In addition, the system now displays a lock icon for such volumes.
+- The Standard File Operations Tool Set now supports multiple file Get calls, which are collectively referred to as *multifile* calls. See “New or Changed Standard File Calls” later in this chapter for call syntax details.
+
+  Multifile dialog boxes include a new Accept button in addition to the Open button. These buttons operate as follows:
+  - When the user has selected a single file, both the Open and Accept buttons are enabled. If the selected file is not a folder, clicking either button returns the filename. If the file is a folder, clicking Open lists the folder contents, and clicking Accept returns the folder name to the calling program. Double-clicking a file has the same effect as clicking Accept; double-clicking a folder has the same effect as clicking Open.
+  - When the user has selected multiple files, the Open button is disabled. The user must click Accept to return the filenames to the calling application. In this case, the returned file list may contain both folder and file names. Double-clicking is not allowed when multiple files have been selected.
+- The Standard File Operations Tool Set now uses static text items in its dialog box templates. The system automatically changes custom dialog box templates to use static text rather than user items. In addition, the system now uses a custom item-drawing routine for the path entry item. The system automatically changes input dialog box templates to call the Standard File Operations Tool Set's custom item-drawing routine, unless the input template already references a custom routine, in which case that reference is not changed.
+- Your application can now provide custom draw routines for items in displayed file lists. The Standard File Operations Tool Set takes care of dimming and selecting the item.

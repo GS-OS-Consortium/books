@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 675
+folio: "49-57"
+---
+
+#### SuperHandle
+
+Identifies the current position within a chain of SuperBlocks. This substructure contains both byte offset and index information. The `cachedOffset` field contains the offset to the text identified by the `cachedSuperItem`. The `cachedIndex` field contains the byte offset to the SuperItem within its SuperBlock. The TERecord contains several SuperHandles. Figure 49-10 shows the layout of the SuperHandle structure.
+
+:::{record} SuperHandle layout
+:label: fig-superhandle-layout
+- ["$00", long, cachedHandle, "Handle to the SuperBlock containing the current SuperItem."]
+- ["$04", long, cachedOffset, "Byte offset to the current character within the text identified by the cached SuperItem."]
+- ["$08", word, cachedIndex, "Byte offset to the start of the current SuperItem within the array of SuperItems stored in the SuperBlock referred to by cachedHandle."]
+- ["$0A", word, itemsPerBlock, "The number of SuperItems stored in each SuperBlock."]
+:::

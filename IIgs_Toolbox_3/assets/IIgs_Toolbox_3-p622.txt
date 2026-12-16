@@ -1,0 +1,40 @@
+TextEdit call summary
+
+The followinglist of tool calls, grouped according to function, summarizes the
+capabilities of the TextEdit Tool Set. Later sections of this chapter discuss TextEdit and
+its capabilities and data structures in greater detail and define the precise syntax of the
+TextEdit tool calls.
+
+Routine                            Description
+
+Housekeeping routines
+TEBoot Init                        Initializes TextEdit; called only by the Tool Locator
+TEStartUp                          Initializes TextEdit facilities for an application—must
+                                   precede any other TextEdit toolcalls
+TEShutDown                         Frees TextEdit facilities used by an application—
+                                      TextEdit applications must issue this call before
+                                      quitting
+TEVersion                          Returns TextEdit version number
+TEReset                            Resets TextEdit; called only when the system is reset
+TEStatus                           Retums status information about TextEdit
+Record and text management
+TENew                              Allocates a new TextEdit record
+TEKill                             Disposes of an old TextEdit record
+TESet Text                         Sets the text for an existing TextEdit record
+TEGet Text                         Returns the text from an existing TextEdit record
+TEGetTextiInfo                     Returns information aboutthe text in a TextEdit record
+Insertion point and selection range
+TEIdle                             Provides processor time to TextEdit so that it can
+                                   display the blinking cursor and perform background
+                                   tasks
+TEActivate                         Activates a specified TextEdit record
+TEDeactivate                       Deactivates a specified TextEdit record
+TEClick                            Activates a specified TextEdit record andselects text
+                                   within that record
+TEUpdate                           Redraws a TextEdit record
+
+
+
+
+494       AppleIcs Toolbox Reference, Volume 3
+

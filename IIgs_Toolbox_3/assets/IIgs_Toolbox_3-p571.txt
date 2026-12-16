@@ -1,0 +1,46 @@
+ New Sound Tool Set calls
+ Four new tool calls provide greater flexibility for applications playing free-form sounds.
+ The FFSetUpSound and FFStartPlayingcalls allow you to schedule a soundfor
+ playbackat a later time. The ReadDOCReg and Set DOCReg calls provide easy access to
+ the DOC registers.
+
+
+ FFSetUpSound $1508
+ Identical to the FFStart Sound toolcall but does not actually start playing the specified
+ sound. Use the FFStartPlayingtoolcallto start playing. This call gives you the option
+ of setting up a sound andplayingitlater.
+Parameters
+
+Stack before call
+
+
+      Previous contents
+         channelGen                Word—Channel, generator type word
+     — paramBlockPtr -             Long—Pointer to FFStart Sound parameter block
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents |
+
+                           |      <—SP
+
+
+Errors              None
+
+                    extern pascal void FFSetUpSound (channelGen,
+                                  paramBlockPtr) ;
+
+                    Word          channelGen;
+                    Pointer       paramBlockPtr;
+
+channelGen          For complete information on the channelGen parameter, refer to the
+                    description of the FFStart Soundtool call in Chapter 21, “Sound
+                    Tool Set,” in Volume 2 of the Toolbox Reference.
+para mBlockPtr      For complete information on the parameter block pointed to by the
+                    paramBlockPtr parameter, see “FF St art Sound’earlier in this
+                    chapter.
+
+                                                         Chapter 47 Sound Tool Set Update     47-17
+

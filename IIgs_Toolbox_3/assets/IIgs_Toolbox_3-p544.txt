@@ -1,0 +1,47 @@
+SetResourceLoad                    $241E
+
+Controls Resource Manageraccessto the disk when resourcesare loaded. If you disable
+disk loading, the Resource Manager does not load resources from disk but instead
+allocates empty handles for requested resources. However, if a resource had been loaded
+into memory priorto the disabling of disk loading, the Resource Managerreturns a valid
+handle. For example, a LoadResourcetoolcall returns an empty handle if loading is set
+to FALSE andthe resource has not been loaded into memory previously.
+
+@ Note: Most applications will notissue this call.
+
+Parameters
+
+Stack before call
+
+         Previous contents
+              Space                   Word—Spaceforresult
+             readFlag                 Word—Flag controlling Resource Manager disk access
+                                      <—SP
+Stack after call
+
+         Previous contents
+
+           originalFlag               Word—Flag setting prior to call
+                                      <—SP
+
+
+Errors                  None
+
+C                       extern pascal Word SetResourceLoad (readFlag) ;
+                        Word           readFlag;
+
+ readFlag               Specifies the new setting for the read flag. This call also supports a
+                        special value that just returns the currentflag setting.
+
+                        0                    Do not read resources from disk
+                        1                    Read resourcesfrom disk,if necessary
+                        Negative             Retum currentsetting only—no changeto current
+                                             setting
+
+ originalFlag           Contains the previousflag setting.
+
+                        0                    Do not read resources from disk
+                        1                    Read resources from disk, if necessary
+
+ 45-72     Apple IIGs Toolbox Reference, Volume 3
+

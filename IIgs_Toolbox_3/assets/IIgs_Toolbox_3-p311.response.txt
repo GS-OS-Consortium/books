@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 311
+folio: "38-35"
+---
+
+::::{routine} $0303 {call}`miSetFreq`
+Sets the frequency for the MIDI time-stamp clock. The *arg* parameter contains the number of clock ticks to be processed per second. Valid values lie in the range from 1 to 65,535; a 0 value specifies the default setting (13,160 ticks per second).
+
+The clock frequency affects the rate of playback. Unless you intend to vary the tempo during playback, be careful to set the clock frequency to the same value that was used when the sequence was recorded.
+
+See the {call}`MidiInfo` call for information about how to read the current clock frequency and value.
+
+:::{errors}
+$2009 | miBadFreqErr | Unable to set MIDI clock to the specified frequency (use the {call}`MidiInfo` tool call to get the current value).
+:::
+::::

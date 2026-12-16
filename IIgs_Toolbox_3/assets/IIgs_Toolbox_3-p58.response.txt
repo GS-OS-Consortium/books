@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 58
+folio: "27-18"
+---
+
+::::{routine} $0C1D ACEExpBegin
+Prepares ACE to expand a new sequence. Like ACECompBegin, ACEExpBegin clears any stored state information from previous calls before expanding compressed data. You can expand a large compressed sample by processing it as a series of subsequences with repeated calls to {call}`ACEExpand`, because certain appropriate state variables are preserved from call to call. If you are calling {call}`ACEExpand` to work on a new sequence that bears no relation to any other compressed sequence, or to expand a short sequence in just one call to {call}`ACEExpand`, you should make this call first to clear these state variables. If, however, you are making a call to {call}`ACEExpand` to expand a sequence that is a part of a longer sequence and is not the first subsequence, you should not make this call first, because it will throw away all information that ACE has recorded about the previous sequences.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+$1D03 | aceNotActive | ACETool Set not started up.
+:::
+
+:::{c}
+extern pascal void ACEExpBegin();
+:::
+::::

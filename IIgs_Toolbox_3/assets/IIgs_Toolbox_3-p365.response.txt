@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 365
+folio: "40-23"
+---
+
+### midiProgChange command
+
+Sends a MIDI Program Change command to the channel specified in `vall`. The program number is specified in the low byte.
+
+:::{grid}
+cmd | 14
+chord | 1
+vall | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | Program number
+high | 0
+:::
+
+### midiSelChnlMode command
+
+Sends a MIDI Select Channel mode command to the channel specified in `vall`. The new MIDI channel mode is specified by two data bytes, the first of which is passed in the low byte and the second in the high byte.
+
+:::{grid}
+cmd | 17
+chord | 1
+vall | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | First data byte
+high | Second data byte
+:::
+
+### midiSetSysEx1 command
+
+The MIDI System-exclusive command passes a two-word address to its target. That address is a pointer to a MIDI packet. The high word of the address is specified by this command, whereas the low word is specified by the `midiSysExclusive` command. The `midiSetSysEx1` command must precede the `midiSysExclusive` command. See the following discussion of that command for more information about the format and content of the MIDI packet.
+
+:::{grid}
+cmd | 21
+chord | 1
+vall | 0
+n | 0
+low | Low byte of high word
+high | High byte of high word
+:::

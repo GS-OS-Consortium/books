@@ -1,0 +1,42 @@
+= The menurecord has beenslightly modified. The first Item and numOf Items byte
+   fields have been combined into a single word field, numofItems, at offset $0C into
+   the record. This field specifies the numberof items in the menu.
+a Bit 8 ofthe flagfield in the menu record is now defined as the alwaysCallmChoose
+  flag. Whenthis flag is set to 1, the Menu Managercalls the mchoose routine in the
+   defProc for a custom menu even whenthe pointer is not in the menu rectangle. This
+   feature supports tear-off menus.
+a Keyboard equivalents and check marks now appearin plain text regardless ofthe style
+  of the associated menu item.
+a The Menu Managercan now handle large fonts in menus.
+= The Menu Manager GetMenuTitle and GetMItemtool calls can now return pointers,
+   handles, or resource IDs, depending on how the menudata wasoriginally specified to
+   the NewMenu toolcall. The type of reference you use when you specify data for the
+   Menu Manager governs how thatdatais later accessed.
+
+
+
+Menu caching
+
+The current version of the Menu Managerintroduces new menucaching features. Menu
+caching provides faster display of menus undercertain circumstances. When a menuis
+drawn onthe screen, the area ofthe screen that it covers.is copied into a buffer. When the
+menu disappears from the screen, the contents of the saved buffer are copied back to the
+screen.
+With the menu caching feature, when a saved screen image is copied back to the screen,
+the menu that disappears from the screen is copied into the buffer. In other words, the
+Menu Manager swaps the menu image with the screen image. Therefore, the next time that
+menuis pulled down, the Menu Managercan copyit from the buffer instead of drawing a
+new image.
+
+If the menu image changes—for example, if a commandis disabled or the items on the
+ menu change—thenthe cached image is inaccurate, and the Menu Manager must redraw
+ the menu. When a menu image does not change, however, the menu bar can respondto the
+ user more quickly.
+ Menucaching should not increase memory requirements, because menu images are
+ purgeable whennot displayed on the screen.
+
+
+
+
+ 374     Apple IIGs Toolbox Reference, Volume 3
+

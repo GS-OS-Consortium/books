@@ -1,0 +1,40 @@
+Word wrap hook
+
+Your program may supply its own routine to handle word wrap. This word wrap hook
+routine determines whether a characterstring typed bytheuserfits on the currentline
+(does not wrap) or needs to begin a new line (does wrap). TextEdit then displays the
+character string on the appropriateline.
+TextEdit determines whetherto call a custom word wrap routine by examining the
+wordWrapHook field of the TERecord. If that field is NIL, TextEdit uses its standard
+word wrap routine. If that field is non-NIL, TextEdit calls the routine pointed to bythat
+field whenever a word wrap decision is required. Your program sets this pointer by directly
+modifying the wordWrapHook field of the appropriate TERecord.
+Word wrap hook routines must follow manyofthe rules established for genericfilter
+procedures.
+= The routine must preserve the direct-page and data bankregisters, and mustreturn in
+    full native mode.
+ws Word wraproutines must not issue TextEdit tool calls, move memory, or cause
+    memory to be moved.
+TextEdit invokes the word wrap hook procedure in full native mode by executing a JSL.
+Entry parameters refer the procedure to the correct TERecord and character. On exit, the
+word wrap procedure returnsa flag indicating whether the character caused a word wrap.
+On entry to the procedure, the stack is formatted as follows:
+
+         Previous contents
+              Space                Word—Spaceforresult
+     -         teH           -     Long—Handle to the appropriate TERecord
+             theChar               Word—Character to check
+     -         RTL           -     Three bytes—Return address
+                                   <—SP
+ On exit, the filter procedure must format the stack as follows:
+
+         Previous contents
+
+             wrapFlag              Word—Flag indicating wrap status
+                                   <—SP
+
+
+
+
+ 49-22     Apple IIGs Toolbox Reference, Volume 3
+

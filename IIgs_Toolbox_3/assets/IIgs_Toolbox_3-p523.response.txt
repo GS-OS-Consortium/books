@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 523
+folio: "45-51"
+---
+
+::::{routine} $1B1E GetResourceAttr
+Returns the attributes word for a specified resource. Your program specifies the type and ID of the desired resource. For more information about the format and content of the attributes word, see “Resource Attributes” earlier in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resourceAttr, "Attributes word for specified resource"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+:::
+
+:::{c}
+```c
+extern pascal Word GetResourceAttr (resourceType,
+            resourceID);
+
+Word        resourceType;
+Long        resourceID;
+```
+:::
+::::

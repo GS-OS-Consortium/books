@@ -1,0 +1,15 @@
+NSShutDown          $0319
+
+Shuts down the Note Synthesizer and turnsoff all generators. An application should make
+this call before quitting.
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+
+Errors             $1923      nsNot Init                  Note Synthesizer not started up.
+C                  extern pascal void NSShutDown ();
+
+
+
+
+                                                             Chapter 41   Note Synthesizer   41-15
+

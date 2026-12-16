@@ -1,0 +1,42 @@
+ReturnDiskSize
+
+Determines the amountofdisk space a resource will require and returnsthatvalue to the
+caller. Note that this call is not valid for resources that are loaded into absolute memory,
+because the size of these resources cannot change.
+The convertParam parameter is undefined.
+The resPointer parameter contains a pointer to the resource reference record, which
+contains location and size information about the resource in memory (see “Resource File
+Format” earlier in this chapter for information on the format and contentof the resource
+reference record).
+Onexit, Result contains the amountof disk space required to store the resource, in bytes.
+If this new size differs from the original file size, the Resource Managerfrees the old space
+and allocates a newfile.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -      Long—Spacefor result
+        convertCommand             Word—Commandto be performed (will be 4: Ret urnDiskSize)
+    — convertParam -               Long—Undefined
+
+    -       resPointer      -      Long—Pointer to resource reference record
+                                   <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -        Result         -      Long—Bytes of disk space required to store resource
+
+                                   <—SP
+
+
+
+
+45-26     Apple IIGs Toolbox Reference, Volume 3
+

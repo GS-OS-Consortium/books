@@ -1,0 +1,25 @@
+rPicture                 $8002
+
+Resources of this type store QuickDraw picture definitions. QuickDraw pictures are
+described by a series of QuickDraw operation codes specifying the commands that
+created the picture. When these pictures are stored as data structures, the actual picture
+data (the operation codes) is preceded by control information, some of which may be of
+interest to Apple IIGs developers. Figure E-26 shows someofthis control information.
+Note that the layout of this control information is subject to change.
+
+
+= Figure E-26             QuickDraw picture, type rPicture ($8002)
+
+
+
+ $00 L        picSCB       “   Word—Picture’s scan line control byte (high byteis 0)
+
+  $02 .      picFrame       : Rectangle—Picture’s boundary rectangle
+
+  SOA =     picVersion     ”   Word—Version numberfor picture
+
+
+
+
+ E-58     Apple IIGS Toolbox Reference, Volume 3
+

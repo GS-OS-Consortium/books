@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 921
+folio: "F-13"
+---
+
+## Memory Manager
+
+The following sections correct errors or omissions in Chapter 12, “Memory Manager,” in Volume 1 of the *Toolbox Reference*.
+
+### Error correction
+
+Figure 12-7 on page 12-10 of Volume 1 of the *Toolbox Reference* shows the low-order bit of the user ID as reserved. This is not correct. The figure should show that the `mainID` field comprises bits 0–7 and that the `mainID` value of $00 is reserved.
+
+### Clarification
+
+The *Toolbox Reference* documentation of the {call}`SetHandleSize` call ($1902) includes the statement, “If you need more room to lengthen a block, you may compact memory or purge blocks.” This is misleading. In fact, to satisfy a request the Memory Manager compacts memory or purges blocks to free sufficient contiguous memory. Therefore, the sentence should read, “If your request requires more memory than is available, the Memory Manager may compact memory or purge blocks, as needed.”

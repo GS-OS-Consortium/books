@@ -1,0 +1,41 @@
+Defined bits for moreFlags are
+
+fCtlTarget                 bit 15      Mustbeset to 0.
+£CtlCanBeTarget            bit 14      Must besetto 0.
+fCtlwantEvents             bit 13      Must besetto 0.
+£CtlProcRefNotPtr          bit 12      Mustbesetto 1.
+fCtlTellAboutSize
+                           bit 11    Mustbesetto 0.
+Reserved                   bits 10-6 Mustbesetto 0.
+Icon reference             bits 5—4  Defines type of icon reference in iconRef.
+                                       00 = Icon reference is by pointer
+                                       01 = Icon reference is by handle
+                                       10 = Icon reference is by resource ID (resource
+                                       type of rIcon, $8001)
+                                       11 = Invalid value
+Color table reference      bits 3-2    Defines type of reference in colorTableRef; the
+                                       color table for an icon button is the sameasthat
+                                       for a simple button. (See Chapter 4, “Control
+                                       Manager,” in Volume1 of the Toolbox Referencefor
+                                       the definition of the simple button color table.)
+                                       00 = Colortable reference is by pointer
+                                       01 = Color table reference is by handle
+                                       10 = Colortable reference is by resource ID
+                                       (resource type of rct 1ColorTbl, $800D)
+                                       11 = Invalid value
+Title reference            bits 1-0    Defines typeoftitle reference in titleRef.
+                                       00 = Title reference is by pointer
+                                       01 = Title reference is by handle
+                                       10 = Title reference is by resource ID (resource
+                                       type of rPst ring, $8006)
+                                       11 = Invalid value
+
+titleRef           Reference to thetitle string, which must be a Pascalstring. If you are
+                   not using a title but are specifying other optional fields, set
+                   moxreF lags bits 0 and 1 to 0, andsetthis field to 0.
+
+
+
+
+                                                                 Appendix E    Resource Types   _E-19
+

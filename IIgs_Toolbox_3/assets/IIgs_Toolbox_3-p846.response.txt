@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 846
+folio: "E-16"
+---
+
+Defined bits for `moreFlags` are
+
+`fCtlTarget`               bit 15      Must be set to 0.
+`fCtlCanBeTarget`          bit 14      Must be set to 0.
+`fCtlWantEvents`           bit 13      Set to 1 if check box has keystroke equivalent.
+`fCtlProcRefNotPtr`        bit 12      Must be set to 1.
+`fCtlTellAboutSize`        bit 11      Must be set to 0.
+`Reserved`                 bits 10–4   Must be set to 0.
+Color table reference    bits 3–2    Defines type of reference in `colorTableRef`.
+                                     (See Chapter 4, “Control Manager,” in Volume 1 of
+                                     the {iigs}`Apple IIGS` {iigs}`Toolbox Reference` for the definition of the
+                                     check box color table.)
+                                     00 = Color table reference is by pointer
+                                     01 = Color table reference is by handle
+                                     10 = Color table reference is by resource ID
+                                     (resource type of `rCtlColorTbl`, `$800D`)
+                                     11 = Invalid value
+Title reference          bits 1–0    Defines type of title reference in `titleRef`.
+                                     00 = Title reference is by pointer
+                                     01 = Title reference is by handle
+                                     10 = Title reference is by resource ID (resource type
+                                     corresponds to string type)
+                                     11 = Invalid value
+
+`keyEquivalent` Keystroke equivalent information stored at `keyEquivalent` is
+                   formatted as shown in Figure E-6.

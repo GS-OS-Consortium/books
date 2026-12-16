@@ -1,0 +1,51 @@
+            PushLong     #0                 ;   get direct page for tools
+            PushWord     #0
+            PushWord     #$600
+            PushWord     MyID
+            PushWord     #$C005             ;   direct page
+            PushLong     #0
+            _NewHandle
+            pla
+            sta          HelpingHand
+            pla
+            sta          HelpingHand+t+2
+            lda          (HelpingHand]
+            sta          DPPointer
+            pha
+            PushWord     #0                 ;   either   320 or   640 mode
+
+            PushWord     #0                 7   max size of   scan   line
+
+            PushWord     MyID
+            _QDStartup
+
+
+            PushLong     #ToolTable
+            _LoadTools
+
+
+            lda          DPPointer
+            clc
+            adc          #$300             ; QuickDraw used $300 bytes
+            pha
+            Pushword     #0
+            Pushword     #$200
+            Pushword     #$10
+            _SeqStartup                    ;    starts Synthé&Sound Tools
+            rtl
+
+
+MakeWaves   ldx          #0                ;    index thru SoundBuffer
+            lda          #1                ; base of triangle
+            sta          SoundBuffer
+Trianglel   inx                            ; step thru buffer
+            sta          SoundBuffer,x
+            inc        A                   +;   slope up in triangle
+            cmp        #Sff                ; byte limit for sound data
+            bne        Trianglel
+
+
+
+
+                                            Chapter 40 Note Sequencer   40-29
+

@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 97
+folio: "28-37"
+---
+
+::::{routine} $2910 SendEventToCt1
+Passes a specified extended task record (which must comply with the new format defined in Chapter 52, “Window Manager Update,” in this book) to the appropriate control or controls. This call returns a Boolean value indicating whether the event was fielded by a control and returns the handle of the control that serviced the event. That handle is returned in `taskData2` of the task record for the event.
+
+The *targetOnlyFlag* parameter governs how the Control Manager searches for a control to field the event. If *targetOnlyFlag* is set to TRUE, {call}`SendEventToCt1` sends the event to the target control. If there is no target control, the result is FALSE and `taskData2` is undefined.
+
+If *targetOnlyFlag* is set to FALSE, {call}`SendEventToCt1` conducts a two-part search for a control to field the event. First, the Control Manager looks for non-edit field controls that want keystrokes (for example, buttons with keystroke equivalents). The Control Manager tries to send the event to each such control (with the `ctlHandleEvent` control message). If no control accepts the event, the Control Manager looks for an edit field control (LineEdit or TextEdit) that can become the target. If no control accepts the event and there is no target, the result is FALSE and `taskData2` is undefined. Otherwise, the result is TRUE and `taskData2` contains the handle of the accepting control.
+
+This call is valid only for extended controls.
+
+:::{note}
+If a control can be made the target (`fctlCanBeTarget` is set to 1 in `ctlMoreFlags` of its control record), then the Control Manager sends events to that control regardless of the setting of the `fctlWantEvents` bit.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result Boolean"]
+- [word, targetOnlyFlag, "(Boolean) TRUE = send to target only; FALSE = all controls"]
+- [long, ctlWindowPtr, "Pointer to window to search; NIL for top window"]
+- [long, eTaskRecPtr, "Pointer to extended task record for event"]
+- sp
+:::
+:::
+::::

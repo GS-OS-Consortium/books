@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 287
+folio: "38-11"
+---
+
+#### Real-time error routine
+
+The MIDI Tool Set calls this routine in the event of a MIDI real-time error. This service routine must not enable interrupts. If it runs longer than 300 microseconds, it must call the MIDI polling vector at least every 270 microseconds. It can call {call}`MidiWritePacket` and {call}`MidiReadPacket`, but no other MIDI tool calls.
+
+The error is passed to the service routine in a word on the stack above the RTL address. This word must remain on the stack. When the service routine is called, the data bank register is set to the value it had when {call}`MidiStartUp` was called, but the direct-page register points to one of the MIDI Tool Set's direct pages and must be preserved. When the MIDI Tool Set invokes this routine, there is very little space left on the stack.
+
+Use the `miSetErrvec` function of the {call}`MidiControl` tool call to set the vector to this routine.
+
+The service routine may receive the following error codes:
+
+:::{errors}
+$200A | miClockErr | MIDI clock wrapped to 0.
+$2084 | miDevNoConnect | No connection to MIDI interface.
+:::
+
+#### Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, MIDIError, "Error code"]
+- [three bytes, [returnAddress], "RTL address"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, MIDIError, "Error code"]
+- [three bytes, [returnAddress], "RTL address"]
+- sp
+:::

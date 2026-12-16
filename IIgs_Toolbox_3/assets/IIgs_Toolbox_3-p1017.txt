@@ -1,0 +1,48 @@
+var
+        theWindow               :   GrafPortPtr;
+
+
+begin          .       {of CheckFrontw}
+        { Get the front window into local storage. }
+        theWindow := FrontWindow;
+
+
+        {   If the LastWindow is this window,                    we are all set.     }
+        if theWindow = lastWindow then Exit (CheckFrontwW) ;
+
+
+        {   If there are no windows,                everything should be disabled.         }
+        if theWindow = nil then
+                   begin
+                            SetMenuFlag          ($0080,EditMenulID) ;
+                            DrawMenuBar;
+                   end
+
+
+        else
+                   begin
+                            {       Otherwise we   look at    the window and see what to do.          }
+
+
+                            if GetSysWFlag          (theWindow)      <> false then
+                                       begin             {Set up for DA windows. }
+                                                SetMenuFlag      (S$FF7F,EditMenulID) ;
+                                                DrawMenuBar;
+                                       end
+                            else
+                                       begin             {Set up for our windows. }
+                                                SetMenuFlag      ($0080,EditMenulID) ;
+                                                DrawMenuBar;
+                                       end;
+                   end;
+
+
+                   {    Remember this         for next   time.   }
+                   lastWindow         := theWindow;
+end;    {of CheckFrontw}
+
+
+
+
+                                                           Appendix G   Toolbox Code Example   G-81
+

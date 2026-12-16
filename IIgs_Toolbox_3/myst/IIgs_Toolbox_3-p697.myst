@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 697
+folio: "49-79"
+---
+
+::::{routine} $2322 TEGetRuler
+Returns the ruler definition for a TextEdit record. Your program specifies the destination for the ruler information and the TERecord corresponding to the appropriate record. The {call}`TEGetRuler` call returns the TERuler record defining the ruler for the record in question.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, rulerDescriptor, "Type of reference in *rulerRef*"]
+- [long, rulerRef, "Reference to buffer to receive TERuler record"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+Resource Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void TEGetRuler(rulerDescriptor, rulerRef, teH);
+
+Word          rulerDescriptor;
+Long          rulerRef, teH;
+:::
+::::

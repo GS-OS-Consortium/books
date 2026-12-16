@@ -1,0 +1,64 @@
+TextEdit control record
+
+Figure 28-30 shows the format of the control record for TextEdit controls.
+
+
+= Figure 28-30                  TextEdit control record
+
+
+ $00 FT                         —
+       Le         ctlNext       —~   Long—Handle to next control; NIL forlast control
+
+ $04 CT                         =
+       _.         ctlOwner      7     Long—Pointer to window to which control belongs
+ $08
+       :          ctlRect           : Rectangle—Boundary rectangle for control
+ $10              ctlFlag            Byte—Controlvisibility
+ $11             ctlHilite           Byte—Notused; must be set to 0
+ $12 L            ctlValue      =”   Word—Last reported TextEdit error code
+ $14 L
+           L      ctlProc       7     Long—edit Text Cant rol =$85000000
+
+ $18                            7 Long—Pointer to custom procedure; NILif none
+           =     ctlAction      7
+
+
+ $1C L                          ~] Long—Pointertofilter procedure
+       Le         ctlData       -
+
+
+ $20                            ~ Long—Reserved for application use
+           Le    ctlRefCon      ™
+
+
+ $24 L                          _ Long—Referenceto the colortable for the control
+       =          ctlColor      7
+
+
+ $28 L                          — Long—TextEditbit flags
+           =     textFlags      —“
+
+
+ $2C                            7 Long—Length oftext
+       pm        textLength     7
+
+
+ $30 !
+       .         blockList          > Text List—Cachedlink into Text Block list
+
+ $38                            7 Long—Application-assigned ID
+       Le          ctlID        7
+
+ S3C {LL        octaMoreFlags   — Word—Additional controlflags
+ $3E _.          ctlVersion     =    Word—Setto 0
+ $40 !            viewRect       : Rectangle—Boundary rectangle for text
+ $48                            7 Long—Height,in pixels, of text
+           .    totalHeight     7
+
+                  continued
+
+
+
+
+                                                                     Chapter 28 Control Manager Update 28-119
+

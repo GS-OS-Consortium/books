@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 412
+folio: "41-6"
+---
+
+The increment determines the amount of time to be spent reaching the breakpoint volume. The value is a 2-byte fixed-point number indicating the amount by which the current volume is to be adjusted at each update (the default rate is 100 updates per second; you can use the {call}`NSStartUp` and {call}`NSSetUpdateRate` tool calls to set other values). The low-order byte contains the numerator for a fractional increment. For example, an increment value of 1 translates to a fractional increment of $\frac{1}{256}$. In this case, the volume is incremented once every 256 interrupts. The Note Synthesizer processes the segment until its volume reaches the specified breakpoint value. At that time, the Note Synthesizer moves to the next segment.
+
+The length of time that an envelope segment lasts is given by the following formula:
+
+$$T = \frac{|(L-N)| \bullet 256}{(0.4) \bullet (I \bullet R)}$$
+
+where
+
+*   $T$ = segment's duration
+*   $L$ = last breakpoint
+*   $N$ = next breakpoint
+*   $I$ = increment value
+*   $R$ = update rate
+
+As an example, for a segment that changes from 30 to 40 with an increment value of 25 and an update rate of 100 cycles per second, the formula becomes
+
+$$T = \frac{|(30-40)| \bullet 256}{(0.4) \bullet (25 \bullet 100)} = \frac{2560}{(0.4)2500} = 2.56\text{ seconds}$$
+
+Thus, with the given parameters, the specified segment will last 2.56 seconds.
+
+The increment value of a sustain segment is 0, so the previous formula cannot be used to calculate the duration of the sustain portion of an envelope. Instead, the sustain portion simply continues until a release is signaled. If the release portion of the note is sustained, then the note continues to play until no available generators are left, and the generator producing the note is reallocated to another note.

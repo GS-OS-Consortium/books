@@ -1,0 +1,44 @@
+---
+pdf_page: 585
+folio: "48-9"
+---
+
+```markdown
+`fileEntryArray`
+An array of file entries, each formatted as follows:
+
+:::{record} 
+- ["$00", word, fileType, ""]
+- ["$02", long, auxType, ""]
+- ["$06", byte, nameLength, ""]
+- ["$07", byte, prefix1, ""]
+- ["$08", byte, prefix2, ""]
+- ["$09", array, name, ""]
+:::
+
+**fileType** The GS/OS file type.
+
+**auxType** The GS/OS auxiliary type.
+
+**nameLength** The length of the following filename, including the volume prefix bytes (`prefix1` and `prefix2`).
+
+**prefix1** Volume prefix for the pathname, first byte. Always set to 8.
+
+**prefix2** Volume prefix for the pathname, second byte. Always set to a colon (:).
+
+**name** Filename string, containing (`nameLength` - 2) bytes of data, not to exceed 253 characters.
+
+### File type list record
+
+Figure 48-3 shows the layout of the Standard File type list record. You use this record with new Standard File calls that require a file type list as input (such as {call}`SFGetFile2`).
+
+:::{figure} figures/file-type-list-record.png
+:label: fig-file-type-list-record
+File type list record
+:::
+
+:::{record} File type list record
+- ["$00", word, entryCount, ""]
+- ["$02", array, entryArray, ""]
+:::
+```

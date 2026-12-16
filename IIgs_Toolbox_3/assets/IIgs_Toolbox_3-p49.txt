@@ -1,0 +1,35 @@
+ACEVersion             $041D
+
+Returns the version numberof the currently installed ACE Tool Set. This call can be made
+before a call to ACEStartUp. The versionInfo result will contain the information in the
+standard format defined in Appendix A, “Writing Your Own ToolSet,” in Volume 2 of the
+Toolbox Reference.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space               Word—Spaceforresult
+                                 <—SP
+
+Stack after call
+
+      Previous contents
+
+         versionInfo             Word—Version number of ACE ToolSet
+                                 <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Word ACEVersion();
+
+
+
+
+                                  Chapter 27 Audio Compression and Expansion Tool Set      27-9
+

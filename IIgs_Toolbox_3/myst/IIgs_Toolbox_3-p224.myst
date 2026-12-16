@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 224
+folio: "35-4"
+---
+
+### New features of the List Manager
+
+The List Manager now supports a number of new features. This section discusses these new features in detail.
+
+* The latest revision of the List Manager includes new versions of the tool calls that provide more flexible interfaces for application programmers in two ways. First, these new List Manager routines allow your application to pass an item number, rather than a list record pointer, to identify an item to process. This frees you from tracking pointer values and allows you to focus on the more useful item number. Second, your application need no longer maintain the list record. All new tool calls allow you to identify the list by a handle to the list control record. The List Manager returns this handle when your program issues the `CreateList` List Manager tool call, or preferably, the `NewControl2` Control Manager tool call.
+* The `listType` field now supports a flag that governs where the scroll bar is to be created. Bit 2 of `listType` determines whether the scroll bar is created inside or outside of `listRect`. If the bit is set to 1, the List Manager adjusts the right side of `listRect` to accommodate the scroll bar, creates the scroll bar inside the adjusted `listRect`, and then sets the flag to 0. If the bit is set to 0, the scroll bar resides outside `listRect`. This works the same way with old-style control records.
+
+:::{important}
+When using resources with the List Manager, be careful to define the memory referenced by `listRef` (see “`NewList2` $161\text{C}$” later in this chapter) as unpurgeable if you plan to use the `SortList` call. Otherwise, in response to a memory allocation request, the sorted list may be purged from memory. Then, when your application next issues a List Manager call, the system will reload the unsorted list.
+:::

@@ -1,0 +1,17 @@
+Errors   $1E03    resNoConverter     No converter routine found for
+                                     resource type.
+         $1E06     xresNotFound      Specified resource not found.
+         GS/OSerrors                 Returned unchanged.
+         Memory Managererrors        Retumed unchanged.
+         extern pascal Long LoadResource (resourceType,
+                    resourcelID);
+
+
+         Word       resourceType;
+         Long       resourcelID;
+
+
+
+
+                                      Chapter 45 Resource Manager     45-57
+

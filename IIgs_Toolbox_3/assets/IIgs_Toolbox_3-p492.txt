@@ -1,0 +1,50 @@
+Resource reference record
+
+The resource reference record contains control information about a resource. The resource
+map contains a variable-sized array of these blocks, starting at the location specified in
+the mapToIndex field of the resource map (MapRec). Figure 45-6 showsthe format of
+the resource reference record.
+
+
+a Figure 45-6 Resource reference record (ResRefRec)
+
+ $00         resType        -|   Word
+
+ $02 -                      m
+     —        resID         =    Long
+
+ $06                        =
+     —      resOffset        =   Long
+
+
+  SOA        resAttr         +   Word
+
+  SOC                        4
+     —       resSize         =   Long
+
+
+  S10 -                      =
+     —       resHandle       7 Long
+
+
+
+
+resType                Resource type. A NIL value indicates the last used entry in the array.
+resID                  Resource ID.
+
+resOffset              Offset, in bytes, to the resource from thestart of the resourcefile.
+
+resAttr                Resource attributes. See “Resource Attributes” earlier in this chapter
+                       for bit flag definitions.
+resSize                Size, in bytes, of the resource in the resourcefile. Note that the size of
+                       the resource in memory maydiffer, due to changes madeto the
+                       resource by application programs or by resource converter routines.
+resHandle              Handle of resource in memory. A NIL value indicates that the resource
+                       has not been loaded into memory. Your program can determinethein-
+                       memory size of the resource by examiningthesize of this handle.
+
+
+
+
+45-20     Apple IIGs Toolbox Reference, Volume 3
+

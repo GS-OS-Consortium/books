@@ -1,0 +1,14 @@
+ctlData       Holds the reference to thetitle string, which must be a Pascalstring.
+displayMode   Passed directly to the DrawIcon routine, and defines the display
+              modefor the icon. The Control Managersets this field from the
+              displayModefield in the icon button control template used to
+              create the control.
+
+keyEquiv      Keystroke equivalent information stored at keyEquiv is formatted
+              as shownin Figure 28-2.
+
+
+
+
+                                                Chapter 28 Control Manager Update     28-99
+

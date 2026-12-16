@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 635
+folio: "49-17"
+---
+
+On exit, the filter procedure must format the stack as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Result, "Result code"]
+- sp
+:::
+
+**Result:** Indicates whether the filter procedure handled the message. If the field is set to $0000, then TextEdit performs its standard processing. If the field is nonzero, then the filter procedure handled the message, and TextEdit does not perform its standard processing.
+
+The following sections discuss each defined filter procedure message, defining the actions the filter procedure is to take and the affected `TERecord` fields.
+
+#### doEraseRect $0001
+
+The filter procedure is to erase a rectangle in the display port for the current TextEdit record. TextEdit has already set up the port for the filter routine.
+
+TextEdit provides this routine to support applications that maintain overlaying objects on the display. Under such circumstances, the application must decide what object to make visible after the user has caused a currently visible object to be deleted.
+
+:::{table}
+| Input `TERecord` field |
+|---|
+| `theFilterRect` | The rectangle to erase, expressed in local coordinates for the port |
+:::
+
+:::{table}
+| Output `TERecord` field |
+|---|
+| None |
+:::

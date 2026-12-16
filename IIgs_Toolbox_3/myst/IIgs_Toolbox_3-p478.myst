@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 478
+folio: "45-6"
+---
+
+### Resource types
+
+The resource type defines a class of resources that share a common format. The system defines several standard types for resources used to interact with system or Toolbox functions. These standard types and the formats of their associated resources are documented in Appendix E, “Resource Types,” in this book. In addition, your program may define unique resource types for its custom resources. Because the Resource Manager knows nothing about the format or content of the resources it manages, you have complete freedom to define the resources you need.
+
+The resource type is a word value. The following list summarizes valid resource type values:
+
+:::{grid}
+Type value range | Use
+$0000 | Invalid resource type; do not use
+$0001 through $7FFF | Available for application use
+$8000 through $FFFF | Reserved for system use
+:::
+
+### Resource IDs
+
+The resource ID uniquely identifies a particular resource of a given type in a resource file. Every resource in a resource file must have an ID value that is unique within the context of its resource type. Resources of different type may, however, have the same ID value.
+
+The resource ID is a long value. Even though the resource ID is meaningful only in the context of a given resource type, the system does place restrictions on the ID values you can assign. The following list summarizes the allowable ranges for ID values:
+
+:::{grid}
+ID value range | Use
+$00000000 | Invalid resource ID; do not use
+$00000001 through $07FEFFFF | Available for application use
+$07FF0000 through $07FFFFFF | Reserved for system use
+$08000000 through $FFFFFFFF | Invalid values; do not use
+:::
+
+When creating a new resource, use the {call}`UniqueResourceID` tool call to obtain a resource ID. The Resource Manager will allocate a new, unique resource ID for you. You can force the ID to fall within a desired range to group resources by resource ID within resource type. Each ID range contains 65,535 possible values. The ID range value provides the high-order word of the long-word resource ID. The following list summarizes the allowable ranges:

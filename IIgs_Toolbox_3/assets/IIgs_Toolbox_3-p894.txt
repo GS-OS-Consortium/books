@@ -1,0 +1,49 @@
+rTERuler                       $8025
+
+Figure E-31 defines the layout of resource type rTERuler ($8025). Resources ofthis type
+contain TextEdit TERuler structures, which store TextEdit ruler information.
+
+
+es     Figure E-31                TextEdit ruler information, type rTERuler ($8025)
+
+
+     SOO   +     leftMargin       —|    Word
+
+     $02         leftIndent       +     Word
+
+     $04   +     rightMargin      4     Word
+
+     S06            just          + Word
+     $08           extraLS        +     Word
+
+     SOA            flags         4     Word
+
+     SOC                          -
+           —      userData        =     Long
+
+
+     $10           tabType        —     Word
+
+
+     $12 :         theTabs             - Array of TabItem structures
+
+     Sxx —      tabTerminator           Word
+
+
+
+
+ leftMargin                  The numberof pixels to indent from the left edge of the text rectangle
+                             (viewRect in TERecord)forall text lines except those thatstart
+                             paragraphs.
+
+ leftIndent                  The numberofpixels to indent from theleft edge of the text rectangle
+                             for text lines that start paragraphs.
+
+ rightMargin                 Maximum line length, expressed as the numberofpixels from theleft
+                             edge ofthe text rectangle.
+
+
+
+
+     E64       Apple IIGS Toolbox Reference, Volume 3
+

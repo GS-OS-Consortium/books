@@ -1,0 +1,42 @@
+New LineEdit call
+
+This new LineEdit tool call returns the address of the current LineEdit control definition
+procedure.
+
+
+
+Get LEDefProc               $2414
+
+Returns the address of the current LineEdit control definition procedure. When the
+Control Managerstarts up, the system issuesthis call to obtain the address of the LineEdit
+control definition procedure. This call is not intended for application use.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          ~       Long—Spacefor result
+                                    <—S§P
+
+Stack after call
+
+
+        Previous contents
+
+    -      defProcPtr       -       Long—Pointer to LineEdit control definition procedure
+                                    <—S§P
+
+
+
+Errors               None
+
+C                    extern pascal Pointer GetLEDefProc();
+
+
+
+
+ 344      Apple IIcs Toolbox Reference, Volume 3
+

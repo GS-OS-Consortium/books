@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 1061
+folio: "GL-29"
+---
+
+**purge:** To temporarily deallocate a memory block. The Memory Manager purges a block by setting its master pointer to NIL(0). All handles to the pointer are still valid, so the block can be reconstructed quickly. Compare **dispose**.
+
+**purgeable:** A memory block attribute, indicating that the Memory Manager may purge the block if it needs additional memory space. Purgeable blocks have different **purge levels**, or priorities for purging; these levels are set by Memory Manager calls.
+
+**purgeable block:** A relocatable block that can be purged from the heap.
+
+**purge level:** An attribute of a memory block that sets its priority for purging. A purge level of 0 means that the block cannot be purged.
+
+**Quagmire register:** On the {iigs}`Apple IIGS`, the name given to the eight bits consisting of the speed control bit and the shadowing bits. Although Quagmire is not a real register, the Monitor program allows you to access those bits as if they were in a single register.
+
+**queue:** A list in which entries are added at one end and removed at the other, causing entries to be removed in first-in, first-out (FIFO) order. Compare **stack**.
+
+**QuickDraw:** The part of the toolbox that performs all graphic operations on the Macintosh screen.
+
+**quoting mechanism:** Special syntax in the command line that tells the shell to interpret metacharacters literally, or to control the type of substitution allowed in the command.
+
+**RAM:** See **random-access memory**.
+
+**random-access memory (RAM):** The part of the computer’s memory that stores information temporarily while you're working on it. A computer with 512K RAM has 512 kilobytes of memory available to the user. Information in RAM can be referred to in an arbitrary or random order, hence the term *random-access*. (As an analogy, a book is a random-access storage device in that it can be opened and read at any point.) RAM can contain both application programs and your own information. Information in RAM is temporary, gone forever if you switch the power off without saving it on a disk or other storage medium. An exception is the *battery RAM*, which stores settings such as the time and which is powered by a battery. (Technically, the read-only memory [ROM] is also random access, and what's called RAM should correctly be termed *read-write memory*.) Compare **read-only memory**.
+
+**read-only memory (ROM):** Memory whose contents can be read but not changed; used for storing **firmware**. Information is placed into read-only memory once, during manufacture. It remains there permanently, even when the computer’s power is turned off. Compare **random-access memory**.

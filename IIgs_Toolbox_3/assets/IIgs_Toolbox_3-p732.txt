@@ -1,0 +1,43 @@
+TESetRuler                $2422
+
+Sets the ruler for a TextEdit record. Your program specifies the new ruler definition in
+TERuler format and the TERecordfor the record. TESet Ruler then sets the ruleras
+specified and reformats all text in the record. For TextEdit controls, TESet Ruler
+invalidates the entire display rectangle (the screen will be redrawn on the next update
+event). For TextEdit records that are not controls, TESet Ruler redraws the screen.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+          rulerDescriptor          Word—Typeofreference in rulerRef
+
+     -        rulerRef—      -     Long—Reference to buffer containing new TERuler structure
+
+     -         teH           -     Long—Handle of TERecord in memory;NIL foractive record
+                                   <—SP
+
+Stack after call
+
+
+     | Previous contents |
+
+                                 |<
+Errors                    $2202   teNotStarted              TextEdit has not beenstarted.
+                          $2203   teInvalidHandle           The teH parameter does notrefer
+                                                            to a valid TERecord.
+
+ C                        extern pascal void TESetRuler(rulerDescriptor,
+                                    rulerRef,    teH);
+
+
+                          Word      rulerDescriptor;
+                          Long      rulerRef,    teH;
+
+
+
+
+ 49-114 Apple IlGs Toolbox Reference, Volume 3
+

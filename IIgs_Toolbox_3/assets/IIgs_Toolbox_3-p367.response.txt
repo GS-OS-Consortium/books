@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 367
+folio: "40-25"
+---
+
+### `midiSysRealTime` command
+
+Sends a MIDI System Real-Time command. The real-time number is specified in the low 3 bits of the low byte.
+
+:::{grid}
+cmd | 20
+chord | 1
+val1 | 0
+n | 0
+low | Real-time number ($01-$07)
+high | 0
+:::

@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 280
+folio: "38-4"
+---
+
+{call}`MidiReset` Called only when the system is reset—must not be called by an application
+{call}`MidiStatus` Returns the operational status of the MIDI Tool Set
+
+*MIDI tool calls*
+
+{call}`MidiClock` Controls operation of the optional time-stamp clock
+{call}`MidiControl` Performs 18 MIDI control functions
+{call}`MidiDevice` Selects, loads, and unloads MIDI device drivers
+{call}`MidiInfo` Returns current operational information about the MIDI Tool Set
+{call}`MidiReadPacket` Reads MIDI data from the tool set's internal buffers into a specified memory location
+{call}`MidiWritePacket` Queues MIDI data for output

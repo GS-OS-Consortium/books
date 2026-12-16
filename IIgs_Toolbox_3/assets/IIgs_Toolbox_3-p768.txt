@@ -1,0 +1,52 @@
+Errors                    $0111           messageNotFound                No message found with specified
+                                                                         name.
+                          $0112           messageOvfl                    No message numbers available.
+                          $0113           nameTooLong                    Message nametoo long.
+                          Memory Managererrors                           Errors from NewHand1le returned
+                                                                         unchanged.
+
+C                         extern pascal responseRecord
+                                            MessageByName (createItFlag,
+                                            recordPointer) ;
+
+                          Boolean           createItFlag;
+                          Pointer           recordPointer;
+
+createltFlag              Parameter determining whether to create a message containing the
+                          information from the inputrecord.If there is no existing message with
+                          the specified name, thenthesetting of createltFlag governs whetherto
+                          create a message. If there is already a message with the specified
+                          name, then the setting of createltFlag determines whetherto replace
+                          that existing message with a new one based onthe input record.
+
+recordPointer             Pointer to an input record defining the content and characteristics of
+                          the new message:
+
+
+      $00            blockLen       — Word—Length of record (including blockLen)
+
+      $02 :         nameString        : nBytes—Identifier string for the message
+            l                         J
+    $02+ ni                        I
+            ;        dataBlock        :_ mBytes—Optional data for message
+                                      J
+
+
+
+
+         blockLen                 The length, in bytes, of the input record. Note that the value for
+                                  this field includes the length of blockLen.
+         nameString               The identifier for the new message. This is a standard Pascal
+                                  string (length byte followed by ASCII data) with a maximum
+                                  length of 64 bytes (not including the length byte). To prevent
+                                  message nameconflict, this name string should contain the
+                                  manufacturer’s name, followed by the product nameor code,
+                                  followed by a unique identifying string. You mayset the high-
+                                  order bits of each byte; note, however, that the system does not
+                                  include these bits in name comparisons.
+
+
+
+
+ 51-14          Apple IlGs Toolbox Reference, Volume 3
+

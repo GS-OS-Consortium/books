@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 55
+folio: "27-15"
+---
+
+:::{c}
+extern pascal void ACECompress(src, srcOffset, dest,
+                               destOffset, nBlks, method);
+
+Handle         src, dest;
+Long           srcOffset, destOffset;
+Word           nBlks, method;
+:::
+
+**src, dest** Contain handles to source and destination data locations, respectively.
+
+**srcOffset, destOffset** Contain byte offsets from locations specified by *src* and *dest*, respectively. These parameters allow your program to set a starting location within an input sample or output buffer.
+
+**nBlks** Specifies the number of 512-byte blocks of audio data to be compressed.
+
+**method** Specifies the compression method to be used by `ACECompress` when processing the data. A value of 1 causes each byte of input data to be compressed to a 4-bit quantity; a value of 2 yields 3 bits per byte of input data.
+
+Clearly, the value of the *method* parameter helps determine the size of the resulting data that `ACECompress` stores at *destOffset* bytes beyond the location specified by *dest*. When using method 1 (4-bit compression), you can calculate the number of bytes `ACECompress` will produce by multiplying the contents of the *nBlks* parameter by the number of bytes in a data block (512), multiplying that result by the number of result bits per input byte (4), and then dividing by the number of bits in a byte (8), as in this formula:
+
+> ((nBlks * 512) * 4) / 8
+
+For method 2, the same basic calculation applies, except that each input byte results in 3 output bits.
+
+> ((nBlks * 512) * 3) / 8

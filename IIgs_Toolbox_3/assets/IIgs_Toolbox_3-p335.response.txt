@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 335
+folio: "39-5"
+---
+
+:::{record} Interrupt state record layout
+:label: fig-interrupt-state-record-layout
+- ["$00", word, irq_A, "A register contents"]
+- ["$02", word, irq_X, "X index register contents"]
+- ["$04", word, irq_Y, "Y index register contents"]
+- ["$06", word, irq_S, "S (stack) register contents"]
+- ["$08", word, irq_D, "D (direct) register contents"]
+- ["$0A", byte, irq_P, "P (program status) register contents"]
+- ["$0B", byte, irq_DB, "DB (data bank) register contents"]
+- ["$0C", byte, irq_e, "Bit 0 is the emulation mode bit"]
+- ["$0D", byte, irq_K, "K (program bank) register contents"]
+- ["$0E", word, irq_PC, "PC (program counter) register contents"]
+- ["$10", byte, irq_state, "STATEREG byte value"]
+- ["$11", word, irq_shadow, "SHADOW byte (low byte) and CYAREG (high byte) values"]
+- ["$13", byte, irq_mslot, "SLTROMSEL byte"]
+:::

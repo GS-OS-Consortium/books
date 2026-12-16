@@ -1,0 +1,47 @@
+The first 2 bytes of a packet contain a byte count of the MIDI data in the packet, plus the
+4-byte time-stamp. The next 4 bytes are the time-stamp, and they are equalto the value of
+the MIDI clock at the time the packet was received. The remaining bytes are the actual
+MIDI data.
+ $00 [°         length         Word—Packetlength (excluding length)
+
+ $02           timestamp     - 4 Bytes—MIDItime-stamp
+       \_                    |
+ $06 !         MIDIData
+                           I
+                             - Array—MIDIdata (variable length)
+       L
+
+
+A NoteOn command mightlook like this (in hexadecimal notation):
+            0700 24630300 90405C
+
+Thefirst 2 bytes are the length in bytes of the MIDI data packet plus the 4-byte
+time-stamp.In this case the MIDI packetis 3 bytes, so the length value is 7. The next 4
+bytes contain the time-stamp, and the MIDI data follows.
+The result of aMidiReadPacket call on this packet is 9—the 7 bytes counted in the
+length word plus the 2 bytes of the length worditself.
+If the current input mode is MIDI packet mode,the first byte of the MIDI data is always a
+MIDI status byte. If a received MIDI packet does notcontain a valid status byte, the
+MIDI ToolSet inserts the currentstatus at the beginning of the packet. The
+MidiReadPacketcall neverreturnsreal-time commands in packet mode;they are always
+passed to the real-time commandroutine installed by MidiCont rol. See “MIDI ToolSet
+Service Routines” Jater in this chapter for more information.
+In raw modethe MIDIdatais returnedto the application just as it is received from the
+MIDIinterface. The MIDIprotocol allows MIDI devices to omit the status byte unlessit
+has changed fromits last value. The status byte may appear anywherein the stream
+because it may be received only whenit changes. MIDI devices may also omit the $F7
+value at the end of a MIDI system-exclusive command; the $F7 value always appears at the
+end ofa system-exclusive command in packet mode, but not necessarily in raw mode.
+In raw mode, the maximum numberof MIDI data bytes that MidiReadPacket passes to
+the application is 4. Therefore, the longest packetit can pass is 10 bytes in length—2
+length bytes, 4 time-stamp bytes, and 4 MIDI data bytes. In packet mode, system-
+exclusive packets may be of anylength.
+The MidiReadPacket call also returns real-time commands in raw mode unless a real-
+time vectoris installed. See “MidiControl $0920”later in this chapter for more
+information.
+
+
+
+
+38-8        Apple IIGs Toolbox Reference, Volume 3
+

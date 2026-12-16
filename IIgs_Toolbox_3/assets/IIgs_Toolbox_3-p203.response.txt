@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 203
+folio: "31-3"
+---
+
+## Keyboard input changes
+
+The system now processes keyboard input through a translation routine, allowing {iigs}`Apple IIGS` and Macintosh® keystrokes to match. The translation routine uses a resource-based keystroke translation table, which is identified by a unique resource ID. You can assign other tables to suit the needs of a particular language or keyboard. The Event Manager provides new calls to read or write the current keyboard translation table resource ID.
+
+Note that the system translates keystrokes before performing dead key replacements. To modify dead key sequences, you may find it easier to modify the appropriate `transTable` entry than the entries in `deadKeyTable` and `replacementTable`, since the first table is more straightforward than the last two.
+
+The keystroke translation table must be formatted as shown in Figure 31-2.
+
+:::{record} Keystroke translation table
+:label: fig-keystroke-translation-table
+- ["$000", byte, transTable, "256 bytes—Keystroke translation array"]
+- ["$100", byte, deadKeyTable, "xx bytes—Dead key validation array"]
+- ["$100+xx", byte, replacementTable, "yy bytes—Dead key replacement array"]
+:::
+
+`transTable` This is a packed array of bytes used to map the ASCII codes produced by the keyboard into the character value to be generated. Each cell in the array directly corresponds to the ASCII code that is equivalent to the cell offset. For example, the `transTable` cell at offset $0D (13 decimal) contains the character replacement value for keyboard code $0D, which, for a straight ASCII translation table, is a carriage return character (CR). The `transTable` cells from 128 to 255 ($80 to $FF) contain values for Option-key sequences (such as Option-S).

@@ -1,0 +1,38 @@
+PMUnloadDriver                  $3413
+
+Unloads the current port driver, printer driver, or both, depending on the input parameter.
+Parameters
+
+Stack before call
+
+
+       Previous contents
+
+         whichDriver                 Word—Printer driver to unload
+                                     <—SP
+
+Stack after call
+
+
+   |   Previous contents |
+
+                            |        <—SP
+
+Errors              $1309         badLoadParam               The specified parameteris
+                                                             invalid.
+                    Loadererrors                             Returned unchanged
+                    extern pascal void PMUnloadDriver (whichDriver) ;
+
+                    Word            whichDriver;
+
+whichDriver         Specifies which printer driver to unload. Legal values for the driver
+                    parameter include
+                    Q      Unload both drivers.
+                    1      Unloadprinter driver.
+                    2      Unload port driver.
+
+
+
+
+                                                           Chapter 42 Print Manager Update    425
+

@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 247
+folio: "37-3"
+---
+
+- The {call}`CalcMenuSize` call uses the *newWidth* and *newHeight* parameters to compute the size of a menu. These parameters may contain the width and height of the menu or may contain the values $0000 or $FFFF. A value of $0000 tells {call}`CalcMenuSize` to calculate the parameter automatically. A value of $FFFF tells it to calculate the parameter only if the current setting is 0.
+
+  These are the effects of all three uses:
+
+  - **Pass the new value.** The value passed determines the size of the resulting menu. Use this method when you need a menu of a specific size.
+
+  - **Pass $0000.** The size value is automatically computed. This option is useful if commands are added or deleted, resulting in an incorrect size. The height and width of the menu can be automatically adjusted by calling {call}`CalcMenuSize` with *newWidth* and *newHeight* equal to $0000.
+
+  - **Pass $FFFF.** The width and height of a menu are 0 when it is created. {call}`FixMenuBar` calls {call}`CalcMenuSize` with *newWidth* and *newHeight* equal to $FFFF to calculate the sizes of those menus with heights and widths of 0.
+
+- To provide the user with a consistent visual interface, you should always pad your menu titles with leading and trailing space characters. The {iigs}`Apple IIGS` Finder™ uses two spaces.

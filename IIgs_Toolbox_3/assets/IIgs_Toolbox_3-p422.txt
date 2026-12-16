@@ -1,0 +1,35 @@
+NSVersion            $0419
+
+Retums the version numberof the Note Synthesizer. Refer to Appendix A, “Writing Your
+Own ToolSet,” in Volume 2 of the Toolbox Reference for information about the format and
+contentof the versionNum return value.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             Space               Word—Space for result
+                                 <—SP
+
+Stack after call
+
+
+        Previous contents
+
+           versionNum            Word—Note Synthesizer version number
+                                 <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Word NSVersion();
+
+
+
+
+41-16     Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,61 @@
+               begin   {of DoMenu}
+
+
+                       menuNum      := HiWord     (Event.wmTaskData) ;
+                       itemNum := LoWord          (Event.wmTaskData) ;
+
+
+                       case itemNum of
+                                  About Item      :     DoAbout Item;
+                                  CloseItem       :     DoCloseTop;
+                                  QuitiItem       :     DoQuitItem;
+                                  UndoItem        :     ;
+                                  CutItem         :     ;
+                                  CopyItem        :     ;
+                                  PasteItem       :     ;
+                                  ClearItem       :     ;
+                           otherwise
+
+
+                           end;
+
+
+                           HiliteMenu    (false,menuNum) ;
+                                         {Remove highlighting}
+                                          {   *** MAX *ee    }
+
+
+
+               end;        {of DoMenu}
+
+
+
+
+procedure     SetUpMenus;
+
+
+       {Procedure to install our menu titles and their items in the                      }
+       {system menu bar and to redraw it so we can see them}
+
+
+       var height      :    integer;
+
+
+       begin {of SetUpMenus}
+                SetSysBar (NewMenubar2 (RefIsResource, ref ($1000) ,NIL));
+                SetMenuBar (NIL) ;
+
+
+                FixAppleMenu        (AppleMenulID) ;        {Add DAs to Apple menu   }
+                height      := FixMenuBar;                  {Set   sizes of menus}
+                DrawMenuBar;                                {...and draw the menu bar! }
+       end;     {of SetUpMenus}
+
+
+END.
+
+
+
+
+G-88   Apple IIGs Toolbox Reference,Volume 3
+

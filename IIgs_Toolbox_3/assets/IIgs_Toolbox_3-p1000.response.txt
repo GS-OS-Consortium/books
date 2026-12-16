@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 1000
+folio: "G-64"
+---
+
+```
+resource rMenuItem (CloseID) {
+	CloseID,
+	"W","w",
+	0,
+	RefIsResource*ItemTitleRefShift,
+	CloseID
+};
+
+resource rMenuItem (QuitID) {
+	QuitID,
+	"Q","q",
+	0,
+	RefIsResource*ItemTitleRefShift,
+	QuitID
+};
+
+resource rPString (AppleMenuID,noCrossBank) {
+	"@"
+};
+resource rPString (FileMenuID,noCrossBank) {
+	"File"
+};
+resource rPString (EditMenuID,noCrossBank) {
+	"Edit"
+};
+resource rPString (AboutID,noCrossBank) {
+	"About BusyBox..."
+};
+resource rPString (CloseID,noCrossBank) {
+	"Close"
+};
+
+resource rPString (UndoID,noCrossBank) {
+	"Undo"
+};
+resource rPString (CutID,noCrossBank) {
+	"Cut"
+};
+resource rPString (CopyID,noCrossBank) {
+	"Copy"
+};
+```

@@ -1,0 +1,48 @@
+TEIdle          SQE22
+
+Provides processor time so that TextEdit can cause the cursor to blink and can perform
+other background tasks. Your program specifies the TERecord for the record. TextEdit
+then determines whether enoughtime has elapsed to require a cursor blink and,if so,
+causes the cursorto blink. In addition, TextEdit performs any necessary background
+processing for the record.
+Your application needissue this call only if it is managing its own TextEdit records. If your
+program uses TextEdit controls, it should not issue this call; TaskMaster manages the
+control automatically.
+Your program should call TEId1e often—usually every time through the main eventloop,
+and periodically during time-consuming operations. If your program does notcall TEIdle
+often enough,the cursor will blink irregularly. TextEdit ensures that the cursor blink rate
+does not exceed that specified by the user’s Control Panelsetting.
+Parameters
+
+Stack before call
+
+
+          Previous contents
+
+      -         teH           -     Long—Handle of TERecordin memory
+                                    <—SP
+
+Stack after call
+
+
+          Previous contents
+
+                                    <—S§P
+
+
+
+Errors                 $2202      teNotStarted                  TextEdit has not beenstarted.
+                       $2203       teInvalidHandle              The teH parameter doesnot refer
+                                                                to a valid TERecord.
+
+C                      extern pascal void TEIdle(teH) ;
+
+                       Long         teH;
+
+teH                    The TextEdit record for the operation.
+
+
+
+
+49-92      Apple IIGs Toolbox Reference, Volume 3
+

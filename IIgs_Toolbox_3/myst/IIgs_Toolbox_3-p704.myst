@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 704
+folio: "49-86"
+---
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid `TERecord`.
+$2204 | teInvalidDescriptor | Invalid descriptor value specified.
+$2208 | teBufferOverflow | The output buffer was too small to accept all data.
+Memory Manager errors | | Returned unchanged.
+Resource Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal Long TEGetText (bufferDescriptor,
+                  bufferRef, bufferLength, styleDescriptor,
+                  styleRef, teH);
+
+Long            bufferRef, bufferLength, styleRef,
+                teH;
+Word            bufferDescriptor, styleDescriptor;
+:::
+
+**bufferDescriptor** Defines the format in which {call}`TEGetText` should return the record text and the type of reference stored in *bufferRef*.
+
+**Reserved** bits 15–5 Must be set to 0.
+
+**refFormat** bits 4–3 Defines the type of reference stored in *bufferRef*.
+00 = *bufferRef* is a pointer to the output buffer; *bufferLength* contains the length of the buffer (in bytes)
+01 = *bufferRef* is a handle to the output buffer; *bufferLength* is ignored
+10 = *bufferRef* is a resource ID for the output buffer (TextEdit will create the resource if it does not already exist); *bufferLength* is ignored
+11 = *bufferRef* is a pointer to a 4-byte buffer to receive a handle to the output text; {call}`TEGetText` allocates the handle; *bufferLength* is ignored

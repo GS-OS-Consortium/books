@@ -1,0 +1,46 @@
+ReleaseResource                     SI71E
+
+Sets the purge level of the memory used by a resource. Your program specifies the type
+and ID of the resource whose memory is to be freed and the purgelevel to be assigned to
+the memory. See Chapter 12, “Memory Manager,” in Volume1 of the Toolbax Reference for
+more information about purge levels and memory management. Notethat this call does
+not unlock the handle.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+           purgeLevel                 Word—Purge level of memory
+          resourceType                Word—Typeof resource to find
+    -        resourcID      -         Long—IDofresource to find
+                                      <—SP
+
+Stack after call
+
+
+        Previous contents |
+
+                                |     <—SP
+
+Errors               $1E06          resNotFound                Specified resource not found.
+                     $1EOC          resHasChanged              Resource has been changed and
+                                                               has not been updated.
+
+                     extern pascal void ReleaseResource (purgeLevel,
+                                     resourceType,         resourcelID);
+
+
+                     Word            purgeLevel,       resourceType;
+                     Long            resourcelID;
+
+purgeLevel           Specifies the Memory Managerpurgelevel to be assignedto the freed
+                     memory. Valid Memory Managerpurge levels lie in the rangeof0 to 3.
+                     To direct the Resource Managerto dispose of the handle immediately,
+                     set this field to a negative value.
+
+
+
+
+                                                                 Chapter 45 Resource Manager   45-63
+

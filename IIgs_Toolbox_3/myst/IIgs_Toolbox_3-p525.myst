@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 525
+folio: "45-53"
+---
+
+::::{routine} $151E HomeResourceFile
+Returns the file ID of the resource file that contains a specified resource. Your program specifies the type and ID of the resource in question.
+
+:::{note}
+If multiple resources share the specified type and ID values, and your program has changed the resource search sequence (with the {call}`SetCurResourceFile` or {call}`SetResourceFileDepth` tool calls), the result of this call may be different from those of previous calls.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fileID, "File ID of home resource file for resource; NIL if not found"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+:::
+
+:::{c}
+```pascal
+extern pascal Word HomeResourceFile (resourceType,
+            resourceID);
+
+Word        resourceType;
+Long        resourceID;
+```
+:::
+::::

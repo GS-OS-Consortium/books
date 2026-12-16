@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 265
+folio: "37-21"
+---
+
+## New Menu Manager calls
+
+The following sections discuss the various new Menu Manager tool calls in alphabetical order by call name.
+
+::::{routine} $3B0F GetPopUpDefProc
+Returns a pointer to the control definition procedure for pop-up menus. Your application should not issue this call.
+
+The system issues this call during Control Manager startup processing to obtain the address of the pop-up menu definition procedure.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, defProcPtr, "Pointer to control procedure"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetPopUpDefProc();
+:::
+::::

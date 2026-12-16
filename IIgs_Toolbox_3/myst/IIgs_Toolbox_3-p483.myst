@@ -1,0 +1,10 @@
+---
+title: ""
+pdf_page: 483
+folio: "45-11"
+---
+
+:::{grid}
+attrPage | bit 2 | Passed to Memory Manager {call}`NewHandle` tool call when memory is allocated for the resource.<br>0 = Memory need not be page-aligned<br>1 = Memory must be page-aligned
+Reserved | bits 1–0 | Must be set to 0.
+:::

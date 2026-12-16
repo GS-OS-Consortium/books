@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 36
+folio: "xxxii"
+---
+
+## Call format
+
+This book documents tool calls for all the new tool sets and several of the existing tool sets in the following format.
+
+Certain elements of this format may not appear in all calls. For example, stack diagrams are omitted from those calls that do not affect the stack.
+
+::::{routine} $callnumber ToolCallName
+A description of the call's function.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, longParmName, "Description of longParmName parameter"]
+- [word, wordParmName, "Description of wordParmName parameter"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Result, "Description of call result value (if any)"]
+- sp
+:::
+:::
+
+:::{errors}
+$xxxx | Error name | Description of the error code.
+:::
+
+:::{c}
+C code. The C language function declaration for the call.
+:::
+
+**stackParameter** Detailed description of stack input or output parameter, where appropriate.
+::::

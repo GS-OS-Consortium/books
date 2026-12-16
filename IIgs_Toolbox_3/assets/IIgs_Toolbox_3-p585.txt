@@ -1,0 +1,50 @@
+            fileEntryArray
+                                   An arrayoffile entries, each formatted as follows:
+
+
+  $00           fileType                   Word
+  $02
+                auxType                    Long
+
+  $06          name          h             Byte
+  $07                 fixl                 Byte
+  $08                 £1x2                 Byte
+  $09 °
+        :         name                 :
+
+        l                        __Jj
+
+
+
+
+                 fileType                         The GS/OSfile type.
+                auxType                           The GS/OSauxiliary type.
+                nameLength                        The length of the following filename, including the
+                                                  volumeprefix bytes (prefix1 and prefix2).
+
+                prefixl                           Volumeprefix for the pathname,first byte. Alwayssetto 8.
+                prefix2                           Volumeprefix for the pathname, second byte. Alwaysset
+                                                  to a colon (: ).
+
+                name                              Filenamestring, containing (nameLength = 2) bytes of
+                                                  data, not to exceed 253 characters.
+
+
+File type list record
+
+Figure 48-3 showsthe layout of the Standard File typelist record. You use this record with
+new StandardFile calls that require a file type list as input (such as SFGet File2).
+
+
+= Figure 48-3 File type list record
+
+
+ $00           encryCount                  Word
+ so2 !         entryArray           - Array
+        r                        __j
+
+
+
+
+                                                      Chapter 48 Standard File Operations Tool Set Update    48-9
+

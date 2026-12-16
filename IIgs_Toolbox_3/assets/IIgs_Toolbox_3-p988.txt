@@ -1,0 +1,47 @@
+resource rMenuItem       (PopUp2Item8)    {
+       PopUp2Iitem8,
+       wee,
+
+       0,
+
+       RefIsResource*ItemTitleRefShift+f£XOR,
+       PopUp2Item8
+};
+resource    rPString     (PopUp2Item8, noCrossBank)
+       "Pop-up Two:      Item 8"
+
+
+
+resource    rMenulItem    (PopUp2Item9)   {
+       PopUp2Item9,
+       we, wn
+
+
+       0,
+       RefIsResource*ItemTitleRefShift+f£XOR,
+       PopUp2Item9
+3
+resource rPString        (PopUp2Item9, noCrossBank)
+       "Pop-up Two:      Item 9"
+
+
+
+
+1
+/*
+/* TextEdits...
+/*
+/* The TextEdit window uses IDs in the $8000 range.
+/*
+[*----------------- = - - +--+ ee + ee ee ee eee
+
+
+#define TextEditTextID                          $8001
+#define TextEditl                               $8002
+#define TextEdit2                               $8003
+
+
+
+
+G-52   Apple IIGs Toolbox Reference, Volume 3
+

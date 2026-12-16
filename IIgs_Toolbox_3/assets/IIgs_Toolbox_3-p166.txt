@@ -1,0 +1,52 @@
+Pop-up control record
+
+Figure 28-25 showsthe format of the control record for pop-up menucontrols.
+
+
+a Figure 28-25              Pop-up control record
+
+ $00 [C                     _
+     —         ctlNext      — Long—Handleto next control; NIL for last control
+
+ $04 F—       ctlOwner      7~| Long—Pointer
+                                        ; to windowto
+                                               ;      which control belongs
+
+ $08 !
+               ctlRect          - Rectangle—Control boundary rectangle
+ $10           ctlFlag        Byte—Controlvisibility and otherattributes
+ $11          ctlHilite       Byte—Notused; must be set to 0
+ $12 +         ctlValue     — Word—Currently selected item
+ $14 [L                     —
+         —     ctlProc      — Long—popUpCont rol =$87000000
+
+ $18                        a
+         —    ctlAction     — Long—Pointerto custom procedure; NIL if none
+
+ $1C L
+     —                      — Long—Notused; mustbe set to 0
+         r     ctlData      7
+ $20 _                      a
+     —        ct1lRefCon    —| Long—Reserved for application use
+
+ $24                        _
+         -     ctlColor     — Long—Referenceto the colortable for the control
+
+ $28 |_                     4
+     —         menuRef      — Long—Reference to menudefinition
+ $2C [7
+     —         menuEnd      — Long—Must be set to 0
+ $30 |
+     ;        popUpRect         : Rectangle—Calculated by Menu Manager
+ $38 |-                     -
+         —      ctlID       — Long—Application-assigned ID
+
+ S3C |       ctaMorerlags   —| Word—Additionalcontrolflags
+ S3E |L       ctlVersion    + Word—Setto 0
+ $40}         catiewiaeh    | Word—Pixel width oftitle position of menu
+
+
+
+
+28-106 Apple IIGs Toolbox Reference, Volume 3
+

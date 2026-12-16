@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 732
+folio: "49-114"
+---
+
+::::{routine} $2422 TESetRuler
+Sets the ruler for a TextEdit record. Your program specifies the new ruler definition in `TERuler` format and the `TERecord` for the record. `TESetRuler` then sets the ruler as specified and reformats all text in the record. For TextEdit controls, `TESetRuler` invalidates the entire display rectangle (the screen will be redrawn on the next update event). For TextEdit records that are not controls, `TESetRuler` redraws the screen.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, rulerDescriptor, "Type of reference in rulerRef"]
+- [long, rulerRef, "Reference to buffer containing new TERuler structure"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+
+:::{c}
+extern pascal void TESetRuler(rulerDescriptor,
+            rulerRef, teH);
+
+Word        rulerDescriptor;
+Long        rulerRef, teH;
+:::
+::::

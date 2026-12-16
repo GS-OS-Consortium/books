@@ -1,0 +1,50 @@
+resource   rMenu   (PopUpl)   {
+      PopUpl,                      /*id of menu */
+ RefIsResource*MenuTitleRefShift+RefIsResource*ItemRefShift+fAllowCache,
+                                   /* menu flags */
+      PopUp1,                      /* id of title string */
+      { PopUplIteml, PopUplitem2,PopUplitem3           };
+                                   /* id's of items */
+
+
+
+resource rPString     (PopUpl,noCrossBank)    {
+      “Pop-up One "
+
+
+
+
+resource rMenulItem    (PopUplIteml)    {
+      PopUpliteml,
+      wee ee
+
+
+
+      0,
+      RefIsResource*ItemTitleRefShift+f£XOR,
+      PopUpliteml
+};
+resource rPString     (PopUplIteml,noCrossBank)        {
+      “Pop-up One:    Item 1"
+
+
+
+
+resource rMenulItem    (PopUplIitem2)   {
+      PopUplitem2,
+      un we
+
+
+      0,
+
+      RefIsResource*ItemTitleRefShift+f£XOR,
+      PopUplitem2
+};
+resource rPString     (PopUplItem2,noCrossBank)    {
+      "Pop-up One:    Item 2"
+
+
+
+
+                                             Appendix G Toolbox Code Example   G-47
+

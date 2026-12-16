@@ -1,0 +1,45 @@
+Right Arrow      Control-U       Movestheinsertion point to the next character in
+                                 the text
+                                 Command key causes movement by word rather than by
+                                 character
+                                 Option key movesthe insertion point to the end of the
+                                 currentline in the text
+                                 Shift key extends the selection from the current
+                                 insertion point forward by a character, word (if the
+                                 Commandkeyis also held down), orline (if the Option
+                                 key is also held down)
+Up Arrow         Control-K       Movestheinsertion pointup oneline
+                                 Command key movestheinsertion point to the
+                                 beginning ofthe current page
+                                 Option key movesthe insertion point to the beginning
+                                 of the document
+                                 Shift key extends the selection from the current
+                                 insertion point up by a line or page(if the Command
+                                 key is also held down), or to the beginning of the
+                                 document(if the Option key is also held down)
+Down Arrow       Control-J       Movestheinsertion point down oneline
+                                 Commandkey movesthe insertion pointto the current
+                                 columnposition onthelastline of the page
+                                 Option key movesthe insertion point to the end ofthe
+                                 document
+                                 Shift key extends the selection from the current
+                                 insertion point downby line or page (if the Command
+                                 key is also held down), or to the end of the document
+                                 (if the Option keyis also held down)
+Delete           Control-D       If there is no current selection, removes the character to
+                                 the left of the insertion point; if there is a selection,
+                                 removesthe selected text
+Clear                            Clears the currentselection (does nothingif there is no
+                                 selection)
+Control-F                       If there is no current selection, removes the characterto
+                                the right of the insertion point; if there is a selection,
+                                removes the selected text
+Control-Y                       Removes all characters from the insertion point to the
+                                 end oftheline, not including any terminating ASCII
+                                 return characters ($0D)
+
+
+
+
+49-12    Apple IIcs Toolbox Reference, Volume 3
+

@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 683
+folio: "49-65"
+---
+
+::::{routine} $0422 TEVersion
+Retrieves the TextEdit version number. This call returns valid information if TextEdit has been loaded; the tool set need not be active. The *versionInfo* result contains the information in the standard format defined in Appendix A, “Writing Your Own Tool Set,” in Volume 2 of the *Toolbox Reference*.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "TextEdit version number"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word TEVersion();
+:::
+::::

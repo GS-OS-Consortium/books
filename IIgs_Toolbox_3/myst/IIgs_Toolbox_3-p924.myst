@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 924
+folio: "F-16"
+---
+
+## Miscellaneous Tool Set
+
+The following section corrects errors or omissions in Chapter 14, “Miscellaneous Tool Set,” in Volume 1 of the *Toolbox Reference*.
+
+### Error corrections
+
+This section documents errors in Chapter 14, “Miscellaneous Tool Set,” in Volume 1 of the *Toolbox Reference*.
+
+- On page 14-58 of Volume 1 of the *Toolbox Reference*, Figure 14-3 shows the low-order bit of the user ID as reserved. This is not correct. The figure should show that the `mainID` field comprises bits 0-7 and that the `mainID` value of $00 is reserved.
+- The sample code on page 14-28 contains two errors. In the code to clear the 1-second IRQ source, the second instruction reads
+  ```
+  TSB      $C032
+  ```
+  This instruction should read
+  ```
+  TRB      $C032
+  ```
+  In addition, preceding this instruction the following code should be inserted
+  ```
+  PEA      $0000
+  PLB
+  PLB
+  ```
+  These three instructions allow the code to reliably access the appropriate location in bank zero memory. These same three instructions should also be inserted in the code shown on page 14-29, immediately preceding the `STA` instruction.
+- The descriptions of the `PackBytes` and `UnPackBytes` tool calls are unclear with respect to the `startHandle` parameter to each call. The stack diagrams correctly describe the parameter as a pointer to a pointer. However, the C sample code for each call defines `startHandle` as a handle. In both cases, `startHandle` is not a Memory Manager handle but a pointer to a pointer. Creating `startHandle` as a handle will cause unpredictable system behavior.
+- Throughout Chapter 14 of the *Toolbox Reference* the value of the signature word for Miscellaneous Tool Set data structures is given as $5AA5 and $A55A. Signature words are always $A55A, never $5AA5.

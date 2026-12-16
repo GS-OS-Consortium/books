@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 304
+folio: "38-28"
+---
+
+::::{routine} $0320 MidiShutDown
+Shuts down the MIDI Tool Set. An application that uses the MIDI tools should make this call before it quits. {call}`MidiShutDown` deallocates the input and output buffers, stops the MIDI clock and deallocates its generator, and shuts down the hardware interface. These actions take place immediately, so the application should take any necessary steps to see that all MIDI output has been sent before shutting down the tools (see the {call}`MidiControl` call).
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MidiShutDown () ;
+:::
+::::

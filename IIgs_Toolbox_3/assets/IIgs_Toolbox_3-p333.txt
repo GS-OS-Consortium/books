@@ -1,0 +1,42 @@
+New features of the Miscellaneous Tool Set
+
+The Miscellaneous Tool Set now supports a numberof new features. This section discusses
+these new featuresin detail.
+a The ClearHeartBeat and DeleteHeartBeatcalls turn off the interrupts that
+   occur every one-sixtieth of a secondif the following conditions aresatisfied:
+   o There are no remaining heartbeattasks.
+   o Theinterrupt handlerinstalled in IRQ.VBL is the standard system interrupt handler;
+     that is, no other interrupt handlers have beeninstalled.
+   o The standard mouseis not running in VBL interrupt mode.
+a The SetVector and GetVector calls support several new vectors. The new vectors are
+      $80        Vector to memory mover
+      $81        Vector to set system speed
+      $82        Vector to slot arbiter
+      $86        Hardware-independentinterrupt vector
+      $87        MIDI interrupt vector (IRQ-MIDD
+
+@ Note: The Setvector call no longer validates the input vector number. Therefore,
+    you must be extremely careful whenusing this call to avoid corrupting memory.
+
+
+
+
+Queue handling
+
+The Miscellaneous Tool Set now provides a generalized queue handler that can be used by
+othertools and applications. A queue is defined here as an ordered collection ofvariable-
+length data elements. Each data element must be preceded by a standard queue header.
+Your application must format the queue elements and format the correct header. The
+queue handler provides calls to add elements to or remove elements from a queue
+(AddToQueue and DeleteFromQueue).
+
+A queueis identified by its header pointer, a pointer to the first element in the queue.
+Yourapplication establishes and maintains the header pointer. Do not use AddToQueue
+to addthis first element to the queue.
+Figure 39-1 shows the format of the queue header.
+
+
+
+
+                                                Chapter 39 Miscellaneous Tool Set Update    39.3
+

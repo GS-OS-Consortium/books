@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 748
+folio: "49-130"
+---
+
+:::{table} TextEdit data structures [continued]
+| Name | Offset/Value | Type | Description
+| theBufferVPos | $00D4 | Word | Vertical component of current position for generic filter procedure
+| theBufferHPos | $00D6 | Word | Horizontal component of current position for generic filter procedure
+| theKeyRecord | $00D8 | KeyRecord | Parameters for keystroke filter routine
+| cachedSelOffset | $00E6 | Long | Text offset for cached insertion point position
+| cachedSelcVPos | $00EA | Word | Vertical component of cached insertion point position
+| cachedSelcHPos | $00EC | Word | Horizontal component of cached insertion point position
+| mouseRect | $00EE | Rect | Boundary rectangle for mouse events
+| mouseTime | $00F6 | Long | Tick count value when mouse button was last released
+| mouseKind | $00FA | Word | Type of last click
+| lastClick | $00FC | Point | Location of last click
+| savedHPos | $0100 | Word | Saved horizontal position for up and down scroll arrows
+| anchorPoint | $0102 | Long | Anchor point for current selection
+:::
+
+:::{note} TextEdit maintains fields beyond anchorPoint. Applications should never access these fields or attempt to save the state of a TextEdit record by writing and reading the public fields documented here.
+:::

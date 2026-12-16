@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 829
+folio: "52-55"
+---
+
+:::{table} Error messages (continued)
+| Error (hex) | Message | Icon | Button
+|---|---|---|---
+| $67 | Internal error. | None | OK
+| $68 | Device list is full. | None | OK
+| $69 | Supervisor list is full. | None | OK
+| $70 | Cannot expand file, resource already exists.<br>None | | OK
+| $71 | Cannot add resource fork to this type of file.<br>None | | OK
+| $72 | Unknown error: *[error string]*. | None | Cancel
+| $80 | Error creating the new directory: *[reason string]*.<br>Stop | | Cancel
+| $81 | Error saving the file: *[reason string]*.<br>Stop | | Cancel
+| $82 | Insufficient access privileges to open that folder.<br>Stop | | OK
+| $83 | The selected folder cannot be opened: *[reason string]*.<br>Stop | | Cancel
+| $84 | You cannot replace a folder with a file.<br>Stop | | Cancel
+| $85 | That file already exists.<br>Stop | | Cancel<br>Replace
+| $86 | Insufficient memory to perform that operation.<br>About *[number string]*K additional needed.<br>Stop | | Cancel
+| $87 | Initialization failed: Disk write protected.<br>Stop | | Cancel
+| $88 | The pathname is too long. | Stop | OK
+| $89 | The disk is write protected. | Caution | Cancel
+| $8A | The disk is full. | Stop | Cancel
+| $8B | The disk directory is full. | Stop | Cancel
+| $8C | The file is copy-protected and can't be copied.<br>Stop | | Cancel
+| $8D | Memory is full. | Stop | OK
+:::

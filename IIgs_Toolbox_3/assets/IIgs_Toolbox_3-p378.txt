@@ -1,0 +1,18 @@
+Pattern2          dc            i14'0O'                        ™e    pattern header
+                  dc            14'T2+Note+G4+Chord+127'       ~e    note   on
+
+                  dc            i4'Note+Half'                  we    filler note
+                  dc            14'Delay+T2+Qtr+Note+F4+127'
+                  dc            14'Delay+T3+Qtr+Note+D4+127'
+                   dc           14'T3+Note+G4+Chord+127'             note off
+                   dc           i4'2'                          ~.e   all notes off
+                   dc           i4'SFFFFFFFF'                        terminator
+
+
+                   End
+
+
+
+
+ 40-36   Apple IIcs Toolbox Reference, Volume 3
+

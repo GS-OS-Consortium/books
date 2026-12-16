@@ -1,0 +1,57 @@
+The uMenu.p module
+
+This section contains the source code for uMenu.p. This Pascal module implements
+menus for the BusyBox program.
+
+{ Rw RK KKK KKK KK KKK KKK KEK KKK KKK KK KKK IKE KIRKE KKK KIRKE KEKKEKKKHAKKEKKKKKKEKKKKE |
+
+{*
+
+{* BusyBox uMenu        (interface)
+{*
+
+{* Copyright      (c)
+{* Apple Computer,        Inc.   1986-1990
+{* All Rights Reserved.
+{*
+
+
+{* This file contains the interface to the code that implements
+{* menus in the BusyBox program.
+{*
+
+{ % RH HH KH i KH IK KK KK KKK IKK KKK KKK IKK K IKK KKKAKKKKAK KKK KKK KKK KKK KKK
+
+
+
+
+UNIT uMenu;
+
+
+INTERFACE
+
+
+
+USES
+        types,
+        locator,
+        quickdraw,
+        fonts,
+        INTMATH,
+        events,
+        memory,
+        controls,
+        gsos,
+        windows,
+        lineedit,
+        dialogs,
+        menus,
+        desk,
+        STDFILE,
+        resources,
+
+
+
+
+G-86    Apple IIGs Toolbox Reference,Volume3
+

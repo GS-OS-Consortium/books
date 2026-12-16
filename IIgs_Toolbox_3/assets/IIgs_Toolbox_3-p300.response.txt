@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 300
+folio: "38-24"
+---
+
+To provide a reasonable clock resolution, the {iigs}`Apple IIGS` MIDI time-stamp is
+implemented using one of the system's DOC generators. The MIDI tool set loads the DOC
+with a 256-byte waveform consisting of consecutive values from $01 to $FF (followed by
+an additional byte of $FF) and sets the DOC to play this waveform at zero volume. When a
+MIDI character is received, the time-stamping routine uses the value from this DOC for
+the low-order byte of the time-stamp. The system obtains the high-order 3 bytes from a
+counter that is incremented each time the DOC cycles through its waveform (once every
+19.45 milliseconds at the default clock rate). This technique reduces the system interrupt
+load to a manageable level while also providing sufficiently fine clock resolution to
+process MIDI data correctly.
+
+Because the MIDI clock is actually a DOC generator, you cannot use that generator while
+the clock is running; under these circumstances, only 13 generators are available for general
+use. The clock also uses the first 256 bytes of DOC RAM for its waveform, so running the
+clock reduces the memory available for application waveforms. While the clock is running
+you must not use the Sound Tool Set's free-form synthesizer (the {call}`FFStartSound` call).
+The frequency and duration of Sound Tool Set interrupts also interfere with the MIDI Tool
+Set's ability to perform its services often enough to prevent data loss.
+
+### Input and output buffer sizing
+
+You should adjust the MIDI input buffer size for the amount of data you can expect to
+receive before the application processes it. Any process that competes with the
+application for processor time, such as Note Synthesizer calls to play complex envelopes,
+reduces the frequency at which the application can call {call}`MidiReadPacket` and process
+the data in the input buffer. If the input buffer fills before it can be processed, data will
+be lost. Complex applications that use time-consuming tool calls therefore require large
+input buffers.
+
+You can estimate the size of the needed input buffer from the size of the largest MIDI
+system-exclusive command you intend to receive. The default size of the input and
+output buffers is 8 KB. This is the size of two very large system-exclusive packets. You
+should choose a size that is large enough to accommodate two of the largest system-
+exclusive packets you expect to receive so that the MIDI tools can receive one packet
+and still have room for another. In packet mode, the MIDI Tool Set does not return a
+packet until it has received all of it, and MIDI data may continue to arrive while the tool
+set is returning the first packet.
+
+The maximum buffer size is 32 KB, so your application may have to run the MIDI interface
+in raw mode (rather than packet mode) to support system-exclusive messages longer than
+16 KB.

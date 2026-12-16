@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 959
+folio: "G-23"
+---
+
+```
+resource rControlTemplate        (Check1)     {
+      Check1,                            /* control id */
+      {BLinel, LeftEdge3,0,0},           /* control rect */
+      CheckControl { {                   /* control type */
+             0,                          /* flag */
+             fctlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                         /* more flags */
+             0,                          /* ref con */
+             Check1,                     /* title ref */
+             1,                          /* initial value */
+             0,                          /* color table not used */
+             {"e","E",0,0}               /* key equiv */
+      } };
+};
+
+resource rpString     (Check1)       {
+      "Check One    (E)"
+};
+
+resource rControlTemplate        (Check2)     {
+      Check2,                            /* control id */
+      {BLinel+10, LeftEdge3,0,0},
+                                         /* control rect */
+      CheckControl { {                   /* control type */
+             0,                          /* flag */
+             fctlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                         /* more flags */
+             0,                          /* ref con */
+            Check2,                      /* title ref */
+             1,                          /* initial value */
+             0,                          /* color table not used */
+             {"f","F",0,0}               /* key equiv */
+      } };
+};
+
+resource rpString    (Check2)    {
+      "Check Two    (F)"
+};
+```

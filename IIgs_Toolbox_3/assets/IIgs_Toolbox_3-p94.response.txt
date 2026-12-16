@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 94
+folio: "28-34"
+---
+
+::::{routine} $3110 NewControl2
+Creates one or more new controls. You specify the parameters governing those controls in control templates that are passed to `NewControl2` (see “New Control Manager Templates and Records” later in this chapter). If `NewControl2` creates a single control, it returns the handle to that control. If `NewControl2` creates two or more controls, it returns 0. For sample code showing how to use the `NewControl2` tool call, see “Control Manager Code Example” later in this chapter.
+
+All controls created by `NewControl2` have new style control records and are extended controls.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [long, ownerPtr, "Pointer to window for control(s)"]
+- [word, inputDesc, "Describes contents of inputRef"]
+- [long, inputRef, "Reference of a type defined by inputDesc"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlHandle, "Control handle (if single control created) or 0"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Handle NewControl2(ownerPtr,
+                                 inputDesc, inputRef);
+
+Pointer   ownerPtr;
+Word      inputDesc;
+Long      inputRef;
+:::
+::::

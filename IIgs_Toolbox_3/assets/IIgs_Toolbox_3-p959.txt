@@ -1,0 +1,47 @@
+resource rControlTemplate        (Checkl)     {
+      Checkl,                            /* control id */
+      {BLinel, LeftEdge3,0,0},           /* control rect */
+      CheckControl { {                   /* control type */
+             0,                          /* flag */
+             fctlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                         /* more flags */
+             0,                          /* ref con */
+             Checkl,                     /* title ref */
+             1,                          /* initial value */
+             0,                          /* color table not used */
+             {"e","E",0,0}               /* key equiv */
+
+
+
+
+resource rpString     (Checkl)       {
+      "Check One    (E)"
+
+
+
+resource rControlTemplate        (Check2)     {
+      Check2,                            /* control id */
+      {BLinel+10, LeftEdge3,0,0},
+                                         /* control rect */
+      CheckControl { {                   /* control type */
+             0,                          /* flag */
+             fctlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                         /* more flags */
+             0,                          /* ref con */
+            Check2,                      /* title ref */
+             1,                          /* initial value */
+             0,                          /* color table not used */
+             {"£","F",0,0}               /* key equiv */
+
+
+};
+
+resource rpString    (Check2)    {
+      "Check Two    (F)"
+};
+
+
+
+
+                                                  Appendix G Toolbox Code Example   G-23
+

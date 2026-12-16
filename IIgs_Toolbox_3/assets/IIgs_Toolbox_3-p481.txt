@@ -1,0 +1,43 @@
+Resource attributes
+
+Every resource is associated with a set of attributes that define the current state of the
+resource andplace limits on how the resource can be used. The Resource Managerstores
+these attributes in an attributes flag word (orattributes word) for the resource
+(specifically, the resAttr field in the resource reference record). Your program can read
+and write this attributes word by means of the GetResourceAttr and
+SetResourceaAttr toolcalls. In addition, the MarkResourceChangetoolcall
+provides a convenient mechanism for changing the setting of the changed flag, which
+indicates whether the resource has been changed since it was read from disk.
+
+Manyof the attributes govern the type of memory usedto store the resource when the
+Resource Managerreadsit in from disk. These attributes directly correspondto flags in
+the Memory Manager NewHand_1etoolcall memory attributes word. Whenit allocates
+memory for a resourceto be loaded from disk, the Resource Manager masksoutthe other
+bits and passes the attributes word to the NewHand1le call. See the NewHand1e toolcall
+description in Chapter 12, “Memory Manager,” in Volume 1 of the Toolbox Reference for the
+format and content of the memory attributes word.
+
+Here are the contents ofthe attributes word for a resource:
+
+attrLocked              bit 15      Passed to Memory Manager NewHand1e toolcall
+                                    when memory is allocated for the resource.
+                                    0 = Memory for resource not locked
+                                    1 = Memory for resource locked; cannot be moved or
+                                    purged
+attrFixed              bit 14       Passed to Memory Manager NewHand_1e toolcall
+                                    when memory is allocated for the resource.
+                                  0 = Memory for resource need notbefixed
+                                  1 = Memory forresourceis fixed and cannot be
+                                  moved
+Reserved               bits 13-12 Mustbesetto 0.
+resConverter           bit 11       Indicates whether the resource requires a resource
+                                    converter routine (see “Resource Converter Routines”
+                                    later in this chapter for more information).
+                                    0 = Resource does not require a converter routine
+                                    1 = Resource requires a converter routine
+
+
+
+
+                                                              Chapter 45 Resource Manager    45-9
+

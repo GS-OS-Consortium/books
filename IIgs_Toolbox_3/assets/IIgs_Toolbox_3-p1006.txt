@@ -1,0 +1,47 @@
+resource rWindParaml      (Prog3Window)         {
+       fTitle+fMove+fZoom+fClose,
+                                      /*   frame bits */
+       Prog3Window,                   /*   title id */
+       0,
+                                      /*   ref con */
+                                      /*   zoom rect */
+       {0,0,0,0},
+                                      /*   color table id */
+       0,
+
+
+       {0,0},                         /*   origin */
+       {400,640},                     /*   data size */
+       {200,640},                     /*   max height-width */
+                                      /*   scroll amount,    hor,ver */
+       {1,1},
+       {0,0},                         /*   page amount */
+       0,                             /*   winfo ref con */
+                                      /*   winfo height */
+       0,
+
+       {30,4,180,500},                /*   window position */
+       infront,                       /* wPlane     */
+       Program3,                      /*   control ref */
+       refIsResource*0x0100+refIsResource
+                                      /* descriptor */
+
+
+
+
+resource    rpString   (Prog3Window)
+       "Menu Unit"
+};
+
+
+
+resource rControlList       (Program3)     {
+       {
+       Program3,
+       };
+
+
+
+
+G-70   Apple IIGS Toolbox Reference, Volume 3
+

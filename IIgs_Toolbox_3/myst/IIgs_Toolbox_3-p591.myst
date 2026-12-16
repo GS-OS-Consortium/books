@@ -1,0 +1,57 @@
+---
+title: ""
+pdf_page: 591
+folio: "48-15"
+---
+
+Now, here are the templates for 320 mode:
+
+GetDialog320
+
+```
+       dc.w       0,0,114,260                  ; drect of dialog (320 mode)
+       dc.w       -1
+       dc.w       0,0                          ; reserved word
+       dc.l       OpenBut320                   ; item 1
+       dc.l       CloseBut320                  ; item 2
+       dc.l       NextBut320                   ; item 3
+       dc.l       CancelBut320                 ; item 4
+       dc.l       Scroll320                    ; dummy item or ACCEPT button
+       dc.l       Path320                      ; item 6
+       dc.l       Files320                     ; item 7
+       dc.l       Prompt320                    ; item 8
+       dc.l       0
+```
+
+OpenBut320
+
+```
+       dc.w       1                            ; item #
+       dc.w       53,160,65,255                ; drect
+       dc.w       ButtonItem                   ; type of item
+       dc.l       OpenStr                      ; item descriptor
+       dc.w       0,0                          ; item value & bit flags
+       dc.l       0                            ; color table ptr (nil is default)
+```
+
+CloseBut320
+
+```
+       dc.w       2                            ; item #
+       dc.w       71,160,83,255                ; drect
+       dc.w       ButtonItem                   ; type of item
+       dc.l       CloseStr                     ; item descriptor
+       dc.w       0,0                          ; item value & bit flags
+       dc.l       0                            ; color table ptr (nil is default)
+```
+
+NextBut320
+
+```
+       dc.w       3                            ; item #
+       dc.w       27,160,39,255                ; drect
+       dc.w       ButtonItem                   ; type of item
+       dc.l       DriveStr                     ; item descriptor
+       dc.w       0,0                          ; item value & bit flags
+       dc.l       0                            ; color table ptr (nil is default)
+```

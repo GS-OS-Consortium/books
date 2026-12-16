@@ -1,0 +1,41 @@
+ResourceStartUp               $021E
+
+Notifies the Resource Managerthat an application wishes to open and use its own
+resourcefiles. Unlike other tool set Start Upcalls, this call is not required in all
+circumstances. If your application uses only system resources (located in the system
+resource file), then it does not have to issue a ResourceStartUptoolcall. By contrast,
+if your application uses nonsystem resources, then it must issuethis toolcall prior to
+opening those resourcefiles.
+If your application issues this call, then it must issue the ResourceShutDowntoolcall
+before quitting.
+Note that the Tool Locator Start UpTools toolcall automatically starts the Resource
+Manager.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             userID              Word—Application user ID (obtained at program startup)
+                                  <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+                            —
+Errors                Memory Managererrors               Returned unchanged.
+
+C                     extern pascal void ResourceStartUp(userID);
+
+
+                      Word        userID;
+
+
+
+
+45-30     Apple IIcs Toolbox Reference, Volume 3
+

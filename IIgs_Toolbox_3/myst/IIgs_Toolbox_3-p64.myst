@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 64
+folio: "28-4"
+---
+
+## New features of the Control Manager
+
+The Control Manager now supports a number of new features. This section discusses these new features in detail.
+
+* Colors in control tables now use all four color bits in both modes; they formerly used only 2 bits in 640 mode. This change affects all control color tables defined in the *Toolbox Reference*. For any applications that use color controls in 640 mode, the effect is that controls will be a different color. This change allows dithered colors to be used with controls.
+* The scroll bar control definition procedure now maintains the required relationship among the `ctlValue`, `viewSize`, and `dataSize` fields of a scroll bar record. Prior to {iigs}`Apple IIGS` system software 5.0, it was the responsibility of the application to ensure that the `ctlValue` field never exceeded the difference between `dataSize` and `viewSize` (`dataSize` — `viewSize`). The scroll bar control definition procedure now adjusts the `ctlValue` or `dataSize` field if the other quantities are set to invalid values.
+
+For example, if `viewSize` = 30 and `dataSize` = 100, then the maximum allowable value of `ctlValue` is 70. If an application set the `ctlValue` field to 80, the Control Manager would adjust `dataSize` to 110. In this same example, if `ctlValue` = 70 and the application set `dataSize` to 90, the Control Manager would adjust `ctlValue` to 60.
+
+Changes to the `viewSize` field can also invalidate the three settings. In the example mentioned before, in which `ctlValue` = 70, `viewSize` = 30, and `dataSize` = 100, setting `viewSize` to 40 would cause the Control Manager to set `ctlValue` to 60.
+
+### Keystroke processing in controls
+
+Apart from the normal use of keystrokes to enter data, the Control Manager now supports two special uses for keyboard data: **keystroke equivalents** and switching between certain types of controls.

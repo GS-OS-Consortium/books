@@ -1,0 +1,42 @@
+=       Figure F-1 Penstate record
+
+
+    om H            psPenLoc     7 Long—Pointspecifying pen location
+
+    $04 L                        -
+        -           psPenSize    5 Long—Pointspecifying pensize
+
+    $08 |           psPenMode    — Word—Pen mode
+
+    SOA             psPenPat        32 bytes—Pen pattem
+
+    S2A 7           psPenMask     : 8 bytes—Pen mask
+
+
+
+
+Clarification
+
+QuickDraw pictures are described by a series of QuickDraw operation codes specifying
+the commands by whichthe picture was created. When these pictures are stored as data
+structures, the actual picture data (the operation codes) is preceded by control
+information, some of which may beofinterest to Apple IIGs developers. Figure F-2 shows
+someof this control information. Note that the layout of this control information is
+subject to change.
+
+
+
+    s     Figure F-2 QuickDraw picture header
+
+
+        $00   —       picSCB      —) Word—Picture's scan line control byte (high byteis 0)
+
+        $02 .        picFrame      - Rectangle—Picture’s boundary rectangle
+
+        SOA         picVersion    — Word—Version numberfor picture
+
+
+
+
+    F-20          Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 982
+folio: "G-46"
+---
+
+```
+/* Template for static text in main window */
+resource rControlTemplate        (PopUpTextID)      {
+      PopUpTextID,                    /* control id */
+      {2,4,48,460},                   /* control rectangle */
+      StatTextControl { {             /* control type */
+              ctlInactive,            /* flag */
+              fCtlProcRefNotPtr+RefIsResource,
+                                      /* more flags */
+              0,                      /* ref con */
+              PopUpTextID             /* title ref */
+      } };
+};
+
+/* The static text for List window */
+resource rTextForLETextBox2      (PopUpTextID)      {
+      "This window contains two pop-up menus. The first menu has three "
+      "items and is constrained to pop up inside the window. The "
+      "second has nine items and can pop up outside the window. The "
+      "first pop-up is a type 1 pop-up, and the second is a type 2. "
+};
+
+resource rControlTemplate        (PopUp1)       {
+      PopUpTextID,                    /* control id */
+      {50,50,0,0},                    /* control rectangle */
+      PopUpControl { {                /* control type */
+              fInWindowOnly,          /* flags */
+              fCtlProcRefNotPtr+RefIsResource,
+                                      /* more flags */
+              0,                      /* ref con */
+              0,                      /* title width */
+              PopUp1,                 /* menu ref */
+              PopUp1Item1             /* initial value */
+      } }
+};
+```

@@ -1,0 +1,44 @@
+#define LELinel                                     80
+#define LELine2                                     100
+#define LELine3                                     120
+#define LELeftl                                     10
+#define     LEWidth                                 200
+#define     LEHeight                                13
+#define LELeft2                                     220
+
+
+resource     rWindParaml   (LineEditWindow)              {
+       £Title+fMovetfZoomt+fGrowtfBScroll+fRScroll+fClose,
+                                      /*   frame bits */
+       LineEditWindow,                /*   title id */
+       0,                             /*
+                                           ref con */
+       {0,0,0,0},
+                                      /*   zoom rect */
+       0,                             /*   color table id */
+       {0,0},                         /*   origin */
+       {400,640},                     /*   data size */
+       {200,640},                     /*   max height-width */
+       {1,1},                         /*   scroll amount, hor,ver */
+       {0,0},                         /*
+                                           page amount */
+       0,                             /*   winfo ref con */
+       0,                             /*
+                                           winfo height */
+       {50,50,120,260},               /*   window position */
+       infront,                       /*   wPlane */
+       LineEditWindow,                /*   control ref */
+       refIsResource*0x0100+resourceToResource
+                                      /*   descriptor */
+
+
+
+
+resource rpString      (LineEditWindow)         {
+       "Line Edit Window"
+
+
+
+
+G-36   Apple IIGS Toolbox Reference, Volume 3
+

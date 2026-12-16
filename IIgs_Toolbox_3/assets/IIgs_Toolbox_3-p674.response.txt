@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 674
+folio: "49-56"
+---
+
+### SuperBlock
+
+SuperBlock structures define linked lists of TextEdit control information items. These control information items may relate to styles or to line-start locations, and they are defined by the *SuperItem* substructure. A *SuperHandle* substructure provides address information into a chain of SuperBlock structures. The *TERecord* contains a number of *SuperHandles*. Figure 49-9 shows the layout of the SuperBlock structure.
+
+:::{record} SuperBlock layout
+:label: fig-super-block-layout
+- ["$00", long, nextHandle, "Handle to the next SuperBlock in this chain of blocks. A value of NIL indicates the end of the chain."]
+- ["$04", long, prevHandle, "Handle to the previous SuperBlock in this chain of blocks. A value of NIL indicates the beginning of the chain."]
+- ["$08", long, textLength, "The number of characters of text referred to by theItems."]
+- ["$0C", long, Reserved, ""]
+- ["$10", four words, theItems, "Array of SuperItems for this SuperBlock. The textLength field contains the total length of the characters defined by these items."]
+:::

@@ -1,0 +1,45 @@
+GetIndType              $211E
+
+Finds a resource type value by meansofits index. The index value corresponds to the
+1-relative position of the desired resource type amongall types in all resource files
+available to the calling program in its search sequence.
+Use this call to find every resource type in all files available to an application by repeatedly
+issuingthecall, incrementing the index value until the call returns resIndexRange.
+
+
+@ Note: This call can be very slow when you have manyresourcesor resourcefiles. Do not
+    issue this call in time-critical procedures.
+
+
+Parameters
+
+Stack before call
+
+
+       Previous contents
+              Space                 Word—Spacefor result
+            typelndex                Word—Index of type to find
+                                     <—SP
+
+Stack after call
+
+
+         Previous contents
+           resourceType              Word—Type matching index
+                                     <—SP
+
+
+
+Errors                  $1EO0A      §resIndexRange             Indexis out of range (no resource
+                                                               found).
+                        Memory Managererrors                   Returned unchanged.
+
+C                       extern pascal Word GetIndType (typeIndex) ;
+
+                        Word         typeIndex;
+
+
+
+
+ 45-46     Apple Ics Toolbox Reference, Volume 3
+

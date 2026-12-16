@@ -1,0 +1,19 @@
+leakTolPtr              Pointer to a structure that defines the colors to be covered. The
+                        structure contains a count word, indicating the numberof color
+                        entries in the table, and a color entry for each color to be leaked. Each
+                        color entry contains the offset into the color table for that color. Valid
+                        values in 640 pure moderangefrom 0 through3,inclusive; for 320
+                        mode and 640 dithered modevalid values range from 0 through 15,
+                        inclusive.
+
+
+ S00 |          count            Word—Countofcolor entries to follow
+
+ $02 :       colorEntries      : count words—Offsetinto colortable for each color
+     t                         j
+
+
+
+
+                                                      Chapter 44 QuickDraw II Auxiliary Update       44-7
+

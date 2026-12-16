@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 423
+folio: "41-17"
+---
+
+::::{routine} $0519 NSReset
+Resets the Note Synthesizer.
+
+:::{warning}
+An application must not make this call.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void NSReset ();
+:::
+::::

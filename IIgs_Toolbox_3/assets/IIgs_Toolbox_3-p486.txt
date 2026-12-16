@@ -1,0 +1,34 @@
+During a search, which happens on nearly every Resource Managertoolcall that accepts
+resource type and ID arguments, the Resource Managerstarts with the currentfile and
+searches through the chain until it either finds the desired resource or exhausts thefilelist.
+Notethat the search stops with the first occurrence of a matching resource; a second
+instance of a resource with the same ID and type will not be found unless your application
+asserts further control over the resource search sequence.
+The Resource Managerprovides tool calls that allow your program to control the search
+sequencefor the resourcefile chain. The Set CurResourceFile toolcall changes the
+current resourcefile, so that any resourcefile, including the System file, can be thefirstfile
+searched, thoughthe searchstill terminates when the Resource Managereither finds the
+desired resource or encounters the end ofthe file chain. The Set ResourceFileDepth
+tool call controls the numberoffiles the Resource Managersearchesbefore giving up. By
+using thesecalls, your program can fine-tune resource searches for performanceor can
+inhibit access to some resource files during some searches.
+
+
+
+Resource file layout and data structures
+
+This section describes the format of a resource file on disk. This information is intended
+only for application programmers whoare writing tools to create, delete, or edit resources
+in the resource fork.
+
+Figure 45-2 showsthe internal layoutof the resource fork of a file. The resource file header
+is the only data block that resides at a fixed location in the fork;it is always the first data
+item in the fork. Along with other control information, the resourcefile header contains
+the file offset to the resource map. The map,in turn,contains location and size
+information for each resource contained in thefile.
+
+
+
+
+45-14 Apple IIGs Toolbox Reference, Volume 3
+

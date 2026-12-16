@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 364
+folio: "40-22"
+---
+
+### midiNoteOn command
+
+Sends a MIDI NoteOn command on the channel number specified in `val1`. The note turned on is specified in two parts—a note number in the low byte and a velocity in the high byte.
+
+:::{grid}
+cmd | 11
+chord | 1
+val1 | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | Note number
+high | Velocity
+:::
+
+### midiPitchBend command
+
+Sends a MIDI Pitch Bend command to the channel specified by `val1`. The new pitch bend value is specified by the high word of the command, with the least significant byte of the value in the low byte and the most significant byte in the high byte.
+
+:::{grid}
+cmd | 16
+chord | 1
+val1 | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | Pitch bend least significant byte
+high | Pitch bend most significant byte
+:::
+
+### midiPolyKey command
+
+Sends a MIDI Polyphonic Key Pressure command on the channel number specified in `val1`. The note affected is specified as a note number in the low byte of the high word. Its new key pressure is in the high byte.
+
+:::{grid}
+cmd | 12
+chord | 1
+val1 | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | Note number
+high | Key pressure
+:::

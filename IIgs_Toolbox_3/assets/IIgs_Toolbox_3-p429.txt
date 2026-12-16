@@ -1,0 +1,46 @@
+NoteOn         $0B19
+
+Initiates the generation of a note on a specified generator. The genNumber parameter
+should be a value returned by the AllocGen call. The semitone parameteris a standard
+MIDI value from 0 to 127, where middle C is designated by the value 60. The volume
+parameteris a value from 0 to 127 that can be treated as synonymouswith MIDIvelocity.
+The value is copied into the generator control block andis used to scale the note’s
+amplitude. A change of 16 steps in this parameter specifies a change of6 decibels in
+amplitude. The instrumentPtr parameteris a pointer to an instrument. See “Instruments”
+earlier in this chapter for more information on the instrumentdata structure.
+
+
+@ Note: Experiment with the volume parameter and envelope amplitudes;if the sum of
+    these twovalues is too small, the note being played is inaudible even if everythingelse
+    is working correctly. The dynamic range of the DOCis 48 decibels.
+
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+         genNumber               Word—Generator number
+           semitone              Word—Desired pitch for note
+            volume               Word—Desired volume for note
+    — instrumentPtr —            Long—Pointer to instrumentto play note
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+
+                                 <—SP
+
+
+
+Errors                $1924   nsGenAlreadyOn              The specified note is already
+                                                          being played.
+
+
+
+
+                                                              Chapter 41    Note Synthesizer   41-23
+

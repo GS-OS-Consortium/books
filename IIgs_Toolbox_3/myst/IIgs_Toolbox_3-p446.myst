@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 446
+folio: "42-12"
+---
+
+::::{routine} $2813 PrGetPrinterDvrName
+Returns the name string for the currently selected printer driver.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, prtDvrNamePtr, "Pointer to printer driver name string (Pascal string)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer PrGetPrinterDvrName() ;
+:::
+::::

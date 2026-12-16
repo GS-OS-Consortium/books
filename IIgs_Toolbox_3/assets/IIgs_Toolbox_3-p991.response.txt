@@ -1,0 +1,42 @@
+---
+pdf_page: 991
+folio: "G-55"
+---
+
+```
+resource rControlTemplate      (TextEdit1)        {
+      TextEdit1,                       /* control id */
+      {50,4,100,460},                  /* control rectangle */
+      EditTextControl { {              /* control type */
+            0x0000,                    /*   flag   */
+            fCtlCanBeTarget+fCtlWantEvents+fCtlProcRefNotPtr,
+                                       /* more flags */
+            0,                         /* ref con */
+            fSmartCutPaste+fTabSwitch+fDrawBounds,
+                                       /* text flags */
+            {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
+                                       /* indent rect */
+            0xFFFFFFFF,            /* vert bar */
+            0,                     /* vert amount */
+            0,                     /* hor bar */
+            0,                     /* hor amount */
+            0,                     /* style ref */
+            dataIsPString+tRefIsResource*8,
+                                   /* text descriptor */
+            TextEdit1,             /* text ref */
+            0                      /* text length */
+      }};
+};
+
+resource rPString   (TextEdit1)    {
+      "This is a PString that you can edit."
+};
+
+resource rCString   (TextEdit1)    {
+      "This is a CString that you can edit."
+};
+
+resource rText   (TextEdit1)   {
+      "This is a text block that you can edit."
+};
+```

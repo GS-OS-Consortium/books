@@ -1,0 +1,30 @@
+Pop-up menus
+
+The Menu Managernow supports pop-up menus. Pop-up menusexist in a window,not in
+the menubar. Figure 37-3 shows a window with pop-up menus. The screen representation
+of a pop-up menuis a box with a drop shadowthat is one pixel thick. When the user clicks
+inside the pop-up box, the menu appears, with the current value highlighted underthe
+arrow, as shownin Figure 37-4. If the menuhasa title, thetitle is highlighted wheneverthe
+menuis visible.
+Pop-up menusworkin the same wayas other menus: the user can movethe pointerin the
+menu, select an item by positioning the pointer overit and clicking, or not select any item
+by dragging the pointer outside the menu. Pop-up menus support scrolling,if it is needed
+to view all the menu items. Pop-up menusare usefulfor setting values or choosing from
+lists of related values.
+Pop-up menussupport most of the standard features and calls available with standard
+menus:
+= Pop-up menuitems support keystroke equivalents, which are displayed in the menu
+   (Apple logo with character). Note that if a pop-up keystroke equivalentconflicts with
+    a standard menu equivalent, the pop-up menu maynotreceive the keystroke.
+    TaskMaster passes the keystroke to the system first, unless the tmcont rolKey flag in
+    the wmTaskMask field of the task record is set to 0 (do not pass keys to controls in
+    the active window).
+a Pop-up menu items can be dimmedto indicate that they are disabled and cannot be
+  chosen.
+= Eachitem in a pop-up menu canhaveits owntext style.
+
+
+
+
+ 37-8     Apple IIGS Toolbox Reference, Volume 3
+

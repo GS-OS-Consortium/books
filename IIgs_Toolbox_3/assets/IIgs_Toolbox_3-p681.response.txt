@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 681
+folio: "49-63"
+---
+
+::::{routine} $0222 TEStartUp
+Starts up the TextEdit Tool Set and prepares TextEdit for application use by allocating memory and formatting direct-page space. Applications must issue this call before any other TextEdit tool calls. Before exiting, applications that issue the {call}`TEStartUp` call must call {call}`TEShutDown` to shut down TextEdit.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "Application's user ID (obtained at program start time)"]
+- [word, directPage, "Address of one page of direct-page memory"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2201 | teAlreadyStarted | TextEdit has already been started.
+$220D | teNeedsTools | The Font Manager was not started.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void TEStartUp(userID, directPage) ;
+
+Word        userID, directPage;
+:::
+::::

@@ -1,0 +1,42 @@
+About the Note Sequencer
+The Note Sequenceris a collection of routines that implement a sequencerin the
+Apple IIGs. The sequenceris an interpreter for a simple music programming language
+designed to play music in the background.It can be used to play music from static file
+as long as any otheractive system tasks do not disable interrupts.
+
+This sequencer plays melodies by using data stored in a specific format. It does not
+provide the meansto create these data structures, and so an application must provide its
+owntools for building new sequences.
+The Note Sequencer works with the Note Synthesizer, and it can work with the MIDI Tool
+Set if you choose.
+
+
+@ Note: The Note Synthesizer, the Note Sequencer, and the MIDI ToolSet refer to the
+  software tools provided with the Apple IIGs, not to any separate instrument or
+    device. The MIDI tools are software tools for use in controlling external instruments,
+    which may be connected through a MIDIinterface device.
+
+The following list summarizes the capabilities of the Note Sequencer. The toolcalls are
+grouped according to function. Later sections of this chapter discuss the tool set in
+ greater detail and define the precise syntax of the Note Sequencertool calls.
+Routine                            Description
+
+ Housekeeping routines
+
+ SeqBoot Init                      Called only by the Tool Locator—must not be called by
+                                   an application
+ SeqStartUp                        Initializes the Note Sequencer for use by an application
+                                   and establishes the values of many important
+                                   operational parameters
+ SeqShutDown                       Informs the Note Sequencerthat an application is
+                                   finished using its tool calls
+ Seqversion                        Returns the Note Sequencer version number
+ SeqReset                          Called only when the system is reset—mustnotbe called
+                                   by an application
+ SeqStatus                         Returns the operational status of the Note Sequencer
+
+
+
+
+ 40-2.    Apple IIGs Toolbox Reference, Volume 3
+

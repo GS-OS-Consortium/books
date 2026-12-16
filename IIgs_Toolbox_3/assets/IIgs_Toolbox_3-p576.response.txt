@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 576
+folio: "47-22"
+---
+
+**pBlockPtr** Refers to a location in memory containing the new contents of the DOC registers for the specified generator.
+
+:::{record}
+- ["$00", word, oscGenType, "see below"]
+- ["$02", byte, freqLow1, "Frequency Low register for first oscillator"]
+- ["$03", byte, freqHigh1, "Frequency High register for first oscillator"]
+- ["$04", byte, vol1, "Volume register for first oscillator"]
+- ["$05", byte, tablePtr1, "Waveform Table Pointer register for first oscillator"]
+- ["$06", byte, control1, "Control register for first oscillator"]
+- ["$07", byte, tableSize1, "Table-size register for first oscillator"]
+- ["$08", byte, freqLow2, "Frequency Low register for second oscillator"]
+- ["$09", byte, freqHigh2, "Frequency High register for second oscillator"]
+- ["$0A", byte, vol2, "Volume register for second oscillator"]
+- ["$0B", byte, tablePtr2, "Waveform Table Pointer register for second oscillator"]
+- ["$0C", byte, control2, "Control register for second oscillator"]
+- ["$0D", byte, tableSize2, "Table-size register for second oscillator"]
+:::
+
+**oscGenType** Specifies the generator whose oscillators are to be written, along with other generator control block (GCB) information (see Chapter 41, “Note Synthesizer,” in this book for detailed information on the format and content of the GCB).
+bit 15 Determines whether to set DOC registers for the first oscillator.<br>0 = Do not set the registers<br>1 = Set the registers
+bit 14 Determines whether to set DOC registers for the second oscillator.<br>0 = Do not set the registers<br>1 = Set the registers
+bits 13-12 Reserved; must be set to 0.
+bits 11–8 Specify the generator number for the operation. Valid values lie in the range from $0 through $F.
+bits 7–4 Reserved; must be set to 0.
+bits 3–0 Specify who is using the generator.<br>$0 = Invalid value<br>$1 = Free-form synthesizer<br>$2 = Note Synthesizer<br>$3 = Reserved<br>$4 = MIDI<br>$5–$7 = Reserved<br>$8–$F = User-defined

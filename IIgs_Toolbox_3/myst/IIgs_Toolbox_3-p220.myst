@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 220
+folio: "344"
+---
+
+## New LineEdit call
+
+This new LineEdit tool call returns the address of the current LineEdit control definition procedure.
+
+::::{routine} $2414 GetLEDefProc
+Returns the address of the current LineEdit control definition procedure. When the Control Manager starts up, the system issues this call to obtain the address of the LineEdit control definition procedure. This call is not intended for application use.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, defProcPtr, "Pointer to LineEdit control definition procedure"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetLEDefProc();
+:::
+::::

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 99
+folio: "28-39"
+---
+
+::::{routine} $2B10 SetCtlID
+Sets the `ctID` field in the control record of a specified control. The `ctID` field is an application-defined tag for a control. Your application can use this field in many ways. For example, since the value of `ctID` is known at compile time, you can construct efficient routing code for handling control messages for many different controls.
+
+Use the {call}`GetCtID` Control Manager call to retrieve the contents of this field.
+
+If the specified control is not an extended control, an error is returned.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newID, "New `ctID` value for the control"]
+- [long, ctlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1004 | noCtlError | No controls in window.
+$1007 | notExtendedCtlError | Action valid only for extended controls.
+:::
+
+:::{c}
+extern pascal void SetCtlID(newID, ctlHandle);
+
+Long             newID;
+Handle           ctlHandle;
+:::
+::::

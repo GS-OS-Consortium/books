@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 870
+folio: "E-40"
+---
+
+#### TextEdit control template
+
+Figure E-18 shows the template that defines a TextEdit control. For more information about TextEdit controls, see “TextEdit Control” in Chapter 28, “Control Manager Update,” in this book.
+
+:::{record} Control template for TextEdit controls
+:label: fig-control-template-for-textedit-controls
+- ["$00", word, pCount, "Parameter count for template: 7 to 23"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "editTextControl=$85000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, textFlags, "Specific TextEdit control flags (see below)"]
+- ["$1E", four words, *indentRect, "Text indentation from control rect (optional)"]
+- ["$26", long, *vertBar, "Handle to vertical scroll bar for control (optional)"]
+- ["$2A", word, *vertAmount, "Vertical scroll amount, in pixels (optional)"]
+- ["$2C", long, *horzBar, "Reserved; must be set to NIL (optional)"]
+- ["$30", word, *horzAmount, "Reserved; must be set to 0 (optional)"]
+- ["$32", long, *styleRef, "Reference to initial style information for text (optional)"]
+- ["$36", word, *textDescriptor, "Format of initial text and textRef (optional)"]
+- ["$38", long, *textRef, "Reference to initial text for edit window (optional)"]
+- ["$3C", long, *textLength, "Length of initial text (optional)"]
+- ["$40", word, continued, ""]
+:::

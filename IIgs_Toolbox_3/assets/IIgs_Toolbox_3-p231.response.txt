@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 231
+folio: "35-11"
+---
+
+::::{routine} $151C SortList2
+Alphabetizes a specified list by rearranging the array of member records. This call accepts a control handle and a pointer to a custom comparison routine as input.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, comparePtr, "Pointer to comparison routine; NIL for standard compare"]
+- [long, ctlHandle, "Handle of the list control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SortList2(comparePtr, ctlHandle) ;
+
+Pointer comparePtr;
+Handle ctlHandle;
+:::
+::::

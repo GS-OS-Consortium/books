@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 670
+folio: "49-52"
+---
+
+**mouseKind** Type of last click.
+:::{grid}
+0 | Single click
+1 | Double click
+2 | Triple click
+:::
+
+**lastClick** Location of last user click.
+
+**savedHPos** Cached horizontal character position. TextEdit uses this value to manage where it should display the caret on a line when the user presses the up or down scroll arrow.
+
+**anchorPoint** The character from which the user began to select text for the current selection. When TextEdit expands the current selection (as a result of user keyboard or mouse commands, or at the direction of a custom keystroke filter procedure), it always does so from the anchorPoint, not from selectionStart or selectionEnd.

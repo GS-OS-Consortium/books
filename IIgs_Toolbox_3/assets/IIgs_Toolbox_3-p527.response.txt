@@ -1,0 +1,20 @@
+---
+pdf_page: 527
+folio: "45-55"
+---
+
+:::{errors}
+$1E03 | resNoConverter | No converter routine found for resource type.
+$1E06 | resNotFound | Specified resource not found.
+GS/OS errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal Long LoadAbsResource (loadAddress,
+              maxSize,     resourceType,         resourceID);
+
+Word          resourceType;
+Long          loadAddress,      maxSize,        resourceID;
+:::
+
+**loadAddress:** Specifies the memory location at which the Resource Manager is to load the resource. If your program passes a NIL value, the Resource Manager uses the address stored in the resHandle field of the appropriate entry in the resource index.

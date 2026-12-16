@@ -1,0 +1,39 @@
+Size box control template
+
+Figure 28-15 showsthe template that defines a size box control.
+
+
+a Figure 28-15              Control template for size box controls
+
+ $00           pCount       —| Word—Parameter countfor template: 6 or 7
+ $02                        4
+       —         ID         — Long—Application-assigned control ID
+
+ $06            rect            : Rectangle—Boundary rectangle for control
+ SOE -                      =
+     —        procRef       + Long—growCont rol =$88000000
+
+ $12            flag        — Word—Highlight and controlflags for control
+ $14         moreFlags      — Word—Additional controlflags
+ $16 -                      -
+     —         refCon       —| Long—Application-defined value
+
+ $1A                        4
+       -   *colorTableRef   —{ Long—Reference to colortable for control (optional)
+
+
+
+
+Defined bits for flag are
+Reserved                         bits 15-8       Mustbe setto 0.
+ctlinvis                         bit 7           0 = Visible, 1 = Invisible.
+Reserved                         bits 6-1        Mustbesetto 0.
+fCallWindowMgr                   bit 0           0 = Just highlight control,
+                                                 1 = Call GrowWindow and SizeWindow to
+                                                 track this control.
+
+
+
+
+                                                                 Chapter 28 Control Manager Update   28-71
+

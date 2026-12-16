@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 848
+folio: "E-18"
+---
+
+Defined bits for flag are
+
+`ctlHilite`                   bits 15–8 Sets the `ctlHilite` field of the control record.
+`ctlInvis`                    bit 7     0 = Visible, 1 = Invisible.
+`Reserved`                    bits 6–3 Must be set to 0.
+`showBorder`                  bit 2     0 = Show border, 1 = No border.
+`buttonType`                  bits 1–0  Defines button type.
+                                       00 = Single-outlined, round-cornered button
+                                       01 = Bold-outlined, round-cornered button
+                                       10 = Single-outlined, square-cornered button
+                                       11 = Single-outlined, square-cornered, and drop-
+                                       shadowed button

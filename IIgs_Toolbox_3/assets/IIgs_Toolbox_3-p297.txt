@@ -1,0 +1,33 @@
+>                 The variable "MidiDP2" must contain the
+     IMPORTANT NOTE:
+  address of the second page of bank zero memory allocated for
+  the MIDI Tool Set’s direct page. If MidiStartUp is given
+> a starting address of X, then MidiDP2 = X + $100.
+
+
+MidiWriteGlue      jsl MidiWriteGluel    ; push an extra RTL
+;                                             address
+                       rtl
+    MidiWriteGluel lda MidiWriteAddrtl    ;   simulate a tool set call
+                   pha                   =e   to MidiWritePacket
+                   phb
+                   lda MidiWriteAddr
+                   sta l1,s
+                   lda MidiDP2           ~e   the A register must
+e
+a
+                                              contain the address of
+e
+a
+                                              the MIDI Tool
+°
+,
+                                              Set’s direct page address
+GlueReturn         rtl
+MidiWriteAddr      ds    4
+
+
+
+
+                                                    Chapter 38 MIDI Tool Set   38-21
+

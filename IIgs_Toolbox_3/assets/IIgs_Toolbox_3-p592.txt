@@ -1,0 +1,53 @@
+CancelBut320
+              dc.w       4                              sitem #
+              dc.w       97,160,109,255                 ;darect
+              dc.w       ButtonItem                     s;type of item
+              dc.1       CancelStr                      ;item descriptor
+              dc.w       0,0                            s;item value & bit flags
+              dce.l      0                              ;color table ptr   (nil is default)
+
+
+Scro11320
+=e
+
+
+
+me     SPECIAL NOTE:         Scroll items are no longer used by the new calls,          since
+me        the List Manager takes care of all scroll “stuff.” In single-file
+=e        Get    calls   (also any OLD call),       this item is simply ignored and its
+Ne        pointer is left out of the header when copied to RAM. However,                  in
+"ee       Multi-Get calls,        this item IS used for the Accept button. The
+we        following is the recommended content for the Accept button:
+we
+
+
+              dc.w       5                              ;item #   (see SPECIAL NOTE)
+              dc.w       118,160,130,255                ;drect
+              dc.w       ButtonItem                     s; type
+              dc.l       AcceptStr                      zitem descriptor
+              dc.w       0,0                            ;item value and bit flags
+              dc.l       0                              ;color table
+
+
+Path320
+              dc.w       6                              zitem #
+              dc.w       14,06,26,256                   ;drect
+              dc.w       UseriItem                      ; type
+              dc.l       PathDraw                       ;item descriptor
+              dc.w       0,0                            zitem value and bit flags
+              dc.l1      0                              ;color table
+
+
+     Files320
+              dc.w       7                              sitem #
+              dc.w       27,05,109,140                  sboundary rect for list manager
+              dc.w       UserItem+ItemDisable           ;type
+              dc.l       0                              sitem descriptor
+              dc.w       0,0                            zitem value and bit flags
+              de.l       0                              color table
+
+
+
+
+      48-16    Apple IIGs Toolbox Reference, Volume 3
+

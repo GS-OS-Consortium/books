@@ -1,0 +1,27 @@
+Sample code
+
+This assembly-language code sample demonstrates the use of the FFStart Soundtoolcall.
+               PushWord        chanGenType          Ve   Set generator for FFSynth
+               PushLong    #STParamBlk             me    Address of param block
+               _FFStartSound                       =e    Start free-form synth
+
+
+ChanGenType DC.W $0201                                   Generator 2,     FFSynth
+
+
+STParamBlk     DS.L 1                              =e    Store the address of the
+                                                   me      sound in system memory here
+               Entry           WaveSize
+WaveSize       DS.W 1                              ™e    Store the number of pages to
+                                                   ™e     play here
+Freq           DC.W $200                           me    A9 set for each sample once
+Start          DC.W $8000                          ve    Start at beginning
+Size           DC.W $6                             me    16k buffers
+Nxtwave        DC.L $0                             we    No new param block
+Vol            DC.W SFF                            me    Maximum volume
+
+
+
+
+                                                        Chapter 47 Sound Tool Set Update   47-5
+

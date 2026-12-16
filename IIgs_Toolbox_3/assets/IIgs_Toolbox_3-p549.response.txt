@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 549
+folio: "45-77"
+---
+
+## Resource Manager summary
+
+Tables 45-1, 45-2, and 45-3 summarize the constants, data structures, and error codes (respectively) used by the Resource Manager.
+
+:::{table} Resource Manager constants
+| Name | Value | Description
+| **mapFlag values** | |
+| mapChanged | $0002 | Set to 1 if the map has changed and must be written to disk.
+| **resAttr flag values** | |
+| resChanged | $0020 | Set to 1 if the resource has changed and must be written to disk.
+| resPreLoad | $0040 | Set to 1 if {call}`OpenResourceFile` should be used to load the resource into memory.
+| resProtected | $0080 | Set to 1 if the resource should never be written to disk.
+| resAbsLoad | $0400 | Set to 1 if the resource should be loaded at an absolute memory location.
+| resConverter | $0800 | Set to 1 if a converter routine is required as the resource is loaded into memory or written to disk.
+| resMemAttr | $C31C | Flags passed to the {call}`NewHandle` Memory Manager tool call when memory is allocated for the resource.
+| **System file ID** | |
+| sysFileID | $0001 | File ID of the system resource file.
+:::

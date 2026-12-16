@@ -1,0 +1,35 @@
+a    Figure 39-1 Queue headerlayout
+
+    $00
+      —         Reserved      Long—Link to next item in queue—set by queue handler
+
+    $04 L       Reserved   —| Word—Reserved for system use
+    $06        signature   + Word—vValidates header—mustbe set to SA55A
+
+
+
+
+Application data immediately follows the header.
+See “New Miscellaneous ToolSet Calls” later in this chapter for details on AddTOQueue
+and DeleteFromQueue.
+
+
+
+Interrupt state information
+
+The Miscellaneous Tool Set now providesa setof calls (Get InterruptState and
+SetInterruptState)that allow you to obtain interrupt-time system state
+information. Thesecalls should be particularly useful to developers of debuggers or
+interrupt handlers. With these new calls, your program can get or set system interruptstate
+information.
+All these new calls use a standard interruptstate record. Note that the tool calls have been
+designed to support an extensible state record. In the future, the record may grow in size,
+but existing program code shouldstill work.
+Figure 39-2 showsthe format of the interrupt state record. For more information about
+any of these registers, see the Apple Ilcs Firmware Reference.
+
+
+
+
+394         Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,50 @@
+1   miInputChars
+               Returns the numberof bytes of MIDI data waiting in the input buffer. On
+               return, infoResult contains the numberof bytes of MIDI data currently
+               stored in the input buffer, including any time-stamp and length data (6
+               bytes per packet), error codes, and up to 12 bytes of extra space at the
+               end of the buffer due to call latency. It is therefore only a rough estimate
+               of the numberofbytes in the buffer. Your application can use this call to
+               monitor whether the input buffer is large enough.
+
+               Errors
+
+               $2007          miNoBufErr         No buffer allocated.
+
+2   miOutputChars
+               Returns the numberof bytes of MIDI data waiting in the output buffer.
+               Onreturn, infoResult contains the numberofbytes waiting to be
+               transmitted from the MIDI output buffer, including time-stamp and
+               length data (6 bytes per packet), error codes, and upto 12 bytes of extra
+               space at the endof the buffer due to call latency.It is therefore only a
+               rough estimate of the numberof bytes in the buffer. Your application
+               can use this call to monitor whether the output bufferis large enough.
+
+               Errors
+
+               $2007          miNoBufErr         No buffer allocated.
+
+    miMaxInChars
+               Returns the largest numberof bytes that were stored in the input buffer
+               since the last miMaxInChars call or since the buffer was last flushed.
+               This call is especially useful for deriving statistics on buffer utilization.
+
+               Errors         None
+
+    miMaxOutChars
+               Returns the largest numberof bytes that were stored in the output buffer
+               since the last miMaxOutChars call or since the output buffer waslast
+               flushed. This call is especially useful for deriving statistics on buffer
+               utilization.
+
+               Errors         None
+
+               Not yet implemented
+
+               Not yet implemented
+
+
+
+
+                                                                 Chapter 38    MIDI Tool Set   38-47
+

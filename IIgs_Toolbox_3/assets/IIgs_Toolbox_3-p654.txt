@@ -1,0 +1,46 @@
+textFlags         Specific TextEdit control flags. Valid values for text Flags are as
+                  follows:
+
+fNotControl                  bit 31     Indicates whether the TextEdit record to be
+                                        created is a control.
+                                        0 = TextEdit record is a control
+                                        1 = TextEdit record is not a control
+£fSingleFormat               bit 30     Mustbesetto 1.
+fSingleStyle                 bit 29     Allows youto restrict the style options available
+                                        to the user.
+                                        0 = Do notrestrict the numberofstyles in the text
+                                        1 = Allow only onestyle in the text
+fNoWordWrap                  bit 28     Allows you to control TextEdit word wrap
+                                        behavior.
+                                        0 = Perform word wrapto fit the ruler
+                                        1 = Do not use word wrap; break lines only on
+                                        CR ($0D) characters
+fNoScroll                    bit 27     Controls user access to scrolling.
+                                        0 = Allow scrolling
+                                        1 = Do not allow either manual or automatic
+                                        scrolling
+fReadOnly                    bit 26     Restricts the text in the windowto read-only
+                                        operations (copying from the windowisstill
+                                        allowed).
+                                        0 = Editing permitted
+                                        1 = No editing allowed
+fSmartCutPaste               bit 25     Controls TextEdit support for smart cut and
+                                        paste.
+                                        0 = Do notuse smart cut and paste
+                                        1 = Use smart cut and paste
+fTabSwitch                   bit 24     Defines behavior of the Tab key.
+                                        0 = Tab inserted in TextEdit document
+                                        1 = Tab to next control in the window
+fDrawBounds                  bit 23     Tells TextEdit whether to draw a box around
+                                        the edit window,just inside boundsRect—
+                                        the penfor this box is two pixels wide and one
+                                        pixel high.
+                                        0 = Do notdraw rectangle
+                                        1 = Draw rectangle
+fColorHilight                bit 22     Must besetto 0.
+
+
+
+
+49-36   Apple IIGS Toolbox Reference, Volume 3
+

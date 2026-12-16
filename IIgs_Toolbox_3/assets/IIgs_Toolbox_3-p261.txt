@@ -1,0 +1,19 @@
+italic             bit 1       Indicates whether item is italicized.
+                               0 = Notitalicized
+                               1 = Italicized
+bold               bit 0       Indicates whether item is in boldface.
+                               0 = Not bold
+                               1 = Bold
+
+itemTitleRef   Referenceto thetitle string of the menu item. The tit leRefType
+               bits in itemFlag indicate whether itemTitleRef contains a
+               pointer, a handle,or a resource ID. If itemTitleRef is a pointer,
+               then thetitle string must be a Pascal string. Otherwise, the Menu
+               Managercanretrieve the string length from control information in the
+               handle.
+
+
+
+
+                                                   Chapter 37 Menu Manager Update     37-17
+

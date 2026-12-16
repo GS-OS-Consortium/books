@@ -1,0 +1,49 @@
+OpenResourceFile                    SOAIE
+
+Opensa specified resource file, making it the currentfile, and returns a uniquefile ID to
+the calling program. Your program specifies the class 1 GS/OS pathnameto the desired
+resourcefile. The Resource Managerloads the resource map into memory,along with any
+resources marked to be preloaded (resPreLoadflag is set to 1 in the attributes word for
+the resource).
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+              Space                  Word—Spaceforresult
+           openAccess                Word—File access
+    — resourceMapPtr —               Long—Pointer to resource map in memory
+
+    -      fileName         -       Long—Pointer to GS/OSclass 1 pathnameofresourcefile
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+             fileID                 Word—ID of open resource file
+                                    <—SP
+
+
+
+Errors                $1E06     resNotFound                Specified resource not found.
+                      $1E09     resNoUniqueID              No more resource IDs available.
+                      $1EOB     resSysIsOpen               System resourcefile is already
+                                                           open.
+                      GS/OSerrors                          Returned unchanged (EOFif
+                                                           empty fork).
+                      Memory Managererrors                 Returned unchanged.
+
+C                     extern pascal Word OpenResourceFile (openAccess,
+                                    resourceMapPtr,     fileName) ;
+
+                      Word          openAccess;
+                      Pointer       resourceMapPtr,     fileName;
+
+
+
+
+                                                             Chapter 45 Resource Manager     45-46]
+

@@ -1,0 +1,27 @@
+---
+title: Extended scroll bar control record
+pdf_page: 172
+folio: "28-112"
+---
+
+Figure 28-27 shows the format of the extended control record for scroll bar controls.
+
+:::{record} Extended scroll bar control record
+:label: fig-extended-scroll-bar-control-record
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", four words, ctlRect, "Rectangle—Scroll bar boundary rectangle"]
+- ["$10", byte, ctlFlag, "Style of scroll bar"]
+- ["$11", byte, ctlHilite, "Current type of highlighting"]
+- ["$12", word, ctlValue, "Thumb position between 0 and (dataSize - viewSize)"]
+- ["$14", long, ctlProc, "scrollControl=$86000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "High-order word= dataSize, low-order word= viewSize"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Optional color table reference; NIL if none"]
+- ["$28", four words, thumbRect, "Rectangle—Defines thumb rectangle"]
+- ["$30", four words, pageRegion, "Rectangle—Defines page region, thumb bounds"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::

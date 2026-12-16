@@ -1,0 +1,48 @@
+Your application does not need to do anything if the user presses a key, presses the mouse
+button, or chooses a command from a menu. TaskMaster and the TextEdit control
+definition procedure handle all these standard events. The Window Manager disposes of
+the TextEdit control when your application closes its window.
+
+However, your program does give up someflexibility in exchangefor the simplicity of this
+approach. To exert more control over the TextEdit record, you may choose to create a
+TextEdit control and managethat control in your program, rather than with TaskMaster.
+Your program wouldthen issue the GetNext Event Window Managercall to trap user
+actions and then process those actions accordingly. The following pseudocode shows
+sample logic for this approach:
+
+Initialize all the tools including TextEdit.
+Create a new window.
+Call NewControl2 or TENew to allocate a new TextEdit control.
+while( quitFlag        != TRUE )
+        {
+                Call TEIdle. This causes the cursor to blink and performs
+                      background tasks.
+                Call GetNextEvent.
+                Switch theEvent.what
+                {
+                case updateEvent:
+                         Call DrawControls. This draws the TextEdit control
+                                  (and all others in the window).
+                case mouseDownEvent:
+                         Call FindWindow.       This determines where in the
+                                  desktop the mouse was clicked.
+                         if( FindWindow returned inMenu )
+                         {
+                                  call MenuSelect.      This tracks the menu and
+                                         returns which item the user clicked in.
+                                  switch theMenuItem
+                                  {
+                                  case CutItem:
+                                         Call TECut. This tells TextEdit to cut
+                                                 the current selection into the
+                                                 Clipboard.
+                                  case CopyItem:
+                                        Call TECopy.      This tells TextEdit to copy
+                                                 the current selection into the
+                                                 Clipboard.
+
+
+
+
+                                                            Chapter 49 TextEdit Tool Set     49-7
+

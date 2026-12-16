@@ -1,0 +1,40 @@
+TEStartUp $0222
+
+Starts up the TextEdit Tool Set and prepares TextEdit for application use by allocating
+memory and formatting direct-page space. Applications must issue this call before any
+other TextEdit tool calls. Before exiting, applications that issue the TEStartUpcall must
+call TEShut Downto shut down TextEdit.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+             userID                Word—Application’s user ID (obtained at program start time)
+           directPage              Word—Address of one page ofdirect-page memory
+                                   <—SP
+
+Stack after call
+
+
+    |   Previous contents |
+
+    |                        |     <—SP
+
+
+
+Errors                $2201      teAlreadyStarted         TextEdit has already been
+                                                          started.
+                      $220D      teNeedsTools             The Font Manager was not
+                                                          started.
+                      Memory Managererrors                Returned unchanged.
+
+C                     extern pascal void TEStartUp(userID,            directPage) ;
+
+                      Word        userID,    directPage;
+
+
+
+
+                                                             Chapter 49 TextEdit Tool Set   49-63
+

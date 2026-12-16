@@ -1,0 +1,30 @@
+Error corrections
+
+This section documents errors in Chapter 4, “Control Manager,” in Volume1 of the Toolbox
+Reference.
+a Thecolortable for the size box control in the Toolbox Referenceis incorrect. The
+   correct table follows, with new information in boldface.
+        growOutline              word              Outline color
+                                                   bits 15-8        = zero
+                                                   bits 7-4         = outline color
+                                                   bits 3-0         = Zero
+        growNorBack              word              Colorof interior when not highlighted
+                                                   bits 15-8        = Zero
+                                                   bits 7-4         = background color
+                                                   bits 3-0        = icon color
+        growSelBack              word              Color of interior when highlighted
+                                                   bits 15-8       = zero
+                                                   bits 7-4         = background color
+                                                   bits 3-0         = icon color
+= A statement on page 4-76 of the Toolbox Reference, in the section that covers the
+  SetCtlParams Call, is not strictly accurate. The statementthat the call “sets new
+   parameters to the control's definition procedure” is misleading; the call does notset
+   the parametersdirectly. Rather, it sends the new parameters to the control’s definition
+   procedure, unlike Set Ct 1Value, which actually sets the appropriate value in the
+   control record and then passes the valueto the definition procedure.
+
+
+
+
+ 28-2     Apple IIGs Toolbox Reference, Volume 3
+

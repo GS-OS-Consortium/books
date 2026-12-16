@@ -1,0 +1,41 @@
+resource     rWindParaml    (TextEditWindow)   {
+          fTitle+fMove+fZoom+fGrowt+fBScrol1l+fRScroll+fClose,
+                                     /* frame bits */
+      TextEditWindow,                /* title id */
+      0,                             /* ref con */
+          {0,0,0,0}    ,             /* zoom rect */
+      0,                            /* color table id */
+      {0,0},                        /* origin */
+          {400,640},                /* data size */
+          {200,640},                /* max height-width */
+      {1,1},                        /*   scroll amount, hor,ver */
+      {0,0},                        /*   page amount */
+      0,                            /*   wInfo ref con */
+      0,                            /*   wInfo height */
+      {50,50,120, 260},             /* window position */
+      infront,                      /* wPlane */
+      TextEditWindow,               /* control ref */
+      refIsResource*0x0100+resourceToResource
+                                    /* descriptor */
+
+
+
+
+resource rpString      (TextEditWindow)    {
+      "TextEdits Window"
+
+
+
+
+resource    rControlList    (TextEditWindow)   {
+      {
+               TextEditTextID,
+               TextEdit2,
+               TextEditl,
+               0
+
+
+
+
+                                               Appendix G   Toolbox Code Example   G-53
+

@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 237
+folio: "36-5"
+---
+
+*stage*       Indicates the stage of the low-memory condition. This flag allows the routine to determine whether this is the first or second invocation for this condition. If the field is set to 0, then this is the first invocation, and the Memory Manager has not done anything else. If the field is set to 1, then this is the second invocation for this low-memory condition, and the Memory Manager reports an out-of-memory condition to the calling application if it cannot find enough memory to satisfy the request.
+
+The out-of-memory routine must strip off the input parameters and return the number of bytes freed in the space provided. On exit, therefore, the routine should format the stack as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, amountFreed, "Number of bytes of memory freed by routine"]
+- [three bytes, RTLAddr, "Return address"]
+- sp
+:::

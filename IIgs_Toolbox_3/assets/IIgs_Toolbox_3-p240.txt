@@ -1,0 +1,52 @@
+me
+
+
+; Since we know that we have not freed the reserve memory yet,
+=e                 we will do so now and set the flag.
+me
+
+
+                   PushLong >ResvHand           ; handle to our reserve space
+                   _DisposeHandle               z and dispose of it
+
+                   lda #SFFFF                   7;    now set our flag to true
+                   sta >OOMFlag                 ;     so that the event loop knows low mem
+
+
+                   lda #$4000                   ;     and signal the memory manager how
+                   Sta Result,s                 ; Much mem we freed
+Se
+
+
+se     Now return to the memory manager                first   adjusting the   stack to   remove
+(t    he
+ =e                 passed params.
+
+
+ OOMEnd
+                    LongA Off               7; turn on 8-bit accumulator
+                    SEP #$20
+
+
+                    pla                     ;        load the return address for safe
+                    ply                     ; keeping for a sec
+
+
+                    plx                     ;        now pull off 6 bytes of parameters
+                    plx
+                    plx
+
+
+                    phy                     ; put the return addr back
+                    pha
+                    LongA On                * turn on 16-bit accumulator
+                    REP #$20
+
+
+                    RTL                     7 and return
+
+
+
+
+      36-8   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,39 @@
+Real-time commandroutine
+
+When the MIDI Tool Set receives MIDI real-time commands, it calls this service routine.
+The service routine must not enable interrupts, andif it runs longer than 300 microseconds,
+it mustcall the MIDI polling vector at least every 270 microseconds. The only MIDIcalls
+that the service routine should make are MidiReadPacket and MidiWritePacket.
+Real-time MIDI data is passed to the service routine in the low-order byte of a word on
+the stack above the RTL address. This word must remain on the stack. When the service
+routineis called, the data bankregister is set to the value it had when MidiStartUp was
+called, but the direct-page register points to one of the MIDI ToolSet’s direct pages and
+must be preserved.
+You set the vectorto this routine with the miSetRTVec function of the MidiControl
+tool call.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+            MIDIData              Word—Low-order byte contains MIDI real-time data
+     — returnAddress -            3 bytes—RTL address
+
+                                  <—S§P
+
+Stack after call
+
+
+         Previous contents
+
+            MIDIData              Word—Low-order byte contains MIDI real-time data
+     — returnAddress -             3 bytes—RTL address
+                                   <—SP
+
+
+
+
+ 38-10     Apple IIGs Toolbox Reference, Volume 3
+

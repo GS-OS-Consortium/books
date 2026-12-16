@@ -1,0 +1,13 @@
+---
+title: Clarifications
+pdf_page: 935
+folio: "F-27"
+---
+
+### Clarifications
+
+This section elaborates on topics addressed in Volume 2 of the *Toolbox Reference*.
+
+- Window title strings should always contain leading and trailing space characters. This spacing is especially important for windows with a lined window bar because, without the spaces, the line pattern runs into the title text. Also, because window editor desk accessories may allow the user to change the title bar pattern without making the change known to your application, you should pad your window titles with spaces even if you use black title bars.
+
+- Table 25-6 on page 25-43 of the *Toolbox Reference* contains misleading labels. Note that in this table byte 1 refers to the high-order byte of the long that defines the desktop pattern, and byte 4 refers to the low-order byte.

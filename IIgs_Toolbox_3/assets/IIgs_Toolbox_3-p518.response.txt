@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 518
+folio: "45-46"
+---
+
+::::{routine} $211E GetIndType
+Finds a resource type value by means of its index. The index value corresponds to the 1-relative position of the desired resource type among all types in all resource files available to the calling program in its search sequence.
+
+Use this call to find every resource type in all files available to an application by repeatedly issuing the call, incrementing the index value until the call returns `resIndexRange`.
+
+:::{note} Note
+This call can be very slow when you have many resources or resource files. Do not issue this call in time-critical procedures.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, typeIndex, "Index of type to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resourceType, "Type matching index"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E0A | resIndexRange | Index is out of range (no resource found).
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal Word GetIndType (typeIndex) ;
+
+Word         typeIndex;
+:::
+::::

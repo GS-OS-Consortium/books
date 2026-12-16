@@ -1,0 +1,45 @@
+Apple Desktop Bus
+
+The following sections correct errors or omissions in Chapter 3, “Apple Desktop Bus
+Tool Set,” in Volume1 of the Toolbox Reference.
+
+
+Error corrections
+
+The parametertable for the ReadKeyMicroData toolcall ($0A09) in Volume 1 of the
+Toolbox Reference incorrectly describes the format of the readconfig command ($0B).
+The description should beas follows:
+
+Command          dataLength      Name             Action
+
+$0B              3                readConfig Read configuration; dataPtrrefers to a
+                                                   3-byte data structure.
+                                                   Byte ADB keyboard and mouse
+                                                           addresses.
+                                                           Low nibble = keyboard
+                                                           High nibble = mouse
+                                                   Byte Keyboard layout and display
+                                                           language.
+                                                           Low nibble = keyboard layout
+                                                           High nibble = display language
+                                                   Byte    Repeat rate and delay.
+                                                           Low nibble = repeatrate
+                                                           High nibble = repeat delay
+The description of this configuration record is also wrongin the tool set summary. The
+following list correctly describes ReadConfigRec,the configuration record for the
+ReadKeyMicroData toolcall.
+
+Name                   Offset       Type          Definition
+
+rcADBAddr              $0000         Byte         ADBkeyboard and mouse addresses.
+                                                   Low nibble = keyboard
+                                                   High nibble = mouse
+rcLayoutOrLang         $0001         Byte         Keyboard layout anddisplay language.
+                                                  Low nibble = keyboard layout
+                                                  High nibble = display language
+
+
+
+
+F-2      Apple IIGS Toolbox Reference, Volume 3
+

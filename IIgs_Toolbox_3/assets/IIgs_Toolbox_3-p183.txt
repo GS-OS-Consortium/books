@@ -1,0 +1,47 @@
+fDrawBounds                bit 23        Indicates whether TextEdit will draw a box
+                                         around the edit window,just inside ct 1Rect
+                                         (the penforthis rectangle is 2 pixels wide and 1
+                                         pixel high).
+                                         0 = Do not draw rectangle
+                                         1 = Draw rectangle
+fColorHilight              bit 22        Mustbesetto 0.
+fGrowRuler                 bit 21        Indicates whether TextEdit will resize the ruler
+                                         in responseto the user's resizing of the edit
+                                         window.If this bit is set to 1, TextEdit
+                                         automatically adjusts the right margin value for
+                                         the ruler.
+                                         0 = Do notresize the ruler
+                                         1 = Resize the ruler
+fDisableSelection          bit 20        Controls whether user can select text.
+                                         0 = User can select text
+                                         1 = User cannotselect text
+fDrawInactiveSelection
+                           bit 19        Controls how inactive selected text is
+                                         displayed.
+                                         0 = TextEdit does nothing special when
+                                         displaying inactive selections
+                                         1 = TextEdit draws a box around inactive
+                                         selections
+Reserved                   bits 18-0     Mustbe set to 0.
+textLength         Number ofbytes of text in the record. Your program must not modify
+                   this field.
+blockList          Cachedlink into the linkedlist of Text Block structures, which
+                   contain the actual text for the record. The actual Text List structure
+                   resides here. Your program must not modify this field.
+
+Valid values for ct IMoreF lags are
+
+fCtlTarget                 bit 15        Must besetto 0.
+fCtlCanBeTarget            bit 14        Must besetto 1.
+fCtlWantEvents             bit 13        Mustbesetto 1.
+fCtlProcRefNotPtr          bit 12        Mustbesetto 1.
+fCtlTellAboutSize          bit 11        If this bit is set to 1, a size box is created in the
+                                         lower-right corner of the window. Wheneverthe
+                                         control window is resized, the edit text is
+                                         resized and redrawn.
+fCtlIsMultiPart            bit 10        Mustbesetto 1.
+
+
+
+                                                        Chapter 28 Control Manager Update 28-123
+

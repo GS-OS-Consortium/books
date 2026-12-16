@@ -1,0 +1,44 @@
+Error messages
+
+Table 52-4 documents the error numbers and accompanying messages produced bythe
+ErrorWindowtoolcall. For each error number, the following table specifies the message
+text displayed in the dialog box, the icon shown,and the buttons available for the userto
+press. Any required substitution strings are shown in the messagetext.
+
+
+= Table 52-4 Error messages
+
+Error (hex)     Message                                            Icon             Button
+
+$00             No error occurred.                                 None             OK
+$01             Bad system call number.                            None             OK
+$04             Invalid parameter count.                           None             OK
+$07             GS/OS already active.                              None             OK
+$10             Device not found.                                  None             OK
+$11             Invalid device number.                            None              OK
+$20             Bad request or demand.                            None              OK
+$21             Bad control or status code.                       None              OK
+$22             Bad call parameter.                               None              OK
+$23             Character device not open.                        None             OK
+$24             Character device already open.                    None             OK
+
+$25             Interrupt table full.                             None             OK
+$26             Resources not available.                          None             OK
+$27             I/O error.                                        None             OK
+$28             Device not connected.                             None             OK
+$29             Driver is busy and not available.                 None             OK
+$2B             Device is write protected.                        None             OK
+$2C             Invalid byte count.                               None             OK
+$2D             Invalid block number.                             None             OK
+$2E             Disk has been switched.                           None             OK
+$2F             Device off-line/no media present.                 None             OK
+$40             Invalid pathname syntax.                          None             OK
+$43             Invalid reference number.                         None             OK
+$44             Subdirectory does not exist.                      None             OK
+$45            Volume not found.                                 None              OK
+$46            File not found.                                   None              OK
+                                                                               [continued]
+
+
+                                                     Chapter 52 Window Manager Update        52-53
+

@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 484
+folio: "45-12"
+---
+
+### Resource file format
+
+A resource file is not a file in the strictest sense; actually, it is one of two parts, or forks, of a GS/OS file. Every file has a resource fork and a data fork, either of which may be empty. The data fork contains information for the application as well as the application code itself, and is formatted according to the needs of the application. Programs manipulate data in the data fork with GS/OS file system calls.
+
+The Resource Manager defines the format of the resource fork. Programs read and manipulate resources with Resource Manager tool calls. As a result, applications do not need to know the format of the resource fork to use the resources stored there. You can create resources and load them into a resource file with the aid of a resource editor, or with whatever tools are available in your development environment.
+
+A resource file consists primarily of resource data and a resource map. The resources themselves constitute the resource data. The resource map is a directory to those resources, containing information on both location and size. Each entry in the map on disk contains the offset of the resource into the file; in memory, the entry contains a handle to the resource if it is loaded. The Resource Manager reads the resource map into memory at resource file open time and maintains it in memory until the file is closed.
+
+### Resource file IDs
+
+When an application opens a resource file, the Resource Manager assigns that open file a **file ID**, which identifies the file to the Resource Manager. Every open resource file has a file ID that is unique in the entire system. Many Resource Manager tool calls require the file ID to identify the resource file to be accessed. The file ID for the system resource file is always $0001 (sysFileID).
+
+The {call}`OpenResourceFile` tool call returns the file ID for a resource file. Note that the file ID does not correspond to the GS/OS file reference number. Use the {call}`GetOpenFileInfo` Resource Manager tool call to obtain the GS/OS file number of a resource file.

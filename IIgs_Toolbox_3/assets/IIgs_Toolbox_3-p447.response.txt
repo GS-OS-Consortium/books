@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 447
+folio: "42-13"
+---
+
+::::{routine} $2A13 PrGetUserName
+Returns the user name as entered in the Control Panel.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, userNamePtr, "Pointer to user name string (Pascal string)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer PrGetUserName () ;
+:::
+::::

@@ -1,0 +1,56 @@
+The uvtils.p module
+
+This section contains the source code for uUt ils. p. This Pascal module contains various
+utility routines for the BusyBox program.
+
+{ HR RRR KK i KK KK KK KKK KKK IKK KKK KKK KK KKK KKK KKK IKK KKK KEKE KK KKK KEKEKKKKKKK KK }
+
+{*
+(* BusyBox uUtils (interface)
+{*
+(* Copyright (c)
+{* Apple Computer, Inc. 1986-1990
+(* All Rights Reserved.
+(*
+{* This file contains the interface to the code that implements
+{* various utility routines used by the BusyBox program.
+{*
+{ He He He He He He He ie te ee KKK KK KKK KK KK IK KKK KK IKK KKK KI KKK KKKHAKKKKKKKKKEK KKK AKKKKKKKK |
+
+
+
+
+Unit uUtils;
+
+
+INTERFACE
+
+
+USES
+        types,
+        locator,
+        intMath;
+
+
+
+CONST
+        srcCopy          =          $0000;
+
+
+FUNCTION IntToString          (i    :   Integer):        STR255;
+FUNCTION LongToString          (l       : LongInt):      STR255;   { test   }
+FUNCTION IsToolError: BOOLEAN;
+PROCEDURE     INC(VAR anIndex           :    Integer);
+PROCEDURE Dec(VAR anIndex:                  Integer) ;
+
+
+IMPLEMENTATION
+
+
+{$R-}
+
+
+
+
+                                                           Appendix G   Toolbox Code Example        G-89
+

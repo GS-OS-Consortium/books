@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 506
+folio: "45-34"
+---
+
+::::{routine} $061E ResourceStatus
+Returns a flag indicating whether the Resource Manager is active. If the Resource Manager was loaded and initialized successfully at system startup, then this function returns a value of TRUE. If the Resource Manager was not successfully loaded or initialized, then the Tool Locator returns a {call}`funcNotFoundErr` error code ($0002).
+
+:::{note} If your program issues this call in assembly language
+initialize the result space on the stack to NIL. Upon return from {call}`ResourceStatus`, your program need only check the value of the returned flag. If the Resource Manager is not active, the returned value will be FALSE (NIL).
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "Boolean; TRUE if Resource Manager is active"]
+- sp
+:::
+:::
+
+:::{errors}
+$0002 | funcNotFoundErr | Resource Manager not active.
+:::
+
+:::{c}
+extern pascal Boolean ResourceStatus();
+:::
+::::

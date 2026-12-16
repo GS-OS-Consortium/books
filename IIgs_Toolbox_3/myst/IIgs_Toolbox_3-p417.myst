@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 417
+folio: "41-11"
+---
+
+The Note Synthesizer allocates generators to all the different sound tools that may need them. It therefore requires a priority scheme for allocating generators in the event that a generator is requested when all generators are in use. When a generator is allocated, it receives a priority. A generator's priority may range from 0 through 128. A priority of 0 means the generator is not being used and will be allocated to any sound tool that requests it. A priority of 128 indicates that the generator is locked and cannot be reallocated. The Note Synthesizer uses remaining values in a generator’s range to control allocation of generators.
+
+The Note Synthesizer automatically lowers the priority of a generator that has reached the sustain portion of its envelope and lowers it again when it reaches the release portion. When the note stops, the generator's priority becomes 0. Your application specifies a priority when requesting a generator. The Note Synthesizer then allocates a generator to your application if it finds one with a lower priority value (see the description of the {call}`AllocGen` tool call later in this chapter for more information).
+
+The Note Synthesizer divides its direct-page area into 15 blocks of 16 bytes, called Generator Control Blocks (GCB). The GCB contains the values of any “knobs” or “dials” affecting the parameters of the note that it is currently playing. A programmer normally should not access the GCB.
+
+Figure 41-4 shows the format and content of the GCB.

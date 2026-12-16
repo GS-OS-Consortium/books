@@ -1,0 +1,71 @@
+                continued
+
+              topTextoffset     — Long
+
+ $90           topTextVPos      — Word
+ $92 L                          —
+        —     vertScrollBar     -—;    Long
+
+ $96 |                          _
+        —     vertScrollPos     -      Long
+
+
+ S9AL                           —
+         vertScrollMax          —1     Long
+
+ S9E — vertScrollAmount         4      Word
+
+ SAO                            _
+        rm    horzScrollBar     —       Long
+
+
+
+        -     horzScrollpos     — Long
+
+ SA8 |L                         _
+        —     horzScrol1Max     7      Long
+
+
+ SAC —       horzScrollAmount   —      Word
+
+ SAE                            =
+        f=    growBoxHandle     — Long
+
+ $SB2                           -
+        —     maximumChars      =      Long
+
+
+ SB6    —                       —
+
+
+
+        —     max imumLines     —       Long
+
+ SBA —       maxCharsPerLine    ~—     Word
+
+
+ SBC LL       maximumHeight     — Word
+ SBE           textDrawMode     —+     Word
+
+ SCO                            =
+        --    wordBreakHook     7       Long
+
+
+ $C4 L                          =
+        —      wordWrapHook     _       Long
+
+
+ SC8 LL                         _
+        —       keyFilter       _       Long
+
+
+ sce .        theFilterRect           - Rectangle
+ $D4 _        theBufferVPos            Word
+
+                continued
+
+
+
+
+49-44        AppleIIcs Toolbox Reference, Volume 3
+

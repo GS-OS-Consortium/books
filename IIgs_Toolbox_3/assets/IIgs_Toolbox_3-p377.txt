@@ -1,0 +1,44 @@
+Delay      equ   $80000000
+T1         equ   $08000000
+T2         equ   $10000000
+T3         equ   $18000000
+TO         equ   $0
+Qtr        equ   $40000
+Half       equ   $80000
+Note       equ   $8000
+C4         equ   $3C00
+D4         equ   $3E00
+E4         equ   $4100
+F4         equ   $4200
+G4         equ   $4300
+Chord      equ   $80
+
+Sequence   dc    i4'Phrasel'
+Phrasel          i4'1'                                phrase header
+
+           dc    i4'Phrase2'
+           dc    14'Patternl'
+           dc    i4'Phrase2'
+           dc    i4'Patternl'
+           dc    i4'Pattern2'
+           dc    i4'SFFFFFFFF'                        terminator
+
+
+Phrase2    dc    i4'1'                                phrase header
+           dc    i4'Pattern2'
+           dc    i4'Patternl'
+           dc    L4'SFFFFFFFF'                        terminator
+
+
+Patternl   dc    i14'0'                               pattern header
+           dc    i4'Delay+T0+Qtrt+NotetC4+127'    ;   full volume
+           dc    i14'T1+Qtr+Note+C4+Chordt+127'
+           dc    i4'Delay+T1+Qtr+Note+G4+127'
+                 i4'Delay+TO+Half+NotetF4+127'
+           dc    14'SFFFFFFFF'                        terminator
+
+
+
+
+                                       Chapter 40 Note Sequencer    40-35
+

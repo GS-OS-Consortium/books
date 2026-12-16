@@ -1,0 +1,37 @@
+About resources
+
+A resourceis a formatted collection of data, such as a menu,a font, or a programitself.
+The formatof the data in a resource is determined by the program that uses the resource,
+or by the system in the case of standard resources. A program maintains its resources
+separate from the program codeitself. This very separation is the primary benefit of using
+resources—program code is immuneto data content changes, and program datais
+immune to program code changes, even to changes in programming language.
+Resources, in turn, are groupedinto resource files, which correspondto the resource
+forks of GS/OSfiles. A given resource file may contain one or more resourcesof various
+format. An application that uses resources maystore those resourcesin its own resource
+file or may access resources in a resourcefile that is not directly associated with the
+program. The Resource Manager provides routines to access and manipulate resources in a
+resourcefile.
+You can create the resource fork for your program in a variety of ways. Resource compilers
+convert text-based resource definitions into resources in a valid resourcefile. You can use
+an existing resource compiler, or you can create your own. Alternatively, you can write a
+program that creates a resourcefile and its resources, using Resource Managertoolcalls.
+Finally, resource editors allow you to create resourcesinteractively.
+
+
+
+Identifying resources
+
+Programsidentify resources with a resource specification consisting of a resource type
+and a resource ID number. The resource type (orjust type) defines a class or group of
+resources that share a commonformat. The resource ID (or just ID) uniquely identifies a
+specific resource of a given type. Taken together, the resource type and ID completely
+identify the resource and define its format. The ID of a resource must be unique within
+the context ofits type; however, the same ID number maybe usedfor resources of
+different type.
+
+
+
+
+                                                               Chapter 45 Resource Manager    45-5
+

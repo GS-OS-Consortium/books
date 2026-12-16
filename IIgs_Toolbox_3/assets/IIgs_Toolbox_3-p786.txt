@@ -1,0 +1,33 @@
+Figure 52-3 shows a more complexalert string that defines a custom rectangle.
+
+         dc     c'0',1i2'35,100, 81,500'
+         dc     c'l/This is the *0 of *3 alert *2*1 and standard'
+         dc     c'text called "#4."/'
+         dc     c'*#0,Really/*4/Yo!',i1'0O'
+
+
+
+a   Figure 52-3 An alert string defining a custom rectangle
+
+
+
+               This is the message tent of an alert window and standard
+                text called “Try Again.”
+
+
+                                                    Door #2 |                   [   vo! |
+
+
+This is the substitution array in this case:
+                           dc      i4'sub0,subl, sub2, sub3,sub4'
+                  sub0O    dc      c'message text',il1'0o'
+                  subl     dc      c'dow',il1'0O'
+                  sub2     dc      c'win',i1'13'
+                  sub3     dc      c'an',il'0o'
+                  sub4     dc      c'Door #2',i1'0O'
+
+
+
+
+52-12    Apple IIGs Toolbox Reference, Volume 3
+

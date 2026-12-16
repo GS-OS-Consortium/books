@@ -1,0 +1,52 @@
+{FF RH te eI III RH TKI FH IK TI IK IH IIR IK IK IK IK IK IK IK IK IKK RK KK KIKI KKK KKK KE }
+
+
+{
+{   MainEvent
+
+{
+{ This is the main part of the program.                    The program cycles in this
+{   loop until the user chooses Select.
+{
+{ % Ok He He He de ie KKK KK KKK KKK KKK KKK KK KKK KK KKK KKK KKK KKK K KK ERK KKK KKEKEKEK EE }
+
+procedure MainEvent;
+
+
+
+var
+
+        code    :    integer;
+
+
+
+begin               {of MainEvent}
+        Event. wmTaskMask        := SOO1FFFFF;                   Allow TaskMaster to do }
+                                                           ee    everything. }
+        Done        := false;                              oe    Done   flag will be set by }
+                                                           oe    Quit   item. }
+        LastWindow         := NIL;                         Coe   Init this   for CheckFrontw.   }
+
+
+        repeat
+                    CheckFrontw;
+                    code   >= TaskMaster       (SFFFF,Event) ;
+                    case code of
+                           wiInGoAway      >: DoCloseTop;
+                           winSpecial,
+                           wiInMenuBar     :   DoMenu;
+                           winControl      : DoControls;
+                    end;
+        until Done;
+end;                {of MainEvent}
+
+
+
+
+END.
+
+
+
+
+G-82    Apple IIGs Toolbox Reference,Volume 3
+

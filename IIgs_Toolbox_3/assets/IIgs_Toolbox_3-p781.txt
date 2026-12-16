@@ -1,0 +1,43 @@
+size   A variable-length block that specifies the size of the alert window to
+       be displayed. Valid ASCII values for the first byte lie in the range from
+       0 through 9 ($30 through $39) and havethe following meanings:
+       0 ($30)      Custom size and position, specified by rectangle
+                    definition (as shown below)
+       1 ($31)      30-character display window
+       2 ($32)       60-character display window
+       3 ($33)      110-character display window
+       4 ($34)      175-character display window
+       5 ($35)      110-character display window
+       6 ($36)      150-character display window
+       7 ($37)       200-character display window
+       8 ($38)      250-character display window
+       9 ($39)       300-character display window
+       If the value ofthe first byte of size is not 0 ($30), then the block
+       consists only of that byte. If size is set to 0 ($30), then you must
+       specify the custom rectangle immediately after the size field.
+
+
+
+           Word—ycoordinate of upper-left comer
+           Word—x coordinate of upper-left comer
+           Word—y coordinate of lower-right comer
+           Word—x coordinate of lower-right comer
+
+
+
+
+       Because Alert Window provides a limited numberof standardsizes,
+       it is possible to create alert windowsthat are displayed properly
+       whether the Apple IIGS computeris in 320 or 640 mode.It is necessary,
+       however, to design the text and buttonscarefully so that the display is
+       correct regardless of the mode.
+       Table 52-1 shows the dimensionsofthe standard alert windows. This
+       table gives only an approximate idea of the size of each window.
+       Application code should not rely on the exact widths, heights, or
+       position of standard windows.
+
+
+
+
+                                             Chapter 52 Window Manager Update      §2-7
+

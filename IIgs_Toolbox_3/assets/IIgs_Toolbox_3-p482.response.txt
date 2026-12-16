@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 482
+folio: "45-10"
+---
+
+:::{record}
+- ["10", bit, resAbsLoad, "Governs whether the resource must be loaded at a specific memory location. Resources that must be loaded at an absolute location must be created by a resource editor or compiler.<br>0 = Resource need not be loaded at a specific location<br>1 = Resource to be loaded at specific location"]
+- ["8", bits, attrPurge, "Passed to Memory Manager {call}`NewHandle` tool call when memory is allocated for the resource.<br>00 = Purge level 0<br>01 = Purge level 1<br>10 = Purge level 2<br>11 = Purge level 3"]
+- ["7", bit, resProtected, "Indicates whether the resource is write-protected. If this bit is set to 1, then applications may not update the resource on disk.<br>0 = Resource is not write-protected<br>1 = Resource is write-protected"]
+- ["6", bit, resPreLoad, "Specifies whether the Resource Manager should load the resource into memory at {call}`OpenResourceFile` time. If this bit is set to 1, then this resource is loaded into memory when the resource file is opened, rather than when the resource itself is accessed.<br>0 = Do not preload the resource<br>1 = Preload the resource"]
+- ["5", bit, resChanged, "Indicates whether the resource has been changed. If this bit is set to 1 for a non-write-protected resource, the Resource Manager updates the resource on disk at {call}`CloseResourceFile` time.<br>0 = Resource has not been changed in memory<br>1 = Resource has been changed in memory and therefore differs from the version stored on disk"]
+- ["4", bit, attrNoCross, "Passed to Memory Manager {call}`NewHandle` tool call when memory is allocated for the resource.<br>0 = Memory may cross bank boundary<br>1 = Memory may not cross bank boundary"]
+- ["3", bit, attrNoSpec, "Passed to Memory Manager {call}`NewHandle` tool call when memory is allocated for the resource.<br>0 = May use special memory<br>1 = May not use special memory"]
+:::

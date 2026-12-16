@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 957
+folio: "G-21"
+---
+
+```
+resource rControlTemplate (Butl) {
+      Butl,                    /* control id */
+      {BLine1,LeftEdge1,0,0},  /* control rect */
+      SimpleButtonControl{{    /* control type */
+            NormalButton,      /* flag */
+            fctlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                               /* more flags */
+            0,                 /* ref con */
+            Butl,              /* title ref */
+            0,                 /* color table not used */
+            {"A","a",0,0}      /* key equiv */
+      }};
+};
+
+resource rpString (Butl) {
+"Normal Button (A)"
+};
+
+resource rControlTemplate (But2) {
+      But2,                    /* control id */
+      {BLine2,LeftEdge2,0,0},  /* control rect */
+      SimpleButtonControl{{    /* control type */
+            DefaultButton,     /* flag */
+            fctlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                               /* more flags */
+            0,                 /* ref con */
+            But2,              /* title ref */
+            0,                 /* color table not used */
+            {"B","b",0,0}      /* key equiv */
+      }};
+};
+
+resource rpString (But2) {
+"Default Button (B)"
+};
+```

@@ -1,0 +1,45 @@
+resource rControlTemplate         {      (Butl)
+      Butl,                    /* control id */
+      {BLinel, LeftEdgel,0,0}, /* control rect */
+      SimpleButtonControl { {  /* control type */
+            NormalButton,      /* flag */
+              fctlProcRefNotPtr+fCtlwantEvents+RefIsResource,
+                                             /* more flags */
+              0,                             /* ref con */
+              Butl,                          /* title ref */
+              0,                             /* color table not used */
+              ("A","a",0,0}                  /*
+                                                  key equiv */
+
+
+
+
+resource rpString       (Butl)       {
+ “Normal Button       (A)"
+)3
+
+
+
+resource rControlTemplate         {      (But2)
+      But2,                    /* control id */
+      {BLine2, LeftEdgel,0,0}, /* control rect */
+      SimpleButtonControl { {  /* control type */
+              DefaultButton,                 /* flag */
+              fctlProcRefNotPtr+fCtlWwantEvents+RefIsResource,
+                                             /* more flags */
+              0,                             [* ref con */
+              But2,                          /* title ref */
+              0,                             /* color table not used */
+              {"B","b",0,0}                  /*   key equiv */
+
+
+
+
+resource   rpString    (But2)    {
+      "Default Button        (B)"
+
+
+
+
+                                                       Appendix G Toolbox Code Example   G-21
+

@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 789
+folio: "52-15"
+---
+
+## Window Manager data structures
+
+This section discusses the format and content of changed Window Manager data structures.
+
+### Window record
+
+The window record data structure has been redefined. Figure 52-4 illustrates the new definition.
+
+:::{record} Window record definition
+:label: fig-window-record-definition
+- ["$00", long, wNext, "Pointer to next window; NIL at end of list"]
+- ["$04", three bytes, wGrafPort, "Array—Window's GrafPort (170 bytes)"]
+- ["$AE", long, wDefProc, "Pointer to control definition procedure"]
+- ["$B2", long, wRefCon, "Reserved for application use"]
+- ["$B6", long, wContDraw, "Pointer to routine to draw window contents"]
+- ["$BA", long, wReserved, "Reserved for use by Window Manager; do not use"]
+- ["$BE", long, wStructRgn, "Handle to window's structure region"]
+- ["$C2", long, wContRgn, "Handle to window's content region"]
+- ["$C6", long, wUpdateRgn, "Handle to window's update region"]
+- ["$CA", long, wCtls, "Handle to first control in window's control chain"]
+- ["$CE", long, wFrameCtls, "Handle to first control in window's frame"]
+- ["$D2", word, wFrame, "Flags for window"]
+- ["$D4", three bytes, wCustom, "Array—Additional data for window definition procedure"]
+:::

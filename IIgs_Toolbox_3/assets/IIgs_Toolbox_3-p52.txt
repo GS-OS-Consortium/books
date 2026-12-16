@@ -1,0 +1,39 @@
+ACEInfo         $071D
+
+Returns certain information aboutthe currently installed version of the ACEtools. This call
+can be madebefore a call to ACEStartUp. The infoltemCode parameterspecifies what
+information thecall is to return. At present, the only valid value is 0. This value specifies
+that the call will return the size in bytes of the direct page that ACE requires.
+
+Parameters
+
+Stack before call
+
+        Previous contents
+
+    -        Space          -     Long—Spacefor result
+          infoltemCode            Word—What type of information to return
+                                   <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -— infoltemValue -             Long—Requested information
+                                   <—SP
+
+
+
+Errors               $1D04       aceNoSuchParam              Requested information type not
+                                                             supported.
+C                    extern pascal LongWord ACEInfo(infoItemCode) ;
+
+
+                     Word          infoItemCode;
+
+
+
+
+ 27-12     Apple IIGS Toolbox Reference, Volume 3
+

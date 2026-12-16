@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 947
+folio: "G-11"
+---
+
+```c
+/* The static text for main window */
+resource rText    (MainText)   {
+      "The new toolbox makes it much easier to write programs for the "
+      "Apple IIGS."
+      TBEndOfLine
+      TBEndOfLine
+      "This program is incredibly simple. "
+      TBEndOfLine
+      TBEndOfLine
+      "Press one of the round buttons to find out about the new kinds "
+      "of controls that are supported.        "
+      TBEndOfLine
+      TBEndOfLine
+      "Press one of the square "
+      "buttons to see the code for this program."
+};
+
+/* The definition of the Buttons button */
+resource   rControlTemplate    (ButButtons)   {
+      ButButtons,                  /* control id */
+      {TopOfRow1, LeftEdge1, BottomOfRow1, RightEdge1},
+                                   /* control rect */
+      SimpleButtonControl {        /* control type */
+            NormalButton,          /* flag */
+            fCtlProcRefNotPtr+RefIsResource,
+                                   /* more flags */
+            0,                     /* xref con */
+            ButButtons             /* title ref */
+      }
+};
+
+resource rpString   (ButButtons)    {
+ "Buttons..."
+
+};
+```

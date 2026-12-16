@@ -1,0 +1,56 @@
+ 3; Definition of a simple button
+ a
+
+
+SimpTitle      str   'Button'
+theButton      dc.W 7                       7   num params
+               dc.L 2                       ;   app   ID
+               dc.W 10, 40,0,0              ;   a 25x30 button
+               dc.L simpleButtonControl               7 Simple button
+               dc.w 0                       ;   visible,      round corner
+               dc.W fCtlProcRefNotPtr+fCtlWantEvents
+               dc.L 0
+               dc.L simpTitle               ; button title
+eo
+
+
+
+re   Definition of a check box control
+
+we
+
+
+CheckTitle     str   'CheckBox'
+theCheck       dc.wW 8                     we   num params
+               dce.L 3                     ™e   app   ID
+               dc.W 25,40,0,0              =e   bounding rect
+              dc.L checkControl            ™e   control type
+              dc.w 0                       ze   flags
+              dc.W fCtlProcRefNotPtr       =e   MoreFlags
+              dc.L 0                       ne   RefCon
+              dc.L CheckTitle              ™e   TitlePointer
+              dc.W 0
+=e
+
+
+
+we   Definition of a     radio button control
+we
+
+
+RadiolTitle str      'Radiol'
+Radiol        dc.W 8
+              dc.L 4
+              dc.W 45,40,0,0
+              dc.L radioControl
+              dc.W 1
+              dc.W fCtlProcRefNotPtr
+              dc.L 0
+              dc.L RadiolTitle
+              dc.w 1
+
+
+
+
+                                                 Chapter 28    Control Manager Update   28-83
+

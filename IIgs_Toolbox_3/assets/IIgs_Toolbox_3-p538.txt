@@ -1,0 +1,25 @@
+Errors              $1E0D       xresDiffConverter           Another converter already logged
+                                                            in for this resource type.
+                    Memory Managererrors                    Returned unchanged.
+
+                    extern pascal void ResourceConverter(converterProc,
+                                    resourceType,     logFlags) ;
+
+                    Pointer         converterProc;
+                    Word            resourceType,     logFlags;
+
+logFlags            Specifies whether to log the converter routine into or outofits list,
+                    and specifies which list (application or system) to access.
+Reserved                bits 15-2    Mustbesetto 0.
+list                    bit 1        Indicates which routine list to access.
+                                     0 = Application converterlist
+                                     1 = System converterlist
+action                  bit 0        Specifies action to take.
+                                      0 = Log routine outoflist
+                                      1 = Log routineinto list
+
+
+
+
+ 45-66     Apple IIGs Toolbox Reference, Volume 3
+

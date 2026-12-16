@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 329
+folio: "38-53"
+---
+
+## MIDI Tool Set error codes
+
+Table 38-1 lists the error codes that may be returned by MIDI Tool Set calls.
+
+:::{table} MIDI Tool Set error codes
+| Value | Name | Definition
+| --- | --- | ---
+| $2000 | miStartUpErr | MIDI Tool Set not started up.
+| $2001 | miPacketErr | Incorrect packet length received.
+| $2002 | miArrayErr | Array was an invalid size.
+| $2003 | miFullBufErr | MIDI data discarded because of buffer overflow.
+| $2004 | miToolsErr | Required tools inactive or incorrect version.
+| $2005 | miOutOffErr | MIDI output disabled.
+| $2007 | miNoBufErr | No buffer allocated.
+| $2008 | miDriverErr | Specified device driver invalid.
+| $2009 | miBadFreqErr | Unable to set MIDI clock to the specified frequency (use the {call}`MidiInfo` tool call to get the current value).
+| $200A | miClockErr | MIDI clock wrapped to 0.
+| $200B | miConflictErr | Two processes competing for MIDI input.
+| $200C | miNoDevErr | No device driver loaded.
+| $2080 | miDevNotAvail | MIDI interface not available.
+| $2081 | miDevSlotBusy | Specified slot not selected in Control Panel.
+| $2082 | miDevBusy | MIDI interface already in use.
+| $2083 | miDevOverrun | MIDI interface overrun by input data; interface not serviced quickly enough.
+| $2084 | miDevNoConnect | No connection to MIDI interface.
+| $2085 | miDevReadErr | Error reading MIDI data.
+| $2086 | miDevVersion | ROM version or machine type incompatible with device driver.
+| $2087 | miDevIntHndlr | Conflicting interrupt handler installed.
+:::

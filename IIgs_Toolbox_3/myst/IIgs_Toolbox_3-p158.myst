@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 158
+folio: "28-98"
+---
+
+Valid values for `ctlFlag` are
+
+:::{grid}
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Reserved | bits&nbsp;6&#x2011;3 | Must be set to 0.
+showBorder | bit&nbsp;2 | 1 = No border, 0 = Show border.
+buttonType | bits&nbsp;1&#x2011;0 | Defines button type.<br>00 = Single-outlined, round-cornered button<br>01 = Bold-outlined, round-cornered button<br>10 = Single-outlined, square-cornered button<br>11 = Single-outlined, square-cornered, and drop-shadowed button
+:::
+
+Valid values for `ctlMoreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 0.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 0.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | Must be set to 0.
+Reserved | bits&nbsp;10&#x2011;6 | Must be set to 0.
+Icon reference | bits&nbsp;5&#x2011;4 | Defines type of icon reference in `iconRef`.<br>00 = Icon reference is by pointer<br>01 = Icon reference is by handle<br>10 = Icon reference is by resource ID (resource type of `rIcon`, `$8001`)<br>11 = Invalid value
+Color table reference | bits&nbsp;3&#x2011;2 | Defines type of reference in `ctlColor` (if it is not NIL). The color table for an icon button is the same as that for a simple button. See Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference* for the definition of the simple button color table.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+Title reference | bits&nbsp;1&#x2011;0 | Defines type of title reference in `ctlData`.<br>00 = Title reference is by pointer<br>01 = Title reference is by handle<br>10 = Title reference is by resource ID (resource type of `rPString`, `$8006`)<br>11 = Invalid value
+:::

@@ -1,0 +1,37 @@
+Out-of-memory routine example
+
+The following code example has two parts: the first shows how yourapplication can install
+a routine in the out-of-memory queue; the second is a sample out-of-memory routine.
+°
+a
+
+e
+e    first allocate a handle with enough memory for our low-memory exit
+e
+e    this example will use a 16k handle
+
+
+                 pha                               room for result
+                 pha
+                 PushLong #$4000             ™e    size of handle
+                 PushWord MyID               me    my applications ID
+                 PushWord #0                 me    no bits   set,   unlocked and movable
+                  PushLong #0                we    address   (not used)
+                 _NewHandle
+                  PullLong ResvHand          ’     and pull off the reserve handle
+
+
+                  PushLong #MyOOMRtn          ce   address of the OOM header
+                  _AddToOOMQueue
+
+
+                  Stz OOMFlag                      zero our low-memory indicator
+
+
+Note that this application maintains the OOMF 1aq field in its global storage area.
+
+
+
+
+    36-6   AppleIIGs Toolbox Reference, Volume 3
+

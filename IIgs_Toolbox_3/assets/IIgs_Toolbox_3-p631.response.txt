@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 631
+folio: "49-13"
+---
+
+**Control-X** Cuts the current selection and places it in the Clipboard (same as the {call}`TECut` tool call)
+
+**Control-C** Copies the current selection into the Clipboard (same as the {call}`TECopy` tool call)
+
+**Control-V** Pastes the contents of the Clipboard at the current insertion point, or in place of any selected text (same as the {call}`TEPaste` tool call)
+
+**Click** Moves the insertion point—dragging selects by character
+
+**Double click** Selects a word—dragging extends the selection by words
+
+**Triple click** Selects a line—dragging extends the selection by lines

@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 182
+folio: "28-122"
+---
+
+Valid values for `ctlFlag` are
+
+:::{grid}
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+fRecordDirty | bit&nbsp;6 | Indicates whether text or style information for the record has changed (TextEdit sets this bit but never clears it—your application must set the bit to 0 whenever it saves the record).<br>0 = No text or style information has changed<br>1 = Text or style information has changed
+Reserved | bits&nbsp;5&#x2011;0 | Must be set to 0.
+:::
+
+Valid values for `textFlags` are
+
+:::{grid}
+fNotControl | bit&nbsp;31 | Must be set to 0.
+fSingleFormat | bit&nbsp;30 | Must be set to 1.
+fSingleStyle | bit&nbsp;29 | Indicates the style options available to the user.<br>0 = Do not restrict the number of styles in the text<br>1 = Allow only one style in the text
+fNoWordWrap | bit&nbsp;28 | Indicates TextEdit word wrap behavior.<br>0 = Perform word wrap to fit the ruler<br>1 = Do not word wrap the text; break lines only on CR (`$0D`) characters
+fNoScroll | bit&nbsp;27 | Controls user access to scrolling.<br>0 = Scrolling permitted<br>1 = Do not allow either manual or auto-scrolling
+fReadOnly | bit&nbsp;26 | Restricts the text in the window to read-only operations (copying from the window will still be allowed).<br>0 = Editing permitted<br>1 = No editing allowed
+fSmartCutPaste | bit&nbsp;25 | Controls TextEdit support for smart cut and paste (see Chapter 49, “TextEdit Tool Set,” for details on smart cut and paste support).<br>0 = Do not use smart cut and paste<br>1 = Use smart cut and paste
+fTabSwitch | bit&nbsp;24 | Defines behavior of the Tab key (see Chapter 49, “TextEdit Tool Set,” for details).<br>0 = Tab inserted in TextEdit document<br>1 = Tab to next control in the window
+:::

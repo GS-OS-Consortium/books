@@ -1,0 +1,46 @@
+@ Note: The GS/OS bufferTooSmall error can occurif the outputstrings you supply
+   in the reply record are too small to receive the resulting filenamestring. In this case,
+   the buffer will contain as many namecharacters as would fit, and the length wordwill
+   contain the namelength that the Standard File Operations ToolSet tried to return.
+
+
+                   extern pascal void SFPPutFile2 (wherex,                    wherey,
+                                  itemDrawPtr,        promptRefDesc,        promptRef,
+                                  origNameRefDesc,          origNameRef,
+                                  dialogTempPtr,         dialogHookPtr,        replyPtr);
+
+                   Pointer        itemDrawPtr,        dialogTempPtr,        dialogHookPtr,
+                                  replyPtr;
+                   Word           wherexX,    whereY,      promptRefDesc,
+                                  origNameRefDesc;
+                   Long           promptRef,       origNameRef;
+
+itemDrawPtr        Pointer to a custom item-drawing routine, as described in “Custom
+                   Item-Drawing Routines” earlier in this chapter
+
+promptRefDesc      The type of reference in promptRef
+                   $0000        Reference in promptRefis a pointer to a Pascalstring
+                   $0001        Reference in promptRefis a handle of a Pascal string
+                   $0002        Reference in promptRefis the resource ID ofa Pascalstring
+origNameRefDesc The type of reference in origNameRef.
+
+                   $0000        Reference in origNameRef is a pointer to a GS/OSclass 1
+                                input string
+                   $0001        Reference in origNameRefis a handle to a GS/OSclass 1
+                               input string
+                   $0002       Reference in origNameRefis the resource ID to a GS/OS
+                               class 1 input string
+origNameRef        Reference to a GS/OSclass 1 inputstring. On input to SFPPutFile2,
+                   this string contains the default filename for the Put operation. On
+                   output, this string contains the string confirmed by the user, which
+                   may not be the same asthe default value.
+dialogTempPtr, dialogHookPtr
+                   For more information about these fields, see the discussion of the
+                   SFPPutFile call in Chapter 22, “Standard File Operations ToolSet,”
+                   in Volume 2 of the Toolbox Reference.
+
+
+
+
+                                      Chapter 48 Standard File Operations Tool Set Update     48-37
+

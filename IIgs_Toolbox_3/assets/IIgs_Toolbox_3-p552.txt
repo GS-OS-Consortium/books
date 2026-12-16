@@ -1,0 +1,28 @@
+a     Table 45-3 Resource Managererror codes
+
+Code               Name                              Description
+
+$1E01              resForkUsed                       Resource fork not empty.
+$1E02              resBadFormat                      Resource fork not correctly formatted.
+$1E03              resNoConverter                    No converter routine found for
+                                                     resource type.
+$1E04              resNoCurFile                      No current resourcefile.
+$1E05              resDupID                          Specified resource ID is already in use.
+$1E06              resNot Found                      Specified resource not found.
+$1E07              resFileNotFound                   Specified ID does not match an openfile.
+$1E08              resBadAppID                       User ID not found; calling program has not
+                                                     issued ResourceStartUptoolcall.
+$1E09              resNoUniqueID                     No moreresource IDs available.
+$1E0A              resIndexRange                     Index is out of range (no resource found).
+$1E0B              resSysIsOpen                      System resourcefile is already open.
+$1E0C              resHasChanged                     Resource has been changed andhas not
+                                                     been updated.
+$1E0D              resDiffConverter                  Another converter already logged in for
+                                                     this resource type.
+$1E0E              resDiskFull                       Volumefull.
+
+
+
+
+    45-80   Apple IIGs Toolbox Reference, Volume 3
+

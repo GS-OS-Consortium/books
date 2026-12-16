@@ -1,0 +1,44 @@
+resource rWindParaml      (PictureWindow)      {
+      fTitle+fMovetfZoom+f£Grow+fBScroll+fRScroll+fClose,
+                                     /*   frame bits */
+      PictureWindow,                 /*   title id */
+      0,                             /*   ref con */
+      {0,0,0,0},                     /*   zoom rect */
+                                     /*   color table id */
+      0,
+                                     /*   origin */
+      {0,0},
+      {400,640},                     /*   data size */
+      {200,640},                     /* max height-width */
+                                     /*   scroll amount,     hor,ver */
+      {1,1},
+      {0,0},                         /*   page amount */
+                                     /* wiInfo ref con      */
+      0,
+                                     /*   winfo height */
+      0,
+      {50,50,120,260},               /*   window position */
+      infront,                       /* wPlane         */
+      PictureWindow,                 /*   control ref */
+      refIsResource*0x0100+resourceToResource
+                                     /* descriptor */
+
+
+
+
+resource rpString     (PictureWindow)      {
+      "Pictures Window"
+
+
+
+
+resource   rControlList    (PictureWindow)         {
+      {
+               PictureTextID,
+               Picl
+
+
+
+
+G42   Apple IIGs Toolbox Reference, Volume 3
+

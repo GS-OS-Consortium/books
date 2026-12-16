@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 547
+folio: "45-75"
+---
+
+::::{routine} $0D1E UpdateResourceFile
+Transfers modifications made to resources in memory to the appropriate resource file, thus making those changes permanent. Your program specifies the file ID of the resource file to be updated. The Resource Manager then locates and updates all resources for that file. If necessary, {call}`UpdateResourceFile` writes the resource map to disk.
+
+:::{note} Most applications will not issue this call
+Most applications will not issue this call because the {call}`ResourceShutDown` tool call automatically updates all resources opened by a program.
+:::
+
+Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fileID, "ID of open resource file"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+:::{errors}
+$1E03 | resNoConverter | No converter routine found for resource type.
+$1E07 | resFileNotFound | Specified file ID does not match an open file.
+$1E0E | resDiskFull | Volume full.
+GS/OS errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void UpdateResourceFile (fileID) ;
+
+Word          fileID;
+:::
+::::

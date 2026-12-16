@@ -1,0 +1,30 @@
+Memory Manager
+
+The following sections correct errors or omissions in Chapter 12, “Memory Manager,” in
+Volume1 of the Toolbox Reference.
+
+
+
+Error correction
+
+Figure 12-7 on page 12-10 of Volume1 of the Toolbox Reference shows the low-orderbit of
+the user ID as reserved.This is not correct. The figure should show that the main1ID field
+comprises bits 0-7 and that the mainID value of $00 is reserved.
+
+
+
+
+Clarification
+
+The Toolbox Reference documentation of the Set HandleSize call ($1902) includes the
+statement, “If you need more room to lengthen a block, you may compact memory or
+purge blocks.” This is misleading. In fact, to satisfy a request the Memory Manager
+compacts memory or purges blocksto free sufficient contiguous memory. Therefore, the
+sentence should read, “If your request requires more memory thanis available, the Memory
+Manager may compact memory or purge blocks, as needed.”
+
+
+
+
+                                                                   Appendix F    Delta Guide   F-13
+

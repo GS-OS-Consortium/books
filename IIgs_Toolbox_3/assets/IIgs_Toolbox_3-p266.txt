@@ -1,0 +1,33 @@
+HideMenuBar             $450F
+
+Hides the system menu bar by adding the menubarto the desktop region.This call sets
+the invisible flag for the menubar, resets scan lines 2 through 9 (which had been changed
+to display the colors of the Apple logo), and refreshes the desktop. The system ignoresall
+subsequentcalls to DrawMenuBar Of FlashMenuBar, since the menubaris invisible.
+Use the ShowMenuBar Call to make the menubarvisible again.
+
+Parameters
+
+Stack before call
+
+
+    |   Previous contents |
+    |                        |    <—SP
+
+Stack after call
+
+
+    |    Previous contents |
+    |                        |    <—SP
+
+
+
+Errors                None
+
+C                     extern pascal void HideMenuBar();
+
+
+
+
+ 37-22     Apple IIGs Toolbox Reference, Volume 3
+

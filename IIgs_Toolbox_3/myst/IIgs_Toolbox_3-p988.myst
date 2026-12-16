@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 988
+folio: "G-52"
+---
+
+```c
+resource rMenuItem (PopUp2Item8) {
+       PopUp2Item8,
+       "", "",
+       0,
+       RefIsResource*ItemTitleRefShift+fXOR,
+       PopUp2Item8
+};
+resource rPString (PopUp2Item8,noCrossBank) {
+       "Pop-up Two:      Item 8"
+};
+
+resource rMenuItem (PopUp2Item9) {
+       PopUp2Item9,
+       "", "",
+       0,
+       RefIsResource*ItemTitleRefShift+fXOR,
+       PopUp2Item9
+};
+resource rPString (PopUp2Item9,noCrossBank) {
+       "Pop-up Two:      Item 9"
+};
+
+
+
+
+/*----------------------------------------------------------------------------*/
+/*
+/* TextEdits...
+/*
+/* The TextEdit window uses IDs in the $8000 range.
+/*
+/*----------------------------------------------------------------------------*/
+
+#define TextEditTextID                          $8001
+#define TextEdit1                               $8002
+#define TextEdit2                               $8003
+```

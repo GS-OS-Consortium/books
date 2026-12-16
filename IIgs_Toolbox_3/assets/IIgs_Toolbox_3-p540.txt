@@ -1,0 +1,34 @@
+SetCurResourceFile                 SI111E
+
+Makes a specified resource file the currentfile. Because Resource Manager searches
+typically start with the currentresourcefile, your program can controlthefile search
+sequenceby specifying a particular file as the currentfile. For more information about
+Resource Managersearch processing, see “Using Resources” earlier in this chapter.
+Parameters
+
+Stack before call
+
+
+      Previous contents
+            fileID               Word—File ID of resourcefile to be madecurrentfile
+                                  <—SP
+
+Stack after call
+
+
+    | Previous contents |
+                          |       <—SP
+
+
+Errors               $1E07     resFileNotFound             Specified file ID does not match
+                                                           an openfile.
+
+C                    extern pascal void SetCurResourceFile (fileID) ;
+
+                     Word         fileID;
+
+
+
+
+ 45-68   Apple IIGs Toolbox Reference, Volume 3
+

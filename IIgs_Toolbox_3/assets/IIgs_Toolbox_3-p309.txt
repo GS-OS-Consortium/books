@@ -1,0 +1,51 @@
+MidiClock           $0B20
+
+Controls operation of the optional time-stamp clock. The clock ticks once every 76
+microseconds with default settings, allowing MIDI data to be sent and received with
+precise timing. The funcNum parameter specifies which clock function to perform, and
+the arg parameter provides the argument to the selected function.
+
+Parameters
+
+Stack before call
+
+      Previous contents
+
+          funcNum                  Word—Specifies MidiClock function number
+
+                          -        Long—Argumentpassed to MidiClock function
+
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents
+                              |
+                              |    <—SP
+
+
+Errors              See the MidiClock function descriptions below.
+                    extern pascal void MidiClock(funcNum,                  arg);
+
+                    Word           funcNum;
+                    Long          arg;
+
+funcNum             Specifies the MidiClock function to be performed. Fourdifferent
+                    functions are provided for clock control.
+
+0    miSetClock
+                    The value of arg becomesthe newvalue of the time-stamp clock. The
+                    mostsignificant bit of the arg parameter must beset to 0. Thereis a limit
+                    to the precision with which the clock can beset. The least significant
+                    byte of the time-stamp clock will always be0 if the clock is stopped. If
+                    the clock is running, the valueof the least significant byte will be
+                    undefined for the purposes ofthis call. The result is that an application
+                    can set the clock only to within 20 milliseconds of a particular value when
+                    the clock frequency is set to its default value.
+
+                    Errors        None
+
+
+                                                                   Chapter 38   MIDI Tool Set     38-33
+

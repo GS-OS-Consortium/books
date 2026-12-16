@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 163
+folio: "28-103"
+---
+
+Valid values for `ctlFlag` are
+
+:::{grid}
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Reserved | bits&nbsp;6&#x2011;0 | Must be set to 0.
+:::
+
+Valid values for `ctlMoreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 0.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 0.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | Must be set to 0.
+fCtlIsMultiPart | bit&nbsp;10 | Must be set to 1.
+Reserved | bits&nbsp;9&#x2011;4 | Must be set to 0.
+Color table reference | bits&nbsp;3&#x2011;2 | Defines type of reference in `ctlColor` (if it is not NIL). The color table for a list control is described in Chapter 11, “List Manager,” in Volume 1 of the *Toolbox Reference*.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+List reference | bits&nbsp;1&#x2011;0 | Defines type of reference in `listRef`. The format for a list member record is described in Chapter 11, “List Manager,” in Volume 1 of the *Toolbox Reference*.<br>00 = List reference is by pointer<br>01 = List reference is by handle<br>10 = List reference is by resource ID (resource type of `rListRef`, `$801C`)<br>11 = Invalid value
+:::

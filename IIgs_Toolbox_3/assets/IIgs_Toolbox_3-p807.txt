@@ -1,0 +1,18 @@
+paramTableRef   Reference to a window template. The paramTableDescfield defines
+                the type ofreference stored here. The resourceTypefield defines the
+                resource type for the template. The template must comply with the
+                format specification of resource type rWindParam1 or
+                rWindParam2 (evenif the templateis not stored as a resource). See
+                Appendix E, “Resource Types,” in this book for information on the
+                format and content of these resources.
+resourceType    The type of window template referred to by paramTableRef. This value
+                should beset correctly even if paramTableRefdoes not contain a
+                resource ID. Valid values are
+                $800E        rWindParaml
+                $800F        rWindParam2
+
+
+
+
+                                                 Chapter 52 Window Manager Update      52-33
+

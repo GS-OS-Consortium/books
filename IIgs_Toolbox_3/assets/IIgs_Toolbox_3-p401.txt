@@ -1,0 +1,14 @@
+pat2   dc   i4'00'                     7;   it's a pattern
+       dc   14'T1+Note+G4+Chord+115'            ,   NoteOn
+       dc   14'Notethlf'               ;    filler note
+       dc   14'Delay+T2+qtr+Note+F4+115'
+       dc   14'Delay+T2+qtr+Note+D4+115'
+       dc   14'T1l+Note+G4+Chord+0'    ; NoteOff
+       dc   14'$00000002'              ; AllNotesoOff
+            L4'SFFFFFFFF'              7 end of pat2
+
+
+
+
+                                 Chapter 40 Note Sequencer   40-59
+

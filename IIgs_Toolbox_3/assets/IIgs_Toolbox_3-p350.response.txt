@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 350
+folio: "40-8"
+---
+
+### Note commands
+
+Note commands switch notes on and off. These commands are not the same as the Note Synthesizer `NoteOn` and `NoteOff` tool calls. You can use note commands in two ways. You can issue a pair of `noteOn` and `noteOff` commands, turning a specified note on at a certain point and then explicitly turning it off, or you can issue a `noteOn` command with a duration specified. In this case the Note Sequencer plays the note for a number of ticks equal to the value of the duration parameter and then turns the note off, without the need for an explicit `noteOff` command. Each tick occurs at an interval set by the Note Synthesizer's update rate (see Chapter 41, “Note Synthesizer,” in this book for details). The format of note commands is shown in Figure 40-2.
+
+:::{figure} figures/figure-40-2.png
+:label: fig-40-2
+Note command format
+:::
+
+**volume:** Specifies note volume. Corresponds to MIDI velocity. A value of 0 indicates a `noteOff` command.
+
+**chord:** Indicates that the `seqItem` is to be played simultaneously with the next `seqItem`. Do not set both the chord bit and the d bit in the same item.
+
+**pitch:** Selects the pitch to be played. Values may range from 0 to 127. A value of 60 selects middle C (261.6 Hz). Adjacent values are one semitone apart. A value of 0 specifies a filler note (see “Filler Notes” later in this chapter for details).
+
+**n:** Always set to 1 for note commands. If this bit is not set to 1 in a `seqItem`, then the `seqItem` is not a note command.
+
+**duration:** Specifies the duration of the note to be played by the Note Sequencer. Values may range from 0 to 2047 and indicate the duration of the note in number of ticks.
+
+A duration of 0 identifies the `seqItem` as a `noteOn` command. A `noteOn` `seqItem` is played continuously until the Note Sequencer finds a matching `noteOff`.

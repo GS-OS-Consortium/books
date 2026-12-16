@@ -1,0 +1,45 @@
+Manytypes of controls support keystroke equivalents, which allow the userto select the
+control by pressing a keyboard key. You assign a keystroke equivalent for a controlin its
+control template (see “New Control Manager Templates and Records” later in this chapter
+for specifics on control templates). When the user presses that key, TaskMaster will return
+an eventjust as if the user had clicked in the control. Further, the system will automatically
+highlight and dim the control. Note that this feature is available only to controls that have
+been created with the NewCont ro12 toolcall, and for which the fCt lWant Events bit
+has beenset to 1 in the moreFlags word of the control template. See “New and Changed
+Controls”later in this chapter for information about which controls support keystroke
+equivalents.
+Edit field controls (LineEdit controls and TextEdit controls) accept keystrokes as part of
+their normal function. Note, however, that more than oneedit field control can be used in
+a window. Under these circumstances, the user moves among these controls by pressing
+the Tab key. In addition, the system must keep track of which control is meantto receive
+user keystrokes. To do so, the Control Manager now supports the notion of a target
+control. The target controlis the edit field control that is the current recipient of user
+actions (keystrokes and menu items).
+
+
+
+The Control Manager and resources
+
+You can nowspecify most data for the Control Managerusing either pointers, handles, or
+resource IDs (see Chapter 45, “Resource Manager,” in this book for complete information
+on resources). Because the form of the specification may differ, the Control Manager(as
+well as many other tool sets) also requires a reference type, which indicates whether a
+particular reference is a pointer, handle, or resource ID. You set the reference type and the
+reference as appropriate in the control template you pass to the Control Manager
+NewContro1l2 toolcall. Note further that the type of reference you use when you specify
+data for the Control Manager governs how that data is later accessed. For example, if you
+originally specify the color table for a control with a handle, then anytime the system
+returns a reference to that color table, the reference is a handle; similarly, your application
+must alwaysrefer to that color table with a handle.
+You can use resourcesto store a wide variety of items for the Control Manager. For
+example, the titles associated with simple buttons, radio buttons, and check boxes
+created with the NewCont ro12 tool call may be stored as resources. As a result, your
+application may free the space devoted to thetitle string after the control has been
+created. Similarly, you can define control definition procedures as resources. The Control
+Managerloads the code whenit is needed.
+
+
+
+
+                                                           Chapter 28   Control Manager Update
+

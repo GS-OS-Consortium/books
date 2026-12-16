@@ -1,0 +1,41 @@
+/*
+/* Main Window
+/*
+
+
+/* This is the template for the main window with all the buttons that
+/* lead to other buttons.
+/*
+[| Bam e ne ee                          e   e
+
+resource rWindParaml     (MainWindow)   {
+      fTitle+fVis,                              /* frame bits
+       MainWindow,                              /* title id
+      0,                                        /* ref con
+      {0,0,0,0},                                /* zoom rect
+      0,                                        /* color table id
+      {0,0},                                    /* origin
+      {0,0},                                    /* data size
+      {0,0},                                    /* max height-width
+      {0,0},                                    /* scroll amount, hor,ver
+      {0,0},                                    /* page amount
+      0,                                        /* winfo ref con
+      0,                                        /* wInfo height
+      {40,90,180,550},                          /* window position
+      infront,                                  /* wPlane
+      MainWindow,                               /* control ref
+      refIsResource*0x0100+resourceToResource
+                                                /* descriptor
+
+
+
+
+resource rPString    (MainWindow)   {
+      "BusyBox"
+ };
+
+
+
+
+                                            Appendix G Toolbox Code Example   G-7
+

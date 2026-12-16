@@ -1,0 +1,45 @@
+TEUpdate                  $1222
+
+Redrawsthe screen for a TextEdit record. Your program specifies the TERecordfor the
+record. TEUpdate then redrawsthetext for the record. Only that portion of the screen
+that must be redrawnis affected.
+Your program shouldissuethis call after the Window Manager BeginUpdate call and
+before an EndUpdate call. Issue this call separately for each TextEdit record in the
+window.TextEdit returns very quickly if no redraw is required.
+
+If your program uses TextEdit controls, use the ControlManager DrawCont rols toolcall
+rather than TEUpdate.
+
+Parameters
+
+Stack before call
+
+
+              Previous contents
+
+          -         teH           -         Long—Handle of TERecord in memory
+                                            <—SP
+
+Stack after call
+
+
+      |       Previous contents |
+
+      |                               |     <—SP
+
+
+Errors                     $2202          teNotStarted              TextEdit has not been started.
+                           $2203          teInvalidHandle           The teH arameter does not refer
+                                                                    to a valid TERecord.
+
+C                          extern pascal void TEUpdate (teH) ;
+
+                           Long            teH;
+
+teH                        The TextEdit record for the operation.
+
+
+
+
+                                                                      Chapter 49 TextEdit Tool Set 49-123
+

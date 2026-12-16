@@ -1,0 +1,10 @@
+---
+title: ""
+pdf_page: 779
+folio: "52-5"
+---
+
+- The {call}`SizeWindow` and {call}`ResizeWindow` tool calls now invoke the {call}`NotifyCtls` Control Manager tool call whenever the user changes the window size. This allows applications to show a control in a constant position with respect to the lower or right border of a window. For example, now the `growControl` control definition procedure can automatically move controls in response to the dragging of the size box by the user.
+- The {call}`SetWTitle` and {call}`GetWTitle` tool calls now allow you to store window titles in handles. Set bit 31 (the high-order bit) of the `titlePtr` parameter to the {call}`SetWTitle` call to 1 to indicate that the parameter contains a handle to the title string. Similarly, the high-order bit in the value returned from {call}`GetWTitle` is set to 1 if it contains a handle rather than a pointer. You must set that bit to 0 before using the handle.
+
+Note that once you have called {call}`SetWTitle`, the Window Manager owns the handle and disposes of it when you close or retitle the window. Your program must not dispose of the handle or modify the data it contains.

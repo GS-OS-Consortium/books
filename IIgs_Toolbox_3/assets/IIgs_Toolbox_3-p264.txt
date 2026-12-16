@@ -1,0 +1,46 @@
+Menu bar template
+
+Figure 37-9 shows the menu bar template, which defines the characteristics of a menubar,
+including its menu references. Use it with new Menu Managercalls that require menu bar
+templates.
+
+
+a     Figure 37-9 MenuBarTemplate layout
+
+    S00 |         version        —| Word—Version numberfor template; mustbe set to 0
+    $02   ba    menuBarFlag      —_—    Word—Menu bar flag word
+
+
+
+    S04 :      menuRe fArray           - on longs—References to menus
+          l                        j
+
+
+
+
+version                     Identifies the version of the menu bar template. The Menu Manager
+                            usesthis field to distinguish between different revisions of the
+                            template. Must besetto 0.
+menuBarFlag                 Bit flags controlling the display and processing attributes of the menu
+                            bar. Valid values for menuBarFlag are
+
+menuRefType                     bits 15-14 Defines the type of reference in each entry of
+                                                 menuRefArray (all array entries must be of the same
+                                                 type).
+                                                 00 = References are pointers
+                                                 01 = References are handles
+                                                 10 = References are resource IDs
+                                                 11 = Invalid value
+Reserved                        bits 13-0        Mustbesetto 0.
+
+menuRefArray                Array of references to the menusin the menu bar. The menuRefType
+                            bits in menuBarF lag indicate whethertheentries in the array are
+                            pointers, handles, or resource IDs. Note that all array entries must
+                            contain the same reference type. Thelast entry in the array mustbeset
+                            to $00000000.
+
+
+
+
+    37-20      Apple IIGs Toolbox Reference, Volume 3
+

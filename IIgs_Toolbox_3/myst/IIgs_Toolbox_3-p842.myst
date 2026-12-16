@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 842
+folio: "E-12"
+---
+
+### Keystroke equivalent information
+
+Many of these control templates allow you to specify keystroke equivalent information for the associated controls. Figure E-6 shows the standard format for that keystroke information.
+
+:::{record} Keystroke equivalent record layout
+:label: fig-e-6
+- ["$00", byte, key1, "This is the ASCII code for the uppercase or lowercase of the key equivalent."]
+- ["$01", byte, key2, "This is the ASCII code for the uppercase or lowercase of the key equivalent. Taken with *key1*, this field completely defines the values against which key equivalents will be tested. If only a single key code is valid, then set *key1* and *key2* to the same value."]
+- ["$02", word, keyModifiers, "These are the modifiers that must be set to 1 for the equivalence test to pass. The format of this flag word corresponds to that defined for the event record in Chapter 7, “Event Manager,” in Volume 1 of the *Toolbox Reference*. Note that only the modifiers in the high-order byte are used here."]
+- ["$04", word, keyCareBits, "These are the modifiers that must match for the equivalence test to pass. The format of this word corresponds to that of *keyModifiers*. This word allows you to discriminate between double-modified keystrokes. For example, if you want Control-7 to be an equivalent, but not Option-Control-7, you set the *controlKey* bit in *keyModifiers* and both the *optionKey* and the *controlKey* bits in *keyCareBits* to 1. If you want Return and Enter to have the same effect, you should set the *keyPad* bit to 0."]
+:::

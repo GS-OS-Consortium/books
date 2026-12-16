@@ -1,0 +1,43 @@
+ID                Parameterthat sets the ct 11D field of the control record for the new
+                  control. The ct 11D field may be used bythe application to provide a
+                  straightforward mechanism for keeping track of controls. The control
+                  ID is a value assigned by your application, which the control “carries
+                  around” for your convenience. Your application can use the ID, which
+                  has a knownvalue,to identify a particular control.
+
+rect              Parameterthat sets the ct 1Rectfield of the control record for the
+                  new control. Defines the boundary rectangle for the control.
+procRef           Parameterthat sets the ct 1Proc field of the control record for the
+                  new control. This field contains a reference to the control definition
+                  procedure for the control. The value ofthis field is either a pointer to
+                  (or a resource ID for) a control definition procedure or the ID of a
+                  standardroutine.If the fct 1ProcRefNotPtr flag in the
+                  moreF lags field is set to 0, then procRef must contain a pointer. If
+                  the flag is set to 1, then the Control Manager checks the low-order
+                  three bytes of procRef. If these bytes are all zero, then procRef
+                  must contain the ID for a standard routine; if these bytes are nonzero,
+                  procRef contains the resource ID for a control routine.
+                  The standard values are
+
+                   simpleButtonControl           $80000000          Simple button
+                   checkControl                  $82000000          Check box
+                   iconButtonControl             $07FF0001          Icon button
+                   editLineControl               $83000000          LineEdit
+                   listControl                   $89000000          List
+                   pictureControl                $8D000000          Picture
+                   popUpControl                  $87000000          Pop-up menu
+                   radioControl                  $84000000          Radio button
+                   scrollBarControl              $86000000          Scroll bar
+                   growControl                   $88000000          Size box
+                   statTextControl               $81000000          Static text
+                   editTextControl               $85000000          TextEdit
+
+
+©@ Note: The procRef value for iconButtonCont rol is nottruly a standard value but
+   rather the resource ID of the standard control definition procedure for icon buttons.
+
+
+
+
+E8      Apple IIGs Toolbox Reference, Volume 3
+

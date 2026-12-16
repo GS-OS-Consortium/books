@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 665
+folio: "49-47"
+---
+
+:::{grid}
+fSmartCutPaste | bit&nbsp;25 | Controls TextEdit support for smart cut and paste.<br>0 = Do not use smart cut and paste<br>1 = Use smart cut and paste
+fTabSwitch | bit&nbsp;24 | Defines behavior of the Tab key.<br>0 = Tab inserted in TextEdit document<br>1 = Tab to next control in the window
+fDrawBounds | bit&nbsp;23 | Tells TextEdit whether to draw a box around the edit window, just inside *boundsRect*; the pen for this rectangle is two pixels wide and one pixel high.<br>0 = Do not draw rectangle<br>1 = Draw rectangle
+fColorHilight | bit&nbsp;22 | Must be set to 0.
+fGrowRuler | bit&nbsp;21 | Tells TextEdit whether to resize the ruler in response to the user resizing the edit window; if this bit is set to 1, TextEdit automatically adjusts the right margin value for the ruler.<br>0 = Do not resize the ruler<br>1 = Resize the ruler
+fDisableSelection | bit&nbsp;20 | Controls whether user can select text.<br>0 = User can select text<br>1 = User cannot select text
+fDrawInactiveSelection | bit&nbsp;19 | Controls how inactive selected text is displayed.<br>0 = TextEdit does nothing special when displaying inactive selections<br>1 = TextEdit draws a box around inactive selections
+Reserved | bits&nbsp;18&#x2011;0 | Must be set to 0.
+:::
+
+:::{grid}
+**textLength** | Number of bytes of text in the record. Your program must not modify this field.
+**blockList** | Cached link to the linked list of `TextBlock` structures, which contain the actual text for the record. The actual `TextList` structure resides here. Your program must not modify this field.
+**ctrlID** | Application-assigned ID for the TextEdit control.
+:::

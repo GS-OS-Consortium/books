@@ -1,0 +1,48 @@
+NotifyCtls                $2D10
+
+Calls the control definition procedures for extended controls in a specified window,
+sending a specified control message and parameter. You determine which controls are to
+be called by setting up the mask parameter. This routine compares the value of mask with
+that of the ct lMoreF lags field of the control record for each control in the window.If
+any of the bits you have specified in mask areset to 1 in ct lMoreF lags, the controlis
+sent the message you have specified (the system performs a bitwise AND operation with
+mask and ct 1MoreF lags; a nonzeroresult yields a call to the control).
+Set the param parameterto 0 if the control definition procedure does not accept an input
+parameter (see “New Control Definition Procedure Messages”earlier in this chapter for
+information on input parameters for definition procedure messages).
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+                  mask                  Word—Bit mask to be compared with ct lMoreFlags
+                message                 Word—Control message to send to control definition procedures
+        -       param           -       Long—Parameter to pass to control definition procedures
+
+        -       window          -       Long—GrafPort of window whosecontrollist is to be searched
+                                        <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |   <—SP
+
+
+Errors                    None
+
+C                         extern pascal void NotifyCtls(mask, message,                param,
+                                        window) ;
+
+
+                          Word          mask,    message;
+                          Long          param,    window;
+
+
+
+
+28-36         Apple IIGs Toolbox Reference, Volume 3
+

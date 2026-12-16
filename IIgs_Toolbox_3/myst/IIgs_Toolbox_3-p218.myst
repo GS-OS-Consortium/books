@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 218
+folio: "34-2"
+---
+
+## New features of the LineEdit Tool Set
+
+The LineEdit Tool Set supports a number of new features. The following section discusses these new features in detail.
+
+* The LineEdit Tool Set now works within controls. See Chapter 28, “Control Manager Update,” in this book for details.
+* LineEdit now supports **password fields**. Password fields do not echo user input as typed. Instead, each input character is echoed with a special character. Your application can set the echo character; the default is the asterisk (*).
+
+   The LineEdit edit record has a new field, `lePWChar`, that supports the password feature. This field defines the screen echo character for password fields. It is located at the end of the edit record. Figure 34-1 shows the new format of the LineEdit record.
+
+   To indicate that a LineEdit field is a password field, set the high-order bit of the `maxSize` field in the LineEdit control template to 1 (see “LineEdit Control Template” in Chapter 28, “Control Manager Update,” in this book for more information).

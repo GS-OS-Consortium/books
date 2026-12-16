@@ -1,0 +1,50 @@
+TERuler
+
+
+Defines the characteristics of a TextEdit ruler.
+
+The TEGet Ruler and TESet Ruler toolcalls allow you to obtain andsetthe ruler
+information for a TextEdit record. Figure 49-4 showsthe layout of the TERuler Structure.
+
+
+= Figure 49-4 TERuler layout
+
+
+ $00 -      leftMargin       4     Word
+
+ $02 -      leftIndent       4     Word
+
+ $04   -    rightMargin      +     Word
+
+ $06           just          +     Word
+
+ $08          extraLs        +     Word
+
+ SOA           flags         +     Word
+
+ Soc L                       4
+       —     userData        — Long
+
+ $10          tabType        —|    Word
+
+
+ $12          theTabs             - Array of TabIt emstructures
+ Sx —      tabTerminator     —|    Word
+
+
+
+
+leftMargin             The numberofpixels to indent from the left edge of the text rectangle
+                       (viewRect in TERecord)forall text lines except those that start
+                       paragraphs.
+left Indent            The numberofpixels to indentfrom the left edge of the text rectangle
+                       for text lines that start paragraphs.
+
+rightMargin            Maximumline length, expressed as the numberofpixels from theleft
+                       edge of the text rectangle.
+
+
+
+
+                                                                  Chapter 49   TextEdit Tool Set   49-39
+

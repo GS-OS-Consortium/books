@@ -1,0 +1,32 @@
+Custom scroll bars
+
+Your program mayspecify a custom scroll bar for vertical scrolling of a TextEdit record.
+Use the vertBar field of the TEParamBlock record to specify a handle to the control
+record for the custom scroll bar. This scroll bar need not reside in the TextEdit record
+display port, but it must follow certain rules with respect to the format and contentofits
+control record (see Chapter 28, “Control Manager Update,” in this book and Chapter4,
+“Control Manager,” in Volume1 of the Toolbox Referencefor details on scroll bar controls
+and control records).
+a Fields corresponding to the dataSize, viewSize, and ct1lvValue fields of a
+   standard scroll bar control record must be located at the samerelative locations within
+   the custom control record.
+= TextEdit stores a handle to the appropriate TERecord in the ct LRefCon field of the
+  scroll bar control record. Do not change the contents ofthis field. If you need to store
+  additional information in the scroll bar control record, extend the record handle and
+  format that data after the standard control record fields (be sure to extract the size of
+   the returned handle, rather than relying on current record definitions for the size of the
+   control record).
+m TextEdit stores a pointerto its internal text scroll routine in the ct 1Act ion field of
+  the scroll bar control record when the TextEdit record is created (during execution of
+  the TENew Or NewControl2 tool call). Your program may change the contents ofthis
+  field, but should save the pointer, so that you cancall the TextEdit text scroll routine
+   when appropriate. For information on the interface to action routines, see “Track
+   Control” in Chapter 4, “Control Manager,” in Volume1 of the Toolbox Reference.
+Refer to Chapter 4, “Control Manager,” in Volume 1 of the Toolbox Reference for
+backgroundinformation on writing and invoking control definition procedures.
+
+
+
+
+ 49-26   Apple IIGs Toolbox Reference, Volume 3
+

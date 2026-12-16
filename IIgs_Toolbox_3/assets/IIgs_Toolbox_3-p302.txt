@@ -1,0 +1,24 @@
+MIDI housekeepingcalls
+
+The following MIDI calls perform commontool set functions.
+
+
+
+MidiBootInit            $0120
+
+Initializes the MIDI ToolSet; called only by the Tool Locator.
+
+
+A Warning          An application must never makethis call. a
+
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+Errors              None
+
+C                   extern pascal void MidiBootInit ();
+
+
+
+
+38-26    Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 461
+folio: "44-5"
+---
+
+Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, srcLocInfoPtr, "Pointer to source locInfo data record"]
+- [long, srcRect, "Pointer to source rectangle data record"]
+- [long, destLocInfoPtr, "Pointer to destination locInfo data record"]
+- [long, destRect, "Pointer to destination rectangle data record"]
+- [word, resMode, "Resolution mode"]
+- [long, patternPtr, "Pointer to fill pattern"]
+- [long, leakTblPtr, "Pointer to leak-through color table"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+:::{errors}
+$0201 | memErr | NewHandle error occurred.
+$1211 | badRectSize | Height or width is negative, *destRect* is not the same size as *srcRect*, or the source or destination rectangle is not within its boundary rectangle.
+$1212 | destModeError | *destMode* portion of *resMode* is invalid.
+:::
+
+:::{c}
+extern pascal void CalcMask(srcLocInfoPtr, srcRect,
+                            destLocInfoPtr, destRect, resMode,
+                            patternPtr, leakTblPtr);
+
+Pointer     srcLocInfoPtr, srcRect, destLocInfoPtr,
+            destRect, patternPtr, leakTblPtr;
+Word        resMode;
+:::

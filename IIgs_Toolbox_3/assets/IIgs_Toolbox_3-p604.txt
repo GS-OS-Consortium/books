@@ -1,0 +1,46 @@
+SFGetFile2               S$0E17
+
+Displays the standard OpenFile dialog box and returns information aboutthefile selected
+by the user.This call differs from SFGet File in that it uses class 1 GS/OScalls, thereby
+allowing selection ofa file with a full name length of up to 763 characters.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             wherex                    Word—x coordinate of upper-left corner of dialog box
+             whereY                    Word—y coordinate of upper-left corner of dialog box
+         promptRefDesc                 Word—Type ofreference in promptRef
+    —       promptRef       -          Long—Reference to Pascalstring forfile prompt
+
+    - filterProcPtr         -          Long—Pointerto filter procedure; NIL for none
+
+    -      typelistPtr      —-         Long—Pointerto typelist record; NIL for none
+
+    -       replyPtr        -          Long—Pointer to new-style reply record
+                                       <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+                                 —
+Errors                   $1701    badPromptDesc                Invalid promptRefDescvalue.
+                         $1704    badReplyNameDesc             Invalid nameRe fDesc valuein
+                                                               the reply record.
+                         $1705    badReplyPathDesc             Invalid pathRefDesc value in
+                                                               the reply record.
+                         GS/OSerrors                           Returned unchanged.
+
+
+ @ Note: The GS/OS buf ferTooSmall error can occurif the outputstrings you supply
+    in the reply record are too small to receive the resulting filenamestring.In this case,
+    the buffer will contain as many namecharacters as would fit, and the length word will
+    contain the namelength the Standard File Operations ToolSet tried to return.
+
+ 48-28     Apple IIGS Toolbox Reference, Volume 3
+

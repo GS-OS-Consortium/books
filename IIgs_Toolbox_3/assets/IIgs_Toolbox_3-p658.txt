@@ -1,0 +1,36 @@
+just             Text justification.
+                  0         Left justification—all text lines start flush with left margin
+                 -1         Rightjustification—all text lines start flush with right margin
+                  1         Center justification—all text lines are centered betweenleft
+                            and right margins
+                  2         Full justification—text is blocked flush with both left and
+                            right margins; TextEdit pads spaces with extra pixels to
+                            justify the text
+extraLS          Line spacing, expressed as the numberofpixels to add betweenlines
+                 of text. Negative values result in text overlap.
+flags            Reserved
+userData         Application-specific data.
+tabType          The type of tab data, as follows:
+                  0         Notabs are set—t.abTypeis thelastfield in the structure
+                  1         Regular tabs—tabsare set at regular pixel intervals,
+                            specified by the value of the tabTerminator field;
+                            theTabs is omitted from the structure
+                  2         Absolute tabs—tabsare set at absolute, irregular pixel
+                            locations; theTabs defines those locations;
+                            tabTerminator marks the end of theTabs
+theTabs           If tabTypeisset to 2, this is an array of TabIt em Structures defining
+                  the absolute pixel positions for the various tab stops. The
+                  tabTerminator field, with a value of $FFFF, marks the endofthis
+                  array. For other values of tabType, this field is omitted from the
+                  structure.
+tabTerminator     If tabType is set to 0, this field is omitted from thestructure.If
+                  tabType is set to 1, then theTabs is omitted, and this field contains
+                  the numberof pixels corresponding to the tab interval for the regular
+                  tabs. If tabTypeis set to 2, tabTerminator is set to $FFFF and
+                  marks the end of theTabs array.
+
+
+
+
+4940    Apple IIGs Toolbox Reference, Volume 3
+

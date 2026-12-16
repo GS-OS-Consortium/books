@@ -1,0 +1,51 @@
+resource    rWindParaml   (ProgSWindow)         {
+       fTitle+fMove+fZoom+fClose,
+                                      /*   frame bits */
+       ProgSWindow,                   /*   title id */
+       0,                             /*   ref con */
+       {0,0,0,0},                     /*   zoom rect */
+                                      /* color table id */
+       0,
+                                      /* origin */
+       {0,0},
+       {400,640},                     /* data size */
+
+       {200,640},                     /* max height-width */
+
+                                      /*   scroll amount,   hor,ver */
+       {1,1},
+       {0,0},                         /*   page amount */
+                                      /*   wiInfo ref con */
+       0,
+                                      /*   wInfo height */
+       0,
+       {30,4,180,500},                /* window position */
+
+       infront,                       /* wPlane */
+
+       Program5,                      /*   control ref */
+       refIsResource*0x0100+refIsResource
+                                      /*
+                                           descriptor */
+3
+
+
+
+
+resource rpString      (Prog5Window)
+       "Utility Unit"
+
+
+
+
+resource rControlList       (Program5)     {
+       {
+       Program5,
+       };
+ ‘;
+
+
+
+
+G-74   Apple IIGS Toolbox Reference, Volume 3
+

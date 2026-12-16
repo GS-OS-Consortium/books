@@ -1,0 +1,47 @@
+Volumeregister
+
+The value in the Volumeregister directly controls the volume of the sound outputfor that
+oscillator.
+
+Waveform Data Sample register
+
+This is a read-only register that always containsthe value of the samplethat anoscillator is
+currently playing.
+
+Waveform Table Pointer register
+
+This register is also referred to as the Address Pointer register. It identifies which page of
+Sound RAM containsthestart of the current sample. The FFStart Sound parameter
+docBuffer is written directly to this register.
+
+Control register
+
+The Control register establishes several attributes of its associated oscillator. These
+attributes include what oscillator modeis in effect, whether the oscillator is halted,
+whetherit will generate an interruptat the endofits cycle, and what channel has been
+assigned to the oscillator.
+a Interrupt-enable bit Bit 3 of the Control register is the interrupt-enable bit. When
+  this bit is set to 1, the oscillator generates an interrupt whenit reaches the end of a
+  waveform or plays a sample with a value of0.
+    Unless you have issued the Set SoundMIROVtoolcall to set a custom interrupt vector
+    (see Chapter 21, “Sound ToolSet,” in Volume 2 of the Toolbox Reference for more
+    information), the Sound ToolSetfields these interrupts first. Upon entry to the
+    interrupt routine, the accumulator register contains the low-order nibble of the
+    genNumFFSynth parameter of the FFSt art Soundtoolcall that assigned the
+    oscillator. If the value of this nibble indicates that the interrupt is for the Sound Tool
+    Set, the interrupt handler processes the interrupt. Otherwise, it passes the interrupt to
+    other interrupt routines (see the discussion of the Set UserSoundIRQVtoolcall in
+    Chapter 21, “Sound ToolSet,” in Volume2 of the Toolbox Reference for information on
+    setting vectors to user interrupt routines).
+= Mode The modevalue consists of two bits, MO and M1. There are thus four possible
+  modes, which are designatedas free-run or loop mode (00), one-shot mode (01),
+    sync/AM mode (10), and swap mode(11).
+    In free-run or loop mode,the oscillator sweeps through a waveform to the end, playing
+    the values it encounters, then starts again at the beginning of the waveform and
+    generates an interruptif the interrupt-enable bit is set to 1.
+
+
+
+
+ 47-12    Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,55 @@
+Instruments
+
+The Note Synthesizer's basic functional unit is an instrument. This is a data structure
+stored somewhere in the memory of the Apple IIcs that defines the sound characteristics
+of a played note. When a program makes the NoteOncall, it passes a pointer to an
+instrument, andthat instrument is used while the soundis generated. Figure 41-3 showsthe
+format of the instrument data structure.
+
+
+a Figure 41-3 Instrument data structure
+
+ $00 !
+       :          envelope           : 24 bytes
+ $18        rel                        Byte
+ $19        riorityIncrement          Byte
+ $1A         it                       Byte
+ $1B         vibra                    Byte
+ $1C         vibra                    Byte
+ $1D                                  Byte
+ SIE          aWaveCount              Byte
+ $1F          bWaveCount              Byte
+ $20 !
+       :      aWaveList          :    aWaveCount Wave entries
+       a                       _J
+ $xx !                           ! bWaveCount Waveentries
+       .      bWaveList          :
+       l                         J
+
+
+
+
+envelope                Specifies the envelope for the soundasa series of eight segments,
+                        each a breakpoint and incrementvalue pair (see “Note Synthesizer
+                        Envelopes”earlier in this chapter for detailed information on these
+                        concepts). Each breakpointis a 1-byte value specifying a target
+                        volumelevel in the range from 0 through 127. Each incrementis a
+                        2-byte value that determines the amountof time the Note Synthesizer
+                        will spend reaching the breakpoint volume(and,therefore, the slope
+                        of the segment).
+                        The envelopearray has the following format:
+
+ $00         breakpoint0O            Byte—Breakpointvalue for segment 0
+ $01   _     increment0O     —       Word—Incrementvalue for segment 0
+$03          breakpointl             Byte—Breakpoint value for segment1
+$04    _—    incrementl      _       Word—Incrementvalue for segment1
+
+
+$15          breakpoint?             Byte—Breakpointvalue for segment7
+$16    —     increment?              Word—Incrementvalue for segment 7
+
+
+
+
+                                                                          Chapter 41   Note Synthesizer   41-7
+

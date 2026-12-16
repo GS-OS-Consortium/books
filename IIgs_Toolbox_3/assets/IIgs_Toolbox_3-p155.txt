@@ -1,0 +1,56 @@
+Extended check box control record
+
+Figure 28-20 showsthe formatof the extended control record for check box controls.
+
+
+ws      Figure 28-20               Extended check box control record
+
+
+     $00                           —
+               -—     ctlNext      =        Long—Handle to nextcontrol; NIL for last control
+
+     $04 EF                        4
+               —      ctlOwner     =        Long—Pointer to window to which control belongs
+
+     $08 !
+           :          ctlRect           - Rectangle—Check box boundary rectangle
+     $10              ctlFlag              Byte—Check boxvisibility
+     $11             ctlHilite             Byte—Currenttype of highlighting
+     $12 —            ctlValue     =       Word—0 if not checked;1 if checked
+     $14 -                         -
+               —      ctlProc      =       Long— checkCont ro1=$82000000
+
+     $18                           =
+               —     ctlAction     =       Long—Pointerto custom procedure;NILif none
+
+     S1C                           —
+               =      ctlData      =“      Long—Referenceto check boxtitle string
+
+     $20                           +
+               —     ctlRefCon     =       Long—Reserved for application use
+
+     $24                           -
+             —        ctlColor     =       Long—Optionalcolortable reference; NIL if none
+
+     $28 !                             :
+           :          keyEquiv       :     Block, $06 Bytes—Key equivalentrecord
+           l                        J
+     $2E!:          ctlReserved        - Block, SOA bytes—Reserved
+     $38 L                         _
+           —           ctlID       =       Long—Application-assigned ID
+
+     $3C pe         ctlMoreFlags   =       Word—aAdditional controlflags
+     $3E —          ctlVersion             Word—Setto 0
+
+
+
+
+Valid values for ct 1Flag are
+ctliInvis                                  bit 7           0 = Visible, 1 = Invisible.
+Reserved                                   bits 6-0        Mustbesetto 0.
+
+
+
+
+                                                                           Chapter 28       Control Manager Update   28-95
+

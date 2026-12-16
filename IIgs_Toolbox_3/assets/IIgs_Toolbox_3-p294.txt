@@ -1,0 +1,51 @@
+This example is a simple subroutine that continuously plays previously recorded time-stamped MIDI
+data until the user presses any key:
+
+
+ &     PlayMIDI ()
+ &£
+
+ £+    This routine repeatedly plays the MIDI data that was
+ +    previously recorded and stored into the global buffer
+ +
+       "SeqBuffer" until the user presses the mouse button.
+ */
+
+void
+PlayMIDI ()
+{
+         long FirstTime;
+         int PlayIndex;
+
+
+         if   (BufIndex == 0)
+          {
+                  printf("You must record or load MIDI data first\n");
+                  return;
+
+
+
+         /* find the first time-stamp in the sequence and subtract
+         a little */
+         FirstTime = *((long *)         (SeqBuffert2));
+         if   (FirstTime > 0x200)
+                  FirstTime -= 0x200;
+         else
+                  FirstTime = 0;
+
+
+         MidiControl (miFlushOutput, (long) (OxFFFF << 16));
+                                                         /* empty output buffer */
+         MidiClock (miSetClock,FirstTime) ;              /* set clock before
+                                                             first time-stamp*/
+         MidiClock (miStartClock, OL) ;        /* start clock */
+         MidiControl (miSetOutMode, (long)miPacketMode) ;
+                                                         /* set output mode */
+         MidiControl (miStartOutput, OL) ;               /* start output */
+          PlayIndex = 0;
+
+
+
+
+ 38-18    Apple IiGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,49 @@
+Triangle2          inx                              eo
+                                                         start down slope
+                   dec          A
+                   sta          SoundBuffer,x
+                   cmp           #S01               ; don’t want zeros
+                   bne           Triangle2
+                   inx                              ; pad 3 bytes with 1
+                   sta           SoundBuffer, x
+                   inx
+                   Sta           SoundBuffer, x
+                   inx
+                   sta           SoundBuffer,x
+
+
+                    ldy          #2                 ; make 2 teeth
+MakeTooth           lda          #Sff               ;    Start high
+Sawtooth1l1         inx
+                    sta          SoundBuf fer, x
+                    dec          A                  7    Yamp down
+                    bne          Sawtoothl
+                    dey                              ; do 2nd tooth
+                    bne          MakeTooth
+                    lda          #1                  ; pad last 2 bytes
+                    inx
+                    sta          SoundBuffer, x
+                    inx
+                    sta          SoundBuffer,x
+
+
+                    ldy          #255                ; Make a square wave
+                    lda          #1
+Squarel             inx
+                    sta          SoundBuffer,x
+                    dey
+                    bne          Squarel
+
+
+                    ldy           #255
+                    lda           #255
+Square2             inx
+                    sta           SoundBuf fer, x
+                    dey
+                    bne             Square2
+
+
+
+
+ 40-30   Apple IIGs Toolbox Reference, Volume 3
+

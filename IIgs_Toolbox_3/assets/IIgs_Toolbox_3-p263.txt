@@ -1,0 +1,36 @@
+alwaysCallmChoose
+                    bit 8       Causes the Menu Managertocall a custom menu
+                                defProc mchoose routine even whenthe pointeris
+                                not in the menurectangle (supports tear-off menus).
+                                0 = Do not always call mchoose routine
+                                1 = Alwayscall mchoose routine
+disabled            bit 7       Enables or disables the menu.
+                                0 = Menu enabled
+                                1 = Menudisabled
+Reserved           bit 6        Mustbesetto 0.
+XOR                bit 5        Controls how selection highlighting is performed.
+                                0 = Do not use XORto highlight item
+                                1 = Use XORto highlight item
+custom             bit 4        Indicates whether the menu is custom or standard.
+                                0 = Standard menu
+                                1 = Custom menu
+allowCache         bit 3        Controls menu caching.
+                                0 = Do not cache menu
+                                1 = Menucaching allowed
+Reserved           bits 2-0     Must besetto 0.
+menuTitleRef   Referenceto thetitle string of the menu. The titleRefType bits in
+               menuF lag indicate whether menuTit leRef contains a pointer, a
+               handle, or a resource ID. If menuTit1leRef is a pointer, thenthetitle
+               string must be a Pascal string. Otherwise, the Menu Manager can
+               retrieve the string length from control information in the handle.
+itemRefArray   Array ofreferencesto the items in the menu. The itemRefType bits
+               in menuF lag indicate whetherthe entries in the array are pointers,
+               handles, or resource IDs. Note thatall array entries must contain the
+               same reference type. Thelast entry in the array must beset to
+               $00000000.
+
+
+
+
+                                                     Chapter 37 Menu Manager Update    37-19
+

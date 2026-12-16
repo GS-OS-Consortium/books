@@ -1,0 +1,20 @@
+New feature of QuickDraw II Auxiliary
+QuickDraw II now supports text justification within pictures. Note that QuickDrawII
+justifies the text only in the drawn picture, not in the stored picture image. You control
+text justification in pictures by setting a bit flag in the font Flags word of the GrafPort
+record. Use the Set Font Flagstoolcall to change thestate ofthis bit.
+The font Flags wordis defined as follows:
+
+       Reserved         bits 15-4         Mustbesetto 0.
+       fTextJust        bit 3             Controls text justification in pictures.
+                                          0 = Don’t justify text
+                                           1 = Justify text
+                        bits 2-0           Use standard font Flags values (see
+                                           page 16-56 in Volume2 ofthe Toolbox Reference
+                                           for a description of these bits).
+
+
+
+
+44-2    AppleIcs Toolbox Reference, Volume 3
+

@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 210
+folio: "32-2"
+---
+
+### Error corrections
+
+- On page 8-4 of Volume 1 of the *Toolbox Reference*, the font family number for the Shaston font is given as 65,524. This is incorrect. The correct decimal value is 65,534 ($FFFE).
+- Page 8-24, Volume 1 of the *Toolbox Reference* incorrectly describes the `newSpecs` parameter, indicating that it contains a word of `FontSpecBits`. Actually, this parameter contains `FontStatBits` for the new font.
+- Contrary to the call description in the *Toolbox Reference*, the {call}`FMSetSysFont` tool call does *not* load or install the indicated font.
+
+### New features of the Font Manager
+
+- The current version of the Font Manager incorporates several changes. In previous versions, `FMStartUp` opened each font file in the FONTS folder and constructed lists of information for all available fonts. These lists contained font IDs, font names, and so forth for every font in the FONTS folder. The present version of the Font Manager does this same work the first time it starts up but caches all the information it compiles in a file called FONT.LISTS in the FONTS folder.
+The next time the Font Manager starts up, it checks all the creation and modification dates and times in font files against the information in FONT.LISTS. It compiles new FONT.LISTS information only if it finds new font files or other evidence of change. Otherwise, it simply starts up with the information stored in the FONT.LISTS file. In most cases, because it doesn’t have to open every font file, the Font Manager can start up much more quickly.
+- A bug has been fixed in the `ChooseFont` call. Previously, `ChooseFont` would hang the system if any update events were pending when the call was made. Now, `ChooseFont` will not hang the system under these circumstances; the system leaves update events in the event queue for processing by the application.
+- In addition, the Choose Font dialog box now uses `NewWindow2`, with a control template that can be kept in a resource file. As a result, this dialog box can be translated to languages other than English more easily.
+- Scaled fonts may now contain more than 65,535 bytes of data. See Chapter 43, “QuickDraw II Update,” in this book for the layout of the new font record.

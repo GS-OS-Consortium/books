@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 511
+folio: "45-39"
+---
+
+::::{routine} $201E CountTypes
+Counts the number of different resource types in all resource files available to the calling program in its search sequence, including the system resource file, if it is in the search sequence.
+
+:::{note} Note
+This call can be very slow when you have many resources or resource files. Do not issue this call in time-critical procedures.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, totalTypes, "Number of different resource types"]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal Word CountTypes() ;
+:::
+::::

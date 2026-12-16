@@ -1,0 +1,49 @@
+midiSysExclusive command
+
+Passes a two-word addressto its target. That address is a pointer to a MIDI packet. The
+low word ofthe addressis specified by this command, whereas the high word is specified
+by the midiSet SysEx1 command. The midiSetSysEx1 command must precede the
+midiSysExclusive command.
+
+cmd                     18
+chord                   1
+vall                    0
+n                       0
+low                     Least significant byte of low word of MIDI packet address
+high                    Mostsignificant byte of low word of MIDI packet address
+Here is an example of a 3-byte system-exclusive command:
+
+
+    $00        length         — Word—Length ofdata to follow; must beset to 8 for this example
+
+    S02 :     timeStamp        : 4 bytes—Time-stamp for send time; 0 for immediate send
+    $06            lusive        Byte—System-exclusiveflag byte; must be set to SFO
+    $07         datal            Byte—First MIDI data byte
+    $08         data2            Byte—Second MIDIdata byte
+    $09         data3            Byte—Third MIDI data byte
+
+
+
+
+midiSysCommon command
+
+Sends one or two bytes of MIDI data. Thefirst data byte is passed in the low byte, and
+the second data byte, if there is one, is passed in the high byte.
+
+cmd                      19
+chord                    1
+vall                     Bits 10 through 8—low nibble ofstatus byte
+                               value varies from 1 through 7
+                         Bits 12 and 11—numberofdata bytes:
+                               00 = 0 data bytes
+                               01 = 1 data byte
+                               10 = 2 data bytes
+                               11 = Invalid value
+                          0
+    low                   First data byte
+    high                  Second data byte (if appropriate)
+
+
+
+    40-24   Apple IIcs Toolbox Reference, Volume 3
+

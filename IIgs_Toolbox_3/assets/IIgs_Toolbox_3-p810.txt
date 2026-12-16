@@ -1,0 +1,51 @@
+TaskMaster          SI1DOE
+
+This section presents revised pseudocode for TaskMaster.
+Pseudocode
+Call SystemTask.
+
+
+Call GetNextEvent using TaskMask user passed.
+
+
+The wmMessage field of TaskRec is duplicated into the wmTaskData field
+      of TaskRec.
+
+
+If any of the reserved bits in the TaskMask field are not 0:
+{
+        Low word of wmTaskData = 0.
+        Returns nullEvt       ($0000).
+        Error returned: wmTaskMaskErr            ($0E03).
+
+
+
+If wmWhat of TaskRec = nullEvt            ($0000):
+{
+        If TaskMask bit tmIdleEvents            (bit 20)    = 1:
+        {
+                If there is a front window:
+                {
+                        Calls the BeginUpdate routine.
+                        Send idle event by calling SendEventToCtl with
+                                targetOnlyFlag = True.
+                        If result from SendEventToCtl = True
+                              (i1.e., a control accepted the idle event):
+
+
+                                wmTaskData2 contains handle to control that took
+                                      event.
+                                wmTaskData3 contains the result returned from
+                                         Gefproc.
+                                wmTaskData4     contains the control's   ID.
+                        }
+                        Calls the EndUpdate routine.
+                }
+        Low word of wmTaskData = 0.
+        Returns nullEvt ($0000).
+
+
+
+
+52-36   Apple IIGS Toolbox Reference,Volume 3
+

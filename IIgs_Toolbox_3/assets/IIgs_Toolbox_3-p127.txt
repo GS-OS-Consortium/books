@@ -1,0 +1,47 @@
+Radio button control template
+
+
+Figure 28-13 showsthe template that defines a radio button control.
+
+
+s Figure 28-13                Control template for radio button controls
+
+  $00            pCount       —| Word—Parametercountfor template: 8, 9, or 10
+ $02 +                        -
+         —         ID         — Long—Application-assigned control ID
+
+ $06              rect          - Rectangle—Boundary rectangle for control
+ SOE }-                       -
+     —          procRef       + Long— radioButtonCont rol =$84000000
+
+ $12              flag        — Word—Highlight and controlflags for control
+ $14[°         moreFlags      — Word—Additional controlflags
+ $16 +                        =            a
+     —           refCon       — Long—Application-defined value
+
+ S1A[—                        -
+     —          titleRef      — Long—Referencetotitle of button
+
+ SIE          initdalvalue    —| Word—Initial setting: 0 for clear, 1 for set
+ $20                          -
+         -   *colorTableRef   -{ Long—Referenceto colortable for control (optional)
+ $24 !                                                         .              .
+     >       *keyEquivalent    =: Block, 6 bytes—Keystroke equivalentdata (optional)
+                               l
+
+
+
+Defined bits for flag are
+Reserved                           bits 15-8       Mustbesetto 0.
+ctlinvis                           bit 7           0=Visible, 1=Invisible.
+Family number                      bits 6-0        Family numbers define associated groups of
+                                                   radio buttons; radio buttons in the same family
+                                                   are logically linked—thatis, setting one radio
+                                                   button in a family clears all other buttons in the
+                                                   same family.
+
+
+
+
+                                                                    Chapter 28 Control Manager Update   28-67
+

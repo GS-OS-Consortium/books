@@ -1,0 +1,41 @@
+FFStartPlaying              $1608
+
+Starts playing the sound specified by the FF Set UpSound tool call on a specified set of
+generators. Your program passes a parameterto this call indicating which generators are to
+play the sound.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+           genWord                 Word—Flag word indicating which generators tostart
+                                   <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                              <—SP
+
+Errors               None
+
+C                    extern pascal void FFStartPlaying (genWord) ;
+
+                     Word          genWord;
+
+genWord              Specifies which generators to start. Each bit in the word corresponds
+                     to a generator. Setting a bit to 1 indicates that the matching generator
+                     is to play the sound. For example, a gen Word value of $4071
+                     (%0100 0000 0111 0001) would start generators 0, 4, 5, 6, and 14.
+
+
+A Warning            A value of $0000 for this parameteris illegal and will cause the system
+                     to hang. a
+
+
+
+
+ 47-18     Apple IIGsS Toolbox Reference, Volume 3
+

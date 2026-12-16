@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 322
+folio: "38-46"
+---
+
+::::{routine} $0C20 MidiInfo
+Returns certain information about the state of the MIDI tools. The *funcNum* parameter can specify nine different functions, whose results are returned in *infoResult*.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, funcNum, "Specifies MidiInfo function number"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoResult, "Result of MidiInfo function"]
+- sp
+:::
+:::
+
+:::{errors}
+See the MidiInfo function descriptions.
+:::
+
+:::{c}
+extern pascal Long MidiInfo(funcNum);
+
+Word          funcNum;
+:::
+::::
+
+**funcNum** Specifies the MidiInfo function to be performed.
+
+0 **miNextPktLen**
+
+Returns the number of bytes in the next MIDI packet. On return, *infoResult* contains the length of the next complete MIDI packet in the input buffer, including the 4-byte time-stamp at the beginning of the packet. Note that if there is no complete packet in the input buffer, this function returns a value of 0.
+
+:::{errors}
+$2007 | miNoBufErr | No buffer allocated.
+:::

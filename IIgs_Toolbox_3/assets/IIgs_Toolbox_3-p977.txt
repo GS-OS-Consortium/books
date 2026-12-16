@@ -1,0 +1,39 @@
+resource rControlTemplate                (LineEdit6)     {
+                 0,                            /* control id */
+      {LELine3, LELeft2, LELine3+LEHeight, LELeft2+LEWidth},
+                                               /* control rectangle */
+                 EditLineControl { {           /* control type */
+                                               /* flag */
+                       0,
+                       fctlProcRefNotPtr+RefIsResource,
+                                               /*   more flags */
+                       0,                      /*   ref con */
+                       40,                     /*   max length */
+                       LineEdit6               /*   initial value ref */
+
+
+
+
+resource rPString              (LineEdit6)     {
+                 "Sixth Line Edit Item"
+     };
+
+/k---------+--                 +--+ eee eee ee eee eee * /
+/*
+/* Pictures...
+/*
+
+/* The List window uses IDs in the $6000 range.
+/*
+
+
+
+
+#define PictureTextID                  $6001
+#define Picl                           $6002
+
+
+
+
+                                                         Appendix G   Toolbox Code Example   G-41
+

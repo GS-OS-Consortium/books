@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 250
+folio: "37-6"
+---
+
+* The menu record has been slightly modified. The `firstItem` and `numOfItems` byte fields have been combined into a single word field, `numOfItems`, at offset $0C into the record. This field specifies the number of items in the menu.
+* Bit 8 of the `flag` field in the menu record is now defined as the `alwaysCallmChoose` flag. When this flag is set to 1, the Menu Manager calls the `mChoose` routine in the `defProc` for a custom menu even when the pointer is not in the menu rectangle. This feature supports tear-off menus.
+* Keyboard equivalents and check marks now appear in plain text regardless of the style of the associated menu item.
+* The Menu Manager can now handle large fonts in menus.
+* The Menu Manager {call}`GetMenuTitle` and {call}`GetMItem` tool calls can now return pointers, handles, or resource IDs, depending on how the menu data was originally specified to the {call}`NewMenu` tool call. The type of reference you use when you specify data for the Menu Manager governs how that data is later accessed.
+
+### Menu caching
+
+The current version of the Menu Manager introduces new menu caching features. Menu caching provides faster display of menus under certain circumstances. When a menu is drawn on the screen, the area of the screen that it covers is copied into a buffer. When the menu disappears from the screen, the contents of the saved buffer are copied back to the screen.
+
+With the menu caching feature, when a saved screen image is copied back to the screen, the menu that disappears from the screen is copied into the buffer. In other words, the Menu Manager swaps the menu image with the screen image. Therefore, the next time that menu is pulled down, the Menu Manager can copy it from the buffer instead of drawing a new image.
+
+If the menu image changes—for example, if a command is disabled or the items on the menu change—then the cached image is inaccurate, and the Menu Manager must redraw the menu. When a menu image does not change, however, the menu bar can respond to the user more quickly.
+
+Menu caching should not increase memory requirements, because menu images are purgeable when not displayed on the screen.

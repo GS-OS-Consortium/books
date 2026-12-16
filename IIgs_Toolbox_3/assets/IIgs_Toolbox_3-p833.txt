@@ -1,0 +1,30 @@
+rAlertString                     $8015
+
+Figure E-1 defines the layout of resource type rAlert String ($8015). Resources ofthis
+type define the data for alert windowsto be displayed by the AlertWindow Window
+Managertoolcall. For more complete information on alert window definitions, see
+Chapter 52, “Window Manager Update,” earlier in this book.
+AlertWindowaccepts a reference to a string that contains its message and a reference
+to an array of substitution strings. The substitution strings can be any of seven standard
+strings (such as “OK,” “Continue,” and so on) or can be specified by the application and
+stored in the buffer to which the substitution-string pointer refers.
+
+
+
+= Figure E-1 Alert string, type rAlert String ($8015)
+
+ $00::    alertString      : Array
+     Le                    J
+
+
+
+
+alertString        The alert message to be displayed. Contents ofthis string must
+                   comply with the rules for alert window definitions documented in
+                   Chapter 52, “Window Manager Update,”earlier in this book.
+
+
+
+
+                                                               Appendix E     Resource Types   E-3
+

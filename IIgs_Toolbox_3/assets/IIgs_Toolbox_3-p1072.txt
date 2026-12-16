@@ -1,0 +1,84 @@
+F                                            frequency registers (DOC) 47-11           graphics port GL-14
+                                                                                       GS/OS
+FASTFONT file 43-4                          G                                             Standard File support for 48-2
+FFGeneratorStatus Call 47-2,                GCB (Generator Control Blocks)                class 1 input string E-4
+       F-21                                      41-11 to 41-12                           class 1 outputstring E-5
+FFSetUpSoundcall 47-17                      GCBRecord 41-12
+FFSoundDoneStatus Call 47-2,                GDRPrivate call 52-52                      H
+       F-2]                                 generallogic unit (GLU) 47-8               handle GL-14
+FFStartPlaying call 47-18                   Generator Control Blocks (GCB)             heap GL-14
+FFStartSoundcall 47-3 to 47-5,                     41-11 to 41-12                      HideMenuBar call 37-22
+        F-22 to F-24                        generators, sound 41-10 to 41-12, 47-9    high-order byte GL-14
+field GL-13                                    active 47-2, F-21                      HomeResourceFile call 45-53
+file format, resource 45-12                 generic filter procedure 49-16 to 49-18   hook routines, TextEdit 49-15, 49-22
+file IDs, resource 45-12                    GetCodeResConverter call 39-8                    to 49-25
+filenames 48-2, GL-13                       GetCtlHandleFromID call 28-27             horizontal blanking interval GL-14
+file type list record data structure 48-9   GetCtlip call 28-28
+        to 48-10                            GetCtlMoreFlags call 28-29                I
+fillerNote command 40-10                    GetCtlParamPtr call 28-30
+filler notes 40-10                                                                    icon button control 28-8
+                                            GetCurResourceAppcall 45-42
+filter GL-13                                                                             record 28-97 to 28-99
+                                            GetCurResourceFile call 45-43
+filter procedures                                                                     and the system resourcefile 28-6
+                                            GetIndResourcecall 45-44 to
+    generic 49-16 to 49-18                                                               template 28-52 to 28-54, E-17 to
+                                                 45-45
+    Standard File 48-4                                                                          E-20
+                                            GetIndTypecall 45-46
+    TextEdit 49-15 to 49-21                                                           icons GL-14
+                                            GetInterruptState call 39-9
+FindTargetCtl call 28-26                                                                 rIconresource type E-48
+                                            GetIntStateRecSize call 39-10
+flag GL-13                                                                            ifGo command 40-18
+                                            GetKeyTranslationcall 31-5,
+f1ag field, control template standard                                                 images, shadowing 43-4
+                                                 31-7
+       header 28-45                                                                   incRegister command 40-19
+                                            GetLEDefProc call 344
+flush GL-13                                                                           index register GL-15
+                                            GetLoc call 40-46
+FMSet SysFont call 32-2, F-9                                                          information window GL-15
+                                            GetMapHandle call 45-47 to 45-48
+FMStartUp call 32-2                                                                   initialize control definition procedure
+                                            GetMasterSCB call 43-4
+font class GL-13                                                                              routine 28-14
+                                            GetMenuTitle call 374
+font family GL-13                                                                     InitPalette call 37-2, F-15
+                                            GetMItem call 37-6
+font header layout 43-5 to 43-6                                                       input data routine, MIDI Tool Set
+                                            GetOpenFileRefNumcall 45-12,
+FONT.LISTS file 32-2                                                                         38-12
+                                                 45-49 to 45-50
+Font Manager 32-1 to 32-5                   GetPopUpDefProccall 37-21
+                                                                                      input templates, and NewContro12
+    and QuickDraw II Auxiliary 51-10                                                         28-43 to 28-80
+                                            GetResourceaAttr call 45-51
+    error corrections 32-2, F-9                                                       insertion point GL-15
+                                            GetResourceSize call 45-52
+font namedisplay 32-3                       GetROMResourcecall 39-10
+                                                                                         and selection range calls 49-4
+font number GL-13                           GetSoundvolumecall 47-2,                  InsertMenu Call 37-2, F-15
+fonts GL-13                                                                           InsertMItem2 call 37-23
+                                                  F-21
+    PostScript 42-3                                                                   Installer GL-15
+                                            Get Timer call 40-47
+    scaled 32-2                                                                       InstallwithState call 32-4 to
+                                            GetVectorcall 39-3
+    Shaston 32-2, 43-4, F-9                 GetWindowMgrGlobals call 52-30                    32-5
+                                                                                      Instrument data structure 41-7 to
+free block GL-13                            GetWTitlecall 52-5
+                                            glossary of terms GL-1 to GL-26                 41-10
+free-form synthesizer GL-13
+                                                                                      instruments, Note Synthesizer 41-7 to
+FreeMenmcall, compared with                 GLU (generallogic unit) 47-8
+                                            GrafPort record 35-2, F-11, GL-14                41-10
+      RealFreeMem 36-10
+                                                                                      Integer Math Tool Set   33-1 to 33-2
+frequency 47-10                               fontFlags 44-2
+                                                                                      intelligent cut and paste 49-3
+
+
+
+X-4       Apple IIcs Toolbox Reference, Volume 3
+

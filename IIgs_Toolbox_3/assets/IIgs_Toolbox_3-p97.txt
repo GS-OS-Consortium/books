@@ -1,0 +1,45 @@
+SendEventToCt1                  $2910
+
+Passes a specified extended task record (which must comply with the new format defined
+in Chapter 52, “Window Manager Update,” in this book) to the appropriate control or
+controls. This call returns a Boolean value indicating whether the event wasfielded by a
+control and returns the handle of the control that serviced the event. That handle is
+returned in taskDataz2 ofthe task record for the event.
+The targetOnlyFlag parameter governs how the Control Managersearchesfor a control to
+field the event. If targetOnlyFlag is set to TRUE, SendEventToCt sends the event to
+the target control. If there is no target control, the result is FALSE and taskDataz2 is
+undefined.
+If targetOnlyFlag is set to FALSE, SendEvent ToCt1 conducts a two-part search for a
+controlto field the event.First, the Control Manager looks for non-editfield controls that
+want keystrokes (for example, buttons with keystroke equivalents). The Control Manager
+tries to send the event to each such control (with the ct lHandleEvent control
+message). If no control accepts the event, the Control Managerlooks for an edit field
+control (LineEdit or TextEdit) that can becomethe target. If no control accepts the
+event and thereis notarget, the result is FALSE and taskDataz2 is undefined. Otherwise,
+the result is TRUE and taskDataz2 contains the handle of the accepting control.
+
+This call is valid only for extended controls.
+
+@ Note: Ifa control can be made the target (fct 1CanBeTarget is set to 1 in
+  ctlMoreFlags ofits control record), then the Control Managersends events to that
+  control regardless of the setting of the fct LWantEvents bit.
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+             Space                 Word—Space for result Boolean
+         targetOnlyFlag            Word—(Boolean) TRUE = send to target only; FALSE = all controls
+    — ctlWindowPtr -               Long—Pointer to window to search; NIL for top window
+
+    —     eTaskRecPtr       -      Long—Pointer to extended task record for event
+                                   <—SP
+
+
+
+
+                                                         Chapter 28   Control Manager Update   28-37
+

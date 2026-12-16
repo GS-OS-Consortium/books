@@ -1,0 +1,21 @@
+Errors         Resource Managererrors                  Returned unchanged.
+               extern pascal Word ErrorWindow(subType,
+                             subStringPtr,        errNum) ;
+
+               Word          subType,        errNum;
+               Pointer       subStringPtr;
+
+subType        The type ofstring pointed to by subStringPtr.
+               0             C string
+               1             Pascal string
+               Note that this field is ignored if the specified error message contains
+               no substitution strings.
+subStringPtr   A pointer to your custom text substitution string. Note that this field
+               is ignored if the specified error message contains no substitution
+               strings.
+
+
+
+
+                                                  Chapter 52 Window Manager Update       52-29
+

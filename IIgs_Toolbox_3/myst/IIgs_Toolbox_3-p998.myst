@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 998
+folio: "G-62"
+---
+
+```
+resource rMenu (AppleMenuID) {
+      AppleMenuID,
+      RefIsResource*MenuTitleRefShift+RefIsResource*ItemRefShift+
+                         fAllowCache,
+      AppleMenuID,
+      { AboutID };
+};
+
+resource rMenu (FileMenuID) {
+      FileMenuID,
+      RefIsResource*MenuTitleRefShift+RefIsResource*ItemRefShift+
+                         fAllowCache,
+      FileMenuID,
+      { CloseID,
+      QuitID };
+};
+
+resource rMenu (EditMenuID) {
+      EditMenuID,
+      RefIsResource*MenuTitleRefShift+RefIsResource*ItemRefShift+
+                         fAllowCache,
+      EditMenuID,
+      {
+                         UndoID,
+                         CutID,
+                         CopyID,
+                         PasteID,
+                         ClearID
+      };
+};
+
+resource rMenuItem (AboutID) {
+      AboutID,
+      "","",
+      0,
+      RefIsResource*ItemTitleRefShift+fDivider,
+      AboutID
+};
+```

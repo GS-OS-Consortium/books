@@ -1,0 +1,24 @@
+toolArray           Each entry defines a toolset to be started. The numTools field
+                    specifies the numberofentries in this array. Each entry is formatted as
+                    follows:
+
+
+
+ $00       toolNumber    —| Word—Toolset identifier
+ $02 -     minVersion    —| Word—Minimum acceptable toolset version
+
+
+
+
+       toolNumber        The tool set to be loaded. Valid tool set numbers are discussed
+                         in Chapter 51, “Tool Locator Update,” in this book.
+
+       minVersion        The minimum acceptable version forthe tool set. See
+                         Chapter 24, “Tool Locator,” in Volume 2 of the Toolbox Reference
+                         for the formatofthis field.
+
+
+
+
+E-70     Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,37 @@
+Output data routine
+
+The MIDI ToolSetcalls this routine during processing of the miStartOutput function
+of the MidiControl tool call when the output buffer becomes completely empty. The
+service routine must not enable interrupts, andif it runs longer than 300 microseconds,it
+mustcall the MIDI polling vector at least every 270 microseconds. The only MIDIcalls that
+the service routine should make are MidiReadPacket and MidiWritePacket.
+Whentheservice routineis called, the data bank registeris set to the value it had when
+MidiStartUp wascalled, but the direct-page register points to one of the MIDI Tool
+Set’s direct pages and mustbe preserved.
+You set the vector to this routine when you issue the miStartOutputfunction of the
+MidiControl tool call.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+    — returnAddress -            3 bytes—RTL address
+
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+
+    — returnAddress -            3 bytes—RTL address
+                                 <—SP
+
+
+
+
+                                                                Chapter 38 MIDI ToolSet     38-13
+

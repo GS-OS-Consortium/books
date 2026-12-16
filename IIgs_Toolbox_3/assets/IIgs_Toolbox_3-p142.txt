@@ -1,0 +1,56 @@
+™e
+
+
+we    Here is the definition of my control                   list;     note it is simply a list
+=e
+        of pointers. These do not have to be in any special order.                      This list
+=e      should always be terminated with a zero.
+we
+
+
+MyControls         dc.L theButton, theScroll,theCheck
+                   dc.L Radiol, Radio2,StatControl
+                   dc.L LEditControl, PopUp, IconButton, 0
+
+
+7 Scroll bar color table as defined by the original control manager.
+;      The structure of these tables has not changed for the existing
+       control types.
+
+
+MyColorTable
+                   dc .w 0                            =e     outline color
+                   dc.w SOOFO                                arrow unhilited black on
+                                                      %e      white
+                   dc.w $0005                         -e     arrow hilite blue on black
+                   dc.w SOOFO                         -e     arrow background color
+                   dc.w SOOFO                         ne     thumb unhilited
+                   dc.w $0000                                thumb hilited
+                   dc.w $0030                         =e     page region solid
+                                                      =e      black/white
+                   dc .w SOOFO                        =e     inactive bar color
+ °
+ao
+
+
+; Definition of a simple vertical scroll bar
+eo
+
+theScroll           dc.w 10                           me     number of params
+                    dc.L 1                            =e     application ID
+                    dc .w 10,10,110, 36               me     rectangle
+                    dc.L scrollBarControl             ™~e    scrollbar def proc
+                    dc .w 3                           7)     vertical scroll bar w/
+                                                      7)      arrows
+                    dc.w fCtlProcRefNotPtr            ™e     set procnotptr flag
+                    dc.L 0                             me    refcon
+                    dc .w 100                          ™e    max size
+                    dc.w 10                            we    size of view
+                    dc.w 5                             "=e   initial value
+                    dc.L MyColorTable                  =e    color table to use
+
+
+
+
+     28-82   Apple IIGs Toolbox Reference, Volume 3
+

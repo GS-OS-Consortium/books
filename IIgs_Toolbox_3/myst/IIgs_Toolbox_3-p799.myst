@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 799
+folio: "52-25"
+---
+
+**subStringsPtr:** A pointer to your custom text substitution array. This array contains from 1 to 10 long pointers to either C or Pascal strings (use *subType* to indicate which type of string you have used). Embedded control sequences in your source text direct the system to extract a specific string from this array. Note that the system does not verify string specifications against the size of this array; be careful to define the correct number of string pointers in this array.
+
+Note that this field is ignored if your program uses no custom substitution strings.

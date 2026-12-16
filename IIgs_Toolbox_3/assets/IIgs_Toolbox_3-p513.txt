@@ -1,0 +1,45 @@
+ DetachResource                  S181E
+
+Instructs the Resource Managerto dispose ofits control blocks for a specified resource.
+The resourceitself remains in memory;thecalling program is responsible for freeing its
+handle. The resource to be detached must be marked as unchanged.
+This call can be used to copy resources between different resource files. After you issue
+DetachResource, add the resource to the new resourcefile by calling AddResource.
+After you issue the AddResource call, the Resource Manageris again responsible for the
+resource handle.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+           resourceType             Word—Type of resource to be detached
+           resourcelD        -      Long—ID of resource to be detached
+                                    <—SP
+
+Stack after call
+
+
+   |   Previous contents
+
+                                    <—SP
+
+
+
+Errors               $1E06        resNotFound             Specified resource not found.
+                     $1E0C        resHasChanged           Resource has been changed and
+                                                          has not been updated.
+                     extern pascal void DetachResource (resourceType,
+                                   resourcelID);
+
+
+                     Word          resourceType;
+                     Long          resourcelID;
+
+
+
+
+                                                            Chapter 45 Resource Manager     45-41
+

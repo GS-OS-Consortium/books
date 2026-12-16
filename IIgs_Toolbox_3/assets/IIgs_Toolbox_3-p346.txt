@@ -1,0 +1,42 @@
+Using the Note Sequencer
+
+To use the Note Sequencer, you must have loadedthe followingtoolsets:
+a Tool Locator
+m Memory Manager
+= Sound Tool Set
+s Note Synthesizer
+a MIDI ToolSet (if MIDI is to be used)
+
+All the required tool sets must be started up except the Sound ToolSet and the Note
+Synthesizer. The Note Sequencer makes the appropriatecalls to start up these twotool
+sets. Refer to Chapter 51, “Tool Locator Update,” for information on the specific version
+requirements of the Note Sequencer.
+The Note Sequenceris interrupt-driven and can munin the background while other
+application tasks take place in the foreground. Therefore, interrupts must not be disabled
+while a sequenceis being played. Any activity that disables interrupts interferes with
+execution of a sequence. Disk access, for example, disables interrupts, so an application
+cannot simultaneously access a disk and play a sequence with the Note Sequencer. Note
+as well that any custom error and completion routines your application provides to the
+Note Sequencer (see “Error Handlers and Completion Routines”later in this chapter) also
+run with interrupts disabled and with a very low stack.
+
+An application can normally rely on the Note Sequencer’s built-in functions to synchronize
+a sequencecorrectly. For those applications that must directly control the timing of
+sequence execution, the St epSeq call has been provided. This call enables an application
+to control the execution of a sequence explicitly one step at a time.
+
+
+
+Sequence timing
+
+Normally you might think of a musical sequenceas several independenttracksplaying at
+the sametime. For example, a musical passage might consist of a melody played by a
+violin accompaniedby a viola and flute. The three instruments often play at once,
+sounding different notes. The Note Sequencer, however, always plays notes in sequence,
+oneafter another, no matter how manyinstruments are usedto play the notes.
+
+
+
+
+ 404     Apple IIGs Toolbox Reference, Volume 3
+

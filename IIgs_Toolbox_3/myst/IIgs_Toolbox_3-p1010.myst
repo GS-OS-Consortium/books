@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 1010
+folio: "G-74"
+---
+
+```
+resource rWindParam1 (Prog5Window) {
+       fTitle+fMove+fZoom+fClose,
+                                      /*   frame bits */
+       Prog5Window,                   /*   title id */
+       0,                             /*   ref con */
+       {0,0,0,0},                     /*   zoom rect */
+       0,                             /*   color table id */
+       {0,0},                         /*   origin */
+       {400,640},                     /*   data size */
+       {200,640},                     /*   max height-width */
+                                      /*   scroll amount, hor,ver */
+       {1,1},
+       {0,0},                         /*   page amount */
+       0,                             /*   wInfo ref con */
+       0,                             /*   wInfo height */
+       {30,4,180,500},                /* window position */
+       infront,                       /* wPlane */
+       Program5,                      /*   control ref */
+       refIsResource*0x0100+refIsResource
+                                      /*   descriptor */
+};
+
+resource rpString (Prog5Window) {
+       "Utility Unit"
+};
+
+resource rControlList (Program5) {
+       {
+       Program5,
+       };
+};
+```

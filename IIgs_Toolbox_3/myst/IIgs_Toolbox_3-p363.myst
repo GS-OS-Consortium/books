@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 363
+folio: "40-21"
+---
+
+### midiChnlPress command
+
+Sends a MIDI Channel Pressure command to the channel specified in `val1`. The new pressure value is specified by the `low` byte.
+
+:::{grid}
+cmd | 15
+chord | 1
+val1 | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | Channel pressure
+high | 0
+:::
+
+### midiCtlChange command
+
+Sends a MIDI Control Change command to the channel specified in `val1`. The control number is specified in the `low` byte, and the new value of the control in the `high` byte.
+
+:::{grid}
+chord | 1
+val1 | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | Control number
+high | Control value
+:::
+
+### midiNoteOff command
+
+Sends a MIDI NoteOff command on the channel number specified in `val1`. The note turned off is specified in two parts—a note number in the `low` byte and a velocity in the `high` byte.
+
+:::{grid}
+cmd | 10
+chord | 1
+val1 | Bits 8 through 11 specify the MIDI channel number ($0–$0F)
+n | 0
+low | Note number
+high | Velocity
+:::

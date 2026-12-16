@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 882
+folio: "E-52"
+---
+
+#### rMenu      $8009
+
+Figure E-23 defines the layout of resource type rMenu ($8009). Resources of this type define parameters to some new Menu Manager tool calls. See Chapter 37, “Menu Manager Update,” in this book for more information.
+
+:::{record} Menu template, type rMenu ($8009)
+:label: fig-e-23
+- ["$00", word, version, "Version number for template; must be set to 0"]
+- ["$02", word, menuID, "Menu ID"]
+- ["$04", word, menuFlag, "Menu flag word"]
+- ["$06", long, menuTitleRef, "Reference to menu title string"]
+- ["$0A", four words, itemRefArray, "n longs—References to menu items"]
+:::
+
+**version:** The version of the menu template. The Menu Manager uses this field to distinguish between different revisions of the template. Must be set to 0.
+
+**menuID:** Unique identifier for the menu. See Chapter 13, “Menu Manager,” in Volume 1 of the {iigs}`Apple IIGS` {iigs}`Toolbox Reference` for information on valid values for menuID.

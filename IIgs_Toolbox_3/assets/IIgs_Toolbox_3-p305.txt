@@ -1,0 +1,36 @@
+MidiVersion            $0420
+
+Returns the version numberofthe currently loaded MIDItools. For information on the
+format of the returned versionNum, see Appendix A, “Writing Your Own ToolSet,” in
+Volume2 of the Toolbox Reference.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space             Word—Space for result
+                               <—SP
+
+Stack after call
+
+
+      Previous contents
+
+         versionNum            Word—MIDItools version number
+                               <—SP
+
+
+
+
+Errors               None
+
+C                    extern pascal Word MidiVersion();
+
+
+
+
+                                                             Chapter 38 MIDI Tool Set   38-29
+

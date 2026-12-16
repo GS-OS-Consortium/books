@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 1062
+folio: "GL-30"
+---
+
+**read-write memory:** Memory whose contents can be both read and changed (or *written to*). The information contained in read-write memory is erased when the computer's power is turned off and is permanently lost unless it has been saved on a disk or other storage device. Used synonymously with **random-access memory**. Compare **read-only memory**.
+
+**reference type:** Indicates whether a storage location contains a pointer, a handle, or a resource ID for an object.
+
+**release:** That portion of a sound envelope during which the note dies away to silence. See also **ADSR**.
+
+**relocatable:** Characteristic of a load segment or other **OMF** program code that includes no references to specific address and so can be relocated at load time. A relocatable segment can be static, dynamic, or position independent. It consists of a code image followed by a relocation dictionary. Compare **absolute**.
+
+**relocatable block:** A block that can be moved within the heap during compaction.
+
+**resource:** Collection of data managed by the Resource Manager for other applications.
+
+**resource compiler:** A program that creates resources from a textual description. The MPW Resource Compiler is named **Rez**.
+
+**resource file:** A collection of one or more **resources**. The Resource Manager provides routines for accessing and updating resources in a resource file.
+
+**resource fork:** The part of a file that contains data used by an application, such as menus, fonts, and icons. Sometimes called a *resource file*.
+
+**resource ID:** A number that uniquely identifies a resource within the context of its **resource type**. The Resource Manager provides facilities to assign unique resource IDs. Compare **resource name**.
+
+**resource map:** In a resource file, data that is read into memory when the file is opened and that, given a resource specification, leads to the corresponding resource data.
+
+**resource name:** A series of characters that uniquely identify a resource within the context of its **resource type**. Note that resource names are not maintained by the system; it is your program's responsibility to assign and manage them. Compare **resource ID**.
+
+**resource type:** A class of resources that share a common data layout. Individual instances of resources of a given type are identified by their unique **resource ID** or **resource name**.
+
+**ROM:** See **read-only memory**.
+
+**run item:** An element in the **run queue**. Run items specify program code to be executed by the Desk Manager at regular intervals.

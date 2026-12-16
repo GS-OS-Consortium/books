@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 580
+folio: "484"
+---
+
+- Standard File dialog boxes support the following keystroke equivalents:
+
+| Key | Button equivalent
+|---|---|
+| Esc | Close |
+| Command-Up Arrow | Close |
+| Tab | Volume |
+| Command-period | Cancel |
+| Command-o | Open |
+| Command-O | Open |
+| Command-Down Arrow | Open |
+| Command-n | New Folder |
+| Command-N | New Folder |
+
+### New filter procedure entry interface
+
+Many Standard File calls allow you to specify a custom filter procedure. These custom routines can perform specific checking of items for file list inclusion, beyond that performed by the system. To learn more about Standard File filter procedures, see Chapter 22, “Standard File Operations Tool Set,” in Volume 2 of the *Toolbox Reference*.
+
+The new Standard File calls support a different filter procedure entry interface. Previously, Standard File filter procedures received a pointer to a file directory entry (defined in the *Toolbox Reference*). New Standard File calls pass a pointer to a `GetDirEntry` record, which corresponds to the formatted output of the GS/OS `GetDirEntry` call. For the format and content of the `GetDirEntry` record, refer to the *GS/OS Reference*.
+
+The exit interface from these filter procedures has not changed. Your program must remove the input pointer from the stack and return a response word indicating how the current file is to be displayed in the file list.
+
+| Value | Name | Description
+|---|---|---|
+| 0 | `noDisplay` | Do not display file |
+| 1 | `noSelect` | Display the file, but do not allow the user to select it |
+| 2 | `displaySelect` | Display the file and allow the user to select it |

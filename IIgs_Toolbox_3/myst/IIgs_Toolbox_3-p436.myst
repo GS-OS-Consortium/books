@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 436
+folio: "42-2"
+---
+
+## Error corrections
+
+This section documents errors in Volume 1 of the *Toolbox Reference*.
+
+- The diagram for the job subrecord, Figure 15-10 on page 15-14 of Volume 1 of the *Toolbox Reference*, shows that the *fFromUsr* field is a word. This is incorrect. The *fFromUsr* field is actually a byte. Note that as a result the offsets for all fields following this one are incorrect. This error is also reflected in the tool set summary at the end of the chapter.
+
+- The description of the {call}`PrJobDialog` tool call includes this incorrect statement: “The initial settings displayed in the dialog box are taken from the printer driver.” The sentence should begin “The initial settings displayed in the dialog box are taken from the print record.”
+
+## Clarifications
+
+The following items provide additional information about features previously described in Volume 1 of the *Toolbox Reference*.
+
+- The existing *Toolbox Reference* documentation for the {call}`PrPicFile` tool call does not mention that your program may pass a NIL value for *statusRecPtr*. Passing a NIL pointer causes the system to allocate and manage the status record internally.
+
+- The {call}`PrPixelMap` call (documented in Volume 1 of the *Toolbox Reference*) provides an easy way to print a bitmap. It does much of the required processing, and an application need not make the calls normally required to start and end the print loop. The *srcLocPtr* parameter must be a pointer to a *locInfo* record (see Figure 16-3 in Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for the layout of the *locInfo* record).
+
+- The port driver auxiliary file type of an AppleTalk driver is $0003. Its file type remains $BB.

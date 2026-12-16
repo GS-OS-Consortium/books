@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 792
+folio: "52-18"
+---
+
+wmtAskMask          Flags controlling TaskMaster functions.
+Reserved                bits 31–21   Must be set to 0.
+tmIdleEvents            bit 20       Controls whether TaskMaster sends idle events to the
+                                     target control in the active window.
+                                     0 = Do not send idle events
+                                     1 = Send idle events
+tmMultiClick            bit 19       Controls whether TaskMaster returns multiclick
+                                     information in the task record.
+                                     0 = Do not return multiclick information
+                                     1 = Return multiclick information
+tmControlMenu           bit 18       Controls whether TaskMaster passes menu events to
+                                     controls in the active window.
+                                     0 = Do not pass menu events
+                                     1 = Pass menu events
+tmControlKey            bit 17       Controls whether TaskMaster passes key events to
+                                     controls in the active window.
+                                     0 = Do not pass key events
+                                     1 = Pass key events
+tmContentControls
+                        bit 16       Controls whether TaskMaster calls FindControl
+                                     and TrackControl when FindWindow returns
+                                     wInContent and the window is already selected.
+                                     0 = Do not track the control
+                                     1 = Track the control
+tmInfo                  bit 15       Controls whether TaskMaster activates the window
+                                     when the user clicks in the information bar.
+                                     0 = Activate the window
+                                     1 = Do not activate the window
+tmInactive              bit 14       Controls whether TaskMaster returns wInactMenu
+                                     when the user selects an inactive menu item.
+                                     0 = Never return wInactMenu
+                                     1 = Return wInactMenu
+tmCRedraw               bit 13       Controls whether TaskMaster redraws controls
+                                     whenever an activate event occurs.
+                                     0 = Do not redraw controls
+                                     1 = Redraw controls
+tmSpecial               bit 12       Controls whether TaskMaster handles special menu
+                                     items (those with IDs < 256).
+                                     0 = Do not handle special menu items
+                                     1 = Handle special menu items

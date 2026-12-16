@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 184
+folio: "28-124"
+---
+
+:::{grid}
+Reserved | bits&nbsp;9&#x2011;4 | Must be set to 0.
+Color table reference | bits&nbsp;3&#x2011;2 | Defines type of reference in `ctlColor` (if it is not NIL). The color table for a TextEdit control (`TEColorTable`) is described in Chapter 49, “TextEdit Tool Set,” in this book.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+Style reference | bits&nbsp;1&#x2011;0 | Defines type of style reference in `styleRef`. The format for a TextEdit style descriptor is described in Chapter 49, “TextEdit Tool Set,” later in this book.<br>00 = Style reference is by pointer<br>01 = Style reference is by handle<br>10 = Style reference is by resource ID (resource type of `rStyleBlock`, `$8012`)<br>11 = Invalid value
+:::
+
+:::{important}
+Do not set `fCtlTellAboutSize` to 1 unless the text edit record also has a vertical scroll bar. This flag works only for TextEdit records that are controls.
+:::
+
+**viewRect** Boundary rectangle for the text, within the rectangle defined in `boundsRect`, which surrounds the entire record, including its associated scroll bars and outline.
+
+**totalHeight** Total height of the text in the TextEdit record, in pixels.
+
+**lineSuper** Cached link into the linked list of `SuperBlock` structures that define the text lines in the record.
+
+**styleSuper** Cached link into the linked list of `SuperBlock` structures that define the styles for the record.
+
+**styleList** Handle to array of `TEStyle` structures, containing the unique styles for the record. The array is terminated with a long set to `$FFFFFFFF`.
+
+**rulerList** Handle to array of `TERuler` structures, defining the format rulers for the record. Note that only the first ruler is currently used by TextEdit. The array is terminated with a long set to `$FFFFFFFF`.

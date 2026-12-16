@@ -1,0 +1,41 @@
+Resource file header
+
+The resourcefile header, shownin Figure 45-3,is the first data block in every resourcefork.
+
+
+a Figure 45-3 Resourcefile header (ResHeaderRec)
+
+ $00 +
+      —    rFileVersion   —     Long
+
+
+ $04 }-                   =
+      y     rFileToMap    _ Long
+
+ S08 }-                   =
+      —    rFileMapSize   -— Long
+
+
+  Sut :      rFileMemo        - 128 Bytes
+      l                    _I
+
+
+
+
+rFileVersion         Version numberdefining layoutof resourcefile. Currently, only version
+                     0 is supported. This field allows Apple IIGs resource files to be
+                     distinguished from Macintosh resourcefiles; the first long in
+                     Macintosh resourcefiles must have a value greater than 127.
+rFileToMap           Offset, in bytes, to beginning of the resource map. This offset starts
+                     from the beginning of the resourcefile.
+rFileMapSize         Size, in bytes, of the resource map.
+
+rFileMemo            Reserved for application use. The Resource Manager doesnot provide
+                     any facility for reading or writing this field. Your program must use
+                     GS/OSfile system calls to access the rFileMemofield.
+
+
+
+
+45-16     Apple IIGs Toolbox Reference, Volume 3
+

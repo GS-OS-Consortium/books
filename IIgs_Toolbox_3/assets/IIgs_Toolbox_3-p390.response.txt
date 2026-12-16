@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 390
+folio: "40-48"
+---
+
+::::{routine} $0D1A SeqAllNotesOff
+Switches off all notes that are playing but does not stop the sequence. Thus, any notes that are held are turned off, but the sequence continues. Use this call to silence all instrument voices temporarily while a sequence is active. If the high bit of the *mode* parameter to the {call}`SeqStartUp` call was set to 1, then the Note Sequencer also turns off all external MIDI notes of which it is aware.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SeqAllNotesOff () ;
+:::
+::::

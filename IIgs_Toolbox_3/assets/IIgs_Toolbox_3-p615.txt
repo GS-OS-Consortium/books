@@ -1,0 +1,39 @@
+@ Note: The GS/OS buf ferTooSmall error can occurif the outputstrings you supply
+  in the reply record are too small to receive the resulting filename string. In this case,
+  the buffer will contain as many namecharacters as would fit, and the length word will
+  contain the namelength that the Standard File Operations Tool Set tried to return.
+
+
+                    extern pascal void SFPutFile2 (wherexX,                whereyY,
+
+                                  promptRefDesc,         promptRef,     origNameRefDesc,
+                                  origNameRef,       replyPtr);
+
+                    Pointer       replyPtr;
+                    Word          wherex,      whereY, promptRefDesc,
+                    origNameRefDesc;
+                    Long          promptRef,      origNameRef;
+
+promptRefDesc      The type of reference in promptRef.
+                    $0000       Reference in promptRef is a pointer to a Pascalstring
+                    $0001       Reference in promptRefis a handle of a Pascalstring
+                    $0002       Reference in promptRefis the resource ID ofa Pascalstring
+
+origNameRefDesc The type of reference in origNameRef.
+                    $0000       Reference in origNameRefis a pointer to a GS/OSclass 1
+                                input string
+                    $0001       Reference in origNameRefis a handle of a GS/OSclass 1
+                                input string
+                    $0002       Reference in origNameRefis the resource ID of a GS/OS
+                               class 1 inputstring
+
+origNameRef        Reference to a GS/OSclass 1 input string. On input to SFPut File2,
+                   this string contains the default filename for the Put operation. On
+                   output,this string contains the string confirmed by the user, which
+                   may notbe the sameasthe default value.
+
+
+
+
+                                      Chapter 48 Standard File Operations Tool Set Update     48-39
+

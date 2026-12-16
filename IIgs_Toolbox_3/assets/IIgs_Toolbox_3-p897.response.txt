@@ -1,0 +1,22 @@
+---
+title: rTextBlock $8011
+pdf_page: 897
+folio: "E-67"
+---
+
+### rTextBlock      $8011
+
+Figure E-33 defines the layout of resource type `rTextBlock` ($8011). Resources of this type contain text blocks (data arrays with no embedded length information; block length must be indicated in other fields).
+
+:::{figure} figures/rtextblock.png
+:label: fig-rtextblock
+Text block, type `rTextBlock` ($8011)
+:::
+
+:::{record} Text block, type rTextBlock ($8011)
+:label: fig-e-33
+- ["$00", byte, stringCharacters, "Bytes"]
+:::
+
+**stringCharacters** Array of up to 65,535 characters. Any length information is contained
+in a separately maintained field.

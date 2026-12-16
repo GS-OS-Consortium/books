@@ -1,0 +1,54 @@
+The DOCuses only part of each register, the accumulator and the address pointer, to
+determine where in memory to find the sounds thatit will play next. For any table size
+greater than 256 bytes (1 page), it overwrites the lowest bits of the address pointer with
+bits from the accumulator. Figure 47-1 shows the correspondence betweentablesize,
+resolution, and the portions of the Waveform Table Pointer register and accumulator used
+to determine the location of the next sample to be played.
+
+
+ws     Figure 47-1 DOC registers
+
+
+                                                     Final Address                           Resolution
+       Table
+
+       Text       [15] 14] 13{ 12| 11] 10] 9| 8]                7] 6] 5] 4] 3] 2] 1] 0] R2| Ri] Ro
+                                                               23    AccumulatorBits   16)    1)   1]   1
+        256            Address Pointer Register
+
+                                                               16                       9} of      of o
+                  7                                                                    5! 1]       111
+        512                                               23
+                                                          16                            8|   o}|   o|   0
+                  J                                                                    “4.    1fal1
+        1024                                         23
+                  7                                2/16                                 71 of ol 0
+        2048                                  73                                       Bl 11111
+                  ]                           16                                        6} o| ol o
+        4096                             23                                            2) 1) 1) 1
+                  !                     416                                             s| ol o| 0
+        8192                       23                                                  nl     1f}1/1
+                                                                                        sl   ol    ol   o
+                  7              5116
+
+                            23                                                         iol 1)      111
+      16,384
+                            16                                                          31 0]      ol 0
+                  !                                                                     op atala
+      32,768          23                                                                lol        olo
+                  7   116
+
+
+
+
+ The resolution acts as an offset value, determining which bit is the lowest accumulatorbit
+ to be appended to the Waveform Table Pointer register. The effect of these
+ computations is that if you increase the resolution by 1, the pitch of the waveform will be
+ one octave lower.If you increase the resolution value by 2, the pitch will be four octaves
+ lower—andso on in powersoftwo.
+
+
+
+
+     47-14     Apple IIGs Toolbox Reference, Volume 3
+

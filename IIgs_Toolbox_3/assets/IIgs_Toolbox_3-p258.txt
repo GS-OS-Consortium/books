@@ -1,0 +1,15 @@
+Each ofthe routines listed in Table 37-1 operates on the current menubar. If your
+application defines its pop-up menus using NewCont ro12, then it must make the pop-up
+menuthe current menubyissuing the SetMenuBar call and specifying the control handle
+for the pop-up menuasinput.
+If your application uses PopUpMenuSelect rather than NewCont rol2, then it must
+insert the pop-up menuinto the current menubarbycalling InsertMenu, issue the
+desired Menu Managertoolcalls, then remove the pop-up menu from the menubar by
+calling DeleteMenu. Your program passes the handle to the pop-up menuto each of
+these routines.
+
+
+
+
+ 37-14   Apple IIGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,38 @@
+doEraseBuffer $0002
+
+Thefilter procedure is to move a rectangle from TextEdit’s offscreen buffer to the display
+port. The TERecordcontains information defining the source and destination data
+locations. TextEdit has already set up the port for the filter routine.
+
+This routine is used in much the same way as doEraseRect, except that it operates off
+screen rather than on screen.
+         Input TERecord field
+         theFilterRect                    The rectangle to erase, expressed in local
+                                          coordinates for the off-screen buffer port
+         theBuffervPos                    Vertical position corresponding to the top of the
+                                          destination buffer in the display port, expressed
+                                          in local coordinates for the port
+         theBufferHPos                    Horizontal position corresponding to theleft
+                                          edge of the destination buffer in the display
+                                          port, expressed in local coordinates for the port
+
+         Output TERecord field            None
+
+doRectChanged $0003
+
+Thefilter procedure is to handle a changeto the display windowfor the TextEdit record.
+Note that TextEdit has not set up the port; thefilter procedure must obtain the port from
+the inPortfield of the TERecord andset up the display port.
+With this routine your application can maintain an off-screen copy ofits TextEdit
+display. Whenever TextEdit updates the screen, it issues this message to the genericfilter
+procedure, which can update the saved screen copy.
+         Input TERecord field
+         theFilterRect                      The rectangle that changed, expressedin local
+                                            coordinates for the port
+         Output TERecord field              None
+
+
+
+
+ 49-18   Apple IIGs Toolbox Reference, Volume 3
+

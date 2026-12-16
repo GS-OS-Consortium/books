@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 490
+folio: "45-18"
+---
+
+**mapOffset** Offset, in bytes, to the resource map from the beginning of the resource file.
+
+**mapSize** Size, in bytes, of the resource map on disk. Note that the memory image of the map may have a different size due to changes in the resource or resource file made during program execution.
+
+**mapToIndex** Offset, in bytes, from the beginning of the map to the beginning of the mapIndex array of resource reference records.
+
+**mapFileNum** GS/OS file reference number. This field is valid only in memory.
+
+**mapID** Resource Manager file ID for the open resource file. This field is valid only in memory.
+
+**mapIndexSize** Total number of resource reference records in mapIndex.
+
+**mapIndexUsed** Number of used resource reference records in mapIndex.
+
+**mMapFreeListSize** Total number of resource free blocks in mapFreeList.
+
+**mapFreeListUsed** Number of used resource free blocks in mapFreeList.
+
+**mapFreeList** Array of resource free blocks, which describe free space in the resource file.
+
+**mapIndex** Array of resource reference records, which contain control information about the resources in the resource file.

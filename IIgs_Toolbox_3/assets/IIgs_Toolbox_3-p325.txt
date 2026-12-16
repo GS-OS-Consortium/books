@@ -1,0 +1,44 @@
+MidiReadPacket                  $0D20
+
+Moves MIDI data from the MIDI Tool Set’s input buffer to a specified location and
+returns the length of the packet in bytes. If no packetis available, the call returns a 0. For
+more information on MIDI packets, see “MIDI Packet Format” earlier in this chapter.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+              Space                Word—Spacefor result
+    -      arrayAddr        -      Long—Pointer to buffer for received data
+            arraySize              Word—Length, in bytes, of the receive buffer
+                                   <—SP
+
+Stack after call
+
+
+        Previous contents
+
+             Result                Word—Numberofbytes actually returned
+                                   <—SP
+
+
+
+Errors                $2001      miPacketErr                 Incorrect packet length received.
+                      $2002      miArrayErr                  Array size invalid.
+                      $2003      miFullBufErr                MIDI data discarded because of
+                                                             buffer overflow.
+                      $2007      miNoBufErr                  No buffer allocated.
+                      $2083      miDevOverrun                MIDIinterface overrun by input
+                                                             data; interface not serviced
+                                                             quickly enough.
+                      $2084     miDevNoConnect               No connection to MIDI
+                                                             interface.
+                      $2085     miReadErr                    Error reading MIDI data.
+
+
+
+
+                                                                    Chapter 38 MIDI Tool Set     38-49
+

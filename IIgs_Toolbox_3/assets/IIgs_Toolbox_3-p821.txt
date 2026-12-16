@@ -1,0 +1,16 @@
+When TrackControl returms, TaskMasterContent examines the part code.If the
+part code is set to 0, then the user decided not to use the control (released the mouse
+button outside the control). faskMasterControl retumsa result code of nullEvt
+($0000).
+If the part code is nonzero,then the user released the mouse button within a control.
+TaskMasterContent retumsa result code of wInCont rol, wmTaskDataz2 contains
+the control handle, wmTaskData3 (low-order word) contains the part code identifying
+the control in which the user pressed the mouse button, wmTaskData3 (high-order word)
+contains the part code identifying the control in which the user released the mouse
+button, and wmTaskData4 contains the control ID Cif there is one defined).
+
+
+
+
+                                                      Chapter 52 Window Manager Update    52-47
+

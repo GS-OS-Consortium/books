@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 535
+folio: "45-63"
+---
+
+::::{routine} $171E ReleaseResource
+Sets the purge level of the memory used by a resource. Your program specifies the type
+and ID of the resource whose memory is to be freed and the purge level to be assigned to
+the memory. See Chapter 12, “Memory Manager,” in Volume 1 of the {iigs}`Toolbox Reference` for
+more information about purge levels and memory management. Note that this call does
+not unlock the handle.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, purgeLevel, "Purge level of memory"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, “Previous contents”, ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+$1EOC | resHasChanged | Resource has been changed and<br>has not been updated.
+:::
+
+:::{c}
+```c
+extern pascal void ReleaseResource (purgeLevel,
+                resourceType, resourceID);
+
+
+Word            purgeLevel, resourceType;
+Long            resourceID;
+```
+:::
+
+**purgeLevel** Specifies the Memory Manager purge level to be assigned to the freed
+memory. Valid Memory Manager purge levels lie in the range of 0 to 3.
+To direct the Resource Manager to dispose of the handle immediately,
+set this field to a negative value.
+::::

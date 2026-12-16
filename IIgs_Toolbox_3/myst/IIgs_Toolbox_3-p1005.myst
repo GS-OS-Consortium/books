@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 1005
+folio: "G-69"
+---
+
+```
+resource rControlTemplate (Program2) {
+      Program2,                    /* control id */
+      {0,0,0,0},                   /* control rectangle */
+      EditTextControl {{           /* control type */
+             0x0000,               /* flag */
+             fCtlCanBeTarget+fCtlWantEvents+fCtlProcRefNotPtrt+fctlTellAboutSize,
+                                   /*    more flags */
+             0,                    /*    ref con */
+             fReadOnly+fNoWordWrap,
+                                   /*    text flags */
+             {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
+                                   /* indent rect */
+             0xFFFFFFFF,           /* vert bar */
+             0,                    /* vert amount */
+             0,                    /* hor bar */
+             0,                    /* hor amount */
+             0,                    /* style ref */
+             dataIsTextBlock+RefIsResource*8,
+                                   /*    text descriptor */
+             Program2,             /*    text ref */
+             0                     /*    text length */
+
+      }};
+};
+
+read rText   (Program2)   "uevent.p";
+```

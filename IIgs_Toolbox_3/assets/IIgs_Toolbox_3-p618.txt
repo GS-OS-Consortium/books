@@ -1,0 +1,24 @@
+Standard File error codes
+
+Table 48-1lists all valid Standard File error codes.
+
+
+
+ws Table 48-1 Standard File error codes
+
+Value            Name                                  Definition
+
+$1701            badPromptDesc                         Invalid promptRefDesc value.
+$1702            badOrigNameDesc                       Invalid origNameRefDescvalue.
+$1704             badReplyNameDesc                     Invalid nameRefDesc value in the
+                                                       reply record.
+$1705             badReplyPathDesc                     Invalid pathRefDesc valuein the
+                                                       reply record.
+$1706             badCali                              SFPGetFile, SFPGetFile2, and
+                                                       SFPMultiGet2 are notactive.
+
+
+
+
+4842     Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 392
+folio: "40-50"
+---
+
+::::{routine} $121A SetInstTable
+Sets the current instrument table to the one specified in *instTable*.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, instTable, "Handle to instrument table"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetInstTable(instTable) ;
+
+Handle          instTable;
+:::
+
+*instTable*               The *instTable* parameter is a handle to an instrument table. The instrument table is a data structure in {iigs}`Apple IIGS` memory that contains pointers to one or more instruments. The format of an instrument table is as follows:
+
+:::{record}
+- ["$00", word, instNumber, "Number of instruments in table"]
+- ["$02", long, instArray, "Array of longs—instNumber pointers to instruments"]
+:::
+
+Note that the first pointer in the array corresponds to instrument 0. See Chapter 41, “Note Synthesizer,” in this book for more information about instruments.
+::::

@@ -1,0 +1,60 @@
+const
+
+
+
+                AppleMenuID = $1100;
+                      AboutItem                     = $1101;
+                FileMenuID  = $1200;
+                      CloseItem   = 255;                        {For DA's}
+                      QuitItem                      = $1202;
+                EditMenuID        = $1300;
+                       UndoItem                     = 250;      {For DA's}
+                       CutItem                      = 251;      {For DA's}
+                       Copyitem                     = 252;      {For DA's}
+                       PasteItem                    = 253;      {For DA's}
+                       ClearItem                    = 254;      {For DA's}
+
+
+                NumWindows        = 14;
+                NumWindowsMinl = 13;
+
+
+                ButButtonsID = 1
+                ButStatTextID = 2             ‘we
+
+
+                ButLineEditID             3;
+                ButPicturesID             4   =e
+
+
+                ButPopUpsID = 5;
+                ButTextEditID = 6;
+                ButListsID = 7;
+
+
+                ProglID = 8;
+                Prog2ID = 9;
+                Prog3ID = 10;
+                Prog4ID = 11;
+                Prog5ID = 12;
+                Prog6ID = 13;
+
+
+
+
+var
+
+        MyMemoryID     :       integer;             {Application ID assigned by Memory Mgr}
+        Done           : boolean;                   {True when quitting}
+        StaggerCount       :    integer;            {Used to stagger windows as they open }
+        Event          :       WmTaskRec;
+                                                    {All events are   returned here}
+
+
+        WindowList     :       array   [0..NumWindowsMinl)            of WindowPtr;
+
+
+
+
+ G-84   Apple IIGS Toolbox Reference,Volume 3
+

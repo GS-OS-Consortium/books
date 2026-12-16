@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 357
+folio: "40-15"
+---
+
+### programChange command
+
+Allows a sequence to change the instrument assigned to a track during play. The new instrument must be in the current instrument table for the new assignment to be possible.
+
+:::{grid}
+cmd | 5
+chord | 1
+val1 | Instrument index from instrument table
+n | 0
+val2 | New MIDI program number, if the sequence is using MIDI
+res | Specifies MIDI usage; legal values are<br>0 The {iigs}`Apple IIGS` internal synthesizer and an external MIDI device<br>1 The {iigs}`Apple IIGS` internal synthesizer only<br>2 External MIDI device only
+trk | Track number; specifies which instrument program to change by<br>specifying the track to which that instrument is assigned
+d | 0
+:::
+
+If MIDI is enabled and the `res` field specifies that a MIDI command is to be issued, the Note Sequencer generates a MIDI Program Change command using `val2` for the program number.
+
+### tempo command
+
+Sets the Note Sequencer's increment value. The increment value determines the number of ticks between updates in the execution cycle, so larger increments translate to slower tempos. The increment value is set to its initial value by the {call}`SeqStartUp` tool call.
+
+:::{grid}
+cmd | 1
+chord | 1
+val1 | New increment; the value may vary from 0 to 127
+n | 0
+val2 | 0
+res | 0
+trk | 0
+d | 0
+:::

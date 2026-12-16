@@ -1,0 +1,42 @@
+TEDeactivate                      $1022
+
+Deactivates a TextEdit record. Your program specifies the TERecord forthe record in
+question. TEDeact ivate changesthe highlighting of the current selection in that record
+to show thatit is inactive. Any user editing actions (keystrokes, cut and paste) have no
+effect on the deactivated record.
+Your application needissuethis call only if it is managing its own TextEdit records. If your
+program uses TextEdit controls, it should not issue this call; TaskMaster manages the
+control automatically.                         :
+
+Parameters
+
+Stack before call
+
+
+              Previous contents
+
+          -         teH           -         Long—Handle of TERecord in memory
+                                            <—SP
+
+Stack after call
+
+
+      | Previous contents |
+      |                               |     <—SP
+
+
+Errors                     $2202          teNotStarted           TextEdit has not beenstarted.
+                           $2203          teInvalidHandle        The teH parameter does notrefer
+                                                                 to a valid TERecord.
+
+C                          extern pascal void TEDeactivate (teH) ;
+
+                           Long            teH;
+
+teH                       Specifies the TextEdit record for the operation.
+
+
+
+
+                                                                    Chapter 49 TextEdit Tool Set   49-75
+

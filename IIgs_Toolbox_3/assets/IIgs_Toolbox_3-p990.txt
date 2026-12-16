@@ -1,0 +1,23 @@
+/* Template for static text in main window */
+resource rControlTemplate        (TextEditTextID)     {
+       TextEditTextID,                /* control id */
+       {2,4, 48,460},                 /* control rectangle */
+       StatTextControl { {            /* control type */
+              ctliInactive,           /* flag */
+              fctlProcRefNotPtr+RefIsResource,
+                                      /* more flags */
+              0,                      /* ref con */
+              TextEditTextID          /* title ref */
+
+
+
+
+/* The static text for List window */
+resource   rTextForLETextBox2       (TextEditTextID)      {
+       "Two text   edit   fields."
+
+
+
+
+G-54   Apple IIGs Toolbox Reference, Volume 3
+

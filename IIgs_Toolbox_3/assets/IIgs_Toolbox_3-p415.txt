@@ -1,0 +1,48 @@
+vibratoDepth          Any numberfrom 0 to 127. A depth of 0 specifies that there is no
+                      vibrato effect on the note. Vibrato is produced by modulating the
+                      pitch of the twooscillators that make up a generator, using a triangle
+                   wave produced by a low-frequency oscillator (LFO). When the
+                   vibratoDepth parameter specifies that there is to be no vibrato
+                   effect, the vibrato software is switched off to save processing time,
+                   because the processing required to create the triangle wave can
+                   consumea large amountof processortime.
+vibratoSpeed       Controls the rate of vibrato. Higher values produce faster vibrato. The
+                   actual speed of vibrato effect depends on the update rate, which
+                   defaults to 100 updates per second. You can use the NSStartUp and
+                   NSSetUpdateRate toolcalls to set otherrates.
+
+inSpare            Mustbeset to zero.
+
+aWaveCount, bWaveCount
+                  Specify the numberof wavelist entries (up to 255) that follow the
+                  wavecounts.
+aWaveList, bWaveList
+                  A wavelist is an array of variable length. The elements of the array are
+                  6-byte structures. The corresponding wavecountfield indicates the
+                  numberofentries in each wavelist.
+                  An entry in a wavelist data structure specifies wave data thatis
+                  intelligible to the DOC. The Note Synthesizer places the data into the
+                  DOCregisters.
+
+
+$00        wfTopKey           Byte
+$01     wfWaveAddress         Byte
+$02       wfWaveSize          Byte
+$03       w£DOCMode          Byte
+$04 —     wfRelPitch         Word
+
+
+
+
+   wfTopKey               Whenthe Note Synthesizer plays a note, it examines the
+                          wfTopKeyfield of each waveform in the wavelists until it finds
+                         a value that is greater than or equalto the value ofthe noteit is
+                         attempting to play. The first waveform it finds with an
+                         acceptable wfTopKey Valueis the oneit plays. For this reason,
+                         waveforms should bestored in increasing order of wfETopKey
+                         value. The last waveform in a wavelist should have a value of127,
+                         the maximum valid pitch value.
+
+
+                                                               Chapter 41    Note Synthesizer   41-9
+

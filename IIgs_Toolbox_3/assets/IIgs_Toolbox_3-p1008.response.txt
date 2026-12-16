@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 1008
+folio: "G-72"
+---
+
+```
+resource rWindParam1 (Prog4Window) {
+       fTitle+fMove+fZoom+fClose,
+                                      /*   frame bits */
+       Prog4Window,                   /*   title id */
+       0,                             /*   ref con */
+       {0,0,0,0},                     /*   zoom rect */
+       0,                             /*   color table id */
+       {0,0},                         /*   origin */
+       {400,640},                     /*   data size */
+       {200,640},                     /*   max height-width */
+       {1,1},                         /*   scroll amount, hor,ver */
+       {0,0},                         /*   page amount */
+       0,                             /*   wInfo ref con */
+       0,                             /*   wInfo height */
+       {30,4,180,500},                /*   window position */
+       infront,                       /*   wPlane */
+       Program4,                      /*   control ref */
+       refIsResource*0x0100+refIsResource
+                                      /*   descriptor */
+};
+
+resource rpString (Prog4Window) {
+       "Window Unit"
+};
+
+resource rControlList (Program4) {
+       {
+       Program4,
+       };
+};
+```

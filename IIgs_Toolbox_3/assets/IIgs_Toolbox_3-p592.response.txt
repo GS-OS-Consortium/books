@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 592
+folio: "48-16"
+---
+
+CancelBut320
+```
+              dc.w       4                              ;item #
+              dc.w       97,160,109,255                 ;drect
+              dc.w       ButtonItem                     ;type of item
+              dc.l       CancelStr                      ;item descriptor
+              dc.w       0,0                            ;item value & bit flags
+              dc.l       0                              ;color table ptr (nil is default)
+```
+
+Scroll320
+```
+;
+; SPECIAL NOTE: Scroll items are no longer used by the new calls, since
+;               the List Manager takes care of all scroll “stuff.” In single-file
+;               Get calls (also any OLD call), this item is simply ignored and its
+;               pointer is left out of the header when copied to RAM. However, in
+;               Multi-Get calls, this item IS used for the Accept button. The
+;               following is the recommended content for the Accept button:
+;
+              dc.w       5                              ;item # (see SPECIAL NOTE)
+              dc.w       118,160,130,255                ;drect
+              dc.w       ButtonItem                     ;type
+              dc.l       AcceptStr                      ;item descriptor
+              dc.w       0,0                            ;item value and bit flags
+              dc.l       0                              ;color table
+```
+
+Path320
+```
+              dc.w       6                              ;item #
+              dc.w       14,06,26,256                   ;drect
+              dc.w       UserItem                       ;type
+              dc.l       PathDraw                       ;item descriptor
+              dc.w       0,0                            ;item value and bit flags
+              dc.l       0                              ;color table
+```
+
+Files320
+```
+              dc.w       7                              ;item #
+              dc.w       27,05,109,140                  ;boundary rect for list manager
+              dc.w       UserItem+ItemDisable           ;type
+              dc.l       0                              ;item descriptor
+              dc.w       0,0                            ;item value and bit flags
+              dc.l       0                              ;color table
+```

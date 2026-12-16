@@ -1,0 +1,37 @@
+StartFrameDrawing                       S$5A0E
+
+Sets up Window Managerdata to draw a windowframe. This shouldbecalled only by
+window definition procedures and must be balancedbya call to EndFrameDrawing
+when drawing is completed.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -     windowPtr         -       Long—Pointer to the window to be drawn
+                                        <—SP
+
+Stack after call
+
+
+    |Previous contents |
+
+    |                               |   <—SP
+
+
+
+
+Errors                   None
+
+C                        extern pascal void StartFrameDrawing (windowPtr) ;
+
+                         Pointer        windowPtr;
+
+
+
+
+                                                          Chapter 52   Window Manager Update   52-35
+

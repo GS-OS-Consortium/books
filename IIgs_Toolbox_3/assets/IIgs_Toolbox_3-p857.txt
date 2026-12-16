@@ -1,0 +1,20 @@
+Defined bits for moreFlags are
+
+fCtlTarget             bit 15      Mustbeset to 0.
+fCt1CanBeTarget        bit 14      Mustbesetto 0.
+fCtlWantEvents         bit 13      Mustbesetto 0.
+fCtlProcRefNotPtr      bit 12      Must besetto 1.
+fCtlTellAboutSize      bit 11      Mustbesetto 0.
+Reserved               bits 10-2   Must besetto 0.
+Picture reference      bits 1-0    Define type of picture reference in pictureRef.
+                                   00 = Invalid value
+                                   01 = Reference is by handle
+                                   10 = Reference is by resource ID (resource type of
+                                   rPicture, $8002)
+                                   11 = Invalid value
+
+
+
+
+                                                          Appendix E Resource Types     _E-27
+

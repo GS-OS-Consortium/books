@@ -1,0 +1,49 @@
+=   Table 49-2 TextEdit data structures [continued]
+
+Name                 Offset/Value Type            Description
+
+selectionActive
+                     $0076        Word            Indicates whether selection is active
+selectionState $0078              Word            Indicates whetherselection is on
+                                                  screen
+caretTime            $007A        Long            Tick count for insertion point blink
+nullStyleActive
+                     $007E        Word            Indicates whethernullstyle is to be used
+nullstyle            $0080        TEStyle         Style definition for null style
+topTextOffset        $008C        Long            Offset into record text corresponding
+                                                  to top of screen
+topTextVPos          $0090        Word            Difference between top of text and
+                                                  topmost scroll position
+vertScrollBar       $0092         Handle          Handle ofvertical scroll bar
+vertScrollPos $0096               Long            Current vertical scroll position
+vertScrollMax       $009A         Long            Maximum allowablevertical scroll from
+                                                  top of text
+vertScrollAmount
+                    $009E        Word             Numberofpixels to scroll on each
+                                                  vertical arrow click
+horzScrollBar $00A0              Handle           Not supported
+horzScrollPpos $00A4             Long             Not supported
+horzScrollMax $00A8              Long             Not supported
+horzScrollAmount
+                    $00AC        Word             Not supported
+growBoxHandle       $00AE        Handle           Handle to the size box control
+maximumChars         $00B2       Long             Maximum numberof characters
+                                                  allowed in the text
+maximumLines        $00B6        Long             Not supported
+maxCharsPerLine
+                    $OOBA        Word             Not supported
+maximumHeight       $00BC        Word             Not supported
+textDrawMode        $00BE        Word             QuickDraw II drawing mode for the text
+wordBreakHook       $00C0        Pointer         Pointer to routine to handle word breaks
+wordWrapHook         $00C4       Pointer         Pointer to routine to handle word wrap
+keyFilter           $00C8        Pointer         Pointer to keystroke filter routine
+theFilterRect       $00CC        Rect            Rectangle for generic filter procedure
+
+
+
+
+                                                                                [continued]
+
+
+                                                                Chapter 49 TextEdit Tool Set 49-129
+

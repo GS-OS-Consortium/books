@@ -1,0 +1,44 @@
+resource rControlTemplate   (LineEdit2)     {
+      0,                          /* control id */
+      {LELinel, LELeft2, LELinel+LEHeight, LELeft2+LEWidth},
+                                  /* control rectangle */
+     EditLineControl { {          /* control type */
+            0,                    /* flag */
+            fctlProcRefNotPtr+RefIsResource,
+                                  /* more flags */
+            0,                    /*   ref con    */
+            40,                   /* max length */
+            LineEdit2             /* initial value ref */
+
+
+
+
+resource rPString   (LineEdit2)   {
+      "Second Line Edit Item"
+
+
+
+
+resource rControlTemplate   (LineEdit3)     {
+      0,                          /* control id */
+      {LELine2, LELeft1, LELine2+LEHeight, LELeft1+LEWidth          h,
+                                  /* control rectangle */
+      EditLineControl {           /* control type */
+            0,                    /* flag */
+            fctlProcRefNotPtr+RefIsResource,
+                                  /* more flags */
+            0,                    /* ref con */
+            40,                   /* max length */
+            LineEdit3             /* initial value ref */
+
+
+
+
+resource rPString (LineEdit3)     {
+      "Third Line Edit Item"
+
+
+
+
+                                                Appendix G Toolbox Code Example   6-39
+

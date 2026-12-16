@@ -1,0 +1,17 @@
+SetDefaultTPT             $1601
+
+Sets the default Tool Pointer Table (TPT) to the current TPT. Usedtoinstall a tool patch
+permanently.
+
+A Warning          An application should not makethis call. a
+
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+
+C                  extern pascal void SetDefaultTPT();
+
+
+
+
+51-16   Apple IIGs Toolbox Reference, Volume 3
+

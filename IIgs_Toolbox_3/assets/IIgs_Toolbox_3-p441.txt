@@ -1,0 +1,36 @@
+PrGetPgOrientation                 $3813
+
+Returns a value indicating the current page orientation for the specified document.
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space               Word—Spaceforresult
+    — prRecordHandle -           Long—Handle to print record for document
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+
+         orientation             Word—Pageorientation: 0 = portrait, 1 = landscape
+                                 <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Word
+                                 PrGetPgOrientation (prRecordHandle) ;
+
+                     Handle     prRecordHandle;
+
+
+
+
+                                                        Chapter 42 Print Manager Update   42-7
+

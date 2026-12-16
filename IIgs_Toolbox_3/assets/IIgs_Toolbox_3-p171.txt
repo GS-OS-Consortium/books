@@ -1,0 +1,40 @@
+Valid values for ct 1Flag are
+
+ctlInvis                    bit 7       0 = Visible, 1 = Invisible.
+Family number               bits 6-0    Family numbers define associated groups of
+                                        radio buttons. Radio buttons in the same family
+                                        are logically linked. Thatis, setting one radio
+                                        button in a family clears all other buttons in the
+                                        same family.
+Valid values for ct lMoreFlagsare
+
+fCtlTarget                 bit 15       Must beset to 0.
+fCt1lCanBeTarget           bit 14       Must besetto 0.
+fCtlWantEvents             bit 13       Set to 1 if button has keystroke equivalent.
+fCtlProcRefNotPtr          bit 12       Mustbesetto 1.
+fCtlTellAboutSize          bit 11       Mustbesetto 0.
+Reserved                   bits 10-4    Mustbesetto 0.
+Color table reference      bits 3-2     Defines type of reference in ct 1Color (ifit is
+                                        not NIL). See Chapter 4, “Control Manager,” in
+                                        Volume1 of the Toolbox Reference for the
+                                        definition of the radio button colortable.
+                                        00 = Color table reference is by pointer
+                                        01 = Color table reference is by handle
+                                       10 = Color table reference is by resource ID
+                                       (resource type of rct 1ColorTbl, $800D)
+                                       11 = Invalid value
+Title reference            bits 1-0    Defines typeof title reference in ct 1Data.
+                                       00 = Title reference is by pointer
+                                       01 = Title reference is by handle
+                                       10 = Title reference is by resource ID (resource
+                                       type correspondsto string type)
+                                       11= Invalid value
+
+keyEquiv           Keystroke equivalent information stored at keyEquiv is formatted
+                   as shownin Figure 28-2.
+
+
+
+
+                                                      Chapter 28 Control Manager Update 28-111
+

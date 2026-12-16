@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 283
+folio: "38-7"
+---
+
+The clock is very fast; a tick occurs every 76 microseconds at the default settings. The tool set marks MIDI data packets with a time-stamp consisting of the value of the clock when they are received. {call}`MidiWritePacket` receives a packet with a time-stamp attached and writes it to the output buffer, and the MIDI Tool Set transfers the packet only when the current value of the clock is greater than the output data’s time-stamp.
+
+If the clock is stopped, MIDI input data receive time-stamps equal to the value of the stopped clock, and only MIDI data with time-stamps less than the value of the stopped clock can be sent.
+
+If you want to read and write MIDI packets in real time, in response to user events, you do not need the MIDI clock.
+
+You can start or stop the MIDI clock or the input and output processes at anytime, so you can budget processor resources intelligently. The input, output, and clock processes consume a great deal of processor time and limit the processing power available to tasks that execute during their operation.
+
+### Tool dependencies
+
+The MIDI Tool Set uses Note Synthesizer calls to allocate a DOC generator for its clock. If your application does not use the MIDI Tool Set clock, you need not start up the Note Synthesizer to use the MIDI Tool Set. If your application is not using the MIDI Tool Set clock or {call}`MidiInputPoll`, then it can start up and shut down the Note Synthesizer as needed, but the Note Synthesizer must be started up if you use the MIDI clock or the {call}`MidiInputPoll` vector.
+
+The Sound Tool Set must be started before your application can use the MIDI Tool Set.
+
+Refer to Chapter 51, “Tool Locator Update,” for information about the specific version requirements the MIDI Tool Set has for other tool sets.
+
+### MIDI packet format
+
+MIDI data sent and received using the MIDI Tool Set must always be formatted into valid MIDI Tool Set packets. The tool set handles this for incoming data; your application must format outgoing data according to the packet layout described in this section.

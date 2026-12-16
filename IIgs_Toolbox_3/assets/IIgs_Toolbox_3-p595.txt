@@ -1,0 +1,46 @@
+First, here are the templates for 640 mode:
+PutDialog640
+
+
+        dc.w        0,0,120, 320                  ;    recommended drect of dialog
+                                                  ;     (640 mode)
+
+        dc.w        -1
+        dc.w        0,0                           7;   reserved word
+        dc.l        SaveButP640                   z;   item l
+        dc.l        OpenButP 640                  7;   item 2
+        dc.l        CloseButP640                  ;    item 3
+        dc.l        Next ButP640                  z    item 4
+        dc.l        CancelButP640                 ;    item 5
+        dc.l        Scrol1P640                    ; DUMMY item
+        dc.l        PathP640                      ;    item 7
+        dce.l       FilesP640                     ;    contains boundary rect only
+        dc.l        PromptP640                    ;    item 9
+        dc.l        EditP640                      ;    item 10
+        dc.l        StatTextP640                  ;    item 11
+        dc.l        CreateButP 640                ;    item 12
+        dc.l        0
+
+
+SaveButP640
+        dc.w        1                             ;item #
+        dc.w        87,204, 99,310                ;drect
+        dc.w        ButtonItem                    ;type of item
+        dc.l        SaveStr                       zitem descriptor
+        dc.w        0,0                           j;item value & bit flags
+        dce.l       )                             scolor table ptr      (nil   is default)
+
+
+OpenButP 640
+        dc.w        2                            sitem #
+        dc.w        49,204, 61, 310              ;drect
+        dc.w        ButtonItem                   stype of item
+        dc.l        OpenStr                      sitem descriptor
+        dc.w        0,0                          ;item value & bit flags
+        dc.l        0                            ;color table ptr (nil is default)
+
+
+
+
+                                      Chapter 48 Standard File Operations Tool Set Update   48-19
+

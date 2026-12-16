@@ -1,0 +1,40 @@
+Multifile reply record
+
+Figure 48-2 defines the formatof the Standard File multifile reply record. The system
+returns this record format in response to multifile Get requests.
+
+
+s Figure 48-2 Multifile reply record
+
+
+ $00 -         good         —    Word
+
+ $02 |                      _
+            namesHandle     =    Long
+
+
+
+
+good                  Either the numberoffiles selected, or FALSE if the user canceled the
+                      request.
+namesHandle           Handle to the returned data record. Your program must dispose of
+                      this handle whenit is done with the returned data. The returned data
+                      record is formatted as follows:
+
+
+
+  $00 E     bufferLength    4    Word
+
+  $02!     fileEntryArray       - Array
+
+
+
+
+         bufferLength       Thetotallength, in bytes, of the returned data record, including
+                            the length of bufferLength.
+
+
+
+
+ 48-8      Apple IIcs Toolbox Reference, Volume 3
+

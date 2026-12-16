@@ -1,0 +1,40 @@
+Previously undocumented Print Managercalls
+
+The following calls, not previously documented, may be useful to application programmers.
+
+
+
+PrGetNetworkName                  $2B13
+
+Retums the AppleTalk network namefor the currently selected printer. If the user has
+selected a nonnetworkedprinter, the call returns a NIL pointer.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -    Long—Space for result
+                                 <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -     netNamePtr        -    Long—Pointerto printer network namestring (Pascal string)
+                                 <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Pointer PrGetNetworkName () ;
+
+
+
+
+42-10     Apple IIcs Toolbox Reference, Volume 3
+

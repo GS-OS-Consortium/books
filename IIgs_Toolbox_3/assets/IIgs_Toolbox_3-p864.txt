@@ -1,0 +1,47 @@
+Scroll bar control template
+
+Figure E-15 showsthe templatethat defines a scroll bar control.
+
+
+es      Figure E-15                  Control template for scroll bar controls
+
+
+     $00              pcount             Word—Parameter count for template: 9 or 10
+     $02 L                           _
+                                         Long—Application-assigned control ID
+
+     $06 :.            rect           : Rectangle—Boundary rectangle for control
+     SOE |
+              —       procRef        =   Long—scrollCont ro1=$86000000
+
+     $12 —              flag         —   Word—Highlight and controlflags for control
+     $14             moreFlags       =   Word—aAdditional controlflags
+     $16                             _
+              —        refCon        =   Long—Application-defined value
+
+     S1A poe          maxSize        =   Word—Initial size of displayed item
+     $1CL             viewSize       =   Word—Amountofitem initially visible
+     S1E —          initialValue     =   Word—Initial setting
+     $20 |-                          4
+              me   *colorTableRef    —   Long—Referenceto colortable for control (optional)
+
+
+
+
+Defined bits for flag are
+Reserved                            bits15-8      Must be set to 0.
+ ctliInvis                          bit 7         0 = Visible, 1 = Invisible.
+ Reserved                           bits 6-5      Must besetto 0.
+ horScroll                          bit 4         0 = Vertical scroll bar, 1 = Horizontal scroll bar.
+ rightFlag                          bit 3         0 = Bar has noright arrow,1 = Barhas right arrow.
+     leftFlag                       bit 2         0 = Bar has noleft arrow, 1 = Barhas left arrow.
+ downFlag                           bit 1         0 = Bar has no downarrow,1 = Bar has downarrow.
+     upFlag                         bit 0         0 = Bar has no uparrow,1 = Bar has up arrow.
+     Note that extraneousflag bits are ignored, depending onthestate of the horScroll
+     flag. For example,for vertical scroll bars, rightFlag and leftFlag are ignored.
+
+
+
+
+     E-34          Apple IIGs Toolbox Reference, Volume 3
+

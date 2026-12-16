@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 507
+folio: "45-35"
+---
+
+## Resource Manager tool calls
+
+This section discusses the Resource Manager tool calls, in order by call name.
+
+::::{routine} $0C1E AddResource
+Adds a resource to the current resource file. The Resource Manager marks the new resource as changed and writes the new resource to disk when the file is updated. Your program specifies the attributes of the new resource in a flag word passed to {call}`AddResource`. Some of these attributes control how memory is allocated for the new resource when it is loaded by an application; others govern Resource Manager processing. For more information about the various attributes, see “Resource Attributes” earlier in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resourceHandle, "Handle of resource in memory"]
+- [word, resourceAttr, "Attributes of the resource"]
+- [word, resourceType, "Type for resource"]
+- [long, resourceID, "ID for resource"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E04 | resNoCurFile | No current resource file.
+$1E05 | resDupID | Specified resource ID is already in use.
+$1E0E | resDiskFull | Volume full.
+WriteResource errors | | Returned unchanged.
+Memory Manager errors | | Returned unchanged.
+GS/OS errors | | Returned unchanged.
+:::
+::::

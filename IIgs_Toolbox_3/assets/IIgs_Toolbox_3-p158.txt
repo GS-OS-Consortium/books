@@ -1,0 +1,48 @@
+Valid values for ct 1Flag are
+
+ctlInvis                    bit 7          0 = Visible, 1 = Invisible.
+Reserved                    bits 6-3       Mustbesetto 0.
+showBorder                  bit 2          1 = No border, 0 = Show border.
+buttonType                  bits 1-0       Defines button type.
+                                           00 = Single-outlined, round-cornered button
+                                           01 = Bold-outlined, round-cornered button
+                                           10 = Single-outlined, square-cornered button
+                                           11 = Single-outlined, square-cornered, and drop-
+                                           shadowed button
+Valid values for ct IMoreF lags are
+
+fCtlTarget                  bit 15         Mustbesetto 0.
+fCtiCanBeTarget             bit 14         Must beset to 0.
+ fCtlWantEvents             bit 13         Mustbeset to 0.
+ fCtlProcRefNotPtr          bit 12         Must besetto 1.
+ fCtlTellAboutSize           bit 11        Mustbeset to 0.
+Reserved                     bits 10-6     Mustbesetto 0.
+Icon reference               bits 5-4      Defines type of icon reference in iconRef.
+                                           00 = Icon reference is by pointer
+                                           01 = Icon reference is by handle
+                                           10 = Icon reference is by resource ID (resource
+                                           type of rIcon, $8001)
+                                           11 = Invalid value
+ Color table reference       bits 3-2      Defines type of reference in ct 1Color (ifit is
+                                           not NIL). The color table for an icon button is
+                                           the sameas that for a simple button. See
+                                           Chapter 4, “Control Manager,” in Volume 1 of
+                                           the Toolbox Reference for the definition of the
+                                           simple button colortable.
+                                           00 = Colortable reference is by pointer
+                                           01 = Color table reference is by handle
+                                           10 = Color table reference is by resource ID
+                                           (resource type of rct 1ColorTbl, $800D)
+                                           11 = Invalid value
+ Title reference                bits 1-0   Definestype oftitle reference in ct 1Data.
+                                           00 = Title reference is by pointer
+                                           01 = Title reference is by handle
+                                           10 = Title reference is by resource ID (resource
+                                           type of rpst ring, $8006)
+                                           11 = Invalid value
+
+
+
+
+ 28-98     Apple IIGs Toolbox Reference, Volume 3
+

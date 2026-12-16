@@ -1,0 +1,29 @@
+Onexit, the filter procedure must format the stack as follows:
+
+   |   Previous contents |
+
+                         |       <—SP
+         Input KeyRecordfields
+         theChar              The keystroke to process
+         theModifiers         Flags indicating the state of the modifier keys at the
+                              time the key was pressed; the keystroke is contained
+                              in theChar andin the location referred to by
+                                   theInputHandle
+         theInputHandle            Handle to a copy of theChar
+         Output KeyRecordfields
+         theChar                   Unchanged
+         theModifiers              Changed modifiers (only for opNormal)
+        theInputHandle             Handle to replacementtext (only for opNormal and
+                                   opReplaceText), length of text indicated by size
+                                   of handle
+        cursorOffset               If TextEdit is to move the cursor (theOpCodeis set
+                                   to either opMoveCursor Of opExtendCursor),
+                                   this field contains the new cursorlocation; otherwise,
+                                   TextEdit ignores this field
+        theOpCode                  Next action for TextEdit
+
+
+
+
+                                                              Chapter 49 TextEdit Tool Set   49-21
+

@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 206
+folio: "31-6"
+---
+
+::::{routine} $1A06 SetAutoKeyLimit
+Controls how repeated keystrokes are inserted into the event queue. The default value for the limit is 0, which specifies that auto-key events are inserted only if no other events are already in the queue. The *newLimit* parameter determines how many auto-key events must be in the event queue before {call}`PostEvent` ceases to add them. For example, if *newLimit* is 0, then the default condition is maintained: {call}`PostEvent` will not add auto-key events unless the queue is empty. However, if *newLimit* is 5, then {call}`PostEvent` will add five auto-key events to the queue before it reverts to the rule that no more auto-key events are to be posted.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, newLimit, "Limit for inserted auto-key events"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetAutoKeyLimit (newLimit);
+
+Word newLimit;
+:::
+::::

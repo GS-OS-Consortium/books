@@ -1,0 +1,47 @@
+LoadResource                 SQEIE
+
+Loads a resource into memory and retumsa handleto that location. Your program
+specifies the type and ID of the resource to load. The returned handle provides
+addressability to the resource.
+
+The LoadResourceCall searches both memory and disk for the specified resource. If the
+resource is already in memory, LoadResourcereturns a handle to that memory location.
+If the resource has been purged from memory, LoadResourcereloads the resource and
+retumsits handle.If the resource has not been loaded, LoadResource allocates a handle,
+loads the resource, and returns the handle to your program.
+
+Your program may manipulate the resource whileit is in memory and may even change the
+size of the resource (to any size other than 0 bytes). If you want the changes to be
+reflected in the resource file, use the MarkResourceChangetoolcall to set the changed
+attribute for the file. The Resource Managerwill then write the changed resource to disk
+the next time the resourcefile is updated. Your program can force the Resource Manager
+to write the resource to disk immediately by issuing either the WriteResource orthe
+UpdateResourceFile toolcall.
+
+Note that your program should not dispose of the handle; only the Resource Manager
+should free the memory thatit allocates.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+    -         Space          -       Long—Spaceforresult
+           resourceType              Word—Typeof resource to find
+    -—       resourcelID     -       Long—ID of resourceto find
+                                     <—SP
+Stack after call
+
+
+         Previous contents
+
+     - resourceHandle -              Long—Handle of resource in memory
+                                     <—SP
+
+
+
+
+ 45-56     Apple IIGs Toolbox Reference, Volume 3
+

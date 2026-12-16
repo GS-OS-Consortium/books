@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 973
+folio: "G-37"
+---
+
+```
+resource rControlList (LineEditWindow) {
+	{
+		LineEditTextID,
+		LineEdit6,
+		LineEdit5,
+		LineEdit4,
+		LineEdit3,
+		LineEdit2,
+		LineEdit1
+	};
+};
+
+resource rControlTemplate (LineEditTextID) {
+	LineEditTextID,              /* control id */
+	{2,4,52,460},                /* control rectangle */
+	EditTextControl { {          /* control type */
+		0x0000,              /* flag */
+		fCtlCanBeTarget+fCtlWantEvents+fctlProcRefNotPtr,
+		                     /* more flags */
+		0,                   /* ref con */
+		fReadOnly+fDrawBounds+fTabSwitch,
+		                     /* text flags */
+		{0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF},
+		                     /* indent rect */
+		0xFFFFFFFF,          /* vert bar */
+		0,                   /* vert amount */
+		0,                   /* hor bar */
+		0,                   /* hor amount */
+		0,                   /* style ref */
+		dataIsTextBlock+RefIsResource*8,
+		                     /* text descriptor */
+		LineEditTextID,      /* text ref */
+		0                    /* text length */
+	}};
+};
+```

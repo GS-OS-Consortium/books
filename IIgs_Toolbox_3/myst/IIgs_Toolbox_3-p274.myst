@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 274
+folio: "37-30"
+---
+
+::::{routine} $410F SetMItem2
+Specifies the name of a menu item. This call accepts a menu item template as its input specification.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, refDesc, "Defines type of reference in *menuItemTRef*"]
+- [long, menuItemTRef, "Reference to menu item template"]
+- [word, menuItemID, "ID of item to be changed"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetMItem2(refDesc, menuItemTRef,
+                             menuItemID);
+
+Word            refDesc, menuItemID;
+Long            menuItemTRef;
+:::
+
+**refDesc:** Indicates the type of reference stored in *menuItemTRef*. Valid values are
+
+:::{grid}
+0 | Reference is by pointer
+1 | Reference is by handle
+2 | Reference is by resource ID
+:::
+
+**menuItemID:** Specifies the menu item to be changed. Note that you can change the item ID by specifying a different item number in the menu item template. The Menu Manager applies the item ID from the template to the item to be changed.
+::::

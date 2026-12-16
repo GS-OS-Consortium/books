@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 56
+folio: "27-16"
+---
+
+::::{routine} $0A1D ACEExpand
+Expands a previously compressed audio sample, using the method specified by the *method* parameter, and stores it at the specified location. Unlike {call}`ACECompress`, {call}`ACEExpand` cannot store its results in the same location as its source because the resulting data is 2 to 2.67 times as large as the source.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, src, "Handle to the source data"]
+- [long, srcOffset, "Offset from *src* to the actual storage location"]
+- [long, dest, "Handle to storage for the resulting data"]
+- [long, destOffset, "Offset from *dest* to the actual storage location"]
+- [word, nBlks, "Number of 512-byte blocks to be stored at *dest*"]
+- [word, method, "Method of compression"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1D05 | aceBadMethod | Specified compression method not supported.
+$1D06 | aceBadSrc | Specified source invalid.
+$1D07 | aceBadDest | Specified destination invalid.
+$1D08 | aceDataOverlap | Specified source and destination areas overlap in memory.
+:::
+::::

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 574
+folio: "47-20"
+---
+
+*pBlockPtr*            Refers to a location in memory to be loaded with the contents of the
+                     DOC registers for the specified generator.
+
+:::{record}
+- ["$00", word, oscGenType, "(see below)"]
+- ["$02", byte, freqLow1, "Frequency Low register for first oscillator"]
+- ["$03", byte, freqHigh1, "Frequency High register for first oscillator"]
+- ["$04", byte, vol1, "Volume register for first oscillator"]
+- ["$05", byte, tablePtr1, "Waveform Table Pointer register for first oscillator"]
+- ["$06", byte, control1, "Control register for first oscillator"]
+- ["$07", byte, tableSize1, "Table-size register for first oscillator"]
+- ["$08", byte, freqLow2, "Frequency Low register for second oscillator"]
+- ["$09", byte, freqHigh2, "Frequency High register for second oscillator"]
+- ["$0A", byte, vol2, "Volume register for second oscillator"]
+- ["$0B", byte, tablePtr2, "Waveform Table Pointer register for second oscillator"]
+- ["$0C", byte, control2, "Control register for second oscillator"]
+- ["$0D", byte, tableSize2, "Table-size register for second oscillator"]
+:::
+
+*oscGenType*          Bits 8 through 11 specify the generator number ($0 through $F)
+                           whose registers are to be retrieved.
+
+                     bit 15            Determines whether to get DOC registers for the first
+                                       oscillator.<br>0 = Do not get the registers<br>1 = Get the registers
+                     bit 14            Determines whether to get DOC registers for the second
+                                       oscillator.<br>0 = Do not get the registers<br>1 = Get the registers
+                      bits 13–12       Reserved; must be set to 0.
+                      bits 11–8        Specify the generator number for the operation. Valid
+                                       values lie in the range from $0 through $F.
+                      bits 7–4         Reserved; must be set to 0.
+                      bits 3–0         Specify who is using the generator (this value is
+                                       returned).

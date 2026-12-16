@@ -1,0 +1,46 @@
+= Table 51-2 Tool set dependencies [continued]
+Tool set and number            Dependencies
+
+Text Tool Set (#12)            Tool Locator (#01)
+Window Manager (#14)           Tool Locator (#01)
+                               Memory Manager (#02)
+                               Miscellaneous ToolSet (#03)
+                               QuickDraw II (#04)
+                               Event Manager (#06)
+                               Menu Manager(#15)
+                               Control Manager (#16)
+                               LineEdit Tool Set (#20)        (for Alert Window Call)
+                               Font Manager (#27)           (for Alert Windowcall)
+                               Resource Manager(#30)        (only if you use resources)
+Menu Manager(#15)              Tool Locator (#01)
+                               Memory Manager(#02)
+                               Miscellaneous Tool Set (#03)
+                               QuickDraw II (#04)
+                               Event Manager(#06)
+                               Window Manager (#14)
+                               Control Manager (#16)
+                               Resource Manager(#30)          (only if you use resources)
+Control Manager (#16)          Tool Locator (#01)
+                               Memory Manager(#02)
+                               Miscellaneous Tool Set (#03)
+                               QuickDrawII (#04)
+                               Event Manager(#06)
+                               Window Manager (#14)
+                               Menu Manager(#15)
+                               Resource Manager (#30)         (only if you use resources
+                                                              or icon buttons)
+@ Note: You should consider the Window,Control, and Menu managersas one unit, and
+  always start them together and in that order.
+
+System Loader (#17)            Tool Locator (#01)
+                               Memory Manager(#02)
+                               Miscellaneous Tool Set (#03)
+QuickDraw II Auxiliary (#18)   Tool Locator (#01)
+                               Memory Manager(#02)
+                               Miscellaneous Tool Set (#03)
+                               QuickDraw II (#04)
+                               Font Manager (#27)
+
+                                                                                 [continued]
+                                                         Chapter 51 Tool Locator Update        51-9
+

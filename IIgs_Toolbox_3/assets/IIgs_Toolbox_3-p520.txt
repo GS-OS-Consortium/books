@@ -1,0 +1,12 @@
+fileID            Specifies the resource file whose mapis to be returned. This valueis
+                  obtained from the OpenResourceFile toolcall. Typically, your
+                  program sets this parameter with thefile ID of a particular resource
+                  file. However,this field also supports the following special values:
+                  NIL                Returns handle to mapof current resourcefile
+                  $FFFF              Returns handle to map of system resourcefile
+
+
+
+
+ 4548    Apple IIGs Toolbox Reference, Volume 3
+

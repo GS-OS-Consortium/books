@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 730
+folio: "49-112"
+---
+
+::::{routine} $2522 TEScroll
+Causes the text in a TextEdit record to scroll. Your program specifies control information for the scroll operation and the TERecord for the record. {call}`TEScroll` then updates the current position for the record accordingly.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, scrollDescriptor, "Control information for the scroll operation"]
+- [long, vertAmount, "Vertical amount to scroll (this is a signed value)"]
+- [long, horzAmount, "Horizontal amount to scroll (must be set to 0)"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+
+:::{c}
+extern pascal void TEScroll(scrollDescriptor,
+                          vertAmount, horzAmount, teH);
+
+                          Word            scrollDescriptor;
+                          Long            vertAmount, horzAmount, teH;
+:::
+::::

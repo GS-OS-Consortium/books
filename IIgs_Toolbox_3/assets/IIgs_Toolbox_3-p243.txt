@@ -1,0 +1,38 @@
+RemoveFromOOMQueue                          S$0D02
+
+Removesthe specified out-of-memory routine from the queue as described earlier (see
+“Out-of-Memory Queue”earlier in this chapter). The headerPtr parameter should contain
+the address of the routine header block.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -       headerPtr       -         Long—Pointer to out-of-memory routine
+                                          <—SP
+
+Stack after call
+    |       Previous contents|
+
+    |                               |     <—SP
+
+
+
+
+Errors                   $0381          §invalidTag             Correct signature value not found
+                                                                in header.
+                        $0380           notInList               Specified routine not found in
+                                                                queue.
+
+C                       extern pascal void RemoveFromOOMQueue (headerPtr) ;
+
+                        Pointer          headerPtr;
+
+
+
+
+                                                           Chapter 36 Memory Manager Update         36-11
+

@@ -1,0 +1,48 @@
+a   Table 51-2 Tool set dependencies [continued]
+
+Tool set and number              Dependencies
+
+@ Note: QuickDraw II Auxiliary uses the Font Managerinits picture-drawing routines.
+  For proper operation, you should start the Font Managerbefore using the
+  QuickDrawII Auxiliary picture routines; however, the picture routines will not fail if
+  the Font Manageris not present.
+
+Print Manager (#19)               Tool Locator (#01)
+                                  Memory Manager(#02)
+                                  Miscellaneous ToolSet (#03)
+                                  QuickDraw II (#04)
+                                  Event Manager(#06)
+                                  Window Manager(#14)
+                                  Menu Manager(#15)
+                                  Control Manager (#16)
+                                  QuickDraw II Auxiliary (#18)
+                                  LineEdit Tool Set (#20)
+                                  Dialog Manager (#21)
+                                  Font Manager(#27)
+                                  List Manager (#28)
+LineEdit Tool Set (#20)           Tool Locator (#01)
+                                  Memory Manager(#02)
+                                  Miscellaneous Tool Set (#03)
+                                  QuickDraw II (#04)
+                                  Event Manager (#06)
+                                  QuickDraw II Auxiliary (#18) (for Text 2 items only)
+                                  Scrap Manager (#22)
+                                  Font Manager(#27)            (for Text 2 items only)
+Dialog Manager (#21)              Tool Locator (#01)
+                                  Memory Manager (#02)
+                                  Miscellaneous Tool Set (#03)
+                                  QuickDrawII (#04)
+                                  Event Manager(#06)
+                                  Window Manager(#14)
+                                  Menu Manager(#15)
+                                  Control Manager(#16)
+                                  QuickDraw II Auxiliary (#18) (for Text2 items only)
+                                  LineEdit Tool Set (#20)
+                                  Font Manager(#27)            (for Text 2 items only)
+
+
+
+                                                                                [continued]
+
+51-10     Apple IIGs Toolbox Reference, Volume 3
+

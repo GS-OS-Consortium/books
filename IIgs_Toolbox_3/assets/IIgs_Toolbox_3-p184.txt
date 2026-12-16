@@ -1,0 +1,46 @@
+Reserved                    bits 9-4       Mustbesetto 0.
+Color table reference       bits 3-2        Defines type of reference in ct 1Color (ffit is
+                                            not NIL). The color table for a TextEdit control
+                                            (TEColorTable) is described in Chapter 49,
+                                            “TextEdit Tool Set,” in this book.
+                                            00 = Color table reference is by pointer
+                                            01 = Colortable reference is by handle
+                                            10 = Color table reference is by resource ID
+                                            (resource type of rct 1ColorTb1, $800D)
+                                            11 = Invalid value
+Style reference              bits 1-0       Defines type ofstyle reference in st yleRef.
+                                            The format for a TextEdit style descriptoris
+                                            described in Chapter 49, “TextEdit Tool Set,”
+                                            later in this book.
+                                            00 = Style reference is by pointer
+                                            01 = Style reference is by handle
+                                            10 = Style reference is by resource ID (resource
+                                            type of rStyleBlock, $8012)
+                                            11 = Invalid value
+
+
+A, Important        Do not set £Ct 1 Tell About Size to 1 unless the text edit record also
+                    has a vertical scroll bar. This flag works only for TextEdit records that
+                    are controls. a
+
+
+viewRect            Boundary rectangle for the text, within the rectangle definedin
+                    boundsRect, which surrounds the entire record, includingits
+                    associated scroll bars and outline.
+totalHeight         Total height of the text in the TextEdit record, in pixels.
+lineSuper           Cachedlink into the linked list of superBlock structures that define
+                    the text lines in the record.
+
+styleSuper          Cachedlink into the linkedlist of superBlock structures that define
+                    the styles for the record.
+styleList           Handle to array of TESt y1e structures, containing the uniquestyles
+                    for the record. Thearray is terminated with a long set to $FFFFFFFF.
+rulerList           Handle to array of TERuler structures, defining the formatrulers for
+                    the record. Notethat only the first ruler is currently used by TextEdit.
+                    The array is terminated with a long set to $FFFFFFFF.
+
+
+
+
+28-124 Apple IIGs Toolbox Reference, Volume 3
+

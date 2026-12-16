@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 719
+folio: "49-101"
+---
+
+::::{routine} $2022 TEOffsetToPoint
+Converts a text byte offset into a pixel position expressed in the local coordinates of the GrafPort containing the TextEdit record. Your program specifies the byte offset to the character in question, the addresses of buffers to receive the pixel position information, and the `TERecord` for the record. `TEOffsetToPoint` then determines the pixel position of the character.
+
+The returned pixel position is expressed as two signed long integers. If the specified offset is beyond the end of the text for the record, `TEOffsetToPoint` returns the position of the last character. Note that if the specified character lies above the display rectangle, the vertical position component will be a negative value. The pixel position is not expressed as a QuickDraw II point, because the TextEdit drawing space is larger than the QuickDraw II drawing space.
+
+The {call}`TEPointToOffset` call performs the inverse operation, converting a pixel position into a text offset.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textOffset, "Byte offset to text"]
+- [long, vertPosPtr, "Pointer to 4-byte buffer to receive vertical position"]
+- [long, horzPosPtr, "Pointer to 4-byte buffer to receive horizontal position"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid `TERecord`.
+:::
+::::

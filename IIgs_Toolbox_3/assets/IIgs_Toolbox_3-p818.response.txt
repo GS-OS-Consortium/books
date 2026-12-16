@@ -1,0 +1,57 @@
+---
+title: ""
+pdf_page: 818
+folio: "52-44"
+---
+
+```
+        }
+
+        Else (something returned from FindWindow other than those handled
+              above):
+        {
+                   wmTaskData = returned value from FindWindow.
+                   Returns result from FindWindow.
+        }
+} (end wmWhat field of TaskRec = mouseDownEvt)
+
+
+
+
+If wmWhat field of TaskRec = keyDownEvt ($0003) OR autoKeyEvt ($0005):
+{
+        Calls TaskMasterKey.
+}
+
+
+
+
+If wmWhat field of TaskRec = activateEvt ($0008):
+{
+        If TaskMask bit tmCRedraw (bit 13) = 1:
+        {
+                   If wframe bit fCtlTie (bit 3) = 0:
+                   {
+                              Invalidate the bounds rect of all normal controls in
+                                      the window.
+                              For all extended controls in the window send the
+                                      defproc message ctlWinStateChange.
+                   }
+        }
+        wmTaskData = pointer to window that was activated or deactivated
+                   (check modifier field).
+        Returns activateEvt ($0008).
+}
+
+
+
+
+If wmWhat field of TaskRec = updateEvt ($0006):
+{
+            If TaskMask bit tmUpdate (bit 1) = 0:
+            {
+                   wmTaskData = pointer to window to be updated.
+                   Returns updateEvt ($0006).
+            }
+}
+```

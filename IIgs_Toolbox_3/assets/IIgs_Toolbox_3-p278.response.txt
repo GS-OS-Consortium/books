@@ -1,0 +1,19 @@
+---
+title: About the MIDI Tool Set
+pdf_page: 278
+folio: "38-2"
+---
+
+### About the MIDI Tool Set
+
+The {iigs}`Apple IIGS` MIDI Tool Set provides a software interface between the {iigs}`Apple IIGS` and external synthesizers and other musical equipment that accepts the **Musical Instrument Digital Interface (MIDI)** protocol. The MIDI Tool Set has the following key attributes:
+
+- **Hardware independence:** The MIDI Tool Set is hardware-independent. It uses a separately loaded device driver to communicate with the hardware interface that connects the {iigs}`Apple IIGS` to an external MIDI device. This driver-based design frees applications from referencing the specifics of the MIDI hardware interface. Applications that use the MIDI Tool Set can therefore run on {iigs}`Apple IIGS` systems with different MIDI interfaces.
+
+- **Interrupt-driven operation:** The MIDI Tool Set is interrupt-driven and can transfer MIDI data in the background while other tasks take place in the foreground. For example, it is possible to write an application that enables a user to edit MIDI data while simultaneously playing a sequence. MIDI applications that use the tool set need not provide interrupt handlers since they are provided by the MIDI Tool Set.
+
+- **Accurate clock:** The MIDI Tool Set provides a high-speed, high-resolution clock. If an application needs precise timing, it can use the MIDI Tool Set clock to provide time-stamps accurate to within 76 microseconds. The clock uses one of the **Digital Oscillator Chip (DOC)** generators and the first 256 bytes of DOC RAM. When the clock is not in use, the MIDI Tool Set releases the DOC generator and RAM. See Chapter 47, “Sound Tool Set Update,” for more information about the Digital Oscillator Chip.
+
+- **Fast response:** The tool set automatically polls for incoming MIDI data and receives the data without loss at speeds up to one byte per 320 microseconds—as long as interrupts are never disabled for more than 270 microseconds. If your application must disable interrupts for longer than this interval, you can use the `MidiInputPoll` vector to retrieve incoming data explicitly.
+
+- **Multiple formats:** The tool set supports two input and output formats. When the application retrieves MIDI data in raw mode, it receives the data bytes exactly as they appear in the input stream, but with length and time-stamp data added. In packet mode, the MIDI Tool Set expects to receive MIDI data packets but performs some additional cleanup to make those packets complete.

@@ -1,0 +1,46 @@
+TEKil1l          $0A22
+
+Deallocates a TERecordandall associated memory. Your program specifies the
+TERecordto be freed. TEKi11 then releases the record and any memory supportingit.
+TEKil1 does not erase or invalidate the screen, nor does it make another record the
+target if the target record is killed. Your program must take care of these duties.
+Your program shouldissue this call only whenit is completely through with the TERecord
+and its TextEdit record—all text associated with the record is lost after this call.
+
+If your program uses TextEdit controls it may issue the KillControls or
+DisposeControl Control Managertool calls instead of TEKi11.
+
+Parameters
+
+Stack before call
+
+
+           Previous contents
+
+       -         teH           -     Long—Handle of TERecord in memory
+                                     <—SP
+
+Stack after call
+
+
+           Previous contents
+
+                                     <—SP
+
+
+
+Errors                  $2202      teNotStarted                  TextEdit has not been started.
+                        $2203      teInvalidHandle               teH does notrefer to a valid
+                                                                 TERecord.
+
+C                       extern pascal void TEKill (teH) ;
+
+                        Long         teH;
+
+ teH                    The TextEdit record for the operation.
+
+
+
+
+49-98        Apple Ics Toolbox Reference, Volume 3
+

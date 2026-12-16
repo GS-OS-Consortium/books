@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 788
+folio: "52-14"
+---
+
+:::{table} TaskMaster result codes [continued]
+| Name | Value | Description
+| wInZoom | $0017 | In zoom region, active window only
+| wInInfo | $0018 | In information bar
+| wInSpecial | $0019 | Item ID selected was 250–255
+| wInDeskItem | $001A | Item ID selected was 1–249
+| wInFrame | $001B | In frame, but not on anything else
+| wInactMenu | $001C | Inactive menu item selected
+| wClosedNDA | $001D | Desk accessory closed (returned only as action)
+| wCalledSysEdit | $001E | SystemEdit called (returned only as action)
+| wTrackZoom | $001F | Zoom box clicked, but not selected (action only)
+| wHitFrame | $0020 | Button down on frame, made active (action only)
+| wInControl | $0021 | Button or keystroke in control (can be returned as event code and as action)
+| wInControlMenu | $0022 | Control-handled menu item
+| wInSysWindow | $8000 | High bit set for system windows
+:::

@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 733
+folio: "49-115"
+---
+
+**rulerDescriptor** The type of reference stored in `rulerRef`.
+**refIsPointer**          `$0000`        `rulerRef` contains a pointer to a buffer containing the
+                                   `TERuler` structure
+**refIsHandle**           `$0001`        `rulerRef` contains a handle to a buffer containing the
+                                   `TERuler` structure
+**refIsResource**         `$0002`        `rulerRef` contains a resource ID that can be used to
+                                  access a buffer containing the `TERuler` structure
+                                  (resource type of `rTERuler`, `$8025`)
+**teH**               The TextEdit record for the operation. If your program specifies a
+                  NIL value, TextEdit works with the target TextEdit record. If there is
+                  no target record, TextEdit does nothing and returns immediately to
+                  your program.

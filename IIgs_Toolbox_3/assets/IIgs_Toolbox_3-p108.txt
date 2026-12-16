@@ -1,0 +1,53 @@
+keyModifiers                 These modifiers must be set to 1 if the equivalence testis to pass.
+                             The format of this flag word corresponds to that defined for the
+                             event record in Chapter 7, “Event Manager,” in Volume1 of the
+                             Toolbox Reference, Note that only the modifiers in the high-order
+                             byte are used here.
+
+keyCareBits                  These modifiers must match for the equivalence test to pass. The
+                             format for this word correspondsto that for keyModifiers. This
+                             word allows you to discriminate between double-modified
+                             keystrokes. For example, if you want Control-7 to be an equivalent,
+                             but not Option-Control-7, set the following three bits to 1: the
+                             controlkey bit in keyModifiers and both the opt ionKey and
+                             the cont rolKey bits in keyCareBits. If you want Return and Enter
+                             to be treated the same, set the keyPad bitto 0.
+
+
+Simple button control template
+
+Figure 28-3 showsthe template that defines a simple button control.
+
+
+=     Figure 28-3 Item template for simple button controls
+
+
+    $00 L           pCount            Word—Parameter count for template: 7, 8, or 9
+    $02
+          -            ID          - Long—Application-assigned control ID
+
+    S06 !
+                      rect          - Rectangle—Boundary rectangle for control
+
+    SOE
+          H         procRef        4 Long—simpleButtonCont rol =S80000000
+
+    $12 L             flag         — Word—Highlight and controlflags for control
+    $14 L          moreF lags      — Word—Additionalcontrolflags
+    $16
+          -         refCon         4 Long—Application-defined value
+
+    S1A
+            H      titleRef        4 Long—Referencetotitle of button
+
+    SIE
+            -    *colorTableRef    - Long—Referenceto color table for control (optional)
+
+    $22 !
+        De *keyEquivalent           : Block, 6 bytes—Keystroke equivalent data (optional)
+
+
+
+
+28-48           Apple Ics Toolbox Reference, Volume 3
+

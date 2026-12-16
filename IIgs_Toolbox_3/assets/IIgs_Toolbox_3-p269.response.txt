@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 269
+folio: "37-25"
+---
+
+::::{routine} $430F NewMenuBar2
+Creates a menu bar using a menu bar template as its input specification.
+
+The upper-left corner of the default menu bar matches the port and is as wide as the screen. The bar is 13 pixels high.
+
+Note that passing a NIL value for the *windowPtr* parameter creates a menu bar that is not inside a window but does not automatically replace the current menu bar. To create a new system menu bar and make it current, you must issue the following tool calls:
+
+:::{div}
+NewMenuBar2 ()
+SetSysBar                        /* use menuBarHandle from NewMenuBar2 */
+SetMenuBar (NIL)
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, refDesc, "Defines type of reference in *menuBarTRef*"]
+- [long, menuBarTRef, "Reference to menu bar template"]
+- [long, windowPtr, "Pointer to port for window; NIL for system menu bar"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, menuBarHandle, "Handle for new menu bar"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Long NewMenuBar2(refDesc, menuBarTRef,
+                               windowPtr);
+
+Word        refDesc;
+Long        menuBarTRef;
+Pointer     windowPtr;
+:::
+::::

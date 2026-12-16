@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 929
+folio: "F-21"
+---
+
+## Sound Tool Set
+
+The following sections correct errors or omissions in Chapter 21, “Sound Tool Set,” in Volume 2 of the *Toolbox Reference*.
+
+### Error corrections
+
+This section contains corrections to the documentation of the Sound Tool Set in Volume 2 of the *Toolbox Reference*.
+
+- The documentation of the {call}`FFSoundDoneStatus` call contains an error. You will note that the paragraph that describes the call does not agree with the diagram describing the stack after the call. The text states that the call returns TRUE if the specified sound is still playing, whereas the diagram states that it returns FALSE if still playing. The diagram, not the text, is correct.
+- There is an undocumented distinction between a generator that is playing a sound and one that is active. A generator that is playing a sound returns FALSE in response to an {call}`FFSoundDoneStatus` call. One that is active may or may not be playing a sound; the value of the flag returned by {call}`FFSoundStatus` is TRUE. Active generators are those that are allocated to a voice. At any given moment the generator may be playing a sound, and so the {call}`FFSoundDoneStatus` returns FALSE—or it may be silent between notes, in which case {call}`FFSoundDoneStatus` returns TRUE.
+- The description of the {call}`GetSoundVolume` tool call is misleading with respect to the number of significant bits in the returned volume setting. The text accompanying the stack diagram is correct—only the high nibble of the low-order byte contains valid volume data.
+- The {call}`FFGeneratorStatus` tool call can return error code $0813, indicating that the *genNumber* parameter contains an invalid generator number.

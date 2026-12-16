@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 67
+folio: "28-7"
+---
+
+To create any of these new controls, you must set up the appropriate **control template** and call {call}`NewControl2`. Unlike the {call}`NewControl` tool call, which accepts its control definition on the stack, {call}`NewControl2` defines controls according to the contents of one or more control templates. These templates contain all the information necessary for the Control Manager to create controls. Your application fills each control template with the data appropriate to the control you wish to create. The Control Manager uses this input specification to construct the corresponding control record and create the control. You can use this technique to create any control, not just the new control types. For complete information on the format and content of these control templates, see “New Control Manager Templates and Records” later in this chapter.
+
+All controls created by {call}`NewControl2`, rather than {call}`NewControl`, are referred to as **extended controls**. Functionally, extended controls do not differ from controls created by {call}`NewControl`. In fact, extended control records work with all Control Manager tool calls. However, the control record for an extended control contains more data than the old-style record. In addition, many new Control Manager calls and features are valid only for extended controls. Note that all controls created by {call}`NewControl2`, not just the new control types, are extended controls. For complete information on the format and content of extended control records, see “New Control Manager Templates and Records” later in this chapter.
+
+You may call {call}`NewControl2` directly or you may invoke it indirectly by calling {call}`NewWindow2`. See Chapter 45, “Resource Manager,” and Chapter 52, “Window Manager Update,” for details on new window calls.
+
+The following sections discuss each type of control supported by the Control Manager. For the original controls, these sections address new features provided by the Control Manager. For new control types, these sections introduce you to the functionality now provided.
+
+#### Simple button control
+
+Simple button controls created with the {call}`NewControl2` tool call can support keystroke equivalents, which allow the user to activate the button by pressing an assigned key on the keyboard. See “Keystroke Processing in Controls” earlier in this chapter for details.
+
+#### Check box control
+
+Check box controls created with the {call}`NewControl2` tool call can support keystroke equivalents, which allow the user to activate the box by pressing an assigned key on the keyboard. See “Keystroke Processing in Controls” earlier in this chapter for details.

@@ -1,0 +1,41 @@
+inputDesc   Defines the contents and type ofitem referenced by inputRef.
+            Possible values for inputDesc are
+            singlePtr                     0     inputRef is a pointer to a single-item
+                                               template.
+            singleHandle                  1     inputRefis a handle for a single-item
+                                               template.
+            singleResource                2    inputRefis a resource ID ofa single-
+                                               item template (resource type of
+                                               rControlTemplate, $8004).
+            ptrToPtr                      3    inputRef is a pointerto a list of
+                                               pointers to item templates.
+            ptrToHandle                  4     inputRef is a pointerto list of
+                                               handles for item templates.
+            ptrToResource                5     inputRefis a pointer to a list of
+                                               resource IDs of item templates
+                                               (resource type of
+                                               rControlTemplate, $8004).
+            handleToPtr                  6     inputRefis a handle to list of
+                                               pointers to item templates.
+            handleToHandle               7     inputRef is a handle to list of
+                                               handles for item templates.
+            handleToResource             8     inputRefis a handle to list of
+                                               resource IDs of item templates
+                                               (resource type of
+                                               rControlTemplate, $8004).
+            resourceToResource           9     inputRef is a resourceID ofa list of
+                                               resource IDs of item templates (the
+                                               list reference is a resource of type
+                                               rControlList, $8003; each entry
+                                               in that list is a resource of type
+                                               rControlTemplate, $8004).
+
+            If inputRef defines a list, that list is a contiguous array of template
+            references (pointers, handles, or resource IDs), terminated with a
+            NULLentry.
+
+
+
+
+                                                  Chapter 28    Control Manager Update   28-35
+

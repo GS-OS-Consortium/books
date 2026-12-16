@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 738
+folio: "49-120"
+---
+
+::::{routine} $1F22 TEStyleChange
+Changes the style information for the current selection in a TextEdit record. Your program specifies the style information and the TERecord for the record. {call}`TEStyleChange` then applies that new information to all the styles in the current selection. If there is no current selection, then the new style applies to the null style record, which defines style information for newly inserted text.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, flags, "Control flag for applying style data from TEStyle"]
+- [long, stylePtr, "Pointer to TEStyle structure"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+$2205 | teInvalidFlag | Specified flag word is invalid.
+:::
+
+:::{c}
+extern pascal void TEStyleChange(flags, stylePtr,
+                                 teH) ;
+
+Word            flags;
+Pointer         stylePtr;
+Long            teH;
+:::
+::::

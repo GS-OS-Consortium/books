@@ -1,0 +1,47 @@
+deadKeyTable           Table containing entries used to validate dead keys. Dead keys are
+                       keystrokes used to introduce multikey sequences that produce single
+                       characters. For example, pressing Option-U followed bye yields é.
+                       There is one entry in deadKeyTable for each defined dead key. The
+                       last entry must be set to $0000. Each entry must be formatted as
+                       follows:
+
+         deadKey           Byte—Character code for dead key
+         offset            Byte—Offset from deadKeyTab1e into replacementTable
+
+
+
+
+    deadKey                  The character code for the dead key. The system uses this value
+                             to check for user input of a dead key. The system compares this
+                             value with the first user keystroke.
+        offset               Byte offset from beginning of deadKeyTab1e into the relevant
+                             subarray in replacement Tab1e, divided by 2. The system
+                             uses this value to access the valid replacementvaluesfor the
+                             dead key in question.
+
+replacementTable
+                       Table containing the valid replacement values for each dead key
+                       combination. This table is made up of a series of variable-length
+                       subarrays, each relevant to a particular dead key. Thelast entry in each
+                       subarray mustbe set to $0000. Each entry in the replacement Table
+                       must be formatted as follows:
+
+          scanKey           Byte—Character code for dead key combination
+        replaceValue        Byte—Result character code for dead key combination
+
+
+
+
+        scanKey              A valid character code for dead key replacement. The system
+                             uses this field to determine whetherthe user entered a valid dead
+                             key combination. The system comparesthis value with the
+                             second user keystroke.
+        replaceValue         The replacementvalue for the character specified in scankey
+                             for this entry. The system delivers this value as the replacement
+                             for a valid dead key combination.
+
+
+
+
+ E-50      Apple IIGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,29 @@
+Error corrections
+
+This section corrects someerrors in the documentation of the Window Managerin
+Volume2 of the Toolbox Reference.
+   The description of Set ZoomRectis incorrect. The correct description is as follows:
+   Sets the £Zoomed bit of the window's wFramerecord to 0. The rectangle passedto
+   Set ZoomRectthen becomes the window's zoom rectangle. The window’s size and
+   position when Set ZoomRectis called become the window's unzoomedsize and
+   position, regardless of what the unzoomedcharacteristics were before Set ZoomRect
+   was Called.
+   “If wmTaskMask bit tmInfo (bit 15) = 1,” on page 25-126, shouldread, “If
+   wmTaskMask bit tmInfo (bit 15) = 0.”
+   When used with a window that does not havescroll bars, the WindNewRes call invokes
+   the window’s defProc to recompute window regions. A call to SizeWindowis not
+   necessary underthese circumstances.
+   The input region for the InvalRgntoolcall is defined in local coordinates; however,
+   the call returns the region expressed in global coordinates.
+   There are twoerrors in the series of equations given with the PinRecttoolcall. In the
+   last two equations the greater-than sign (>) should be replaced with a greater-than-or-
+   equal sign (>=).
+   Note that the CloseWindowtool call does not change the GrafPort setting. Your
+   application should ensure that a valid GrafPort is set before performing any other
+   actions.
+
+
+
+
+ 52-2    Apple IIGS Toolbox Reference,Volume 3
+

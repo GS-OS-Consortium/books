@@ -1,0 +1,45 @@
+    wfWaveAddress Thehigh byte of the waveform’s address in sound RAM.Its value
+                        is copied into the Address Painter register of the DOC.
+    wfWaveSize          Sets the size of the DOC’s wavetable and the frequency
+                        resolution of the DOC. This data is copied directly to the DOC’s
+                        Bank-Select/TableSize/Resolution register. The resolution and
+                        table size should normally be equal.
+    wfDocMode            Sets the mode of the DOC.This field corresponds to the control
+                         register of the DOC and supplies the stereo position of the
+                         oscillator. Bit 3 of this register (the interrupt enable bit for the
+                         DOC) should alwaysbeset to 0.
+     wfRelPitch          A word value used to tune the waveform. The high-byte valueis
+                         the semitone, and the low-byte valueis fractions of semitones. A
+                         value of 1 in the low byte corresponds to %s of a semitone. A
+                         wavelist can specify a full range of notes for an instrument with
+                         entries for each note that differ only in the wfRe1Pitchfield.
+                         Such a wavelist specifies an instrument whosetimbre is the same
+                         for every note; only thepitch is different.
+For more information on DOCregisters and waveforms, see Chapter 47, “Sound ToolSet
+Update,” and the Apple Ilcs Hardware Reference.
+
+
+
+DOC memory
+
+An application that uses the Note Synthesizer must use the Sound ToolSetcall
+WriteRAMB1lock to load into DOC memory any waveformsthatit can use. You must not
+place a 0 in thefirst 256 bytes of DOC memory because doingso halts the timer oscillator
+and causes a system failure. If the application uses the clock function of the MIDI Tool
+Set, then it must not write to the first 256 bytes of DOC memory.
+
+
+
+Generators
+
+Each generator is a pair of DOCoscillators. There are 32 such oscillators; two of them are
+reserved for the use of Apple Computer, Inc. The remaining 30 are paired into 15
+generators for the Note Synthesizer. The Note Synthesizer uses one of these generators as
+a timer, leaving 14 generators for generaluse.If the MIDI ToolSet is started up andis
+using the MIDI clock function, another generatoris allocated to serve as the MIDIclock,
+ leaving 13 general-purpose generators for application use.
+
+
+
+ 41-10   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 415
+folio: "41-9"
+---
+
+**vibratoDepth** Any number from 0 to 127. A depth of 0 specifies that there is no vibrato effect on the note. Vibrato is produced by modulating the pitch of the two oscillators that make up a generator, using a triangle wave produced by a low-frequency oscillator (LFO). When the `vibratoDepth` parameter specifies that there is to be no vibrato effect, the vibrato software is switched off to save processing time, because the processing required to create the triangle wave can consume a large amount of processor time.
+
+**vibratoSpeed** Controls the rate of vibrato. Higher values produce faster vibrato. The actual speed of vibrato effect depends on the update rate, which defaults to 100 updates per second. You can use the {call}`NSStartUp` and {call}`NSSetUpdateRate` tool calls to set other rates.
+
+**inSpare** Must be set to zero.
+
+**aWaveCount, bWaveCount**
+Specify the number of wavelist entries (up to 255) that follow the wavecounts.
+
+**aWaveList, bWaveList**
+A wavelist is an array of variable length. The elements of the array are 6-byte structures. The corresponding wavecount field indicates the number of entries in each wavelist.
+
+An entry in a wavelist data structure specifies wave data that is intelligible to the DOC. The Note Synthesizer places the data into the DOC registers.
+
+:::{record}
+- ["$00", byte, wfTopKey, ""]
+- ["$01", byte, wfWaveAddress, ""]
+- ["$02", byte, wfWaveSize, ""]
+- ["$03", byte, wfDOCMode, ""]
+- ["$04", word, wfRelPitch, ""]
+:::
+
+**wfTopKey** When the Note Synthesizer plays a note, it examines the `wfTopKey` field of each waveform in the wavelists until it finds a value that is greater than or equal to the value of the note it is attempting to play. The first waveform it finds with an acceptable `wfTopKey` value is the one it plays. For this reason, waveforms should be stored in increasing order of `wfTopKey` value. The last waveform in a wavelist should have a value of 127, the maximum valid pitch value.

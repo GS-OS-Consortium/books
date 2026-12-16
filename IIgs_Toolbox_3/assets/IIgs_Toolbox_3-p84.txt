@@ -1,0 +1,48 @@
+CMLoadResource                   $3210
+
+This is an entry point to the internal Control Managerroutine that loads resources. You
+specify the resource type and ID of the resource to be loaded. See Chapter 45, “Resource
+Manager,” for more information on resources.
+Anyerrors during resource load result in system death.
+
+
+A Warning             Applications must neverissue this call. a
+
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+    -         Space          -       Long—Spaceforresult
+           resourceType              Word—Type of resource to load
+    —-       resourceID      -       Long—ID ofresource to load
+                                     <—SP
+
+Stack after call
+
+
+         Previous contents
+
+    — resourceHandle -               Long—Handle of loaded resource
+                                     <—S$P
+
+
+
+Errors                    None
+
+C                         extern pascal Handle CMLoadResource (resourceType,
+
+                                     resourcelID);
+
+
+                          Word       resourceType;
+                          Long       resourcelID;
+
+
+
+
+28-24      Apple Ics Toolbox Reference, Volume3
+

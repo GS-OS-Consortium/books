@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 686
+folio: "49-68"
+---
+
+## TextEdit tool calls
+
+The following sections describe the TextEdit tool calls in order by call name.
+
+::::{routine} $0F22 TEActivate
+Makes the specified TextEdit record active—that is, makes that record the target of user keystrokes. TextEdit highlights the current selection or displays the caret, as appropriate. User editing activity now applies to this TextEdit record.
+
+Your application need issue this call only if it is managing its own TextEdit records. If your program uses TextEdit controls with TaskMaster, it should not issue this call; TaskMaster manages the control automatically.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, teH, "Handle of TERecord in memory"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+
+:::{c}
+extern pascal void TEActivate (teH) ;
+
+Long          teH;
+:::
+
+*teH* The TextEdit record for the operation. If your program specifies a NIL value, TextEdit works with the target TextEdit record. If there is no target record, then TextEdit does nothing and returns immediately to your program.
+::::

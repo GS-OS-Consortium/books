@@ -1,0 +1,59 @@
+key-up event: An event generated                list record: The internal
+whenthe user releases a character key           representation ofa list, where the List
+on the keyboard or keypad. Compare              Managerstoresall the information it
+key-down event.                                 requires for its operations onthatlist.
+
+kHz: See kilohertz.                             load: To transfer information from a
+                                                peripheral storage medium (such as a
+kilobit (Kbit): A unit of measurement,          disk) into main memory for use; for
+1024 bits, commonly used in specifying          example, to transfer a program into
+the capacity of memory integrated
+                                                memory for execution.
+circuits. Not to be confused with
+kilobyte.                                       local coordinate system: The
+                                                coordinate system local to a GrafPort,
+kilobyte (K): A unit of measurement
+                                                imposed by the boundary rectangle
+consisting of 1024 (2!°) bytes. Thus,           defined in its bitmap.
+64K memory equals 65,536 bytes. The
+abbreviation K can also stand for the           lock: (1) To prevent a memory block
+number 1024, in which case Kbyte is             from being movedor temporarily
+used for kilobyte. See also megabyte.           purged. A block may belocked or
+                                                unlocked by the Memory Manager.(2)
+kilohertz (kHz): A unit of
+                                                To temporarily prevent a relocatable
+measurementof frequency, equal to
+                                                block from being moved during heap
+1000 hertz. See also megahertz.
+                                                compaction.
+language card: Memory with
+                                                logical end-of-file: The position of
+addresses between $D000 and $FFFF on
+                                                one byte pastthe last byte in file;
+any Apple II-family computer.It
+                                                equal to the actual numberofbytes in
+includes two RAM banks in the $Dxxx
+                                                the file. Compare physical end-of-file.
+space, called bank-switched
+memory. The language card was                   logical operator: An operator, such as
+originally a peripheral card for slot 0 of      AND, that combineslogical values to
+the 48K Apple II or Apple II Plus that          producea logical result, such as true or
+expanded memory capacity to 64K and             false; sometimes called a Boolean
+provided space for an additional                operator.
+dialect of BASIC. The language card
+ was also necessary for these machines          low-order: (adj.) Describes the least
+                                                significant part of a numerical
+ to use ProDOS.
+                                                quantity. In normal representation, the
+ least significant bit: The binary digit        low-order bit of a binary numberis in
+ in a numberor data byte that                   the rightmost position; likewise, the
+ contributes the smallest quantity to           low-order byte of a binary word or
+ the value of the number; usually written       longword quantity consists of the
+ at the right end of the number.                rightmost eight bits. Compare
+ Compare most significant bit.                  high-order.
+
+
+
+
+ GL-22 Apple IIGs Toolbox Reference, Volume 3
+

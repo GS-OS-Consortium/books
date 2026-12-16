@@ -1,0 +1,49 @@
+CloseButP640
+         dc.w       3                             sitem #
+         dc.w       64,204, 76,310                ;darect
+         dc.w       ButtonItem                    stype of item
+         dc.l       CloseStr                      item descriptor
+         dc.w       0,0                           z;item value & bit flags
+         dc.l       0                             ;color table ptr     (nil is default)
+
+
+Next ButP640
+         dc.w       4                             ;item #
+         dc.w       15,204,27,310                 ;drect
+         dc.w       ButtonItem                    sztype of item
+         dc.l       DriveStr                      item descriptor
+         dc.w       0,0                           ;item value & bit flags
+         de.l       0                             ;color table ptr     (nil is default)
+
+
+CancelButP640
+         dc.w       5                             zitem #
+         dc.w       104,204,116, 310              ;drect
+         dc.w       ButtonItem                    stype of item
+         dc.l       CancelStr                     ;item descriptor
+         dc.w       0,0                           ;item value & bit flags
+         de.l       0                             ;color table ptr     (nil is default)
+
+
+Scrol1P640
+we
+
+
+
+=e   Special Note: Unlike Scroll item in Get,               Scroll is never used
+we    in Put,    since there   is   not   a multifile Put      call.
+me
+
+
+         dc.w       6                             sitem #    (dummy item)
+         dc.w       0,0,0,0                       ;dummy drect     (must be 0)
+         dc.w       UserItem                      type
+         dce.l      0                             sitem descriptor
+         dc.w       0,0                           gitem value and bit       flags
+         dc.l       0                             7color table
+
+
+
+
+ 48-20   Apple IIGs Toolbox Reference, Volume 3
+

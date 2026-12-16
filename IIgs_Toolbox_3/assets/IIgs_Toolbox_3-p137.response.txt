@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 137
+folio: "28-77"
+---
+
+Style reference       bits 1–0       Defines type of style reference in `styleRef`;
+                                     the format for a TextEdit style descriptor is
+                                     described in Chapter 49, “TextEdit Tool Set,” in
+                                     this book.
+                                     00 = Style reference is by pointer
+                                     01 = Style reference is by handle
+                                     10 = Style reference is by resource ID (resource
+                                     type of rStyleBlock, $8012)
+                                     11 = Invalid value
+
+:::{important}
+Do not set `fCtlTellAboutSize` to 1 unless the text edit record also has a vertical scroll bar. This flag works only for TextEdit records that are controls.
+:::
+
+Valid values for `textFlags` are
+
+`fNotControl`            bit 31        Must be set to 0.
+`fSingleFormat`          bit 30        Must be set to 1.
+`fSingleStyle`           bit 29        Allows you to restrict the style options available
+                                     to the user.
+                                     0 = Do not restrict the number of styles in the
+                                     text
+                                     1 = Allow only one style in the text
+`fNoWordWrap`            bit 28        Allows you to control TextEdit word wrap
+                                     behavior.
+                                     0 = Perform word wrap to fit the ruler
+                                     1 = Do not word wrap the text; break lines only
+                                     on CR ($0D) characters
+`fNoScroll`              bit 27        Controls user access to scrolling.
+                                     0 = Scrolling permitted
+                                     1 = Do not allow either manual or auto-scrolling
+`fReadOnly`              bit 26        Restricts the text in the window to read-only
+                                     operations (copying from the window will still
+                                     be allowed).
+                                     0 = Editing permitted
+                                     1 = No editing allowed
+`fSmartCutPaste`         bit 25        Controls TextEdit support for smart cut and
+                                     paste (see Chapter 49, “TextEdit Tool Set,” for
+                                     details on smart cut and paste support).
+                                     0 = Do not use smart cut and paste
+                                     1 = Use smart cut and paste

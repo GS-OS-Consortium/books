@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 153
+folio: "28-93"
+---
+
+#### Extended simple button control record
+
+Figure 28-19 shows the format of the extended control record for simple button controls.
+
+:::{record} Extended simple button control record
+:label: fig-extended-simple-button-control-record
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", Rectangle, ctlRect, "Button boundary rectangle"]
+- ["$10", byte, ctlFlag, "Button style"]
+- ["$11", byte, ctlHilite, "Current type of highlighting"]
+- ["$12", word, ctlValue, "Not used; set to 0"]
+- ["$14", long, ctlProc, "simpleButtonControl=$80000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Reference to button title string"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Optional color table reference; NIL if none"]
+- ["$28", three bytes, keyEquiv, "Key equivalent record"]
+- ["$2E", four words, ctlReserved, "Reserved"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::

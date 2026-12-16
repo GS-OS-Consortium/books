@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 142
+folio: "28-82"
+---
+
+; Here is the definition of my control list; note it is simply a list
+; of pointers. These do not have to be in any special order. This list
+; should always be terminated with a zero.
+;
+MyControls   dc.L theButton,theScroll,theCheck
+             dc.L Radio1,Radio2,StatControl
+             dc.L LEditControl,PopUp,IconButton,0
+
+; Scroll bar color table as defined by the original control manager.
+; The structure of these tables has not changed for the existing
+; control types.
+;
+MyColorTable
+             dc.W 0                         ; outline color
+             dc.W $00F0                     ; arrow unhilited black on
+                                            ; white
+             dc.W $0005                     ; arrow hilite blue on black
+             dc.W $00F0                     ; arrow background color
+             dc.W $00F0                     ; thumb unhilited
+             dc.W $0000                     ; thumb hilited
+             dc.W $0030                     ; page region solid
+                                            ; black/white
+             dc.W $00F0                     ; inactive bar color
+
+; Definition of a simple vertical scroll bar
+;
+theScroll    dc.W 10                        ; number of params
+             dc.L 1                         ; application ID
+             dc.W 10,10,110,36              ; rectangle
+             dc.L scrollBarControl          ; scrollbar def proc
+             dc.W 3                         ; vertical scroll bar w/
+                                            ; arrows
+             dc.W fCtlProcRefNotPtr         ; set procnotptr flag
+             dc.L 0                         ; refcon
+             dc.W 100                       ; max size
+             dc.W 10                        ; size of view
+             dc.W 5                         ; initial value
+             dc.L MyColorTable              ; color table to use

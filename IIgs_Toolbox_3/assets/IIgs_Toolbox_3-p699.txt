@@ -1,0 +1,48 @@
+TEGetSelection                $1C22
+
+Returns information defining the current selection for a TextEdit record. Your program
+specifies the TERecordfor the record in question. TEGet Selection then determines
+the starting and ending byte offsets for the current selection and returnsthose valuesinto
+locations specified by your program.
+Both offset values are stored as 4-byte long values. If there is no currentselection for the
+specified record, both the starting and ending offsets contain the current caret position.
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+         selectionStart -          Long—Pointer to buffer to receive starting offset value
+
+         selectionEnd -            Long—Pointer to buffer to receive ending offset value
+              teH         -        Long—Handle of TERecord in memory; NIL for active record
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents
+
+                                  <—SP
+
+
+
+Errors              $2202      teNotStarted                 TextEdit has not been started.
+                    $2203      teInvalidHandle              The teH parameter does notrefer
+                                                            to a valid TERecord.
+
+                    extern pascal void TEGetSelection(selectionStart,
+                                  selectionEnd,       teH);
+
+                    Pointer       selectionStart,        selectionEnd;
+                    Long          teH;
+
+teH                 The TextEdit record for the operation. If your program specifies a
+                    NIL value, TextEdit works with the target TextEdit record. If there is
+                    no target record, then TextEdit does nothing and returns immediately
+                    to your program.
+
+
+                                                               Chapter 49 TextEdit Tool Set    49-81
+

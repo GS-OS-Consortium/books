@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 567
+folio: "47-13"
+---
+
+In one-shot mode, the oscillator sweeps through its waveform to the first 0 value or to the end, generates an interrupt if the interrupt-enable bit is set to 1, and halts.
+
+In swap mode, an oscillator sweeps through its waveform to the first 0 value or to the end of the waveform, generates an interrupt, and halts, turning control over to a partner oscillator. Only one halt bit can be set to 1 at any given time for a pair of oscillators in swap mode; setting the halt bit of one oscillator to 1 forces the other's to 0.
+
+Generators always consist of an even/odd pair of oscillators—for example, oscillators 0 and 1 form a generator, as do oscillators 2 and 3, and so on. The Note Synthesizer normally uses each pair with the even-numbered oscillator in swap mode and the odd-numbered oscillator in loop mode. The Sound Tool Set normally uses both oscillators of a pair in swap mode.
+
+**Channel:** The Channel value specifies a sound's stereo position. Currently, only the low-order bit is significant. A value of 0 in this bit sets the oscillator's stereo position to the right channel; a value of 1 sets it to the left channel.
+
+### Bank-Select/Table-Size/Resolution register
+
+This register sets the table size for stored waveforms, the resolution of the waveform, and the bank selection for the oscillator. When it plays a sound, the DOC adds the value of the frequency register to its accumulator. It multiplexes the resulting value with the address pointer to determine the address in DOC RAM of the sample to play. The table size determines how many bits of the Waveform Table Pointer register are accessible to the DOC for this operation; a larger table size reduces the number of Waveform Table Pointer register bits used in the address calculation and reduces the precision with which a particular sample can be located. If 8 bits of the Waveform Table Pointer register are used to locate the next sample, the DOC can distinguish twice as many starting points as it can if only 7 bits are used.
+
+Each time the DOC cycles it adds the contents of the frequency registers to its 24-bit accumulator. It then appends a subrange of the accumulator's 24 bits to the value of the Waveform Table Pointer register and uses the resulting value as an absolute address in DOC RAM. It then plays the sample stored at that location.
+
+The resolution value, which is the lowest 3 bits of the Bank-Select/Table-Size/Resolution register, determines the lowest bit of the accumulator value that will be appended to the Waveform Table Pointer register.
+
+The table size value, which is the next 3 bits above the resolution, determines both the width of the address pointer value and the width of the accumulator value. The width of each value is the number of bits the DOC uses from that register. For example, the DOC accumulator is a 24-bit register, but the DOC uses only 8 of those bits when the table size is 256 bytes.

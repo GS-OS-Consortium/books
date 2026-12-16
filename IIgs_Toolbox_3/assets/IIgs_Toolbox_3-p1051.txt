@@ -1,0 +1,48 @@
+handle: A pointer to a masterpointer,        highlight: To make something visually
+which designates a relocatable block in      distinct. For example, when youselect
+the heap by double indirection. See          a block of text using a word processor,
+also memory handle.                          the selected text is highlighted—it
+                                             appears as light letters on a dark
+hang: To cease operation because             background,rather than dark onlight.
+either an expected condition is not          Highlighting is accomplished by
+satisfied or an infinite loop is             inverting the display.
+occurring. A computer that’s hangingis
+called a hung system. Compare crash.         high-order: (adj.) Describes the most
+                                             significant part of a numerical
+heap: The area of memory in which            quantity. In normal representation, the
+space is dynamically allocated and           high-orderbit of a binary valueis in the
+released on demand, using the Memory         leftmost position; likewise, the high-
+Manager.
+                                             order byte of a binary word or longword
+hertz (Hz): The unit of frequency of         quantity consists of the leftmost eight
+vibration or oscillation, defined as         bits. Compare low-order.
+the numberof cycles per second.             high-order byte: The moresignificant
+Namedfor the physicist Heinrich             half of a memory addressor other two-
+Hertz. The 6502 microprocessor used         byte quantity. In the 6502
+in the Apple II systems operates at a       microprocessor used in the Apple II
+clock frequency of about 1 million          family of computers, the low-order
+hertz, or 1 megahertz (MHz). The            byte of an addressis usually stored
+68000 microprocessorusedin the              first, and the high-order byte second.
+Macintosh operates at 7.8336 MHz.           In the 68000 microprocessors used in
+hexadecimal system: The                     the Macintosh family, the high-order
+representation of numbers in the base-      byte is stored first. Compare low-
+16 system, using the ten digits 0           order byte.
+through 9 andthesix letters A through       horizontal blanking interval: The
+F, For example, the decimal numbers0,       time between the display of the
+1, 2, 3,4,... 8,9, 10, 11,...15, 16, 17     rightmost pixel on oneline and the
+would be shownin hexadecimal                leftmost pixel on the nextline.
+notation as 00, 01, 02, 03, 04, . . . 08,
+09, OA, OB, ... OF, 10, 11. Hexadecimal     Hz: See hertz.
+numbers are easier for people to read
+                                            IC: See integrated circuit.
+and understand than are binary
+numbers, and they can be converted
+easily and directly to binary form. Each
+hexadecimal digit corresponds to a
+sequence of four binary digits, or bits.
+Hexadecimal numbersare usually
+preceded by a dollar sign ($).
+
+
+                                                                               Glossary   GL-19
+

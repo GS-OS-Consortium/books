@@ -1,0 +1,25 @@
+rStringList                      $8007
+
+Figure E-29 defines the layout of resource type rst ringList ($8007). Resources ofthis
+type contain an array of Pascal strings.
+
+
+= Figure E-29              Pascalstring array, type rStringList ($8007)
+
+
+ 300         count         —| Word
+ $02 !                       ‘                   .;                           ,
+     :      strings          : Array of Pascalstrings (resourcesof type rPSt ring)
+       L                     J
+
+
+
+
+count                 The numberofPascal strings stored at st rings.
+strings              An array of count Pascalstrings.
+
+
+
+
+                                                                     Appendix E      Resource Types   E-61
+

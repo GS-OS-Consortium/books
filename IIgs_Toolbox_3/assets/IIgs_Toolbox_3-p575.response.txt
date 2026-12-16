@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 575
+folio: "47-21"
+---
+
+::::{routine} $1708 SetDOCReg
+Sets the DOC registers for a generator's oscillator from register contents stored in a special format. Your program specifies the generator, the oscillator(s), and the register information. The format of the input data structure corresponds to that of the output from the {call}`ReadDOCReg` tool call.
+
+:::{important}
+This is a very low-level call. Do not use it unless you have a thorough understanding of the DOC. This call may not be supported in future versions of the system hardware.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pBlockPtr, "Pointer to DOC register parameter block"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetDOCReg (pBlockPtr) ;
+
+Pointer        pBlockPtr;
+:::
+::::

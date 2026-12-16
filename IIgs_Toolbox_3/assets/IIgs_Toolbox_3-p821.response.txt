@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 821
+folio: "52-47"
+---
+
+When {call}`TrackControl` returns, {call}`TaskMasterContent` examines the part code. If the part code is set to 0, then the user decided not to use the control (released the mouse button outside the control). {call}`TaskMasterContent` returns a result code of `nullEvt` ($0000).
+
+If the part code is nonzero, then the user released the mouse button within a control. {call}`TaskMasterContent` returns a result code of `wInControl`, `wmTaskData2` contains the control handle, `wmTaskData3` (low-order word) contains the part code identifying the control in which the user pressed the mouse button, `wmTaskData3` (high-order word) contains the part code identifying the control in which the user released the mouse button, and `wmTaskData4` contains the control ID (if there is one defined).

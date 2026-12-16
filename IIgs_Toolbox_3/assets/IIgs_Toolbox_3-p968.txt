@@ -1,0 +1,46 @@
+/*
+
+/* StatText...
+/*
+
+/* The StatText window uses IDs in the $4000 range.
+/*
+
+
+
+
+#define StatTextTextID $4001
+
+
+resource    rWindParaml    (StatTextWindow)         {
+       fTitle+fMovet+fZoom+fGrow+fBScroll+fRScroll+fClose,
+                                      /* frame bits */
+       StatTextWindow,                /* title id */
+       0,                             /* ref con */
+       {0,0,0,0},                     /* zoom rect */
+       0,                             /* color table id */
+       {0,0},                         /* origin */
+       {400,640},                     /* data size */
+       {200,640},                     /* max height-width */
+       {1,1},                         /* scroll amount, hor,ver */
+       {0,0},                         /* page amount */
+       0,                             /* wInfo ref con */
+       0,                             /* winfo height */
+       {50,50,120,260},               /* window position */
+       infront,                       /* wPlane */
+       StatTextWindow,                /* control ref */
+       refIsResource*0x0100+resourceToResource
+                                      /*
+                                           descriptor */
+
+
+
+
+resource rpString      (StatTextWindow)         {
+       "Static Text Window"
+
+
+
+
+G-32   Apple IIGS Toolbox Reference, Volume 3
+

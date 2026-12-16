@@ -1,0 +1,43 @@
+Defined bits for flag are
+ctlHilite                   bits 15-8   Sets the ct LHilite field of the control
+                                        record.
+ctliInvis                   bit 7       0 = Visible, 1 = Invisible.
+Reserved                    bits 6-3    Mustbeset to 0.
+showBorder                  bit 2       0 = Show border, 1 = No border.
+buttonType                  bits 1-0    Defines button type.
+                                        00 = Single-outlined, round-cornered button
+                                        01 = Bold-outlined, round-cornered button
+                                        10 = Single-outlined, square-cornered button
+                                        11 = Single-outlined, square-cornered, and drop-
+                                        shadowed button
+Defined bits for moreFlags are
+
+f£CtlTarget                 bit 15      Mustbeset to 0.
+fCtlCanBeTarget             bit 14      Mustbesetto 0.
+fCtlWantEvents              bit 13      Must besetto 0.
+fFCtlProcRefNotPtr          bit 12      Mustbesetto 1.
+£CtlTellAboutSize           bit 11      Mustbesetto 0.
+Reserved                    bits 10-6   Mustbesetto 0.
+Icon reference              bits 5-4    Defines type of icon reference in iconRef.
+                                        00 = Icon reference is by pointer
+                                        01 = Icon reference is by handle
+                                        10 = Icon reference is by resource ID (resource
+                                        type of rIcon, $8001)
+                                        11 = Invalid value
+Color table reference       bits 3-2    Defines type of reference in colorTableRef;
+                                        the color table for an icon button is the same as
+                                        that for a simple button (see Chapter4,
+                                        “Control Manager,” in Volume 1 of the Toolbox
+                                        Reference forthe definition of the simple
+                                        button color table).
+                                        00 = Colortable reference is by pointer
+                                        01 = Color table reference is by handle
+                                        10 = Colortable reference is by resource ID
+                                        (resource type of rct 1ColorTb1, $800D)
+                                        11 = Invalid value
+
+
+
+
+                                                      Chapter 28 Control Manager Update     28-53
+

@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 388
+folio: "40-46"
+---
+
+::::{routine} $0C1A GetLoc
+Returns certain information about the sequence that is playing. This call provides an index to the seqItem that is executing, the current pattern, and the nesting level. The nesting level indicates how deeply control has passed into a structure with phrases nested within phrases. A nesting level value of 0 indicates that the Note Sequencer is playing the top-level phrase.
+
+For example, if the Note Sequencer is playing the third seqItem in pattern 1, which occurs in phrase 1, then {call}`GetLoc` returns this information:
+
+```
+curPattItem = 3
+curPhraseItem = 1
+curLevel = 1
+```
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- [word, wordspace, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, curPhraseItem, "Current pattern in phrase specified by curLevel"]
+- [word, curPattItem, "Current seqItem in pattern specified by curPhraseItem"]
+- [word, curLevel, "Nesting level for current phrase"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern LocRec GetLoc();
+:::
+::::

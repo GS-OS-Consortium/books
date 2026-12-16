@@ -1,0 +1,24 @@
+     dataBlock         Application-defined data copied into a created message. Use of
+                       this field is optional.
+responseRecord    The responseinformation from thecall.
+
+
+ $00 -    messageID       Word—ID numberfor created message
+ $02 |-   createFlag      Word—Boolean;indicates whether message wascreated
+
+
+
+
+     messageID         Message ID for new message, if MessageByNameCreated one.
+     createFlag        Flag indicating whether MessageByName created a message.
+                       Note that if you set createltFlag to TRUE oninputto
+                       MessageByNameand a message with the specified
+                       nameSt ring already exists in the message center, then this flag
+                       is FALSE. In this case, messageID identifies the message into
+                       which your dat aBlock was copied.
+
+
+
+
+                                                          Chapter 51 Tool Locator Update   51-15
+

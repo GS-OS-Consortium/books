@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 661
+folio: "49-43"
+---
+
+:::{record}
+- ["$20", long, ctrlRefCon, ""]
+- ["$24", long, colorRef, ""]
+- ["$28", long, textFlags, ""]
+- ["$2C", long, textLength, ""]
+- ["$30", four words, blockList, "TextList"]
+- ["$38", long, ctrlID, ""]
+- ["$3C", word, ctrlMoreFlags, ""]
+- ["$3E", word, ctrlVersion, ""]
+- ["$40", four words, viewRect, "Rectangle"]
+- ["$48", long, totalHeight, ""]
+- ["$4C", three words, lineSuper, "SuperHandle"]
+- ["$58", three words, styleSuper, "SuperHandle"]
+- ["$64", long, styleList, ""]
+- ["$68", long, rulerList, ""]
+- ["$6C", word, lineAtEndFlag, ""]
+- ["$6E", long, selectionStart, ""]
+- ["$72", long, selectionEnd, ""]
+- ["$76", word, selectionActive, ""]
+- ["$78", word, selectionState, ""]
+- ["$7A", long, caretTime, ""]
+- ["$7E", word, nullStyleActive, ""]
+- ["$80", four words, nullStyle, "TEStyle"]
+:::

@@ -1,0 +1,22 @@
+mouseKind       Type of last mouseclick.
+                 0        Single click
+                 1        Double click
+                 2        Triple click
+
+lastClick       Location of last user mouseclick.
+
+savedHPos       Cached horizontal character position. TextEdit uses this value to
+                determine where on line the cursor should appear whenthe user
+                presses the up or downscroll arrow.
+
+anchorPoint     Defines the character at which the user began toselect the text in the
+                 current selection. When TextEdit expands the currentselection (as a
+                 result of user keyboard or mouse commands,orat the direction ofa
+                 custom keystrokefilter procedure), it always does so from the
+                 anchorPoint, not selectionStart Of selectionEnd.
+
+
+
+
+28-128 Apple IIGs Toolbox Reference, Volume 3
+

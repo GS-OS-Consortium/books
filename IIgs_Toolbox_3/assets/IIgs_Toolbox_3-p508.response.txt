@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 508
+folio: "45-36"
+---
+
+:::{c}
+extern pascal void AddResource (resourceHandle,
+                                resourceAttr, resourceType, resourceID);
+
+                  Long          resourceHandle, resourceID;
+                  Word          resourceAttr, resourceType;
+:::
+
+**resourceHandle** Specifies the memory location and size of the resource to be added to the current resource file. If the handle is empty, `AddResource` creates a resource with zero length. Never pass a handle that was created by the Resource Manager, unless the resource in that handle has been detached (see “DetachResource $181E” later in this chapter).
+
+If `resAbsLoad` in `resourceAttr` is set to 1, then the Resource Manager obtains the size of the resource from the `mapSize` field in the resource map.
+
+**resourceAttr** Bit flags defining the attributes of the resource to be added. For information about the specific flags, see “Resource Attributes” earlier in this chapter.
+
+**resourceType** Type of resource to be added. See “Identifying Resources” earlier in this chapter for details.
+
+**resourceID** ID of new resource. Must be unique among resources of the same type. See “Identifying Resources” earlier in this chapter for more information. Use the `UniqueResourceID` tool call to obtain a unique ID.

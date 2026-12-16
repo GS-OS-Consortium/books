@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 898
+folio: "E-68"
+---
+
+### rTextForLETextBox2 $800B
+
+Figure E-34 defines the layout of resource type *rTextForLETextBox2* ($800B). Resources of this type contain data formatted as input to the *LETextBox2* LineEdit tool call (see Chapter 10, “LineEdit Tool Set,” in Volume 1 of the *Toolbox Reference* for details).
+
+:::{record} LETextBox2 input type, type rTextForLETextBox2 ($800B)
+:label: fig-e-34
+- ["$00", word, length, ""]
+- ["$02", three bytes, stringCharacters, ""]
+:::
+
+**length** The number of bytes stored at *length*. Valid values lie in the range from 1 to 32,767.
+
+**stringCharacters**
+Array of up to 32,767 characters. Formatting information is embedded in the character array and is included in the value of *length*. See Chapter 10, “LineEdit Tool Set,” in Volume 1 of the *Toolbox Reference* for complete information on the syntax of this embedded information.

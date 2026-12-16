@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 986
+folio: "G-50"
+---
+
+```
+resource rMenuItem (PopUp2Item2) {
+       PopUp2Item2,
+       "",""
+       0,
+       RefIsResource*ItemTitleRefShift+fXOR,
+       PopUp2Item2
+};
+resource rPString (PopUp2Item2,noCrossBank) {
+       "Pop-up Two: Item 2"
+};
+
+resource rMenuItem (PopUp2Item3) {
+       PopUp2Item3,
+       "",""
+       0,
+       RefIsResource*ItemTitleRefShift+fXOR,
+       PopUp2Item3
+};
+resource rPString (PopUp2Item3,noCrossBank) {
+       "Pop-up Two: Item 3"
+};
+
+resource rMenuItem (PopUp2Item4) {
+       PopUp2Item4,
+       "",""
+       0,
+       RefIsResource*ItemTitleRefShift+fXOR,
+       PopUp2Item4
+};
+resource rPString (PopUp2Item4,noCrossBank) {
+       "Pop-up Two: Item 4"
+};
+```

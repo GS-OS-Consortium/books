@@ -1,0 +1,45 @@
+/* The Pictures button */
+resource rControlTemplate   (ButPictures)      {
+     ButPictures,               /* control id */
+      {TopOfRow2, LeftEdgel, BottomOfRow2, RightEdgel},
+                                /* control rect */
+      SimpleButtonControl { {   /* button type */
+            NormalButton,       /* flag */
+            fCtlProcRefNotPtr+RefIsResource,
+                                /* more flags */
+            0,                  /* ref con */
+            ButPictures         /* title ref */
+
+
+
+
+resource rpString   (ButPictures)   {
+ "Pictures..."
+}3
+
+
+
+/* The Pop-ups button */
+resource rControlTemplate   (ButPopUps)   {
+      But PopUps,               /* control id */
+      {TopOfRow2, LeftEdge2, BottomOfRow2, RightEdge2},
+                                /* control rect */
+      SimpleButtonControl { {   /* control type */
+            NormalButton,       /* flag */
+             fCtlProcRefNotPtr+RefIsResource,
+                                /* more flags */
+            0,                  /* ref con */
+            But PopUps          /* title ref */
+
+
+
+
+resource rpString (ButPopUps)   {
+ "Pop-up Menus...’
+be
+
+
+
+
+                                              Appendix G Toolbox Code Example   G-13
+

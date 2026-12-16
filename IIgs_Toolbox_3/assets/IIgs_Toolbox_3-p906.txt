@@ -1,0 +1,40 @@
+piLength         The numberof bytes in the template, including the length of
+                 plLength. Must beset to $50.
+plTitle          Referencetotitle string for the window. The contents of p1InDesc
+                 specify the type ofreference stored here. Thetitle must be stored in a
+                 Pascalstring containing both a leading and trailing space.
+
+                 If p1 Title is set to NIL, the Window Managercreates a window
+                 withouta title bar. If your program is creating a window with title
+                 bar, you must specify a title of some sort. To create a window without
+                 a title, make p1Title (or fitlePtron the NewWindow2call) refer toa
+                 nullstring.
+                 Note that the Window Managercreates a copyofthetitle string,
+                 allowing your program to free the memory occupiedbythis string
+                 after the NewWindowz2call is issued.
+
+                 If you specify a non-NIL value fortitlePtr on the NewWindow?2call,
+                 this field is ignored.
+piColorTable     Reference to the color table for the window. The contents of
+                 pliInDesc specify the type of reference stored here. If
+                 plColorTable isset to NIL, the Window Manager assumesthat
+                 there is no colortable for the window.
+                 The format ofthe color table is defined in Chapter 25, “Window
+                 Manager,” in Volume2 ofthe Toolbox Reference. If p1colorTable
+                 refers to a resource, then the color table must be defined in a resource
+                 of type rWindColor.
+
+plControlList    Reference to the template or templates defining controls for the
+                 window. The Window Managerpasses this value to the NewCont ro12
+                 Control Managertool call as the reference parameter. Note that
+                 pliInDesc contains the data for the NewCont rol2 referenceDesc
+                 parameter. Refer to Chapter 28, “Control Manager Update,” in this
+                 book for more information about NewControl2.
+                 If this field is set to NIL, then the Window Managerassumesthat there
+                 is no controllist for the window and doesnotcall NewControl2.
+
+
+
+
+E-76   Apple IIGS Toolbox Reference, Volume 3
+

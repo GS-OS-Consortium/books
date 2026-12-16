@@ -1,0 +1,51 @@
+LineEdit control record
+
+Figure 28-22 showsthe formatofthe control record for LineEdit controls.
+
+
+w     Figure 28-22             LineEdit control record
+
+
+    $00 [-
+          fp     ctlNext       _     Long—Handleto next control; NIL forlast control
+    $0410                      —
+          —      ctlOwner      =     Long—Pointer to window to which control belongs
+
+    $08:          ctlRect          : Rectangle—Control boundary rectangle
+    $10           ctlFlag            Byte—Controlvisibility
+    $11          ctlHilite           Byte—Highlighting
+    $12 =        ctlValue      =     Word—Not used; must be set to 0
+    $14                        =
+           —      ctlProc      =     Long— edit LineCont ro1=$83000000
+
+    $18}                       =
+           —     ctlAction     =     Long—Pointer to custom procedure; NILif none
+           pa                  ao
+
+    $iCL                       _
+           —      ctlData      =     Long—Handle to LineEdit edit record
+    $20                        4
+           —     ctlRefCon     =      Long—Reserved for application use
+    $24{_                      -
+           —     ctlColor      =      Long—Not used; must be set to 0
+    $28!
+          .     ctlReserved         : Block, $10 bytes—Not used; must be set to 0
+    $38 LL                     =
+           —       ctlID       =      Long—Application-assigned ID
+
+    $3C —       ctlMoreFlags   =      Word—Additionalcontrolflags
+    S3E          ctlVersion           Word—Setto 0
+
+
+
+
+Valid values for ct 1Flag are
+
+ctlinvis                             bit 7            0 = Visible, 1 = Invisible.
+Reserved                             bits 6-0         Mustbesetto 0.
+
+
+
+
+28-100 Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,37 @@
+SFShowInvisible                $1217
+
+Controls the display of invisible files. When the Standard File Operations Tool Set
+initializes itself, invisible files are not displayed and are not passedto filter procedures.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space                 Word—Space for result
+         invisibleState            Word—Flag: 1 = display invisible files; 0 = no display (default)
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents
+
+           oldState                Word—Previoussetting of invisible flag
+                                   <—SP
+
+
+
+Errors                None
+
+C                     extern pascal word SFShowInvisible (invisibleState) ;
+
+                      Word         invisibleState;
+
+
+
+
+                                       Chapter 48 Standard File Operations Tool Set Update       48-41
+

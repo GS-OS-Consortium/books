@@ -1,0 +1,41 @@
+---
+title: RemoveResource
+pdf_page: 536
+folio: "45-64"
+---
+
+::::{routine} $0F1E RemoveResource
+Deletes a resource from its resource file and releases any memory used by the resource. Your program specifies the type and ID of the resource to be deleted. After successful return from this call, the specified resource is no longer available for access or loading.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+$1E0E | resDiskFull | Volume full.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void RemoveResource (resourceType,
+            resourceID);
+
+Word        resourceType;
+Long        resourceID;
+:::
+::::

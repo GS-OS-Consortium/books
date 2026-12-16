@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 404
+folio: "40-62"
+---
+
+::::{routine} $111A StopSeq
+Halts interpretation of a phrase. The *next* parameter specifies whether execution should continue if there are more phrases to be executed in the current sequence. If so, the next phrase begins. Otherwise, the sequencer simply stops and calls the application's completion routine. See “Error Handlers and Completion Routines” earlier in this chapter for more information on completion routines. If *next* is not equal to 0, then the current phrase terminates, and execution continues with the next phrase.
+
+If any notes are turned on with *noteOn* commands and a call to {call}`StopSeq` halts the phrase in which they occur, they could continue to play forever, waiting for *noteOff* commands that will never occur. You should thus take care to turn off any such notes before making a call to {call}`StopSeq`.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, next, "Word—Boolean; TRUE to process remaining phrases"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal StopSeq (next) ;
+
+Boolean     next;
+:::
+::::

@@ -1,0 +1,40 @@
+LineEdit control template
+
+Figure E-10 shows the template that defines a LineEdit control. For more information
+about LineEdit controls, see “LineEdit Control” in Chapter 28, “Control Manager Update,”
+in this book.
+
+
+=     Figure E-10           Control: template for LineEdit controls
+
+
+    S00 -       pCount      —| Word—Parameter countfor template: 8
+    S02 -                   -
+        —         ID        — Long—Application-assigned control ID
+
+    $06          rect           : Rectangle—Boundary rectangle for control
+    SOE -                   _
+        —      procRef      + Long—editLineCont rol =$83000000
+
+    $12 -        flag       — Word—Highlight and controlflags for control
+    $14 -     moreF lags    — Word—aAdditionalcontrol flags
+    $16 -                   4
+          —     refCon      — Long—Application-defined value
+
+    SIA        maxSize      — Word—Maximum length ofinputline (in bytes)
+    S1C                     _
+      —       defaultRef    — Long—Reference to default text
+
+
+
+
+Defined bits for flag are
+Reserved                    bits 15-8        Must besetto 0.
+ctlInvis                    bit 7            0 = Visible, 1 = Invisible.
+Reserved                    bits 6-0         Must besetto 0.
+
+
+
+
+                                                                        Appendix E   Resource Types   E-21
+

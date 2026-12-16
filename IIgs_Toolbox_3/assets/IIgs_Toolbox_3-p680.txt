@@ -1,0 +1,24 @@
+TextEdit housekeeping routines
+
+The following sections describe the standard housekeepingcalls in the TextEdit ToolSet.
+
+
+
+TEBootInit           $0122
+
+Initializes TextEdit; called only by the Tool Locator.
+
+A Warning           An application must never makethis call. a
+
+
+Parameters          None
+
+Errors              None
+
+C                   Call must not be made by an application.
+
+
+
+
+ 49-62   Apple IIGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,58 @@
+wildcard character: A character that         word: (1) The computer’s native unit
+may be used as shorthandto represent         of data. The MacintoshII uses a 32-bit
+a sequence of characters in a                word. A NuBus™ wordis 32 bits long; a
+pathname. A commonwildcard                  half-word is 16 bits. An SE Bus or 68000
+character is the asterisk (*). As an        word is 16 bits long; a half-wordis 8
+example, if you were to request a           bits. For the AppleIIGs, a wordis 16
+listing of * .TExT files in a particular    bits (2 bytes) long. (2) For the shell and
+application, you would see list ofall       other programs,a string of nonblank
+files ending with the suffix TEXT. In       characters bounded by the space
+APW,the equal sign (=) and the              character, the tab character, or the
+question mark (?) can be used as            beginning orthe endofthe inputline.
+wildcard characters.
+                                            word wrap: The automatic
+window:(1) The area that displays           continuation of text from the end of
+information on a desktop; you view a        oneline to the beginning of the next.
+documentthrough a window. You can           Word wraplets you avoid pressing the
+open or close a window, moveit              Return keyatthe endofeachlineas
+around on the desktop, and sometimes        you type.
+changeits size, scroll throughit, and
+                                            x flag: One of three flag bits in the
+edit its contents. (2) The portion of a
+collection of information (such as a
+                                            65C816 processor that programs use to
+                                            control the processor's operating
+document, picture, or worksheet) that
+                                            modes. In native mode,thesetting of
+is visible in a viewport on the display
+                                            the x flag determines whetherthe index
+screen. Each windowis internally
+                                           registers are 8 bits wide or 16 bits wide.
+represented in a windowrecord.
+                                           See also e flag, m flag.
+window definition function: A
+                                           zero page: Thefirst page (256 bytes)
+function called by the Window
+                                           of memory in a standard AppleII
+Managerwhenit needs to perform
+                                            computer(or in the Apple IIGs when
+certain type-dependent operations on
+                                            running a standard Apple II program);
+a window (for example, drawing the
+                                            also called page zero. Because the high-
+window frame).
+                                           order byte of any address in this page
+Window Manager:Thepart of the              is zero, only the low-orderbyte is
+toolbox that provides routines for         needed to specify a zero-page address.
+creating and manipulating windows.         This makes zero-page locations more
+                                           efficient to address, in both time and
+Window Managerport: A GrafPort             space, than locations in any other page
+that has the entire screen asits           of memory. Compare direct page.
+PortRect and is used by the Window
+Manager to draw window frames.
+
+
+
+
+                                                                             Glossary GL-35
+

@@ -1,0 +1,42 @@
+rListRef                  $801C
+
+Figure E-22 defines the layout of the array element that composes resource type
+rListRef ($801C). Resources of this type define membersoflist controls (see
+Chapter 28, “Control Manager Update,” in this book for more information onlist
+controls). A single rListRef resource may contain more than one ofthese elements; you
+concatenate the elements to form the resource.
+
+
+=     Figure E-22           List memberreference array element, type rListRef ($801C)
+
+
+
+    $00 L
+          L      ID          — Long—Resource ID oflist member (rP St ring type)
+
+    S04       itemFlag          Byte—Controlflags for list member
+    $05        item           : Array—List memberdata; (listMemSize - 5) bytes of data
+          L
+
+
+
+ID                    Resource ID ofthe list member (resource type of rPSt ring, $8006).
+
+itemFlag              Controlflags for the member.
+memSelect                 bits 7-6      Indicates whether the item is selected.
+                                        00 = Item is enabled but not selected
+                                        01 = Item is disabled (cannot be selected)
+                                        10 = Item is selected
+                                        11 = Invalid value
+Reserved                  bits 5-0      Must beset to 0.
+item                  Application-specific data for the list member. The ListMemSize
+                      field of the list control template specifies the size of this field, plus5.
+                      For example, to assign a 2-byte tag to each list member, you would set
+                      listMemSize to 7 (2+5) and placethe tag value at item in eachlist
+                      member.
+
+
+
+
+                                                                    Appendix E Resource Types       E-51
+

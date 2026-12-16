@@ -1,0 +1,47 @@
+MakeNextCtlTarget                  $2710
+
+Makesthe next eligible control the target control. This routine searches the controllist of
+the active window forthefirst target control (cct 1Target bit set to 1 in the
+ct l1MoreF lags field of the control record). It then clears the targetflag for this control,
+searches the controllist for the next control that can be the target (fct 1canBeTarget
+bit set to 1 in ct lMoreF lags), and makesthat control the target. The call returns the
+handle of the new target control. If no new target control is found, the Control Manager
+returns the handle of the currenttargetcontrol.
+
+Both affected controls (the old and newtarget) receive ct l1ChangeTarget messages
+from the Control Manager.
+
+If an error occurs, the returned handle is undefined.
+This call is valid only for extended controls.
+
+Parameters
+
+Stack beforecall
+
+
+        Previous contents
+
+    -        Space          -       Long—Spacefor result (handle)
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -      ctlHandle        -       Long—Handle of new target control; undefinedif error
+                                    <—SP
+
+
+Errors                 $1004     noCtlError                  No controls in window.
+                       $1005     noExtendedCtlError Noextended controls in window.
+                       $100B     noCtlToBeTargetError
+                                                              No control could be madethe
+                                                              target.
+C                      extern pascal Handle MakeNextCtlTarget ();
+
+
+
+
+28-32     Apple IIGs Toolbox Reference, Volume 3
+

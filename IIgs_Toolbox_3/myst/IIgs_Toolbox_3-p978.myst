@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 978
+folio: "G-42"
+---
+
+```c
+resource rWindParaml (PictureWindow) {
+      fTitle+fMove+fZoom+fGrow+fBScroll+fRScroll+fClose,
+                                     /*   frame bits */
+      PictureWindow,                 /*   title id */
+      0,                             /*   ref con */
+      {0,0,0,0},                     /*   zoom rect */
+      0,                             /*   color table id */
+                                     /*   origin */
+      {0,0},
+      {400,640},                     /*   data size */
+      {200,640},                     /* max height-width */
+      {1,1},                         /*   scroll amount, hor,ver */
+      {0,0},                         /*   page amount */
+      0,                             /*   wiInfo ref con      */
+      0,                             /*   winfo height */
+      {50,50,120,260},               /*   window position */
+      infront,                       /* wPlane         */
+      PictureWindow,                 /*   control ref */
+      refIsResource*0x0100+resourceToResource
+                                     /* descriptor */
+};
+
+resource rpString (PictureWindow) {
+      "Pictures Window"
+};
+
+resource rControlList (PictureWindow) {
+      {
+               PictureTextID,
+               Pic1
+      };
+};
+```

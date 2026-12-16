@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 467
+folio: "44-11"
+---
+
+Figure 44-6 shows a more complex example, illustrating the “from-the-inside” lasso tool.
+
+:::{figure} figures/figure-44-6.png
+:label: fig-44-6
+Implementing a “from-the-inside” lasso tool with SeedFill
+:::
+
+For this operation, use the following call parameter values:
+
+**destMode portion of resMode:** %0010 (clear destination to 0’s before drawing)
+
+**patternPtr:** $FFFFFFFF (use all 1’s pattern when drawing to destination)
+
+This call does not perform automatic scaling; therefore, the source and destination rectangles must be of equal size. In addition, note that the fill is not clipped to the current port and that the resulting image cannot be stored into a QuickDraw II picture.
+
+:::{important}
+Your application must word-align both the source and destination rectangles to ensure an accurate fill.
+:::

@@ -1,0 +1,35 @@
+Defined bits for moreFlags are
+
+fCtlTarget              bit 15     Must besetto 0.
+fCtlCanBeTarget         bit 14     Must be set to 0.
+fCtlWantEvents          bit 13     Mustbesetto 0.
+fCtlProcRefNotPtr
+                        bit 12     Must besetto 1.
+fCtlTellAboutSize
+                         bit 11    Mustbeset to 0.
+fCtlisMultiPart         bit 10     Must besetto 1.
+Reserved                bits 9-4   Mustbeset to 0.
+Color table reference   bits 3-2   Defines type of reference in colorTableRef. (The
+                                   colortable for a list control is described in
+                                   Chapter 11, “List Manager,” in Volume 1 of the
+                                   Toolbox Reference.)
+                                   00 = Colortable referenceis by pointer
+                                   01 = Color table reference is by handle
+                                   10 = Colortable referenceis by resource ID (resource
+                                   type of rct 1ColorTbl, $800D)
+                                   11 = Invalid value
+List reference          bits 1-0   Defines type ofreference in 1ist Ref. (The format
+                                   of a list memberrecord is described in Chapter 11,
+                                   “List Manager,” in Volume 1 of the Toolbox Reference.)
+                                   00 = List reference is by pointer
+                                   01 = List reference is by handle
+                                   10 = List reference is by resource ID (resource type of
+                                   rListRef, $801C)
+                                   11 = Invalid value
+
+
+
+
+E-24    Apple IIGs Toolbox Reference, Volume
+                                               3
+

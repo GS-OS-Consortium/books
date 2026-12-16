@@ -1,0 +1,46 @@
+= Figure 45-2 Resourcefile internal layout
+
+  Alwaysfirst -—
+  in resource fork                                      "| rFileToMap
+                                                                         ’
+
+
+
+
+  Anyplace in --7—                                        -        \
+  file after header            ~ Resource
+
+
+
+  Anyplace in -— 4ee
+  file after header   |*
+
+
+
+
+  Anyplace in -— ;
+  file after header
+
+
+
+  Anyplace in -— 7
+  file after header        | Resource
+
+
+
+
+The Resource Managercontrols therelative positionsofall elements of the resource fork.
+It moves or resizes the map or resources as required. Therefore, your program should never
+rely on the location of any elementin the fork, except for the resourcefile header.
+
+The following sections present the format of the resourcefile header, resource map, and
+their associated data structures in greater detail. These descriptions present version 0
+layout infomation. Future system releases may support other versions with different
+layouts. Your program should checkthe value in the rFileVersionfield in the resource
+file header before manipulating a resourcefile.
+
+
+
+
+                                                               Chapter 45 Resource Manager   45-15
+

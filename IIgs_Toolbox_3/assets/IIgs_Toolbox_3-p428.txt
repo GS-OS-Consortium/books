@@ -1,0 +1,37 @@
+NoteOff            S$0C19
+
+Switches the specified generator to release mode, causing the note being generated to die
+out. Whenthe note’s volumeis 0, the generator’s priority is set to 0, andit is considered to
+be off. The genNumber and semitone parameters should beset to the same values
+specified in the corresponding NoteoOncall.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+          genNumber               Word—Generator number
+            semitone              Word—Note being played
+                                  <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                         |   <—SP
+
+
+Errors                 None
+
+C                      extern pascal void NoteOff(genNumber,              semitone);
+
+
+                       Word       genNumber,      semitone;
+
+
+
+
+41-22     Apple Ics Toolbox Reference, Volume 3
+

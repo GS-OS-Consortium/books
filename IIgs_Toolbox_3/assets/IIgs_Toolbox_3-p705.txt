@@ -1,0 +1,48 @@
+dataFormat            bits 2-0       Defines the format of the outputtext.
+                                     000 = Pascalstring (resource type of rPSt ring,
+                                     $8006)
+                                     001 = C string (resource type of rcst ring, $801D)
+                                     010 = Class 1 GS/OSinputstring (resource type of
+                                     rCliInput String, $8005)
+                                     011 = Class 1 GS/OS outputstring (resource type of
+                                     rClOutputString, $8023); application need not
+                                     set the buffer size field
+                                     100 = Formatted for input to LineEdit LEText Box2
+                                     toolcall (resource type of rTfext ForLETextBox2,
+                                     $800B)—see Chapter 10, “LineEdit ToolSet,” in
+                                     Volume1 of the Toolbox Reference fordetails
+                                     101 = Unformatted text block (resource type
+                                     of rText, $8016)
+                                     110 = Invalid value
+                                     111 = Invalid value
+
+bufferLength      The length of the output buffer referenced by bu/ferRef, if
+                  refFormat indicates that bufferRefcontains a pointer. For other
+                  types of references,this field is ignored.
+styleDescriptor   The type of reference stored in styleRef.
+refIsPointer          $0000          styleRefcontains a pointer to a buffer to receive the
+                                     TEFormatStructure
+refIsHandle           $0001          styleRefcontains a handle to a buffer to receive the
+                                     TEFormat structure
+refIsResource         $0002          styleRefcontains a resource ID that can be usedto
+                                     access a buffer to receive the TEFormat structure
+                                     (resource type of rSt yleBlock, $8012)
+refIsNewHandle        $0003          styleRefcontains a pointer to a 4-byte buffer to
+                                     receive a handle to the TEFormat structure;
+                                     TEGet Text allocates the new handle andreturnsit in
+                                     the specified buffer
+
+styleRef          Reference to buffer to receive style information, in TEFormat
+                  structure form.If this field is set to NIL, TEGet Text returns nostyle
+                  information and ignores styleDescriptor.
+
+leH               The TextEdit record for the operation. If your program specifies a
+                  NIL value, TextEdit works with the target TextEdit record. If there is
+                  no target record, then TextEdit does nothing and returns immediately
+                  to your program.
+
+
+
+
+                                                               Chapter 49 TextEdit Tool Set   49-87
+

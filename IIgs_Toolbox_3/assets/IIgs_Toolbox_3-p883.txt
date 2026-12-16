@@ -1,0 +1,47 @@
+menuF lag       Bit flags controlling the display and processing attributes of the menu.
+                Valid values for menuF lag are
+
+titleRefType        bits 15-14 Defines the type of reference in menuTitleRef.
+                                 00 = Reference is by pointer
+                               01 = Reference is by handle
+                               10 = Reference is by resource ID
+                               11 = Invalid value
+itemRefType         bits 13-12 Defines the type of reference in each entry of
+                               itemRefArray (all array entries must be of the same
+                               type).
+                                00 = Reference is by pointer
+                                01 = Reference is by handle
+                                10 = Referenceis by resource ID
+                                11 = Invalid value
+Reserved            bits 11-9   Must beset to 0.
+alwaysCallmChoose
+                    bit 8       Causes the Menu Managerto call a custom menu
+                                defProc mChoose routine even whenthe pointeris
+                                not in the menu rectangle (supports tear-off menus).
+                                0 = Do not always call mchoose routine
+                                1 = Always call mchoose routine
+disabled           bit 7        Enablesor disables the menu.
+                                0 = Menu enabled
+                                1 = Menudisabled
+Reserved           bit 6        Mustbesetto 0.
+XOR                bit 5        Controls how selection highlighting is performed.
+                                0 = Do not use XORto highlight item
+                                1 = Use XORto highlight item
+custom             bit 4        Indicates whether menu is custom or standard.
+                                0 = Standard menu
+                                1 = Custom menu
+allowCache         bit 3        Controls menu caching.
+                                0 = No menucachingallowed
+                                1 = Menucaching allowed
+Reserved           bits 2~0     Must besetto 0.
+menuTitleRef   Reference totitle string of menu. The tit leRefTypebits in
+               menuF Lag indicate whether menuTit leRef contains a pointer, a
+               handle, or a resource ID. If menuTitleRef is a pointer, then thetitle
+               string must be a Pascal string. Otherwise, the Menu Manager can
+               retrieve the string length from control information in the handle.
+
+
+
+
+                                                          Appendix E Resource Types        E-53
+

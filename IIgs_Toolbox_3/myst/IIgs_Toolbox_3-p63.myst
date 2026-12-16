@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 63
+folio: "28-3"
+---
+
+## Clarifications
+
+The following items provide additional information about features previously described in Volume 1 of the *Toolbox Reference*.
+
+- The `barArrowBack` entry in the scroll bar color table was never implemented as first intended and is no longer used.
+- The Control Manager preserves the current port across Control Manager calls, including those that are passed through other tools, such as the Dialog Manager.
+- The Control Manager preserves the following fields in the port of a window that contains controls:
+  
+  :::{grid}
+  bkPat | background pattern
+  pnLoc | pen location
+  pnSize | pen size
+  pnMode | pen mode
+  pnPat | pen pattern
+  pnMask | pen mask
+  pnVis | pen visibility
+  fontHandle | handle of current font
+  fontID | ID of current font
+  fontFlags | font flags
+  txSize | text size
+  txFace | text face
+  txMode | text mode
+  spExtra | value of space extra
+  chExtra | value of character extra
+  fgColor | foreground color
+  bgColor | background color
+  :::
+
+- The control definition procedures for simple buttons, check boxes, and radio buttons can now compute the size of their boundary rectangles automatically. The computed size is based on the size of the title string of the button.
+- To ensure predictable color behavior, you should always align color table-based controls on an even pixel boundary in 640 mode. If you do not do so, the control will not appear in the colors you specify, due to the effect of dithering.

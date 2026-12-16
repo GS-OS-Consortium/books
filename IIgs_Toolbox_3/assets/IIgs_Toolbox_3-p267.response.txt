@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 267
+folio: "37-23"
+---
+
+::::{routine} $3F0F InsertMItem2
+Inserts an item into a menu after a specified menu item or at the top of the menu. This call accepts a menu item template as its input specification.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, refDesc, "Defines type of reference in menuItemTRef"]
+- [long, menuItemTRef, "Reference to menu item template"]
+- [word, insertAfter, "ID of item after which to insert this item"]
+- [word, menuNumber, "ID of menu into which to insert this item"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void InsertMItem2 (refDesc,
+                menuItemTRef, insertAfter, menuNumber);
+
+Word            refDesc, insertAfter, menuNumber;
+Long            menuItemTRef;
+:::
+
+**refDesc:** Indicates the type of reference stored in *menuTRef*. Valid values are
+
+:::{grid}
+0 | Reference is by pointer
+1 | Reference is by handle
+2 | Reference is by resource ID
+:::
+
+**insertAfter:** Specifies ID of item after which the new item is to be inserted. To insert the new item at the top of the menu, set this field to 0. To insert the new item at the end, set this field to $FFFF.
+::::

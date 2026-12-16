@@ -1,0 +1,45 @@
+resource    rWindParaml   (Prog4Window)         {
+       fTitle+fMovet+fZoom+fClose,
+                                      /*   frame bits */
+       Prog4Window,                   /*   title id */
+                                      /*   ref con */
+       O,
+       {0,0,0,0},                     /*   zoom rect */
+       0,                             /*   color table id */
+       {0,0},                         /*   origin */
+       {400,640},                     /*   data size */
+       {200,640},                     /* max height-width      */
+                                      /*                    hor,ver */
+       {1,1},                              scroll amount,
+                                      /*   page amount */
+       {0,0},
+                                      /*   wiInfo ref con */
+       0,
+
+       0,
+                                      /*   winfo height */
+       {30,4,180,500},                /*   window position */
+       infront,                       /*   wPlane */
+       Program4,                      /*   control ref */
+       refIsResource*0x0100+refIsResource
+                                      /*   descriptor */
+
+
+
+
+resource rpString      (Prog4Window)
+       "Window Unit"
+
+
+
+
+resource rControlList       (Program4)     {
+       {
+       Program4,
+        3
+
+
+
+
+G-72   Apple IIGs Toolbox Reference, Volume 3
+

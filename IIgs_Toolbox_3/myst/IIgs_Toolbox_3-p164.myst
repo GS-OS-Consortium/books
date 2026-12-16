@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 164
+folio: "28-104"
+---
+
+#### Picture control record
+
+Figure 28-24 shows the format of the control record for picture controls.
+
+:::{record} Picture control record
+:label: fig-picture-control-record
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", Rectangle, ctlRect, "Picture boundary rectangle"]
+- ["$10", byte, ctlFlag, "Picture visibility"]
+- ["$11", byte, ctlHilite, "Event generation for control"]
+- ["$12", word, ctlValue, "Not used; set to 0"]
+- ["$14", long, ctlProc, "pictureControl = $8D000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Reference to picture"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Not used; must be set to 0"]
+- ["$28", four words, ctlReserved, "Block, $10 bytes—Not used"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::
+
+Valid values for `ctlFlag` are
+
+:::{grid}
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Reserved | bits&nbsp;6&#x2011;0 | Must be set to 0.
+:::
+

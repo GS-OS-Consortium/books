@@ -1,0 +1,39 @@
+ResetMember2                 $131C
+
+Searches a specified list control, starting with thefirst list member, and returns the item
+numberofthe first selected memberin thelist. A list member is considered selected if bit
+7 of the member's memFiagfield is set to 1. If the user has not selected a member, then
+the returned item numberis 0. This call accepts a control handle as input.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+              Space                  Word—Space for result
+
+    -      ctlHandle        -        Long—Handle ofthe list control
+                                     <—SP
+
+Stack after call
+
+
+        Previous contents
+
+          itemNumber                 Word—Item numberof selected member; 0 if no more
+                                     <—SP
+
+
+
+Errors                None
+
+C                     extern pascal Word ResetMember2 (ctlHandle) ;
+
+                      Handle         ctlHandle;
+
+
+
+
+                                                             Chapter 35 List Manager Update   35-9
+

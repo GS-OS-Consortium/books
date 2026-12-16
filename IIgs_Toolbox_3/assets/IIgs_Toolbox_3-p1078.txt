@@ -1,0 +1,82 @@
+    record (extended) 28-114 to         StartStop record 51-3 to 51-5            TEGetLastError Call 49-78
+           28-115                       StaxrtUpTools call 51-3, 51-6 to         TEGetRulerCall 49-79 to 49-80
+    template 28-71 to 28-72, E-36 to            51-7, 51-18 to 51-19             TEGetSelection call 49-81
+           E-37                         Static text                              TEGetSelectionStyle call 49-82
+SizeWindow call 52-5                        control record 28-116 to 28-118           to 49-84
+Slot Arbiter 50-2                           controls 28-11 to 28-12              TEGet Text call 49-85 to 49-88
+slot number GL-23                           control template 28-73 to 28-74,     TEGet TextInfo call 49-89 to 49-91
+smart cut and paste 49-3                           E-38 to E-39                  TEIdle call 49-92
+soft switch GL-24                           in dialog box templates 48-3         TEInsert call 49-93 to 49-95
+SortList2 call 35-11                   StepSeq call 40-4, 40-60                  TEKey Call 49-96 to 49-97
+sound                                  StopInts call 40-61                       TEKil1 call 49-98
+   introduction to 47-7                StopSeq call 40-62                        templates. See control templates
+   moving from Macintosh to Apple      StyleItem structure 49-55                tempo command 40-15
+         IIGS 47-4, F-24               SuperBlockstructure 49-56                TENew Call 49-99 to 49-100
+SoundBoot Init call 47-6               SuperHandle structure 49-57              TEOffsetToPointcall 49-101 to
+sound buffer GL-24                     SuperItem structure 49-58                     49-102
+sound compression. See audio                                                    TEPaintText call 49-103 to
+       compression                     T                                             49-105
+sound envelope 41-3 to 416, GL-12                                                TEParamBlockstructure 49-33 to
+                                       tab control definition procedure
+sound general logic unit (GLU) 47-8                                                     49-38
+                                               routine 28-19
+sound generators, active 47-2, F-21                                             TEPaste call 49-106
+                                       TabItem structure 49-59
+sound and music tools, required                                                 TEPointToOffset call 49-107 to
+                                       tabs, TextEdit 49-3
+      versions 47-6                                                                  49-108
+                                       target control 28-5, GL-24
+sound RAM 47-10
+                                       target control definition procedure      TERecord call 49-3
+ sound Tool Set 47-1 to 47-22                                                   TERecordstructure 49-42 to 49-52
+                                               routine 28-16
+    error corrections 47-2, F-21
+                                       target record 49-2                       TEReplacecall 49-109 to 49-111
+    tool calls 47-17 to 47-22
+                                       TaskMaster call, pseudocode for          TEReset call 49-66
+ SpecialRectcall 44-15
+                                              52-36 to 52-45                    TERuler structure 49-39 to 49-40
+ stack GL-24
+                                       TaskMasterContentcall                    TEScroll call 49-112 to 49-113
+ stack register GL-24
+                                              52-46 to 52-47                    TESetRuler call 49-114 to 49-115
+ Standard File Operations ToolSet
+                                       TaskMasterDA call 52-48                  TESetSelection call 49-116
+         48-1 to 48-42                                                          TESetText Call 49-117 to 49-119
+                                       TaskMasterkKey call 52-49 to 52-52
+     data structures 48-6 to 48-10                                              TEShutDowncall 49-64
+                                       TaskMaster result codes 52-13 to 52-14
+    dialog box templates 48-11 to      task record structure 52-17 to 52-20     TEStartUp call 49-63
+             48-26
+                                       TEActivate call 49-68                    TEStatus call 49-67
+    error codes 48-42                                                           TEStyleChange call 49-120 to
+                                       tear-off menu GL-25
+    filenames and pathnames 48-2
+                                       TEBoot Init call 49-62                          49-122
+    filter procedures 48-4                                                      TEStyle structure 49-4]
+                                       TEClearcall 49-69
+    keystroke equivalents in dialog                                             TEUpdate call 49-123
+                                       TEClick call 49-70 to 49-7]
+          boxes 48-4
+                                       TEColorTable Structure 49-28 to          TEVersion call 49-65
+   support for GS/OS 48-2                                                       text blocks
+                                              49-30
+   tool calls 48-27 to 48-42
+                                       TECompactRecord call 49-72                  rText resource type E-66
+   use of prefixes 48-2                TECopycall 49-73                             rText Block resource type
+StartFrameDrawingcall                                                                       E-67
+                                       TECut call 49-74
+       52-35                           TEDeactivate call 49-75                  TextBlock structure 49-60
+StartInts call 40-52                                                            text controls, static 28-11 to 28-12
+                                       TEFormatstructure 49-3] to 49-32
+StartSeq call 40-7, 40-53 to 40-54                                              text display and scrolling calls 49-5
+                                       TEGetDefProccall 49-76
+StartSeqRel call 40-55 to 40-59        TEGet InternalProc call                  TextEdit constants 49-124 to 49-125
+   sample with relative addressing            49-77                             TextEdit control record 28-119 to
+         40-58 to 40-59                                                                28-128
+
+
+
+
+X-10     Apple IIcs Toolbox Reference, Volume 3
+

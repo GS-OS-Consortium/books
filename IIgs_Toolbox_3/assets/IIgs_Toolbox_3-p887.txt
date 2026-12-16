@@ -1,0 +1,46 @@
+itemFlag       Bit flags controlling the display attributes of the menu item. Valid
+               values for itemFlag are
+
+titleRefType       bits 15-14 Defines the type of reference in itemTitleRef.
+                                00 = Reference is by pointer
+                                01 = Reference is by handle
+                                10 = Reference is by resource ID
+                                11 = Invalid value
+Reserved           bit 13       Mustbesetto 0.
+shadow             bit 12       Indicates item shadowing.
+                                0 = No shadow
+                                1 = Shadow
+outline            bit 11       Indicates item outlining.
+                                0 = Not outlined
+                                1 = Outlined
+Reserved           bits 10-8    Mustbesetto 0.
+disabled           bit 7        Enables or disables the menu item.
+                                0 = Item enabled
+                                1 = Item disabled
+divider            bit 6        Controls drawing of a divider bar below item.
+                                0 = No divider bar
+                                1 = Divider bar
+XOR                bit 5       Controls how highlighting is performed.
+                               0 = Do not use XORto highlight item
+                               1 = Use XORto highlight item
+Reserved           bits 4-3    Must be setto 0.
+underline          bit 2       Controls item underlining.
+                               0 = Do not underline item
+                               1 = Underline item
+italic             bit 1       Indicates whether item is italicized.
+                               0 = Notitalicized
+                               1 = Italicized
+bold               bit 0       Indicates whetheritem is in boldface.
+                               0 = Not bold
+                               1 = Bold
+itemTitleRef   Referencetotitle string of menu item. The tit LeRefType bits in
+               itemFlag indicate whether itemTit leRef contains a pointer, a
+               handle, or a resource ID. If itemTitleRef is a pointer, then thetitle
+               string must be a Pascalstring. Otherwise, the Menu Managercan
+               retrieve the string length from control information in the handle.
+
+
+
+
+                                                            Appendix E Resource Types   __E-57
+

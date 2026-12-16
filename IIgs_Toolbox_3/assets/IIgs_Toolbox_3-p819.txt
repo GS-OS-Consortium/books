@@ -1,0 +1,23 @@
+If window's wContDefProc     field = 0:
+{
+      wmTaskData = pointer to window to be updated.
+      Returns updateEvt      ($0006).
+}
+Calls BeginUpdate routine.
+
+
+The window's draw routine in window's wContDefProc field is called
+(routine in application).
+
+
+Calls EndUpdate routine.
+
+
+wmTaskData low word = updateEvt         ($0006).
+Returns nullEvt   ($0000).
+
+
+
+
+                                        Chapter 52 Window Manager Update   52-45
+

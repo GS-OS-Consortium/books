@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 98
+folio: "28-38"
+---
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Result, "(Boolean) TRUE if event accepted; otherwise FALSE"]
+- sp
+:::
+
+:::{errors}
+$1005 | noExtendedCtlError | No extended controls in window.
+$100C | noFrontWindowError | There is no front window.
+:::
+
+:::{c}
+extern pascal Boolean SendEventToCtl (targetOnlyFlag,
+                                     ctlWindowPtr,     eTaskRecPtr);
+
+Word        targetOnlyFlag;
+Pointer     ctlWindowPtr,     eTaskRecPtr;
+:::

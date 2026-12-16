@@ -1,0 +1,54 @@
+---
+pdf_page: 544
+folio: "45-72"
+---
+
+::::{routine} $241E SetResourceLoad
+Controls Resource Manager access to the disk when resources are loaded. If you disable disk loading, the Resource Manager does not load resources from disk but instead allocates empty handles for requested resources. However, if a resource had been loaded into memory prior to the disabling of disk loading, the Resource Manager returns a valid handle. For example, a {call}`LoadResource` tool call returns an empty handle if loading is set to FALSE and the resource has not been loaded into memory previously.
+
+:::{note} Most applications will not issue this call.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, readFlag, "Flag controlling Resource Manager disk access"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, originalFlag, "Flag setting prior to call"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word SetResourceLoad (readFlag) ;
+Word           readFlag;
+:::
+
+**readFlag:** Specifies the new setting for the read flag. This call also supports a special value that just returns the current flag setting.
+
+:::{grid}
+0 | Do not read resources from disk
+1 | Read resources from disk, if necessary
+Negative | Return current setting only—no change to current setting
+:::
+
+**originalFlag:** Contains the previous flag setting.
+
+:::{grid}
+0 | Do not read resources from disk
+1 | Read resources from disk, if necessary
+:::
+::::

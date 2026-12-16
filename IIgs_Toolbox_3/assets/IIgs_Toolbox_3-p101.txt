@@ -1,0 +1,44 @@
+SetCtlParamPtr                $3410
+
+Sets the pointer to the currenttext substitution array for the Control Manager. This array
+contains the information used for text substitution in static text controls (see “Static
+Text Control” earlier in this chapter).
+Use the Get Ct 1ParamPtr Control Managertoolcall to retrieve the contents ofthis field.
+
+@ Note: This pointer is global to the Control Manager;it is not associated with a specific
+  control. For this reason, when using this feature with desk accessories be sure to save
+    and restore the previous contents of the field.
+
+
+Parameters
+
+Stack before call
+
+
+       Previous contents
+
+         subArrayPtr               Long—New pointer to text substitution array
+
+                                   <—SP
+
+Stack after call
+
+
+
+   |   Previous contents |
+
+   |                   |           <—SP
+
+
+
+Errors              None
+
+                    extern pascal void SetCtlParamPtr(subArrayPtr) ;
+
+                    Pointer        subArrayPtr;
+
+
+
+
+                                                        Chapter 28 Control Manager Update    28-41
+

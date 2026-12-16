@@ -1,0 +1,45 @@
+The Note Sequencer as a command interpreter
+
+The Note Sequenceris actually a commandinterpreter. The commandsit interprets are
+32-bit data structures called sequence items, or seqitems. These 32-bit items contain
+information that the Note Sequencer needs to classify commands as note commands,
+control commands, MIDI commands,or register commands and to execute them
+properly.
+The format of a seqItem is detailed in Figure 40-1.
+
+
+= Figure 40-1 Format of a seqltem
+
+ Bits
+    31                                    16   15     14          8    7      6          0
+
+                     tail                      n           vall       chord       cmd
+
+
+
+
+cmd                 For all commands except note commands, this is the command
+                    identifier, a 7-bit number that uniquely identifies the command. For
+                    example, the set VibratoDepth command has a cmd valueof4.
+
+chord               The chord bit is a Booleanvalue.If set, it specifies that the Note
+                    Sequencer should immediately execute the next seqltem with no
+                    delay.
+vall                The meaning of the vali field depends on the commandbeing
+                    issued.
+
+n                   The bit identifies note commands. If bit n is set to 1, the seqltem is
+                    a note command.
+
+tail                The format of the tail field depends on the commandtype.It
+                   _ contains two or more subfields with command-specific information in
+                     them.
+There are four types of seqItems: note commands, control commands, MIDI commands,
+and register commands. Each type is organized in the same way,but the values in each
+part of the data structure have different meanings in the different commands.
+
+
+
+
+ 40      Apple IIGs Toolbox Reference, Volume 3
+

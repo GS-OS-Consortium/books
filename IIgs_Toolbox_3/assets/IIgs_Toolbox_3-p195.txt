@@ -1,0 +1,44 @@
+RemoveCDA                  $2105
+
+Removesthe specified CDA from the Desk Manager CDAlist. This routine does not
+dispose of the memory used by the desk accessory.
+
+This routine is the complement of Insta11cpa (whichis described in Chapter 5, “Desk
+Manager,” in Volume1 of the Toolbox Reference).
+Issue this call with caution. Users generally install desk accessories for their own use; you
+should not spontaneously remove them from the system. Also, note that many desk
+accessoriesinstall other custom code (in the run queue, for example); you should not
+remove them unless you knowthat the other code has been removedas well.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        ~       idHandle        -         Long—Handle to CDA header
+
+                                          <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |     <—SP
+
+
+
+
+Errors                   $0510          daNot Found           Specified desk accessory not
+                                                              found.
+
+C                       extern pascal void RemoveCDA(idHandle) ;
+
+                        Handle            idHandle;
+
+
+
+
+                                                             Chapter 29   Desk Manager Update   29-7
+

@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 83
+folio: "28-23"
+---
+
+C | extern pascal Long CallCtlDefProc(ctlHandle,
+          ctlMessage,   ctlParam) ;
+
+Handle    ctlHandle;
+Word     ctlMessage;
+Long     ctlParam;

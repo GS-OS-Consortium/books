@@ -1,0 +1,54 @@
+The uGlobals.p module
+
+This section contains the source code for uGlobals.p. This Pascal module defines the
+globalvariables for the BusyBox program.
+
+{ 8 ee ek a ee ie te ie ie te kk a kK Ha I KK KK I KKK KKK KKK KKK KKKKKEKK KKK KKK KK KKK KK KK Y
+
+{*
+
+{*
+
+
+{* BusyBox Globals        (interface)
+{ *
+
+
+{* Copyright      (c)
+{* Apple Computer,       Inc. 1986-1990
+{* All Rights Reserved.
+{*
+
+{* This file contains the global variables used by the BusyBox
+{* program.
+{*
+
+{ RAH KK KK IK KKK KKK KKK KKK KKK KKK KKK KKK KKK KKK KKK KKKKKEKKKKKKK KKK KKK KK KKK
+
+
+
+
+UNIT uGlobals;
+
+
+INTERFACE
+
+
+USES
+       types,
+       locator,
+       memory,
+       quickdraw,
+       intMath,
+       events,
+       controls,
+       windows,
+       lineedit,
+       dialogs,
+       STDFile;
+
+
+
+
+                                                   Appendix G Toolbox Code Example         _G-83
+

@@ -1,0 +1,42 @@
+                       extern pascal Word
+                                        TEGetSelectionStyle (commonStylePtr,
+                                        styleHandle,       teH);
+
+
+                       Pointer          commonStylePtr;
+                       Long             styleHandle,       teH;
+
+commonsStylePtr        Pointer to a buffer to receive a formatted TEStyle structure
+                       containing the style elements that are commontoall text in the current
+                       selection. The commonFlag parameter indicates which portions of
+                       this TEStyle structure contain valid data.
+styleHandle            Handle to a buffer to receive the style information for the current
+                       selection. TEGet SelectionStyle retums as many TEStyle
+                       structures as are required to specify all the styles in the selection. If
+                       the buffer referenced by styleHandle cannot accommodate enough
+                       TEStyle structures, TEGet Select ionStyle automatically resizes
+                       the handle memory.
+
+                       Onreturn from TEGet Select ionStyle, the buffer referenced by
+                       styleHandle is formatted as follows:
+
+
+ $00           count          _| Word
+ $02           style           : Array of TESty1e structures
+                               j
+
+
+
+
+       count                The number of TESty1estructures in the styles array.
+       style                Array of count TESty1le structures.
+leH                    The TextEdit record for the operation. If your program specifies a
+                       NIL value, TextEdit works with the target TextEdit record. If there is
+                       no target record, then TextEdit does nothing and returns immediately
+                       to your program.
+
+
+
+
+                                                                   Chapter 49 TextEdit Tool Set    49-83
+

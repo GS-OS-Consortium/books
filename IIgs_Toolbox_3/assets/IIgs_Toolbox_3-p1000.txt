@@ -1,0 +1,64 @@
+resource rMenulItem        (CloseID)       {
+       CloselID,
+       wwe ’     ww '
+
+
+
+
+       0,
+       RefIsResource*ItemTitleRefShift,
+       CloseID
+
+
+
+
+resource rMenulItem        (QuitID)    {
+       QuitID,
+       "oO" ’    "gq" ’
+
+
+
+
+       0,
+       RefIsResource*ItemTitleRefShift,
+       QuitID
+
+
+
+
+resource rPString         (AppleMenuID, noCrossBank)             {
+       we"
+
+
+
+
+       he
+resource rPString         (FileMenuID, noCrossBank)          {
+       "File"
+        he
+resource rPString          (EditMenuID, noCrossBank)         {
+        "Edit"
+        3
+resource rPString          (AboutID, noCrossBank)
+        "About BusyBox..."
+       };
+ resource rPString         (CloseID,noCrossBank)
+        "Close"
+        3
+
+ resource rPString         (UndoID, noCrossBank)         {
+        "Undo"
+         he
+ resource rPString         (Cut ID, noCrossBank)     {
+         "Cut"
+            };
+ resource rPString          (CopyID, noCrossBank)        {
+       "Copy"
+
+            };
+
+
+
+
+ G64        Apple IIGs Toolbox Reference, Volume 3
+

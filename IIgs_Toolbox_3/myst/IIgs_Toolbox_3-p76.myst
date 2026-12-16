@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 76
+folio: "28-16"
+---
+
+#### Target routine
+
+To signal a change in the control's target status (the control is now, or is no longer, the target), the Control Manager calls the control definition procedure with the `ctlChangeTarget` message. Note that this message is sent to both the previous target control and the new target control. Your control definition procedure can distinguish which control is the new target by examining the `fctlTarget` bit in the `ctlMoreFlags` field of the control record. This bit is set to 1 in the control record of the new target control. In the previous target, the bit is set to 0.
+
+In response to the `ctlChangeTarget` message, some control definition procedures change the appearance of their control on the screen or perform other actions as appropriate. For example, LineEdit and TextEdit controls display an insertion point or a text selection only when they are the target.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, ctlMessage, "ctlChangeTarget message"]
+- [long, ctlParam, "Undefined"]
+- [long, theControlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::
+:::

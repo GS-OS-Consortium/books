@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 705
+folio: "49-87"
+---
+
+**dataFormat** bits 2–0 Defines the format of the output text.
+000 = Pascal string (resource type of `rPString`, $8006)
+001 = C string (resource type of `rCString`, $801D)
+010 = Class 1 GS/OS input string (resource type of `rClInputString`, $8005)
+011 = Class 1 GS/OS output string (resource type of `rClOutputString`, $8023); application need not set the buffer size field
+100 = Formatted for input to LineEdit {call}`LETextBox2` tool call (resource type of `rTextForLETextBox2`, $800B)—see Chapter 10, “LineEdit Tool Set,” in Volume 1 of the *Toolbox Reference* for details
+101 = Unformatted text block (resource type of `rText`, $8016)
+110 = Invalid value
+111 = Invalid value
+
+**bufferLength** The length of the output buffer referenced by `bufferRef`, if `refFormat` indicates that `bufferRef` contains a pointer. For other types of references, this field is ignored.
+
+**styleDescriptor** The type of reference stored in `styleRef`.
+
+`refIsPointer` `$0000` `styleRef` contains a pointer to a buffer to receive the `TEFormat` structure
+
+`refIsHandle` `$0001` `styleRef` contains a handle to a buffer to receive the `TEFormat` structure
+
+`refIsResource` `$0002` `styleRef` contains a resource ID that can be used to access a buffer to receive the `TEFormat` structure (resource type of `rStyleBlock`, $8012)
+
+`refIsNewHandle` `$0003` `styleRef` contains a pointer to a 4-byte buffer to receive a handle to the `TEFormat` structure; {call}`TEGetText` allocates the new handle and returns it in the specified buffer
+
+**styleRef** Reference to buffer to receive style information, in `TEFormat` structure form. If this field is set to NIL, {call}`TEGetText` returns no style information and ignores `styleDescriptor`.
+
+**teH** The TextEdit record for the operation. If your program specifies a NIL value, TextEdit works with the target TextEdit record. If there is no target record, then TextEdit does nothing and returns immediately to your program.

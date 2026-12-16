@@ -1,0 +1,24 @@
+a The CalcMenuSize call uses the newWidth and newHeight parameters to compute
+   the size of a menu. These parameters may contain the width and height of the menu or
+   maycontain the values $0000 or $FFFF. A value of $0000 tells calcMenuSize to
+   calculate the parameter automatically. A value of $FFFFtells it to calculate the
+   parameteronlyif the currentsetting is 0.
+   Theseare the effects of all three uses:
+   o Pass the new value. The value passed determines thesize of the resulting menu.
+     Use this method when you need a menuofa specific size.
+   o Pass $0000. Thesize value is automatically computed. This option is useful if
+       commands are addedordeleted, resulting in an incorrect size. The height and
+       width of the menu can be automatically adjusted by calling calcMenuSize with
+       newWidth and newHeight equal to $0000.
+   o Pass $FFFF. The width and height of a menu are 0 whenit is created.
+       FixMenuBar Calls CalcMenuSize with newWidth and newHeight equal to $FFFF
+       to calculate the sizes of those menus with heights and widths of0.
+= To provide the user with a consistent visual interface, you should always pad your
+   menutitles with leading andtrailing space characters. The Apple IIGS Finder™ uses two
+   spaces.
+
+
+
+
+                                                         Chapter 37 Menu Manager Update    37.3
+

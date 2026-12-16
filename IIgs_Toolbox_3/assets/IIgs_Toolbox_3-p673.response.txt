@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 673
+folio: "49-55"
+---
+
+#### StyleItem
+
+The `TEFormat` structure contains an array of `StyleItem` substructures, which define the text characters that use a particular style. Each element of this array refers to the style information for a series of characters. Taken consecutively, the array of `StyleItem` structures completely defines the styles for the entire record. Figure 49-8 shows the layout of the `StyleItem` structure.
+
+:::{record} StyleItem layout
+:label: fig-styleitem-layout
+- ["$00", long, length, ""]
+- ["$04", long, offset, ""]
+:::
+
+**length** The total number of text characters that use this style. These characters begin where the previous `StyleItem` left off. A value of $FFFFFFFF indicates an unused entry.
+
+**offset** Offset, in bytes, into `theStyleList` array to the `TEStyle` record defining the characteristics of the style in question. The `StyleList` array is stored in the `TEFormat` record.

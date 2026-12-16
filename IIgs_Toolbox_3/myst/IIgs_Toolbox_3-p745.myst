@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 745
+folio: "49-127"
+---
+
+:::{table} TextEdit data structures [continued]
+| Name | Offset/Value | Type | Description
+| TEParamBlock (parameter block for creating TextEdit structures) | | |
+| pCount | $0000 | Word | Number of parameters to follow—<br>values range from 7 through 23
+| ID | $0002 | Long | Application-assigned ID for record
+| boundsRect | $0006 | Rect | Boundary rectangle for entire TextEdit<br>record, including scroll bars and<br>outlines
+| procRef | $000E | Long | Must be set to $85000000
+| flags | $0012 | Word | Control flags
+| moreFlags | $0014 | Word | More control flags
+| refCon | $0016 | Long | Reserved for application use
+| textFlags | $001A | Long | TextEdit control flags
+| indentRect | $001E | Rect | Number of pixels to indent the text<br>from each edge of the boundary<br>rectangle
+| vertBar | $0026 | Handle | Handle to vertical scroll bar
+| vertAmount | $002A | Word | Number of pixels to scroll per click on<br>vertical scroll arrows
+| horzBar | $002C | Handle | Reserved—must be set to NIL
+| horzAmount | $0030 | Word | Reserved—must be set to $0000
+| styleRef | $0032 | Long | Reference to initial style information<br>for record
+| textDescriptor | $0036 | Word | Defines format of textRef
+| textRef | $0038 | Long | Reference to initial text for record
+| textLength | $003C | Long | Length of text referred to by textRef
+| maxChars | $0040 | Long | Maximum number of characters<br>allowed in record
+| maxLines | $0044 | Long | Must be set to NIL
+| maxCharsPerLine | $0048 | Word | Must be set to NIL
+| maxHeight | $004A | Word | Must be set to NIL
+| colorRef | $004C | Long | Reference to the TEColorTable for<br>the record
+| drawMode | $0050 | Word | QuickDraw II text mode
+| filterProcPtr | $0052 | Pointer | Pointer to filter routine for the record
+:::

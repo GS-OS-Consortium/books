@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 875
+folio: "E-45"
+---
+
+drawMode The text mode used by QuickDraw II for drawing text. See Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for details on valid text modes.
+
+filterProcPtr Pointer to a filter routine for the control. See Chapter 49, “TextEdit Tool Set,” for details on TextEdit generic filter routines. If you do not want to use a filter routine for the control, set this field to NIL.

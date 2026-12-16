@@ -1,0 +1,44 @@
+/* The Main Program button */
+resource rControlTemplate (ButProg5)        {
+      ButProg5,                      /* control id */
+      {TopOfRowS, LeftEdge2, BottomOfRowS5, RightEdge2},
+                                     /* control rect */
+       SimpleButtonControl { {       /* control type */
+            SquareButton,            /* flag */
+            fCtlProcRefNotPtr+RefIsResource,
+                                     /* more flags */
+            0,                       /* ref con */
+            ButProg5                 /* title ref */
+
+
+
+
+resource rpString   (ButProg5)   {
+ "Utilities..."
+}3
+
+
+/* The Main Program button */
+resource rControlTemplate    (ButProg6)     {
+      ButProg6,                      /* control id */
+      {TopOfRowS, LeftEdge3, BottomOfRowS, RightEdge3},
+                                     /* control rect */
+      SimpleButtonControl { {        /* control type */
+            SquareButton,            /* flag */
+            fCctlProcRefNotPtr+RefIsResource,
+                                     /* more flags */
+            0,                       /* ref con */
+            ButProg6                 /* title ref */
+
+
+
+
+resource rpString   (ButProg6)   {
+ "Globals..."
+}3
+
+
+
+
+                                                Appendix G Toolbox Code Example   G-17
+

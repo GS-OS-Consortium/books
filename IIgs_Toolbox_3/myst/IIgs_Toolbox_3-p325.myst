@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 325
+folio: "38-49"
+---
+
+::::{routine} $0D20 MidiReadPacket
+Moves MIDI data from the MIDI Tool Set’s input buffer to a specified location and returns the length of the packet in bytes. If no packet is available, the call returns a 0. For more information on MIDI packets, see “MIDI Packet Format” earlier in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [long, arrayAddr, "Pointer to buffer for received data"]
+- [word, arraySize, "Length, in bytes, of the receive buffer"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Result, "Number of bytes actually returned"]
+- sp
+:::
+:::
+
+:::{errors}
+$2001 | miPacketErr | Incorrect packet length received.
+$2002 | miArrayErr | Array size invalid.
+$2003 | miFullBufErr | MIDI data discarded because of<br>buffer overflow.
+$2007 | miNoBufErr | No buffer allocated.
+$2083 | miDevOverrun | MIDI interface overrun by input<br>data; interface not serviced<br>quickly enough.
+$2084 | miDevNoConnect | No connection to MIDI<br>interface.
+$2085 | miReadErr | Error reading MIDI data.
+:::
+::::

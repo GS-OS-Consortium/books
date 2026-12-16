@@ -1,0 +1,46 @@
+resAbsLoad           bit 10      Governs whetherthe resource mustbe loaded ata
+                                 specific memory location. Resources that must be
+                                 loaded at an absolute location must be created by a
+                                 resource editor or compiler.
+                                 0 = Resource need not be loadedat a specific
+                                 location
+                                 1 = Resource to be loadedat specific location
+attrPurge            bits 9-8    Passed to Memory Manager NewHand_1e toolcall
+                                 when memory is allocated for the resource.
+                                 00 = Purgelevel 0
+                                 01 = Purgelevel 1
+                                 10 = Purge level 2
+                                 11 = Purgelevel 3
+resProtected          bit 7      Indicates whether the resource is write-protected.If
+                                 this bit is set to 1, then applications may not update
+                                 the resource on disk.
+                                 0 = Resource is not write-protected
+                                 1 = Resource is write-protected
+resPreLoad            bit 6      Specifies whether the Resource Manager should load
+                                 the resource into memory at OpenResourceFile
+                                 time. If this bit is set to 1, then this resourceis
+                                 loaded into memory whentheresourcefile is opened,
+                                 rather than whenthe resourceitself is accessed.
+                                 0 = Do notpreload the resource
+                                 1 = Preload the resource
+resChanged            bit 5      Indicates whether the resource has been changed.If
+                                 this bit is set to 1 for a non-write-protected resource,
+                                 the Resource Manager updates the resource on disk at
+                                 CloseResourceFile time.
+                                 0 = Resource has not been changed in memory
+                                 1 = Resource has been changed in memory and
+                                 therefore differs from the version stored on disk
+attrNoCross           bit 4      Passed to Memory Manager NewHand1e toolcall
+                                  when memory is allocated for the resource.
+                                  0 = Memory maycross bank boundary
+                                  1 = Memory maynotcross bank boundary
+attrNoSpec            bit 3       Passed to Memory Manager NewHand1e toolcall
+                                  when memory is allocated for the resource.
+                                  0 = Mayuse special memory
+                                  1 = Maynot use special memory
+
+
+
+
+45-10   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 891
+folio: "E-61"
+---
+
+### rStringList      $8007
+
+Figure E-29 defines the layout of resource type `rStringList` ($8007). Resources of this type contain an array of Pascal strings.
+
+:::{record} Pascal string array, type rStringList ($8007)
+:label: fig-e-29
+- ["$00", word, count, "The number of Pascal strings stored at strings."]
+- ["$02", word, strings, "An array of count Pascal strings."]
+:::

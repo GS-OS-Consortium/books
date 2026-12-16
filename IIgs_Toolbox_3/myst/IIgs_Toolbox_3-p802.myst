@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 802
+folio: "52-28"
+---
+
+::::{routine} $620E ErrorWindow
+Creates a dialog box displaying an error message for a specified error code. GS/OS error codes are listed along with standard message text in “Error Messages” later in this chapter.
+
+Each error message is in alert string format and may require a substitution string (see “Alert Windows” earlier in this chapter for message format and text substitution information). The system retrieves the error messages from a resource file containing resources of type rErrorString ($8020). The resource ID for each message is formed as follows:
+
+:::{div}
+high-order word         $07FF
+low-order word          error number
+:::
+
+The default error messages are stored in the system resource file. You may assert custom error message text by defining and opening another resource file containing rErrorString resources with appropriate resource IDs assigned to each error message. Make sure that your resource file precedes the system resource file in the Resource Manager’s search sequence. A custom error message resource file need not define substitute messages for all possible GS/OS errors; if the Resource Manager does not find a message in your file, it continues through the standard resource search sequence.
+
+If {call}`ErrorWindow` receives an undefined error code, it displays a dialog box with the Unknown error message ($72).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, subType, "Type of custom substitution string"]
+- [long, subStringPtr, "Pointer to substitution string"]
+- [word, errNum, "GS/OS error number"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, buttonNumber, "Number of the button clicked by the user"]
+- sp
+:::
+:::
+::::

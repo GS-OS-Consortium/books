@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 569
+folio: "47-15"
+---
+
+The table size value is a 3-bit value that is equal to the resolution value in calls to {call}`FFStartSound`. It specifies the size of the DOC RAM partitions used to contain waveforms that are to be played. The following list shows the correspondence between table size values and the table sizes.
+
+:::{grid}
+| Table size | 3-bit value | RAM buffer size
+| 0 | 000 | 1 page (256 bytes)
+| 1 | 001 | 2 page (512 bytes)
+| 2 | 010 | 4 pages (1024 bytes)
+| 3 | 011 | 8 pages (2048 bytes)
+| 4 | 100 | 16 pages (4096 bytes)
+| 5 | 101 | 32 pages (8192 bytes)
+| 6 | 110 | 64 pages (16,384 bytes)
+| 7 | 111 | 128 pages (32,768 bytes)
+:::
+
+Both the table size value and resolution value are copied into their respective bits in the Bank-Select/Table-Size/Resolution register from the lowest 3 bits of the `buffersize` parameter to the {call}`FFStartSound` call.
+
+The **bank-select bit** is bit 6. It is reserved for the use of Apple Computer, Inc., and should always be 0.
+
+### Oscillator Interrupt register
+
+This register contains a bit that specifies whether an interrupt has occurred and, if so, contains the number of the oscillator that generated the interrupt. The oscillator number (0–31) is stored in bits 1 through 5 of this register.
+
+### Oscillator Enable register
+
+The Oscillator Enable register specifies the number of enabled oscillators (0–31).
+
+### A/D Converter register
+
+This register always contains the current sample from the analog-to-digital converter built into the Digital Oscillator Chip.

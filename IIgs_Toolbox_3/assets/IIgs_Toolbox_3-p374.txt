@@ -1,0 +1,44 @@
+PlaySequence        PushLong        #0                      ;    no error handler routine
+                    PushLong        #0                      ;    no completion routine
+                    PushLong        #Sequence
+                    _StartSeq
+
+
+                    PushWord        #0
+                    PushWord        #0
+                    _ReadChar
+                    pla
+
+
+                    Pushword        #0                      7;   no next phrase
+                    _StopSeq
+                    rtl
+
+
+CleanUp             _SeqShutdown
+                    _EMShutdown
+                    _QDShutdown
+                    PushWord        MyID
+                    _DisposeAll
+                    _Quit QuitParams
+
+                    End
+KKK KKHKKKKKKKKKEKKKEKHKKEKKKKKEKKKEKKKEKKKKKKKKKKEKKKKKKKRKKKKKKKRKKRKRKK
+
+Common              Data
+QuitParams           dc             i4'0,0,0'        z quit back to calling program
+MyID                 ds             2
+tooltable            dc             i'2,26,0,25,0'   ; two tools,      numbers 26 & 25
+SoundBuffer          ds             2048             z   4 waves,    512 bytes each
+InstTableHandle dc i4'InstTable'
+InstTable            dc     i2'4'
+                     dc     14'Sawtooth'
+                     dc     14'Square'
+                     dc     14'Triangle'
+                     dc     i4'Noise'
+
+
+
+
+ 40-32    Apple IIGs Toolbox Reference, Volume 3
+

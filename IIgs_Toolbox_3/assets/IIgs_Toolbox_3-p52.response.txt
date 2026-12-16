@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 52
+folio: "27-12"
+---
+
+::::{routine} $071D ACEInfo
+Returns certain information about the currently installed version of the ACE tools. This call can be made before a call to {call}`ACEStartUp`. The {var}`infoItemCode` parameter specifies what information the call is to return. At present, the only valid value is 0. This value specifies that the call will return the size in bytes of the direct page that ACE requires.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, infoItemCode, "What type of information to return"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoItemValue, "Requested information"]
+- sp
+:::
+:::
+
+:::{errors}
+$1D04 | aceNoSuchParam | Requested information type not supported.
+:::
+
+:::{c}
+extern pascal LongWord ACEInfo(infoItemCode);
+
+             Word          infoItemCode;
+:::
+::::

@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 874
+folio: "E-44"
+---
+
+**vertAmount** The number of pixels to scroll whenever the user presses the up or down arrow on the vertical scroll bar. To use the default value (9 pixels), set this field to $0000.
+
+**horzBar** Must be set to NIL.
+
+**horzAmount** Must be set to 0.
+
+**styleRef** Reference to initial style information for the text. See the description of the `TEFormat` record in Chapter 49, “TextEdit Tool Set,” for information about the format and content of a style descriptor. Bits 1 and 0 of `moreFlags` define the type of reference (pointer, handle, resource ID). To use the default style and ruler information, set this field to NIL.
+
+**textDescriptor** Input text descriptor that defines the reference type for the initial text (which is defined in the `textRef` field) and the format of that text. See Chapter 49, “TextEdit Tool Set,” for detailed information on text and reference formats.
+
+**textRef** Reference to initial text for the edit window. If you are not supplying any initial text, then set this field to NIL.
+
+**textLength** The length of the initial text. If `textRef` is a pointer to the initial text, then this field must contain the length of the initial text. For other reference types, TextEdit extracts the length from the reference itself.
+
+:::{note} You must specify or omit the `textDescriptor`, `textRef`, and `textLength` fields as a group.
+:::
+
+**maxChars** Maximum number of characters allowed in the text. If you do not want to define any limit to the number of characters, then set this field to NIL.
+
+**maxLines** Must be set to 0.
+
+**maxCharsPerLine** Must be set to NIL.
+
+**maxHeight** Must be set to 0.
+
+**colorRef** Reference to the color table for the text. This is a TextEdit color table (see Chapter 49, “TextEdit Tool Set,” for the format and content of `TEColorTable`). Bits 2 and 3 of `moreFlags` define the type of reference stored here.

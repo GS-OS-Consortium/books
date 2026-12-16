@@ -1,0 +1,33 @@
+CalcMaskis most commonly used to implementa lasso tool. CalcMask determines the
+selected shape byfilling inward from the lasso rectangle. Figure 44-2 shows an example.
+
+
+= Figure 44-2 Implementing a lasso tool with CalcMask
+
+
+
+
+  Source image     Computed           Write pattern       Destination image             Destinationis
+                   CalcMask shape was -1;this             containing anything           now a 1’s active mask
+                                  indicates all 1’s       (it will be preinitialized)
+
+
+
+
+For this use, set the call parameters as follows:
+destModeportion of resMode          0010 (clear destination to 0’s before drawing)
+patternPir                          $FFFFFFFF (useall 1’s pattern when drawing to
+                                    destination)
+This call does not perform automatic scaling; therefore, the source and destination
+rectangles must be of equal size. In addition, note that the fill is not clipped to the current
+port and that the resulting image cannot be stored into a QuickDrawII picture.
+
+
+“A, Important        Yourapplication must word-align both the source and destination
+                     rectangles to ensure an accuratefill. a
+
+
+
+
+ 444     AppleIIGs Toolbox Reference, Volume 3
+

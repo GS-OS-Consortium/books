@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 439
+folio: "42-5"
+---
+
+::::{routine} $3413 PMUnloadDriver
+Unloads the current port driver, printer driver, or both, depending on the input parameter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whichDriver, "Printer driver to unload"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1309 | badLoadParam | The specified parameter is invalid.
+Loader errors | | Returned unchanged
+:::
+
+:::{c}
+```c
+extern pascal void PMUnloadDriver (whichDriver) ;
+
+Word            whichDriver;
+```
+:::
+::::
+
+**whichDriver:** Specifies which printer driver to unload. Legal values for the driver parameter include
+
+:::{grid}
+0 | Unload both drivers.
+1 | Unload printer driver.
+2 | Unload port driver.
+:::

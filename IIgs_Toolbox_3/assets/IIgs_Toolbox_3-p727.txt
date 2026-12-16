@@ -1,0 +1,43 @@
+TEReplace               $1B22
+
+Replaces the current selection in a TextEdit record with a specified block of text and
+redraws the text screen. Your program specifies the text andstyle data to be replaced and
+the TERecordfor the record. TEReplacethenreplacesthe current selection with the
+new text and style data.
+
+This call does not affect the Clipboard.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+         textDescriptor             Word—Formatoftext stored at textRef
+    -        textRef        —       Long—Reference to the input text buffer
+
+    -       textLength      -       Long—Length of the buffer referred to by textRef
+         styleDescriptor            Word—Type of reference stored in styleRef
+    -        styleRef       -       Long—Reference to TEFormatstructure defining style for text
+
+    -         teH           -       Long—Handle of TERecord in memory; NIL for active record
+
+                                    <—SP
+
+Stack after call
+
+
+   | Previous contents |
+
+                                —
+Errors                  $2202    teNotStarted               TextEdit has not been started.
+                        $2203    teInvalidHandle            The teH parameter does notrefer
+                                                            to a valid TERecord.
+                        $220C    teInvalidTextBox2          The LEText Box2 format codes
+                                                            were inconsistent.
+                        Memory Managererrors                Returned unchanged.
+
+
+
+
+                                                               Chapter 49 TextEdit Tool Set 49-109
+

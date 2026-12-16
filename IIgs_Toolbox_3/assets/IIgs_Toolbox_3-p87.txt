@@ -1,0 +1,50 @@
+GetCtlHandleFromID                    $3010
+
+Retrieves the handleto the control record for a control with a specified ct 1ID field value.
+The ct 11D field is an application-defined tag for a control. Set the ct 11D field with the
+SetCt1lID or NewControl2 tool call; read the contents of the ct 11D field with
+GetCtlID.
+If an error occurs, the returned handle is undefined.
+This call is valid only for extended controls.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -      Long—Spacefor result
+
+    — ctlWindowPtr -               Long—Pointer to window for control list search; NIL = top window
+
+    -         ctlID         -      Long—ID value for desired control
+                                   <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -      ctlHandle        -      Long—Handle for specified control
+                                   <—§P
+
+
+
+
+Errors                $1004     noCtlError                 Nocontrols in window.
+                      $1005     noExtendedCtlError         No extended controls in window.
+                      $1009     noSuchIDError              The specified ID cannot be
+                                                           found.
+                      $100C     noFrontWindowError         There is no front window.
+
+C                     extern pascal Long GetCtlHandleFromID (ctlWindowPtr,
+                                   ctlID);
+
+                      Pointer      ctlWindowPtr;
+                      Long         ctlID;
+
+
+
+                                                        Chapter 28 Control Manager Update      28-27
+

@@ -1,0 +1,27 @@
+Defined bits for moreFlags are
+fCtlTarget                bit 15       Mustbesetto 0.
+fCtlCanBeTarget           bit 14        Must besetto 1.
+fCtlWantEvents            bit 13        Must besetto 1.
+fCtlProcRefNotPtr         bit 12        Mustbesetto 1.
+£CtlTellAboutSize
+                          bit 11       Must beset to 0.
+Reserved                  bits 10-2    Must beset to 0.
+Text reference            bits 1-0      Defines type oftext reference in defaultRef.
+                                        00 = Text reference is by pointer
+                                        01 = Text reference is by handle
+                                        10 = Text reference is by resource ID (resource
+                                        type of rPString, $8006)
+                                        11 = Invalid value
+maxSize            The maximum numberofcharacters allowedin the LineEdit field.
+                   Valid valueslie in the range from 1 to 255.
+                   The high-order bit indicates whether the LineEdit field is a password
+                   field. Password fields protect user input by echoing asterisks rather
+                   than the actual user input. If this bit is set to 1, then the LineEdit field
+                   is a passwordfield.
+Note that LineEdit controls do not support color tables.
+
+
+
+
+E22     Apple IIGs Toolbox Reference, Volume 3
+

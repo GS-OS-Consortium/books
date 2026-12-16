@@ -1,0 +1,44 @@
+fGrowRuler              bit 21        Tells TextEdit whether to resize the ruler in
+                                      responseto the userresizing the edit window;if
+                                    _ this bit is set to 1, TextEdit automatically
+                                      adjusts the right margin valuefor the ruler.
+                                      0 = Do notresizethe ruler
+                                      1 = Resize the ruler
+fDisableSelection       bit 20        Controls whether user canselect text.
+                                      0 = User can select text
+                                      1 = User cannotselect text
+fDrawInactiveSelection
+                        bit 19        Controls how inactive selected text is
+                                      displayed.
+                                      0 = TextEdit does nothing special when
+                                      displaying inactive selections
+                                      1 = TextEdit draws a box aroundinactive
+                                      selections
+Reserved                bits 18-0     Must besetto 0.
+indentRect   Each coordinate of this rectangle specifies the amount of white space
+             to leave between the boundary rectangle for the control and the text
+             itself, in pixels. Default values are (2,6,2,4) in 640 modeand(2,4,2,2)
+             in 320 mode. Each indentation coordinate may be specified
+             individually. To assert the default for any coordinate, specify its value
+             as $FFFF.
+vertBar      Handle ofthe vertical scroll bar to use for the TextEdit window.If you
+             do not want a scroll bar atall, then set this field to NIL. If you want
+             TextEdit to create a scroll bar for you just inside the right edge of the
+             boundary rectangle for the control, set this field to $FFFFFFFF.
+vertAmount   The numberofpixels to scroll whenever the user presses the up or
+             downarrow onthevertical scroll bar. To use the default value 9
+             pixels), set this field to $0000.
+horzBar      Must beset to NIL.
+
+horzAmount   Must besetto 0.
+
+styleRef     Reference to initial style information for the text, specified in a
+             TEFoxrmatstructure. Bits 1 and 0 of moreFlags define the type of
+             reference (pointer, handle, resource ID) to the structure. To use the
+             default style and ruler information,set this field to NIL.
+
+
+
+
+                                                         Chapter 49 TextEdit Tool Set    49.347
+

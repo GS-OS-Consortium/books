@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 656
+folio: "49-38"
+---
+
+**textDescriptor:** Input text descriptor that defines the reference type for the initial text (which is in `textRef`) and the format of that text.
+
+**textRef:** Reference to initial text for the edit window. If you are not supplying any initial text, set this field to `NIL`.
+
+**textLength:** If `textRef` is a pointer to the initial text, this field must contain the length of the initial text. For other reference types, this field is ignored—TextEdit can extract the length from the reference itself.
+
+:::{note}
+You must specify or omit the `textDescriptor`, `textRef`, and `textLength` fields as a group.
+:::
+
+**maxChars:** Maximum number of characters allowed in the text. If you do not want to limit the number of characters, then set this field to `NIL`.
+
+**maxLines:** Must be set to `NIL`.
+
+**maxCharsPerLine:** Must be set to `NIL`.
+
+**maxHeight:** Must be set to `NIL`.
+
+**colorRef:** Reference to the color table for the text, stored in a `TEColorTable` structure. Bits 2 and 3 of `moreFlags` define the type of reference stored here.
+
+**drawMode:** Text mode QuickDraw II uses to draw text. See Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for details on valid text modes.
+
+**filterProcPtr:** Pointer to a filter routine for the control. For more information about TextEdit filter procedures, see “Generic Filter Procedure” earlier in this chapter. If you do not want to use a filter routine for the control, set this field to `NIL`.

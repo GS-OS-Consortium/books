@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 204
+folio: "31-4"
+---
+
+`deadKeyTable` This table contains entries used to validate dead keys—keystrokes used to introduce multikey sequences that result in single characters. For example, pressing Option-U followed by e yields the character ë. There is one entry in `deadKeyTable` for each defined dead key. The last entry must be set to $0000. Each entry must be formatted as follows:
+
+:::{record}
+- ["$0", byte, deadKey, "Character code for dead key"]
+- ["1", byte, offset, "Offset from deadKeyTable into replacementTable"]
+:::
+
+**deadKey** Contains the character code for the dead key. The system uses this value to check for user input of a dead key. The system compares this value with the first user keystroke.
+
+**offset** Byte offset from beginning of `deadKeyTable` into relevant subarray in `replacementTable`, divided by 2. The system uses this value to access the valid replacement values for the dead key in question.
+
+`replacementTable` This table contains the valid replacement values for each dead key combination. This table is made up of a series of variable-length subarrays, each relevant to a particular dead key. The last entry in each subarray must be set to $0000. Each entry in the `replacementTable` must be formatted as follows:
+
+:::{record}
+- ["$0", byte, scanKey, "Character code for dead key combination"]
+- ["1", byte, replaceValue, "Result character code for dead key combination"]
+:::
+
+**scanKey** Contains a valid character code for a dead key replacement. The system uses this field to determine whether the user entered a valid dead key combination. The system compares this value with the second user keystroke.
+
+**replaceValue** Contains the replacement value for the character specified in `scanKey` for this entry. The system delivers this value as the replacement for a valid dead key combination.

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 1015
+folio: "G-79"
+---
+
+```pascal
+        uGlobals,
+        uUtils,
+        uWindow,
+        uMenu;
+```
+
+```pascal
+procedure MainEvent;       {Main event handling loop,       which repeats       }
+                           { until Quit.}
+```
+
+IMPLEMENTATION
+
+```pascal
+{$R-}
+```
+
+```pascal
+var
+        LastWindow   : GrafPortPtr;
+                                 { This private global is used in          }
+                                 {    CheckFrontW to prevent extra work when               }
+                                 {    the windows have not changed. It is }
+                                 {    initialized at the beginning of }
+                                 {    MainEvent.   }
+```

@@ -1,0 +1,39 @@
+AllocGen            $0919
+
+Requests a sound generator. Returns a generator numberfrom to 13. Thecall reallocates a
+generatorif all generators are allocated and the specified requestPriority exceeds that of
+one of the previously allocated generators.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+             Space                Word—Space for result
+         requestPriority          Word—Desired generator priority
+                                  <—SP
+
+Stack after call
+
+
+        Previous contents
+
+            genNum                Word—Numberofallocated generator
+                                  <—SP
+
+
+
+Errors                $1921    nsNotAvail                   No generators available to
+                                                            allocate.
+                      $1923    nsNot Init                   Note Synthesizer not started up.
+C                     extern pascal Word AllocGen(requestPriority) ;
+
+
+                      Word        requestPriority;
+
+
+
+
+41-20     Apple IIcs Toolbox Reference, Volume 3
+

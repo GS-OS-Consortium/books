@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 771
+folio: "51-17"
+---
+
+::::{routine} $1901 ShutDownTools
+Shuts down the tools specified in the input *StartStop* record.
+
+Your program must pass the *StartStop* record reference that was returned by {call}`StartUpTools`.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, startStopRefDesc, "Type of reference stored in startStopRef"]
+- [long, startStopRef, "Reference to the startStopRef record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ShutDownTools (startStopRefDesc,
+                                    startStopRef);
+
+Word           startStopRefDesc;
+Long           startStopRef;
+:::
+
+**startStopRefDesc** Type of reference stored in *startStopRef*.
+0      Reference is by pointer
+1      Reference is by handle
+
+**startStopRef** Reference to the updated *StartStop* record returned by {call}`StartUpTools`.
+::::

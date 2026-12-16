@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 137
+folio: "28-77"
+---
+
+:::{grid}
+Style reference | bits&nbsp;1&#x2011;0 | Defines type of style reference in `styleRef`; the format for a TextEdit style descriptor is described in Chapter 49, “TextEdit Tool Set,” in this book.<br>00 = Style reference is by pointer<br>01 = Style reference is by handle<br>10 = Style reference is by resource ID (resource type of `rStyleBlock`, `$8012`)<br>11 = Invalid value
+:::
+
+:::{important}
+Do not set `fCtlTellAboutSize` to 1 unless the text edit record also has a vertical scroll bar. This flag works only for TextEdit records that are controls.
+:::
+
+Valid values for `textFlags` are
+
+:::{grid}
+fNotControl | bit&nbsp;31 | Must be set to 0.
+fSingleFormat | bit&nbsp;30 | Must be set to 1.
+fSingleStyle | bit&nbsp;29 | Allows you to restrict the style options available to the user.<br>0 = Do not restrict the number of styles in the text<br>1 = Allow only one style in the text
+fNoWordWrap | bit&nbsp;28 | Allows you to control TextEdit word wrap behavior.<br>0 = Perform word wrap to fit the ruler<br>1 = Do not word wrap the text; break lines only on CR (`$0D`) characters
+fNoScroll | bit&nbsp;27 | Controls user access to scrolling.<br>0 = Scrolling permitted<br>1 = Do not allow either manual or auto-scrolling
+fReadOnly | bit&nbsp;26 | Restricts the text in the window to read-only operations (copying from the window will still be allowed).<br>0 = Editing permitted<br>1 = No editing allowed
+fSmartCutPaste | bit&nbsp;25 | Controls TextEdit support for smart cut and paste (see Chapter 49, “TextEdit Tool Set,” for details on smart cut and paste support).<br>0 = Do not use smart cut and paste<br>1 = Use smart cut and paste
+:::

@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 589
+folio: "48-13"
+---
+
+OpenBut640
+      dc.w      1                            ;item #
+      dc.w      61,265,73,375                ;drect
+      dc.w      ButtonItem                   ;type of item
+      dc.l      OpenStr                      ;item descriptor
+      dc.w      0,0                          ;item value & bit flags
+      dc.l      0                            ;color table ptr      (nil is default)
+
+CloseBut640
+      dc.w      2                            ;item #
+      dc.w      79,265,91,375                ;drect
+      dc.w      ButtonItem                   ;type of item
+      dc.l      CloseStr                     ;item descriptor
+      dc.w      0,0                          ;item value & bit flags
+      dc.l      0                            ;color table ptr      (nil is default)
+
+NextBut640
+      dc.w      3                            ;item #
+      dc.w      25,265,37,375                ;drect
+      dc.w      ButtonItem                   ;type of item
+      dc.l      DriveStr                     ;item descriptor
+      dc.w      0,0                          ;item value & bit flags
+      dc.l      0                            ;color table ptr      (nil is default)
+
+CancelBut640
+      dc.w      4                            ;item #
+      dc.w      97,265,109,375               ;drect
+      dc.w      ButtonItem                   ;type of item
+      dc.l      CancelStr                    ;item descriptor
+      dc.w      0,0                          ;item value & bit flags
+      dc.l      0                            ;color table ptr      (nil is default)

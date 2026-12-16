@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 918
+folio: "F-10"
+---
+
+## Integer Math Tool Set
+
+The following section describes a bug that has been fixed in the Integer Math Tool Set.
+
+### Clarification
+
+This section presents new information about the {call}`Long2Dec` Integer Math tool call.
+
+:::{note} Clarification
+The {call}`Long2Dec` Integer Math tool call now correctly handles input long values whose low-order three bytes are set to zero.
+:::

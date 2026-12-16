@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 812
+folio: "52-38"
+---
+
+:::{div}
+{
+       Low word of wmTaskData = 0.
+       Returns winMenuBar ($0011).
+}
+MenuSelect is called with TaskRec passed to TaskMaster.
+:::
+
+Menu Selection:
+```
+       If low word of wmTaskData = 0,          then no selection made:
+       {
+               If TaskMask bit tmInactive           (bit 14)    = 0:
+               {
+                       Low word of wmTaskData = wInMenuBar               ($0011).
+                       Returns nullEvt      ($0000).
+               }
+
+               If high word of wmTaskData = nonzero:
+               {
+                       Low word of wmTaskData = 0.
+                       High word of wmTaskData = ID of selected
+                               inactive menu item.
+                       Returns wiInActMenu     ($001C).
+               }
+       }
+
+       If low word of wmTaskData         (menu item ID)       > 255:
+       {
+               If wmTaskMask bit tmControlMenu           (bit    18)    =1:
+                {
+                       Call SendEventToCtl with TargetOnlyFlag = True.
+                       If result from SendEventToCtl = nonzero:
+                       {
+                               wmTaskData2 = handle of control that took
+                                        keystroke.
+                               wmTaskData3 = result passed back from
+                                        defproc.
+                               wmTaskData4 = ID of control that took
+                                        keystroke.
+                               Unhilite menu title for menu item that was
+                                        just selected.
+                               Low word wmTaskData = wInControlMenu
+                                        ($0022).
+                               Returns nullEvt       ($0000).
+                       }
+                }
+       }
+```

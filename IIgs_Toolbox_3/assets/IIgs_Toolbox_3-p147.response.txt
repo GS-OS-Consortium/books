@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 147
+folio: "28-87"
+---
+
+### New control records
+
+The {call}`NewControl2` tool call creates extended control records (as discussed earlier in this chapter in “New and Changed Controls”). This section describes the format and content of the control records created by {call}`NewControl2`.
+
+:::{important}
+All control record layouts and field descriptions are provided so that programs may read these records for needed information. Your program should *never* set values into control records.
+:::
+
+#### Generic extended control record
+
+Currently, the Control Manager’s standard, or generic, control record is $28 bytes long (see Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference* for information about existing control records). To support the new controls (those created with {call}`NewControl2`), the generic control record has several new fields. Figure 28-18 shows the layout of the new generic control record.

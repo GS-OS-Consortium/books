@@ -1,0 +1,10 @@
+---
+title: ""
+pdf_page: 261
+folio: "37-17"
+---
+
+`italic`              bit 1       Indicates whether item is italicized.<br>0 = Not italicized<br>1 = Italicized
+`bold`                bit 0       Indicates whether item is in boldface.<br>0 = Not bold<br>1 = Bold
+
+`itemTitleRef`   Reference to the title string of the menu item. The `titleRefType` bits in `itemFlag` indicate whether `itemTitleRef` contains a pointer, a handle, or a resource ID. If `itemTitleRef` is a pointer, then the title string must be a Pascal string. Otherwise, the *Menu Manager* can retrieve the string length from control information in the handle.

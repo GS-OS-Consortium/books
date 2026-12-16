@@ -1,0 +1,28 @@
+You might want to keepstatistics on the maximum numberofdata bytes in the input
+buffer so that your application can adjust the input buffer size intelligently. Several MIDI
+Tool Set calls return information you can usefor this purpose; see “MIDI Tool Calls” later in
+this chapter for more detailed information on data returned by MIDItoolcalls (especially
+the miMaxInChars and miMaxOutChars functions of the MidiInfo call).
+
+
+Loss of MIDI data
+
+The Apple 6850 driver was designed to work with nonbuffered interface cards. When you
+use this driver and the desktop interface you may lose MIDI data. To avoidthis data loss,
+you can
+m use a different, buffered 6850-based MIDI card along with a driver that supports
+  the card
+= preventthe user from moving the cursor or making menuselections when your program
+   is recording MIDI data
+
+
+Number of MIDIinterfaces
+
+Note that the Apple IIGs can support only a single MIDI interface at a time.If you try to
+support more than one MIDIinterface at the same time, you will lose MIDI data.
+
+
+
+
+                                                                 Chapter 38 MIDI ToolSet        38-25
+

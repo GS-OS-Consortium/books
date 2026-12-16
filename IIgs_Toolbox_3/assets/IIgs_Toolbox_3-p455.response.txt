@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 455
+folio: "43-5"
+---
+
+In addition, your application can further improve QuickDraw II performance by following some simple rules. First, your application must change GrafPort fields only via QuickDraw II tool calls, not by directly accessing the record fields. Next, for best results perform similar operations in groups. For example, if your application needs to erase and redraw four rectangles, it should do all the erasing at the same time, then all the redrawing. In this manner, QuickDraw II has to change its drawing pattern only twice, rather than eight times. Your application tells QuickDraw II that it will follow these fast port rules by setting a bit in the masterSCB passed to {call}`QDStartUp`.
+
+The *masterSCB* now has the following format:
+
+**fUseShadowing:** bit 15 Controls use of hardware shadowing by QuickDraw II.<br>0 = No shadowing<br>1 = Shadowing
+**fFastPortAware:** bit 14 Indicates whether application follows fast port rules.<br>0 = Does not use fast port rules<br>1 = Does use fast port rules
+**Reserved:** bits 13–8 Must be set to 0.
+**SCB:** bits 7–0 Use standard SCB values.
+
+### New font header layout
+
+The font header has been expanded to include a new field containing additional addressing information. Figure 43-3 shows the new layout for the font header. For information about the old fields, see Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference*.
+
+:::{record} New font header layout
+:label: fig-new-font-header-layout
+- ["$00", word, offsetToMF, "Offset in words to Macintosh font part"]
+- ["$02", word, family, "Font family number"]
+- ["$04", word, style, "Style for font"]
+- ["$06", word, size, "Point size"]
+- ["$08", word, version, "Version number of the font definition"]
+- ["$0A", word, fbrExtent, "Font boundary rectangle extent"]
+- ["$0C", word, highowTLoc, "High-order word of address to offset/width table"]
+- ["$0E", word, "", "Bytes—Additional fields, if any"]
+:::

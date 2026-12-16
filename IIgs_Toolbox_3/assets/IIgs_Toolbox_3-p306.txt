@@ -1,0 +1,21 @@
+MidiReset          $0520
+
+Resets the MIDItools; called by system reset.
+This tool call causes the MIDI device driver reset routine to be invoked, allowing for
+reset-specific processing that may differ from shutdownprocessing.
+
+
+A Warning           An application must never makethis call. a
+
+
+Parameters          This call has no input or output parameters. The stack is unaffected.
+
+Errors              None
+
+C                   extern pascal void MidiReset();
+
+
+
+
+ 38-30   Apple IIGS Toolbox Reference, Volume 3
+

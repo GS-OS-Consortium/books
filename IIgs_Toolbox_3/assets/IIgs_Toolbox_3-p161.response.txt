@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 161
+folio: "28-101"
+---
+
+Valid values for `ctlsMoreFlags` are
+
+**fCtlTarget** `            bit 15        Must be set to 0.`
+**fCtlCanBeTarget** `        bit 14        Must be set to 1.`
+**fCtlWantEvents** `           bit 13        Must be set to 1.`
+**fCtlProcRefNotPtr** `      bit 12        Must be set to 1.`
+**fCtlTellAboutSize** `      bit 11        Must be set to 0.`
+**Reserved** `               bits 10–2     Must be set to 0.`
+**Text reference** `         bits 1–0      Defines type of text reference in ctlsData.`
+`                                          00 = Text reference is by pointer`
+`                                          01 = Text reference is by handle`
+`                                          10 = Text reference is by resource ID (resource`
+`                                          type of rPString, $8006)`
+`                                          11 = Invalid value`
+
+**ctlsData** `           The Control Manager stores the handle to the LineEdit edit record in`
+`                        the ctlsData field. If you want to issue LineEdit tool calls directly,`
+`                        you can retrieve the handle from that field.`
+
+Note that LineEdit controls do not support color tables.

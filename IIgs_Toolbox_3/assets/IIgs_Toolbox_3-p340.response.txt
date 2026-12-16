@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 340
+folio: "39-10"
+---
+
+::::{routine} $3203 GetIntStateRecSize
+Returns the size (in bytes) of the interrupt state record. This call allows applications to work with extended interrupt state records.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, sizeOfRecord, "Length of interrupt state record, in bytes"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetIntStateRecSize();
+:::
+::::
+
+::::{routine} $3503 GetROMResource
+This call is for use only by system firmware.
+::::

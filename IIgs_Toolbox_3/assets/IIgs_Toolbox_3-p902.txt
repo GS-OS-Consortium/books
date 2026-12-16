@@ -1,0 +1,49 @@
+rWindColor                     $8010
+
+Figure E-37 defines the layout of resource type rWindColor ($8010). Resources of this
+type define window color tables for the Window Manager.
+
+
+= Figure E-37             Windowcolortable, type rwindColor ($8010)
+
+ $00        frameColor    4+   Word
+
+ $02        titleColor    | Word
+ $04 om     tBarColor     =    Word
+
+ $06 L      growColor     —    Word
+
+ $08        infoColor     =    Word
+
+
+
+frameColor          Color of the window frame and the alert frame.
+
+Reserved                 bits 15-8     Mustbe setto 0.
+windowF rame             bits 7-4      Color of window frame—valueis an index into the
+                                       active color table.
+Reserved                 bits 3-0      Must besetto 0.
+
+titleColor          Colors of inactive title bar, inactive title, and activetitle.
+Reserved         bits 15-12 Must besetto 0.
+inactiveTitleBar bits 11-8 Colorofinactive title bars—value is an index into the
+                            active color table.
+inactiveTitle            bits 7-4      Colorofinactive titles—value is an index into the
+                                       active color table.
+activeTitle              bits 30       Colorof activetitles, close box, and zoom box—
+                                       value is an index into the active colortable.
+tBarColor            Color and pattern information for active title bar.
+pattern                  bits 15-8     Defines pattern oftitle bar.
+                                       00 = Solid
+                                       01 = Dithered
+                                       02 = Lined
+patternColor             bits 7-4      Color of pattern—valueis an index into the active
+                                       color table.
+backColor                bits 3-0      Background color—valueis an index into the active
+                                       color table.
+
+
+
+
+E-72      Apple IIGS Toolbox Reference, Volume 3
+

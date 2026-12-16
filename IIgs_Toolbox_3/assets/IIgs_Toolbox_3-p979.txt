@@ -1,0 +1,39 @@
+/* Template for static text in main window */
+resource   rControlTemplate   (PictureTextID)     {
+      PictureTextID,              /* control id */
+      {2,4,48,460},               /* control rectangle */
+      StatTextControl {           /* control type */
+             ctlInactive,         /* flag */
+              fCtlProcRefNotPtr+RefIsResource,
+                                  /* more flags */
+             0,                   /* ref con */
+             PictureTextID        /* title ref */
+
+
+
+
+/* The static text for List window */
+resource rTextForLETextBox2     (PictureTextID)       {
+      "You can also make picture controls. Pictures are collections of
+      "QuickDraw commands that are all drawn at once. They can contain "
+      "most any drawing command including text,           color,   and special "
+      "fonts."
+
+
+
+
+resource rControlTemplate     (Picl)   {
+     Picl,                        /* control id */
+     {50,2,150,202},              /* control rectangle */
+     PictureControl { {           /* control type */
+           ctlInactive,           /* flag */
+             fCtlProcRefNotPtr+RefiIsResource,
+                                  /* more flags */
+             0,                   /* ref con */
+             Picl                 /* title ref */
+
+
+
+
+                                           Appendix G Toolbox Code Example     G-43
+

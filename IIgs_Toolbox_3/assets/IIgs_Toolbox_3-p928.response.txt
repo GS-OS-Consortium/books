@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 928
+folio: "F-20"
+---
+
+:::{record} Pen state record
+:label: fig-pen-state
+- ["$00", long, psPenLoc, "Point specifying pen location"]
+- ["$04", long, psPenSize, "Point specifying pen size"]
+- ["$08", word, psPenMode, "Pen mode"]
+- ["$0A", three bytes, psPenPat, "Pen pattern"]
+- ["$2A", four words, psPenMask, "Pen mask"]
+:::
+
+### Clarification
+
+QuickDraw pictures are described by a series of QuickDraw operation codes specifying the commands by which the picture was created. When these pictures are stored as data structures, the actual picture data (the operation codes) is preceded by control information, some of which may be of interest to {iigs}`Apple IIGS` developers. Figure F-2 shows some of this control information. Note that the layout of this control information is subject to change.
+
+:::{record} QuickDraw picture header
+:label: fig-quickdraw-picture-header
+- ["$00", word, picSCB, "Picture's scan line control byte (high byte is 0)"]
+- ["$02", three bytes, picFrame, "Picture's boundary rectangle"]
+- ["$0A", word, picVersion, "Version number for picture"]
+:::

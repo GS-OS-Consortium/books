@@ -1,0 +1,35 @@
+Errors               None
+
+                     extern pascal Word PopUpMenuSelect (selection,
+
+                                      currentLeft,     currentTop,       flag,
+                                      menuHandle);
+
+
+                     Word             selection,    currentLeft,        currentTop,       flag;
+                     Long             menuHandle;
+
+selection            Defines the current selection in the menu.Setto 0 if no item is
+                     currently selected. The initial value is the default value for the menu,
+                     andit is displayed in the pop-up rectangle of unselected menus. You
+                     specify an item byits ID, thatis, its relative position within the array
+                     of items for the menu. If you pass an invalid item ID, then no item is
+                     displayed in the pop-up rectangle.
+currentLeft, currentTop
+                     Define the left edge of the pop-up menu andthetop ofthe current
+                     selection, in global coordinates.
+
+flag                 Flag word forthetoolcall. Bits are defined as follows:
+Reserved                  bits 15-7     Mustbesetto 0.
+type2                     bit 6         Indicates whether pop-up menuis type 1 ortype2.
+                                        0 = Type 1 menu (no white space added)
+                                        1 = Type 2 menu (white space added)
+Reserved                  bits 5-0      Mustbesetto 0.
+menuHandle           The handle of the pop-up menu. The Menu Managerreturnedthis value
+                     to your application from NewMenu of NewMenu2.
+
+
+
+
+ 37-28      Apple IIGS Toolbox Reference, Volume 3
+

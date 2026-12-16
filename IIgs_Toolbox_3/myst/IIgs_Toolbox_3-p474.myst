@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 474
+folio: "45-2"
+---
+
+### About the Resource Manager
+
+The Resource Manager provides applications access to **resources**, which can contain such items as menus, fonts, and icons. Most basically, a resource is a formatted collection of data. The Resource Manager does not know the format or content of any given resource. Your application can define the content of its resources or may use standard resources defined by the system. Resource Manager facilities allow applications to create, use, and manipulate these resources.
+
+Generally, your program will access the Resource Manager indirectly, as a result of using other tool sets, such as the Window Manager or Control Manager, that use resources. However, if your program manages its own resources, it will have to issue some Resource Manager calls directly. Further, you may want to write a program that creates and edits resources. Such a program would make thorough use of Resource Manager tool calls.
+
+The following list summarizes the capabilities of the Resource Manager. The tool calls are grouped according to function. Later sections of this chapter discuss resources in greater detail and define the precise syntax of the Resource Manager tool calls.
+
+:::{grid}
+| Routine | Description
+| *Housekeeping routines* |
+| ResourceBootInit | Called only by the Tool Locator—must not be called by an application
+| ResourceStartUp | Informs the Resource Manager that an application wants to use its facilities
+| ResourceShutDown | Informs the Resource Manager that an application is finished using resource tool calls
+| ResourceVersion | Returns the Resource Manager version number
+| ResourceReset | Called only when the system is reset—must not be called by an application
+| ResourceStatus | Returns the operational status of the Resource Manager
+:::

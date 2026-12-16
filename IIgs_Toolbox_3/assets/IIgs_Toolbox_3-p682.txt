@@ -1,0 +1,32 @@
+TEShutDown          $0322
+
+Frees memory used by TextEdit, not including memory used by individual TextEdit
+records. It is the programmer’s responsibility to issue the TEKi11 toolcall at the end of
+processing for each TextEdit record. Every application that uses TextEdit mustissue this
+call before exiting. During applicationinitialization, applications that use TextEdit must
+issue the TEStartUptool call before any other TextEdit calls.
+
+Parameters
+
+Stack before call
+
+
+    | Previous contents |
+
+                         }        cs
+Stack after call
+
+
+    | Previous contents |
+    |                    |        <—SP
+
+
+Errors              $2202      teNotStarted                TextEdit has not been started.
+
+C                   extern pascal void TEShutDown();
+
+
+
+
+49-64 Apple IIGs Toolbox Reference, Volume 3
+

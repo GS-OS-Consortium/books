@@ -1,0 +1,7 @@
+---
+title: ""
+pdf_page: 884
+folio: "E-54"
+---
+
+**itemRefArray** Array of references to the items in the menu. The `itemRefType` bits in `menuFlag` indicate whether the entries in the array are pointers, handles, or resource IDs. Note that all array entries must be of the same reference type. The last entry in the array must be set to $00000000.

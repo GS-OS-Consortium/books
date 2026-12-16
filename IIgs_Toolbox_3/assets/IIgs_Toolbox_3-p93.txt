@@ -1,0 +1,43 @@
+MakeThisCtlTarget                   $2810
+
+Makesthe specified control the target. You specify the control that is to become the
+target control by passing its handle to this routine. This call will work for both active and
+inactive windows.
+
+Both affected controls (the old and newtargets) receive ct lChangeTarget messages
+from the Control Manager.
+This call is valid only for extended controls.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+    - ctlToBeTarget -              Long—Handle to control to be madethetarget
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents
+
+                                   <—SP
+
+
+
+Errors              $1007       notExtendedCctlError Action valid only for extended
+                                                     controls.
+                    $1008       canNotBeTargetError Specified control cannot be
+                                                     madethetarget.
+
+C                   extern pascal void MakeThisCtlTarget (ctlToBeTarget) ;
+
+                    Handle         ctlToBeTarget;
+
+
+
+
+                                                         Chapter 28 Control Manager Update      28-33
+

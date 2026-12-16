@@ -1,0 +1,36 @@
+DrawInfoBar                 $550E
+
+Redrawsthe information bar of the window specified by grafPortPtr. The routine that
+redrawstheinterior of the information baris specified by the winfoDefProcfield of the
+paramList passed to NewWindow whenthe windowis created. The Window Manager
+automatically clips the drawing in the information bar to the dimensions of the
+information bar and tothe visible region of the window.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -     grafPortPtr       -       Long—Pointer to GrafPort for window
+                                        <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                               |   <—SP
+
+
+Errors                   None
+
+C                        extern pascal void DrawInfoBar(grafPortPtr) ;
+
+                         Pointer        grafPortPtr;
+
+
+
+
+ 52-26         Apple IIGs Toolbox Reference,Volume3
+

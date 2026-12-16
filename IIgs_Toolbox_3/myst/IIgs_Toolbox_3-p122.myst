@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 122
+folio: "28-62"
+---
+
+#### Pop-up control template
+
+Figure 28-9 shows the template that defines a pop-up control. For more information about pop-up controls, see “Pop-up Control” earlier in this chapter.
+
+:::{record} Control template for pop-up controls
+:label: fig-28-9
+- ["$00", word, pCount, "Parameter count for template: 9 or 10"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", Rectangle, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "popUpControl=$87000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", word, titleWidth, "Width in pixels of title string area"]
+- ["$1C", long, menuRef, "Reference to menu definition"]
+- ["$20", word, initialValue, "Item ID of initial item"]
+- ["$22", long, "*colorTableRef", "Reference to color table for control (optional)"]
+:::

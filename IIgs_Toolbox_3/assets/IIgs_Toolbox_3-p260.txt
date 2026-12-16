@@ -1,0 +1,47 @@
+itemID            Uniqueidentifier for the menu item. See Chapter 13, “Menu Manager,”
+                  in Volume1 of the Toolbox Reference for information on valid values
+                  for itemID.
+itemChar, itemAltChar
+                  Thesefields define the keystroke equivalents for the menu item. The
+                  user can select the menu item by pressing the Commandkeyalong with
+                  the key corresponding to oneof these fields. Typically, these fields
+                  contain the uppercase and lowercase ASCII codes for a particular
+                  character. If you have only a single key equivalence,set both fields
+                  with that value.
+
+itemCheck         Defines the character to be displayed nextto the item whenit is
+                  checked.
+itemFlag          Bit flags controlling the display attributes of the menu item. Valid
+                  values for itemFlag are
+
+titleRefType          bits 15-14 Defines the type ofreference in itemTitleRef.
+                                 00 = Reference is by pointer
+                                 01 = Referenceis by handle
+                                 10 = Reference is by resource ID
+                                 11 = Invalid value
+Reserved              bit 13     Mustbesetto 0.
+shadow                bit 12     Indicates item shadowing.
+                                 0 = No shadow
+                                 1 = Shadow
+outline               bit 11     Indicates item outlining.
+                                 0 = Notoutlined
+                                   1 = Outlined
+Reserved               bits 10-8   Mustbesetto 0.
+disabled               bit 7       Enables or disables the menu item.
+                                   0 = Item enabled
+                                     = Item disabled
+divider                bit 6       Controls drawing divider below item.
+                                   0 = No divider bar
+                                   1 = Divider bar
+XOR                    bit 5       Controls how highlighting is performed.
+                                   0 = Do not use XORto highlightitem
+                                   1 = Use XORto highlight item
+Reserved               bits 4-3    Mustbesetto 0.
+underline              bit 2       Controls item underlining.
+                                   0 = Do not underline item
+                                   1 = Underline item
+
+
+
+37-16    Apple IIGs Toolbox Reference, Volume3
+

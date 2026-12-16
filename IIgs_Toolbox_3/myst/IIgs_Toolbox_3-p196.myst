@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 196
+folio: "29-8"
+---
+
+::::{routine} $2005 RemoveFromRunQ
+Removes the specified run item from the run queue.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, runItemPtr, "Pointer to run item to remove"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void RemoveFromRunQ (runItemPtr) ;
+
+Pointer            runItemPtr;
+:::
+::::

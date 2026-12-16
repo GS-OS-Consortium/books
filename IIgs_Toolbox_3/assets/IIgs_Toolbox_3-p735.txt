@@ -1,0 +1,48 @@
+TESetText                 $0B22
+
+Replaces the text in a TextEdit record, including style information, with supplied text and
+style data. Your program supplies the text and style information, along with the
+TERecordfor the TextEdit record. TESet Text then replaces any existing text and style
+information in the record with the supplied data. For TextEdit controls, TESet Text then
+invalidates the entire display rectangle (the screen will be redrawn on the next update
+event). For TextEdit records that are not controls, TESet Text redraws the screen
+immediately.
+
+Supplied style information must be formatted in a TEFormat structure.
+
+Parameters
+
+Stack before call
+
+
+           Previous contents
+
+            textDescriptor               Word—Formatoftext stored at textRef
+
+       -        textRef        -         Long—Reference to the input text
+
+       -       textlength      -         Long—Length of the buffer referred to by textRef
+            styleDescriptor              Word—Typeof reference stored in styleRef
+       ~       StyleRef        -         Long—Reference to TEFormat structure defining style
+
+       -         teH           -         Long—Handle of TERecord in memory; NILfor active record
+                                         <—SP
+
+Stack after call
+
+
+   | Previous contents |
+   |                               |     <—SP
+
+
+Errors                    $2202         teNotStarted             TextEdit has not been started.
+                          $2203        teInvalidHandle           The teH parameter doesnotrefer
+                                                        to a valid TERecord.
+                          $2204     teInvalidDescriptor Invalid descriptor value specified.
+                          Memory Managererrors          Returned unchanged.
+
+
+
+
+                                                                    Chapter 49 TextEdit Tool Set 49-117
+

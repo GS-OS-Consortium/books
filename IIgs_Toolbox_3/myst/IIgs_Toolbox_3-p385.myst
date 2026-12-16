@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 385
+folio: "40-43"
+---
+
+::::{routine} $051A SeqReset
+Resets the Note Sequencer. {call}`SeqReset` is called when the {iigs}`Apple IIGS` system is reset. All internal notes presently being played are turned off.
+
+:::{important}
+This call must not be made by an application.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{c}
+extern pascal void SeqReset ();
+:::
+::::

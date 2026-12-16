@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 476
+folio: "45-4"
+---
+
+*Resource file routines*
+
+**CreateResourceFile:** Creates and initializes a resource file
+**OpenResourceFile:** Opens a resource file for access by the Resource Manager
+**CloseResourceFile:** Closes an open resource file
+**UpdateResourceFile:** Writes all in-memory resource changes to the appropriate resource file, making those changes permanent
+**GetCurResourceFile:** Returns the file ID of the current resource file
+**SetCurResourceFile:** Sets the current resource file
+**SetResourceFileDepth:** Sets the number of resource files that the Resource Manager will search when locating a specific resource
+**GetOpenFileRefNum:** Returns the GS/OS file reference number for an open resource file
+**HomeResourceFile:** Returns the file ID of the resource file that contains a specified resource
+**GetMapHandle:** Returns the handle of a resource map for an open resource file
+
+*Application-switching routines*
+
+**GetCurResourceApp:** Returns the user ID of the application currently using the Resource Manager
+**SetCurResourceApp:** Sets the user ID of the application now using the Resource Manager

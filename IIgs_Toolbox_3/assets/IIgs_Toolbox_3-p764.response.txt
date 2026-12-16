@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 764
+folio: "51-10"
+---
+
+:::{table} Table 51-2 Tool set dependencies [continued]
+| Tool set and number | Dependencies
+| --- | ---
+| Print Manager (#19) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>Window Manager (#14)<br>Menu Manager (#15)<br>Control Manager (#16)<br>QuickDraw II Auxiliary (#18)<br>LineEdit Tool Set (#20)<br>Dialog Manager (#21)<br>Font Manager (#27)<br>List Manager (#28)
+| LineEdit Tool Set (#20) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>QuickDraw II Auxiliary (#18) (for Text 2 items only)<br>Scrap Manager (#22)<br>Font Manager (#27) (for Text 2 items only)
+| Dialog Manager (#21) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>Window Manager (#14)<br>Menu Manager (#15)<br>Control Manager (#16)<br>QuickDraw II Auxiliary (#18) (for Text 2 items only)<br>LineEdit Tool Set (#20)<br>Font Manager (#27) (for Text 2 items only)
+:::
+
+:::{note} Note: QuickDraw II Auxiliary uses the Font Manager in its picture-drawing routines. For proper operation, you should start the Font Manager before using the QuickDraw II Auxiliary picture routines; however, the picture routines will not fail if the Font Manager is not present.
+:::

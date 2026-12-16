@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 617
+folio: "48-41"
+---
+
+::::{routine} $1217 SFShowInvisible
+Controls the display of invisible files. When the Standard File Operations Tool Set
+initializes itself, invisible files are not displayed and are not passed to filter procedures.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, invisibleState, "Flag: 1 = display invisible files; 0 = no display (default)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, oldState, "Previous setting of invisible flag"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal word SFShowInvisible (invisibleState) ;
+
+      Word         invisibleState;
+:::
+::::

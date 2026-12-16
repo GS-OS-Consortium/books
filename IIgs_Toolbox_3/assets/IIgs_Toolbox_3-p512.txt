@@ -1,0 +1,46 @@
+CreateResourceFile                       S09I1E
+
+Initializes a resource fork with no resources. If necessary, CceateResourceFile
+creates the file to contain the resource fork. The specific actions performed bythis call
+depend onthestate of the specified inputfile.
+No file of specified name                      Createfile with specified auxType, fileType,
+                                               fileAccess, and fileName. Create andinitialize
+                                                resource fork.
+File with no resource fork                      Create andinitialize resource fork.
+File with empty resource fork                   Initialize resource fork.
+File with nonempty resource fork                Retum resForkUsed error.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -        QuxType        -       Long—GS/OSauxiliary file type (used only if file does not exist)
+                fileType                Word—GS/OSfile type (used only if file does not exist)
+               fileAccess               Word—GS/OSfile access (used onlyif file does not exist)
+        -      fileName         -       Long—Pointer to GS/OSclass 1 input pathnamefor resourcefile
+                                        <—SP
+
+Stack aftercall
+
+
+    | Previous contents |
+    |                               |   <—SP
+
+
+
+Errors                      $1E01     resForkUsed                 Resource fork not empty.
+                            GS/OSerrors                           Returned unchanged.
+C                           extern pascal void CreateResourceFile (auxType,
+                                        fileType,     fileAccess,       fileName) ;
+
+                            Long        auxType,     fileName;
+                            Word        fileType,     fileAccess;
+
+
+
+
+4540          Apple IIGS Toolbox Reference, Volume 3
+

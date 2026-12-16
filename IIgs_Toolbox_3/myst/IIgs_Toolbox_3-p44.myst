@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 44
+folio: "27-4"
+---
+
+## Uses of the ACE Tool Set
+
+Software often includes sound effects, music, or speech. The problem with digitized sound is that it requires considerable storage space. A faithful monophonic digitization of 30 seconds of an FM radio signal occupies nearly a megabyte (MB) of disk space. A user might be somewhat reluctant to use a program that occupies so much space only to achieve sound effects. The ACE Tool Set provides you with the means to compress digitized sound signals to minimize this problem.
+
+ACE presently supports **Adaptive Differential Pulse Code Modulation** (ADPCM). This compression method assumes that audio signals tend to be relatively smooth and continuous. If the amplitude (loudness) of a typical audio signal is plotted against time, the graph is relatively smooth compared to a spreadsheet, a text document, or other typical files that may contain arbitrarily distributed byte values. As a result, it is possible to compute the probable value of the next sample in the signal. ADPCM uses a static model of what the change between any given value and the next is likely to be and a dynamic model of what the next actual change should be, based on the values last observed. ADPCM examines the next signal to compare its predictions against the observed value and then encodes the difference between its prediction and the actual value.
+
+ADPCM relies on the relative predictability of audio signals. If the changes in an audio signal are too great or sudden, ADPCM records an erroneous value. In general, a certain statistically predictable amount of error appears in any signal that is compressed by this method. The errors appear not as distortions of the quality of the sound but as pink noise, or hiss, much like the hiss on ordinary cassette recordings. Thus, although ADPCM compression is suitable for many sound-compression tasks, particularly for sound effects or speech in games or business software, it is not the best choice for very high-fidelity reproduction. A signal compressed by the ADPCM method is likely to be too noisy for use in professional audio, such as film soundtrack recording.

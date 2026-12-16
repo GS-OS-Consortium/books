@@ -1,0 +1,44 @@
+SFReScan $1317
+
+Forces the system to rebuild and redisplay the currentlist of files. Your program may
+specify a newfile typelist or filter procedure.
+
+Makethis call only while SFpGet File, SFPGetFile2, Of SFPMult iGet2 is running,
+and only from within a dialog hook routine (for information on dialog hook routines, see
+the description of SFPGet File in Chapter 22, “Standard File Operations Tool Set,” in
+Volume2 of the Toolbox Reference).
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        — filterProcPtr         —-        Long—Pointerto filter procedure; NIL for no change
+
+        —       typelistPtr     -         Long—Pointerto typelist record; NIL for no change
+                                          <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                                |    <—SP
+
+
+Errors                    $1706          badCall                  SFPGetFile, SFPGetFile2,
+                                                                  and SFPMultiGet2 are not
+                                                                  active.
+
+C                             extern pascal void SFReScan(filterProcPtr,
+                                           typeListPtr) ;
+
+                              Pointer      filterProcPtr,     typeListPtr;
+
+
+
+
+ 4840          Apple IIGs Toolbox Reference, Volume 3
+

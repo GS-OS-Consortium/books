@@ -1,0 +1,44 @@
+= The Window Manager now uses the same default desktop drawing schemeas the
+  Finder. When the Window Managerstarts up,it looks for a DeskMessageCall in the
+   message center. This DeskMessageis formatted as follows:
+
+ $00 -                    4
+       —      Reserved    — Long—Used by message center
+
+ S04;       messageType   —| Word—Messagetype; mustbe setto $0002
+ $06         drawType     —| Word—Indicates content of drawData
+
+ $08 :       drawData         : Array—Data for desktop; type specified in drawType
+     l                        J
+
+
+
+
+         drawType         The type of data stored in drawData.
+                          0                Pattern information
+                          1                Picture information
+
+         drawData         The pattern or picture data for the desktop image.If
+                          drawType is set to 0, then drawData contains 32 bytes of
+                          pattern data. The pattern defines 64 pixels arranged in an 8-by-8
+                          array. In 320 mode, 4 bits are needed for each pixel; in 640
+                          mode, the system requires 2 bits per pixel. The system usesthis
+                          pattern to seed the desktop image.
+                          If drawType is set to 1, then drawData contains 32,000 bytes
+                          of picture data; the system copies this data directly to screen
+                          memory. See Chapter 16, “QuickDraw II,” in Volume 2 of the
+                          Toolbox Reference for details on pattern or picture images.
+   By loading a correctly formatted DeskMessageinto the message center, your
+   program can set a custom desktop image.
+a The Window Manager now supports a new entry point, TaskMasterDA,thatallows
+  desk accessories to use TaskMaster. Previously, desk accessories could not rely on
+  TaskMaster, because they had to work with applications that do not use TaskMaster.
+  Desk accessories obtain the data for their task record from the Desk Manager.
+  TaskMaster processes task records for desk accessories in the same waythatit
+    processes application task records.
+
+
+
+
+ 524       Apple IIGS Toolbox Reference,Volume 3
+

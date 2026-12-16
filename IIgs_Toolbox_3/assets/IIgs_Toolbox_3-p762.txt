@@ -1,0 +1,47 @@
+Tool set dependencies
+
+Although start UpToo1s handlesthe orderof tool startup for you, it does not manage
+tool set dependencies. It is your responsibility to specify all tool sets required to ensure
+correct system operation. Table 51-2 documents current tool set dependencies.
+
+=   Table 51-2 Tool set dependencies
+
+Tool set and number                Dependencies
+
+Tool Locator (#01)                 No dependencies; alwaysstartedfirst
+Memory Manager(#02)                Tool Locator (#01)
+Miscellaneous ToolSet (#03)        Tool Locator (#01)
+                                   Memory Manager(#02)
+QuickDraw II (#04)                 Tool Locator (#01)
+                                   Memory Manager(#02)
+                                   Miscellaneous Tool Set (#03)
+Desk Manager (#05)                 Tool Locator (#01)
+                                   Memory Manager(#02)
+                                   Miscellaneous Tool Set (#03)
+                                   QuickDraw II (#04)
+                                   Event Manager (#06)
+                                   Window Manager(#14)
+                                   Menu Manager(#15)
+                                   Control Manager (#16)
+                                    LineEdit Tool Set (#20)
+                                    Dialog Manager (#21)
+                                   Scrap Manager (#22)
+Event Manager (#06)                Tool Locator (#01)
+                                    Memory Manager(#02)
+                                   Miscellaneous Tool Set (#03)
+Scheduler (#07)                    Tool Locator (#01)
+                                Memory Manager(#02)
+                                Miscellaneous Tool Set (#03)
+ Sound Tool Set (#08)           Tool Locator (#01)
+                                Memory Manager(#02)
+                                Miscellaneous Tool Set (#03)
+ Apple Desktop Bus ToolSet (#09)
+                                Tool Locator (#01)
+ SANE Tool Set (#10)               Tool Locator (#01)
+                                   Memory Manager(#02)
+ Integer Math Tool Set (#11)       Tool Locator (#01)
+                                                                                    [continued]
+
+
+51-8      Apple IIGs Toolbox Reference, Volume 3
+

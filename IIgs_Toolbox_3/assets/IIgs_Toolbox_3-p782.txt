@@ -1,0 +1,41 @@
+=       Table 52-1 Standard alert window sizes
+
+size value             Height 320         Width 320          Height 640        Width 640
+
+1 ($31)                46                  152               46                200
+2 ($32)                62                  176               54                228
+3 ($33)                62                  252               62                300
+4 ($34)                90                  252               72                352
+5 ($35)                54                  252               46                400
+6 ($36)                62                  300               54                452
+7 ($37)                80                  300               62                500
+8 ($38)                108                 300               72                552
+9 ($39)                134                 300               80                600
+iconSpec                    A variable-length block that specifies the type of icon to be displayed
+                            in the alert window.Valid valuesfor the first byte lie in the range from
+                            0 through 9 ($30 through $39) and havethe following meanings:
+                            0 ($30)              Noicon
+                            1 ($31)              Custom icon; followed by an icon specification, as
+                                                 shown below
+                            2 ($32)              Stop icon
+                            3 ($33)              Note icon
+                            4 ($34)              Caution icon
+                            5 ($35)              Disk icon
+                            6 ($36)              Disk swap icon
+                            7-9 ($37-$39)        Reserved
+                            If the first byte of iconSpec has value other than 1 ($31), then the
+                            field consists only of that byte. If the first byte is set to 1 ($31), then
+                            it must be followed by an icon specification.
+
+
+
+    +       imagePtr         - Long—Pointerto image data
+
+    —      dmageWidth        —4 Word—Widkth in bytes of the image data
+           imageHeight       — Word—Heightin scanlines of the image data
+
+
+
+
+52-8        Apple IIGS Toolbox Reference,Volume 3
+

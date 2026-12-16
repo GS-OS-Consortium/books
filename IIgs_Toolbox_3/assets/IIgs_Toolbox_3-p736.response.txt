@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 736
+folio: "49-118"
+---
+
+```c
+extern pascal void TESetText (textDescriptor,
+                textRef, textLength, styleDescriptor,
+                styleRef, teH);
+
+Long            textRef, textLength, styleRef, teH;
+Word            textDescriptor, styleDescriptor;
+```
+
+**textDescriptor** The format of the new text for the record, and the type of reference stored in *textRef*.
+
+**Reserved** bits 15–5 Must be set to 0.
+
+**refFormat** bits 4–3 Defines the type of reference stored in *textRef*.
+00 = *textRef* is a pointer to the text; *textLength* contains the length of the buffer (in bytes)
+01 = *textRef* is a handle to the text; *textLength* is ignored
+10 = *textRef* is a resource ID for the text; *textLength* is ignored
+11 = Invalid value
+
+**dataFormat** bits 2–0 Defines the format of the text.
+000 = Pascal string (resource type of `rPString`, `$8006`)
+001 = C string (resource type of `rCString`, `$801D`)
+010 = Class 1 GS/OS input string (resource type of `rC1InputString`, `$8005`)
+011 = Class 1 GS/OS output string (resource type of `rC1OutputString`, `$8023`)
+100 = Text formatted for input to LineEdit `LETextBox2` tool call (resource type of `rTextForLETextBox2`, `$800B`)—see Chapter 10, “LineEdit Tool Set,” in *Volume 1 of the Toolbox Reference* for details; style data in the text overrides that specified by *styleRef*
+101 = Unformatted text block (resource type of `rText`, `$8016`)
+110 = Invalid value
+111 = Invalid value
+
+**textLength** Length of the text referenced by *textRef*. This field is valid only for reference types that do not contain length data (see *textDescriptor*). For other types of references, this field is ignored.

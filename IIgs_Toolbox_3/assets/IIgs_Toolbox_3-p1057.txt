@@ -1,0 +1,46 @@
+most significant bit: The binary digit      movable: A memory block attribute,
+in a numberordata byte that                 indicating that the Memory Manageris
+contributes the largest quantity to the     free to move the block. Opposite of
+value of the number; usually written at     fixed. Only position-independent
+the left end of the number. For             program segments maybe in movable
+example, in the binary number 10110         memory blocks. A block is made
+(decimal value 22), the leftmost bit has    movable orfixed through Memory
+the decimal value 16 (24). Compare          Managercalls.
+least significant bit.
+                                           move: To changethe location of a
+mouse: A small device you move             memory block. The Memory Manager
+around ona flat surface next to your       may moveblocksto consolidate
+computer. The mousecontrols a              memory space.
+pointer on the screen whose
+movements correspond to those of the       MPW: See Macintosh Programmer’s
+                                           Workshop.
+mouse. You use the pointerto select
+Operations, to move data, and to draw      nanosecond (ns): One-billionth of
+with in graphics programs.                 a second.
+mouse button: The button on the top        native mode: The 16-bit operating
+of the mouse. In general, pressing the     configuration of the 65C816
+mouse button initiates some action on      microprocessor.
+whateveris under the pointer, and
+releasing the button confirms the          nibble: A unit of data equal to half a
+action. Compare button.                    byte, or fourbits. A nibble can hold any
+                                           value from 0 to 15.
+mouse-downevent: An event
+generated whenthe userpresses the          NOT:A unary logical operator that
+mouse button.                              produces a TRUEresultif its operandis
+                                           false, and a FALSEresultif its operand
+mouse event: An event generated            is true. Compare AND, exclusive OR,
+whenthe userpresses andreleases the        OR.
+mouse button. A mouse-down eventis
+generated whenthe user presses the
+mouse button. A mouse-up eventis
+generated whenthe userreleases the
+mouse button.
+mouse-up event: An event generated
+whentheuserreleases the mouse
+button.
+
+
+
+
+                                                                           Glossary   GL-25
+

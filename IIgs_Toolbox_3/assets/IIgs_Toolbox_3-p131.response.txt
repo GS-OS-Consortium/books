@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 131
+folio: "28-71"
+---
+
+#### Size box control template
+
+Figure 28-15 shows the template that defines a size box control.
+
+:::{record} Control template for size box controls
+:label: fig-28-15
+- ["$00", word, pCount, "Parameter count for template: 6 or 7"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "growControl = $88000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, colorTableRef, "Reference to color table for control (optional)"]
+:::
+
+Defined bits for `flag` are
+
+**Reserved** | bits 15–8 | Must be set to 0.
+---|---|---
+**ctlInvis** | bit 7 | 0 = Visible, 1 = Invisible.
+**Reserved** | bits 6–1 | Must be set to 0.
+**fCallWindowMgr** | bit 0 | 0 = Just highlight control,<br>1 = Call GrowWindow and SizeWindow to track this control.

@@ -1,0 +1,31 @@
+theOpCode          Onreturn from thefilter routine, this field contains an operation code
+                   indicating what TextEdit is to do next and howit is to interpret
+                   the KeyRecord.
+opNormal               $0000       TextEdit performs its standard processing on the
+                                   character stored in the location referred to by
+                                   theInput Handle, according to the value
+                                   of theModifiers
+opNothing              $0001       TextEdit ignores the keystroke
+opReplaceText          $0002       TextEdit inserts the text referred to by
+                                   theInput Handle in place of the currentselection in
+                                   the record;if there is no current selection, TextEdit
+                                   inserts the text at the current insertion point; if the
+                                   size of the InputHandle is 0, TextEdit deletes the
+                                   current selection and inserts nothing
+opMoveCursor           $0003       TextEdit moves the cursor to the location specified
+                                   by cursorOffset
+opExtendCursor         $0004       TextEdit extends the current selection from its anchor
+                                   pointto the location specified by cursoroffset
+opCut                  $0005       TextEdit copies the current selection to the
+                                   Clipboard and then clears the selection
+opCopy                 $0006       TextEdit copies the current selection to the
+                                   Clipboard
+opPaste                $0007       TextEdit inserts the contents of the Clipboard in
+                                   place of the current selection
+opClear                $0008       TextEdit clears the current selection
+
+
+
+
+49-54    Apple Ilcs Toolbox Reference, Volume 3
+

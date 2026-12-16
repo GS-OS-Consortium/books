@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 960
+folio: "G-24"
+---
+
+```code
+resource rControlTemplate (Check3) {
+       Check3,                         /* control id */
+       {BLine1+20, LeftEdge3,0,0},
+                                       /* control rect */
+       CheckControl { {                /* control type */
+             0,                        /* flag */
+               fCtlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                       /* more flags */
+              0,                       /* ref con */
+              Check3,                  /* title ref */
+              0,                       /* initial value */
+              0,                       /* color table not used */
+              {"G","g",0,0}            /* key equiv */
+       }}
+};
+
+resource rpString (Check3) {
+       "Check Three      (G)"
+};
+
+resource rControlTemplate (Check4) {
+      Check4,                          /* control id */
+       {BLine1+30, LeftEdge3,0,0},
+                                       /* control rect */
+       CheckControl { {                /* control type */
+               0,                      /* flag */
+               fCtlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                       /* more flags */
+               0,                      /* ref con */
+               Check4,                 /* title ref */
+               1,                      /* initial value */
+               0,                      /* color table not used */
+               {"H","h",0,0}           /* key equiv */
+       }}
+};
+
+resource rpString (Check4) {
+       "Check Four     (H)"
+};
+```

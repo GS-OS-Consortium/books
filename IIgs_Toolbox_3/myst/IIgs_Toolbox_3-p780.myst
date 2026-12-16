@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 780
+folio: "52-6"
+---
+
+#### Alert windows
+
+The new `AlertWindow` call (described in “New Window Manager Calls” later in this chapter) can be used to create **alert windows** that display important messages for the user. An alert window is similar to a modal dialog box. It requires the user to click a button in the window before doing anything else, and so provides a useful way to communicate vital messages such as warnings or error reports. The call does all the work of creating and displaying the window and contents of the alert window, and it returns the ID of the button that the user clicks.
+
+The `AlertWindow` call accepts a reference to an ASCII string that contains its message, and it also accepts a reference to an array of substitution strings. The substitution strings can be any of seven standard strings (such as “OK,” “Continue,” and so on) or can be specified by the application and stored in the buffer to which the substitution-string pointer refers. The format of the `AlertWindow` input string is shown in Figure 52-1.
+
+:::{record} AlertWindow input string layout
+:label: fig-alertwindow-input-string-layout
+- ["$00", long, size, "Block"]
+- ["$xx", long, iconSpec, "Block"]
+- ["$xx", byte, separator, "Byte"]
+- ["$xx", long, messageText, "Character array"]
+- ["$xx", byte, sep, "Byte"]
+- ["$xx", long, buttonStrings, "Character array"]
+- ["$xx", byte, terminator, "Byte"]
+:::

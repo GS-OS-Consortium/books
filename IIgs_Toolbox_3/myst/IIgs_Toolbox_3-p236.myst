@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 236
+folio: "36-4"
+---
+
+An out-of-memory routine must be preceded by a header formatted as shown in Figure 36-1.
+
+:::{record} Out-of-memory routine header
+:label: fig-out-of-memory-routine-header
+- ["$00", long, Reserved, "Used by system as link to next queue item"]
+- ["$04", word, version, "Must be set to 0"]
+- ["$06", word, signature, "Header signature, to ensure integrity—set to $A55A"]
+:::
+
+**version:** Allows the system to discriminate between current and future types of out-of-memory routines. Must be set to 0.
+
+**signature:** Used by the system to ensure that the header is well formed. The value of this field must be $A55A.
+
+The out-of-memory routine code must immediately follow the `signature` word. If the Memory Manager finds an invalid header for any out-of-memory routine, it terminates with a system death error code of $0209.
+
+When the out-of-memory routine gets control, the Memory Manager will have formatted the input stack as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [long, bytesNeeded, "Number of bytes the Memory Manager needs"]
+- [word, stage, "Flag word indicating stage of low-memory condition"]
+- [three bytes, RTLAddr, "Return address"]
+- sp
+:::

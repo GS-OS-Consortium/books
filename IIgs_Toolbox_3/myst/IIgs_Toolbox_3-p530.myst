@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 530
+folio: "45-58"
+---
+
+::::{routine} $101E MarkResourceChange
+Instructs the Resource Manager to write the specified resource to disk the next time its resource file is updated. Your program specifies the type and ID of the resource to be marked as changed.
+
+Use this call when you want to make permanent the in-memory changes you have made to a resource.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, changeFlag, "Boolean; TRUE for changed, FALSE for not changed"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+:::
+
+:::{c}
+extern pascal void MarkResourceChange (changeFlag,
+      resourceType, resourceID);
+
+Word          changeFlag, resourceType;
+Long          resourceID;
+:::
+::::

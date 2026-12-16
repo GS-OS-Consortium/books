@@ -1,0 +1,53 @@
+{7% Wek i tek IKK KI KK I KK KK IKK KK IK HK KK KK IKKE KKK KKKKKKKKKK KKK KKK KK KKK
+
+
+
+
+    OpenThisWindow
+
+
+    This routine either opens the specified window or makes it active
+    if it is already open.
+
+
+    If it is not open,      we open it with NewWindow2 invisibly,          adjust the
+    window's    location,   and then show and select the window.
+
+
+
+
+{   ID values    for controls   in the main window are assumed here to be             from
+{   1...n
+{
+{*XKK KK kK KKK KKK Kk kK kkk kkk kkk kkk kkk kkk kkk kkk KK RK KK RK KK KK KR RK KKK KKK}
+
+procedure OpenThisWindow              (CtlID   :    integer);
+       begin
+                if WindowList[(CtlID]      = NIL then
+                       begin
+                               WindowList(CtlID]       :=
+                                      NewWindow2 (NIL,
+                                      0,
+                                      @DrawThisWindow,
+                                      NIL,
+                                      2,
+                                     Ref (POINTER (MainWindowID+CtlID) ),
+                                     rWindParaml) ;
+                               if CtlID < ProglID then
+                                     begin
+                                             MoveWindow      (50+8*StaggerCount,
+                                                      50+8*StaggerCount,
+                                                      WindowList (Ct1ID] ;
+                                             StaggerCount       := StaggerCount+tl;
+                                     end;
+                               ShowWindow (WindowList [CtlID));
+                               SelectWindow (WindowList [CtlID] );
+                      end
+                else SelectWindow (WindowList [(CtlLID]);
+       end;
+
+
+
+
+                                                   Appendix G Toolbox Code Example    6-95
+

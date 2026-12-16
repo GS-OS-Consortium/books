@@ -1,0 +1,47 @@
+fRightJustifyResult
+                        bit 0       Controls result justification.
+                                    0 = Left-justify theselection t it LleWidth pixels
+                                    from the left of the pop-up rectangle
+                                    1 = Right-justify the selection
+
+Defined bits for moreFlags are
+fCtlTarget              bit 15      Mustbesetto 0.
+fCtlCanBeTarget         bit 14      Mustbesetto 0.
+fCtlWantEvents          bit 13      Mustbeset to 1 if the pop-up menu has any
+                                    keystroke equivalents defined.
+fCtlProcRefNotPtr
+                        bit 12      Must besetto 1.
+£CtlTellAboutSize
+                         bit 11     Mustbesetto 0.
+Reserved                bits 10-5   Mustbesetto 0.
+Color table reference   bits 4-3    Defines type of reference in colorTableRef. (The
+                                    color table for a menu is described in Chapter 13,
+                                    “Menu Manager,” in Volume1 of the Toolbox
+                                    Reference.)
+                                    00 = Color table reference is by pointer
+                                    01 = Color table reference is by handle
+                                    10 = Colortable reference is by resource ID (resource
+                                    type of rct1ColorTbl, $800D)
+                                    11 = Invalid value
+fMenuDefIsText          bit 2       Defines type of data referred to by menuRef.
+                                    0 =menuRef is a reference to a menu template (See
+                                    Chapter 13, “Menu Manager,” in Volume1 of the
+                                    Toolbox Reference for details on format and content
+                                    of a menutemplate.)
+                                    1 = menuRef is a pointerto a text stream in
+                                    NewMenu format (Again, see Chapter 13, “Menu
+                                    Manager,” in Volume1 of the Toolbox Reference for
+                                    details.)
+Menureference           bits 10     Defines type of menu reference in menuRef (if
+                                    fMenuDefIsTextis set to 1, then thesebits are
+                                    ignored).
+                                    00 = Menureferenceis by pointer
+                                    01 = Menureference is by handle
+                                    10 = Menureference is by resource ID (resource type
+                                    of rMenu, $8009)
+                                    11 = Invalid value
+
+
+
+E-30     Apple IIGs Toolbox Reference, Volume 3
+

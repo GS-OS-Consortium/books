@@ -1,0 +1,48 @@
+resource    rWindParaml    (Prog6éWindow)       {
+       fTitle+fMove+fZoom+fClose,
+                                       /*   frame bits */
+       Progé6éWindow,                  /*   title id */
+                                       /*   ref con */
+       0,
+       {0,0,0,0},                      /*   zoom rect */
+       0,                              /*   color table id */
+       {0,0},                          /* origin */
+
+       {400,640},                      /* data size     */
+       {200,640},                      /*   max height-width */
+                                       /*   scroll amount,        hor,ver */
+       {1,1},
+       {0,0},                         /* page amount */
+       0,
+                                      /* wInfo ref con */
+
+       0,
+                                      /*    winfo height */
+       {30,4,180,500},                /* window position           */
+       infront,                       /* wPlane */
+
+       Program6,                       /*   control   ref    */
+       refIsResource*0x0100+refIsResource
+                                      /*    descriptor */
+};
+
+
+
+
+resource rpString       (Progé6éWindow)
+       "Globals Unit"
+
+
+
+
+resource rControlList       (Program6)      {
+       {
+       Program6,
+       }e
+he
+
+
+
+
+G-76   Apple IIGS Toolbox Reference, Volume 3
+

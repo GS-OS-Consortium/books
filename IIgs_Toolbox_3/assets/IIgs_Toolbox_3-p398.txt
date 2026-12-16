@@ -1,0 +1,41 @@
+Errors            $1921      nsNoneAvail                  Note Synthesizer error: no
+                                                          generator is available.
+                  $1A00      =noRoomMidiErr               The Note Sequenceris tracking
+                                                          32 notes that are currently
+                                                          playing; there is no room for a
+                                                          MIDI NoteOn.
+                  $1A01      noCommandErr                 The current seqltem is not valid
+                                                          in its context.
+                  $1A02      noRoomErr                    The sequenceis nested more than
+                                                          twelve levels deep.
+                  $1A04      noNoteErr                    Can't find the note for a
+                                                          noteOff command.
+                  $1A05      noStartErr                   The Note Sequencer was not
+                                                          started.
+                  $2004      miToolsErr                   Required tools not active or
+                                                          wrong version.
+                  $2007      miNoBufErr                   No MIDI output buffer is
+                                                          allocated.
+
+                  extern pascal void StartSeqRel(errHndlrPtr,
+                                 compRoutine,      sequence) ;
+
+                   Pointer       errHndlerPtr,       compRoutine;
+                   Handle        sequence;
+
+errHndlrPtr        The errHndlrPtr parameteris a pointer to an error-handling routine
+                   supplied by the application programmer.If errHndlrPtris set to NIL,
+                   then the Note Sequencerwill not invoke a routine. For information
+                   about error-handling routines for the Note Sequencer, see “Error
+                   Handlers and Completion Routines’ earlier in this chapter.
+compKoutine        The compRoutine parameterpoints to a routine to be called when
+                   Start Seq reaches the end of a sequence.If compRoutineis set to
+                   NIL, then the Note Sequencerwill not invoke a routine. For
+                   information about completion routines for the Note Sequencer, see
+                   “Error Handlers and Completion Routines” earlier in this chapter.
+
+
+
+
+ 40-56   Apple IIGs Toolbox Reference, Volume 3
+

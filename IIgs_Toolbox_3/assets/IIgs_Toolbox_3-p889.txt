@@ -1,0 +1,25 @@
+rPString                $8006
+
+Figure E-27 defines the layout of resource type rPSt ring ($8006). Resources ofthis type
+contain Pascal strings.
+
+
+= Figure E-27               Pascal string, type rPSt ring ($8006)
+
+
+ $00 |     lengthByte       | Byte
+ $01!-   StringCharacters    - nbytes
+     L                       J
+
+
+
+
+lengthByte          Numberofbytes of data stored in stringCharacters array.
+stringCharacters
+                    Array of lengthByte characters.
+
+
+
+
+                                                               Appendix E Resource Types   __E-59
+

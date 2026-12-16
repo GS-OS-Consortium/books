@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 382
+folio: "40-40"
+---
+
+One general method for choosing appropriate *updateRate* and *increment* values is to decide on the shortest note you will want to play. Suppose the shortest note that you want to play is a sixteenth note. Assign sixteenth notes a value of 1. Eighth notes are twice as long, so assign them a value of 2. Quarter notes then receive a value of 4, half notes 8, and whole notes 16. Now decide how long you want a whole note to be and compute the *updateRate* and *increment* to arrive at the duration you want.
+
+Once you have set the *updateRate* value, it remains in effect; you can change it only by making the Note Synthesizer {call}`NSSetUpdateRate` call or by shutting down and restarting the Note Sequencer. You can change the *increment* value, and the Note Sequencer provides tempo calls that vary the tempo for you.

@@ -1,0 +1,25 @@
+---
+title: rTERuler $8025
+pdf_page: 894
+folio: "E-64"
+---
+
+Figure E-31 defines the layout of resource type `rTERuler` ($8025). Resources of this type contain TextEdit TERuler structures, which store TextEdit ruler information.
+
+:::{figure} figures/E-31.png
+:label: fig-E-31
+TextEdit ruler information, type `rTERuler` ($8025)
+:::
+
+:::{record} TextEdit ruler information, type rTERuler ($8025)
+- ["$00", word, leftMargin, "The number of pixels to indent from the left edge of the text rectangle (viewRect in TERecord) for all text lines except those that start paragraphs."]
+- ["$02", word, leftIndent, "The number of pixels to indent from the left edge of the text rectangle for text lines that start paragraphs."]
+- ["$04", word, rightMargin, "Maximum line length, expressed as the number of pixels from the left edge of the text rectangle."]
+- ["$06", word, just, ""]
+- ["$08", word, extraLS, ""]
+- ["$0A", word, flags, ""]
+- ["$0C", long, userData, ""]
+- ["$10", word, tabType, ""]
+- ["$12", word, theTabs, "Array of TabItem structures"]
+- ["$XX", word, tabTerminator, ""]
+:::

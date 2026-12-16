@@ -1,0 +1,59 @@
+=»     Figure 28-18                     Generic extended control record
+
+
+     $00 LL
+            —      ctlNext         = Long
+
+     S04                           =
+           —       ctlOwner        _     Long
+
+
+     $08:          ctlRect             - Rectangle
+     $10           ctlFlag               Byte
+     $11          ctlHilite              Byte
+     SI2-          ct. value       + Word
+     $14                           -
+           —       ctlProc         =     Long
+
+
+     $18 L                         -
+         —        set 1Action      — Long
+
+     S1C L                         |
+            —      ctlData         =     Long
+            =                      —
+
+     $20 L                         _
+            —     ctlRefCon        = Long
+
+     $24                           4
+            —      ctlColor        =     Long
+            Lo                     =
+
+     $28 -        ctlReserved          : Block, $10 bytes
+
+     $38
+       —             ctlID         — Long
+
+     $3C —       ctlMoreFlags      —     Word
+
+     S3E          ctlVersion        +    Word
+
+
+
+
+ctlNext                         A handle to the next control associated with this control’s window.All
+                                the controls belonging to a given window arekeptin a linkedlist,
+                                beginning in the wcont rol field of the window record and chained
+                                together through the ct 1Next fields of the individual control
+                                records. The endofthelist is marked by a 0 value; as new controls are
+                                created, they're added to the beginningofthelist.
+ctlowner                        A pointer to the window port to which the control belongs.
+ctlRect                         The rectangle that defines the position and size of the control in the
+                                local coordinates of the control’s window.
+
+
+
+
+ 28-88           Apple IIGS Toolbox Reference, Volume 3
+

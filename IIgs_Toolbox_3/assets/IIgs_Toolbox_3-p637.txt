@@ -1,0 +1,40 @@
+Keystroke filter procedure
+
+TextEdit also provides a mechanism for applications to supply custom keystroke
+processing for a TextEdit record. TextEdit’s internal keystroke routine supports the
+standard keyboard interface described in “Standard TextEdit Key Sequences”in this
+chapter. Custom keystroke filter procedures may support different keyboard mappings or
+macro facilities.
+The keyFilter field of the TERecord can contain a pointer to a keystrokefilter
+procedure. If keyFilter is NIL, TextEdit uses its standard keystroke routine.If
+keyFilter is non-NIL, TextEdit calls the routine pointed to by keyFilter to process
+all user keyboard input.
+Keystrokefilter procedures must follow many of the samerules established for generic
+filter procedures.
+m The procedure must preservethe direct-page and data bank registers, and must return
+    in full native mode.
+w Keystrokefilter procedures must not issue TextEdit toolcalls.
+mw Keystroke filter procedures may move memory.
+TextEdit invokes the keystrokefilter procedure in full native mode by executing a JSL.
+Fields in the KeyRecordsubstructure in the TERecordcontain information defining the
+data to be processed.
+TextEdit loads additional control information onto the stack. On entry tothefilter
+procedure, the stack is formatted as follows:
+
+           Previous contents
+
+       -         teH           -     Long—Handle to the appropriate TERecord
+                 type                Word—Typeof data to be processed
+       -         RTL           -     Three bytes—Return address
+
+                                     <—SP
+type                    The type of data to be processed.
+                        $0001        The character to be processedis stored in the theChar
+                                     field of the KeyRecord
+                        $0002        Reserved
+
+
+
+
+                                                               Chapter 49 TextEdit Tool Set   49-19
+

@@ -1,0 +1,19 @@
+styleDescriptor   Thetypeofreference storedin styleRef.
+refIsPointer          $0000        styleRefcontains a pointer to a TEFormatStructure
+refIsHandle           $0001        styleRefcontains a handle to a TEFormatstructure
+refIsResource         $0002        styleRefcontains a resource ID that can be used to
+                                   access a buffer containing the TEFormat structure
+                                   (resource type of rStyleBlock, $8012)
+styleRef          Reference to buffer containing style information, in TEFormat
+                  structure form.If this field is set to NIL, TEInsert uses the style of
+                  the first character in the current selection and ignores styleDescriptor.
+teH               The TextEdit record for the operation. If your program specifies a
+                  NIL value, TextEdit works with the target TextEdit record. If there is
+                  no target record, TextEdit does nothing and returns immediately to
+                  your program.
+
+
+
+
+                                                              Chapter 49 TextEdit Tool Set    49-95
+

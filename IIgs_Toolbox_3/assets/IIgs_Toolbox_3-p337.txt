@@ -1,0 +1,37 @@
+DeleteFromQ ueue                      $2F03
+
+Deletes a specified element from a queue.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+    -         entryPitr      -          Long—Pointer to element to delete from queue
+    —-       headerPtr       -          Long—Pointerto first queue element
+                                        <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+                                  |     cs
+Errors                    $0380       notInList               Specified element not found in
+                                                              queue.
+                          $0381       invalidTag              Signature value invalid in element
+                                                              header.
+
+C                         extern pascal void DeleteFromQueue (entryPtr,
+                                       headerPtr);
+
+
+                          Pointer      entryPtr,    headerPtr;
+
+
+
+
+                                                     Chapter 39 Miscellaneous Tool Set Update      39.7
+

@@ -1,0 +1,46 @@
+CloseButP320
+            dc.w       3                              sitem #
+            dc.w       72,165, 84,265                 ;drect
+            dc.w       ButtonItem                     stype of item
+            dc.l       CloseStr                       z;item descriptor
+            dc.w       0,0                            sjitem value & bit flags
+            dc.l       0                              ;color table ptr     (nil is default)
+
+
+Next ButP320
+            dc.w       4                              sitem #
+            dc.w       15,165,27,265                  ;drect
+            dc.w       ButtonItem                     stype of item
+            dc.l       DriveStr                       sitem descriptor
+            dc.w       0,0                            gitem value & bit flags
+            dc.l       0                              ;color table ptr     (nil is default)
+
+
+CancelButP320
+            dc.w       5                              sitem #
+            dc.w       111,165,123,265                ;drect
+            dc.w       ButtonItem                     stype of item
+            dc.l       CancelStr                      s;item descriptor
+            dc.w       0,0                            zitem value & bit flags
+            dc.l       0                              ;color table ptr     (nil is default)
+
+
+Scro11P320
+
+
+;    Special Note: Unlike Scroll item in Get,                    Scroll is never used
+;      in Put,       Since there      is not   a multifile Put     call.
+
+
+            dc.w           6                          s;item #    (dummy item)
+            dc.w           00,00,00,00                ;drect
+            dc.w           UserItem                   ;type
+            dc.l           0                          zitem descriptor
+            dc.w           0,0                        zitem value and bit        flags
+             dce.l         0                          ;color table
+
+
+
+
+    48-24    Apple IIGs Toolbox Reference, Volume 3
+

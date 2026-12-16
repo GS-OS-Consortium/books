@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 645
+folio: "49-27"
+---
+
+### TextEdit data structures
+
+This section defines and discusses the various data structures used by the TextEdit Tool Set. The TextEdit data structures are divided into *high-level* and *low-level* data structures. High-level TextEdit data structures are of interest to all application programmers who use TextEdit facilities. Low-level TextEdit data structures, by contrast, are not relevant to most application programmers. However, if your program uses the low-level features of TextEdit or must for some other reason access TextEdit data structures directly, you should familiarize yourself with the information in that section.
+
+In most cases, it is not necessary for your program to modify fields in these structures directly. However, if your program manipulates TextEdit structures, note that many of these data structures refer to or depend on one another. Whenever your application changes one of these structures, you must be careful to update other affected or dependent structures.

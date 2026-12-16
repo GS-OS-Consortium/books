@@ -1,0 +1,48 @@
+TEClick          $1122
+
+Tracks the pointer within a TextEdit record, selecting all text that it passes over until the
+user releases the mouse button.If the user holds downtheShift key, this call extends the
+current selection to include the new text. TextEdit automatically causes the text to scroll
+in the properdirection if the user drags outside the view rectangle.
+This call handles double andtriple clicks as follows: double clicks select a word, and
+dragging thereafter lengthens or shortens the selection in word increments;triple clicks
+select a line, and dragging thereafter lengthensor shortens the selection in line increments.
+If your program issues this call for a TextEdit record that is not currently active, TextEdit
+first makes that record active, and then proceeds to track the pointer.
+Your application need issue this call only if it is managing its own TextEdit records. If your
+program uses TextEdit controls with TaskMaster, it should notissue this call; TaskMaster
+manages the control automatically.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+     — eventRecordPtr -            Long—Pointer to event record for the mouseclick
+
+     -         teH           -     Long—Handle of TERecord in memory
+                                    <—SP
+
+Stack after call
+
+
+         Previous contents
+                                    <—SP
+
+
+
+ Errors               $2202       teNotStarted                TextEdit has not been started.
+                      $2203       teInvalidHandle             The teH parameter does notrefer
+                                                              to a valid TERecord.
+                      Memory Managererrors                    Returned unchanged.
+
+                      extern pascal void TEClick(eventRecordPtr,                    teH);
+
+                      Pointer      eventRecordPtr;
+                      Long         teH;
+
+
+ 49-70      Apple IIGs Toolbox Reference, Volume 3
+

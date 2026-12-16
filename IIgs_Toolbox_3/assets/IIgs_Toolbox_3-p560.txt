@@ -1,0 +1,27 @@
+New information
+
+This section provides new information about the Sound ToolSet.
+w The four sound and music tools—that is, the Note Sequencer, Note Synthesizer, MIDI
+   Tool Set, and Sound Tool Set—work together, and their versions must be compatible.
+   The currently required versionsare
+        Note Synthesizer         version 1.3
+        Note Sequencer           version 1.3
+        MIDI Tool Set            version 1.2
+        Sound ToolSet            version 2.4
+= The Sound Tool Set SoundBoot Init call has been changedtoinitialize the
+  MidiInitPol1 vector ($E101B2) to an RTL.
+ew The SetUserSoundIROQVtoolcall allows you to establish a custom synthesizer
+   interrupt handler. See the description in Volume2 of the Toolbox Reference. Note also
+   that your interrupt handler should check the synthesizer modevalueto verify thatit
+   should handle the interrupt. This mode value is passed as an input parameterto the
+   interrupt handler in the accumulatorregister.
+   If your routine does not processtheinterrupt, it should jump to the next routine in the
+   interrupt chain, taking care to preserve the state of the accumulator. If your routine
+   does processthe interrupt,it shouldset the carry flag to 0 and return via an RTL
+   instruction.
+
+
+
+
+ 474     Apple IIGs Toolbox Reference, Volume 3
+

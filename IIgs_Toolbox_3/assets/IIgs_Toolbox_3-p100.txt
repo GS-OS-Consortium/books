@@ -1,0 +1,42 @@
+SetCtlMoreFlags                         $2F10
+
+Sets the contents of the ct 1MoreF lags field of the control record for a specified
+control. The ct 1MoreF lags field contains flags governing target status, event
+processing, and other aspects of the control.
+
+Use the Get Ct 1MoreFlags Control Managercall to retrieve the contents ofthis field.
+If the specified control is not an extended control, an error is returned.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+             newMoreFlags                  Word—New ct 1MoreF lags valueforthe control
+        -      ctlHandle        -          Long—Handle to control
+                                           <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |      <—SP
+
+
+Errors                     $1004         noCtlError                 No controls in window.
+                           $1007         notExtendedCtlError Action valid only for extended
+                                                                    controls.
+
+C                          extern pascal void SetCtlMoreFlags (newMoreFlags,
+                                           ctlHandle);
+
+                           Word            newMoreF lags;
+                           Handle          ctlHandle;
+
+
+
+
+2840          Apple IIGs Toolbox Reference, Volume 3
+

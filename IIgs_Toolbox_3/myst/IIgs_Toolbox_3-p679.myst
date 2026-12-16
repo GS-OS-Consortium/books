@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 679
+folio: "49-61"
+---
+
+#### TextList
+
+Identifies the current position within the text for the record, which is stored in `TextBlocks`. The `TERecord` contains a `TextList` substructure. Figure 49-14 shows the `TextList` structure.
+
+:::{record} TextList layout
+:label: fig-49-14
+- ["$00", long, cachedHandle, "Handle to the TextBlock containing the text corresponding to the current location."]
+- ["$04", long, cachedOffset, "Byte offset from the start of the file to the start of the TextBlock described by this TextList entry."]
+:::

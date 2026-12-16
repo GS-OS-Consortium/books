@@ -1,0 +1,43 @@
+flags          Flags indicating which portions of the TESt y1e structure pointed to
+               by stylePtr are relevant.
+Reserved            bits 15-7    Must beset to 0.
+fReplaceFont        bit 6        Controls use of font family defined by font ID field
+                                 of TESty1e structure.
+                                0 = Do not change font family
+                                1 = Replace the fontfamily forall styles in the current
+                                selection
+fReplaceSize      bit 5         Controls use of font size defined by font ID field of
+                                TEStyle structure.
+                                0 = Do not changefont size
+                                1 = Replace the fontsize forall styles in the current
+                                selection
+fReplaceForeColor
+                    bit 4       Controls use of foreColor field of TEStyle
+                                structure.
+                                0 = Do not changethe foreground color
+                                1 = Replace the foregroundcolorforall styles in the
+                                current selection
+fReplaceBackColor
+                    bit 3       Controls use of backColor field of TEStyle
+                                structure.
+                                0 = Do not change the backgroundcolor
+                                1 = Replace the backgroundcolorforall styles in the
+                                current selection
+fReplaceUserData bit 2          Controls the use of the userData feld of the
+                                TEStyle structure.
+                                0 = Do not change userData field
+                                1 = Replace the userData field forall styles in the
+                                current selection with that in the supplied TEStyle
+                                structure
+fReplaceAttributes
+                  bit 1         Controls use of font attributes defined by the
+                                font ID field of TESt yle structure.
+                                0 = Do not changefontattributes
+                                1 = Replace the font attributes forall styles in the
+                                current selection
+
+
+
+
+                                                           Chapter 49 TextEdit Tool Set 49-121
+

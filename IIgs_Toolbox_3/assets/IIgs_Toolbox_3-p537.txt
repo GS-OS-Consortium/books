@@ -1,0 +1,45 @@
+ResourceConverter                   $281E
+
+Installs or removes a converter routine from either the application or system converterlist.
+Your program specifies the address of the converter routine, the type of resource the
+routine acts on, and flags indicating the type of operation to perform andthelist to
+modify. For background information on resource converter routines, see “Resource
+Converter Routines”earlier in this chapter.
+The Resource Manager maintains twoclasses of converter routinelists: one for your
+application and onefor the system. Each application has its own converter routinelist. All
+programsshare accessto the system list. When searching for a routine to convert a resource
+of a given type, the Resource Managerfirst searches the application list of the calling
+program,then the system list. As a result, your program can override converterroutines in the
+system list by installing a routine for the same resource typein its application list.
+Applications must never log routines into or out of the system converterlist.
+
+An application can log in up to 10,922 converter routines. Note, however, that the
+Resource Manager does not checkforthis limit. The same converter routine can be logged
+in for more than one resource type.
+The system contains a standard routine to convert code resources. Use the
+Get CodeResConverter Miscellaneous Tool Set tool call to obtain the address of that
+routine (see Chapter 39, “Miscellaneous Tool Set Update,” in this book for details on the
+Get CodeResConverter Call).
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+       — converterProc -           Long—Pointer to converter routine
+
+          resourceType             Word—Typeof resource acted on by the routine
+            logFlags               Word—Flag governing action andlist to access
+                                   <—SP
+
+Stack after call
+
+
+   |    Previous contents |
+
+                            |
+
+                                                                Chapter 45    Resource Manager   45-65
+

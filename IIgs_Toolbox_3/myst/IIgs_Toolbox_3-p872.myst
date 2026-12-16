@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 872
+folio: "E-42"
+---
+
+Color table reference | bits 3–2 | Defines type of reference in `colorRef`. (The color table for a TextEdit control [`TEColorTable`] is described in Chapter 49, “TextEdit Tool Set,” in this book.)
+| | | 00 = Color table reference is by pointer
+| | | 01 = Color table reference is by handle
+| | | 10 = Color table reference is by resource ID (resource type of `rctlColorTbl`, $800D)
+| | | 11 = Invalid value
+Style reference | bits 1–0 | Defines type of style reference in `styleRef`; the format for a TextEdit style descriptor is described in Chapter 49, “TextEdit Tool Set,” in this book.
+| | | 00 = Style reference is by pointer
+| | | 01 = Style reference is by handle
+| | | 10 = Style reference is by resource ID
+| | | 11 = Invalid value
+
+:::{important}
+Do not set `fCtlTellAboutSize` to 1 unless the TextEdit record also has a vertical scroll bar. This flag works only for TextEdit records that are controls.
+:::
+
+Valid values for `textFlags` are
+
+**fNotControl** | bit 31 | Must be set to 0.
+**fSingleFormat** | bit 30 | Must be set to 1.
+**fSingleStyle** | bit 29 | Allows you to restrict the style options available to the user.
+| | 0 = Do not restrict the number of styles in the text
+| | 1 = Allow only one style in the text
+**fNoWordWrap** | bit 28 | Allows you to control TextEdit word wrap behavior.
+| | 0 = Perform word wrap to fit the ruler
+| | 1 = Do not word wrap the text; break lines only on return ($0D) characters
+**fNoScroll** | bit 27 | Controls user access to scrolling.
+| | 0 = Allow scrolling
+| | 1 = Do not allow either manual or automatic scrolling
+**fReadOnly** | bit 26 | Restricts the text in the window to read-only operations (copying from the window is still allowed).
+| | 0 = Allow editing
+| | 1 = Do not allow editing

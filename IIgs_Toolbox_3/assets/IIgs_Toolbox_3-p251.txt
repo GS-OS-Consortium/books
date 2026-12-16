@@ -1,0 +1,46 @@
+This menu caching scheme should work properly withall existing standard menus. You will
+have to alter custom menus, however, so that they can take advantage of menu caching.
+Custom menuswill still function normally as long as they do not change the menu record
+directly, but they will not be able to take advantage of the menu caching scheme to speed
+display.
+Because caching does not work with menus in windows, the InsertMenucall
+automatically disables caching for such menus.
+
+
+
+
+Caching with custom menus
+
+Bit 3 of the menuF1lag field in a menu record indicates whetherthe definition procedure
+of a menu knows aboutcaching. A value of 1 indicates that the menu in questionis
+cacheable. A custom menuthat uses caching must define a menu record that sets this flag
+andallocates an extra field, a handle to the cache in which the menu imagewill be stored,
+as shownin Figure 37-2.
+
+
+
+=     Figure 37-2 Menu record layout for cached menu
+
+
+    S00        menuID     — Word—Menu's ID number
+    $02 +    menuWidth    — Word—Width of menu
+    S04+-    menueight    —| Word—Height of menu
+    $06z=     menuProc
+                          -           |                 _
+                          — Long—Pointer to menudefinition procedure
+
+    SOA       menuF lag     Byte—Flags(bit 3 set to 1 for cached menus)
+    SOB       menuRes       Byte—Reserved
+    SOC}     numofitems   — Word—Numberof menuitems
+    SOE |}   titleWidth   + Word—Width oftitle
+    $10 -                 -
+        Lo   titleName    - Long—Pointerto title string of menu
+
+    $14                   ~
+      LW     menuCache    — Long—Handle to cache for menu image
+
+
+
+
+                                                              Chapter 37 Menu Manager Update   37-7
+

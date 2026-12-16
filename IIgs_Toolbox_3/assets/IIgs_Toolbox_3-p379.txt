@@ -1,0 +1,24 @@
+Note Sequencer housekeeping calls
+
+The following sections discuss Note Sequencercalls that perform commontool set
+functions.
+
+
+
+SeqBootInit           S011A
+
+Initializes the Note Sequencer.
+
+
+A Warning          This call must not be made by an application. a
+
+
+Parameters         This call has no input or output parameters. Thestack is unaffected.
+
+C                  extern pascal void SeqBootInit();
+
+
+
+
+                                                              Chapter 40 Note Sequencer   40-37
+

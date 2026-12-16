@@ -1,0 +1,35 @@
+GetTimer             SOBIA
+
+Returns the value of the Note Sequencer’s tick counter. While the counter is advancing,
+the value returned is necessarily somewhat inexact, since the value changesas thecallis
+executed. Thecall is valid only while a sequenceis playing.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space               Word—Spacefor result
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+
+            Result               Word—Current timer value
+                                 <—SP
+
+
+
+Errors                None
+
+C                     extern pascal Word GetTimer();
+
+
+
+
+                                                              Chapter 40 Note Sequencer   40-47
+

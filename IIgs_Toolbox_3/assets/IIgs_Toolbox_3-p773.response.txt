@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 773
+folio: "51-19"
+---
+
+:::{c}
+extern pascal long StartUpTools(userID,
+               startStopRefDesc, startStopRef);
+
+Word           userID, startStopRefDesc;
+Long           startStopRef;
+:::
+
+*startStopRefDesc* Defines the type of reference stored in *startStopRef*.
+:::{grid}
+0 | Reference is by pointer
+1 | Reference is by handle
+2 | Reference is by resource ID
+:::
+
+*startStopRef* Reference to the input *StartStop* record.
+
+*startStopRefRet* Reference to the updated *StartStop* record. Your application must pass this record to the {call}`ShutDownTools` tool call. If the input record reference to {call}`StartUpTools` was a pointer, then this reference is also a pointer. If the input reference was either a handle or a resource ID, {call}`StartUpTools` returns a handle.

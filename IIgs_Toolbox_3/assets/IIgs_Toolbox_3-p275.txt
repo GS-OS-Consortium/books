@@ -1,0 +1,44 @@
+SetMItemName2                           $420F
+
+Specifies the name of a menuitem. The referenceto thetitle string can be bypointer,
+handle, or resource ID.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+                 refDesc                    Word—Defines type of reference in titleRef
+        -        titleRef       -           Long—Reference to menuitem title
+              menultemID                    Word—ID ofitem to be changed
+                                            <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |       <—SP
+
+
+Errors                      None
+
+C                           extern pascal void SetMItemName2 (refDesc,                    titleRef,
+
+                                            menulItemID) ;
+
+
+                            Word            refDesc,    menuNum;
+                            Long            titleRef;
+
+refDesc                     Indicates the type of reference stored in titleRef. Valid values are
+                            0    Reference is by pointer
+                            1    Reference is by handle
+                            2    Reference is by resource ID
+
+
+
+
+                                                                   Chapter 37 Menu Manager Update     37-31
+

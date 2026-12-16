@@ -1,0 +1,43 @@
+New Font Manager call
+The new call InstallWithStats is provided to simplify the processofinstalling fonts. It allows an
+application to preserve certain information that is normally lost during fontinstallation.
+
+
+
+InstallwWithStats                        S$1C1B
+
+Installs a font and returns information about that font. When an application requests the
+installation of a font, the Font Manager attemptstoinstall the requested font, but it may
+not be available. In such cases, the Font Managerinstalls the font that matches the
+requested font most closely.
+The InstallwithStats callinstalls a fontjust as if the application had called
+InstallFont, butit returns a Font StatRec record in the buffer pointed to by
+resultPtr. This record contains the ID ofthe installed font, which may bedifferent from
+the ID of the font requested. It also contains the purge status of the font before it was
+installed. Because purge status can be changedbyinstallation, this information can make
+it easier to restore the purge status of a font. If you need to know the purgestatus of an
+installed font, use FindFontStats.
+
+Parameters
+
+Stack before call
+
+
+             Previous contents
+
+        -        desiredID       -        Long—Font ID ofdesired font
+                scaleWord                 Word—Desired font size
+        —-        resultPtr      -        Long—Pointer to buffer to receive Font StatRec
+                                          <—SP
+Stack after call
+
+
+    | Previous contents |
+
+    |                                |    <—SP
+
+
+
+
+324            Apple IIGS Toolbox Reference, Volume 3
+

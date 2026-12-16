@@ -1,0 +1,37 @@
+About the Note Synthesizer
+
+The Note Synthesizeris a tool set that controls operation of the Apple IIcs Digital
+Oscillator Chip (DOC). With it, an application can turn the Apple IIGsinto a digital
+synthesizer for playing music and generating soundeffects. The Note Synthesizer
+provides far more control over a sound than the Sound Tool Set does, and it supports
+looping within a sound sequence and enveloping a sound.
+
+@ Note: The Note Synthesizer, the Note Sequencer, and the MIDI ToolSet refer to the
+  software tools provided with the Apple IIGS, not to any separate instrument or
+  device. The MIDI tools are software tools for use in controlling external instruments,
+  which may be connected through a MIDIinterface device.
+
+The following list summarizes the capabilities of the Note Synthesizer. The toolcalls are
+grouped according to function. Later sections of this chapter discuss the tool set in
+greater detail and define the precise syntax of the Note Synthesizertoolcalls.
+Routine                           Description
+
+Housekeeping routines
+
+NSBoot Init                        Called only by the Tool Locator—mustnot be called by
+                                   an application
+NSStartUp                          Initializes the Note Synthesizer for use by an
+                                   application and establishes values for many important
+                                   operational parameters
+NSShut Down                        Informs the Note Synthesizer that an application is
+                                   finished using its tool calls
+NSVersion                          Returns the Note Synthesizer version number
+NSReset                            Called only when the system is reset-—mustnotbe called
+                                   by an application
+ NSStatus                          Returns the operational status of the Note Synthesizer
+
+
+
+
+ 41-2     Apple IIGs Toolbox Reference, Volume 3
+

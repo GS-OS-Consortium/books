@@ -1,0 +1,47 @@
+resource rControlTemplate         (Check3)      {
+       Check3,                         /* control id */
+       {BLinel+20, LeftEdge3,0,0},
+                                       /* control rect */
+       CheckControl { {                /* control type */
+             0,                        /* flag */
+               fctlProcRefNotPtr+f£CtlWantEvents+RefIsResource,
+                                       /* more flags */
+              0,                       /* ref con */
+              Check3,                  /* title ref */
+              0,                       /* initial value */
+              0,                       /* color table not used */
+              {"G","g",0,0}            /* key equiv */
+       d}7
+
+
+
+resource rpString      (Check3)    {
+       "Check Three      (G)"
+
+
+
+resource rControlTemplate         (Check4)      {
+      Check4,                          /* control id */
+       {BLine1l+30, LeftEdge3,0,0},
+                                       /* control rect */
+       CheckControl { {                /* control type */
+               0,                /* flag */
+               fctlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                       /* more flags */
+               0,                      /* ref con */
+               Check4,                 /* title ref */
+               1,                      /* initial value */
+               0,                      /* color table not used */
+               {"H","h",0,0}           /* key equiv */
+       }}3
+
+
+
+resource rpString      (Check4)    {
+       "Check Four     (H)"
+
+
+
+
+G-24   Apple IIGs Toolbox Reference, Volume 3
+

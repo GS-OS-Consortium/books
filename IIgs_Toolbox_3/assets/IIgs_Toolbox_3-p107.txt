@@ -1,0 +1,46 @@
+                       The low-order byte uses the following convention to describe
+                       references to color tables andtitles (note, though, that some control
+                       templates do not follow this convention):
+titleIsPtr                          $00        Title reference is by pointer.
+titleIsHandle                       $01       Title reference is by handle.
+titleIsResource                     $02       Title reference is by resource ID (resource type
+                                               correspondsto string type).
+
+colorTableIsPtr                     $00        Color table reference is by pointer.
+colorTableIsHandle                  $04        Color table reference is by handle.
+colorTableIsResource                $08        Color table reference is by resource ID (resource
+                                               type is rCt 1ColorTbl, $800D).
+
+refCon                 Used to set the ct 1RefCon field of the control record for the new
+                       control. Reserved for application use.
+
+
+Keystroke equivalent information
+
+Manyof these control templates allow you to specify keystroke equivalent information
+for the associated controls. Figure 28-2 shows the standard format for that keystroke
+information.
+
+
+=     Figure 28-2 Keystroke equivalent record layout
+
+    $00         keyl             Byte
+    S01         key2             Byte
+    $02 |   keyModifiers     —   Word
+
+    $04     keyCareBits      = Word
+
+
+
+
+keyl                   This is the ASCII code for the uppercase or lowercase key equivalent.
+key2                   This is the ASCII code for the lowercase or uppercase key equivalent.
+                       Taken with key1, this field completely defines the values against
+                       which key equivalents will be tested. If only a single key code is valid,
+                       then set key1 and key2 to the same value.
+
+
+
+
+                                                            Chapter 28 Control Manager Update      28-47
+

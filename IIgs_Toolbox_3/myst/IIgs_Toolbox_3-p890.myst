@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 890
+folio: "E-60"
+---
+
+### rResName $8014
+
+Figure E-28 defines the layout of resource type `rResName` ($8014). Resources of this type define name strings for resources of a given type and ID. The resource ID value assigned to an `rResName` resource must be of the form
+
+$$0001xxxx$$
+
+where $xxxx$ corresponds to the resource type of resources whose names are defined in this resource. Within the `rResName` resource you define name strings corresponding to resources with specified resource IDs. Names are stored in Pascal strings, are not case-sensitive, and must be unique within the appropriate resource type. Resource names are not required, so you may specify names for only a few resources within a given type.
+
+:::{record} Resource name array, type rResName ($8014)
+:label: fig-e-28
+- ["$00", word, versNum, "The resource template version. Must be set to 1."]
+- ["$02", long, nameCount, "Count of entries in the resNames name-definition array."]
+- ["$06", four words, resNames, "Array of name strings. Each entry must be formatted as follows:"]
+:::
+
+:::{record} 
+:label: fig-e-28-sub
+- ["$00", long, namedResID, "ID of the resource for this name."]
+- ["$04", three bytes, resName, "Name string of the resource."]
+:::

@@ -1,0 +1,24 @@
+Dialog Manager
+
+The following section corrects errors or omissions in Chapter 6, “Dialog Manager,” in
+Volume1 of the Toolbox Reference.
+
+
+
+Error corrections
+
+This section documents errors in Chapter 6, “Dialog Manager,” in Volume 1 of the Toolbox
+Reference.
+= Astatement about SetDItemType on page 6-82 of Volume 1 of the Toolbox Reference
+   is in error. This call is not used to changea dialog item to a different type. In fact,
+   SetDItemTypeshould be used only to changethe state of an item from enabled to
+   disabled or vice versa.              ’
+= Anentry in Table 6-3 on page 6-12 of Volume 1 of the Toolbox Referenceis incorrect.
+  The Dialog Manager does not support dialog item type values of picItem or
+   iconItem.
+
+
+
+
+                                                                      Appendix F     Delta Guide   F-7
+

@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 411
+folio: "41-5"
+---
+
+### Note Synthesizer envelopes
+
+The envelope definition in the Note Synthesizer’s instrument record is somewhat more complex than this simple four-part scheme. The instrument's envelope field can specify up to eight segments instead of just four, so more complex sequences of attack, decay, sustain, and release are possible. For example, the physical properties of pianos cause them to have a complex envelope with two attack segments. A simple ADSR is therefore limited in its ability to simulate a piano’s envelope. The Note Synthesizer can do better, because its eight envelope segments allow a closer approximation of the piano’s actual envelope.
+
+Figure 41-2 shows an envelope created with eight envelope segments.
+
+:::{figure} figures/figure-41-2.png
+:label: fig-41-2
+Typical Note Synthesizer envelope
+:::
+
+An instrument's envelope definition is composed of up to eight linear segments. The segments are defined as a series of breakpoints and increments. During each segment, the note’s loudness slopes from its starting value toward its defined breakpoint value. The shape of the envelope is arbitrary; it can be any shape that can be specified in eight segments, so complex envelopes are possible. The last breakpoint, though, should always be 0, so that the note dies away at the end. If the volume of any individual segment goes to 0 before the end of the segment, the Note Synthesizer considers the note done.
+
+The breakpoint represents the loudness of the sound as a byte value between 0 and 127 on a logarithmic loudness scale. A value difference of 16 represents a change of 6 decibels in loudness.

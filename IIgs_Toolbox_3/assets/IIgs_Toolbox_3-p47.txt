@@ -1,0 +1,36 @@
+ACEStartUp             $021D
+
+Initializes the ACE tools for use by an application. The ACEStartUproutine sets aside a
+region of bank $00, specified by dPageAddr, for use as the ACEtools’ direct page. At
+present, ACE uses one 256-byte page of bank $00 memory asits direct page. Because
+future versions of the ACE tools may use a different amount of memory for the direct
+page, applications should determine the correct size for the direct page with a call to
+ACEInfo. Thetoolset’s direct page should always begin on a page boundary.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+           dPageAddr              Word—Beginning of direct-page space
+                                  <—SP
+Stack after call
+
+    | Previous contents |
+
+    |                       |
+Errors               $1D01     aceIsActive                 ACE ToolSet already started up.
+                     $1D02      aceBadpDP                  Requested direct-page location
+                                                           invalid.
+
+C                   extern pascal void ACEStartUp (dPageAddr) ;
+
+                    Word         dPageAddr;
+
+
+
+
+                                   Chapter 27 Audio Compression and Expansion Tool Set       27-7
+

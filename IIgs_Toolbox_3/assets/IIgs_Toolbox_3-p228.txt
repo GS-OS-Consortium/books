@@ -1,0 +1,42 @@
+NextMember2             $121C
+
+Searches a specified list record, starting with a specified item, and returns the item
+numbercorresponding to the next selected item. This call accepts an item number and
+control handle as input. If you pass an item numberof0,the List Managerstarts its search
+from the beginningofthelist.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+             Space               Word—Spaceforresult
+          itemNumber             Word—Numberofitem at which search begins
+    -      ctlHandle        -     Long—Handle ofthe list control
+                                  <—SP
+
+Stack after call
+
+
+        Previous contents
+
+           itemNumber             Word—Item numberof selected member; 0 if no more
+                                  <—SP
+
+
+
+Errors                 None
+
+C                      extern pascal Word NextMember2 (itemNumber,
+                                  ctlHandle) ;
+
+
+                       Word       itemNumber;
+                       Handle     ctlHandle;
+
+
+
+
+ 35-8      Apple IIGS Toolbox Reference, Volume 3
+

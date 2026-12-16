@@ -1,0 +1,24 @@
+StepSeq S101A
+
+Increments the Note Sequencer counter, causing the appropriate seqltems in the current
+sequence to be processed. A StepSeq call is the equivalent of one tick of the Note
+Sequencer counter, which consists of a numberof interrupts equal to the value of the
+increment parameter of the SeqStartUpcall.
+Parameters         This call has no input or output parameters. The stack is unaffected.
+
+Errors             $1921       nsNoneAvail                 Note Synthesizer error: no
+                                                           generatoris available.
+                   $1A01       noCommandErr                The current seqltem is not valid
+                                                           in its context.
+                   $1A02.      noRoomErr                   The sequenceis nested more than
+                                                           twelve levels deep.
+                    $1A04      noNoteErr                   Can't find the note for a
+                                                           noteOff command.
+
+C                   extern pascal void StepSeq();
+
+
+
+
+ 4060    Apple IIGs Toolbox Reference, Volume 3
+

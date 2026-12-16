@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 743
+folio: "49-125"
+---
+
+:::{table} Table 49-1 TextEdit constants [continued]
+| Name | Value | Description
+| TEParamBlock moreFlags field values | |
+| fCtlTarget | $8000 | Record is target of user keystrokes
+| fCtlCanBeTarget | $4000 | Record can be target of user<br>keystrokes—must be set to 1
+| fCtlWantEvents | $2000 | Must be set to 1
+| fCtlProcRefNotPtr | $1000 | Must be set to 1
+| fCtlTellAboutSize | $0800 | Record should have a size box
+| fCtlIsMultiPart | $0400 | Must be set to 1
+| Color table reference | $000C | Indicates type of reference<br>in colorRef
+| Style reference | $0003 | Indicates type of reference<br>in styleRef
+| TEParamBlock textFlags field values | |
+| fNotControl | $80000000 | TextEdit record is not a control
+| fSingleFormat | $40000000 | Only one ruler is allowed for record—<br>must be set to 1
+| fSingleStyle | $20000000 | Only one style is allowed for record
+| fNoWordWrap | $10000000 | No word wrap is performed
+| fNoScroll | $08000000 | The text cannot scroll
+| fReadOnly | $04000000 | Text cannot be edited
+| fSmartCutPaste | $02000000 | Record supports intelligent cut and<br>paste
+| fTabSwitch | $01000000 | Tab key switches user to next TextEdit<br>record on the screen
+| fDrawBounds | $00800000 | TextEdit draws a box around text,<br>inside the boundary rectangle
+| fColorHilight | $00400000 | Use color table for highlighting
+| fGrowRuler | $00200000 | Adjust right margin whenever the user<br>changes the window size
+| fDisableSelection | $00100000 | User cannot select or edit text
+| fDrawInactiveSelection | $00080000 | TextEdit displays a box around an<br>inactive selection
+:::

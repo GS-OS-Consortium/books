@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 916
+folio: "F-8"
+---
+
+#### Event Manager
+
+The following section corrects an error in Chapter 7, “Event Manager,” in Volume 1 of the *Toolbox Reference*.
+
+### Error correction
+
+* The description of the {call}`EMShutDown` tool call incorrectly states that the call returns no errors. This call can return any valid Event Manager error code.

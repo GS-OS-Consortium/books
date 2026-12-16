@@ -1,0 +1,47 @@
+tmScroll     bit 11   Controls whether TaskMaster enablesscrolling and
+                      activates inactive windows whentheuserclicks on
+                      the scroll bar.
+                      0 = Do not enablescrolling
+                      1 = Enable scrolling
+tmGrow       bit 10   Controls whether TaskMastercalls GcowWwindow
+                      whenthe userdragsthe size box.
+                      0 = Do not call GrowWindow
+                      1 = Call GrowWindow
+tmZoom       bit 9    Controls whether TaskMaster calls Track Zoom when
+                      the user clicks in the zoom box.
+                      0 = Do not call TrackZoom
+                      1 = Call Trackzoom
+tmClose      bit 8    Controls whether TaskMaster calls TrackGoAway
+                      whenthe userclicks in the close box.
+                      0 = Do not call TrackGoAway
+                      1 = Call TrackGoAway
+tmContent    bit 7    Controls whether TaskMaster activates the window
+                      whenthe userclicks in the content region.
+                      0 = Do not activate window
+                      1 = Activate window
+tmDragw      bit 6    Controls whether TaskMaster calls DragWindow
+                      whenthe user drags in the drag region.
+                      0 = Do not call DragWindow
+                      1 = Call DragWindow
+tmSysClick   bit 5    Controls whether TaskMaster calls SsystemClick
+                      whentheuserclicks in the system window.
+                      0 = Do notcall SystemClick
+                      1 = Call systemClick
+tmOpenNDA    bit 4    Controls whether TaskMaster calls OpenNDA whenthe
+                      user selects a desk accessory.
+                      0 = Do not call openNDA
+                      1 = Call OpenNDA
+tmMenuSel    bit 3    Controls whether TaskMaster calls MenuSelect
+                      whenthe userclicks in the menubar.
+                      0 = Do not call MenuSelect
+                      1 = Call MenuSelect
+tmFindw      bit 2    Controls whether TaskMastercalls FindWindowfor
+                      mouse-down events.
+                      0 = Do not call FindWindow
+                      1 = Call FindWindow
+
+
+
+
+                                        Chapter 52 Window Manager Update   52-19
+

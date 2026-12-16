@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 669
+folio: "49-51"
+---
+
+**keyFilter:** Pointer to the keystroke filter routine. See “Keystroke Filter Procedure” earlier in this chapter for information about keystroke filter routines. Your program may modify this field.
+
+**theFilterRect:** A rectangle used by the generic filter procedure for some of its routines. See “Generic Filter Procedure” earlier in this chapter for information about generic filter procedures and their routines. Your program may modify this field.
+
+**theBufferVPos:** Vertical component of the current position of the buffer within the port for the TextEdit record, expressed in the local coordinates appropriate for that port. This value is used by some generic filter procedure routines. See “Generic Filter Procedure” earlier in this chapter for information about generic filter procedures and their routines. Your program may modify this field.
+
+**theBufferHPos:** Horizontal component of the current position of the buffer within the port for the TextEdit record, expressed in the local coordinates appropriate for that port. This value is used by some generic filter procedure routines. See “Generic Filter Procedure” earlier in this chapter for information about generic filter procedures and their routines. Your program may modify this field.
+
+**theKeyRecord:** Parameter block, in KeyRecord format, for the keystroke filter routine. Your program may modify this field.
+
+**cachedSelcOffset:** Cached selection text offset. If this field is set to $FFFFFFFF, then the cache is invalid and will be recalculated when appropriate.
+
+**cachedSelcVPos:** Vertical component of the cached buffer position, expressed in local coordinates for the output port.
+
+**cachedSelcHPos:** Horizontal component of the cached buffer position, expressed in local coordinates for the output port.
+
+**mouseRect:** Boundary rectangle for multiclick commands. If the user clicks more than once in the region defined by this rectangle within the time period defined for multiclicks, then TextEdit interprets those clicks as multiclick sequences (double clicks or triple clicks). The user sets the time period with the Control Panel.
+
+**mouseTime:** System tick count when the user last released the mouse button.

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 366
+folio: "40-24"
+---
+
+### midiSysExclusive command
+
+Passes a two-word address to its target. That address is a pointer to a MIDI packet. The low word of the address is specified by this command, whereas the high word is specified by the {call}`midiSetSysEx1` command. The {call}`midiSetSysEx1` command must precede the {call}`midiSysExclusive` command.
+
+| cmd | 18
+| chord | 1
+| vall | 0
+| n | 0
+| low | Least significant byte of low word of MIDI packet address
+| high | Most significant byte of low word of MIDI packet address
+
+Here is an example of a 3-byte system-exclusive command:
+
+:::{record} 
+- ["$00", word, length, "Length of data to follow; must be set to 8 for this example"]
+- ["$02", four words, timeStamp, "Time-stamp for send time; 0 for immediate send"]
+- ["$06", byte, sysExclusive, "System-exclusive flag byte; must be set to $F0"]
+- ["$07", byte, data1, "First MIDI data byte"]
+- ["$08", byte, data2, "Second MIDI data byte"]
+- ["$09", byte, data3, "Third MIDI data byte"]
+:::
+
+### midiSysCommon command
+
+Sends one or two bytes of MIDI data. The first data byte is passed in the low byte, and the second data byte, if there is one, is passed in the high byte.
+
+| cmd | 19
+| chord | 1
+| vall | Bits 10 through 8—low nibble of status byte<br>value varies from 1 through 7<br>Bits 12 and 11—number of data bytes:<br>00 = 0 data bytes<br>01 = 1 data byte<br>10 = 2 data bytes<br>11 = Invalid value
+| n | 0
+| low | First data byte
+| high | Second data byte (if appropriate)

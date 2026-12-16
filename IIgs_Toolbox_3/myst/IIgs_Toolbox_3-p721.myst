@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 721
+folio: "49-103"
+---
+
+::::{routine} $1322 TEPaintText
+Prints the text from a TextEdit record. Your program specifies the destination rectangle and GrafPort, print control information, and the TextEdit record from which {call}`TEPaintText` is to print. TextEdit then draws the appropriate record text into the specified rectangle and GrafPort. {call}`TEPaintText` begins printing at a line number you specify and continues until the destination rectangle has been filled. The routine then returns the next line number to be printed so that your program can issue the next call correctly.
+
+Your program issues this tool call within a Print Manager job, which you start by calling {call}`PrOpenDoc`. The Print Manager returns the GrafPort pointer when you initiate the job. Refer to Chapter 15, “Print Manager,” in Volume 1 of the *Toolbox Reference* for complete information on starting, managing, and ending a print job.
+
+Note that this call is not limited to printing; your application can use this tool call to paint into any GrafPort.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [long, grafPort, "Pointer to destination GrafPort"]
+- [long, startingLine, "Starting line number for print operation (0 relative)"]
+- [long, rectPtr, "Pointer to the destination rectangle in GrafPort"]
+- [word, flags, "Control flags for the print operation"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, nextLine, "Next line number to print ($FFFFFF at end of file)"]
+- sp
+:::
+:::
+::::

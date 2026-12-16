@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 141
+folio: "28-81"
+---
+
+### Control Manager code example
+
+This section contains an example of how to create a list of controls for a window with a single {call}`NewControl2` call. If you wish to try this in your own program, you will need to create a window that is 160 lines high and 600 pixels wide.
+
+```
+; Equates for the new control manager features
+; ctlMoreFlags
+;
+fCtlTarget                 equ $8000
+fCtlCanBeTarget            equ $4000
+fCtlWantEvents             equ $2000
+fCtlProcRefNotPtr          equ $1000
+fCtlTellAboutSize          equ $0800
+fMenuDefIsText             equ $0004
+titleIsPtr                 equ $0000
+titleIsHandle              equ $0001
+titleIsResource            equ $0002
+colorTableIsPtr            equ $0000
+colorTableIsHandle         equ $0004
+colorTableIsResource       equ $0008
+;
+; NewControl2 ProcRef values for standard control types
+;
+simpleButtonControl        equ $80000000
+checkControl               equ $82000000
+radioControl               equ $84000000
+scrollBarControl           equ $86000000
+growControl                equ $88000000
+statTextControl            equ $81000000
+editLineControl            equ $83000000
+editTextControl            equ $85000000
+popUpControl               equ $87000000
+listControl                equ $89000000
+iconButtonControl          equ $07FF0001
+pictureControl             equ $8D000000
+```

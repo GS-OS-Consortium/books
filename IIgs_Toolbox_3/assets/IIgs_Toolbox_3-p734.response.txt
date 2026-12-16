@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 734
+folio: "49-116"
+---
+
+::::{routine} $1D22 TESetSelection
+Sets the current selection for a TextEdit record. Your program specifies the starting and ending text byte offsets for the selection and the TERecord for the record. {call}`TESetSelection` then updates the record accordingly.
+
+If the ending offset value is less than the starting value, {call}`TESetSelection` automatically swaps them. If either offset is beyond the end of the text for the record, it is reset to the offset for the last character.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, selectionStart, "Starting offset value"]
+- [long, selectionEnd, "Ending offset value"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+
+:::{c}
+extern pascal void TESetSelection(selectionStart,
+                selectionEnd,     teH);
+
+Pointer         selectionStart,   selectionEnd;
+Long            teH;
+:::
+
+**teH:** The TextEdit record for the operation. If your program specifies a NIL value, TextEdit works with the target TextEdit record. If there is no target record, TextEdit does nothing and returns immediately to your program.
+::::

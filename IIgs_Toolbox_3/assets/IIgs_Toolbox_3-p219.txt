@@ -1,0 +1,51 @@
+= Figure 34-1 LineEdit edit record (new layout)
+
+ S00                         =
+   —       leLineHandle      -4 Long—Handleto text
+
+ $04        leLength         — Word—Integer; currenttext length
+ $06 [F    leMaxLength  — Word—Integer; maximumtext length
+ S08 !                                    ae
+           leDestRect    - Rectangle—Destination rectangle
+                      __}
+ $10 !                                  ,
+           leViewRect    : Rectangle—Viewrectangle
+ $18 L                       a
+       —     lePort          — Long—Pointer to GrafPort
+
+ $1C       leLineHite        + Word—Integer; used for highlighting
+ SIE       leBaseHite        —| Word—Integer; used for drawing text
+ $20       leSelStart        — Word—Integer; used for start of selection range
+ $22        leSelEnd         — Word—Integer, used for endof selection range
+ $24 L      leActFlg         —_| Word—Reserved for internal use
+ $26 L      leCarAct         —| Word—Reservedforinternal use
+ $28 |       leCarOn         —| Word—Reserved for internal use
+ S2A |                       =
+     —      leCarTime        —| Long—Reservedfor internal use
+
+ $2E                         =
+   -       leHiliteHook      — Long—Pointer to highlight routine
+
+ $32 L                       =
+       —   leCaretHook       —| Long—Pointerto caret routine
+
+ $36         leJust          + Word—Justification control word
+ $38 |-     lePWChar         — Word—Passwordfield screen echo character
+
+
+
+
+leMaxLength           Indicates the maximum text length allowed in the LineEdit field. Valid
+                      values range from 1 to 255. The high-order bit governs whether the
+                       field is a password field. If the bit is set to 1, then the field is a
+                      passwordfield, and user input is echoed with character values
+                      specified by the contents of the 1ePWChar field.
+lePWChar              Defines the character to be echoed in passwordfields. This field
+                      contains the ASCII code for the echo character in its low-order byte.
+                      The default system valueis the asterisk (*).
+
+
+
+
+                                                               Chapter 34 LineEdit Tool Set Update
+

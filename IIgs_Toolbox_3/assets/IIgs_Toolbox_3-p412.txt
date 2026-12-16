@@ -1,0 +1,41 @@
+The increment determines the amountof time to be spent reaching the breakpoint
+volume. The value is a 2-byte fixed-point numberindicating the amount by which the
+current volumeis to be adjusted at each update (the default rate is 100 updates per
+second; you can use the NSStart Up and NSSet UpdateRate toolcalls to set other
+values). The low-order byte contains the numeratorfor a fractional increment. For
+example, an incrementvalue of 1 translates to a fractional increment of 4s. In this case,
+the volumeis incremented once every 256 interrupts. The Note Synthesizer processes the
+segment until its volume reaches the specified breakpoint value. At that time, the Note
+Synthesizer moves to the next segment.
+The length of time that an envelope segmentlasts is given by the following formula:
+
+    _ IG-N)ls 256
+        (0.4)*(+R)
+
+
+
+ where
+
+     T = segment’s duration
+     [ = last breakpoint
+     N = next breakpoint
+     I = increment value
+     R = updaterate
+ As an example, for a segmentthat changes from 30 to 40 with an incrementvalue of 25 and
+ an update rate of 100 cycles per second, the formula becomes
+
+     _ 1G0-40)1+256 2560
+   T=)4)*(25*100)             (0.42500 72° Seconds
+
+ Thus, with the given parameters, the specified segmentwill last 2.56 seconds.
+ The incrementvalue of a sustain segmentis 0, so the previous formula cannot be used to
+ calculate the duration of the sustain portion of an envelope.Instead, the sustain portion
+ simply continues until a release is signaled.If the release portion of the note is sustained,
+ then the note continuesto play until no available generators are left, and the generator
+ producing the noteis reallocated to another note.
+
+
+
+
+  414      Apple IIGs Toolbox Reference, Volume 3
+

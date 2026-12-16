@@ -1,0 +1,34 @@
+PrGetUserName                   §$§2A13
+
+Returns the user name as enteredin the Control Panel.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -         Long—Space for result
+                                      <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -    userNamePtr -                Long—Pointer to user namestring (Pascal string)
+                                      <—SP
+
+
+
+
+Errors               None
+
+C                    extern pascal Pointer PrGetUserName() ;
+
+
+
+
+                                                              Chapter 42   Print Manager Update   42-13
+

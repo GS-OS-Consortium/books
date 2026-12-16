@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 908
+folio: "E-78"
+---
+
+## rWindParam2	$800F
+
+Figure E-39 defines the layout of resource type rWindParam2 ($800F). This resource defines a template used to create windows with the NewWindow2 Window Manager tool call (see Chapter 52, “Window Manager Update,” in this book). Use this template for custom windows.
+
+:::{record} Window template, type rWindParam2 ($800F)
+:label: fig-window-template-type-rwindparam2-$800f
+- ["$00", word, p2ListID, ""]
+- ["$02", long, p2DefProc, ""]
+- ["$06", byte, p2Data, "Byte array"]
+:::
+
+**p2ListID** The resource template version. Must be set to NIL.
+
+**p2DefProc** Pointer to the definition procedure for the window. When using the rWindParam2 window template, you must pass a pointer to a valid definition procedure, either in the template or with the defProcPtr parameter to the NewWindow2 Window Manager tool call. On disk, this field does not contain a valid value.
+
+**p2Data** Window definition data required by the routine pointed to by p2DefProc. The format and content of this field are determined by the window definition procedure.

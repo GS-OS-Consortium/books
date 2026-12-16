@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 174
+folio: "28-114"
+---
+
+#### Extended size box control record
+
+Figure 28-28 shows the format of the extended control record for size box controls.
+
+:::{record} Extended size box control record
+:label: fig-28-28
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", Rectangle, ctlRect, "Size box boundary rectangle"]
+- ["$10", byte, ctlFlag, "Size box visibility"]
+- ["$11", byte, ctlHilite, "Current type of highlighting"]
+- ["$12", word, ctlValue, "Not used; set to 0"]
+- ["$14", long, ctlProc, "growControl=$88000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Not used; set to 0"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Optional color table reference; NIL if none"]
+- ["$28", four words, ctlReserved, "Block, $10 bytes—Not used; set to 0"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::

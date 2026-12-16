@@ -1,0 +1,18 @@
+rulerDescriptor   The typeofreference stored in rulerRef.
+refIsPointer          $0000        rulerRefcontains a pointer to a buffer containing the
+                                   TERuler structure
+refIsHandle           $0001        rulerRef contains a handle to a buffer containing the
+                                   TERuler Structure
+refIsResource         $0002        rulerRefcontains a resource ID that can be used to
+                                  access a buffer containing the TERuler structure
+                                  (resource type of rTERuler, $8025)
+teH               The TextEdit record for the operation. If your program specifies a
+                  NIL value, TextEdit works with the target TextEdit record. If there is
+                  no target record, TextEdit does nothing and returns immediately to
+                  your program.
+
+
+
+
+                                                            Chapter 49 TextEdit Tool Set 49-115
+

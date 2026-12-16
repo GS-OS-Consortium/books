@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 1014
+folio: "G-78"
+---
+
+### The uEvent.p module
+
+This section contains the source code for the uEvent.p module, which implements the main event loop for the BusyBox program. This code was written in Pascal.
+
+```pascal
+{******************************************************************************}
+{*                                                                            }
+{* BusyBox uEvent (interface)                                                 }
+{*                                                                            }
+{* Copyright (c)                                                              }
+{* Apple Computer, Inc. 1986-1990                                             }
+{* All Rights Reserved.                                                       }
+{*                                                                            }
+{* This file contains the interface to the code which implements the          }
+{* main event loop used by the BusyBox program.                               }
+{*                                                                            }
+{******************************************************************************}
+
+UNIT uEvent;
+
+INTERFACE
+
+USES
+        types,
+        GSOS,
+        memory,
+        locator,
+        quickdraw,
+        events,
+        resources,
+        controls,
+        windows,
+        lineedit,
+        dialogs,
+        menus,
+        stdfile,
+        IntMath,
+        Fonts,
+        Desk,
+```

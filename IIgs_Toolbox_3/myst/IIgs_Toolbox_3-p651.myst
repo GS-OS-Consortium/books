@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 651
+folio: "49-33"
+---
+
+#### TEParamBlock
+
+This structure contains the parameters necessary to create a new TextEdit record. In it your program defines many of the attributes of the record. The format of this structure corresponds directly to the format of the TextEdit control template accepted by the {call}`NewControl2` Control Manager call when creating TextEdit controls.
+
+The {call}`TENew` tool call requires that its input parameters be specified in a `TEParamBlock` structure. Many of the fields of the `TEParamBlock` directly establish the values of `TERecord` fields.
+
+In Figure 49-3, showing the layout of `TEParamBlock`, optional fields are marked with an asterisk (*).
+
+:::{record} TEParamBlock layout
+:label: fig-teparam-block-layout
+- ["$00", word, pCount, ""]
+- ["$02", long, ID, ""]
+- ["$06", four words, boundsRect, "Rectangle"]
+- ["$0E", long, procRef, ""]
+- ["$12", word, flags, ""]
+- ["$14", word, moreFlags, ""]
+- ["$16", long, refCon, ""]
+- ["$1A", long, textFlags, ""]
+- ["$1E", four words, "*indentRect", "Rectangle"]
+- ["$26", long, "*vertBar", ""]
+- ["$2A", word, "*vertAmount", ""]
+- ["$2C", long, "*horzBar", ""]
+- ["$30", word, "*horzAmount", ""]
+- ["$32", long, "*styleRef", ""]
+- ["$36", word, "*textDescriptor", "continued"]
+:::

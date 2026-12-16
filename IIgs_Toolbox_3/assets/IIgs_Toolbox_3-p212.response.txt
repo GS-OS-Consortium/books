@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 212
+folio: "32-4"
+---
+
+## New Font Manager call
+
+The new call {call}`InstallWithStats` is provided to simplify the process of installing fonts. It allows an application to preserve certain information that is normally lost during font installation.
+
+::::{routine} $1C1B InstallWithStats
+
+Installs a font and returns information about that font. When an application requests the installation of a font, the Font Manager attempts to install the requested font, but it may not be available. In such cases, the Font Manager installs the font that matches the requested font most closely.
+
+The {call}`InstallWithStats` call installs a font just as if the application had called {call}`InstallFont`, but it returns a `FontStatRec` record in the buffer pointed to by `resultPtr`. This record contains the ID of the installed font, which may be different from the ID of the font requested. It also contains the purge status of the font before it was installed. Because purge status can be changed by installation, this information can make it easier to restore the purge status of a font. If you need to know the purge status of an installed font, use {call}`FindFontStats`.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, desiredID, "Font ID of desired font"]
+- [word, scaleWord, "Desired font size"]
+- [long, resultPtr, "Pointer to buffer to receive FontStatRec"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+::::

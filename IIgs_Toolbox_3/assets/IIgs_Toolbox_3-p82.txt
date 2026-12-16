@@ -1,0 +1,47 @@
+New Control Managercalls
+
+The following sections describe new Control Managertoolcalls, in alphabetical order by
+call name.
+
+
+
+
+CallctlDefProc                   $2C10
+
+This routine calls the specified control with the specified control message and parameter.
+Set the ctlParam parameterto 0 if the control definition procedure does not accept an
+input parameter (see “New Control Definition Procedure Messages”earlier in this chapter
+for information on input parameters for defProc messages).
+
+Parameters
+
+Stack before call
+
+
+
+        Previous contents
+
+    -          Space                Long—Spacefor result from control definition procedure
+
+    -         ctlHandle             Long—Handle of control to be called
+             ctlMessage             Word—Control messageto send to control definition procedure
+    -        ctlParam               Long—Parameterto pass to control definition procedure
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -         Result                Long—Result value from control definition procedure
+                                    <—SP
+
+
+
+Errors                    None
+
+
+
+
+28-22     Apple IIGs Toolbox Reference, Volume 3
+

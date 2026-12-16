@@ -12,7 +12,7 @@ folio: "G-8"
 
 **dim:** On the {iigs}`Apple IIGS` desktop, to display a control or menu item in gray rather than black, to notify the user that the item is inactive.
 
-**direct page:** A page (256 bytes) of bank $00 of {iigs}`Apple IIGS` memory, any part of which can be addressed with a short (1-byte) address because its high-order address byte is always $00 and its middle address byte is the value of the 65C816 direct register. Co-resident programs or routines can have their own direct pages at different locations. The direct page corresponds to the 6502 processor's zero page. The term *direct page* is often used informally to refer to any part of the direct-page/stack space. Compare **zero page**.
+**direct page:** A page (256 bytes) of bank `$00` of {iigs}`Apple IIGS` memory, any part of which can be addressed with a short (1-byte) address because its high-order address byte is always `$00` and its middle address byte is the value of the 65C816 direct register. Co-resident programs or routines can have their own direct pages at different locations. The direct page corresponds to the 6502 processor's zero page. The term *direct page* is often used informally to refer to any part of the direct-page/stack space. Compare **zero page**.
 
 **direct-page/stack segment:** A program segment that is used to initialize the size and contents of an application's stack and direct page.
 

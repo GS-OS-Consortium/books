@@ -1,0 +1,45 @@
+GetIndResource                   $231E
+
+Finds a resource of a specified type by meansofits index and returns the resource ID for
+that resource. The index value corresponds to the position of the desired resource among
+all resources of the specified typein all resourcefiles available to the calling program in its
+search sequence;thefirst resource is number1.
+Use this call to find every resource of a given type by repeatedly issuingthecall,
+incrementing the index value until the call returns resIndexRange.
+
+
+@ Note: This call can be very slow when you have manyresources or resourcefiles. Do not
+   issue this call in time-critical procedures.
+
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+    -         Space          -       Long—Spacefor result
+           resourceType              Word—Type of resource to find
+     — resourcelndex -               Long—Index of resource to find
+                                     <—SP
+
+Stack after call
+
+
+         Previous contents
+
+     -       resourceID      -       Long—ID of resource matching type and index
+                                     <—SP
+
+
+
+Errors                $1E0A        resIndexRange               Index is out of range (no resource
+                                                               found).
+                      Memory Managererrors                     Returned unchanged.
+
+
+
+
+4544       Apple IIcs Toolbox Reference, Volume 3
+

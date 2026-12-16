@@ -1,0 +1,44 @@
+Stack after call
+
+
+        Previous contents
+
+    -     grafPortPtr       -     Long—Pointer to window GrafPort; NIL if unsuccessful
+                                  <—SP
+Errors               Resource Managererrors                 Returned unchanged.
+                     Memory Managererrors                   Returned unchanged.
+                     Window Managererrors                   Returned unchangedfrom
+                                                            NewWindow.
+                     Control Managererrors                  Returned unchangedfrom
+                                                            NewControl2.
+
+C                    extern pascal Pointer NewWindow2 (titlePtr,                  refCon,
+
+                                   contentDrawPtr,       defProcPtr,
+                                   paramTableDesc,       paramTableRef,
+                                   resourceType) ;
+
+                     Word          paramTableDesc,        resourceType;
+                     Pointer       titlePtr,     contentDrawPtr,        defProcPtr;
+                     Long          refCon, paramTableRef;
+
+titlePtr, refCon, contentDrawPtr, defProcPtr
+                     The NewWindowz2call replaces the values supplied in the template
+                     referred to by paramTableRef with the contents from thesefields,
+                     allowing you to use a standard template andtailor it to create
+                     different windows. To prevent NewWindow2 from replacing the
+                     template values, supply NIL pointers in titlePtr, contentDrawPtr, and
+                     defProcPtr.
+
+paramTableDesc       Thetypeofreference stored in paramTableRef.
+
+                        $0000   paramTableRefcontains a pointer to a window template
+                        $0001   paramTableRef contains a handle to a window template
+                        $0002   paramTableRefcontains the resource ID of a window
+                                 template
+
+
+
+
+ 52-32     Apple IIGS Toolbox Reference,Volume 3
+

@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 688
+folio: "49-70"
+---
+
+::::{routine} $1122 TEClick
+Tracks the pointer within a TextEdit record, selecting all text that it passes over until the user releases the mouse button. If the user holds down the Shift key, this call extends the current selection to include the new text. TextEdit automatically causes the text to scroll in the proper direction if the user drags outside the view rectangle.
+
+This call handles double and triple clicks as follows: double clicks select a word, and dragging thereafter lengthens or shortens the selection in word increments; triple clicks select a line, and dragging thereafter lengthens or shortens the selection in line increments.
+
+If your program issues this call for a TextEdit record that is not currently active, TextEdit first makes that record active, and then proceeds to track the pointer.
+
+Your application need issue this call only if it is managing its own TextEdit records. If your program uses TextEdit controls with TaskMaster, it should not issue this call; TaskMaster manages the control automatically.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, eventRecordPtr, "Pointer to event record for the mouse click"]
+- [long, teH, "Handle of TERecord in memory"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+`extern pascal void TEClick (eventRecordPtr, teH);`
+
+`Pointer eventRecordPtr;`
+`Long teH;`
+:::
+::::

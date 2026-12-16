@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 368
+folio: "40-26"
+---
+
+## Patterns and phrases
+
+A pattern is any series of seqItems. The Note Sequencer plays melodies by carrying out the seqItem commands in specified patterns. A phrase is an ordered set of pointers to patterns or to other phrases. Because a phrase can contain pointers to other phrases, it is possible to nest phrases. The Note Sequencer supports up to 12 levels of phrase nesting.
+
+Phrases and patterns have a similar layout. Both phrases and patterns are preceded by a long word header. For phrases, this header is set to 1; for patterns, the header is set to 0. The Note Sequencer can distinguish between phrases and patterns by examining this header value. The last long word in both phrases and patterns must be set to $FFFFFFFF and is called the *phrase done flag*.
+
+When a program calls the Note Sequencer to play a sequence, the program passes a parameter containing a handle to the first byte of the top-level phrase. This phrase consists of an ordered series of pointers to the patterns or phrases to be played, followed by a phrase done flag marking the end of the phrase.
+
+Each pattern consists of an ordered series of seqItems. The seqItems describe the characteristics of each note to be played in the sequence. Control and register commands allow the characteristics of the notes to be modified and also allow the programmer to build complex sequences by using conditional looping and branching.
+
+The following paragraphs introduce a sample phrase and a sample pattern, so that you can see the similarities in their structure.
+
+A phrase is identified by a header value of 1.
+
+```
+topPhrase          dc       i12'0001'                ;   low word
+                   dc       i2'0000'                 ; high word
+```
+
+The phrase body consists of a series of pointers. Each pointer can point either to other phrases or to patterns, which are sequences of executable seqItems. Here is an example:
+
+```
+                   dc       i4'phrase1'
+                   dc       i4'pattern1'
+                   dc       i4'phrase2'
+```
+
+A phrase always ends with a phrase done flag.
+
+```
+                   dc       i4'$FFFFFFFF'
+```
+
+A pattern is identified by a header value of 0.
+
+```
+pattern1           dc       i12'0000'                ;   low word
+                   dc       i2'0000'                 ; high word
+```

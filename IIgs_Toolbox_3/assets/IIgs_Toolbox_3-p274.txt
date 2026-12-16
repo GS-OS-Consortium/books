@@ -1,0 +1,49 @@
+SetMItem2               S$410F
+
+Specifies the name of a menuitem. This call accepts a menu item templateasits input
+specification.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+              refDesc                   Word—Defines type of reference in menultemTRef
+        — menultemTRef —                 Long—Reference to menu item template
+           menultemID                    Word—ID of item to be changed
+                                         <—SP
+
+Stack after call
+
+
+    |    Previous contents |
+
+                                —
+Errors                   None
+
+C                        extern pascal void SetMItem2(refDesc,               menuItemTRef,
+                                         menuItemID) ;
+
+
+                         Word            refDesc, menuItemID;
+                         Long            menultemtTRef;
+
+refDesc                  Indicates the type of reference stored in menultemTRef. Valid
+                         values are
+
+                         0       Reference is by pointer
+                         1       Referenceis by handle
+                         2       Reference is by resource ID
+
+menultemID               Specifies the menu item to be changed. Note that you can change the
+                         item ID by specifying a different item number in the menu item
+                         template. The Menu Managerapplies the item ID from the template to
+                         the item to be changed.
+
+
+
+
+37-30       Apple IIGs Toolbox Reference, Volume 3
+

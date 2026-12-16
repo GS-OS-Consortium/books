@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 876
+folio: "E-46"
+---
+
+## rcString $801D
+
+Figure E-19 defines the layout of resource type rcString ($801D). Resources of this type contain C strings (null-terminated character arrays).
+
+:::{figure} figures/figure-e-19.png
+:label: fig-e-19
+C string, type rcString ($801D)
+:::
+
+:::{record} C string, type rcString ($801D)
+:label: record-c-string-type-rcstring-801d
+- ["$00", byte, stringCharacters, "Bytes"]
+:::
+
+**stringCharacters** Array of characters; last character must be a null terminator ($00). The string may contain up to 65,535 characters, including the null terminator.
+
+## rCtlColorTbl $800D
+
+Resources of this type store color tables for various tool sets. These resources do not have a consistent internal layout; you must construct these resources according to the needs of the tool set that is to use the color table.

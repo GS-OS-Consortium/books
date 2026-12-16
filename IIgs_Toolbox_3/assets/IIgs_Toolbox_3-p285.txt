@@ -1,0 +1,35 @@
+ MIDI Tool Set service routines
+
+Your program can contain service routines that the MIDI Tool Set invokes undercertain
+circumstances. By providing these service routines, you can tailor the functionality of the
+MIDIToolSetto fit your particular needs. The MIDI Tool Setcalls these routines under
+the following circumstances:
+Real-time command routine          Called when the MIDI Tool Set receives a MIDI real-time
+                                   command. Use the miSetRTVec function of the
+                                   MidiControl tool call to set the vector to this
+                                   routine.
+
+Real-time error routine            Called when the MIDI Tool Set encounters an error
+                                   during real-time processing. Use the miSetErrVec
+                                   function of the MidiCont rol toolcall to set the
+                                   vector to this routine.
+
+Input data routine                 Called by the MIDI Tool Set to handle MIDI data
+                                   received during processing of an miStartInput
+                                  function request. You set the vector to this routine
+                                  whenyouissue the miStart Inputfunction ofthe
+                                  MidiControl toolcall.
+
+Output data routine               Called by the MIDI Tool Set to obtain data to send
+                                  during processing of an miStartOutput function
+                                  request. You set the vectorto this routine when you
+                                  issue the miStartOutput function of the
+                                  MidiCont rol toolcall.
+
+The following sections discuss each of these service routines in more detail.
+
+
+
+
+                                                                  Chapter 38 MIDI Tool Set    38-9
+

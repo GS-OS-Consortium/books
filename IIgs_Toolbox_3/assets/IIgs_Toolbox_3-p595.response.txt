@@ -1,0 +1,52 @@
+---
+title: ""
+pdf_page: 595
+folio: "48-19"
+---
+
+First, here are the templates for 640 mode:
+
+PutDialog640
+
+```
+        dc.w        0,0,120,320                   ; recommended drect of dialog
+                                                  ; (640 mode)
+
+        dc.w        -1
+        dc.w        0,0                           ; reserved word
+        dc.l        SaveButP640                   ; item 1
+        dc.l        OpenButP640                   ; item 2
+        dc.l        CloseButP640                  ; item 3
+        dc.l        NextButP640                   ; item 4
+        dc.l        CancelButP640                 ; item 5
+        dc.l        ScrollP640                    ; DUMMY item
+        dc.l        PathP640                      ; item 7
+        dc.l        FilesP640                     ; contains boundary rect only
+        dc.l        PromptP640                    ; item 9
+        dc.l        EditP640                      ; item 10
+        dc.l        StatTextP640                  ; item 11
+        dc.l        CreateButP640                 ; item 12
+        dc.l        0
+```
+
+SaveButP640
+
+```
+        dc.w        1                             ; item #
+        dc.w        87,204,99,310                 ; drect
+        dc.w        ButtonItem                    ; type of item
+        dc.l        SaveStr                       ; item descriptor
+        dc.w        0,0                           ; item value & bit flags
+        dc.l        0                             ; color table ptr (nil is default)
+```
+
+OpenButP640
+
+```
+        dc.w        2                             ; item #
+        dc.w        49,204,61,310                 ; drect
+        dc.w        ButtonItem                    ; type of item
+        dc.l        OpenStr                       ; item descriptor
+        dc.w        0,0                           ; item value & bit flags
+        dc.l        0                             ; color table ptr (nil is default)
+```

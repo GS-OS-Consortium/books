@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 701
+folio: "49-83"
+---
+
+C extern pascal Word
+          TEGetSelectionStyle(commonStylePtr,
+          styleHandle, teH);
+
+Pointer commonStylePtr;
+Long styleHandle, teH;
+
+**commonStylePtr** Pointer to a buffer to receive a formatted TEStyle structure containing the style elements that are common to all text in the current selection. The commonFlag parameter indicates which portions of this TEStyle structure contain valid data.
+
+**styleHandle** Handle to a buffer to receive the style information for the current selection. TEGetSelectionStyle returns as many TEStyle structures as are required to specify all the styles in the selection. If the buffer referenced by styleHandle cannot accommodate enough TEStyle structures, TEGetSelectionStyle automatically resizes the handle memory.
+
+On return from TEGetSelectionStyle, the buffer referenced by styleHandle is formatted as follows:
+
+:::{record}
+- ["$00", word, count, ""]
+- ["$02", word, style, "Array of TEStyle structures"]
+:::
+
+**count** The number of TEStyle structures in the styles array.
+
+**style** Array of count TEStyle structures.
+
+**teH** The TextEdit record for the operation. If your program specifies a NIL value, TextEdit works with the target TextEdit record. If there is no target record, then TextEdit does nothing and returns immediately to your program.

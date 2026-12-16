@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 696
+folio: "49-78"
+---
+
+::::{routine} $2722 TEGetLastError
+Returns the last error code generated for a TextEdit record. Your program specifies the TERecord for the appropriate record and flag indicating whether to clear the last error code after the call. TextEdit then returns the last error code for that record and, if requested, clears the last error field.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, clearFlag, "Flag controlling disposition of last error field for record"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, lastError, "Last error code generated for the record"]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+
+:::{c}
+extern pascal Word TEGetLastError(clearFlag, teH);
+
+Word          clearFlag;
+Long          teH;
+:::
+
+**clearFlag:** Flag controlling what TextEdit does with the last error field after servicing the call.
+:::{grid}
+$0000 | Leave the last error code intact
+$FFFF | Clear the last error code to $0000
+:::
+
+**teH:** Specifies the TextEdit record for the operation.
+::::

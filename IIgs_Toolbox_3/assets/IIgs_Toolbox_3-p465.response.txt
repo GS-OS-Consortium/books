@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 465
+folio: "44-9"
+---
+
+{call}`SeedFill` is a versatile tool. Most simply, you can use it to implement a paint bucket tool, as in Figure 44-4.
+
+:::{figure} figures/seedfill-implementing-a-paint-bucket-tool-with-seedfill.png
+:label: fig-44-4
+Implementing a paint bucket tool with {call}`SeedFill`
+:::
+
+For this operation, use the following call parameter values:
+
+**destMode portion of resMode:** %0001 (do not change destination image before drawing)
+
+**patternPtr:** Pointer to fill color or pattern

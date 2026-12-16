@@ -1,0 +1,42 @@
+---
+title: "A sample Note Sequencer program"
+pdf_page: 370
+folio: "40-28"
+---
+
+### A sample Note Sequencer program
+
+The following example contains 65816 assembly-language source code for a simple Note Sequencer program.
+
+```
+          mcopy       s.m
+
+DPPointer gequ        $10
+DPHandle  gequ        $14
+HelpingHand gequ      $18                     ; for dereferencing handles
+
+*******************************************************************************
+Main      Start
+          Using       Common
+
+
+          clc                                 ;set native mode
+          xce
+          long
+          phk                                 ;set the data bank to the
+same
+          plb                                 ;as the program bank
+
+
+          jsl         StartTools
+          jsl         MakeWaves
+          jsl         SetInstruments
+          jsl         PlaySequence
+          jmp         CleanUp
+
+StartTools _TLStartUp                         ; Tool Locator
+          pha                                 ; space for ID returned
+          _MMStartUp
+          pla
+          sta         MyID
+```

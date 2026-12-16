@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 341
+folio: "39-11"
+---
+
+::::{routine} $3303 ReadMouse2
+Returns the mouse position, status, and mode. This call does not support journaling. Refer to Chapter 14, “Miscellaneous Tool Set,” in Volume 1 of the *Toolbox Reference* for information about the ReadMouse tool call.
+
+:::{important}
+Applications should never make this call.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, Space, "Space for result"]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, xPosition, "X position of mouse"]
+- [word, yPosition, "Y position of mouse"]
+- [word, statusMode, "Status and mode bytes"]
+- sp
+:::
+:::
+
+:::{errors}
+$0309 | unCnctdDevErr | Pointing device is not connected.
+:::
+
+:::{c}
+extern pascal MouseRec ReadMouse2 () ;
+:::
+::::

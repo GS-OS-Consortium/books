@@ -1,0 +1,40 @@
+GetIntStateRecSize                      $3203
+
+Returns thesize (in bytes) of the interrupt state record. This call allows applications to
+work with extended interrupt state records.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+            Space                  Word—Spacefor result
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents
+
+         sizeOfRecord              Word—Length of interrupt state record, in bytes
+                                   <—SP
+
+
+Errors              None
+
+C                    extern pascal Word GetIntStateRecSize();
+
+
+
+
+Get ROMResource                  $3503
+
+This call is for use only by system firmware.
+
+
+
+
+ 39-10    Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 251
+folio: "37-7"
+---
+
+This menu caching scheme should work properly with all existing standard menus. You will have to alter custom menus, however, so that they can take advantage of menu caching. Custom menus will still function normally as long as they do not change the menu record directly, but they will not be able to take advantage of the menu caching scheme to speed display.
+
+Because caching does not work with menus in windows, the {call}`InsertMenu` call automatically disables caching for such menus.
+
+### Caching with custom menus
+
+Bit 3 of the `menuFlag` field in a menu record indicates whether the definition procedure of a menu knows about caching. A value of 1 indicates that the menu in question is cacheable. A custom menu that uses caching must define a menu record that sets this flag and allocates an extra field, a handle to the cache in which the menu image will be stored, as shown in Figure 37-2.
+
+:::{record} Menu record layout for cached menu
+:label: fig-menu-record-layout-for-cached-menu
+- ["$00", word, menuID, "Menu's ID number"]
+- ["$02", word, menuWidth, "Width of menu"]
+- ["$04", word, menuHeight, "Height of menu"]
+- ["$06", long, menuProc, "Pointer to menu definition procedure"]
+- ["$0A", byte, menuFlag, "Flags (bit 3 set to 1 for cached menus)"]
+- ["$0B", byte, menuRes, "Reserved"]
+- ["$0C", word, numOfItems, "Number of menu items"]
+- ["$0E", word, titleWidth, "Width of title"]
+- ["$10", long, titleName, "Pointer to title string of menu"]
+- ["$14", long, menuCache, "Handle to cache for menu image"]
+:::

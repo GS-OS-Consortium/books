@@ -1,0 +1,27 @@
+                    extern pascal void ACEExpand(src,                 srcOffset,       dest,
+
+                                   destOffset,      nBlks,    method);
+
+
+                    Handle         src,   dest;
+                    Long           srcOffset,      destOffset;
+                    Word           nBlks,    method;
+
+src, dest           Contain handles to source and destination data locations,
+                    respectively.
+
+srcOffset, destOffset Contain byte offsets from locations specified by src and dest,
+                    respectively. These parameters allow your program toset a starting
+                    location within the input compressed data or output buffer.
+nBlks               Specifies the number of 512-byte blocks of expanded data to be
+                    returned at the location destOffset bytes beyond dest.
+method              Specifies the method used when the sample was compressed. A value
+                    of 1 indicates that ACEExpand is to expand each4-bit quantity in the
+                    compressed sample into an 8-bit byte. A value of 2 causes
+                    ACEExpand (to process 3-bit quantities in the compressed sample.
+
+
+
+
+                                    Chapter 27 Audio Compression and ExpansionTool Set         27-17
+

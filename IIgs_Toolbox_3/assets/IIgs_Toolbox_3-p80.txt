@@ -1,0 +1,45 @@
+Notify multipart routine
+
+The Control Managercalls the control definition procedure with the
+ctlNotifyMultiPart message to signal that a multipart control needs to be hidden,
+shown,or drawn. This message is relevant only to multipart controls, which include other
+displayable entities that do notfit within the boundary rectangle. For example,list
+controls consist ofthelist itself and a scroll control, which is separate, and are therefore
+multipart controls. By contrast, the scroll controlitself is not a multipart control because
+its componentparts (arrows, page regions, and thumb) arefully containedin the scroll
+control boundary rectangle, and are not separate functional entities. The
+fCtlIsMultiPart bit in the moreF lags field of the control template mustbe setto 1
+for a control to receive this message. In responseto this message, your definition
+procedure must do what is needed to hide or show the control completely.
+The low-order word of ctlParamtells the definition procedure what to do.
+          0         Hide the entire control
+          1         Erase the entire control
+          2         Show theentire control
+          3         Show onecontrol
+
+Parameter
+
+Stack before call
+
+
+        Previous contents
+
+    -          Space        -        Long—Spacefor result
+           ctlMessage                Word—ct 1NotifyMultiPart message
+    -         ctlParam      -        Long—High wordis undefined; low word contains option
+    —theControlHandle-               Long—Handle to control
+                                     <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -         retValue      -        Long—Undefined
+                                     <—SP
+
+
+
+
+28-20     Apple IIGs Toolbox Reference, Volume 3
+

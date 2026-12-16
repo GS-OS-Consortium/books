@@ -1,0 +1,46 @@
+midiChnlPress command
+
+Sends a MIDI Channel Pressure commandto the channelspecified in va11. The new
+pressure valueis specified by the 1ow byte.
+
+cmd                   15
+chord                 1
+vall                  Bits 8 through 11 specify the MIDI channel number ($0-$0F)
+n                     0
+low                   Channel pressure
+high               0
+
+
+
+
+midiCtlChange command
+
+Sends a MIDI Control Change commandto the channelspecified in va11. The control
+numberis specified in the Low byte, and the new value ofthe control in the high byte.
+
+chord              1
+vall               Bits 8 through 11 specify the MIDI channel number ($0-$0F)
+n                  0
+low                Control number
+high               Control value
+
+
+
+midiNoteOff command
+
+Sends a MIDI NoteOff command onthe channel numberspecified in va11. The note
+turned off is specified in two parts—a note numberin the low byte and velocity in the
+high byte.
+
+cmd               10
+chord             1
+vall              Bits 8 through 11 specify the MIDI channel number ($0-$0F)
+n                 0
+low               Note number
+high              Velocity
+
+
+
+
+                                                               Chapter 40 Note Sequencer   40-21
+

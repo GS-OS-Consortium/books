@@ -1,0 +1,31 @@
+                   extern pascal void StartSeq(errHndlrRoutine,
+                                  compRoutine,      sequence) ;
+
+                    Pointer       errHndlerRoutine,        compRoutine;
+                    Handle        sequence;
+
+errHndlrRoutine    The errHndlrRoutine parameter is a pointer to an error-handling
+                   routine supplied by the application programmer. If errHndlrRoutineis
+                   set to NIL, then the Note Sequencerwill not invoke a routine. For
+                    information about error-handling routines for the Note Sequencer, see
+                    “Error Handlers and Completion Routines” earlier in this chapter.
+
+compRoutine         The compRoutine parameterpoints to a routine to be called when
+                    StartSeq reaches the end of a sequence.If compRoutineis set to
+                    NIL, then the Note Sequencerwill not invoke a routine. For
+                    information about completion routines for the Note Sequencer, see
+                    “Error Handlers and Completion Routines” earlier in this chapter.
+sequence            The sequence parameteris a handle to the phrase to be executed by
+                    the Note Sequencer. The handle passed in sequence should be locked.
+                    If the Note Sequenceris running in interrupt mode, as specified by the
+                    mode parameter of the SeqStartUpcall, then the Note Sequencer
+                    simply starts interpreting seqltems. If, however, the mode parameter
+                    specified that the Note Sequencer start up in step mode, then the
+                     StartSeqcall must be followed by a series of calls to stepSeq to
+                    play the seqlItems individually.
+
+
+
+
+ 40-54     Apple IIGs Toolbox Reference, Volume 3
+

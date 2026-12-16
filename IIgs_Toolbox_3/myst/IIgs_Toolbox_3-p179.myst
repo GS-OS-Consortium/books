@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 179
+folio: "28-119"
+---
+
+#### TextEdit control record
+
+Figure 28-30 shows the format of the control record for TextEdit controls.
+
+:::{record} TextEdit control record
+:label: fig-textedit-control-record
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", Rectangle, ctlRect, "Boundary rectangle for control"]
+- ["$10", byte, ctlFlag, "Control visibility"]
+- ["$11", byte, ctlHilite, "Not used; must be set to 0"]
+- ["$12", word, ctlValue, "Last reported TextEdit error code"]
+- ["$14", long, ctlProc, "editTextControl=$85000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Pointer to filter procedure"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Reference to the color table for the control"]
+- ["$28", long, textFlags, "TextEdit bit flags"]
+- ["$2C", long, textLength, "Length of text"]
+- ["$30", four words, blockList, "Text List—Cached link into TextBlock list"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+- ["$40", four words, viewRect, "Boundary rectangle for text"]
+- ["$48", long, totalHeight, "Height, in pixels, of text"]
+:::
+
+continued

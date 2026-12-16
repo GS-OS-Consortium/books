@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 373
+folio: "40-31"
+---
+
+```
+               ldy        #256               ; noise wave
+               inx
+Noisel         phy
+               phx
+               pha                           ; space for random result
+              _Random
+               pla
+               bne        NotZero
+               inc        A
+NotZero        plx
+               ply
+               sta        SoundBuffer,x
+               inx
+               inx
+               dey
+               bne        Noisel
+
+
+               PushLong   #SoundBuffer
+               PushWord   #$100              ;DOC start address
+               PushWord   #$800              ;byte count
+              _WriteRamBlock
+
+               rtl
+
+
+SetInstruments PushLong   #InstTableHandle
+              _SetInstTable
+               ldx        #3                 ; do 4 tracks
+TrackLoop      phx
+               PushWord   #64                ; push the priority
+              phx
+              phx
+              _SetTrkInfo
+              plx
+              dex
+              bpl         TrackLoop
+               rtl
+```

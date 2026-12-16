@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 763
+folio: "51-9"
+---
+
+:::{table} Table 51-2 Tool set dependencies [continued]
+| Tool set and number | Dependencies
+|---|---
+| Text Tool Set (#12) | Tool Locator (#01)
+| Window Manager (#14) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>Menu Manager (#15)<br>Control Manager (#16)<br>LineEdit Tool Set (#20) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (for AlertWindow call)<br>Font Manager (#27) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (for AlertWindow call)<br>Resource Manager (#30) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (only if you use resources)
+| Menu Manager (#15) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>Window Manager (#14)<br>Control Manager (#16)<br>Resource Manager (#30) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (only if you use resources)
+| Control Manager (#16) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>Window Manager (#14)<br>Menu Manager (#15)<br>Resource Manager (#30) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (only if you use resources<br>or icon buttons)
+:::
+
+:::{note} Note
+You should consider the Window, Control, and Menu managers as one unit, and always start them together and in that order.
+:::
+
+:::{table}
+| |
+|---|
+| System Loader (#17) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)
+| QuickDraw II Auxiliary (#18) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Font Manager (#27)
+:::

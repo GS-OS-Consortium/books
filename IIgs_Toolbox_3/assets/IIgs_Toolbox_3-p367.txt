@@ -1,0 +1,16 @@
+midiSysRealTime command
+
+Sends a MIDI System Real-Time command.Thereal-time numberis specified in the low 3
+bits of the low byte.
+cmd                20
+chord              1
+vall               0
+n                  0
+low                Real-time number ($01-$07)
+high               0
+
+
+
+
+                                                         Chapter 40 Note Sequencer   40-25
+

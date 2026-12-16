@@ -1,0 +1,46 @@
+address: (1) A numberthatspecifies               amplitude: The maximum vertical
+the location of a single byte of                 distance of a periodic wave from the
+memory. Addresses can be given as                horizontalline about which the wave
+decimal or hexadecimalintegers. The              oscillates.
+Apple Ics has addresses ranging from 0
+to 16,777,215 (in decimal), or from $00          AND:A logical operator that produces
+0000 to $FF FFFF (in hexadecimal). A             a TRUEresult if both ofits operands
+complete address consists of a 4-bit             are true, and a FALSEresult if either or
+bank number($00 to $FF) followed by              both ofits operands arefalse.
+a 16-bit address within that bank                Compare exclusive OR, NOT, OR.
+($0000 to $FFFF). (2) In data                    ANSI: Acronym for American National
+transmission, a code for a specific              Standards Institute, whichsets
+terminal. Multiple terminals on one              standards for manytechnical fields and
+communication line, for example, must            provides the most commonstandard
+have unique addresses.                           for computer terminals.
+ADPCM:See Adaptive Differential                  Apple Desktop Bus (ADB): A low-
+Pulse Code Modulation.                           speed, input-only serial bus with
+ADSR:Acronym forattack, decay,                   connectors on the back panel of the
+sustain, and release. These terms                computer that you useto attach the
+describe the paradigm for representing           keyboard, mouse, and other Apple
+sounds in termsof a sound envelope.              Desktop Busdevices, such as graphics
+                                                 tablets, hand controls, and specialized
+alert: A warning or report of an errorin         keyboards.
+the form of an alert box, a sound from
+the computer's speaker, or both.                 Apple key: See Commandkey.
+
+alert window:Similar to a modal                  Apple menu: The menufarthestto the
+dialog box; usedto presenturgent or              left in the menubar, indicated by an
+important information to the user. You           Apple symbol, from which you choose
+create alert windows with the                    desk accessories.
+AlertWindow Window Manager                       Apple I: Thefirst Apple computer.It
+tool call.                                       was built in a garage in California by
+algorithm: A step-by-step procedure              Steve Jobs and Steve Wozniak.
+for solving a problem or accomplishing           AppleTalk network system: The
+a task.                                          system of network software and
+allocate: To reserve an area of memory           hardware usedin various
+for use.                                         implementations of Apple’s
+                                                 communications network.
+American Standard Code for
+Information Interchange: See ASCII.
+
+
+
+
+GL-2    Apple IIGS Toolbox Reference, Volume 3
+

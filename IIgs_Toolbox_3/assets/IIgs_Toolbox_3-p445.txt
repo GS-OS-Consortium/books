@@ -1,0 +1,33 @@
+PrGetPortDvrName                $2913
+
+
+Returns the namestring for the currently selected port driver.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -     Long—Spaceforresult
+                                  <—SP
+
+Stack after call
+
+
+        Previous contents
+
+      — prtDurNamePtr -           Long—Pointer to port driver namestring (Pascal string)
+
+                                  <—SP
+
+
+Errors               None
+
+C                    extern pascal Pointer PrGetPortDvrName () ;
+
+
+
+
+                                                         Chapter 42   Print Manager Update   42-11
+

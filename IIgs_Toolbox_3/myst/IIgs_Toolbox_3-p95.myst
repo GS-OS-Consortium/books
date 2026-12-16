@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 95
+folio: "28-35"
+---
+
+**inputDesc** Defines the contents and type of item referenced by *inputRef*. Possible values for *inputDesc* are
+
+:::{grid}
+singlePtr | 0 | *inputRef* is a pointer to a single-item template.
+singleHandle | 1 | *inputRef* is a handle for a single-item template.
+singleResource | 2 | *inputRef* is a resource ID of a single-item template (resource type of rControlTemplate, $8004).
+ptrToPtr | 3 | *inputRef* is a pointer to a list of pointers to item templates.
+ptrToHandle | 4 | *inputRef* is a pointer to a list of handles for item templates.
+ptrToResource | 5 | *inputRef* is a pointer to a list of resource IDs of item templates (resource type of rControlTemplate, $8004).
+handleToPtr | 6 | *inputRef* is a handle to a list of pointers to item templates.
+handleToHandle | 7 | *inputRef* is a handle to a list of handles for item templates.
+handleToResource | 8 | *inputRef* is a handle to a list of resource IDs of item templates (resource type of rControlTemplate, $8004).
+resourceToResource | 9 | *inputRef* is a resource ID of a list of resource IDs of item templates (the list reference is a resource of type rControlList, $8003; each entry in that list is a resource of type rControlTemplate, $8004).
+:::
+
+If *inputRef* defines a list, that list is a contiguous array of template references (pointers, handles, or resource IDs), terminated with a NULL entry.

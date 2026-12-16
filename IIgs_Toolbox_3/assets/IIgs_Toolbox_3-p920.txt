@@ -1,0 +1,24 @@
+List Manager definitions
+
+The following terms define the valid states of a list item:
+inactive             Inactive items appear dimmed and cannotbe highlighted orselected.
+                     Bit 5 of the list item’s memF lag field is set to 1.
+disabled             Disabled items appear dimmed and cannotbehighlighted. Bit 6 of the
+                     list item’s memF lag field is set to 1.
+
+enabled              Enabled items are not dimmed and can be highlighted. Bit 6 of the list
+                     item’s memF lag fieldis set to 0.
+
+selected             This bit is set when a userclicks the list item or whenthe item is in a range
+                     of selected items. A selected item appears highlighted onlyifit is also
+                     enabled. Bit 7 of the list item’s memF lag fieldis set to 1.
+
+highlighted          An item in a list appears highlighted only whenit is both selected and
+                     enabled. A highlighted item is drawnin the highlight colors. Bit 7 of the
+                     memF lagfield is set to 1 andbit 6 is set to 0.
+
+
+
+
+F-12       Apple IIGs Toolbox Reference, Volume 3
+

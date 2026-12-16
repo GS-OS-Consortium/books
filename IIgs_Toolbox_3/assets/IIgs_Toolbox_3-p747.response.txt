@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 747
+folio: "49-129"
+---
+
+:::{record} Table 49-2 TextEdit data structures [continued]
+- ["0076", Word, selectionActive, "Indicates whether selection is active"]
+- ["0078", Word, selectionState, "Indicates whether selection is on<br>screen"]
+- ["007A", Long, caretTime, "Tick count for insertion point blink"]
+- ["007E", Word, nullStyleActive, "Indicates whether null style is to be used"]
+- ["0080", TEStyle, nullStyle, "Style definition for null style"]
+- ["008C", Long, topTextOffset, "Offset into record text corresponding<br>to top of screen"]
+- ["0090", Word, topTextVPos, "Difference between top of text and<br>topmost scroll position"]
+- ["0092", Handle, vertScrollBar, "Handle of vertical scroll bar"]
+- ["0096", Long, vertScrollPos, "Current vertical scroll position"]
+- ["009A", Long, vertScrollMax, "Maximum allowable vertical scroll from<br>top of text"]
+- ["009E", Word, vertScrollAmount, "Number of pixels to scroll on each<br>vertical arrow click"]
+- ["00A0", Handle, horzScrollBar, "Not supported"]
+- ["00A4", Long, horzScrollPos, "Not supported"]
+- ["00A8", Long, horzScrollMax, "Not supported"]
+- ["00AC", Word, horzScrollAmount, "Not supported"]
+- ["00AE", Handle, growBoxHandle, "Handle to the size box control"]
+- ["00B2", Long, maximumChars, "Maximum number of characters<br>allowed in the text"]
+- ["00B6", Long, maximumLines, "Not supported"]
+- ["00BA", Word, maxCharsPerLine, "Not supported"]
+- ["00BC", Word, maximumHeight, "Not supported"]
+- ["00BE", Word, textDrawMode, "QuickDraw II drawing mode for the text"]
+- ["00C0", Pointer, wordBreakHook, "Pointer to routine to handle word breaks"]
+- ["00C4", Pointer, wordWrapHook, "Pointer to routine to handle word wrap"]
+- ["00C8", Pointer, keyFilter, "Pointer to keystroke filter routine"]
+- ["00CC", Rect, theFilterRect, "Rectangle for generic filter procedure"]
+:::
+
+[continued]

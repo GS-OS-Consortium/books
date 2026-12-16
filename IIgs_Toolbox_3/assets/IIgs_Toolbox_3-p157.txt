@@ -1,0 +1,70 @@
+Icon button control record
+
+Figure 28-21 showsthe formatof the control record for icon button controls.
+
+
+    Figure 28-21             Icon button control record
+
+
+ $00
+                ctlNext      = Long—Handleto next control; NILforlast control
+                             7
+
+ $04
+         L      ct lOwner    = Long—Pointer to windowto which control belongs
+                             —
+
+ $08 !
+                ctlRect           : Rectangle—Icon boundary rectangle
+ $10            ctlFlag               Byte—Controlvisibility and buttonstyle
+ $11           ctlHilite              Byte—Highlighting
+ $12            ctlValue              Word—Notused; set to 0
+                             7
+ $14
+         -      ctlProc
+                             4
+                                      Long— iconButtonCont rol=S07FF0001
+
+ $18
+         =     ctlAction     _ Long—Pointer to custom procedure; NILif none
+                             7
+
+ $1CL
+         Le     ctlData      _ Long—Optionalreferencetotitle string of button
+                             ~
+
+ $20 L
+         =     ctlRefCon     _ Long—Reserved for application use
+                             ~
+
+ $24
+         L      ctlCcolor    _ Long—Optionalcolor table reference; NILif none
+                             7
+
+ $28 !
+                keyEquiv
+                                 ::   Block, $06 bytes—Key equivalentrecord
+                                 ]
+ $2E!:        ctlReserved    :: Block, SOA bytes—Reserved
+ $38 |
+       =         ctlID       a
+                                      Long—Application-assigned ID
+       =
+                             7
+ $3C =        ctlMoreFlags
+                             7
+                                      Word—Additional controlflags
+ $3EL         ctlVersion
+                             7
+                                      Word—Setto 0
+ $40 L
+       -        iconRef      _ Long—Referenceto icon
+                             _
+
+ S44|.        dispiayMode             Word—Bit flag defining appearanceoficon
+
+
+
+
+                                                                     Chapter 28 Control Manager Update   28-97
+

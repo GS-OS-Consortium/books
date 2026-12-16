@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 628
+folio: "49-10"
+---
+
+```
+case SaveItem:
+        Call TEGetText. This extracts the text and
+                style information that the user has typed.
+case QuitItem:
+        Set the quitFlag to TRUE.
+
+}
+}
+else if( FindWindow returned inContent )
+{
+        Figure out whether the click occurred in the TextEdit
+                record.
+        if( the click occurred in the TextEdit record )
+        {
+                call TEClick. This tracks the mouse within the
+                        TextEdit record; it does all the selecting
+                        and all the scrolling.
+
+
+
+
+        }
+}
+case keyDownEvent, autoKeyEvent:
+        Call TEKey. This inserts the key that the user typed into
+                the TextEdit record. It also performs editing
+                operations if the key is a "control key" (such as
+                Delete, Control-Y, arrow keys, and so on).
+
+}
+}
+```
+
+Dispose of the window. This deallocates the TextEdit record and all
+other controls in the window.
+Shut down all the tools and exit.
+
+When you use this technique, your program has much more responsibility. First, your
+program must issue the {call}`TEUpdate` call for each record that must be redrawn, rather than
+relying on the Control Manager {call}`DrawControls` tool call. In addition, your program must
+use the {call}`TEActivate` and {call}`TEDeactivate` tool calls whenever the user switches between
+TextEdit records. Finally, for each mouse-down event, your program must determine in
+which TextEdit record the user clicked—{call}`FindControl` will not work with TextEdit
+records that are not controls.

@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 495
+folio: "45-23"
+---
+
+**Parameters**
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, convertCommand, "Command to be performed (will be 0: ReadResource)"]
+- [long, convertParam, "Pointer to GS/OS read file parameter block"]
+- [long, resPointer, "Pointer to resource reference record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Result, "NIL if successful; error code if error (low-order word)"]
+- sp
+:::

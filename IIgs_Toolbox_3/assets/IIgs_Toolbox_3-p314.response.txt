@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 314
+folio: "38-38"
+---
+
+::::{routine} $03 miSetOutBuf
+Sets the MIDI output buffer. The *arg* parameter contains a pointer to a 6-byte record. The fields of this record are
+
+:::{record}
+- ["$00", word, bufSize, "Size of output buffer (in bytes)"]
+- ["$02", long, bufPtr, "Pointer to buffer"]
+:::
+
+If the *bufPtr* parameter is set to 0, the {iigs}`Apple IIGS` MIDI Tool Set will allocate the output buffer. If the *bufSize* parameter is set to 0, the MIDI Tool Set will allocate a buffer 8 KB in size. Note that these parameters are independent; your program may set either one of them to 0. If the application allocates the buffer, it must be nonpurgeable, must be in a fixed location, and must not cross bank boundaries. The size must be greater than or equal to 32 bytes and less than or equal to 32 KB.
+
+:::{errors}
+$2002 | miArrayErr | Array was an invalid size.
+Memory Manager errors | | Returned unchanged.
+:::
+::::
+
+::::{routine} $04 miStartInput
+Starts an interrupt-driven process that reads MIDI data into the MIDI Tool Set's input buffer. Data being received when this call is made is discarded until the first MIDI status byte is received. An application can retrieve this data with a {call}`MidiReadPacket` call. The *arg* parameter contains the address of a service routine to be called when the first packet is available in a previously empty input buffer. The system will call the service routine immediately if a complete MIDI packet is available in the input buffer when this function is called. A value of 0 disables this service routine.
+
+:::{errors}
+$2007 | miNoBufErr | No buffer allocated.
+$200C | miNoDevErr | No device driver loaded.
+:::
+::::

@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 177
+folio: "28-117"
+---
+
+Valid values for `ctlFlag` are
+
+:::{grid}
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Reserved | bits&nbsp;6&#x2011;2 | Must be set to 0.
+fSubstituteText | bit&nbsp;1 | 0 = No text substitution to perform,<br>1 = There is text substitution to perform.
+fSubTextType | bit&nbsp;0 | 0 = C strings, 1 = Pascal strings.
+:::
+
+Valid values for `ctlMoreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 0.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 0.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | Must be set to 0.
+Reserved | bits&nbsp;10&#x2011;2 | Must be set to 0.
+Text reference | bits&nbsp;1&#x2011;0 | Defines type of text reference in `ctlData`.<br>00 = Text reference is by pointer<br>01 = Text reference is by handle<br>10 = Text reference is by resource ID (resource type of `rTextForLETextBox2`, `$800B`)<br>11 = Invalid value
+:::
+
+**ctlHilite** Specifies whether the control wants to receive mouse selection events. The values for `ctlHilite` are
+
+:::{grid}
+0 | Events are generated when the mouse button is pressed in the control
+255 | No events are generated when the mouse button is pressed in the control
+:::
+
+**ctlValue** Contains the size of the referenced text in characters, but only if the text reference in `ctlData` is a pointer. If the text reference is either a handle or a resource ID, then the Control Manager can extract the length from the handle.

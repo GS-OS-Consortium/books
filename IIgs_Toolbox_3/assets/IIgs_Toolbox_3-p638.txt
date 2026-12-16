@@ -1,0 +1,37 @@
+The keystrokefilter procedure is now free to perform whatever processing is appropriate.
+For example, it may change the input keystroke value to support a different mapping of
+the standard TextEdit keyboard functions. Or the routine may expand the keystroke in
+theChar into a block of text to be inserted at the currentlocation. The routine then
+formats the appropriate return data into the KeyRecordfields and retumscontrolto
+TextEdit by issuing an RTL instruction (after removingall input parameters from the
+stack).
+Oneof the returned KeyRecordfields (t heOpCode)specifies what action TextEditis
+to take upon return from thefilter procedure. This code in turn governs how TextEdit
+interprets the remainderof the returned KeyRecord.Here are the valid theOpcode
+values:
+opNormal               $0000     TextEdit performsits standard processing on the
+                                 character stored in the location referred to by
+                                 theInputHandle
+opNothing              $0002     TextEdit ignores the keystroke
+opReplaceText          $0004     TextEdit inserts the text referred to by
+                                 theInputHandlein place ofthe current selectionin
+                                 the record,if there is no current selection, TextEdit
+                                 inserts the text at the current insertion point; if the size
+                                 of theInputHand1le is 0, TextEdit deletes the current
+                                 selection and inserts nothing
+opMoveCursor            $0006    TextEdit movesthe cursor to the location specified
+                                 by cursorOffset
+opExtendCursor          $0008    TextEdit extends the current selection from its anchor
+                                 point to the location specified by cursorOffset
+opCut                   $000A    TextEdit cuts the currentselection and placesit in the
+                                  Clipboard
+opCopy                  $000C    TextEdit copies the current selection to the Clipboard
+opPaste                 $000E    TextEdit replaces the current selection with the
+                                 contents of the Clipboard
+opClear                 $0010    TextEdit clears the current selection
+
+
+
+
+ 49-20   Apple IIGs Toolbox Reference, Volume 3
+

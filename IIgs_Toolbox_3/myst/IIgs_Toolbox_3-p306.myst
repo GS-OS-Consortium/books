@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 306
+folio: "38-30"
+---
+
+::::{routine} $0520 MidiReset
+Resets the MIDI tools; called by system reset.
+
+This tool call causes the MIDI device driver reset routine to be invoked, allowing for reset-specific processing that may differ from shutdown processing.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MidiReset();
+:::
+::::

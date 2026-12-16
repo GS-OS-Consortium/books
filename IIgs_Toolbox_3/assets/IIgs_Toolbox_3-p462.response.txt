@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 462
+folio: "44-6"
+---
+
+***srcLocInfoPtr***      Points to a locInfo data record containing the definition of the
+                   source rectangle for the fill operation.
+
+***srcRect***            Points to a rectangle, in local coordinates, that contains the source
+                   pixel image.
+
+***destLocInfoPtr*, *destRect***
+                    Refer to output locInfo record and rectangle, respectively. These
+                    fields allow you to copy the output to a different location in a
+                    different rectangle. If you want the output of the operation to overlay
+                    the input image, set the source and destination pointers to the same
+                   values.
+
+***resMode***            Indicates the resolution mode for the fill as well as initialization and
+                   drawing options.
+
+***destMode***                bits 15–12 Indicates initialization and drawing options.
+                                    0000 = Copy source to destination (obliterating
+                                    destination)
+                                    0001 = Leave destination alone (overlay source onto
+                                    destination)
+                                    0010 = Initialize destination to 0’s before drawing
+                                    0011 = Initialize destination to 1’s before drawing
+                                    Other values are invalid.
+
+***Reserved***                bits 11–2   Must be set to 0.
+
+***res***                     bits 1–0    Indicates the resolution for the operation.
+                                    00 = 640 pure
+                                    01 = 640 dithered
+                                    10 = 320 mode
+                                    11 = Invalid
+
+***patternPtr***         Pointer to the fill pattern for the operation, or flag specifying special
+                   fill pattern.
+
+       NIL               Use an all 0’s pattern when writing to destination
+       $FFFFFFFF         Use an all 1’s pattern when writing to destination
+       Other             Assumed to be valid pointer to fill pattern

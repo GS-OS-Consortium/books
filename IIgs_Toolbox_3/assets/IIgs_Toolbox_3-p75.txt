@@ -1,0 +1,34 @@
+If your custom control can be the target control, your event routine should issue the
+MakeNextCt1Target tool call whenever the user presses the Tab key. When yourroutine
+regains control after that call, it should check whether another control becamethe target
+control. If so, your routine should send a ct 1HandleTab control messageto that control
+definition procedure. In either case, your routine must indicate that it handled the Tab
+key event bysetting retValue to $FFFFFFFF on return from the Event routine.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -    Long—Spaceforresult
+
+           ctlMessage            Word—ct lHandleEvent message
+    -      ctlParam         _    Long—Pointer to task record containing event information
+
+    —theControlHandle-           Long—Handle to control
+                                 <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -       retValue        -    Long—$FFFFFFFFif control took the event; $0 if control did not
+                                 <—SP
+
+
+
+
+                                                       Chapter 28 Control Manager Update    28-15
+

@@ -1,0 +1,47 @@
+entryCount          The numberof items in ent ryArray.
+
+entryArray             Array offile type entries, each formatted asfollows:
+
+
+  $00 L        flags             Word
+  $02         fileType       + Word
+  S04                        4
+      —       auxType        — long
+
+
+
+
+      flags                  Defines how the system is to use £ileType and auxType when
+                             selecting files to be displayed.
+                             bit 15          Controls whether Standard File cares about
+                                             auxiliary types.
+                                             0 = Match only the specified auxType value
+                                             1 = Match any auxType value
+                             bit 14          Controls whether Standard File cares aboutfile
+                                             types.
+                                             0 = Match only the specified £ileType value
+                                             1 = Match any fileTypevalue
+
+                             bit 13          Disable selection.
+                                             0 = Makeall displayed files selectable
+                                             1 = Display as dimmed, and thus unselectable,
+                                              any files matching criteria specified in bits 14
+                                              and 15 (Note thatthefiles will not be passed to
+                                              the filter procedure for the toolcall.)
+                             bits 12-0        Reserved; must besetto 0.
+
+
+ @ Note: The settings of bits 14 and 15 are independent.If you set both bits to 1, the
+   Standard File Operations ToolSet will match allfiles.
+
+         fileType            The GS/OSfile type value to match, according to the settings of
+                             the flags bits.
+
+         auxType             The GS/OS auxiliary type value to match, according to the
+                             settings of the flags bits.
+
+
+
+
+ 48-10    Apple IIGs Toolbox Reference, Volume 3
+

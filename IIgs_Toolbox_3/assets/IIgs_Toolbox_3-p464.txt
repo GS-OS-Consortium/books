@@ -1,0 +1,37 @@
+SeedFill $0D12
+
+Generates a mask from a specified source image and pattem,byfilling outward from a
+starting point within the source image. The shape ofthe resulting mask consists of the
+enclosed area in the source image surroundingthestarting (or seed) point. Figure 44-3
+shows an example.
+
+
+= Figure 44-3 Mask generation with SeedFill
+
+
+
+
+                       vy
+ Source rectangle—
+
+
+ Seed point
+
+
+
+
+                     Source image       Computed
+                                        SeedFill shape
+
+
+
+
+This call differs from CalcMask only in that it works from the “inside out"; cal cMask
+goes “outside in” (see the description of the calcMask toolcall earlier in this chapter for
+details).
+
+
+
+
+448         AppleIcs Toolbox Reference, Volume 3
+

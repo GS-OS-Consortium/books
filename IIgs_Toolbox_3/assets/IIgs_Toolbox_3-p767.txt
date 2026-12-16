@@ -1,0 +1,41 @@
+New Tool Locator calls
+
+The SetDefaultTPT call has been addedto the Tool Locatorto facilitate permanent
+tool patches. The StartUpTools and ShutDownTools calls provide automatic
+services for bringing up or removingtool sets. The MessageByNametoolcall provides
+facilities allowing your application to use the message center.
+
+
+
+MessageByName                   $1701
+
+Creates and associates a name with a new message, providing a convenient and extensible
+mechanism for creating, tracking, and passing messages between programs. Your
+application can then use the other message center Tool Locatorcalls to manipulate or
+delete the message.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -           Long—Spacefor result
+           createltFlag                 Word—Boolean; indicates whether or not to create message
+
+    ~- recordPointer -                  Long—Pointer to input record
+                                        <—SP
+Stack after call
+
+
+        Previous contents
+
+    — responseRecord —-             Long—Responserecord from call
+                                    <—SP
+
+
+
+
+                                                               Chapter 51   Tool Locator Update    51-13
+

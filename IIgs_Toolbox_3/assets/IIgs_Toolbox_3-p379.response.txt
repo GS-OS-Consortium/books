@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 379
+folio: "40-37"
+---
+
+### Note Sequencer housekeeping calls
+
+The following sections discuss Note Sequencer calls that perform common tool set functions.
+
+::::{routine} $011A SeqBootInit
+Initializes the Note Sequencer.
+
+:::{important}
+This call must not be made by an application.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{c}
+extern pascal void SeqBootInit();
+:::
+::::

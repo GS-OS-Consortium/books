@@ -1,0 +1,48 @@
+NSStartUp $0219
+
+Starts up the Note Synthesizer for use by an application. An application must make this
+call before it makes any other Note Synthesizercalls except NSStatus Of NSVersion.
+The updateRate parameter specifies the rate at which interrupts are generated to update
+envelopes and low-frequency oscillations. The value is in units of 0.4 Hz. Reasonable
+values for this parameter include 150, 250, and 500. The default value is 500. Low rates
+require less overhead, but higher rates generate smoother-sounding envelopes.
+The userUpdateRtnPtr parameteris a pointer to a routine that is called during every timer
+interrupt. Sequencer programs are an example of software that might use routines that run
+during Note Synthesizer interrupts,and, in fact, this is how the Note Sequencer works. A
+value of 0 indicates that there is no user update routine.
+
+Parameters
+
+Stack before call
+
+
+          Previous contents
+             updateRate              Word—Rate of envelope generation
+
+         — userUpdateRtnPtr -        Long—Pointer to custom interrupt routine
+                                     <—SP
+
+Stack after call
+
+
+     | Previous contents |
+     |                          |     <—SP
+
+
+Errors                  $1901       nsAlreadyInit            Note Synthesizer already started
+                                                             up.
+                        $1902       nsSndNot Init            Sound ToolSet not started up.
+                        $1925       soundWrongVer            Incompatible version of Sound
+                                                             Tool Set.
+
+ C                        extern pascal void NSStartUp(updateRate,
+                                      userUpdateRtnPtr) ;
+
+                          Word        updateRate;
+                          Pointer     userUpdateRtnPtr;
+
+
+
+
+ 41-14       Apple IIcs Toolbox Reference, Volume 3
+

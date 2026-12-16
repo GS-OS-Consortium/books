@@ -1,0 +1,39 @@
+---
+pdf_page: 418
+folio: "41-12"
+---
+
+:::{record} Generator control block layout (GCBRecord)
+:label: fig-generator-control-block-layout-gcbrecord
+- ["$00", byte, synthID, "Identifies user of generator"]
+- ["$01", byte, genNum, "Identifies the generator itself"]
+- ["$02", byte, semitone, "Note currently being played by the generator"]
+- ["$03", byte, volume, "Output volume for current note"]
+- ["$04", byte, pitchbend, "Pitch bend value for current note"]
+- ["$05", byte, vibratoDepth, "Vibrato for current note"]
+- ["$06", "10 bytes", Reserved, "Reserved for Note Synthesizer and Sound Tool Set"]
+:::
+
+**synthID** Identifies who is currently using the generator. Valid values are
+
+:::{grid}
+0 | Not used
+1 | Sound ToolSet free-form synthesizer
+2 | Note Synthesizer
+3 | Reserved for use by Apple Computer, Inc.
+4 | MIDI Tool Set
+5–7 | Reserved for use by Apple Computer, Inc.
+8–15 | User defined
+:::
+
+**genNum** Uniquely identifies the generator. Valid values lie in the range from 0 through 13 ($00 through $0D). Your application uses this value to identify a specific generator to the Note Synthesizer. The tool set returns the identifier on the {call}`AllocGen` call.
+
+**semitone** Identifies the note currently being played. Contains a standard MIDI value in the range from 0 to 127, where middle C has a value of 60.
+
+**volume** Identifies the output volume for the current note specified by `semitone`. Valid values lie in the range from 0 through 127 and correspond to MIDI velocity. A 16-step change in volume corresponds to a 6-decibel change in amplitude.
+
+**pitchbend** Identifies pitch bend to be applied to the note specified by `semitone`. Valid values lie in the range from 0 through 127; a value of 64 specifies no pitch bend. The `pitchbendRange` field of the instrument record specifies the maximum allowable pitch bend in semitones (see “Instruments” earlier in this chapter).
+
+**vibratoDepth** Specifies the depth of vibrato for the note. Valid values lie in the range from 0 through 127. A value of 0 indicates no vibrato (this is the recommended value). A value of 127 yields maximum vibrato depth.
+
+**Reserved** Area reserved for internal use by the Note Synthesizer and the Sound Tool Set.

@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 677
+folio: "49-59"
+---
+
+#### TabItem
+
+Contains information defining an absolute tab position, expressed as a pixel offset from the left margin of the text rectangle (viewRect of the TERecord). The TERuler structure contains an array of TabItems whenever the user has defined absolute tabs. Figure 49-12 shows the layout of the TabItem structure.
+
+:::{record} TabItem layout
+:label: fig-49-12
+- ["$00", word, tabKind, ""]
+- ["$02", word, tabData, ""]
+:::
+
+**tabKind** Must be set to $0000.
+
+**tabData** Location of the absolute tab, expressed as the number of pixels to indent from the left edge of the text rectangle (viewRect of TERecord).

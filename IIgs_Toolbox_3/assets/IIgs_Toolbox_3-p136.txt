@@ -1,0 +1,49 @@
+              continued
+ $40                          =
+      —       *maxChars       _    Long—Maximum numberofcharacters allowed (optional)
+ $447                         _]
+      pe      *maxLines       =    Long—Reserved; must be set to 0 (optional)
+ $48 —     *maxCharsPerLine   —    Word—Reserved; must be set to 0 (optional)
+ $4A |        *maxHeight      =    Word—Reserved; must be set to 0 (optional)
+ $4C LE                       _
+      pe      *colorRef       =    Long—Reference to TextEdit color table (optional)
+ $50 bem      *drawMode       =    Word—QuickDrawII text mode for edit window (optional)
+ $52 +                        _
+      —     *filterProcPtr    —    Long—Pointertofilter routine for this control (optional)
+
+
+
+
+Defined bits for flag are
+
+Reserved                           bits 15-8       Mustbesetto 0.
+ctlInvis                           bit 7           0 = Visible, 1 = Invisible.
+Reserved                           bits 6-0        Mustbeset to 0.
+
+Defined bits for moreFlags are
+
+fCtlTarget                         bit 15          Mustbesetto 0.
+£CtliCanBeTarget                   bit 14          Mustbesetto 1.
+fCtlWantEvents                     bit 13          Must be setto 1.
+fCtlProcRefNotPtr                  bit 12          Mustbesetto 1.
+fCtlTellAboutSize                  bit 11           If this bit is set to 1, a size box is created in the
+                                                    lower-right comer of the window. Wheneverthe
+                                                    control window is resized, the edit text is
+                                                    resized and redrawn.
+fCtlIsMultiPart                    bit 10           Mustbeset to 1.
+Reserved                           bits 9-4         Mustbesetto 0.
+Color table reference              bits 3-2         Defines type of reference in colorRef; the
+                                                    color table for a TextEdit control
+                                                    (TEColorTab1le)is described in Chapter 49,
+                                                    “TextEdit Tool Set,” in this book.
+                                                    00 = Colortable reference is by pointer
+                                                    01 = Colortable reference is by handle
+                                                    10 = Color table reference is by resource ID
+                                                    (resource type of rct 1ColorTbl, $800D)
+                                                    11 = Invalid value
+
+
+
+
+28-76      Apple IIcs Toolbox Reference, Volume3
+

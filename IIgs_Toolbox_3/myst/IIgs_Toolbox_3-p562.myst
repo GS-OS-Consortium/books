@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 562
+folio: "47-8"
+---
+
+### Note Synthesizer
+
+One DOC oscillator drives the Note Synthesizer and the Note Sequencer, using the interrupts that it generates at the end of waveforms, or at 0 values in the waveform. The Sound Tool Set services such interrupts, then passes them to the Note Synthesizer for further handling if it is needed. Because the Sound Tool Set and the Note Synthesizer use the same direct-page space, it is appropriate to use the Note Synthesizer to assign oscillators for your own purposes even if you don’t use the Note Synthesizer any further with the assigned oscillators.
+
+The Note Synthesizer’s operation requires considerable processing. If processor time is in short supply and you want to use the Note Synthesizer to produce sounds, do not use vibrato, and use low `updateRate` values. See Chapter 41, “Note Synthesizer,” in this book for further information.
+
+The Note Synthesizer and Note Sequencer run at interrupt time, and current versions are fully compatible with the MIDI Tool Set.
+
+### Sound general logic unit (GLU)
+
+One quirk of the sound general logic unit (GLU) is that the value for volume in the control register is a write-only value. It is possible, however, to maintain the system volume specified by the Control Panel setting and still write to the GLU. To find the system volume setting, use the Miscellaneous Tool Set {call}`GetAddr` call to find the address of `IRQ.Volume` and use the value stored at that address.
+
+### Vocabulary
+
+This section describes a number of terms that have special meanings in the context of the {iigs}`Apple IIGS` DOC.
+
+#### Oscillator
+
+There are 32 **oscillators** on the DOC. They are not true oscillators in the ordinary sense of a circuit that generates a waveform. Rather, they are circuits that accept as input a waveform stored as digital data, and generate an audio signal based on that data.

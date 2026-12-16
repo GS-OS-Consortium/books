@@ -1,0 +1,43 @@
+TEScroll                $2522
+
+Causes the text in a TextEdit record to scroll. Your program specifies control information
+for the scroll operation and the TERecordforthe record. TEScro11 then updates the
+current position for the record accordingly.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+            scrollDescriptor             Word—Control information for the scroll operation
+        -     vertAmount        -        Long—Vertical amountto scroll (this is a signed value)
+
+        — horzAmount            -        Long—Horizontal amounttoscroll (must be set to 0)
+
+        -         teH           -        Long—Handle of TERecordin memory; NILfor active record
+                                         <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                               |     <—SP
+
+
+
+Errors               "$2202             teNotStarted              TextEdit has not beenstarted.
+                        $2203           teInvalidHandle           The teH parameter does notrefer
+                                                                  to a valid TERecord.
+C                         extern pascal void TEScroll(scrollDescriptor,
+
+                                          vertAmount,     horzAmount,     teH);
+
+
+                          Word            scrollDescriptor;
+                          Long            vertAmount,     horzAmount,     teH;
+
+
+
+
+49-112 Apple Ics Toolbox Reference, Volume 3
+

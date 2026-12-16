@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 176
+folio: "28-116"
+---
+
+#### Static text control record
+
+Figure 28-29 shows the format of the control record for static text controls.
+
+:::{record} Static text control record
+:label: fig-28-29
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", four words, ctlRect, "Rectangle—Text window boundary rectangle"]
+- ["$10", byte, ctlFlag, "Text display and storage attributes"]
+- ["$11", byte, ctlHilite, "Event generation for control"]
+- ["$12", word, ctlValue, "Text size field, if ctlData contains a pointer"]
+- ["$14", long, ctlProc, "statTextControl=$81000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Reference to text for window"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Not used; must be set to 0"]
+- ["$28", word, ctlJust, "Initial justification word"]
+- ["$2A", three bytes, ctlReserved, "Block, $0E bytes—Not used"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::

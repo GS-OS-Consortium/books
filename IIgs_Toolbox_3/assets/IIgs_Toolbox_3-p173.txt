@@ -1,0 +1,38 @@
+Valid values for ct 1Flag are
+
+ctliInvis                   bit 7       0 = Visible, 1 = Invisible.
+Reserved                    bits 6-5    Must be set to 0.
+horScroll                   bit 4       0 = Vertical scroll bar, 1 = Horizontal scroll bar.
+rightFlag                   bit 3       0 = Bar has noright arrow,1 = Bar has right
+                                        arrow.
+leftFlag                    bit 2       0 = Bar has noleft arrow, 1 = Bar has left arrow.
+downFlag                    bit 1       0 = Bar has no down arrow,1 = Bar has down
+                                        arrow.
+upFlag                      bit 0       0 = Bar has no up arrow,1 = Barhas up arrow.
+Note that extraneousflag bits are ignored, dependingon thestate of the horScroll
+flag. For example,for vertical scroll bars, right Flag and leftFlagare ignored.
+Valid values for ct IMoreFlagsare
+
+fctliTarget                 bit 15      Mustbesetto 0.
+f£CtlCanBeTarget            bit 14      Mustbesetto 0.
+fCtlWantEvents              bit 13      Mustbeset to 0.
+fCtlProcRefNotPtr           bit 12      Must besetto 1.
+£CtlTellAboutSize           bit 11      Mustbesetto 0.
+Reserved                    bits 10-4   Must besetto 0.
+Color table reference       bits 3-2    Defines type of reference in ct 1Color (if it is
+                                        not NIL). See Chapter 4, “Control Manager,” in
+                                        Volume1 of the Toolbox Reference and
+                                        “Clarifications” earlier in this chapter for the
+                                        definition of the scroll bar color table.
+                                        00 = Colortable reference is by pointer
+                                        01 = Color table reference is by handle
+                                        10 = Colortable reference is by resource ID
+                                        (resource type of rct 1ColorTb1, $800D)
+                                        11 = Invalid value
+Reserved                    bits 1-0    Mustbesetto 0.
+
+
+
+
+                                                      Chapter 28      Control Manager Update 28-113
+

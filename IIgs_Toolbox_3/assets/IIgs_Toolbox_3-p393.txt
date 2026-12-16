@@ -1,0 +1,49 @@
+ SetTrkInfo              SQE1A
+
+ Assigns instruments in the current instrumenttable to logical tracks and determines the
+ priorities of the instruments so that the Note Sequencer can correctly allocate generators
+ to them. Before starting to play a sequence, an application should call set Trk Infofor
+each track it uses.
+
+If MIDI was enabled when the Note Sequencerwas started up (see “SeqStartUp $021A”
+earlier in this chapter), then Set Trk Info can be used to enable MIDI output on
+particular tracks. If the most significant bit of the trackNum parameteris set to 1, then
+everything played on the specified track will produce MIDI output on the channel number
+specified by the second-mostsignificant byte of trackNum. For example, a trackNum
+value of $8201 specifies that everything played on track 1 produces MIDI output on MIDI
+channel2.
+
+The application may disable the internal voices of the Apple IIGs for a specified track by
+issuing this call with the highest bit of the instIndex parameterset to 1.
+You must make a Set Inst Tablecall beforeissuing this call.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+            priority                Word—Priority value
+            instIndex               Word—Index numberfor instrument (first instrument is number 0)
+           trackNum                 Word—Track numberfor instrument
+                                    <—SP
+Stack after call
+
+
+    | Previous contents |
+    |                         |     <—SP
+
+
+
+Errors                 $1A06.     =instBndsErr             The specified intrument number
+                                                           is out of the bounds of the
+                                                           instrumenttable.
+C                      extern pascal void SetTrkInfo(priority,               instIndex,
+                                   trackNum) ;
+
+
+                       Word        priority,     instIndex,    trackNum;
+
+
+                                                                Chapter 40   Note Sequencer   40-51
+

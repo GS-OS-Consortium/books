@@ -1,0 +1,41 @@
+Size box control template
+
+Figure E-16 showsthe template that defines a size box control.
+
+
+
+= Figure E-16                  Control template for size box controls
+
+ S00             pCount        — Word—Parametercountfor template: 6 or 7
+ $02 L                         =
+     —             ID            Long—Application-assigned control ID
+
+ $06 :            rect           - Rectangle—Boundary rectangle for control
+ SOE                           -
+         —      procRef        — Long—growCont ro1=$88000000
+
+ $12 -            flag         — Word—Highlight and controlflags for control
+ $14 -         moreF lags      — Word—Additional controlflags
+
+         —       refCon        -| Long—Application-defined value
+
+ SIA                           4
+   -         *colorTableRef    —| Long—Referenceto colortable for control (optional)
+
+
+
+
+Defined bits for fag are
+
+Reserved                      bits 15-8     Must besetto 0.
+ctliInvis                     bit 7         0 = Visible, 1 = Invisible.
+Reserved                      bits 6-1      Mustbe setto 0.
+fCallWindowMgr                bit 0         0 = Just highlight control,
+                                           1 = Call GrowWindow and SizeWindowto trackthis
+                                           control.
+
+
+
+
+E-36         Apple IIGs Toolbox Reference, Volume 3
+

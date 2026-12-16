@@ -1,0 +1,40 @@
+resource   rControlList    (LineEditWindow)   {
+ {
+             LineEditTextID,
+              LineEdit6,
+             LineEditS5,
+             LineEd@it4,
+             LineEdit3,
+             LineEdit2,
+             LineEditl
+
+
+
+
+resource rControlTemplate      (LineEditTextID)    {
+      LineEditTextID,              /* control id */
+      {2,4,52,460},                /* control rectangle */
+      EditTextControl { {          /* control type */
+             0x0000,              /* flag */
+             fCtlCanBeTarget+fCtlWantEvents+fctlProcRefNotPtr,
+                                  /* more flags */
+             0,                   /* ref con */
+             fReadOnly+fDrawBounds+fTabSwitch,
+                                  /* text flags */
+              {OxFFFF, OxFFFF, OxFFFF, OxFFFF},
+                                  /* indent rect */
+             OxFFFFFFFF,          /* vert bar */
+             0,                   /* vert amount */
+             0,                   /* hor bar */
+             0,                   /* hor amount */
+             0,                   /* style ref */
+             dataIsTextBlock+RefIsResource*8,
+                                  /* text descriptor */
+             LineEditTextID,      /* text ref */
+             0                    /* text length */
+
+
+
+
+                                              Appendix G Toolbox Code Example   _G-37
+

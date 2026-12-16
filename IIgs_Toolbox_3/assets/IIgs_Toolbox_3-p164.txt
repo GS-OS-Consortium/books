@@ -1,0 +1,51 @@
+Picture control record
+
+Figure 28-24 showsthe formatof the control record for picture controls.
+
+
+= Figure 28-24            Picture control record
+
+ $00                      =
+       —     ctlNext      — Long—Handle to next control; NILforlast control
+ $04                      =
+   —        ctlOwner      — Long—Pointerto windowto whichcontrol belongs
+
+       :     ctlRect       - Rectangle—Picture boundary rectangle
+ $10         ctlFlag           Byte—Picture visibility
+ $11        ctlHilite          Byte—Event generation for control
+ $12 -      ctlValue      — Word—Not used;set to 0
+ $14                      4
+   —         ctlProc      — Long—pictureCont rol =$8D000000
+
+ $18                      -
+       —    ctlaction     — Long—Pointerto custom procedure; NIL if none
+
+ SIC
+   —         ctlData      — Long—Referenceto picture
+
+ $20                      5
+   —        ctlRefCon          Long—Reserved for application use
+
+ $24                      _
+   —        ctlColor      — Long—Notused; mustbe set to 0
+
+ $28 °
+       °   ctlReserved        . Block, $10 bytes—Not used
+
+ $38 |                    -
+     —        ctlID       — Long—Application-assigned ID
+ S3CL      ct.Moreriags   —| Word—aAdditional control flags
+ S3E        ctlVersion    + Word—Setto0
+
+
+
+
+Valid values for ct 1F lag are
+ctlinvis                       bit 7            0 = Visible, 1 = Invisible.
+Reserved                       bits 6-0         Mustbesetto 0.
+
+
+
+
+28-104 Apple IIGs Toolbox Reference, Volume 3
+

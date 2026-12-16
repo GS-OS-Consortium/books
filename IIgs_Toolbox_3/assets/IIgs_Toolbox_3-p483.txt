@@ -1,0 +1,11 @@
+attrPage   bit 2     Passed to Memory Manager NewHand1e toolcall
+                     when memory is-allocated for the resource.
+                     0 = Memory need not be page-aligned
+                     1 = Memory must be page-aligned
+Reserved   bits 10   Mustbesetto 0.
+
+
+
+
+                                           Chapter 45 Resource Manager   45-11
+

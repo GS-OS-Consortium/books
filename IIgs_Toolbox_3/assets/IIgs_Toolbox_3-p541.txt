@@ -1,0 +1,44 @@
+SetResourceAttr                      SICIE
+
+Sets the attributes of a resource. Your program specifies the type and ID ofthe desired
+resource and a newattributes word for the resource. The Resource Managerreplaces the
+existing attributes word with the one providedto this call. For more information about
+the format and content of the attributes word, see “Resource Attributes” earlier in this
+chapter.
+If your program changestheattributes of a resource, it should not also mark the resource
+as changed. The Resource Managerautomatically tracks these changes.
+Note that these changesaffect only future use of the resource. For example, if your
+program changestheattributes of a resource to indicate that it should be locked into
+memory (sets the att rLocked flag to 1), that action does not changethestatus of any
+current instances of that resource in memory. However, the next time the Resource
+Managerallocates a handle for the resource, the memory for that new handle will be
+locked.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+              resourceAttr             Word—Newattributes flag word for resource
+              resourceType             Word—Type of resource to find
+        -      resourceID       -      Long—ID of resource to find
+                                       <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+    |                               ——,
+Errors                  $1E06        resNot Found             Specified resource not found.
+C                       extern pascal void SetResourceAttr(resourceAttr,
+
+                                       resourceType,    resourcelID);
+
+                        Word           resourceAttr,    resourceType;
+                        Long           resourceID;
+
+
+
+                                                                Chapter 45 Resource Manager   45-69
+

@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 195
+folio: "29-7"
+---
+
+::::{routine} $2105 RemoveCDA
+Removes the specified CDA from the Desk Manager CDA list. This routine does not
+dispose of the memory used by the desk accessory.
+
+This routine is the complement of {call}`InstallCDA` (which is described in Chapter 5, “Desk
+Manager,” in *Volume 1 of the Toolbox Reference*).
+
+Issue this call with caution. Users generally install desk accessories for their own use; you
+should not spontaneously remove them from the system. Also, note that many desk
+accessories install other custom code (in the run queue, for example); you should not
+remove them unless you know that the other code has been removed as well.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, idHandle, "Handle to CDA header"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0510 | daNotFound | Specified desk accessory not found.
+:::
+
+:::{c}
+extern pascal void RemoveCDA(idHandle);
+
+Handle idHandle;
+:::
+::::

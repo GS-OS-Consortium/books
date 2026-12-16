@@ -1,0 +1,38 @@
+Special characters
+
+The following special characters can be embedded in the message text and buttonstrings
+of an Alert Window inputstring. If a special character is to appearin the text of a
+button or message, you mustenterit twice in the string. For example, if you want ~ to
+appearin an alert message, you mustenterit in the messagestring as ~~.
+
+a                    Designates the default button. The default button is the button selected
+                     if the user presses the Return key on the keyboard. This button appears
+                     outlined in bold on the screen. Only one button can be the default
+                     button. Like all buttons, the default button must havea title, which in
+                     this case follows the caret. Other special characters may also appear after
+                     the caret. A single caret in the body of message text has noeffect andis
+                     deleted from the message.
+#                    Substitute standard string. The number sign (#) must be followed by an
+                     ASCII numbercharacter from 0 through 6. Numbers 7 through 9 are
+                     reserved and should not be used. The standard substitution strings are
+                     #0            OK
+                     #1            Cancel
+                     #2            Yes
+                     #3            No
+                     #4            Try again
+                     #5            Quit
+                     #6            Continue
+
+*                    Substitute given string. The asterisk (*) character followed by an ASCII
+                     number character from 0 through 9 denotes a substitution string to be
+                     inserted at that point. The asterisk and the numberfollowingit are
+                     replaced by the correspondingstring in the specified substitution array.
+                     A pointer to the substitution array is passed as a parameter to the
+                     AlertWindowcall. The substitution array is defined as an array of
+                     pointers. Table 52-2 showsthe formatof a substitution string array.
+
+
+
+
+ 52-10   Apple IIGs Toolbox Reference,Volume 3
+

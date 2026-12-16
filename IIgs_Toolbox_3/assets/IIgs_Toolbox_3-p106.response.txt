@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 106
+folio: "28-46"
+---
+
+            Invisible           bit 7       Governs visibility of control
+                                            0 = Control visible
+                                            1 = Control invisible
+            Variable            bits 6–0    Values and meaning depend on control
+                                            type
+
+**moreFlags** Used to set the `ctlMoreFlags` field of the control record for the
+new control.
+
+The high-order byte is used by the Control Manager to store its own
+control information. The low-order byte is used by the control
+definition procedure to define reference types.
+
+The defined Control Manager flags are
+
+**fCtlTarget**                  $8000      If this flag is set to 1, this control is currently the
+                                       target of any typing or editing commands.
+
+**fCtlCanBeTarget**             $4000      If this flag is set to 1, then this control can be
+                                       made the target control.
+
+**fCtlWantEvents**              $2000      If this flag is set to 1, then this control can be
+                                       called when events are passed via the
+                                       `SendEventToCtl` Control Manager call. Note
+                                       that if the `fCtlCanBeTarget` flag is set to 1,
+                                       this control receives events sent to it regardless
+                                       of setting of this flag.
+
+**fCtlProcRefNotPtr**           $1000      If this flag is set to 1, then the Control Manager
+                                       expects `procRef` to contain the ID or resource
+                                       ID of a control procedure. If it is set to 0, then
+                                       `procRef` contains a pointer to a custom
+                                       control procedure.
+
+**fCtlTellAboutSize**           $0800      If this flag is set to 1, then this control needs to
+                                       be notified when the size of the owning window
+                                       has changed. This flag allows custom control
+                                       procedures to resize their associated control
+                                       images in response to changes in window size.
+
+**fCtlIsMultiPart**             $0400      If this flag is set to 1, then this is a multipart
+                                       control. This flag allows control definition
+                                       procedures to manage multipart controls
+                                       (necessary since the Control Manager does not
+                                       know about all the parts of a multipart control).

@@ -23,7 +23,7 @@ After you have created and inserted all the menus you want, you must set the siz
 ```
          pha                                    ;Space for returned bar height
 
-         {call}`FixMenuBar`                     ;Initialize menu bar and menu sizes
+         FixMenuBar                            ;Initialize menu bar and menu sizes
 
          pla                                    ;Get the height of the menu bar; generally not useful
 ```
@@ -33,7 +33,7 @@ After you have created and inserted all the menus you want, you must set the siz
 After the menu bars have been created and initialized, you should draw them. If you need to change the color of the menu bar and the menus, use the {call}`SetBarColors` routine before drawing the menu.
 
 ```
-         {call}`DrawMenuBar`                    ;Draws the menu bar and the menu titles
+         DrawMenuBar                           ;Draws the menu bar and the menu titles
 ```
 
 The menu bar is displayed, and initialization is complete.

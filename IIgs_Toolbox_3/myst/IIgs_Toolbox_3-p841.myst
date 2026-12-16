@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 841
+folio: "E-11"
+---
+
+colorTableIsHandle       $04 Color table reference is by handle
+colorTableIsResource     $08 Color table reference is by resource ID (resource type
+                              of rCtlColorTbl, $800D)
+refCon        Used to set the ctlRefCon field of the control record for the new
+              control. Reserved for application use.

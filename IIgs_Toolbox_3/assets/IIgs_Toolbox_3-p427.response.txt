@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 427
+folio: "41-21"
+---
+
+::::{routine} $0A19 DeallocGen
+Sets the named generator's allocation priority to 0 and halts its oscillators. Any subsequent allocation request with a valid *requestPriority* will then succeed.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genNumber, "Number of generator to deallocate"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1922 | nsBadGenNum | Invalid generator number.
+:::
+
+:::{c}
+extern pascal void DeallocGen(genNumber);
+
+Word genNumber;
+:::
+::::

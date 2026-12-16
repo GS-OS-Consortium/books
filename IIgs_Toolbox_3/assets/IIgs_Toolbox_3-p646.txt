@@ -1,0 +1,51 @@
+High-level TextEdit structures
+
+TextEdit uses a numberofstructures to store information about a TextEdit record and to
+pass that information to TextEdit tool calls. The following sections define the format and
+content of each of these structures and describe how your program would use them.
+
+
+TEColorTable
+
+
+Defines color attributes for a TextEdit record.
+
+The TEParamBlock and TERecord Structures contain references to color tables stored
+in TEColorTable format.
+
+Note that all bits in TextEdit color words (such as contentColor)are significant.
+TextEdit generates QuickDraw II color patterns by replicating a color word the
+appropriate numberof times for the current resolution (8 times for 640 mode, 16 timesfor
+320 mode). See Chapter 16, “QuickDraw II,” in Volume 2 of the Toolbox Reference for more
+information on QuickDraw II patterns and dithered colors. Figure 49-1 depicts the layout
+of the TEColorTable structure.
+
+
+= Figure 49-1 TEColorTablelayout
+
+
+  $00         contentColor   +   Word
+
+  $02         outlineColor   =   Word
+
+  $04            Reserved    = Word
+  $06 F       Reserved    -— Word
+  $08 —vertColorDescriptor— Word
+  SOA
+        —     vertColorRef   =   Long
+
+  SOE -horzColorDescriptor—      Word
+  $10 [F                     _
+        ~     horzColorRef   -   Long
+
+
+  $14 — growColorDescriptor—     Word
+
+  $16 +
+        -—    growColorRef   — Long
+
+
+
+
+ 49-28       Apple IIGs Toolbox Reference, Volume 3
+

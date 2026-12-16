@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 295
+folio: "38-19"
+---
+
+```c
+/* Repeatedly play song */
+while ( Button(0) == 0 )                    /* until presses mouse */
+{
+        PlayIndex += MidiWritePacket(SeqBuffer + PlayIndex);
+                                              /* write next packet */
+        if (PlayIndex == BufIndex)          /* time to repeat? */
+        {
+               while ( Button(0) == 0 && MidiInfo(miOutputChars) )
+                       ;                      /* wait for the song to end */
+
+               if (Button(0) || !LoopPlayback)
+                       break;
+               MidiClock(miSetClock,FirstTime);
+                                              /* restart clock */
+               PlayIndex = 0;
+        }
+}
+
+MidiControl(miFlushOutput,0x10L);
+                                             /* flush output buffer
+                                                 & turn all notes off */
+MidiClock(miStopClock,0L);                   /* stop the clock */
+MidiControl(miStopOutput,0L);                /* stop output */
+}   /* end of PlayMIDI() */
+```

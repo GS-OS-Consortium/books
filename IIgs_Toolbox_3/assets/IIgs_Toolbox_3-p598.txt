@@ -1,0 +1,24 @@
+StatTextP640
+        dc.w      11                             zitem #
+        dc.w      12,10,22,200                   ;drect
+        dc.w      StatText+ItemDisable           ;type
+        dc.l      KbFreeStr                      s;item descriptor
+        dc.w      0                              ;size of text
+        dc.w      0                              ;bit flags
+        dc.l      0                              ;color table
+
+
+CreateButP640
+        dc.w      12                             ;item #
+        dc.w      29,204, 41,310                 ;drect
+        dc.w      ButtonItem                     ; type
+        dc.l      FolderStr                      sitem descriptor
+        dc.w      0                              ;size of text
+        dc.w      0                              s;bit flags
+        dc.l      0                              ;color table
+
+
+
+
+48-22   Apple IIGs Toolbox Reference, Volume 3
+

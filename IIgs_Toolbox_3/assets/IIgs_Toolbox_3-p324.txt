@@ -1,0 +1,17 @@
+7   miClockValue
+                Returns the current value of the MIDI Tool Set time-stamp clock.If the
+                clock is stopped, the low-order byte of the result is 0.
+
+                Errors        None
+
+8   miClockFreq
+                 Returns the current MIDI Tool Set clock frequencyin ticks per second.
+                The default value is 13,160 ticks per second.
+
+                Errors        None
+
+
+
+
+3848   Apple IIcs Toolbox Reference, Volume 3
+

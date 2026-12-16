@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 817
+folio: "52-43"
+---
+
+If {call}`FindWindow` returns `wiInInfo` ($0018):
+{
+      If `TaskMask` bit `tmInfo` (bit 15) = 0:
+      {
+            If window not active:
+            {
+                    Calls {call}`SelectWindow`.
+                    Low word of `wmTaskData` = `wiInInfo` ($0018).
+                    Returns `nullEvt` ($0000).
+            }
+      }
+      `wmTaskData` = window pointer returned from {call}`FindWindow`.
+      Returns `wiInInfo` ($0018).
+}
+
+If {call}`FindWindow` returns `wiInFrame` ($001B):
+{
+      If `TaskMask` bit `tmScroll` (bit 11) = 0:
+      {
+            `wmTaskData` = window pointer returned from {call}`FindWindow`.
+            Returns `wiInFrame` ($001B).
+      }
+      If window is not active:
+      {
+            Calls {call}`SelectWindow` to make active.
+            Low word of `wmTaskData` = `wHitFrame` ($0020).
+            Returns `nullEvt` ($0000).
+      }
+      If button was on a window frame control (not scroll bar control):
+      {
+            Low word of `wmTaskData` = `wHitFrame` ($0020).
+            Returns `nullEvt` ($0000).
+      }
+      Calls {call}`TrackControl` with an action procedure within `TaskMaster`.
+      The action procedure in `TaskMaster` performs scrolling and updates.
+      Low word of `wmTaskData` = `wiInFrame` ($001B).
+      Returns `nullEvt` ($0000).
+}

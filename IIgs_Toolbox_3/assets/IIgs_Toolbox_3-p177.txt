@@ -1,0 +1,38 @@
+Valid values for ct 1Flag are
+ctliInvis                  bit 7            0 = Visible, 1 = Invisible.
+Reserved                   bits 6-2         Mustbeset to 0.
+fSubstituteText            bit 1            0 = No text substitution to perform,
+                                            1 = There is text substitution to perform.
+fSubText Type              bit 0            0 = C strings, 1 = Pascalstrings.
+Valid values for ct LMoreFlags are
+
+fCtlTarget                 bit 15        Must besetto 0.
+fCt1CanBeTarget            bit 14        Mustbeset to 0.
+fCtlWantEvents             bit 13        Must besetto 0.
+fCtlProcRefNotPtr          bit 12        Mustbesetto 1.
+fCtlTellAboutSize          bit 11        Must besetto 0.
+Reserved                   bits 10-2     Mustbesetto 0.
+Text reference             bits 10       Defines type of text reference in ct 1Data.
+                                         00 = Text reference is by pointer
+                                         01 = Text reference is by handle
+                                         10 = Text reference is by resource ID (resource
+                                         type of rText ForLEText Box2, $800B)
+                                         11 = Invalid value
+
+ctlHilite          Specifies whether the control wants to receive mouse selection
+                   events. The values for ct LHilite are
+                   0    Events are generated when the mousebutton is pressed in the
+                        control
+                   255 No events are generated when the mousebuttonis pressed in the
+                        control
+
+ctlValue          Contains the size of the referenced text in characters, but only if the
+                  text reference in ct 1Data is a pointer. If the text reference is either a
+                  handle or a resource ID, then the Control Manager can extract the
+                  length from the handle.
+
+
+
+
+                                                          Chapter 28      Control Manager Update 28-117
+

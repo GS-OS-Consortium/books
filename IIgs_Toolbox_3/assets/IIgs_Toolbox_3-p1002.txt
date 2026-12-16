@@ -1,0 +1,41 @@
+resource    rWindParaml     (ProglWindow)     {
+       fTitle+fMove+fZoom+fClose,
+                                     /*   frame bits */
+       ProglWindow,                  /* title id */
+                                     /* ref con */
+       0,
+       {0,0,0,0},                    /*   zoom rect */
+                                     /*   color table id */
+       0,
+       {0,0},                        /*   origin */
+       {400,640},                    /*   data size */
+       {200,640},                    /* max height-width          */
+       {1,1},                        /*   scroll amount,        hor,ver */
+       {0,0},                        /*   page amount */
+       0,
+                                     /*   wInfo ref con */
+       0,                            /*   wiInfo height */
+       {30,4,180,500},               /*   window position */
+       infront,                      /* wPlane      */
+       Programl,                     /*   control    ref   */
+       refIsResource*0x0100+refIsResource
+                                     /*   descriptor */
+
+
+
+
+resource rpString     (ProglWindow)
+       "Main Program"
+
+
+
+
+resource rControlList        (Program1)   {
+        {
+                Programl,
+
+
+
+
+G-66   Apple IIGs Toolbox Reference, Volume3
+

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 824
+folio: "52-50"
+---
+
+Elseif low word of wmTaskData < 250:
+        If tmOpenNDA in wmTaskMask = 0:
+                Set low word of wmTaskData = ID of selected menu
+                         item.
+                Set high word of wmTaskData = ID of menu from
+                         which selection was made.
+                Return    (wInDeskItem).
+        Endif.
+        Call OpenNDA.
+        Dim menu title for selected menu item.
+        Set low word of wmTaskData = wInDeskItem.
+        Return    (nullEvt).
+Elseif tmSpecial of wmTaskMask = 0:
+        Set low word of wmTaskData = ID of selected menu item.
+        Set high word of wmTaskData = ID of menu from which
+              selection was made.
+        Return    (wInSpecial).
+Elseif top window is an application window:
+        If tmControlMenu of wmTaskMask = 1:
+                Call SendEventToCtl with targetOnlyFlag = TRUE.
+                If result <> 0:
+                         Set wmTaskData2 = handle of control that
+                                  took keystroke.
+                         Set wmTaskData3 = result    code   from
+                                  defProc.
+                         Set wmTaskData4 = ID of control that took
+                                  keystroke.
+                         Dim the menu title for selected menu item.
+                         Set low word of wmTaskData =
+                                  wInControlMenu.
+                         Return    (nullEvt).
+                Endif.
+        Endif.
+        Set   low word of wmTaskData = ID of selected menu          item.
+        Set high word of wmTaskData = ID of menu from which
+                 item was selected.
+        Return    (wInSpecial).

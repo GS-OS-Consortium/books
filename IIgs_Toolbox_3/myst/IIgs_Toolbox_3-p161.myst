@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 161
+folio: "28-101"
+---
+
+Valid values for `ctlMoreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 1.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 1.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | Must be set to 0.
+Reserved | bits&nbsp;10&#x2011;2 | Must be set to 0.
+Text reference | bits&nbsp;1&#x2011;0 | Defines type of text reference in `ctlData`.<br>00 = Text reference is by pointer<br>01 = Text reference is by handle<br>10 = Text reference is by resource ID (resource type of `rPString`, `$8006`)<br>11 = Invalid value
+:::
+
+**ctlData** The Control Manager stores the handle to the LineEdit edit record in the `ctlData` field. If you want to issue LineEdit tool calls directly, you can retrieve the handle from that field.
+
+Note that LineEdit controls do not support color tables.

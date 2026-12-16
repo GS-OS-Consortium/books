@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 602
+folio: "48-26"
+---
+
+```
+StatTextP320
+        dc.w     11                              ;item #
+        dc.w     12,10,22,160                    ;drect
+        dc.w     StatText+ItemDisable            ;type
+        dc.l     KbFreeStr                       ;item descriptor
+        dc.w     0                               ;size of text
+        dc.w     0                               ;bit flags
+        dc.l     0                               ;color table
+
+CreateButP320
+        dc.w     12                              ;item #
+        dc.w     33,165,45,265                   ;drect
+        dc.w     ButtonItem                      ;type
+        dc.l     FolderStr                       ;item descriptor
+        dc.w     0                               ;size of text
+        dc.w     0                               ;bit flags
+        dc.l     0                               ;color table
+```

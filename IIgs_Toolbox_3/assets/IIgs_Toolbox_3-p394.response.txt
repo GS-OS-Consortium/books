@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 394
+folio: "40-52"
+---
+
+::::{routine} $131A StartInts
+Enables interrupts. Use this call to restore normal functioning after a call to {call}`StopInts`.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal StartInts();
+:::
+::::

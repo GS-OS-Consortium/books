@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 715
+folio: "49-97"
+---
+
+**eventRecordPtr** Pointer to the event record describing the keystroke. For information
+on the format and content of event records, see Chapter 7, “Event
+Manager,” in Volume 1 of the *Toolbox Reference*. Note that TextEdit
+uses only the *message* and *modifiers* fields in the event record.
+
+**teH** The TextEdit record for the operation.

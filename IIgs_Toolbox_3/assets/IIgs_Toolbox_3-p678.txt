@@ -1,0 +1,58 @@
+TextBlock
+
+
+Contains the actual text for the record. The Text Block substructure defines a linkedlist
+that stores the text. A Text List substructure within the TERecord contains access
+information into the chain of Text Blocksfor the TextEdit record. The Text Block
+chain stores the text for the TextEdit record in sequential order. Thatis, thefirst
+TextBlock contains the first block of text, the second Text Block contains the next
+block of text, and so on. The size of each of these Text Block handles must be a multiple
+of 256 ($100), plus 16 ($10) (for example, 272 [$110], 528 [$210], and so on). Figure 49-13
+showsthe layout of the Text Block structure.
+
+
+a Figure 49-13                  Text Block layout
+
+
+  $00                           -
+          —     nextHandle      =     Long
+
+
+  $04                           =
+          —     prevHandle      =     Long
+
+  $08 _                         _
+      —         textLength      =     Long
+      —                         —_
+
+
+
+
+  $OC =           flags         _     Word
+
+
+  SOE —          Reserved       —_|   Word
+
+
+  $10 -          theText            - Array of bytes
+      {                           J
+
+
+
+
+nextHandle                 Handle to the next Text Block in the chain of blocks for this text
+                           record. A value of NIL indicates the end of the chain.
+
+prevHandle                 Handle to the previous Text Block in the chain of blocksforthis
+                           text record. A value of NIL indicates the beginning of the chain.
+textLength                 The numberof text bytes stored at theText.
+
+ flags                     Reserved.
+theText                    Text for the record. The text Length field specifies the length of
+                           this array.
+
+
+
+
+49-60         Apple Ics Toolbox Reference, Volume 3
+

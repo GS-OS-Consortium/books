@@ -1,0 +1,32 @@
+resource rControlTemplate     (Program4)   {
+      Program4,                   /* control id */
+      {0,0,0,0},                  /* control rectangle */
+      EditTextControl { {         /* control type */
+            0x0000,           /* flag */
+     fCtlCanBeTarget+fCtlWantEvents+fctlProcRefNotPtr+fctlTellAboutSize,
+                              /* more flags */
+             0,                   /* ref con */
+             fReadOnly+fNoWordwWrap,
+                                /* text flags */
+              {OxFFFF, OxFFFF, OxFFFF, OxFFFF},
+                                  /* indent rect */
+             OxFFFFFFFF,          /* vert bar */
+             0,                   /* vert amount */
+             0,                   /* hor bar */
+             0,                   /* hor amount */
+             0,                   /* style ref */
+             dataIsTextBlock+RefIsResource*8,
+                                  /* text descriptor */
+             Program4,            /* text ref */
+             0                    /* text length */
+
+
+
+
+read rText   (Program4)   "uwindow.p";
+
+
+
+
+                                               Appendix G   Toolbox Code Example   G-73
+

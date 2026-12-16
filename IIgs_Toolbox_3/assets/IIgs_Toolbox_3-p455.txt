@@ -1,0 +1,50 @@
+In addition, your application can further improve QuickDrawII performance byfollowing
+somesimple rules. First, your application must change GrafPort fields only via
+QuickDrawII tool calls, not by directly accessing the record fields. Next, for best results
+perform similar operations in groups. For example, if your application needs to erase and
+redraw four rectangles, it should doall the erasing at the same time, thenall the redrawing.
+In this manner, QuickDrawII has to changeits drawing pattern only twice, rather than
+eight times. Your application tells QuickDraw II thatit will follow these fast port rules by
+setting a bit in the masterSCB passed to QDStartUp.
+The masterSCB now hasthe following format:
+fUseShadowing              bit 15       Controls use of hardware shadowing by
+                                        QuickDraw II.
+                                        0 = No shadowing
+                                        1 = Shadowing
+fFastPortAware             bit 14       Indicates whether application follows fast port rules.
+                                        0 = Does notusefast port rules
+                                        1 = Doesusefast port rules
+Reserved                   bits 13-8    Must besetto 0.
+SCB                        bits 7-0     Use standard SCB values.
+
+
+
+
+New font header layout
+
+The font header has been expandedto include a newfield containing additional
+addressing information. Figure 43-3 shows the new layoutfor the font header. For
+information aboutthe old fields, see Chapter 16, “QuickDraw II,” in Volume 2 of the
+Toolbox Reference.
+
+
+= Figure 43-3 New font header layout
+
+ $00 —       offset ToMF    7  Word—Offset in words to Macintoshfontpart
+ $02 E         family       = Word—Fontfamily number
+ $04     —     style        = Word—Style for font
+
+ $06 —          size        _~ Word—Pointsize
+
+ S08     -    version       7 Word—Version numberof the fontdefinition
+
+ SOA         fbrExtent      = Word—Font boundary rectangle extent
+
+ SOC L       highowTLoc     _ Word—High-order word of address to offset/width table
+ SOE !
+                             : Bytes—Additionalfields,if any
+       iL                    i
+
+
+                                                                Chapter 43 QuickDraw II Update   43-5
+

@@ -1,0 +1,20 @@
+flags           Flags controlling the print operation.
+
+fPartialLines       bit 15       Reserved; must be setto 0.
+fDontDraw           bit 14       Controls printing.
+                                 0 = Print data
+                                 1 = Calculate the numberoflines that will fit in
+                                 rectPtr, but do not print—nextLinestill contains next
+                                 line to print just as if text had been printed (supports
+                                 page skip)
+Reserved            bits 13-0    Must besetto 0.
+teH             The TextEdit record for the operation. If your program specifies a
+                NIL value, TextEdit works with the target TextEdit record. If there is
+                no target record, TextEdit does nothing and returns immediately to
+                your program.
+
+
+
+
+                                                          Chapter 49 TextEdit Tool Set 49-105
+

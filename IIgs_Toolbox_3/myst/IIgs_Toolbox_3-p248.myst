@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 248
+folio: "37-4"
+---
+
+### New features of the Menu Manager
+
+This section lists several new features of the Menu Manager and clarifies some information given previously.
+
+* Menus in windows can now display the Apple character (ASCII $14), although not as a multicolored image.
+* The color of the menu outline is now also used for lines separating commands.
+* The {call}`NewMenuBar` call automatically sets bit 31 of the `ctLOwner` field in the menu bar record to 1, if the designated menu bar is a window menu bar (the value passed for the window is not 0).
+* The default position of the first menu title in a menu bar is 10 pixels from the left edge of the screen in 640 mode; in 320 mode the title is indented 5 pixels.
+* The Menu Manager’s justification procedures adjust menu bars in windows. Menu titles are moved to the left if they would otherwise appear to the right of the right edge of the menu bar.
+* The default menu bar has the following coordinates: top = 0; left = 0; height = 13; width = the width of the screen.
+* {call}`MenuShutDown` does not return an error if the Menu Manager has already been shut down.
+* Your application can now create empty menus. To create an empty menu, set the first byte in the first menu line item to either NULL ($00) or Return ($0D), signifying the end of the menu definition. Here’s an example:
+
+```
+                dc.b   '$$ Empty Menu \N1',$00 ; menu title and ID
+                dc.b   $00                     ;   first   character in   first
+                                               ;    item to null  (or return)
+                                               ;    indicates end of menu def
+```
+
+Or, using a menu template:
+
+```
+     EmptyMenu
+                dc.w   0                       ; version
+                dc.w   1                       ; menu id
+                dc.w   0                       ; menu flag
+                dc.L   Title                   ; menu title
+                dc.L   $00000000               ; indicates end of item list
+     Title str         'Empty Menu'
+```

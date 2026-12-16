@@ -1,0 +1,43 @@
+New features of the Standard File Operations Tool Set
+
+This section explains new features of the Standard File Operations ToolSet.
+= TheStandard File Operations Tool Set now usesclass 1 calls to fully support GS/OS. As
+  a result, new toolset calls accept full GS/OS filenames and pathnames:
+   o A total of 13,107 files, with a total of up to 64 KB of namestrings, can residein a
+     single folder.
+   o A filename can now contain up to 253 characters.
+   o A pathname can now contain up to 508 characters.
+   New applications should use the newtoolsetcalls to gain access to this functionality.
+
+
+@ Note: Since old Standard File Operations ToolSet calls use the new, longer filenames
+   and pathnamesinternally, it is possible for an old-style Get or Put call to access an
+   AppleSharefile with a name that is more than 15 characters long. In this case, the
+   system truncatesthe filename in the reply record. If necessary, the pathnameisalso
+   truncated. Note, however,that if the pathname will fit in the reply record, thenit is
+   returnedintact, regardless of the length of the filename portion of the path. As a
+   result, this representation ofthe filename may exceed 15 characters. Althoughthis
+   allows the application to open the file, programs that cannot accept a filename with
+   more than 15 characters may not function predictably.
+
+m The Standard File Operations Tool Set now usesthe List Manager for someinternal
+   functions, freeing up memory for application use.
+w The Standard File Operations Tool Set now requires that there be at least four pagesof
+   RAM available on the application stack (three for the List Manager and onefor the
+   Standard File Operations ToolSetitself).
+= The new toolcalls use prefixes differently. Thesecalls first check prefix 8 for a valid
+   path. If prefix 8 is valid, the routines use that path. If not, they check prefix 0. If
+   prefix 0 is valid, the routines copyit to prefix 8, then useit. If prefix 0 is also invalid,
+   the search continues to the next volume.
+   Wheneverthe user changes the pathname,even in a StandardFile dialog boxthatis
+   subsequently canceled, the new path is placed in prefix 8. In addition, this current path
+    is placed into prefix 0,ifit fits. If the path will notfit, prefix 0 is left unchanged and
+    containsthelast legitimate pathnameentered.
+    Internally, both old and new StandardFile calls use prefix 8, allowing up to 508
+    characters in the pathname. However, the Standard File Operations Tool Set displays a
+    wamingif, as a result of an old call, a pathname longerthan 64 characterswill be
+    created.
+
+
+ 48-2    Apple IIGs Toolbox Reference, Volume 3
+

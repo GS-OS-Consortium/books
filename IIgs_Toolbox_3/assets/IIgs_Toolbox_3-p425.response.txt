@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 425
+folio: "41-19"
+---
+
+## Note Synthesizer calls
+
+The following sections discuss the Note Synthesizer tool calls.
+
+::::{routine} $0D19 AllNotesOff
+Turns off all Note Synthesizer generators and sets their priorities to 0. It does not affect generators not used by the Note Synthesizer, such as those allocated to the Sound Tool Set free-form synthesizer.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void AllNotesOff ();
+:::
+::::

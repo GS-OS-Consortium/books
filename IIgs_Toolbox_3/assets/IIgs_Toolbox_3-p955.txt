@@ -1,0 +1,34 @@
+resource   rWindParaml   (ButtonWindow)    {
+      fTitle+fMove+fZoom+fGrow+fBScroll+fRScroll+fClose,
+                                  /*   frame bits    */
+      ButtonWindow,               /* title id */
+      0,                          /* ref con */
+      {0,0,0,0},                  /* zoom rect */
+      0,                          /* color table id */
+      {0,0},                      /* origin */
+      {400,640},                  /* data size */
+      {200,640},                  /* max height-width */
+      {1,1},                      /*   scroll amount, hor,ver */
+      {0,0},                      /*   page amount */
+      0,                          /*   wInfo ref con */
+      0,                          /*   wInfo height */
+      {50,50,120,260},            /* window position */
+      infront,                    /* wPlane */
+      ButtonWindow,               /* control ref */
+      refIsResource*0x0100+resourceToResource
+
+                                  /* descriptor */
+3
+
+
+
+
+resource rpString   (ButtonWindow)     {
+ "Buttons Window"
+};
+
+
+
+
+                                               Appendix G Toolbox Code Example   6-19
+

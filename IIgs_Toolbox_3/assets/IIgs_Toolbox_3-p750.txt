@@ -1,0 +1,49 @@
+=   Table 49-2 TextEdit data structures [continued]
+
+Name                 Offset/Value Type            Description
+
+
+StyleItem (style reference structure)
+
+length               $0000        Long            Numberof text characters using the
+                                                  style
+offset               $0004        Long            Byte offset into theStyleList to
+                                                  entry that defines the style for this text
+
+SuperBlock
+
+nextHandle           $0000        Handle          Handle to next SuperBlock in list
+prevHandle           $0004        Handle          Handle to previous SuperBlock inlist
+textLength           $0008        Long            Numberof bytes of text for
+                                                  this SuperBlock
+                     $000C        Long            Reserved
+theItems             $0010        SuperItem       Array of SuperItensforthis block
+
+SuperHandle
+
+cachedHandle         $0000        Handle          Handle to the current SuperBlock
+cachedOffset         $0004        Long            Text offset of the start of the
+                                                  current SuperBlock
+cachedIndex          $0008        Word            Index value for current SuperBlock
+itemsPerBlock        $000A        Word            Number of SuperItems
+                                                  per SuperBlock
+
+
+SuperiItem
+
+length               $0000        Long            Numberof bytes of text for
+                                                  this SuperItem
+data                 $0004        Long            Data for the SuperItem
+
+Tabitem (tab stop descriptor)
+
+tabKind              $0000        Word            Must beset to $0000
+tabData              $0002        Word            Pixel offset to the tab stop from left
+                                                  boundary of text rectangle
+
+
+
+
+                                                                                 [continued]
+49-132 Apple IIcs Toolbox Reference, Volume 3
+

@@ -1,0 +1,26 @@
+Errors               None
+
+                        extern pascal void InstallWithStats (desiredID,
+                                       scaleWord,       resultPtr);
+
+
+                     Long              desiredID;
+                     Word              scaleWord;
+                     Pointer           resultPtr;
+
+resultPtr            On retum from InstallwWithStats, the buffer pointed to by
+                     resultPtr contains a Font StatRec record formatted as follows:
+
+
+
+ $00
+                           J jf
+             resultID             Long—FontID record
+       IT
+ $04        resultStats           Word—Font StatBits defining font status
+
+
+
+
+                                                                Chapter 32   Font Manager Update   32-5
+

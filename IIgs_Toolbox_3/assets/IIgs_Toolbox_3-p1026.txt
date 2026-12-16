@@ -1,0 +1,37 @@
+FUNCTION IntToString                 (i       :   Integer):         STR255;
+var
+        size,
+        count         :       Integer;
+        num   :       longint;
+        str   :       string[20];
+BEGIN
+        num := 1;
+        size := 0;
+        Long2Dec(num,               @str,         19,   true);
+        FOR count               := 1 to       19 DO
+          BEGIN
+                      IF       (str{count])        =    '-')   OR
+                                  ((str{count]            >=   '0')    AND    (str(count)    <=   '9'))   THEN
+                                  BEGIN
+                                              size      := size + 1;
+                                              IntToString(size])             := strf{count];
+                                  END;
+          END;
+        IntToString(0])               := char(size);
+END;
+
+
+
+
+FUNCTION LongToString                    (1       : LongInt):        STR255;    { test   }
+var
+        size,
+        count             :   Integer;
+        num       :   longInt;
+        str :         string[(20];
+
+
+
+
+ G-90   Apple IIGs Toolbox Reference, Volume 3
+

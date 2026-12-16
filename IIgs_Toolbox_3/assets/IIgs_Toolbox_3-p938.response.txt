@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 938
+folio: "G-2"
+---
+
+### The Busy.p module
+
+This section contains the source listing for the main module of the BusyBox program.
+```pascal
+{*****************************************************************************}
+{*                                                                           *}
+{* BusyBox      (Main Program)                                               *}
+{*                                                                           *}
+{* Copyright       (c)                                                       *}
+{* Apple Computer, Inc. 1986-1990                                            *}
+{* All Rights Reserved.                                                      *}
+{*                                                                           *}
+{* This file contains the BusyBox program.                                   *}
+{*                                                                           *}
+{****************************************************************************}
+
+{$R-}
+
+program BusyBox;
+
+
+USES
+        types,
+        gsos,
+        Quickdraw,
+         fonts,
+        memory,
+         IntMath,
+         events,
+        prodos,
+         locator,
+         controls,
+        windows,
+         lists,
+         scrap,
+         lineedit,
+        dialogs,
+        menus,
+        desk,
+         STDFile,
+        QDAUX,
+        print,
+         miscTool,
+         resources,
+```

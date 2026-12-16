@@ -1,0 +1,51 @@
+Simple button control template
+
+Figure E-7 shows the template that defines a simple button control.
+
+
+=»     Figure E-7 Item template for simple button controls
+
+
+     $00 +           pCount        — Word—Parameter countfor template:7, 8, or 9
+     $02 +                         _
+         —             ID          —| Long—Application-assigned control ID
+
+     $06 !
+         ;            rect           - Rectangle—Boundary rectangle for control
+     SOE |-                        —
+             —      procRef        — Long—simpleButtonCont rol =$80000000
+
+     $12,             flag         — Word—Highlight and contro!flags for control
+     S14 -         moreF lags      — Word—Additional controlflags
+     $16 L                         _
+         —           refCon        —| Long—Application-defined value
+
+     S1A |                         =
+         —          titleRef       — Long—Referencetotitle of button
+
+     SIE                           _
+       —         *colorTableref    —; Long—Reference to color table for control (optional)
+
+     $22 !                                                          ;               ,
+         :       *keyEquivalent     =: Block, 6 bytes—Keystroke equivalent data (optional)
+         L_                       _I
+
+
+
+
+Defined bits for flag are
+Reserved                           bits 15-8     Mustbesetto 0.
+ctliInvis                          bit 7         0 = Visible, 1 = Invisible.
+Reserved                           bits 6-2      Must be setto 0.
+Button type                        bits 1-0      Describes button type.
+                                                 0 = Single-outlined, round-cornered button
+                                                 1 = Bold-outlined, round-cornered button
+                                                 2 = Single-outlined, square-cornered button
+                                                 3 = Single-outlined, square-cornered, drop-
+                                                 shadowed button
+
+
+
+
+                                                                                Appendix E   Resource Types   __E-13
+

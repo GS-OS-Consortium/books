@@ -1,0 +1,39 @@
+Title reference            bits 1-0       Defines typeoftitle reference in tit leRef.
+                                          00 = Title reference is by pointer
+                                          01 = Title reference is by handle
+                                          10 = Title reference is by resource ID (resource
+                                          type of rPSt ring, $8006)
+                                          11 = Invalid value
+titleRef           Reference tothetitle string, which must be a Pascalstring. If you are
+                   not using a title but are specifying other optional fields, set bits 0 and
+                   1 of moreF lags to 0, andsetthis field to 0.
+displayMode        Passed directly to the DrawIcon routine, this field defines the
+                   display modeforthe icon. The field is defined as follows (for more
+                   information on icons, see Chapter 17, “QuickDraw II Auxiliary,” in
+                   Volume 2 of the Toolbox Reference):
+Backgroundcolor            bits 15-12     Defines the background color to apply to the
+                                          black part of black-and-white icons.
+Foreground color           bits 11-8      Defines the foreground color to apply to the
+                                          white part of black-and-white icons.
+Reserved                   bits 7-3       Must besetto 0.
+offLine                    bit 2          0 = Don’t perform the AND operation on the
+                                          image.
+                                          1 = Perform logical AND operation with light-
+                                          gray pattern and image being copied.
+openicon                   bit 1          0 = Don’t copy light-gray pattern.
+                                          1 = Copylight-gray pattern instead of image.
+selectedIcon               bit 0          0 = Don’t invert image.
+                                          1 = Invert image before copying.
+                   Color values (both foreground and background)are indexesinto the
+                   currentcolor table. See Chapter 16, “QuickDraw II,” in Volume 2 of the
+                   Toolbox Reference for details about the format and contentof these
+                   color tables.
+keyEquivalent      Keystroke equivalent information stored at keyEquivalent is
+                   formatted as shownin Figure 28-2.
+
+
+
+
+28-54    Apple IIGs Toolbox Reference, Volume
+                                                 3
+

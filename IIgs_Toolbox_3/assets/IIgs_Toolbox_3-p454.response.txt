@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 454
+folio: "43-4"
+---
+
+### New features of QuickDraw II
+
+The following information describes new features in this version of QuickDraw II.
+
+* QuickDraw II now supports 16-by-8 pixel patterns in 640 mode. To use these larger patterns, set the high-order bit (bit 15) of the `arcRot` word in the `GrafPort` record to 1. QuickDraw II will then use all 32 bytes of the passed pattern. Because the {call}`OpenPort` and {call}`InitPort` tool calls clear this bit, existing applications will work fine.
+* The {call}`PointInRect` call now works as previously documented.
+* In the `FONT` folder on your system disk you will find a file named `FASTFONT`. This file contains a special version of the Shaston 8 font that will provide markedly improved performance for text drawing under many circumstances. Specifically, this font can be used whenever you are drawing plain, black text on a white background into a rectangularly clipped region. Although this may sound overly restrictive, most applications draw text in precisely this way. This font reduces text drawing time by more than half.
+
+To use this font, QuickDraw II must find it in your `FONT` folder when the tool is started. If your application draws text to an off-screen bitmap, use {call}`OpenPort` and {call}`InitPort` to set up the off-screen buffers. This ensures that `FASTFONT` is properly installed.
+
+### QuickDraw II speed enhancement
+
+In addition to `FASTFONT`, several other changes that improve drawing performance have been made to QuickDraw II. First, pattern filling in `modeCopy` and `modeXOR` now operates between two and four times faster. The remaining changes require that you modify your application to take advantage of the performance improvements they offer.
+
+QuickDraw II now supports hardware shadowing of screen images. This feature uses 32 KB of bank 1 memory to store the screen image. By storing the image in memory, QuickDraw II can offer an 8 to 20 percent speed improvement in all operations. You control whether QuickDraw II uses the shadow memory by setting a flag in the *masterSCB* parameter passed to the {call}`QDStartUp` tool call. If QuickDraw II cannot allocate the needed memory, it will reset the flag and operate without shadowing in effect. Use the {call}`GetMasterSCB` tool call to read back the *masterSCB* parameter and check shadowing status.

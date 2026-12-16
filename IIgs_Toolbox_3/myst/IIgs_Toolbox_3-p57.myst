@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 57
+folio: "27-17"
+---
+
+:::{c}
+extern pascal void ACEExpand(src, srcOffset, dest,
+                             destOffset, nBlks, method);
+
+Handle         src, dest;
+Long           srcOffset, destOffset;
+Word           nBlks, method;
+:::
+
+**src, dest** Contain handles to source and destination data locations, respectively.
+
+**srcOffset, destOffset** Contain byte offsets from locations specified by `src` and `dest`, respectively. These parameters allow your program to set a starting location within the input compressed data or output buffer.
+
+**nBlks** Specifies the number of 512-byte blocks of expanded data to be returned at the location `destOffset` bytes beyond `dest`.
+
+**method** Specifies the method used when the sample was compressed. A value of 1 indicates that `ACEExpand` is to expand each 4-bit quantity in the compressed sample into an 8-bit byte. A value of 2 causes `ACEExpand` to process 3-bit quantities in the compressed sample.

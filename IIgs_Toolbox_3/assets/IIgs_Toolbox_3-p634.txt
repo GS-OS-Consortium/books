@@ -1,0 +1,41 @@
+Generic filter procedure
+
+TextEdit provides a facility whereby your application can supply special logic to replace
+someof the standard TextEdit routines. The program code that usesthis facility is called
+a genericfilterprocedure. The generic filter procedureis, in turn, made up of several
+routines that address particular TextEdit processing requirements. At present, generic
+filter routines can provide three functions:
+m erasing rectangles in the display port
+m erasing rectangles in the off-screen TextEdit buffer
+m updating the TextEdit record screen display
+The filterProc field of the TERecord contains a pointerto the genericfilter
+procedure.If this field has a non-NIL value, TextEdit calls the filter procedure to perform
+the activities just mentioned. You set this pointer by specifying the appropriate value in
+the filterProcPtr field of the TEParamBlock passed to TENew (or NewContro12)
+whenyoucreate the TextEdit record. TextEdit then loads the £ilterProc field ofthe
+TERecordfrom this value.
+The routines in the filter procedure must adhereto the followingrules:
+= The routine mustpreserve the direct-page and data bank registers and mustreturn in
+   full native mode.
+= All entry and exit parameter and status fields must be passed through the appropriate
+   TERecord.
+w Filter routines must not issue TextEdit tool calls, move memory, or cause memory to
+   be moved.
+= Any application-specific routine messages must have message numbers greater than
+   $8000—TextEdit reservesall message numbervaluesin the range from $0000 through
+   $7FFF.
+TextEdit invokes the genericfilter procedurein full native mode by executing a JSL. On
+entry to the filter procedure, the stack is formatted as follows:
+
+         Previous contents
+              Space               Word—Spaceforresult
+    -          teH           -    Long—Handle to the appropriate TERecord
+             message              Word—Message numberindicating action to take
+     -         RTL           -    Three bytes—Return address
+                                  <—SP
+
+
+
+
+49-16      Apple IIcs Toolbox Reference, Volume3
+

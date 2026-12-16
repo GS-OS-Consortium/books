@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 225
+folio: "35-5"
+---
+
+## New List Manager calls
+
+The following new List Manager calls support a new, more flexible programming interface.
+In general, these calls provide the same functionality as the old versions.
+
+::::{routine} $111C DrawMember2
+Draws one or all members of a specified list. If your application goes directly to the
+member record to change the state of a member, the application should then call
+{call}`DrawMember` or {call}`DrawMember2`. Unlike {call}`DrawMember`, this call accepts an item number
+specification for the member to draw. Passing an item number of 0 causes the List
+Manager to redraw the entire list.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemNumber, "Item number to redraw"]
+- [long, ctlHandle, "Handle of the list control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void DrawMember2 (itemNumber,
+             ctlHandle) ;
+
+
+Word         itemNumber;
+Handle       ctlHandle;
+:::
+::::

@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 353
+folio: "40-11"
+---
+
+## Control commands
+
+Control commands are used to specify the characteristics of the Note Sequencer as it is playing the notes. They can control pitch bend, tempo, vibrato, and other note characteristics. The format of control commands is shown in Figure 40-3.
+
+:::{figure} figures/figure-40-3.png
+:label: fig-40-3
+Control command format
+:::
+
+:::{record} Control command format
+:label: rec-control-command-format
+- ["$0", four words, [d, trk, res, val2, n, val1, chord, cmd], ""]
+:::
+
+**cmd** Command number.
+
+**chord** Should be set to 1 in a control command. Setting the `chord` bit to 0 can sometimes cause unwanted delays in the playing of a sequence.
+
+**val1** Contains data specific to each command.
+
+**n** Always set this bit to 0 for control commands. Setting the `n` bit to 1 causes the `seqItem` to be processed as a note command instead of a control command.
+
+**val2** Contains data specific to each command.
+
+**res** Reserved for control. These bits should always be set to 0 unless otherwise specified.
+
+**trk** Notes are assigned to synthesizer voices and to handlers by specifying their `trk` numbers. Legal values are $0 to $F.
+
+**d** Should always be set to 0 in control commands, since they have no duration.

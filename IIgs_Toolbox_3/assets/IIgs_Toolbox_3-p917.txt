@@ -1,0 +1,23 @@
+Font Manager
+
+The following section corrects an error in Chapter 8, “Font Manager,” in Volume1 ofthe
+Toolbox Reference.
+
+
+
+Error corrections
+
+= On page 8-4 of Volume1 of the Toolbox Reference, the font family numberfor the
+   Shaston font is given as 65,524. This is incorrect. The correct decimal value is 65,534
+  ($FFFE).
+a Page 8-24, Volume 1 of the Toolbox Reference incorrectly describes the newSpecs
+   parameter, indicating that it contains a word of Font SpecBits. Actually, this
+   parameter contains Font StatBits for the new font.
+= Contrary to the call description in the Toolbox Reference, the FMSet SysFont toolcall
+   does not load orinstall the indicated font.
+
+
+
+
+                                                                    Appendix F DeltaGuide    F-9
+

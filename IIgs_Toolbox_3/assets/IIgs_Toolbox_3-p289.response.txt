@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 289
+folio: "38-13"
+---
+
+#### Output data routine
+
+The {iigs}`Apple IIGS` MIDI Tool Set calls this routine during processing of the `miStartOutput` function of the `MidiControl` tool call when the output buffer becomes completely empty. The service routine must not enable interrupts, and if it runs longer than 300 microseconds, it must call the MIDI polling vector at least every 270 microseconds. The only MIDI calls that the service routine should make are {call}`MidiReadPacket` and {call}`MidiWritePacket`.
+
+When the service routine is called, the data bank register is set to the value it had when {call}`MidiStartUp` was called, but the direct-page register points to one of the {iigs}`Apple IIGS` MIDI Tool Set's direct pages and must be preserved.
+
+You set the vector to this routine when you issue the `miStartOutput` function of the `MidiControl` tool call.
+
+### Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [three bytes, returnAddress, "RTL address"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [three bytes, returnAddress, "RTL address"]
+- sp
+:::

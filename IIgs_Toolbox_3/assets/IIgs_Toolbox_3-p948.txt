@@ -1,0 +1,43 @@
+/* The Static Text button */
+resource rControlTemplate           (ButStatText)     {
+         ButStatText,                    /* control id */
+         {TopOfRowl, LeftEdge2, BottomOfRowl, RightEdge2},
+                                         /* control rect */
+         SimpleButtonControl { {         /* control type */
+                 NormalButton,           /* flag */
+                 fCtlProcRefNotPtr+RefIsResource,
+                                         /* more flags */
+                 0,                      /* ref con */
+                 ButStatText             /* title ref */
+
+
+
+
+resource rpString        (ButStatText)      {
+ "Static Text..."
+};
+
+/* The Line Edit button */
+resource rControlTemplate           (ButLineEdit)     {
+         ButLineEdit,                    /* control id */
+         {TopOfRowl, LeftEdge3, BottomOfRowl1, RightEdge3},
+                                         /* control rect */
+         SimpleButtonControl { {         /* control type */
+               NormalButton,             /* flag */
+                 FCtlProcRefNotPtr+RefIsResource,
+                                         /* more    flags   */
+                 0,                      /* ref con */
+                 But LineEdit            /* title ref */
+
+
+
+
+resource rpString         (ButLineEdit)         {
+     "Line Edit..."
+de
+
+
+
+
+G-12      Apple IIGs Toolbox Reference, Volume 3
+

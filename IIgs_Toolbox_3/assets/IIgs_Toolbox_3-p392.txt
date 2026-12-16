@@ -1,0 +1,49 @@
+SetInstTable                  $121A
+
+Sets the current instrumenttable to the one specified in instTable.
+
+Parameters
+
+Stack before call
+
+
+          Previous contents
+
+     -        instTable       -          Long—Handle to instrumenttable
+                                         <—SP
+
+Stack after call
+
+
+     |    Previous contents |
+
+                                  —
+Errors                    None
+
+C                         extern pascal void SetInstTable(instTable) ;
+
+                          Handle          instTable;
+
+ instTable                The instTable parameter is a handle to an instrument table. The
+                          instrumenttable is a data structure in Apple IIGS memory that
+                          contains pointers to one or more instruments. The format of an
+                          instrument table is as follows:
+
+
+
+    $00         instNumber        — Word—Numberofinstruments in table
+    $02 !                                           ,              .       .
+        ;        instArray         : Array of longs—instNumber pointers to instruments
+        L                          j
+
+
+
+                          Note that the first pointer in the array corresponds to instrument0.
+                          See Chapter 41, “Note Synthesizer,” in this book for more information
+                          about instruments.
+
+
+
+
+ 40-50       Apple IIs Toolbox Reference, Volume 3
+

@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 297
+folio: "38-21"
+---
+
+:::{important}
+The variable `MidiDP2` must contain the address of the second page of bank zero memory allocated for the {iigs}`Apple IIGS` MIDI Tool Set's direct page. If {call}`MidiStartUp` is given a starting address of $X$, then `MidiDP2` = $X$ + $100$.
+:::
+
+```
+                MidiWriteGlue      jsl MidiWriteGluel    ; push an extra RTL
+;                                                          address
+                                   rtl
+                MidiWriteGluel lda MidiWriteAddr+1    ;   simulate a tool set call
+                               pha                   ;   to MidiWritePacket
+                               phb
+                               lda MidiWriteAddr
+                               sta 1,s
+                               lda MidiDP2           ; the A register must
+                                                      contain the address of
+                                                      the MIDI Tool
+                                                      Set's direct page address
+                GlueReturn         rtl
+                MidiWriteAddr      ds    4
+```

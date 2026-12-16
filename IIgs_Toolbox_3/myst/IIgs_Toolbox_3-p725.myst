@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 725
+folio: "49-107"
+---
+
+::::{routine} $2122 TEPointToOffset
+Converts a pixel position, expressed in the local coordinates of the GrafPort containing the TextEdit record, into a text byte offset to the text for the record. Your program specifies the pixel position in terms of its relative horizontal and vertical location in the GrafPort, but not as a QuickDraw II point. {call}`TEPointToOffset` then generates the appropriate text offset within the record.
+
+The vertical and horizontal components of the pixel position are represented as signed long integers. If the specified position lies before the first text character in the record, then the returned offset will be $00000000. If the position is after the last text character, the call returns the offset of the last character in the record. If your program specifies a horizontal position beyond the last character in a line, {call}`TEPointToOffset` returns the offset of the last character in the line.
+
+The {call}`TEOffsetToPoint` call performs the inverse operation, converting a text offset into a pixel position.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, space, "Space for result"]
+- [long, vertPos, "Vertical position component"]
+- [long, horzPos, "Horizontal position component"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textOffset, "Byte offset to text corresponding to pixel position"]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+::::

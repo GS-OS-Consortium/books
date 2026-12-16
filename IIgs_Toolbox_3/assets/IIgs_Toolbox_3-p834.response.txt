@@ -1,0 +1,25 @@
+---
+title: rC1InputString
+pdf_page: 834
+folio: "E-4"
+---
+
+### rC1InputString $\quad\$8005$
+
+Figure E-2 defines the layout of resource type `rC1InputString` ($8005$). Resources of this type contain GS/OS class 1 input strings (length word followed by data).
+
+:::{record} GS/OS class 1 input string, type rC1InputString ($8005$)
+:label: fig-e-2
+- ["$00", word, length, ""]
+- ["$02", byte, stringCharacters, "length bytes"]
+:::
+
+**length**
+:::{rst-class} indent
+The number of bytes stored at `stringCharacters`. This is an unsigned integer; valid values lie in the range from 1 to 65,535.
+:::
+
+**stringCharacters**
+:::{rst-class} indent
+Array of `length` characters.
+:::

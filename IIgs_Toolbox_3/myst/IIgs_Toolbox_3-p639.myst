@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 639
+folio: "49-21"
+---
+
+On exit, the filter procedure must format the stack as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+**Input KeyRecord fields**
+
+**theChar** The keystroke to process
+
+**theModifiers** Flags indicating the state of the modifier keys at the time the key was pressed; the keystroke is contained in `theChar` and in the location referred to by `theInputHandle`
+
+**theInputHandle** Handle to a copy of `theChar`
+
+**Output KeyRecord fields**
+
+**theChar** Unchanged
+
+**theModifiers** Changed modifiers (only for `opNormal`)
+
+**theInputHandle** Handle to replacement text (only for `opNormal` and `opReplaceText`), length of text indicated by size of handle
+
+**cursorOffset** If TextEdit is to move the cursor (`theOpCode` is set to either `opMoveCursor` or `opExtendCursor`), this field contains the new cursor location; otherwise, TextEdit ignores this field
+
+**theOpCode** Next action for TextEdit

@@ -1,0 +1,46 @@
+Internal structure of the TextEdit Tool Set
+
+This section discusses several topics relating to the internal structure and function of the
+TextEdit Tool Set. This information is not relevant to most application programmers but
+does provide insight into how TextEdit operates and howto tailor TextEdit for special
+applications.
+
+
+
+TextEdit controls and the Control Manager
+
+TextEdit records may or may not be controls. Your program creates TextEdit controls by
+issuing the NewCont ro12 Control Managertoolcall. The Control Managerhandles nearly
+all the support calls needed to maintain the TextEdit record. However, you may choose to
+use certain Control Managertoolcalls with the TextEdit control. The following tables list
+which Control Managercalls may or may not be used with TextEdit controls. In this
+context, the TextEdit control is taken to include the actual TextEdit record and its
+associated scroll bars and size box.
+
+The following Control Managercalls may be used with TextEdit controls:
+
+Call                               Description
+
+DisposeControl                     Disposes of the TextEdit control—analogous to
+                                   TEKil1 TextEdit toolcall
+KillControls                       Disposesofall controls, including the TextEdit
+                                   controls—analogous to TEKil1 toolcalls for each
+                                   control
+HideControl                        Hides the TextEdit control—note that this call does
+                                   not affect the status of the control with respect to user
+                                   keystokes;if you hide the target control,it is still the
+                                   target control, although no user keystrokes are
+                                   displayed
+EraseControl                       Erases the TextEdit control—similar to HideControl,
+                                   except that EraseControl doesnotinvalidate the
+                                   boundary rectangle for the control
+ShowCont rol                       Reshows the TextEdit control, reversing the effect of
+                                   HideControl Or EraseControl
+DrawControls                       Drawsall controls in the window
+DrawOneCtl                         Drawsthe specified TextEdit control
+
+
+
+
+ 49-14.   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,25 @@
+Resource Manager housekeeping routines
+
+This section discusses the standard housekeeping routines, in order by call number.
+
+
+
+ResourceBootInit               SO11E
+
+Initializes the Resource Manager.
+
+
+A Warning          An application must never makethis call.
+
+
+Parameters         The stack is not affected by this call. There are no input or output
+                   parameters.
+Errors             None
+
+6                  This call must not be made by an application.
+
+
+
+
+                                                              Chapter 45 Resource Manager   45-29
+

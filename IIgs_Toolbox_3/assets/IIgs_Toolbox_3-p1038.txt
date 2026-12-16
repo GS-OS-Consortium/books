@@ -1,0 +1,52 @@
+binary system: (1) A number system                bitmapped character: A character
+that uses only 0 and 1 as digits.                 that exists in a computerfile or in
+Because computers can keep track of               memory as a bitmap,is drawn as a pixel
+only two states (on andoff), engineers            pattern on the graphics screen, andis
+code data in termsof 0’s and 1’s. (2)             sent to the printer as graphics data.
+The representation of numbersin the
+                                                  bitmapped display: A display whose
+base-2 system, using only the two
+                                                  image is a representation of bits in an
+digits 0 and 1. For example, the
+                                                  area of RAM called the screen buffer.
+numbers 0, 1, 2, 3, and 4 become0,1,
+                                                  With such a display, each dot, or pixel,
+10, 11, and 100 in binary notation. The
+                                                  on the screen corresponds,oris
+binary system is commonly used in
+computers because the values 0 and 1              “mapped,” to a bit in the screen buffer.
+can easily be represented in a variety of         board: See printed-circuit board.
+ways, such as the presence or absence
+of current, positive or negative                  Boolean operator: An operator, such
+voltage, or a white or black dot on the           as AND, that combineslogical values to
+display screen. A single binary digit—a           producea logical result, such as true or
+0 or a 1—is called a bit. Compare                 false. Named for mathematician and
+hexadecimal system.                               logician George Boole. Also knownas a
+                                                  logical operator. Compare arithmetic
+bit: A contraction of binary digit. The           operator.
+smallest unit of information that a
+computer can hold. The valueofa bit               boot: Another wayto say start up. A
+(1 or 0) represents a simple two-way              computer boots by loading a program
+choice, such as yes or no, on oroff,              into memory from an external storage
+positive or negative, something or                medium such as disk. Starting upis
+nothing. See also binary system.                  often accomplished by first loading a
+                                                  small program, which then reads a larger
+bit image: A collection of bits in                program into memory. The program is
+memory that represents a two-                     said to “pull itself up by its own
+dimensional surface. For example, the             bootstraps”—hence the term
+screen is a visible bit image.                    bootstrapping or booting.
+bitmap:(1) A setof bits that                      boot device: The peripheral device
+represents the graphic image of an                that reads an operating system’s initial
+original document in memory.(2) A set             Startup instructions.
+of bits that represents the positions
+andstates of a corresponding set of               boot disk: See startup disk.
+items, such as pixels. In QuickDraw, a            bootstrap: See boot.
+pointer to a bit image, the row width
+of that image, and its boundary
+rectangle.
+
+
+
+
+GL-6     Apple IIcs Toolbox Reference, Volume 3
+

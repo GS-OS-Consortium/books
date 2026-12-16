@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 191
+folio: "29-3"
+---
+
+The valid keystrokes for the CDA menu are
+
+:::{table}
+| Keystroke | Effect
+| Up Arrow | Moves the selection box up one entry in the menu; no effect if the selection box is at the top of the menu
+| Command-Up Arrow | Moves the selection box up one page in the menu; no effect if the selection box is at the top of the menu
+| Down Arrow | Moves the selection box down one entry in the menu; no effect if the selection box is at the bottom of the menu
+| Command-Down Arrow | Moves the selection box down one page in the menu; no effect if the selection box is at the bottom of the menu
+| Enter or Return | Selects the highlighted item
+| Esc | Selects Quit
+:::
+
+### Run queue
+
+The **run queue** allows you to install tasks (**run items**) that need to be called periodically. You establish the periodicity of the call by managing a field in the run item header. The Desk Manager has two new system calls, `AddToRunQ` and `RemoveFromRunQ`, that allow you to install and remove run items from the queue.
+
+The system examines the run queue at system task time, when the system is guaranteed to be free and all tools are available. For each run item in the queue, the system adjusts the **period** header field. If the specified time period has elapsed, the system then calls the run item.
+
+The run queue is quite similar to the heartbeat queue and should be used in its place.

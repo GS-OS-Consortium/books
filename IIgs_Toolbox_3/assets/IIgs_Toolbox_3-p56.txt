@@ -1,0 +1,43 @@
+ACEExpand S0A1D
+
+Expands a previously compressed audio sample, using the method specified by the
+method parameter, andstores it at the specified location. Unlike AcECompress,
+ACEExpandcannotstore its results in the same location asits source because the
+resulting data is 2 to 2.67 times as large as the source.
+
+Parameters
+
+Stack before call
+
+            Previous contents
+
+        -          STC          -         Long—Handle to the source data
+
+        -        srcOffsett     -         Long—Offset from src to the actual storage location
+
+        -          dest         -|        Long—Handleto storage for the resulting data
+
+        -       destOffset      -         Long—Offset from dest to the actual storage location
+                  nBlks                   Word—Numberof 512-byte blocks to be stored at dest
+                 method                   Word—Method of compression
+                                           <—SP
+
+Stack after call
+
+    | Previous contents |
+    |                                |     <—S§P
+
+
+
+Errors                        $1D05      §aceBadMethod            Specified compression method
+                                                                  not supported.
+                              $1D06      aceBadSrc                Specified source invalid.
+                              $1D07      aceBadDest               Specified destination invalid.
+                              $1D08       aceDataOverlap          Specified source and destination
+                                                                  areas overlap in memory.
+
+
+
+
+27-16         Apple IIGs Toolbox Reference, Volume 3
+

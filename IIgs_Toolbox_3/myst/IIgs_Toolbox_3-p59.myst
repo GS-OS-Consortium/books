@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 59
+folio: "27-19"
+---
+
+## ACE Tool Set error codes
+
+Table 27-1 lists the error codes that may be returned by Audio Compression and Expansion Tool
+Set calls.
+
+:::{table} ACE Tool Set error codes
+| Value | Name | Definition
+| $0000 | aceNoError | No error
+| $1D01 | aceIsActive | ACE Tool Set already started up
+| $1D02 | aceBadDP | Requested direct-page location invalid
+| $1D03 | aceNotActive | ACE Tool Set not started up
+| $1D04 | aceNoSuchParam | Requested information type not supported
+| $1D05 | aceBadMethod | Specified compression method not supported
+| $1D06 | aceBadSrc | Specified source invalid
+| $1D07 | aceBadDest | Specified destination invalid
+| $1D08 | aceDataOverlap | Specified source and destination areas overlap in memory
+| $1DFF | aceNotImplemented | The requested function has not been implemented
+:::

@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 502
+folio: "45-30"
+---
+
+::::{routine} $021E ResourceStartUp
+Notifies the Resource Manager that an application wishes to open and use its own resource files. Unlike other tool set StartUp calls, this call is not required in all circumstances. If your application uses only system resources (located in the system resource file), then it does not have to issue a ResourceStartUp tool call. By contrast, if your application uses nonsystem resources, then it must issue this tool call prior to opening those resource files.
+
+If your application issues this call, then it must issue the ResourceShutDown tool call before quitting.
+
+Note that the Tool Locator StartUpTools tool call automatically starts the Resource Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, userID, "Application user ID (obtained at program startup)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void ResourceStartUp(userID);
+
+         Word        userID;
+:::
+::::

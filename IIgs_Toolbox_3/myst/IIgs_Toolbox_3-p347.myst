@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 347
+folio: "40-5"
+---
+
+A chord, which is a group of different notes played at the same time, is executed by the Note Sequencer as a series of discrete notes started very quickly one after the other. For example, the Note Sequencer would play a chord consisting of F above middle C, A above middle C, and C one octave above middle C as a series of note commands:
+
+:::{grid}
+| Note | Duration
+| F4 | 4 counts
+| A4 | 4 counts
+| C5 | 4 counts
+:::
+
+If the Note Sequencer were to wait for each note to finish before beginning the next one, the resulting passage would be three distinct notes of equal length—not the intended result. The Note Sequencer, therefore, provides a way to play the three notes with very little delay between them; so little, in fact, that they sound as though they were being played all at once.
+
+Setting the chord bit to 1 in a note command indicates that the next note should sound a chord with the current one. If, by contrast, the delay bit is set to 1, the current note is completed before the next one is played.
+
+### Using MIDI with the Note Sequencer
+
+The appropriate calls must be made to the MIDI Tool Set to use MIDI with the Note Sequencer. Specifically, the MIDI tools must be started up, a device driver must be selected, and a MIDI output buffer must be allocated (see Chapter 38, “MIDI Tool Set,” earlier in this book for details). In addition, you must start the MIDI output process by issuing the {call}`miStartOutput` function of the {call}`MidiControl` tool call.
+
+You must specify whether MIDI is to be used when you start up the Note Sequencer. If the high bit of the *mode* parameter is set to 1 when the {call}`SeqStartUp` call is made, then MIDI is enabled. If a particular track is to use MIDI, you must use the {call}`SetTrkInfo` call to enable it for that track. Finally, the Note Sequencer checks tool call-specific and seqItem-specific flags for MIDI information, so that individual tool calls or commands can enable or disable MIDI.
+
+If all the appropriate flags—the *mode* flag of {call}`SeqStartUp`, the *trackName* flag of {call}`SetTrkInfo`, and the command or tool call flag—are enabled, then MIDI commands are sent to external MIDI devices. This arrangement is designed to provide flexibility in execution. You could, for example, play only the drum parts of a sequence on external MIDI instruments by enabling MIDI output only on the appropriate tracks, or you could play all parts on external MIDI instruments. Switching between the two modes of play would not require any modification of the sequence itself.

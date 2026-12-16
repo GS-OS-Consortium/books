@@ -1,0 +1,43 @@
+HilightControl                     Activates or deactivates the TextEdit control—note
+                                   that only hiliteState values of 0 and 255 are valid
+FindControl                        Returns point-location control-identification
+                                   information—returns partCodeof 130 if pointis in text,
+                                   131 if point is in vertical scroll bar, and 132 if pointis in
+                                   size box
+TestControl                        Returns the same point-location information as
+                                   FindControl but without any control identification
+TrackControl                       Selects text—actionProcPtr must be set to a negative
+                                   value (forces the Control Managerto use TextEdit’s
+                                   built-in action procedure)
+MoveControl                       Movesthe TextEdit control
+DragControl                       Allows the user to reposition the TextEdit control
+SetCtlRefCon                      Sets the refCon field
+GetCtlRefCon                      Returns the contents of the refConfield
+Your program mustnotissue the following Control Managertoolcalls with a TextEdit
+control:
+           GetCtlTitle
+           GetCtlValue
+           GetCtlAction
+           GetCtl1Params
+           SetCtlTitle
+           SetCtlValue
+           SetCtlAction
+           SetCtlParams
+
+
+
+
+TextEdit filter procedures and hook routines
+
+TextEdit provides you with several mechanismsto tailor the operation of the tool set to
+the particular needs of your application. Filter procedures give you a chanceto affect the
+behavior of the tool set by modifying screen display activity or user keystrokes. Hook
+routines allow you to replace standard TextEdit code for such functions as word wrap or
+word break. The following sections discuss each ofthe variousfilter procedures and hook
+routines in more detail.
+
+
+
+
+                                                                Chapter 49    TextEdit Tool Set    49-15
+

@@ -1,0 +1,49 @@
+=    Table 49-2 TextEdit data structures [continued]
+
+Name                  Offset/Value Type            Description
+
+TEParamBlock (parameter block for creating TextEdit structures)
+
+pCount                $0000        Word            Numberof parameters to follow—
+                                                   values range from 7 through 23
+ID                    $0002        Long            Application-assigned ID for record
+boundsRect            $0006        Rect            Boundary rectangle for entire TextEdit
+                                                   record,including scroll bars and
+                                                   outlines
+procRef              $000E         Long            Mustbeset to $85000000
+flags                $0012         Word            Control flags
+moreFlags            $0014         Word            Morecontrol flags
+refCon               $0016         Long            Reserved for application use
+textFlags            $001A         Long            TextEdit control flags
+indentRect           $001E         Rect            Numberofpixels to indent the text
+                                                   from each edge of the boundary
+                                                   rectangle
+vertBar              $0026         Handle          Handleto vertical scroll bar
+vertAmount           $002A         Word            Numberofpixels to scroll per click on
+                                                   vertical scroll arrows
+horzBar              $002C        Handle           Reserved—must be set to NIL
+horzAmount           $0030        Word             Reserved—must be set to $0000
+styleRef             $0032        Long             Referenceto initial style information
+                                                   for record
+textDescriptor       $0036        Word             Defines format of textRef
+textRef              $0038        Long             Referenceto initial text for record
+textLength           $003C        Long             Length of text referred to by text Ref
+maxChars             $0040        Long             Maximum numberofcharacters
+                                                   allowed in record
+maxLines             $0044        Long             Must beset to NIL
+maxCharsPerLine
+                     $0048        Word            Must be set to NIL
+maxHeight            $004A        Word            Must beset to NIL
+colorRef             $004C        Long            Reference to the TEColorTabie for
+                                                  the record
+drawMode             $0050        Word            QuickDraw II text mode
+filterProcPtr        $0052        Pointer         Pointer tofilter routine for the record
+
+
+
+
+                                                                                 [continued]
+
+
+                                                                 Chapter 49 TextEdit Tool Set 49-127
+

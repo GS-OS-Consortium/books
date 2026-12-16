@@ -1,0 +1,49 @@
+MidiInfo           $0C20
+
+Returns certain information aboutthe state of the MIDI tools. The funcNum parameter
+can specify nine different functions, whoseresults are returned in infoResult.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+     -        Space          -          Long—Spacefor result
+
+            funcNum                     Word—Specifies Midi Info function number
+                                        <—SP
+
+Stack after call
+
+
+         Previous contents
+
+     -        infoResult      -         Long—Result of MidiInfo function
+                                        <—SP
+
+
+ Errors                    See the MidiInfo function descriptions.
+
+                           extern pascal Long MidilInfo(funcNum) ;
+
+                           Word          funcNum;
+
+ funcNum                   Specifies the MidiInfo function to be performed.
+
+ 0    miNextPktLen
+                           Retums the numberofbytes in the next MIDI packet. Onreturn,
+                           infoResult contains the length of the next complete MIDI packet in the
+                           input buffer, including the 4-byte time-stamp at the beginning of the
+                           packet. Note that if there is no complete packet in the input buffer, this
+                           function returns a valueof0.
+                           Errors
+
+                           $2007         miNoBufErr       No buffer allocated.
+
+
+
+
+  38-46     Apple IIGs Toolbox Reference, Volume 3
+

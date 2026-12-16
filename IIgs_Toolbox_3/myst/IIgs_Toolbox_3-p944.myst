@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 944
+folio: "G-8"
+---
+
+```
+/*-----------------------------------------------------------------*/
+/* The following define the controls for the main window.          */
+/* First I start with some constants.                              */
+/*-----------------------------------------------------------------*/
+#define ButWidth                     140
+#define ButHeight                    12
+#define ButSep                       8
+#define ButVSep                      5
+
+#define TopOfRow1                    50
+#define BottomOfRow1                 TopOfRow1+ButHeight
+#define TopOfRow2                    BottomOfRow1+ButVSep
+#define BottomOfRow2                 TopOfRow2+ButHeight
+#define TopOfRow3                    BottomOfRow2+ButVSep
+#define BottomOfRow3                 TopOfRow3+ButHeight
+#define TopOfRow4                    BottomOfRow3+ButVSep+ButVSep
+#define BottomOfRow4                 TopOfRow4+ButHeight
+#define TopOfRow5                    BottomOfRow4+ButVSep
+#define BottomOfRow5                 TopOfRow5+ButHeight
+
+#define LeftEdge1                    ButSep
+#define RightEdge1                   LeftEdge1+ButWidth
+#define LeftEdge2                    RightEdge1+ButSep
+#define RightEdge2                   LeftEdge2+ButWidth
+#define LeftEdge3                    RightEdge2+ButSep
+#define RightEdge3                   LeftEdge3+ButWidth
+```

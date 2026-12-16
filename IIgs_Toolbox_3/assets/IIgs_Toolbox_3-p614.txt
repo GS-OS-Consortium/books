@@ -1,0 +1,44 @@
+SFPutFile2              S0F17
+
+Displays the standard Save File dialog box and retumsthefile specification entered by the
+user. This call performs the same function as SFPPut File butuses class 1 GS/OScalls,
+allowing the user to specify a full filename. In addition, this call does not support the
+maxLen parameter provided in SFPPutFile. This parameter allowedthe calling program
+to limit the filename length.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+             whereX                   Word—xcoordinate of upper-left corner of dialog box
+             whereY                   Word—y coordinate of upper-left corner of dialog box
+         promptRefDesc                Word—Typeof reference in promptRef
+    -      promptRef        -         Long—Reference to Pascalstring for file prompt
+        origNameRefDesc               Word—Type of reference in origNameRef
+    ~ origNameRef -                   Long—Reference to GS/OSclass 1 inputstring with default name
+
+    -        replyPtr       -         Long—Pointer to a new-style reply record
+                                      <—SP
+
+Stack after call
+
+
+    | Previous contents |
+                                      <—SP
+
+
+
+Errors                  $1701    badPromptDesc                Invalid promptRefDesc value.
+                        $1702    badOrigNameDesc              Invalid origNameRefDesc value.
+                        $1704    badReplyNameDesc             Invalid nameRefDesc valuein
+                                                              the reply record.
+                        $1705    badReplyPathDesc             Invalid pathRe£fDesc valuein
+                                                              the reply record.
+                        GS/OSerrors                           Returned unchanged.
+
+
+
+
+ 48-38     Apple IIcs Toolbox Reference, Volume 3
+

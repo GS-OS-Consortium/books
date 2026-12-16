@@ -1,0 +1,46 @@
+ErrorWindow             $620E
+
+Creates a dialog box displaying an error message for a specified error code. GS/OSerror
+codes are listed along with standard messagetext in “Error Messages” later in this chapter.
+Each error messageis in alert string format and may require a substitution string (see “Alert
+Windows’earlier in this chapter for message format and text substitution information).
+The system retrieves the error messages from a resourcefile containing resources of type
+rErrorString ($8020). The resource ID for each messageis formed as follows:
+           high-order word         $07FF
+           low-order word          error number
+
+The default error messagesare stored in the system resourcefile. You may assert custom
+error message text by defining and opening another resource file containing
+rErrorString resources with appropriate resource IDs assigned to each error message.
+Makesure that your resourcefile precedes the system resourcefile in the Resource
+Manager’s search sequence. A custom error messageresourcefile need not define
+substitute messages forall possible GS/OSerrors; if the Resource Manager doesnotfind a
+message in yourfile, it continues through the standard resource search sequence.
+If EcrorWindow receives an undefined error code,it displays a dialog box with the
+Unknown error message ($72).
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+              Space                Word—Spacefor result
+             subType               Word—Type of custom substitution string
+
+     — subStringPir -              Long—Pointer to substitution string
+             errNum                Word—GS/OSerror number
+                                   <—SP
+
+ Stack after call
+
+
+         Previous contents
+
+          buttonNumber             Word—Numberofthe button clicked by the user
+                                   <—SP
+
+
+
+ 52-28     Apple IIGS Toolbox Reference,Volume 3
+

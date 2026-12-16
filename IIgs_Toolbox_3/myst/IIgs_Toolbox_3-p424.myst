@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 424
+folio: "41-18"
+---
+
+::::{routine} $0619 NSStatus
+Returns a Boolean value indicating whether the Note Synthesizer is active. If the Note Synthesizer is active, {call}`NSStatus` returns TRUE. Otherwise, the call returns FALSE.
+
+:::{note} Assembly language
+If your program issues this call in assembly language, initialize the result space on the stack to NIL. Upon return from {call}`NSStatus`, your program need only check the value of the returned flag. If the Note Synthesizer is not active, the returned value will be FALSE (NIL).
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, startStatus, "Boolean; TRUE if the Note Synthesizer is started"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean NSStatus () ;
+:::
+::::

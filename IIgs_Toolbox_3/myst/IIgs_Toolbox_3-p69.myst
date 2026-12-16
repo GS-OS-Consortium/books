@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 69
+folio: "28-9"
+---
+
+If your application does not use TaskMaster, your application must call `TrackControl` to track the mouse and perform appropriate text selection when the user presses the mouse button in a LineEdit control. TaskMaster does this automatically if you have set the `tmContentControls` flag to 1 in the `taskMask` field of the task record.
+
+Without TaskMaster, your application sends keyboard events to LineEdit controls using the `SendEventToCtl` tool call (see "New Control Manager Calls" later in this chapter). First, your code must check for menu key equivalents. If none are found, then issue the `SendEventToCtl` call, setting `targetOnlyFlag` to FALSE (all controls that want events are searched), `windowPtr` to NIL (find the top window), and `extendedTaskRecPtr` to refer to the task record containing the keystroke information. Again, TaskMaster does all this for you if you have set the `tmControlKey` flag to 1 in the `taskMask` field.
+
+To keep the insertion point blinking, your application must send idle events to the LineEdit control. To do this, issue a `SendEventToCtl` call, setting `targetOnlyFlag` to TRUE (send event only to target control), `windowPtr` to NIL (use top window), and `extendedTaskRecPtr` to refer to the task record containing the event information. TaskMaster does this for you if you have set the `tmIdleEvents` flag to 1 in the `taskMask` field.
+
+The LineEdit tool set performs line editing in LineEdit controls. If you want to issue LineEdit tool calls directly from your program, retrieve the LineEdit record handle from the `ctlData` field of the control record for the LineEdit control.
+
+#### List control
+
+This new control type allows your program to display lists from which the user may select one or more items. You have the benefit of full List Manager functionality with respect to such features as selection window scrolling and item selection (single item, arbitrary items, or ranges). You specify the parameters for the list as well as the initial conditions for its display when you define the control. The Control Manager and the List Manager take care of the rest. You can create list controls only with the `NewControl2` tool call.
+
+List controls use the List Manager tool set. To understand how to use this control in your application, see Chapter 35, "List Manager Update," in this book.
+
+#### Picture control
+
+This new control type displays a QuickDraw picture in a specified window. You specify the boundary rectangle for the control and a reference to the picture when you create the control. The picture is drawn each time the control is drawn. You can create picture controls only with the `NewControl2` tool call.

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 266
+folio: "37-22"
+---
+
+::::{routine} $450F HideMenuBar
+Hides the system menu bar by adding the menu bar to the desktop region. This call sets the invisible flag for the menu bar, resets scan lines 2 through 9 (which had been changed to display the colors of the Apple logo), and refreshes the desktop. The system ignores all subsequent calls to {call}`DrawMenuBar` or {call}`FlashMenuBar`, since the menu bar is invisible. Use the {call}`ShowMenuBar` call to make the menu bar visible again.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "Previous contents", ""]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "Previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void HideMenuBar();
+:::
+::::

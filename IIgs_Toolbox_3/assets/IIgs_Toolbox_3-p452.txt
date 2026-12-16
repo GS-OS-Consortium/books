@@ -1,0 +1,45 @@
+Error corrections
+
+The following items provide corrections to the documentation for QuickDrawII in
+Volume 2 of the Toolbox Reference:
+   The documentation in the Toolbox Reference that explains pen modes is somewhat
+   misleading. There are, in fact, 8 drawing modes, and you maysetthe pen to draw lines
+   and other elements of graphics in any of these modes. There are also 16 modesused for
+   drawing text, and they are completely independentof the graphic pen modes. The 8
+   drawing modes listed in Table 16-9 on page 16-235 are valid modesforeither the text
+   pen orthe graphics pen. You canset either pen to any of these modes by using the
+   appropriate calls. You can also set the text pen to 8 other modes. These modes are
+   listed in the table on page 16-260 of the Toolbox Reference. The Set PenModecall sets
+   the mode used by the graphics pen; the Set Text Modecall sets the mode used by the
+   text pen. Setting either one does not affect the other.
+   There are two versions of the Apple IIGS standard 640-modecolor tables, one on page
+   16-36 and one on page 16-159. The two tables are different; Table 16-7 on page 16-159
+   is correct.
+   Chapter 16 states that the coordinates passed to the LineTo and MoveTocalls should
+   be expressed as global coordinates. In fact, the coordinates must be local and must
+   refer to the GrafPort in which the drawing or moving takes place.
+   The pen state record shownin Figure 16-38 on page 16-238 of Volume2 of the Toolbox
+   Reference is incorrect. The correct record layout is shown in Figure 43-1.
+
+
+
+   Figure 43-1 Pen state record
+
+ $00
+       IT                  | jt
+               psPenLoc           Long—Pointspecifying pen location
+
+ $04
+       |                   | 14
+               psPenSize          Long—Pointspecifying pen size
+
+ $08 —         psPenMode          Word—Pen mode
+
+ soa!          psPenPat       : 32 bytes—Pen pattern
+ sza           psPenMask      . 8 bytes—Pen mask
+
+
+
+
+43-2        Apple Ics Toolbox Reference, Volume3
+

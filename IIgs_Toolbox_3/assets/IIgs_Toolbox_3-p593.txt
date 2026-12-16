@@ -1,0 +1,14 @@
+Prompt 320
+      dc.w   8                           jitem #
+      dc.w   03,05,12,255                7;drect
+      dc.w   StatText+tItemDisable       ;type
+      de.l   0                           zitem descriptor       (text passed)
+      dc.w   0                           size of string
+      dc.w   0                           ;bit flags
+      dc.l   0                           ;color table      (0 = default)
+
+
+
+
+                            Chapter 48   Standard File Operations Tool Set Update   48-17
+

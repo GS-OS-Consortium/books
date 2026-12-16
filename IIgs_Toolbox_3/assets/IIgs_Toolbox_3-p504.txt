@@ -1,0 +1,34 @@
+ResourceVersion S04l1E
+
+Retrieves the Resource Managerversion number. The versionInfo result contains the
+information in the standard format defined in Appendix A, “Writing Your Own ToolSet,
+in Volume2 of the Toolbox Reference.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             Space               Word—Spacefor result
+                                 <—SP
+
+Stack after call
+
+
+        Previous contents
+
+           versionInfo           Word—Resource Manager version number
+                                 <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Word ResourceVersion();
+
+
+
+
+45-32     Apple IIGs Toolbox Reference, Volume 3
+

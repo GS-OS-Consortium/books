@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 338
+folio: "39-8"
+---
+
+::::{routine} $3403 GetCodeResConverter
+Returns the address of a routine that loads code resources. This is a Miscellaneous Tool Set call because the loader is not in directly accessible memory (it is in the bank 1 language card, which may or may not be addressable at any given time).
+
+Your program would use this call in conjunction with the ResourceConverter tool call (see Chapter 45, “Resource Manager,” in this book). For example, the Control Manager issues the following call during its startup processing:
+
+```c
+ResourceConverter(GetCodeResConverter(),
+                  rCtlDefProc,
+                  LogConverterIn+SysConverterList);
+```
+
+After this call is issued, all future calls to the Resource Manager to load resources of type `rCtlDefProc` use `GetCodeResConverter` to bring the resource into memory. Note that this routine does not preserve the memory attributes of the converted resource (for more information on resource converters, see Chapter 45, “Resource Manager,” in this book).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pointer, "Pointer to code resource converter routine"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetCodeResConverter ();
+:::
+::::

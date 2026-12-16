@@ -1,0 +1,38 @@
+Clarifications
+
+The following items provide additional information about features previously described
+in Volume 1 of the Toolbox Reference.
+u The SetBarColors toolcall changes the colortable for all menu bars in a window.If
+   you wantto use separate color tables for different menu bars, your application must
+   build a menu barcolor table and modify the ct 1Color field of the appropriate
+   control record so that it points to this custom colortable. See “SetBarColor’” in
+   Chapter 13, “Menu Manager,” in Volume 1 ofthe Toolbox Reference for the format and
+   contents of a menu barcolortable.
+m The description of the InsertMenu toolcall should also note that to display the modified
+   menu bar,yourapplication mustcall FixMenuBar before calling DrawMenuBar.
+m The description of the Init Palette toolcall in the Toolbox Reference should also
+  notethat this call changes color tables 1 through 6 to correspondto the colors needed
+   for drawing the Apple logoin its standard colors.
+m The CalcMenuSize call uses the newWidth and newHeight parameters to compute
+   the size of a menu. These parameters may contain the width and height of the menu or
+   may contain the value $0000 or $FFFF. A value of $0000 tells cal cMenuSize to
+   calculate the parameter automatically. A value of $FFFFtells it to calculate the
+   parameter only if the current setting is 0.
+   Theseare the effects ofall three uses:
+   o Pass the new value. The value passed determines thesize of the resulting menu.
+     Use this method when you need a menuofa specific size.
+   a Pass $0000. Thesize value is automatically computed. This option is usefulif
+       commands are addedordeleted, resulting in an incorrect size. The height and
+       width of the menu can be automatically adjusted by calling calcMenuSize with          .
+       newWidth and newHeight equal to $0000.
+   o Pass SFFFF. The width and height of a menu are 0 whenit is created.
+     FixMenuBar calls CalcMenuSize with newWidth and newHeight equal to $FFFF
+     to calculate the sizes of those menus with heights and widthsof0.
+= To provide the user a consistentvisual interface, you should always pad your menu
+  titles with leading andtrailing space characters. The Apple IIGs Finder uses two spaces.
+
+
+
+
+                                                                    Appendix F    DeltaGuide     F-15
+

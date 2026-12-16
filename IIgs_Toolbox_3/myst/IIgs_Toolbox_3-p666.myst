@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 666
+folio: "49-48"
+---
+
+:::{grid}
+**ctrlMoreFlags** | More control flags. TextEdit obtains the data for this field from the *moreFlags* field of the `TEParamBlock` structure passed to {call}`TENew` when a new TextEdit record is created. The following flags are defined:
+:::
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Indicates whether this TextEdit record is the current target of user actions; this bit must be set to 0 when a TextEdit record is created.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 1.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 1.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | If this bit is set to 1, TextEdit creates a size box in the lower-right corner of the window; whenever the window is resized, the edit text is resized and redrawn.
+fCtlIsMultiPart | bit&nbsp;10 | Must be set to 1.
+Reserved | bits&nbsp;9&#x2011;4 | Must be set to 0.
+Color table reference | bits&nbsp;3&#x2011;2 | Defines type of reference in *colorRef*.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+Reserved | bits&nbsp;1&#x2011;0 | Must be set to 0.
+:::
+
+:::{grid}
+**ctrlVersion** | Reserved.
+**viewRect** | Boundary rectangle for the text, within the rectangle defined in *boundsRect*, which surrounds the entire record, including its associated scroll bars and outline.
+**totalHeight** | Total height, in pixels, of the text in the TextEdit record.
+**lineSuper** | Cached link to the linked list of `SuperBlock` structures that define the text lines in the record.
+**styleSuper** | Cached link to the linked list of `SuperBlock` structures that define the styles for the record.
+**styleList** | Handle to array of `TEStyle` structures, containing the unique styles for the record. The array is terminated with a long word set to `$FFFFFFFF`.
+:::

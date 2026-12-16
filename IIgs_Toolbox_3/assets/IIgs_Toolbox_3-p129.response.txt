@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 129
+folio: "28-69"
+---
+
+#### Scroll bar control template
+
+Figure 28-14 shows the template that defines a scroll bar control.
+
+:::{record} Control template for scroll bar controls
+:label: fig-control-template-for-scroll-bar-controls
+- ["$00", word, pCount, "Parameter count for template: 9 or 10"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "scrollControl = $86000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", word, maxSize, "Initial size of displayed item"]
+- ["$1C", word, viewSize, "Amount of item initially visible"]
+- ["$1E", word, initialValue, "Initial setting"]
+- ["$20", long, colorTableRef, "Reference to color table for control (optional)"]
+:::
+
+Defined bits for flag are
+
+**Reserved** bits 15–8 Must be set to 0.
+**ctlInvis** bit 7 0 = Visible, 1 = Invisible.
+**Reserved** bits 6–5 Must be set to 0.
+**horScroll** bit 4 0 = Vertical scroll bar, 1 = Horizontal scroll bar.
+**rightFlag** bit 3 0 = Bar has no right arrow, 1 = Bar has right<br>arrow.
+**leftFlag** bit 2 0 = Bar has no left arrow, 1 = Bar has left arrow.
+**downFlag** bit 1 0 = Bar has no down arrow, 1 = Bar has down<br>arrow.
+**upFlag** bit 0 0 = Bar has no up arrow, 1 = Bar has up arrow.
+
+Note that extraneous flag bits are ignored, depending on the state of `horScroll` flag. For example, for vertical scroll bars, `rightFlag` and `leftFlag` are ignored.

@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 49
+folio: "27-9"
+---
+
+::::{routine} $041D ACEVersion
+Returns the version number of the currently installed ACE Tool Set. This call can be made before a call to {call}`ACEStartUp`. The *versionInfo* result will contain the information in the standard format defined in Appendix A, “Writing Your Own ToolSet,” in Volume 2 of the *Toolbox Reference*.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Version number of ACE Tool Set"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word ACEVersion();
+:::
+::::

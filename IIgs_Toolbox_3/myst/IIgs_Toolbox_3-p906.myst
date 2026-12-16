@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 906
+folio: "E-76"
+---
+
+`plLength`         The number of bytes in the template, including the length of
+                 `plLength`. Must be set to $50.
+
+`plTitle`          Reference to title string for the window. The contents of `plInDesc`
+                 specify the type of reference stored here. The title must be stored in a
+                 Pascal string containing both a leading and a trailing space.
+
+                 If `plTitle` is set to NIL, the Window Manager creates a window
+                 without a title bar. If your program is creating a window with a title
+                 bar, you must specify a title of some sort. To create a window without
+                 a title, make `plTitle` (or *titlePtr* on the {call}`NewWindow2` call) refer to a
+                 null string.
+
+                 Note that the Window Manager creates a copy of the title string,
+                 allowing your program to free the memory occupied by this string
+                 after the {call}`NewWindow2` call is issued.
+
+                 If you specify a non-NIL value for *titlePtr* on the {call}`NewWindow2` call,
+                 this field is ignored.
+
+`plColorTable`     Reference to the color table for the window. The contents of
+                 `plInDesc` specify the type of reference stored here. If
+                 `plColorTable` is set to NIL, the Window Manager assumes that
+                 there is no color table for the window.
+
+                 The format of the color table is defined in Chapter 25, “Window
+                 Manager,” in Volume 2 of the *Toolbox Reference*. If `plColorTable`
+                 refers to a resource, then the color table must be defined in a resource
+                 of type `rWindColor`.
+
+`plControlList`    Reference to the template or templates defining controls for the
+                 window. The Window Manager passes this value to the {call}`NewControl2`
+                 Control Manager tool call as the *reference* parameter. Note that
+                 `plInDesc` contains the data for the {call}`NewControl2` *referenceDesc*
+                 parameter. Refer to Chapter 28, “Control Manager Update,” in this
+                 book for more information about {call}`NewControl2`.
+
+                 If this field is set to NIL, then the Window Manager assumes that there
+                 is no control list for the window and does not call {call}`NewControl2`.

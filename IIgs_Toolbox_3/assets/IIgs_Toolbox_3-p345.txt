@@ -1,0 +1,28 @@
+Note Sequencer tool calls
+
+ClearIncr                   Sets the incrementvalue to 0, halting the current
+                            sequence
+GetLoc                      Returns operational information about the current
+                            sequence
+GetTimer                    Returns the value of the Note Sequencertick counter
+SeqAllNotesOff              Switches off all notes currently playing, but does not
+                            halt the sequence
+SetIncr                     Sets the increment value
+SetInstTable                Sets the current instrument table
+SetTrkIinfo                 Assigns instruments to tracks
+StartInts                   Enables Note Synthesizer and Note Sequencer
+                            interrupts
+StartSeq                    Instructs the Note Sequencerto start playing a
+                            sequence that contains absolute addresses
+StartSeqRel                 Instructs the Note Sequencerto start playing a
+                            sequencethat contains relative addresses
+StepSeq                     Increments the Note Sequencer tick counter
+Stopints                    Disables Note Synthesizer and Note Sequencer
+                            interrupts
+StopSeq                     Stops the current sequence
+
+
+
+
+                                                         Chapter 40    Note Sequencer   40-3
+

@@ -1,0 +1,35 @@
+SeqVersion             $041A
+
+Returns the version numberof the Note Sequencerthatis currently in use. Refer to
+Appendix A, “Writing Your OwnToolSet,” in Volume 2 of the Toolbox Reference for
+information on the format and contentof the returned versionNum value.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+               Space               Word—Space for result
+                                   <—SP
+
+Stack after call
+
+
+         Previous contents
+
+             versionNum            Word—Note Sequencer version number
+                                    <—SP
+
+
+
+ Errors                None
+
+ C                     extern pascal Word SeqVersion();
+
+
+
+
+     40-42    Apple Ics Toolbox Reference, Volume 3
+

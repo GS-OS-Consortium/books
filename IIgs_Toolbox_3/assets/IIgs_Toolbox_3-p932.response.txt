@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 932
+folio: "F-24"
+---
+
+#### Moving a sound from the Macintosh computer to the {iigs}`Apple IIGS` computer
+
+To move a digitized sound from the Macintosh computer to the {iigs}`Apple IIGS` computer and play the sound, you perform the following steps:
+
+1. Save the sound as a pure data file on the Macintosh computer.
+2. Transfer the file to the {iigs}`Apple IIGS` computer (using Apple File Exchange, for example).
+3. Filter all the 0 sample bytes out of the file by replacing them with bytes set to $01. This is very important, because the {iigs}`Apple IIGS` computer interprets 0 bytes as the end of a sample.
+4. Load the sound into memory with GS/OS calls.
+5. Issue the {call}`FFStartSound` tool call to play the sound. Set the `freqOffset` parameter to $01B7 to match the tempo at which the sound is played on the Macintosh computer, assuming that you recorded the original sound at the standard Macintosh sampling rate of 22 kHz.
+
+#### Sample code
+
+This assembly-language code sample demonstrates the use of the {call}`FFStartSound` tool call.
+
+```
+                  PushWord         chanGenType             ; Set generator for FFSynth
+                  PushLong         #STParamBlk             ; Address of param block
+                  _FFStartSound                            ; Start free-form synth
+
+ChanGenType DC.W $0201                                     ; Generator 2, FFSynth
+
+STParamBlk        DS.L 1                                   ; Store the address of the
+                                                           ; sound in system memory here
+                  Entry            WaveSize
+WaveSize          DS.W 1                                   ; Store the number of pages to
+                                                           ; play here
+Freq              DC.W $200                                ; A9 set for each sample once
+Start             DC.W $8000                               ; Start at beginning
+Size              DC.W $6                                  ; 16k buffers
+Nxtwave           DC.L $0                                  ; No new param block
+Vol               DC.W $FF                                 ; Maximum volume
+```

@@ -1,0 +1,47 @@
+~e
+
+
+
+we   Data for icon goes here       (omitted)
+=e
+
+
+
+
+IconButton
+                dc.w 10                           ™—e   pCount
+                dc.1 1                            Re    ID
+                dc.w 40,40,80,100                 =e    button rectangle
+                dc.1l iconButtonControl                 defproc
+                dc.w 0                                  Single outline,
+                                                         round-cornered
+                dc.w FctlProcRefNotPtr                  get defproc from
+                                                         resource
+                dc.1     0
+                dc.1     Icon                     me    pointer to icon
+                dadc.1   IconButtonTitle          e
+                                                  e     pointer to p-string
+                                                  we     title
+                dc.l1 MyColorTable                ee    pointer to color table
+                dc.w 0                            ™e    standard drawing of icon
+
+
+
+
+To create the above new controls in a window use the NewControl2 call:
+
+
+                pha                                     room for result
+                pha
+                PushLong WindPointer              we    pointer to owner window
+                PushWord #ptrToPtr                we    input verb for ptr to table
+                PushLong #MyControls              ~e    pointer to table of templates
+                _NewControl2
+                pla                               ™e    discard these bytes,   only verb
+                pla                               ™e    for single ctl returns a value
+
+
+
+
+ 28-86   Apple IIGS Toolbox Reference, Volume 3
+

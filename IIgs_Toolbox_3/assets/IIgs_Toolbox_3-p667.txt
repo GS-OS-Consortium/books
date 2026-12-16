@@ -1,0 +1,46 @@
+ rulerList          Handle to array of TERuler structures, defining the format rulers for
+                    the record. Note that only thefirst ruler is currently used by TextEdit.
+                    The array is terminated with a long word set to $FFFFFFFF.
+ lineAtEndFlag Indicates whetherthe last character was a line break. If so, this field is
+                    set to $FFFF.
+ selectionStart
+                     Starting text offset for the current selection. Must always be less than
+                    or equal to select ionEnd.
+ selectionEnd       Ending text offset for the current selection. Must always be greater
+                    than or equal to selectionStart.
+
+ selectionActive °
+                    State information (active or inactive) about the current selection
+                    (defined by selectionStart and select ionEnd).
+                    $0000                Active
+                    $FFFF                Inactive
+
+ selectionState
+                    State information aboutthe currentselection range.
+                    $0000               Off screen
+                    $FFFF               On screen
+
+caretTime          Blink interval for caret, expressed in system ticks.
+
+nullStyleActive
+                   State information about the null style for the current selection.
+
+                   $0000                Donotusenull style wheninserting text
+                   $FFFF                Use null style wheninserting text
+nullstyle          TESty1e structure defining the null style. This may be the default
+                   style for newly inserted text, depending upon thevalue of
+                   nullStyleActive.
+
+topTextOffset Text offset into the record corresponding to the top line displayed on
+              the screen.
+
+topTextvPos        Difference, in pixels, between the topmostvertical scroll position
+                  (correspondingto the top ofthe vertical scroll bar) and the top line
+                  currently displayed on the screen.
+vertScrolliBar Handle to the vertical scroll bar control record.
+
+
+
+
+                                                              Chapter 49 TextEdit Tool Set      49-49
+

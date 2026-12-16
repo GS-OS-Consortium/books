@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 75
+folio: "28-15"
+---
+
+If your custom control can be the target control, your event routine should issue the {call}`MakeNextCtlTarget` tool call whenever the user presses the Tab key. When your routine regains control after that call, it should check whether another control became the target control. If so, your routine should send a `ctlHandleTab` control message to that control definition procedure. In either case, your routine must indicate that it handled the Tab key event by setting *retValue* to `$FFFFFFFF` on return from the Event routine.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, ctlMessage, "ctlHandleEvent message"]
+- [long, ctlParam, "Pointer to task record containing event information"]
+- [long, theControlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "$FFFFFFFF if control took the event; $0 if control did not"]
+- sp
+:::
+:::

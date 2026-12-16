@@ -1,0 +1,28 @@
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -   Long—Spaceforresult
+
+        convertCommand          Word—Commandto be performed(will be 0: ReadResource)
+    ~ convertParam -            Long—Pointer to GS/OSread file parameter block
+
+    -       resPointer      -   Long—Pointer to resource reference record
+                                <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -        Result         -   Long—NILif successful; error code if error (low-order word)
+                                <—SP
+
+
+
+
+                                                           Chapter 45 Resource Manager        45-23
+

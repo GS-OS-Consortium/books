@@ -1,0 +1,11 @@
+breakFlag   Break status of the current character.
+            $0000         Not a word break (TextEdit does not extend the
+                          selection)
+            $FFFF         Word break (TextEdit extends the selection to include
+                          the next word)
+
+
+
+
+                                                     Chapter 49 TextEdit Tool Set   49-25
+

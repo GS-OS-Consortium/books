@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 188
+folio: "28-128"
+---
+
+**mouseKind:** Type of last mouse click.
+:::{grid}
+0 | Single click
+1 | Double click
+2 | Triple click
+:::
+
+**lastClick:** Location of last user mouse click.
+
+**savedHPos:** Cached horizontal character position. TextEdit uses this value to determine where on a line the cursor should appear when the user presses the up or down scroll arrow.
+
+**anchorPoint:** Defines the character at which the user began to select the text in the current selection. When TextEdit expands the current selection (as a result of user keyboard or mouse commands, or at the direction of a custom keystroke filter procedure), it always does so from the `anchorPoint`, not `selectionStart` or `selectionEnd`.

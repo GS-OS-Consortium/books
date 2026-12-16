@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 149
+folio: "28-89"
+---
+
+**ctlFlag** A bit flag that further describes the control. The appropriate values are shown for each control in the sections that follow.
+
+**ctlHilite** Specifies whether and how the control is to be highlighted and indicates whether the control is active or inactive. This field also specifies whether the control wants to receive selection events. The values for **ctlHilite** are
+
+:::{grid}
+0 | Control active; no highlighted parts—this value causes events to be generated when the mouse button is pressed in the control
+1–254 | Part code of a highlighted part of the control
+255 | Control inactive—this value indicates that no events are to be generated when the mouse button is pressed in the control
+:::
+
+Only one part of a control can be highlighted at any one time, and no part can be highlighted on an inactive control. See Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference* for more information on highlighting.
+
+**ctlValue** The current setting of the control. For check boxes and radio buttons, a zero value indicates that the control is off, and a nonzero value indicates that it’s on. For scroll bars, the value is between 0 and the data size minus the view size. The field is also available for use by custom controls as appropriate.
+
+**ctlProc** For standard controls, this field indicates the control type, identified by its ID or resource ID. For custom controls, this field contains a pointer to the control definition procedure (defProc) for this type of control.
+
+For controls created with {call}`NewControl`, valid ID values are
+
+:::{grid}
+simpleProc | $00000000 | Simple button
+checkProc | $02000000 | Check box
+radioProc | $04000000 | Radio button
+scrollProc | $06000000 | Scroll bar
+growProc | $08000000 | Size box
+:::

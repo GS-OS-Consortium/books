@@ -1,0 +1,69 @@
+configure: To change software or            Control key: A specific key on Apple
+hardware actions by changingsettings.       II-family keyboards that produces
+For example, you give software the          control characters when used in
+necessary settings for communicating        combination with other keys.
+with a printer. You can configure
+                                            Control Manager: Thepart of the
+hardware(a printer or interface card)
+                                            toolbox that provides routines for
+by resetting physical elements like DIP
+                                            creating and manipulating controls
+switches or jumperblocks.
+                                            (such as buttons, check boxes, and
+Configurations can also be set orreset
+                                            scroll bars).
+in software.
+                                           Control Panel: A desk accessory that
+content region: The area of a window
+                                           lets you change the speaker volume,
+that the application drawsin.
+                                           the keyboard repeat speed and delay,
+context sensitive: Able to perceive        mouse tracking, color display, and
+the situation in which an event occurs.    other features.
+For example, an application program
+                                           control register: A special register
+might present help information
+                                           that programs can read from and write
+specific to the particular task you’re
+                                           to; similar to soft switches. The
+performing, rather than a generallist of
+                                           control registers are specific locations
+commands; such help would be context
+                                           in the I/O space ($Cxxx) in bank $E0.
+sensitive.
+                                           They are accessible from bank $00 if
+control: (1) The order in which the        I/O shadowingis on.
+statements of a program are executed.
+                                           control template: Structure
+(2) An object in a window on the
+                                           containing the information necessary
+screen with which the user, by using the
+                                           for the NewCont rol2 Control
+mouse, can cause instant action with
+                                           Managertoolcall to create a new
+visible results or changesettings to
+                                           control.
+modify a future action. The controlis
+internally represented in a control        coordinate: One of a pair of numbers
+record.                                    that designates a position on a grid.
+                                           The numbers correspondto the
+control character: A nonprinting
+                                           columns(vertical placement) and rows
+character that controls or modifies the
+                                           (horizontal placement) in a
+way information is printed or              display grid.
+displayed. In the Apple II computer
+family, control characters have ASCII      CR: See carriage return.
+values between 0 and 31, and can be
+                                           crash: To cease to operate
+typed from a keyboard by holding
+                                           unexpectedly, possibly destroying
+down the Control key while pressing
+                                           information in the process.
+some otherkey.
+                                           Compare hang.
+control key: See modifier key.
+
+
+                                                                             Glossary GL-11
+

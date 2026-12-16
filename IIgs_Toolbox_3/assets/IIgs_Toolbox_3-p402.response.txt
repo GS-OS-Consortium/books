@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 402
+folio: "40-60"
+---
+
+::::{routine} $101A StepSeq
+Increments the Note Sequencer counter, causing the appropriate seqItems in the current sequence to be processed. A {call}`StepSeq` call is the equivalent of one tick of the Note Sequencer counter, which consists of a number of interrupts equal to the value of the *increment* parameter of the {call}`SeqStartUp` call.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+$1921 | nsNoneAvail | Note Synthesizer error: no generator is available.
+$1A01 | noCommandErr | The current seqItem is not valid in its context.
+$1A02 | noRoomErr | The sequence is nested more than twelve levels deep.
+$1A04 | noNoteErr | Can't find the note for a {call}`noteOff` command.
+:::
+
+:::{c}
+extern pascal void StepSeq();
+:::
+::::

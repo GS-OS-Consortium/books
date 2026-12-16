@@ -1,0 +1,45 @@
+decRegister command
+
+Decrements the value ofthe specified register. If the value is 0 when the commandis
+executed, the register’s value will wrap to $FF.
+chord                1
+vall                 Low bits contain the register number
+
+
+
+
+                    ooo oO ©
+n
+
+val2
+res
+
+trk
+d
+
+
+
+ifGo command
+
+Tests the specified register for the specified value. If the register contains the supplied
+value, then execution continues with the seqlItem at the offset specified in va12,
+calculated from the current seqlItem. If the values do not match, execution continues with
+the next seqItem in the sequence. The ifGo command doesnot check the bounds ofthe
+offset provided. For this reason, the value mustbevalid, or the effects will be
+unpredictable.
+
+cmd                       7
+chord                     1
+vall                      Low 3 bits contain the register number
+                          High 4 bits contain the value
+n                         0
+val2                       Offset: -128 to +127 seqltems
+res                        0
+trk                        0
+d                          0
+
+
+
+
+    40-18   Apple IIs Toolbox Reference, Volume3
+

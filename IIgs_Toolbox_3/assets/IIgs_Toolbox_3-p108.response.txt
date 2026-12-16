@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 108
+folio: "28-48"
+---
+
+**keyModifiers** These modifiers must be set to 1 if the equivalence test is to pass. The format of this flag word corresponds to that defined for the event record in Chapter 7, “Event Manager,” in Volume 1 of the *Toolbox Reference*. Note that only the modifiers in the high-order byte are used here.
+
+**keyCareBits** These modifiers must match for the equivalence test to pass. The format for this word corresponds to that for `keyModifiers`. This word allows you to discriminate between double-modified keystrokes. For example, if you want Control-7 to be an equivalent, but not Option-Control-7, set the following three bits to 1: the `controlKey` bit in `keyModifiers` and both the `optionKey` and the `controlKey` bits in `keyCareBits`. If you want Return and Enter to be treated the same, set the `keyPad` bit to 0.
+
+#### Simple button control template
+
+Figure 28-3 shows the template that defines a simple button control.
+
+:::{record} Item template for simple button controls
+:label: fig-28-3
+- ["$00", word, pCount, "Parameter count for template: 7, 8, or 9"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "simpleButtonControl = $80000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, titleRef, "Reference to title of button"]
+- ["$1E", long, *colorTableRef, "Reference to color table for control (optional)"]
+- ["$22", three words, *keyEquivalent, "Keystroke equivalent data (optional)"]
+:::

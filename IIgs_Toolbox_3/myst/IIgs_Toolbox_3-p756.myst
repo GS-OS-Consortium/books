@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 756
+folio: "51-2"
+---
+
+## Error correction
+
+Contrary to the call descriptions in Chapter 24 of the *Toolbox Reference*, both the MessageCenter and SaveTextState tool calls can return Memory Manager errors.
+
+## Clarification
+
+Applications that explicitly start up {iigs}`Apple IIGS` tool sets should start the Desk Manager last.
+
+## New features of the Tool Locator
+
+This section explains new features of the Tool Locator.
+
+- The Tool Locator uses a new algorithm to load tools from disk. It loads tools from disk only if it cannot find a tool in ROM with a version number as high as that of the requested version. The Tool Locator makes no assumptions about which tools are in ROM and which are on the system disk.
+
+  For every tool that is to be loaded, the Tool Locator makes a version call. If the version call returns an error because the tool is not present or because the resulting version number is too low, then the tool is loaded from the system disk.
+
+- The Tool Locator no longer unloads all RAM-based tools every time {call}`TLShutDown` is called. Instead, it returns the system to a default state, set by a new call in the Tool Locator, {call}`SetDefaultTPT`. This call can make any collection of RAM and ROM tools the default state. The system returns to the default state when {call}`TLShutDown` is called.

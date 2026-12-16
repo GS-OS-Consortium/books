@@ -1,0 +1,43 @@
+SetMenuTitle2                           $400F
+
+Specifies the title of a menu. The referenceto thetitle string can be by pointer, handle, or
+resource ID.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+                 refDesc                    Word—Defines type of reference in titleRef
+        ~       titleRef        -           Long—Referenceto title string of menu
+               menuNum                      Word—ID of menutoreceivetitle
+                                            <—SP
+
+Stack after call
+
+
+    [ Previous contents |
+
+    |                               |       <—SP
+
+
+Errors                     None
+
+C                          extern pascal void SetMenuTitle2(refDesc, titleRef,
+                                            menuNum) ;
+
+
+                           Word             refDesc,     menuNum;
+                           Long             menulItemTRef;
+
+refDesc                    Indicates the type of reference storedin titleRef. Valid values are
+                           0    Reference is by pointer
+                           1    Reference is by handle
+                           2    Referenceis by resource ID
+
+
+
+
+                                                                    Chapter 37 Menu Manager Update   37-29
+

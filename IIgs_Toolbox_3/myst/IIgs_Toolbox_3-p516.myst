@@ -1,0 +1,39 @@
+---
+title: GetIndResource
+pdf_page: 516
+folio: "45-44"
+---
+
+::::{routine} $231E GetIndResource
+Finds a resource of a specified type by means of its index and returns the resource ID for that resource. The index value corresponds to the position of the desired resource among all resources of the specified type in all resource files available to the calling program in its search sequence; the first resource is number 1.
+
+Use this call to find every resource of a given type by repeatedly issuing the call, incrementing the index value until the call returns resIndexRange.
+
+:::{note} This call can be very slow when you have many resources or resource files. Do not issue this call in time-critical procedures.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceIndex, "Index of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resourceID, "ID of resource matching type and index"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E0A | resIndexRange | Index is out of range (no resource found).
+Memory Manager errors | | Returned unchanged.
+:::
+::::

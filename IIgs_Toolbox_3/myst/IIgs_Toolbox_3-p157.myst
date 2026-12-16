@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 157
+folio: "28-97"
+---
+
+#### Icon button control record
+
+Figure 28-21 shows the format of the control record for icon button controls.
+
+:::{record} Icon button control record
+:label: fig-icon-button-control-record
+- ["$00", word, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", Rectangle, ctlRect, "Icon boundary rectangle"]
+- ["$10", byte, ctlFlag, "Control visibility and button style"]
+- ["$11", byte, ctlHilite, "Highlighting"]
+- ["$12", word, ctlValue, "Not used; set to 0"]
+- ["$14", long, ctlProc, "iconButtonControl=$07FF0001"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Optional reference to title string of button"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Optional color table reference; NIL if none"]
+- ["$28", three bytes, keyEquiv, "Block, $06 bytes—Key equivalent record"]
+- ["$2E", three bytes, ctlReserved, "Reserved"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+- ["$40", long, iconRef, "Reference to icon"]
+- ["$44", word, displayMode, "Bit flag defining appearance of icon"]
+:::

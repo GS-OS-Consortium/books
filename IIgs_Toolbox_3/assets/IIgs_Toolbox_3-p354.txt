@@ -1,0 +1,27 @@
+callRoutine command
+
+Allows you to invoke program code from within a sequence being played by the Note
+Sequencer. This program codeis then free to perform custom processing. The command
+specifies the low-order word of the routine address; the bank portion of the address
+matches the value of the data bankregister at the time the Note Sequencer wasstarted by
+your application.
+
+cmd                  30
+chord                1
+vall                 0
+n                    0
+bits 16-23           Low-order byte of routine address
+bits 24-31           High-order byte of routine address
+Onentry, interrupts are disabled, and very little stack space remains. The Note Sequencer
+saves its registers before issuing the call. However, because the direct-page and data bank
+registers are set for the Note Sequencer, your routine code must change these to access
+application data. The routine should return with an RTL instruction.
+If your application uses MIDI, this routine must be careful to poll MIDI every 270
+microseconds to avoid losing MIDI data. See Chapter 38, “MIDI ToolSet,” in this book
+for more information.
+
+
+
+
+    40-12   Apple IIGs Toolbox Reference, Volume 3
+

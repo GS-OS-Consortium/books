@@ -1,0 +1,65 @@
+Resource map
+The resource map provides indexesto the resources stored in the resourcefile; Figure 45-4
+showsthe layout of the resource map.
+
+
+s     Figure 45-4 Resource map (MapRec)
+
+    S00                               =
+                      mapNext         =    Long
+
+
+    $04 -             mapF lag        4+   Word
+
+    $06                               5
+              —      mapOffset             Long
+
+
+    SOA                               4
+              —       mapSize         =    Long
+
+
+    SOE             mapToIndex        4    Word
+
+    $10 L           mapFileNum        4    Word
+
+    $12 L              mapID          4    Word
+
+    $14                               -
+              —    mapIndexSize       =    Long
+
+
+    $18                              =
+              —    mapIndexUsed      =     Long
+
+
+    $1C Le        mapFreeListSize    —     Word
+
+    SIE           mapFreeListUsed          Word
+
+
+    $20:           mapFreeList         : Array of resource free blocks
+    Sxx|
+          :          mapIndex          - Array of resource reference records
+          L                            J
+
+
+
+
+mapNext                        Handle to resource map of next resource file in the search chain. Set to
+                               NILif last file in chain. This field is valid only when the mapis in
+                               memory.
+
+mapF lag                       Contains controlflags defining the state of the resourcefile.
+Reserved                            bits 15-2     Set to 0.
+mapChanged                          bit 1         Indicates whether the resource map has been
+                                                  modified and must therefore be written to disk when
+                                                  the file is closed.
+                                                  0 = Map not changed
+                                                  1 = Map changed
+Reserved                           bit 0          Set to 0.
+
+
+
+                                                                               Chapter 45 Resource Manager   45-17
+

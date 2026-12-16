@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 517
+folio: "45-45"
+---
+
+:::{c}
+extern pascal Long GetIndResource(resourceType,
+          resourceIndex);
+
+Word      resourceType;
+Long      resourceIndex
+:::

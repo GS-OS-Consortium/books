@@ -1,0 +1,40 @@
+Defined bits for moreFlags are
+
+fCtlTarget               bit 15      Mustbesetto 0.
+fCtlCanBeTarget          bit 14      Must besetto 0.
+fCtlWantEvents           bit 13      Must besetto 0.
+FCtlProcRefNotPtr
+                         bit 12      Must besetto 1.
+£CtlTellAboutSize
+.                         bit 11     Mustbesetto 0.
+Reserved                 bits 10-2   Must beset to 0.
+Text reference          bits 1-0     Defines type of text reference in text Ref.
+                                     00 = Text reference is by pointer
+                                     01 = Text reference is by handle
+                                     10 = Text reference is by resource ID (resource type
+                                     of rText ForLEText Box2, $800B)
+                                     11 = Invalid value
+
+textSize            The size of the referenced text in characters, but onlyif the text
+                    reference in text Ref is a pointer. If the text referenceis either a
+                    handle or a resource ID, then the Control Managercan extract the
+                    length from the handle.
+just                The justification word passed to LEText Box2 (see Chapter10,
+                    “LineEdit Tool Set,” in Volume 1 of the Toolbox Referencefor details
+                    on the LETextBox2 toolcall) and usedto set theinitial justification
+                    for the text being drawn.Valid values for just are
+                    leftJustify            0   Text is left justified in the display window
+                    centerJustify          1   Text is centered in the display window
+                    rightJustify         -l_   Text is right justified in the display window
+                    fulldustify            2   Text is fully justified (both left and right) in
+                                               the display window
+Static text controls do not support color tables. To display text of different color, you
+must embed the appropriate commands into the text string you are displaying. See the
+discussion of LEText Box2 in Chapter 10, “LineEdit ToolSet,” in Volume 1 of the Toolbox
+Reference for details on command format and syntax.
+
+
+
+
+                                                                 Appendix E Resource Types        _E-39
+

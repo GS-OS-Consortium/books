@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 444
+folio: "42-10"
+---
+
+## Previously undocumented Print Manager calls
+
+The following calls, not previously documented, may be useful to application programmers.
+
+::::{routine} $2B13 PrGetNetworkName
+Returns the AppleTalk network name for the currently selected printer. If the user has selected a nonnetworked printer, the call returns a NIL pointer.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, netNamePtr, "Pointer to printer network name string (Pascal string)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer PrGetNetworkName () ;
+:::
+::::

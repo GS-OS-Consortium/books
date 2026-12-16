@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 896
+folio: "E-66"
+---
+
+### rText $8016
+
+Figure E-32 defines the layout of resource type rText ($8016). Resources of this type contain text blocks (data arrays with no embedded length information; block length must be indicated in other fields).
+
+:::{record} Text block, type rText ($8016)
+:label: fig-e-32
+- ["$00", byte, stringCharacters, "Bytes"]
+:::
+
+stringCharacters
+Array of up to 65,535 characters. Any length information is contained in a separately maintained field.

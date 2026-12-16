@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 945
+folio: "G-9"
+---
+
+```c
+/* List of all controls in main window */
+
+resource rControlList (MainWindow) {
+      {
+            ButButtons,
+            ButStatText,
+            ButLineEdit,
+            ButPictures,
+            ButPopUps,
+            ButTextEdit,
+            ButLists,
+            ButProg1,
+            ButProg2,
+            ButProg3,
+            ButProg4,
+            ButProg5,
+            ButProg6,
+            MainText
+      };
+};
+```

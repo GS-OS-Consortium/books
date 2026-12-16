@@ -1,0 +1,44 @@
+GetMapHandle                    $261E
+
+Returns a handle to the resource map for a specified resource file. Your program specifies
+the desired resource file by passingits file ID to GetMapHand1e. This call searches all
+open resourcefiles, irrespective of the search sequence in effect.
+For information on the format and content of resource file maps, see “Resource File
+Format” earlier in this chapter.
+
+@ Note: This call provides greater application flexibility; however, most applications will
+  not needto issuethis call.
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -           Long—Spaceforresult
+
+             fileID                     Word—ID ofresource file to find
+                                        <—SP
+Stack after call
+
+
+        Previous contents
+
+    -     mapHandle         -           Long—Handle of resource file map; NIL if none found
+                                        <—SP
+
+
+
+Errors                $1E07        resFileNotFound             Specified file ID does not match
+                                                               an openfile.
+C                     extern pascal Long GetMapHandle(fileID);
+
+                      Word              fileID;
+
+
+
+
+                                                                  Chapter 45 Resource Manager     45-47
+

@@ -1,0 +1,42 @@
+A Warning           If you have defined TextEdit records that are controls in a window,
+                    you must notalso try to define noncontrol TextEdit records in the
+                    same window. a
+
+All TextEdit tool calls require that you specify a handle to the appropriate TERecord,so
+that TextEdit knows which record to address. For TextEdit records that are controls, your
+program mayspecify a NIL value for the TERecordhandle. TextEdit will then access the
+currently active TextEdit control (the target TextEdit record).
+
+A Warning           Never pass a NIL TERecordhandle to access TextEdit records that
+                    are not controls. a
+
+
+Note that TextEdit routines always use the same TERecordlayout, whether or not the
+TextEdit record is a control. However, recall that if the TextEdit record is not a control,
+your program cannotissue Control Managertoolcalls forit.
+
+
+
+Standard TextEdit key sequences
+
+TextEdit provides a keyboard and mouseinterface that supports a numberofediting
+keys. The following list summarizes the effect of control keystrokes and mouseclicks.
+
+Key              Alias            Description
+
+Left Arrow       Control-H        Movesthe insertion point to the previous characterin
+                                  the text
+                                  Command key causes movement by word rather than by
+                                   character
+                                  Option key movesthe insertion point to the beginning
+                                  of the previousline in the text
+                                  Shift key extends the selection from the current
+                                  insertion point back by a character, word Cif the
+                                  Commandkeyis also held down), orline (if the Option
+                                  key is also held down)
+
+
+
+
+                                                              Chapter 49 TextEdit Tool Set    49-11
+

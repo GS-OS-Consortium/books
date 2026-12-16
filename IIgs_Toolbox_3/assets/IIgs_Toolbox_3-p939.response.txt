@@ -1,0 +1,53 @@
+---
+title: ""
+pdf_page: 939
+folio: "G-3"
+---
+
+```pascal
+        uGlobals,                  { HodgePodge Code Units                }
+        utils,
+        uWindow,
+        uMenu,
+        uEvent;
+
+
+var
+
+        InitRef    :    ref;       { This holds the reference to the startstop
+                                   record }
+
+
+BEGIN                              { of MAIN program BusyBox }
+
+
+                                   {   Init our globals   }
+        InitGlobals;
+
+
+        MyMemoryID       := MMStartup;
+                                   { Start up & get ID from the Memory Manager }
+        TLStartUp;                 { Start up the tool locator }
+                                   { Startup the tools using the new toolbox call          }
+
+
+        InitRef := StartupTools (MyMemoryID, RefIsResource, ref (1));
+        if _toolErr = 0 then               { note: usage of _toolErr may vary between
+                                          compilers }
+
+
+                 begin
+                          SetUpMenus;     { Set up menus          }
+                          SetupWindows;
+                          InitCursor;     { Make cursor show ready }
+                         MainEvent;       { Use application }
+                 end;
+
+
+        {   Let the toolbox shut down the tools               }
+        ShutDownTools (RefIsHandle, InitRef) ;
+        TLShutDown;       {    Shut down the tool   locator           }
+
+
+END.    {   of MAIN program BusyBox         }
+```

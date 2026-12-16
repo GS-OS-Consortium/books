@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 74
+folio: "28-14"
+---
+
+#### Initialize routine
+
+Previously, *ctlParam* contained *param1* and *param2* from NewControl. If you create your custom control with NewControl, these input parameters are the same. However, if you create your control with NewControl2 (see “New Control Manager Calls” later in this chapter), then *ctlParam* contains a pointer to the control template for the control.
+
+#### Drag routine
+
+The result code for the drag routine now contains additional information that allows control definition procedures to disable tracking. Previously, *retValue* indicated whether or not your defProc wanted the Control Manager to do the dragging. For controls created with NewControl, this is still the case. For controls created with NewControl2, your definition procedure uses the low-order word of *retValue* exactly as before (zero means that the Control Manager should drag the control; nonzero means your control definition procedure handled it). Your defProc returns the part code of the control in the high-order word (see Chapter 4, “Control Manager,” in Volume 1 of the Toolbox Reference for information on control part codes). If this value is 0, then the Control Manager assumes that the user aborted the drag operation and performs no screen updates.
+
+#### Record size routine
+
+Previously, *ctlParam* was undefined for this routine. Now, the Control Manager sets *ctlParam* to 0 for controls created with NewControl. For controls created with NewControl2, *ctlParam* contains a pointer to the control template.
+
+#### Event routine
+
+To pass information for all events, including keystroke or mouse events, the Control Manager calls the control definition procedure with the ctLHandleEvent message. Only controls you create with either the fCtlWantEvents bit or the fCtlCanBeTarget bit set to 1 in the moreFlags field of the control template will receive this message (see “New Control Manager Templates and Records” later in this chapter for detailed information on these flags). The first qualifying control in the control list has the first opportunity to handle the event. If that control processes the event, then no other controls see it. If, however, that control does not process the event, the Control Manager passes the event to the next qualifying event in the list. This process continues until a control handles the event or the list is exhausted. If no control definition procedure handles the event, TaskMaster passes the event to the application.

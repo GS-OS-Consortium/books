@@ -1,0 +1,43 @@
+Sample sequence with relative addressing
+
+Thefollowing example, a sequencepresented in 65816 assembly language, shows how to
+set up relative addressing for startSeqRel.
+
+Delay          equ              $80000000
+Tl             equ              $08000000
+T2             equ              518000000
+qtr            equ              540000
+hlf            equ              $80000
+Note           equ              $8000
+C4              equ             $3C00
+D4              equ             $3E00
+F4              equ             $4100
+G4              equ             $4300
+Chord           equ             $80
+
+phrhndl         dc              i4'phri-phrhndl'
+phrl            dc              i4'01'                           it's a phrase
+                dc              14'phr2-phrhndl'
+                dc              14'pati-phrhndl'
+                dc              14'phr2-phrhndl1'!
+                dc              14'patl-phrhndl'
+                dc              i4'pat2-phrhndl'
+                dc              1i4'SFFFFFFFF'!                  end of phrase 1
+
+phr2            dc              i4'0O1'                          it's a phrase
+                dc              i4'pat2-phrhnd1'
+                dc              i4'patl-phrhndl'
+                dc              14'SFFFPFFFF'!                   end of phrase 2
+
+patl            dc              14'00'                    it's a pattern
+                dc              14'Delay+Tl+qtr+Note+C4+115'
+                dc              14'T1l+qtr+Note+C4+Chord+115'!
+                dc              14'Delay+T2+qtr+Note+G44+115'!
+                dc              14'Delay+T1+hlf£+Note+F4+115'!
+                dc              14'SFFFFFFFF'                    end of patl
+
+
+
+
+40-58 Apple IIGS Toolbox Reference, Volume 3
+

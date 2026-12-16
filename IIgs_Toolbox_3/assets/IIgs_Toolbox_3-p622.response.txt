@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 622
+folio: "494"
+---
+
+## TextEdit call summary
+
+The following list of tool calls, grouped according to function, summarizes the capabilities of the TextEdit Tool Set. Later sections of this chapter discuss TextEdit and its capabilities and data structures in greater detail and define the precise syntax of the TextEdit tool calls.
+
+:::{table}
+| Routine | Description
+| *Housekeeping routines* | 
+| {call}`TEBootInit` | Initializes TextEdit; called only by the Tool Locator
+| {call}`TEStartUp` | Initializes TextEdit facilities for an application—must precede any other TextEdit tool calls
+| {call}`TEShutDown` | Frees TextEdit facilities used by an application—TextEdit applications must issue this call before quitting
+| {call}`TEVersion` | Returns TextEdit version number
+| {call}`TEReset` | Resets TextEdit; called only when the system is reset
+| {call}`TEStatus` | Returns status information about TextEdit
+| *Record and text management* | 
+| {call}`TENew` | Allocates a new TextEdit record
+| {call}`TEKill` | Disposes of an old TextEdit record
+| {call}`TESetText` | Sets the text for an existing TextEdit record
+| {call}`TEGetText` | Returns the text from an existing TextEdit record
+| {call}`TEGetTextInfo` | Returns information about the text in a TextEdit record
+| *Insertion point and selection range* | 
+| {call}`TEIdle` | Provides processor time to TextEdit so that it can display the blinking cursor and perform background tasks
+| {call}`TEActivate` | Activates a specified TextEdit record
+| {call}`TEDeactivate` | Deactivates a specified TextEdit record
+| {call}`TEClick` | Activates a specified TextEdit record and selects text within that record
+| {call}`TEUpdate` | Redraws a TextEdit record
+:::

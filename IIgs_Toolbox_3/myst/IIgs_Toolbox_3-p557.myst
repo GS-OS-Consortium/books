@@ -1,0 +1,30 @@
+---
+pdf_page: 557
+folio: "47-3"
+title: "Clarification"
+---
+
+## Clarification
+
+This section presents more complete information about the {call}`FFStartSound` tool call, including further explanation of its parameters, a new error code, an example procedure for moving a sound from the Macintosh computer to the {iigs}`Apple IIGS` computer, and some sample code demonstrating the use of the call. The original documentation for this call is in Chapter 21, “Sound Tool Set,” in Volume 2 of the *Toolbox Reference*.
+
+### FFStartSound
+
+The free-form synthesizer is designed to play back long waveforms. To handle longer waveforms, the synthesizer uses two buffers (which must be the same size), alternating its input from one to the other. When the synthesizer exhausts a buffer, it generates an interrupt and then starts reading data from the other buffer. The Sound Tool Set services the interrupt and begins refilling the empty buffer. This process continues until the waveform has been completely played.
+
+Note that all synthesizer input buffers must be buffer-size aligned. That is, if you have allocated 4 KB buffers, then those buffers must be aligned on 4 KB memory boundaries.
+
+Parameter block
+
+:::{record} Parameter block
+:label: fig-parameter-block
+- ["$00", long, waveStart, ""]
+- ["$04", word, waveSize, ""]
+- ["$06", word, freqOffset, ""]
+- ["$08", word, docBuffer, ""]
+- ["$0A", word, bufferSize, ""]
+- ["$0C", long, nextWavePtr, ""]
+- ["$10", word, volSetting, ""]
+:::
+
+**waveStart:** The starting address of the wave to be played, not in Digital Oscillator Chip (DOC) RAM but in {iigs}`Apple IIGS` system RAM. The Sound Tool Set loads the waveform data into DOC RAM as it is played.

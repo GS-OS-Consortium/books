@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 440
+folio: "42-6"
+---
+
+::::{routine} $3613 PrGetDocName
+Returns a pointer to the current document name string for your document. Use the {call}`PrSetDocName` tool call to set or change the document name.
+
+Note that there is only one active document name for the system at any given time. Your application must correctly manage this name in the context of the document being printed.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, docNamePtr, "Pointer to document name string (Pascal string)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer PrGetDocName ();
+:::
+::::

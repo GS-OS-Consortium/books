@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 344
+folio: "40-2"
+---
+
+### About the Note Sequencer
+
+The Note Sequencer is a collection of routines that implement a sequencer in the {iigs}`Apple IIGS`. The sequencer is an interpreter for a simple music programming language designed to play music in the background. It can be used to play music from a static file as long as any other active system tasks do not disable interrupts.
+
+This sequencer plays melodies by using data stored in a specific format. It does not provide the means to create these data structures, and so an application must provide its own tools for building new sequences.
+
+The Note Sequencer works with the Note Synthesizer, and it can work with the MIDI Tool Set if you choose.
+
+:::{note} Note: The Note Synthesizer, the Note Sequencer, and the MIDI Tool Set refer to the software tools provided with the {iigs}`Apple IIGS`, not to any separate instrument or device. The MIDI tools are software tools for use in controlling external instruments, which may be connected through a MIDI interface device.
+:::
+
+The following list summarizes the capabilities of the Note Sequencer. The tool calls are grouped according to function. Later sections of this chapter discuss the tool set in greater detail and define the precise syntax of the Note Sequencer tool calls.
+
+:::{table}
+| Routine | Description
+| *Housekeeping routines* |
+| {call}`SeqBootInit` | Called only by the Tool Locator—must not be called by an application
+| {call}`SeqStartUp` | Initializes the Note Sequencer for use by an application and establishes the values of many important operational parameters
+| {call}`SeqShutDown` | Informs the Note Sequencer that an application is finished using its tool calls
+| {call}`SeqVersion` | Returns the Note Sequencer version number
+| {call}`SeqReset` | Called only when the system is reset—must not be called by an application
+| {call}`SeqStatus` | Returns the operational status of the Note Sequencer
+:::

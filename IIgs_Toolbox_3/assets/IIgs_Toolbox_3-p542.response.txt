@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 542
+folio: "45-70"
+---
+
+::::{routine} $251E SetResourceFileDepth
+Sets the number of files the Resource Manager is to search during a search operation and returns the previous search depth setting. For more information about the Resource Manager’s search sequence, see “Resource File Search Sequence” earlier in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, space, "Space for result"]
+- [word, searchDepth, "Number of files to search"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, originalDepth, "Search file depth before call"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word SetResourceFileDepth (searchDepth) ;
+
+Word searchDepth;
+:::
+
+**searchDepth:** Specifies the number of files to search. SetResourceFileDepth accepts the following special values:
+
+NIL | Return current search depth without changing it
+---|---
+$FFFF | Search all files
+::::

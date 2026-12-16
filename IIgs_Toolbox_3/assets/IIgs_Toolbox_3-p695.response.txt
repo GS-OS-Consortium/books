@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 695
+folio: "49-77"
+---
+
+::::{routine} $2622 TEGetInternalProc
+Returns a pointer to the low-level procedure routine for TextEdit.
+
+This call is reserved for future use by applications needing to access certain low-level TextEdit routines.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, internalProcPtr, "Pointer to internal low-level procedure routine"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer TEGetInternalProc();
+:::
+::::

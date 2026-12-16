@@ -1,0 +1,34 @@
+DeallocGen            S$0A19
+
+Sets the named generator’s allocation priority to 0 and halts its oscillators. Any subsequent
+allocation request with a valid requestPriority will then succeed.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+          genNumber               Word—Numberof generator to deallocate
+                                  <—SP
+
+Stack after call
+
+
+    |   Previous contents |
+
+    |                       |     <—SP
+
+
+Errors               $1922      nsBadGenNum                Invalid generator number.
+C                    extern pascal void DeallocGen (genNumber) ;
+
+
+                    Word         genNumber;
+
+
+
+
+                                                              Chapter 41 Note Synthesizer       41-21
+

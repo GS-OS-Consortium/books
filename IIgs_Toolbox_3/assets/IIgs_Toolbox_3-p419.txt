@@ -1,0 +1,26 @@
+Note Synthesizer housekeeping calls
+
+All the call descriptions for the Note Synthesizer are new. Thetool calls were not previously
+documented in the Apple Ics Toolbox Reference.
+
+
+
+NSBootInit           $0119
+
+Initializes the Note Synthesizer.
+
+
+A Warning           An application must not makethis call. a
+
+
+Parameters          This call has no input or output parameters. The stack is unaffected.
+
+Errors              None
+
+C                   extern pascal void NSBootInit ();
+
+
+
+
+                                                               Chapter 41 Note Synthesizer      41-13
+

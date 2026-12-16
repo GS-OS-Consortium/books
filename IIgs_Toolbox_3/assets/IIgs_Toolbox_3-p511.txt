@@ -1,0 +1,38 @@
+CountTypes             $201E
+
+Counts the numberof different resource types in all resource files available to the calling
+program in its search sequence,including the system resourcefile,if it is in the search
+sequence.
+
+@ Note: This call can be very slow when you have manyresourcesor resourcefiles. Do not
+    issue this call in time-critical procedures.
+
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space                  Word—Space for result
+                                    <—SP
+
+Stack after call
+
+
+      Previous contents
+          totalTypes                Word—Numberofdifferent resource types
+                                    <—SP
+
+
+
+Errors               Memory Managererrors                   Returned unchanged.
+
+C                    extern pascal Word CountTypes() ;
+
+
+
+
+                                                               Chapter 45 Resource Manager    45-39
+

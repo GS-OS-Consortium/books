@@ -1,0 +1,46 @@
+Extended size box control record
+
+Figure 28-28 showsthe format of the extended control record for size box controls.
+
+
+a     Figure 28-28                Extended size box control record
+
+
+    $00                           4
+              a      ctlNext      =     Long—Handle to next control; NIL for last control
+
+    $04                           4
+              —     ctloOwner     =      Long—Pointer to window to which control belongs
+    $08 !
+          :          ctlRect           - Rectangle—Size box boundary rectangle
+    $10              ctlFlag            Byte—Size boxvisibility
+    $11             ctlHilite           Byte—Currenttype ofhighlighting
+    $12 _—           ctlValue     —     Word—Notused;set to 0
+    $14 L                         _
+              —
+              _.
+                     ctlProc      =
+                                  —
+                                        Long—growCont ro1=$88000000
+    $18                           _
+              —     ctlAction     =     Long—Pointerto custom procedure; NIL if none
+    $1C                           —
+              —      ctlData      _     Long—Not used;set to 0
+    $20                           —
+              a     ctlRefCon     =     Long—Reservedfor application use
+    $24                           -_
+              —      ctlColor     _     Long—Optional colortable reference; NIL if none
+
+    $28 !
+          :        ctlReserved        - Block, $10 bytes—Not used; set to 0
+    $38 L                         _
+          me          ctlIpD      _     Long—Application-assigned ID
+
+    $3C jae        ctlMoreFlags   —     Word—Additional controlflags
+    $3E =           ctlVersion    =     Word—Setto 0
+
+
+
+
+28-114 Apple IIGs Toolbox Reference, Volume 3
+

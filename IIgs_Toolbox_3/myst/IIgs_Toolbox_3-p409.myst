@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 409
+folio: "41-3"
+---
+
+#### Note Synthesizer tool calls
+
+| |
+|---|---|
+| {call}`AllNotesOff` | Turns off all Note Synthesizer generators |
+| {call}`AllocGen` | Requests a sound generator |
+| {call}`DeallocGen` | Frees a sound generator |
+| {call}`NoteOff` | Lets a note die out |
+| {call}`NoteOn` | Starts a note |
+| {call}`NSSetUpdateRate` | Sets the update rate for the Note Synthesizer |
+| {call}`NSSetUserUpdateRtn` | Sets the user update routine |
+
+## Using the Note Synthesizer
+
+An application that uses the Note Synthesizer must first start it up and write the wave information to the DOC RAM by using the Sound Tool Set's {call}`writeRAMBlock` call, then allocate DOC generators for its use with {call}`AllocGen`. It can play musical notes by making individual calls to {call}`NoteOn` and {call}`NoteOff` for each note that it plays. The {call}`NoteOn` call starts a generator and a process that automatically updates envelopes as it plays its assigned instrument. When the application calls {call}`NoteOff`, the Note Synthesizer enters the release phase of the envelope for that generator, and the note begins to die away.
+
+The Note Synthesizer requires that the Sound Tool Set be loaded and started up. One page of bank zero memory must be allocated to the Sound Tool Set for use as a direct page. The Note Synthesizer shares this direct-page space with the Sound Tool Set.
+
+## The sound envelope
+
+The envelope describes the graph of a sound's loudness over time. The terms *loudness*, *amplitude*, and *volume* all refer to the same characteristic of a sound. In addition, the MIDI quantity *velocity* is normally mapped to a note's loudness, so that, for instance, the faster a key on a keyboard is struck, the louder its corresponding note will be. A note's envelope gives it its dynamic quality. A short, sharp sound has a steep, short envelope, and a long, smooth sound has a flatter, longer envelope.
+
+A synthesizer's envelope is traditionally described in terms of **attack**, **decay**, **sustain**, and **release**, or **ADSR**. Figure 41-1 shows an example of a simple envelope described in terms of ADSR.

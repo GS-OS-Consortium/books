@@ -1,0 +1,21 @@
+ctlJust            The justification word is passed to LEText Box2 (see Chapter10,
+                   “LineEdit ToolSet,” in Volume 1 of the Toolbox Referencefor details
+                   on the LEText Box2 toolcall) and is used to set the initial
+                   justification for the text being drawn. Valid values for ct 1Just are
+
+                   leftJustify           0    Text is left justified in the display window.
+                   centerJustify         1    Text is centered in the display window.
+                   rightJustify         -1    Text is right justified in the display
+                                              window.
+                   fulldustify           2    Text is fully justified (both left and right) in
+                                              the display window.
+Static text controls do not support color tables. To display text of different color, you
+must embed the appropriate commands into the textstring you are displaying. See the
+discussion of LEText Box2 in Chapter 10, “LineEdit ToolSet,” in Volume 1 of the Toolbox
+Reference for details on command format and syntax.
+
+
+
+
+28-118 Apple IIGs Toolbox Reference, Volume 3
+

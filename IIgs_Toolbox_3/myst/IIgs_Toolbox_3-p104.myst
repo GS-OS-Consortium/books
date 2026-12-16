@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 104
+folio: "28-44"
+---
+
+#### Control template standard header
+
+Each control template contains the standard header, which consists of seven fields. Following that header, some templates have additional fields that further define the control to be created. The format and content of the standard template header are shown in Figure 28-1.
+
+Custom control definition procedures establish their own item template layout. The only restriction placed on these templates is that the standard header be present and well formed. Custom data for the control procedure may follow the standard header.
+
+:::{record} Control template standard header
+:label: fig-28-1
+- ["$00", word, pCount, "Count of parameters in the item template, not including the pCount field. Minimum value is 6; maximum value varies according to the type of control template."]
+- ["$02", long, ID, "Field that sets the ct1ID field of the control record for the new control. The application may use the ct1ID field to provide a straightforward mechanism for keeping track of controls. The control ID is a value assigned by your application for your convenience. Your application can use the ID, which has a known value, to identify a particular control."]
+- ["$06", Rectangle, rect, "Field that sets the ct1Rect field of the control record for the new control. Defines the boundary rectangle for the control."]
+- ["$0E", long, procRef, ""]
+- ["$12", word, flag, ""]
+- ["$14", word, moreFlags, ""]
+- ["$16", long, refCon, ""]
+:::

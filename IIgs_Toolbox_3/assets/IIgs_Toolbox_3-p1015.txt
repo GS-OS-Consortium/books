@@ -1,0 +1,30 @@
+        uGlobals,
+        uUtils,
+        uWindow,
+        uMenu;
+
+
+
+
+procedure MainEvent;       {Main event handling loop,       which repeats       }
+                           { until Quit.}
+
+
+IMPLEMENTATION
+
+
+{$R-}
+
+var
+        LastWindow   : GrafPortPtr;
+                                 { This private global is used in          }
+                                 {    CheckFrontW to prevent extra work when               }
+                                 {    the windows have not changed. It is }
+                                 {    initialized at the beginning of }
+                                 {    MainEvent.   }
+
+
+
+
+                                            Appendix G   Toolbox Code Example       G-79
+

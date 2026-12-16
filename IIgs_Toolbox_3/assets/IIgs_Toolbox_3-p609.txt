@@ -1,0 +1,35 @@
+ @ Note: The GS/OS bufferTooSmall error can occurif the outputstrings you supply
+    in the reply record are too small to receive the resulting filenamestring. In this case,
+    the buffer will contain as many name characters as wouldfit, and the length word will
+    contain the name length that the Standard File Operations ToolSet tried to return.
+
+
+C                   extern pascal void SFPGetFile2 (wherex,                    wherey,
+
+                                   itemDrawPtr,        promptRefDesc,        promptRef,
+                                   filterProcPtr,         typeListPtr,       dialogTempPtr,
+                                   dialogHookPtr,         replyPtr);
+
+                    Pointer        itemDrawPtr,        filterProcPtr,        typeListPtr,
+                                   dialogTempPtr,        dialogHookPtr,         replyPtr;
+                    Word           whereX,     whereY,      promptRefDesc;
+                    Long           promptRef;
+
+itemDrawPtr         Pointer to a custom item-drawing routine, as described in “Custom
+                    Item-Drawing Routines” earlier in this chapter.
+promptRefDesc       Thetype ofreference in promptRef.
+                    $0000       Reference in promptRefis a pointer to a Pascalstring
+                    $0001       Reference in promptRefis a handle to a Pascalstring
+                    $0002       Reference in promptRef is the resource ID to a Pascalstring
+filterProcPtr       Pointer to a new-style filter procedure, as described in “New Filter
+                    Procedure Entry Interface” earlier in this chapter.
+dialogTempPtr, dialogHookPtr
+                    For more information aboutthese fields, see the discussion of the
+                    SFPPutFile call in Chapter 22, “Standard File Operations ToolSet,”
+                    in Volume 2 of the Toolbox Reference.
+
+
+
+
+                                       Chapter 48   Standard File Operations Tool Set Update   4833
+

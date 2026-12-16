@@ -1,0 +1,49 @@
+Radio button control template
+
+Figure E-14 shows the templatethat defines a radio button control.
+
+
+=     Figure E-14                Control template for radio button controls
+
+
+    S00            pCount         — Word—Parameter countfor template:8, 9, or 10
+    $02 +                         -
+          —          ID           — Long—Application-assigned control ID
+
+    $06 !
+        :           rect              : Rectangle—Boundary rectangle for control
+    SOE +                         —
+            —      procRef        — Long—radioButtonCont ro1=$84000000
+
+    $12              flag         — Word—Highlight and controlflags for control
+    $14           moreF lags      — Word—Additional control flags
+
+    $16 +                         —
+        —          refCon         -—| Long—Application-defined value
+
+    SIAL                          _
+       —          titleRef        — Long—Referencetotitle of button
+
+    SIE|-        initialvalue     — Word—Initial setting: 0 for clear, 1 for set
+    $20 -                         _
+        -       *colorTableRef    —| Long—Reference to colortable for control (optional)
+
+    $24 °                                                            .               .
+                *keyEquivalent        : Block, 6 bytes—Keystroke equivalent data (optional)
+
+
+
+
+Defined bits for flag are
+Reserved                         bits 15-8       Must be setto 0.
+ ctlinvis                        bit 7           0 = Visible, 1 = Invisible.
+ Family number                   bits 6-0        Family numbers define associated groups of radio
+                                                 buttons; radio buttons in the same family are logically
+                                                 linked, that is, setting one radio button in a family
+                                                 clears all other buttons in the samefamily.
+
+
+
+
+    E-32        Apple IIGS Toolbox Reference, Volume 3
+

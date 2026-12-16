@@ -1,0 +1,32 @@
+pitchBend command
+
+Creates a bend effect in a played note. A control commandexpresses pitch bend as a
+value from 0 to 127. A value of 64 indicates no pitch bend, and the note is played at the
+pitch specified in its note command. The note is played at a pitch determined byits
+nominal pitch plus the pitch bend sharporflat. The pitch changes immediately to the new
+value. As a result, the sequence mustuse a series of pit chBend commandsto achieve the
+smooth portamento usually associated with a pitch bend.
+
+cmd                 0
+chord               1
+vall                Pitch wheel position. Values greater than 64 specify sharp pitch bend;
+                     values less than 64 specify flat; intervals are expressed in fractions of the
+                     current pitch bend range
+n                    0
+val2                 No significance in the pit chBend command; the va12 field should
+                     always be set to 0 for pit chBend
+res                  Selects pitch bend assignment
+                     0 selects both internal and MIDI pitch bend
+                     1 selects internal pitch bend
+                     2 selects MIDI pitch bend
+trk                  Track number
+d                    0
+The res field indicates whether the pitch bendis to affect the system’s internal voices,
+external MIDI devices, or both. Note that your application must have specified MIDI
+support at SeqStartUptime in order for MIDI commandsto beissued.
+
+
+
+
+    40-14   Apple Ics Toolbox Reference, Volume 3
+

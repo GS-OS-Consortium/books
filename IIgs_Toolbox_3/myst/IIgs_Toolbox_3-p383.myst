@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 383
+folio: "40-41"
+---
+
+::::{routine} $031A SeqShutDown
+Shuts down the Note Sequencer tool set. It frees any buffers that the tools may have allocated. An application that uses the Note Sequencer should call {call}`SeqShutDown` before terminating.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+$1923 | nsNotInit | The Note Synthesizer was not started.
+$1A05 | noStartErr | The Note Sequencer was not started.
+$0812 | noSAppInitErr | The Sound Tool Set was not started.
+:::
+
+:::{c}
+extern pascal void SeqShutDown () ;
+:::
+::::

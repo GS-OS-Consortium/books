@@ -1,0 +1,44 @@
+RemoveNDA $2205
+
+Removesthe specified NDA from the Desk Manager NDAlist. This routine does not
+dispose of the memory used by the desk accessory.
+
+This routine is the complement of Inst al1NDA (whichis described in Chapter 5, “Desk
+Manager,” in Volume1 of the Toolbox Reference).
+
+This call does not rebuild the Apple menu. Yourapplication must rebuild the menu by
+issuing the FixAppleMenutoolcall.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -        idHandle       -      Long—Handle to NDA header
+                                       <—SP
+
+Stack after call
+
+
+
+
+                                    pss
+    |       Previous contents |
+
+
+
+
+Errors                      $0510    daNot Found           Specified desk accessory not
+                                                           found.
+
+C                        extern pascal void RemoveNDA(idHandle) ;
+
+                        Handle         idHandle;
+
+
+
+
+                                                          Chapter 29 Desk Manager Update   29-9
+

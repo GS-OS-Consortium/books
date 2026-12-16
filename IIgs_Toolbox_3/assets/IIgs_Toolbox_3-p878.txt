@@ -1,0 +1,44 @@
+rIcon         $8001
+
+Figure E-20 defines the layout of resource type rIcon ($8001).
+
+
+= Figure E-20                Icon, type rIcon ($8001)
+
+
+ $00          iconType             Word
+
+ $02          {conSize        — Word
+
+ $04         iconHeight       4    Word
+
+ $06 L       iconWidth        4 Word
+
+ $08 :       iconImage            ; Array
+       {                       |
+       j                       t
+  Sx:         iconMask            - Array
+       [
+
+
+
+
+iconType             Flags defining the type of icon stored in the icon record.
+Color indicator             bit 15          Indicates whether the icon contains a color or
+                                            black-and-white image.
+                                            0 = Icon is black and white
+                                            1 = Iconis color
+
+iconSize             The size, in bytes, of the icon image stored at iconImage.
+iconHeight           The height, in pixels, of the icon.
+
+iconWidth            The width,in pixels, of the icon.
+iconImage                iconSize bytes of icon image data.
+iconMask                 iconSize bytes of mask data to be applied to the imagelocated at
+                         iconImage.
+
+
+
+
+ E48       Apple IIGs Toolbox Reference, Volume 3
+

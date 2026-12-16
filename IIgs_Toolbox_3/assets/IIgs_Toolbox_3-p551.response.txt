@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 551
+folio: "45-79"
+---
+
+:::{table} Resource Manager data structures (continued)
+| Name | Offset/Value | Type | Description
+| FreeBlockRec (free block record) | | |
+| blkOffset | $0000 | Long | Offset, in bytes, to start of this block of free space
+| blkSize | $0004 | Long | Size, in bytes, of this block of free space
+| blkRecSize | $0008 | | Size of FreeBlockRec
+| ResRefRec (resource reference record) | | |
+| resType | $0000 | Word | Resource type
+| resID | $0002 | Long | Resource ID
+| resOffset | $0006 | Long | Offset, in bytes, from start of resource fork to this resource
+| resAttr | $000A | Word | Attribute bit flags for the resource
+| resSize | $000C | Long | Size, in bytes, of the resource in the resource fork
+| resHandle | $0010 | Handle | Handle of resource in memory
+| resRecSize | $0014 | | Size of ResRefRec
+:::

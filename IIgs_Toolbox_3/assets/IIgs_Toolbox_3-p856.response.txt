@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 856
+folio: "E-26"
+---
+
+#### Picture control template
+
+Figure E-12 shows the template that defines a picture control. For more information about picture controls, see “Picture Control” in Chapter 28, “Control Manager Update,” in this book.
+
+:::{record} Control template for picture controls
+:label: fig-control-template-for-picture-controls
+- ["$00", word, pCount, "Parameter count for template: 7"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", rectangle, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "pictureControl = $8D000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, pictureRef, "Reference to picture for control"]
+:::
+
+Defined bits for `flag` are
+
+:::{grid}
+ctlHilite | bits 15–8 | Specifies whether the control wants to receive mouse selection events; the values for `ctlHilite` are<br>0 = Control is active<br>255 = Control is inactive
+ctlInvis | bit 7 | 0 = Visible, 1 = Invisible.
+Reserved | bits 6–0 | Must be set to 0.
+:::

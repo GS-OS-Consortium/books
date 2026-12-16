@@ -1,0 +1,21 @@
+C               extern pascal void SFGetFile2 (wherexX,                whereyY,
+
+                              promptRefDesc,          promptRef,     filterProcPtr,
+                              typeListPtr,        replyPtr);
+
+                Pointer        filterProcPtr, typeListPtr,             replyPtr;
+                Word          wherexX,    whereY,     promptRefDesc;
+                Long          promptRef;
+
+promptRefDes    The type of reference in promptRef.
+                $0000       Reference in promptRef is a pointerto a Pascalstring
+                $0001       Reference in promptRefis a handle ofa Pascalstring
+                $0002       Reference in promptRefis the resource ID of a Pascalstring
+filterProcPtr   Pointer to a new-style filter procedure, as described in “New Filter
+                Procedure Entry Interface” earlier in this chapter.
+
+
+
+
+                                 Chapter 48 Standard File Operations Tool Set Update     48-29
+

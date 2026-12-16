@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 552
+folio: "45-80"
+---
+
+:::{table} Resource Manager error codes
+| Code | Name | Description
+| --- | --- | ---
+| $1E01 | resForkUsed | Resource fork not empty.
+| $1E02 | resBadFormat | Resource fork not correctly formatted.
+| $1E03 | resNoConverter | No converter routine found for<br>resource type.
+| $1E04 | resNoCurFile | No current resource file.
+| $1E05 | resDupID | Specified resource ID is already in use.
+| $1E06 | resNotFound | Specified resource not found.
+| $1E07 | resFileNotFound | Specified ID does not match an open file.
+| $1E08 | resBadAppID | User ID not found; calling program has not<br>issued {call}`ResourceStartup` tool call.
+| $1E09 | resNoUniqueID | No more resource IDs available.
+| $1E0A | resIndexRange | Index is out of range (no resource found).
+| $1E0B | resSysIsOpen | System resource file is already open.
+| $1E0C | resHasChanged | Resource has been changed and has not<br>been updated.
+| $1E0D | resDiffConverter | Another converter already logged in for<br>this resource type.
+| $1E0E | resDiskFull | Volume full.
+:::

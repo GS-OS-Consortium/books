@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 190
+folio: "29-2"
+---
+
+## New features of the Desk Manager
+
+It is now possible for a new desk accessory (NDA) to support a modal dialog box. When an NDA is selected, it returns a pointer to its window. The Desk Manager saves this pointer and marks the NDA as selected. The current version of the Desk Manager checks the returned window pointer. If its value is 0 (if it is a null pointer), the Desk Manager does not mark the NDA as selected. Subsequent attempts to select the NDA simply select the open window until the NDA is deselected. A programmer can therefore write an NDA that opens a modal dialog box when the NDA is selected. When the dialog box is closed, the NDA can be selected again without having been explicitly deselected.
+
+## Scrollable CDA menu
+
+The classic desk accessory (CDA) menu is now scrollable. Previously, the menu held a maximum of 13 commands in fixed display. Now, up to 249 desk accessories can be installed and displayed.
+
+Scrolling takes place only on systems with 14 or more CDAs installed. When the menu is scrollable, the system displays a more message (♦♦♦ more ♦♦♦) at each scrollable end of the menu. That is, if there are additional commands above those currently visible, the more message appears at the top of the menu. Similarly, if there are more commands below those currently visible, a more message appears at the bottom of the menu. Messages may be placed at both the top and bottom of the menu, if appropriate.
+
+The new menu behaves somewhat differently from the old one. When the user returns to the CDA menu from an accessory, the name of that accessory is highlighted (previously, the Control Panel entry was highlighted). In addition, the user can no longer wrap from the bottom of the menu to the top, or vice versa.

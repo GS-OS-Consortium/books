@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 510
+folio: "45-38"
+---
+
+::::{routine} $221E CountResources
+Counts the number of resources of a specified type in all resource files available to the calling program in its search sequence. Your program specifies the resource type to be counted. The Resource Manager counts all resources of that type in open resource files available to your program, including the system resource file, if it is in the search sequence.
+
+:::{note} Note
+This call can be very slow when you have many resources or resource files. Do not issue this call in time-critical procedures.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, resourceType, "Resource type to be counted"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, totalResources, "Number of resources of specified type"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Long CountResources (resourceType) ;
+
+Word           resourceType;
+:::
+<span></span>
+::::

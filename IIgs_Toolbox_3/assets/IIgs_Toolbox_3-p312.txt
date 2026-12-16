@@ -1,0 +1,48 @@
+MidiControl               $0920
+
+Performs 18 different control functions required by the MIDI ToolSet.
+The funcNum parameter selects which function is to be performed, and the a7g parameter
+passes any argument required by that function.
+
+Parameters
+
+Stack before call
+
+
+          Previous contents
+
+             funcNum                  Word—Specifies MidiContro1l function number
+                              -       Long—Argumentpassed to MidiControl function
+
+                                      <—SP
+
+Stack after call
+
+
+      |    Previous contents |
+
+                                  |   <—SP
+
+
+Errors                  See the MidiCont rol function descriptions.
+                        extern pascal void MidiControl(funcNum,                  arg);
+
+                        Word          funcNum;
+                        Long          arg;
+
+funcNum                 Specifies the MidiContro1l function to be performed.
+
+ QO       miSetRTVec
+                        Sets the real-time vector. The arg parameter contains the address of a
+                        service routine in the application. When the MIDI Tool Set receives MIDI
+                        real-time commands,it calls this service routine. A value of 0 in this
+                        parameter disables the service routine. See “MIDI Tool Set Service
+                        Routines” earlier in this chapter for more information on the real-time
+                        commandroutine.
+                        Errors        None
+
+
+
+
+  38-36       Apple IIGs Toolbox Reference, Volume 3
+

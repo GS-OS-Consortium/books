@@ -1,0 +1,30 @@
+plinDesc        The type ofreference stored in pl1ColorTable and p1Tit1le. This
+                field also contains the referenceDesc value for NewContro12 that
+                defines the contents of picontrolList.
+Reserved           bits 15-12 Mustbesetto 0.
+colorTableRef       bits 11-10 Defines the type of reference stored in
+                                plColorTable.
+                                00 = Reference is by pointer to color table
+                                01 = Reference is by handle to colortable
+                                10 = Reference is by resource ID of rWwindColor
+                                resource
+                                11 = Invalid value
+titleRef           bits 9-8    Defines the type of reference stored in piTitle.
+                               00 = Reference is by pointer to Pascalstring
+                               01 = Reference is by handleto Pascalstring
+                                10 = Referenceis by resource ID of rpPString
+                                resource
+                                11 = Invalid value
+controlRef         bits 7-0    Defines the type of reference stored in
+                               plControlList; passed directly to the
+                               NewCont rol2 Control Managertoolcall as the
+                               referenceDesc parameter. (For valid values, see the
+                               description of the NewCont ro12 tool call in
+                               Chapter 28, “Control Manager Update,” earlier in this
+                               book.)
+
+
+
+
+                                                         Appendix E Resource Types     __E-77
+

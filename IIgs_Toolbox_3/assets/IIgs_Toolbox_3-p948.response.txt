@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 948
+folio: "G-12"
+---
+
+```
+/* The Static Text button */
+resource rControlTemplate           (ButStatText)     {
+         ButStatText,                    /* control id */
+         {TopOfRowl, LeftEdge2, BottomOfRowl, RightEdge2},
+                                         /* control rect */
+         SimpleButtonControl { {         /* control type */
+                 NormalButton,           /* flag */
+                 fCtlProcRefNotPtr+RefIsResource,
+                                         /* more flags */
+                 0,                      /* ref con */
+                 ButStatText             /* title ref */
+         }};
+};
+
+resource rpString        (ButStatText)      {
+ "Static Text..."
+};
+
+/* The Line Edit button */
+resource rControlTemplate           (ButLineEdit)     {
+         ButLineEdit,                    /* control id */
+         {TopOfRowl, LeftEdge3, BottomOfRowl, RightEdge3},
+                                         /* control rect */
+         SimpleButtonControl { {         /* control type */
+               NormalButton,             /* flag */
+                 fCtlProcRefNotPtr+RefIsResource,
+                                         /* more    flags   */
+                 0,                      /* ref con */
+                 ButLineEdit             /* title ref */
+         }};
+};
+
+resource rpString         (ButLineEdit)         {
+     "Line Edit..."
+};
+```

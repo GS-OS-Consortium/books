@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 229
+folio: "35-9"
+---
+
+::::{routine} $131C ResetMember2
+Searches a specified list control, starting with the first list member, and returns the item number of the first selected member in the list. A list member is considered selected if bit 7 of the member's *memFlag* field is set to 1. If the user has not selected a member, then the returned item number is 0. This call accepts a control handle as input.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [long, ctlHandle, "Handle of the list control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemNumber, "Item number of selected member; 0 if no more"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word ResetMember2 (ctlHandle);
+
+Handle ctlHandle;
+:::
+::::

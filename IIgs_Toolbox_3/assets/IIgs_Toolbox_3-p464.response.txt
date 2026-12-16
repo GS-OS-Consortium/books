@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 464
+folio: "44-8"
+---
+
+::::{routine} $0D12 SeedFill
+Generates a mask from a specified source image and pattern, by filling outward from a starting point within the source image. The shape of the resulting mask consists of the enclosed area in the source image surrounding the starting (or seed) point. Figure 44-3 shows an example.
+
+:::{figure} figures/seedfill-mask-generation-with-seedfill.png
+:label: fig-44-3
+Mask generation with SeedFill
+:::
+
+This call differs from {call}`CalcMask` only in that it works from the "inside out"; {call}`CalcMask` goes "outside in" (see the description of the {call}`CalcMask` tool call earlier in this chapter for details).
+::::

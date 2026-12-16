@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 460
+folio: "444"
+---
+
+{call}`CalcMask` is most commonly used to implement a lasso tool. {call}`CalcMask` determines the selected shape by filling inward from the lasso rectangle. Figure 44-2 shows an example.
+
+:::{figure} figures/figure-44-2.png
+:label: fig-44-2
+Implementing a lasso tool with {call}`CalcMask`
+:::
+
+For this use, set the call parameters as follows:
+
+`destMode` portion of `resMode` | %0010 (clear destination to 0's before drawing)
+`patternPtr` | $FFFFFFFF (use all 1's pattern when drawing to destination)
+
+This call does not perform automatic scaling; therefore, the source and destination rectangles must be of equal size. In addition, note that the fill is not clipped to the current port and that the resulting image cannot be stored into a QuickDraw II picture.
+
+:::{important}
+Your application must word-align both the source and destination rectangles to ensure an accurate fill.
+:::

@@ -1,0 +1,49 @@
+rResName                   $8014
+
+Figure E-28 defines the layout of resource type rResName ($8014). Resources of this type
+define namestrings for resources of a given type and ID. The resource ID value assigned to
+an rResName resource must be of the form
+
+           $0001 xxxx
+
+where xxxx corresponds to the resource type of resources whose namesare defined in this
+resource. Within the rResName resource you define namestrings corresponding to
+resources with specified resource IDs. Namesare stored in Pascal strings, are not case-
+sensitive, and must be unique within the appropriate resource type. Resource namesare
+not required, so you mayspecify names for only a few resources within a given type.
+
+
+= Figure E-28                 Resource namearray, type rResName ($8014)
+
+  $00          versNum        4    Word
+
+  $02 +                       4
+      —       nameCount       _    Long
+
+
+
+  $06 :        resNames           - Array of nameCount name blocks
+      t                        j
+
+
+versNum                  The resource template version. Must besetto 1.
+
+nameCount                Countof entries in the resNames name-definition array.
+resNames                 Array of namestrings. Each entry must be formatted as follows:
+
+  $00
+      —       namedResID      — Long
+
+  $04 !                                      ;
+      ;        resName            : Pascalstring
+      |                        J
+
+          namedResID          ID of the resource for this name.
+
+          resName             Namestring of the resource.
+
+
+
+
+E60         Apple IIGS Toolbox Reference, Volume 3
+

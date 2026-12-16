@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 886
+folio: "E-56"
+---
+
+### rMenuItem $800A
+
+Figure E-25 defines the layout of resource type rMenuItem ($800A). Resources of this type define menu items to some new Menu Manager tool calls. See Chapter 37, “Menu Manager Update,” in this book for more information.
+
+:::{record} Menu item template, type rMenuItem ($800A)
+:label: fig-e-25
+- ["$00", word, version, "Version number for template; must be set to 0"]
+- ["$02", word, itemID, "Menu item ID"]
+- ["$04", byte, itemChar, "Primary keystroke equivalent character"]
+- ["$05", byte, itemAltChar, "Alternate keystroke equivalent character"]
+- ["$06", word, itemCheck, "Character code for checked items"]
+- ["$08", word, itemFlag, "Menu item flag word"]
+- ["$0A", long, itemTitleRef, "Reference to item title string"]
+:::
+
+**version** The version of the menu item template. The Menu Manager uses this field to distinguish between different revisions of the menu item template. Must be set to 0.
+
+**itemID** Unique identifier for the menu item. See Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* for information on valid values for itemID.
+
+**itemChar, itemAltChar**
+Fields defining the keystroke equivalents for the menu item. The user can select the menu item by pressing the Command key along with the key corresponding to one of these fields. Typically, these fields contain the uppercase and lowercase ASCII codes for a particular character. If you have only a single key equivalence, set both fields to that value.
+
+**itemCheck** The character to be displayed next to the item when it is checked.

@@ -1,0 +1,30 @@
+w   Table 49-3 TextEdit error codes
+
+Code            Name                            Description
+
+$2201           teAlreadyStarted                TextEdit has already been started.
+$2202           teNotStarted                    TextEdit has not been started.
+$2203           teInvalidHandle                 The teH parameter does notrefer to a
+                                                valid TERecord.
+$2204           teInvalidDescriptor             Invalid descriptor value specified.
+$2205           teInvalidFlag                   Specified flag word is invalid.
+$2206           teInvalidPCount                 Invalid parameter count value
+                                                specified.
+$2207           Reserved                        Reserved.
+$2208           teBufferOverflow                The output buffer was too small to
+                                                acceptall data.
+$2209           teInvalidLine                   Starting line value is greater than the
+                                                numberoflines in the text (can be
+                                                interpreted as end-of-file in some
+                                                circumstances).
+$220A           Reserved                        Reserved.
+$220B           teInvalidParameter              A passed parameter wasinvalid.
+$220C           teInvalidTextBox2               The LETextBox2 format codes were
+                                                inconsistent.
+$220D           teNeedsTools                    The Font Manager wasnotstarted.
+
+
+
+
+49-134 Apple IIcs Toolbox Reference, Volume 3
+

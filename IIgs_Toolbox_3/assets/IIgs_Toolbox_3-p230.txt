@@ -1,0 +1,39 @@
+SelectMember2                       $141C
+
+Selects a specified member, deselects any other selected membersofthe list, and scrolls
+the list display so that the specified memberis at the top of the display. This call accepts
+a control handle and an item numberasinput.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+              itemNumber                    Word—Item number of memberto select
+
+        -      ctlHandle        -           Long—Handleofthelist control
+                                            <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                                       <—SP
+
+
+Errors                     None
+
+C                          extern pascal void SelectMember2 (itemNumber,
+                                            ctlHandle) ;
+
+
+                           Word             itemNumber;
+                           Handle           ctlHandle;
+
+
+
+
+ 35-10         Apple IIGS Toolbox Reference, Volume 3
+

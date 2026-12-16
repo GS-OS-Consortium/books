@@ -1,0 +1,44 @@
+TaskMasterKey             S5E0E
+
+Internal routine that handles keystroke events inside the content region of a window.
+Your program should neverissuethiscall.
+Pseudocode
+If tmMenuKey in wmTaskMask = 1:
+        If wmTaskData = 0:                          (menu did not take keystroke):
+                If tmInactive in wmTaskMask = 1:
+                         If high word of wmTaskData <> 0:
+                                  Set low word of wmTaskData = Q.
+                                  Set high word of wmTaskData = ID of selected
+                                           inactive menu item.
+                                  Return    (wInActMenu).
+                         Endif.
+                         Goto CheckControls.
+                Endif.
+        Else:                              (menu did take keystroke):
+                If low word of wmTaskData > 255:
+                         If tmControlMenu in wmTaskMask = 1:
+                                  Call SendEventToCtl with targetOnlyFlag = TRUE.
+                                  If result <> 0:
+                                           Set wmTaskData2 = handle of control that
+                                                    took keystroke.
+                                           Set wmTaskData3 = result         code   from
+                                                 defProc.
+                                           Set wmTaskData4 = ID of control that took
+                                                    keystroke.
+                                           Dim the menu title for selected menu item.
+                                           Set low word of wmTaskData =
+                                                    wInControlMenu.
+                                           Return    (nullEvt).
+                                  Endif.
+                                  Set low word of wmTaskData = ID of selected menu
+                                           item.
+                                 Set high word of wmTaskData = ID of menu from
+                                           which selection was made.
+                                 Return     (wiInMenuBar).
+                        Endif.
+
+
+
+
+                                                      Chapter 52 Window Manager Update    52-49
+

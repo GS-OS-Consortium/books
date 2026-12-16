@@ -1,0 +1,46 @@
+Static text control record
+
+Figure 28-29 showsthe format of the control record for static text controls.
+
+
+a     Figure 28-29             Static text control record
+
+    $00                        4
+           —      ct Next      — Long—Handleto next control; NILforlast control
+    $04 L
+           —      ctlOwner         Long—Pointer to window to which control belongs
+
+    $08 :          ctlRect      - Rectangle—Text window boundary rectangle
+    $10            ctlFlag       Byte—Text display andstorageattributes
+    $il           ctlHilite      Byte—Eventgeneration for control
+    $12 +          ctlValue    — Word—Text size field, ifct 1Data contains a pointer
+    $14                        =
+        —          ctlProc     — Llong—statTextCont ro1=$81000000
+
+    $18 |                      4
+            —     ctlAction    — Long—Pointerto custom procedure; NIL if none
+
+    SIC                        =
+      —            ctlData     — Long—Referenceto text for window
+
+    $20                        4
+      —           ctlRefCon    — Long—Reservedfor application use
+
+    $24                        =
+      —           ct1Color     — Long—Notused; must be set to 0
+
+    $28 |          ctlJust     + Word—Initial justification word
+
+    $2A:        ct lReserved    : Block, $OE bytes—Not used
+
+    $38 L                      =
+        —           ctlID      — Long—Application-assigned ID
+
+    S3C}-       ct1Morerlags   —| Word—Additional controlflags
+    $3E          ctlVersion        Word—Setto 0
+
+
+
+
+28-116 Apple IIGs Toolbox Reference, Volume 3
+

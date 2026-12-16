@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 419
+folio: "41-13"
+---
+
+## Note Synthesizer housekeeping calls
+
+All the call descriptions for the Note Synthesizer are new. The tool calls were not previously documented in the {iigs}`Apple IIGS` Toolbox Reference.
+
+::::{routine} $0119 NSBootInit
+Initializes the Note Synthesizer.
+
+:::{important}
+An application must not make this call.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void NSBootInit ();
+:::
+::::

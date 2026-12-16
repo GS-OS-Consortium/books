@@ -1,0 +1,46 @@
+Valid values for ct 1Flag are
+
+ctliInvis                   bit 7        0 = Visible, 1 = Invisible.
+fRecordDirty                bit 6        Indicates whethertext or style information for
+                                         the record has changed (TextEdit sets this bit
+                                         but never clears it—your application must set
+                                         the bit to 0 wheneverit saves the record).
+                                         0 = No textor style information has changed
+                                         1 = Text or style information has changed
+Reserved                    bits 5-0     Mustbesetto 0.
+
+Valid values for text Flags are
+
+fNotControl                 bit 31       Mustbesetto 0.
+fSingleFormat               bit 30       Must besetto 1.
+fSingleStyle                bit 29       Indicates the style options available to the user.
+                                         0 = Do notrestrict the numberofstyles in the
+                                         text
+                                         1 = Allow only onestyle in the text
+fNoWordwrap                 bit 28       Indicates TextEdit word wrap behavior.
+                                         0 = Perform word wraptofit the ruler
+                                         1 = Do not word wrapthe text; break lines only
+                                         on CR ($0D) characters
+fNoScroll                   bit 27       Controls user access to scrolling.
+                                         0 = Scrolling permitted
+                                         1 = Do not allow either manual or auto-scrolling
+fReadOnly                   bit 26       Restricts the text in the window to read-only
+                                         operations (copying from the windowwillstill
+                                         be allowed).
+                                         0 = Editing permitted
+                                         1 = No editing allowed
+fSmartCutPaste              bit 25       Controls TextEdit support for smart cut and
+                                         paste (see Chapter 49, “TextEdit Tool Set,” for
+                                         details on smart cut and paste support).
+                                         0 = Do not use smart cut and paste
+                                         1 = Use smart cut and paste
+fTabSwitch                      bit 24   Defines behavior of the Tab key (see
+                                         Chapter 49, “TextEdit Tool Set,” for details).
+                                         0 = Tab inserted in TextEdit document
+                                         1 = Tab to next control in the window
+
+
+
+
+ 28-122 Apple IIGs Toolbox Reference, Volume 3
+

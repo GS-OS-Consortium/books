@@ -1,0 +1,75 @@
+ The following is the actual out-of-memory queue entry. It has been written for the MPW™
+ Apple IIGs assembler.
+       e
+      tf
+
+           This    is the OOMQueue header          for our    routine.
+
+
+ MyOOMRtn                Record
+                         dc.L 0                     ;   used by queue manager
+                         dc.wW 0                   ; OOMEntry version
+                         dc.W SA5S5A               7; queue entry signature
+                         EndR
+  e
+  a
+
+  e
+  ’        Now for my out-of-memory routine.
+  es
+
+ MyOOM                   proc
+  e
+  e
+
+
+  o        First   set   up the equates for the stack frame passed to us by the
+  °
+  c                      memory mgr.
+  o
+
+ RTLAdr                  equ 1                     7;   return address we will go back to
+ Stage                   equ RTLAdr+3              ;    indicates when called
+BytesNeeded equ Staget2                            ;    number of bytes the mem mgr needs
+Result                   equ BytesNeeded+4      =e      return number of bytes freed
+  °
+ oe
+
+  °
+ a’        Before we     start we      should zero out       the   result.
+ me
+
+
+                         lda    #0
+                         sta Result,s           ;       zero the   result    on the   stack
+                         sta Result+t+2,s
+se
+
+
+
+~e         Since this routine can be called before and after purging data
+           we want to wait till the memory manager has purged everything it can
+=e         before we panic.          So the first thing we do is test the stage.
+we
+
+
+                         lda Stage,s            7; get the passed stage
+                         beq OOMEnd             ; if 0 then don't free anything
+we
+
+
+
+we         Now that we know that the memory manager has tried everything else,
+™e                       we test to see if we have done this before by testing
+™~e                      the OOMFlag.
+=e
+
+
+                         lda >OOMFlag          7; must use long address DB=unknown
+                         bne OOMEnd            ;        if nonzero then memory already free
+
+
+
+
+                                                               Chapter 36 Memory Manager Update   36-7
+

@@ -1,0 +1,21 @@
+ResourceReset             S051E
+
+Resets the Resource Manager; issued only whenthe system is reset.
+
+
+A Warning          An application must never makethis call. a
+
+
+Parameters         The stack is not affected by this call. There are no input or output
+                   parameters.
+
+
+Errors             None
+
+C                  This call must not be made by an application.
+
+
+
+
+                                                             Chapter 45 Resource Manager   45-33
+

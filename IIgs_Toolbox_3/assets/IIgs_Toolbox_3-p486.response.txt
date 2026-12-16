@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 486
+folio: "45-14"
+---
+
+During a search, which happens on nearly every Resource Manager tool call that accepts resource type and ID arguments, the Resource Manager starts with the current file and searches through the chain until it either finds the desired resource or exhausts the file list. Note that the search stops with the first occurrence of a matching resource; a second instance of a resource with the same ID and type will not be found unless your application asserts further control over the resource search sequence.
+
+The Resource Manager provides tool calls that allow your program to control the search sequence for the resource file chain. The {call}`SetCurResourceFile` tool call changes the current resource file, so that any resource file, including the System file, can be the first file searched, though the search still terminates when the Resource Manager either finds the desired resource or encounters the end of the file chain. The {call}`SetResourceFileDepth` tool call controls the number of files the Resource Manager searches before giving up. By using these calls, your program can fine-tune resource searches for performance or can inhibit access to some resource files during some searches.
+
+### Resource file layout and data structures
+
+This section describes the format of a resource file on disk. This information is intended only for application programmers who are writing tools to create, delete, or edit resources in the resource fork.
+
+Figure 45-2 shows the internal layout of the resource fork of a file. The resource file header is the only data block that resides at a fixed location in the fork; it is always the first data item in the fork. Along with other control information, the resource file header contains the file offset to the resource map. The map, in turn, contains location and size information for each resource contained in the file.

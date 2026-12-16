@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 46
+folio: "27-6"
+---
+
+## ACE housekeeping routines
+
+These routines allow you to start and stop the ACE tools and to obtain status information about the tool set.
+
+::::{routine} $011D ACEBootInit
+Performs any initializations of the ACE tools that are necessary at boot time.
+
+:::{important}
+Applications must not make this call.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ACEBootInit ();
+:::
+::::

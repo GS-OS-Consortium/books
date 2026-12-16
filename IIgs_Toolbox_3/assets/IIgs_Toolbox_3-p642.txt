@@ -1,0 +1,47 @@
+Word break hook
+
+Your program may supply its own routine to determine word breaks when theuseris
+selecting text by words (the user has double-clicked on a word and is now extendingthat
+selection). This word break hook routine decides whetherthe cursor resides at a break
+between words. If so, TextEdit includes the next word in the current selection.
+TextEdit determines whetherto call a custom word wrap routine by examining the
+wordBreakHook field of the TERecord. If that field is NIL, TextEdit uses its standard
+word break routine. If that field is non-NIL, TextEdit calls the routine pointed to by that
+field whenever a word break decision is required. Your program sets this pointer by
+directly modifying the wordBreakHookfield of the appropriate TERecord.
+Word break hook routines must follow manyoftherules established for generic filter
+procedures.                                   '
+= The routine must preserve the direct-page and data bankregisters, and must return in
+   full native mode.
+m Word break routines must not issue TextEdit tool calls, move memory, or cause
+  memory to be moved.
+
+TextEdit invokes the word break hook procedure in full native mode by executing a JSL.
+Entry parameters refer the procedure to the correct TERecord and character. On exit, the
+word break procedure returns a flag indicating whether the character constitutes a word
+break.
+
+On entry to the procedure, the stack is formatted as follows:
+
+         Previous contents
+
+              Space               Word—Space for result
+
+    -          teH           -    Long—Handle to the appropriate TERecord
+             theChar              Word—Character to check
+     -         RTL           -    Three bytes—Return address
+
+                                   <—SP
+
+On exit, the filter procedure must format the stack as follows:
+
+         Previous contents
+
+             breakFlag            Word—Flag indicating break status
+                                   <—SP
+
+
+
+
+ 49-24     Apple IIcs Toolbox Reference, Volume 3
+

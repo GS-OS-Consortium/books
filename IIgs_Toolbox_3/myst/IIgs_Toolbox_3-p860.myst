@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 860
+folio: "E-30"
+---
+
+**fRightJustifyResult**<br>
+bit 0 Controls result justification.<br>
+0 = Left-justify the selection `titleWidth` pixels<br>
+from the left of the pop-up rectangle<br>
+1 = Right-justify the selection
+
+Defined bits for `moreFlags` are
+
+**fCtlTarget** bit 15 Must be set to 0.
+**fCtlCanBeTarget** bit 14 Must be set to 0.
+**fCtlWantEvents** bit 13 Must be set to 1 if the pop-up menu has any<br>
+keystroke equivalents defined.
+
+**fCtlProcRefNotPtr**<br>
+bit 12 Must be set to 1.
+**fCtlTellAboutSize**<br>
+bit 11 Must be set to 0.
+**Reserved** bits 10–5 Must be set to 0.
+**Color table reference** bits 4–3 Defines type of reference in `colorTableRef`. (The<br>
+color table for a menu is described in Chapter 13,<br>
+“Menu Manager,” in Volume 1 of the *Toolbox<br>
+Reference*.)<br>
+00 = Color table reference is by pointer<br>
+01 = Color table reference is by handle<br>
+10 = Color table reference is by resource ID (resource<br>
+type of `rCtlColorTbl`, $800D)<br>
+11 = Invalid value
+**fMenuDefIsText** bit 2 Defines type of data referred to by `menuRef`.<br>
+0 = `menuRef` is a reference to a menu template (See<br>
+Chapter 13, “Menu Manager,” in Volume 1 of the<br>
+*Toolbox Reference* for details on format and content<br>
+of a menu template.)<br>
+1 = `menuRef` is a pointer to a text stream in<br>
+`NewMenu` format (Again, see Chapter 13, “Menu<br>
+Manager,” in Volume 1 of the *Toolbox Reference* for<br>
+details.)
+**Menu reference** bits 1–0 Defines type of menu reference in `menuRef` (if<br>
+`fMenuDefIsText` is set to 1, then these bits are<br>
+ignored).<br>
+00 = Menu reference is by pointer<br>
+01 = Menu reference is by handle<br>
+10 = Menu reference is by resource ID (resource type<br>
+of `rMenu`, $8009)<br>
+11 = Invalid value

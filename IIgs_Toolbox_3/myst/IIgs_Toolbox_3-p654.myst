@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 654
+folio: "49-36"
+---
+
+:::{grid}
+**textFlags** | Specific TextEdit control flags. Valid values for *textFlags* are as follows:
+:::
+
+:::{grid}
+fNotControl | bit&nbsp;31 | Indicates whether the TextEdit record to be created is a control.<br>0 = TextEdit record is a control<br>1 = TextEdit record is not a control
+fSingleFormat | bit&nbsp;30 | Must be set to 1.
+fSingleStyle | bit&nbsp;29 | Allows you to restrict the style options available to the user.<br>0 = Do not restrict the number of styles in the text<br>1 = Allow only one style in the text
+fNoWordWrap | bit&nbsp;28 | Allows you to control TextEdit word wrap behavior.<br>0 = Perform word wrap to fit the ruler<br>1 = Do not use word wrap; break lines only on CR (`$0D`) characters
+fNoScroll | bit&nbsp;27 | Controls user access to scrolling.<br>0 = Allow scrolling<br>1 = Do not allow either manual or automatic scrolling
+fReadOnly | bit&nbsp;26 | Restricts the text in the window to read-only operations (copying from the window is still allowed).<br>0 = Editing permitted<br>1 = No editing allowed
+fSmartCutPaste | bit&nbsp;25 | Controls TextEdit support for smart cut and paste.<br>0 = Do not use smart cut and paste<br>1 = Use smart cut and paste
+fTabSwitch | bit&nbsp;24 | Defines behavior of the Tab key.<br>0 = Tab inserted in TextEdit document<br>1 = Tab to next control in the window
+fDrawBounds | bit&nbsp;23 | Tells TextEdit whether to draw a box around the edit window, just inside *boundsRect*—the pen for this box is two pixels wide and one pixel high.<br>0 = Do not draw rectangle<br>1 = Draw rectangle
+fColorHilight | bit&nbsp;22 | Must be set to 0.
+:::

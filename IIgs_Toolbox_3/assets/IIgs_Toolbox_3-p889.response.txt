@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 889
+folio: "E-59"
+---
+
+## rPString    $8006
+
+Figure E-27 defines the layout of resource type `rPString` ($8006). Resources of this type contain Pascal strings.
+
+:::{record} Pascal string, type rPString ($8006)
+:label: fig-e-27
+- ["$00", byte, lengthByte, ""]
+- ["$01", nbytes, stringCharacters, ""]
+:::
+
+**lengthByte** Number of bytes of data stored in `stringCharacters` array.
+
+**stringCharacters**
+Array of `lengthByte` characters.

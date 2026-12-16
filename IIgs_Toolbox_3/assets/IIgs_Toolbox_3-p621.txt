@@ -1,0 +1,41 @@
+TextEdit maintains a numberof data structures for each record. The TERecordis the
+main structure of a TextEdit record. All control information needed for the record is either
+stored in or accessible through the TERecord.In general, your program need notaccess
+or modify the TERecord unless you want to use some of TextEdit’s internal features.
+Your program creates a TextEdit record, and its TERecord, by formatting a
+TEParamBlock andpassingthat structure to the TENew TextEdit toolcall or the
+NewCont ro12 Control Managertoolcall. The TERecordis an extension of the generic
+control record defined by the Control Manager.
+
+For each TextEdit record, your program caninstruct TextEdit to use intelligent (or smart)
+cut and paste. Thegoalofintelligent cut and paste is to eliminate the needforthe user to
+insert spacesto fix a paste. With intelligent cut and paste enabled, TextEdit can make the
+following adjustments to the current selection:
+m Whentext is cut, TextEdit removes all leading spaces; if there are no leading spaces,it
+   removesall trailing spaces.
+= When textis pasted, if the current selection is adjacent to a nonspace character,
+   TextEdit first inserts a space, then the text.
+By making these adjustments,intelligent cut and paste allows the user to select a word (by
+double-clicking, for instance), and cut and paste that selected text without adding or
+removing any space characters. Your program specifies intelligent cut and paste bysetting
+a bit flag in the text Flagsfield of the TEParamBlock usedto create the record.
+TextEdit supports four types of text justification:left, center, right, and full. Left-justified
+text lies flush with the left margin, with ragged right edges. Right-justified text is flush
+with the right margin, with ragged left edges. Each line of centered text is centered
+betweenthe left and right margins. Fully justified text is blocked flush with both left and
+right margins; TextEdit pads spaces (but not characters) with extra pixels to fully justify
+the text. Your program specifies the type ofjustification for a TextEdit record as part of
+the initial style information in the TEParamBlock for the record. Your program can
+changethe text justification for a record with the TESet Ruler toolcall.
+TextEdit supports tabs in two ways. Regular tabs are spaced evenlyin thetext, at
+consistentpixel intervals. Absolute tabs reside at specified pixel locations and can be
+spacedirregularly in the text. All TextEdit tabs are left justified. Your program specifies
+whether a TextEdit record supports tabs and, if so, the type and spacing for those tabs in
+the TEParamBlockfor the record. Your program can changethe tabs for a record with
+the TESet Ruler toolcall.
+
+
+
+
+                                                                  Chapter 49    TextEdit Tool Set   49-3
+

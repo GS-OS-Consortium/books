@@ -1,0 +1,45 @@
+ReleaseROMResource                      $3603
+
+This call is for use only by system firmware.
+
+
+
+SetInterruptState                      $3003
+
+
+Copies the specified number of bytes from the inputinterrupt state record into the
+system interrupt variables. The copy always starts from the beginning of the interrupt
+state record. Use the Get InterruptState call to read the system interruptstate
+record.
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+     — intStateRcdPtr -             Long—Pointerto interrupt state record
+
+          bytesDesired              Word—Numberof bytes to copy from record to system
+                                    <—SP
+
+Stack after call
+
+
+    | Previous contents
+                            |       <—SP
+
+
+Errors               None
+
+C                    extern pascal void SetInterruptState(intStateRcdPtr,
+                                    bytesDesired) ;
+
+                      Pointer        intStateRcdPtr;
+                      Word          bytesDesired;      —
+
+
+
+
+ 39-12.   Apple IIGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 271
+folio: "37-27"
+---
+
+::::{routine} $3C0F PopUpMenuSelect
+Draws highlighted titles and handles user interaction when the user clicks on a pop-up menu.
+
+You specify the pop-up menu with the handle returned by {call}`NewMenu` or {call}`NewMenu2`.
+
+:::{note} Note
+The system draws the pop-up menu into the port that is active at the time you issue the {call}`PopUpMenuSelect` call. The menu is constrained by the intersection of the port rectangle, the visible region, and the clip region. By altering any of these, you can change the constraints on the menu.
+:::
+
+### Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result (item ID)"]
+- [word, selection, "Item ID of current menu selection"]
+- [word, currentLeft, "Global coordinate value of left edge of pop-up menu"]
+- [word, currentTop, "Global coordinate value of top of current selection"]
+- [word, flag, "Flag word for call"]
+- [long, menuHandle, "Menu handle"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemID, "Item ID of new selection (0 if none)"]
+- sp
+:::
+::::

@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 430
+folio: "41-24"
+---
+
+C                 extern pascal void NoteOn(genNumber, semitone,
+                                volume, instrumentPtr);
+
+                  Word          genNumber, semitone, volume;
+                  Pointer       instrumentPtr;
+
+**Example**
+
+The following example shows assembly-language code that allocates a generator, passes
+the correct parameters to {call}`NoteOn`, plays a note, and turns off the note.
+```
+            pushword #0                      ;space for GenNum
+            pushword #64                     ;priority of this note
+            _AllocGen                        ;retrieve an allocated generator
+            pla                              ;get the generator number
+            sta GenNum                       ;store it
+
+
+            pushword GenNum                  ;push parameters: generator
+            pushword Semitone                ;note
+            pushword #127                    ;maximum volume
+            pushlong #Instrument             ;LONG pointer to instrument
+definition
+            _NoteOn
+
+
+
+            pushword GenNum                  ;push parameters: generator
+            pushword Semitone                ;note
+            _NoteOff                         ;turn off the note
+```

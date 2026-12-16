@@ -1,0 +1,34 @@
+Filler notes
+
+Filler notes are used to create silences in musical sequences.Intuitively, you might
+supposethat an application should use delaysto create rests, but during a delay the Note
+Sequencerdelaysall its operations. It not only fails to play any notes until the delay period
+has elapsed butalso fails to perform other services, such as turning notes off. Using delays
+to create rests could thus lead to unpredictable behavior in the creation of sequences.
+An alternative approachisto usefiller notes. A filler note is simply a note command with a
+pitch value of 0. The Note Sequencerplays such a note as though it were an ordinary note
+but does not produce a tone. You can therefore usefiller notesto fill out rests at points
+where you might have supposed a delay would be needed. For example, a passage may
+contain a chord consisting of notes of different duration, followed by a run of other
+notes. In this case, you needto place filler note at the end of the chord so that you can
+easily vary the delay betweenthestart of the chord and thestart of the run.
+
+
+
+fillerNote command
+
+Creates silences in musical sequences.
+
+volume              0
+chord               1
+pitch                Pitch value = 0
+n                    1
+duration             Desired delay time
+txrk                 0
+d                    Set to 1 if a delay is desired
+
+
+
+
+ 40-10   Apple IIGs Toolbox Reference, Volume 3
+

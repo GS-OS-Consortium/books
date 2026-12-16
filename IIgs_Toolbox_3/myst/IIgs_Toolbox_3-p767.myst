@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 767
+folio: "51-13"
+---
+
+### New Tool Locator calls
+
+The {call}`SetDefaultTPT` call has been added to the Tool Locator to facilitate permanent tool patches. The {call}`StartUpTools` and {call}`ShutDownTools` calls provide automatic services for bringing up or removing tool sets. The {call}`MessageByName` tool call provides facilities allowing your application to use the message center.
+
+## $1701 MessageByName 
+
+Creates and associates a name with a new message, providing a convenient and extensible mechanism for creating, tracking, and passing messages between programs. Your application can then use the other message center Tool Locator calls to manipulate or delete the message.
+
+**Parameters**
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, createItFlag, "Boolean; indicates whether or not to create message"]
+- [long, recordPointer, "Pointer to input record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, responseRecord, "Response record from call"]
+- sp
+:::

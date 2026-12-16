@@ -1,0 +1,44 @@
+New Miscellaneous Tool Set calls
+
+The following sections introduce several new Miscellaneous ToolSetcalls.
+
+
+
+AddToQueue                  $2E03
+
+Adds the specified entry to a queue.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        —     newEntryPtr -              Long—Pointer to element to add to queue
+
+        -       headerPtr       -        Long—Pointer to first queue element
+
+                                         <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+                                    |    <—SP
+
+Errors                      $0381       invalidTag               Signature value invalid in element
+                                                                 header.
+                            $0382       alreadyInQueue           Specified elementalready in
+                                                                 queue.
+C                           extern pascal void AddToQueue (newEntryPtr,
+                                          headerPtr);
+
+
+                            Pointer       newEntryPtr,    headerPtr;
+
+
+
+
+ 39-6         Apple IIGs Toolbox Reference, Volume 3
+

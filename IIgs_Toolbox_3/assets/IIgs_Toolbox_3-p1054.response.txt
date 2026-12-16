@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 1054
+folio: "GL-22"
+---
+
+**key-up event:** An event generated when the user releases a character key on the keyboard or keypad. Compare **key-down event.**
+
+**kHz:** See **kilohertz.**
+
+**kilobit (Kbit):** A unit of measurement, 1024 bits, commonly used in specifying the capacity of memory integrated circuits. Not to be confused with **kilobyte.**
+
+**kilobyte (K):** A unit of measurement consisting of 1024 (2¹⁰) bytes. Thus, 64K memory equals 65,536 bytes. The abbreviation *K* can also stand for the number 1024, in which case *Kbyte* is used for kilobyte. See also **megabyte.**
+
+**kilohertz (kHz):** A unit of measurement of frequency, equal to 1000 hertz. See also **megahertz.**
+
+**language card:** Memory with addresses between $D000 and $FFFF on any Apple II–family computer. It includes two RAM banks in the $Dxxx space, called **bank-switched memory.** The language card was originally a peripheral card for slot 0 of the 48K Apple II or Apple II Plus that expanded memory capacity to 64K and provided space for an additional dialect of BASIC. The language card was also necessary for these machines to use ProDOS.
+
+**least significant bit:** The binary digit in a number or data byte that contributes the smallest quantity to the value of the number; usually written at the right end of the number. Compare **most significant bit.**
+
+**list record:** The internal representation of a list, where the List Manager stores all the information it requires for its operations on that list.
+
+**load:** To transfer information from a peripheral storage medium (such as a disk) into main memory for use; for example, to transfer a program into memory for execution.
+
+**local coordinate system:** The coordinate system local to a GrafPort, imposed by the boundary rectangle defined in its bitmap.
+
+**lock:** (1) To prevent a memory block from being moved or temporarily purged. A block may be locked or unlocked by the Memory Manager. (2) To temporarily prevent a relocatable block from being moved during heap compaction.
+
+**logical end-of-file:** The position of one byte past the last byte in a file; equal to the actual number of bytes in the file. Compare **physical end-of-file.**
+
+**logical operator:** An operator, such as AND, that combines logical values to produce a logical result, such as true or false; sometimes called a *Boolean* operator.
+
+**low-order:** (adj.) Describes the least significant part of a numerical quantity. In normal representation, the *low-order bit* of a binary number is in the rightmost position; likewise, the *low-order byte* of a binary word or longword quantity consists of the rightmost eight bits. Compare **high-order.**

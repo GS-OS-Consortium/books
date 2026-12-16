@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 892
+folio: "E-62"
+---
+
+### rStyleBlock $8012
+
+Figure E-30 defines the layout of resource type rStyleBlock ($8012). Resources of this type contain TextEdit TEFormat structures, which store TextEdit style information.
+
+:::{record} TextEdit style information, type rStyleBlock ($8012)
+:label: fig-textedit-style-information-type-rstyleblock-8012
+- ["$00", word, version, "Version number corresponding to the layout of this TEFormat structure. The number of this version of the structure is $0000."]
+- ["$02", long, rulerListLength, "The length, in bytes, of theRulerList."]
+- ["$06", four words, theRulerList, "Ruler data for the text record. The TERuler structure is embedded in the TEFormat structure at this location."]
+- ["$xx", long, styleListLength, "The length, in bytes, of theStyleList."]
+- ["$xx", four words, theStyleList, "List of all unique styles for the text record. The TEStyle structures are embedded in the TEFormat structure at this location. Each TEStyle structure must define a unique style—there must be no duplicate style entries. To apply the same style to multiple blocks of text, you should create additional styleItems for each block of text and make each item refer to the same style in this array."]
+- ["$xx", long, numberOfStyles, ""]
+- ["$xx", four words, theStyles, ""]
+:::

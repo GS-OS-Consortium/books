@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 515
+folio: "45-43"
+---
+
+::::{routine} $121E GetCurResourceFile
+Returns the file ID of the current resource file. This call returns a NIL value if there is no current file.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fileID, "File ID of current resource file; NIL if none"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E04 | resNoCurFile | No current resource file.
+:::
+
+:::{c}
+extern pascal Word GetCurResourceFile();
+:::
+::::

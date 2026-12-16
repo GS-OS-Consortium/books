@@ -1,0 +1,75 @@
+                  continued
+$20
+       —         ctrlRefCon      =        Long
+       ml                        _
+
+
+$24
+       —          colorRef       _        Long
+
+$28
+       —          textFlags      — Long
+
+$2C a                            —
+       —         textLength      —        Long
+
+$30!
+                  blockList           - TextList
+
+ $38
+       —           ctrlID        —; Long
+       a                         —_
+
+
+
+
+$3C —           ctrlMoreFlags    4        Word
+
+$3E —            ctrlVersion     4        Word
+
+$40 -
+                  viewRect            : Rectangle
+
+$48
+       —         totalHeight     =        Long
+
+
+$4C :             lineSuper           ; SuperHandle
+       |                              |
+$58 |.           styleSuper
+                                 I
+                                      - SuperHandle
+
+$64
+           —      styleList      — Long
+
+$68
+           —      rulerList      a        Long
+
+$6C |.          JineAtEndPlag    — Word
+$6E —                            —
+       —       selectionStart    -; Long
+
+$72
+           -    selectionEnd     =        Long
+
+
+$76 --         selectionActive   —|       Word
+
+$78 l-         selectionState    -—       Word
+
+S7A
+       —          caretTime      =        Long
+
+
+S7E m          nullStyleActive   —        Word
+
+$80 .|            nullStyle       - TEStyle
+       |                          |
+       |          continued       |
+
+
+
+
+                                                      Chapter 49 TextEdit Tool Set   49-43
+

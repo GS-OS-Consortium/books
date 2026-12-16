@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 849
+folio: "E-19"
+---
+
+Defined bits for `moreFlags` are
+
+`fCtlTarget`                 bit 15      Must be set to 0.
+`fCtlCanBeTarget`            bit 14      Must be set to 0.
+`fCtlWantEvents`             bit 13      Must be set to 0.
+`fCtlProcRefNotPtr`          bit 12      Must be set to 1.
+`fCtlTellAboutSize`
+                           bit 11    Must be set to 0.
+Reserved                   bits 10–6 Must be set to 0.
+Icon reference             bits 5–4  Defines type of icon reference in `iconRef`.
+                                       00 = Icon reference is by pointer
+                                       01 = Icon reference is by handle
+                                       10 = Icon reference is by resource ID (resource
+                                       type of `rIcon`, $8001)
+                                       11 = Invalid value
+Color table reference      bits 3–2    Defines type of reference in `colorTableRef`; the
+                                       color table for an icon button is the same as that
+                                       for a simple button. (See Chapter 4, “Control
+                                       Manager,” in Volume 1 of the *Toolbox Reference* for
+                                       the definition of the simple button color table.)
+                                       00 = Color table reference is by pointer
+                                       01 = Color table reference is by handle
+                                       10 = Color table reference is by resource ID
+                                       (resource type of `rCtlColorTbl`, $800D)
+                                       11 = Invalid value
+Title reference            bits 1–0    Defines type of title reference in `titleRef`.
+                                       00 = Title reference is by pointer
+                                       01 = Title reference is by handle
+                                       10 = Title reference is by resource ID (resource
+                                       type of `rPString`, $8006)
+                                       11 = Invalid value
+
+`titleRef`           Reference to the title string, which must be a Pascal string. If you are
+                   not using a title but are specifying other optional fields, set
+                   `moreFlags` bits 0 and 1 to 0, and set this field to 0.

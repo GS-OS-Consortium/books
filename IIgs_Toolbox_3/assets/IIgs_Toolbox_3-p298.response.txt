@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 298
+folio: "38-22"
+---
+
+## MIDI application considerations
+
+This section contains advice on a number of topics and is intended to help you create more satisfying MIDI applications.
+
+### MIDI and AppleTalk
+
+The MIDI Tool Set is not designed to operate with AppleTalk® enabled. The {iigs}`Apple IIGS` is not fast enough to process both AppleTalk interrupts and MIDI interrupts simultaneously. If an application that uses the MIDI Tool Set runs with AppleTalk enabled, you should expect occasional MIDI input errors and output delays. For most programs, even one MIDI error is difficult to handle, so you should probably recommend that applications that use the MIDI Tool Set not be used with AppleTalk enabled.
+
+### Disabling interrupts
+
+Several tool calls that disable interrupts can cause loss of MIDI data. These include calls that access the disk drives, Event Manager calls, and Dialog Manager calls.
+
+The rate of MIDI data transfer leaves little margin for error in the MIDI Tool Set's operation. The rate at which the tool set must retrieve MIDI data places great demands on the system's computational resources. If possible, an application should avoid disabling interrupts while reading MIDI data. If a program must disable interrupts while reading MIDI data, it should not do so for longer than 270 microseconds.
+
+In cases where compliance with these restrictions is impossible, you can use the `MidiInputPoll` vector. This vector is provided for those applications that must disable interrupts for dangerously long periods. To call `MidiInputPoll`, execute a JSL to $E101B2. If the MIDI Tool Set has not been started up, or if the MIDI input process has not been started, the vector will return immediately. Any MIDI data that was present on the call to the vector will appear in the input buffer that you allocated with `MidiControl`.
+
+:::{note} Note: If you need the values of the A, X, and Y registers, you must save them yourself before calling the vector. The direct-page and data bank registers are preserved. `MidiInputPoll` must be called only in full native mode.
+:::
+
+:::{important}
+**Warning** Do not call `MidiInputPoll` before loading the MIDI Tool Set in a system with a Sound Tool Set version earlier than 2.3 or system software earlier than 4.0. Doing so will cause a system failure. ▲
+:::

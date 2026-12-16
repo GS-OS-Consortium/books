@@ -1,0 +1,13 @@
+The body of a pattern consists of seqltems, such as
+                dc       i4'$880ABC74'            ; play C4,   duration=10, volume=115
+                dc       i14'S880ABE74'           ; play D4,   duration=10,   volume=115
+                de       14'$880AB074'            ; play E4,   duration=10,   volume=115
+
+Again, the pattern must end with a phrase doneflag.
+                de       i4'SFFFFFFFF'
+
+
+
+
+                                                          Chapter 40 Note Sequencer   40-27
+

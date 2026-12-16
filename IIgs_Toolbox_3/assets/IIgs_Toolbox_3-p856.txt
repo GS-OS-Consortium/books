@@ -1,0 +1,43 @@
+Picture control template
+
+Figure E-12 shows the template that defines a picture control. For more information about picture
+controls, see “Picture Control” in Chapter 28, “Control Manager Update,” in this book.
+
+
+a     Figure E-12            Control template for picture controls
+
+
+    $00          pCount         Word—Parameter countfor template:7
+
+          —         ID       — Long—Application-assigned control ID
+
+    $06 :          rect        : Rectangle—Boundary rectangle for control
+
+    SOE                      ~
+      —          procRef     — Long—pictureCont rol =S8D000000
+
+    $12            flag      + Word—Highlight and controlflags for control
+    S14-        moreF lags   — Word—Additional controlflags
+    $16 L                    -
+        —         refCon     ~ Long—Application-defined value
+
+    SIAL                     ~
+       —        pictureRef   — Long—Referenceto picture for control
+
+
+
+
+Defined bits for flag are
+
+ctlHilite                     bits 15-8      Specifies whether the control wants to receive mouse
+                                             selection events; the values for ct LHilite are
+                                             0 = Controlis active
+                                             255 = Controlis inactive
+ctliInvis                     bit 7          0 = Visible, 1 = Invisible.
+Reserved                      bits 6-0       Must besetto 0.
+
+
+
+
+E-26          Apple IIGs Toolbox Reference, Volume 3
+

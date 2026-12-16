@@ -1,0 +1,50 @@
+5   miStartOutput
+               Starts an interrupt-driven process that writes application MIDI data to
+               the MIDI Tool Set’s output buffer. Your application uses
+               MidiWritePacket calls to queue data to this process. The arg
+               parameter contains the address of a service routine called when the
+               output buffer becomes completely empty. A value of0 disables this
+               service routine.
+
+               Errors
+
+               $2007         miNoBufErr       No buffer allocated.
+               $200C         miNoDevErr       No device driver loaded.
+
+6   miStopInput
+                Causes the MIDI Tool Set to ignore MIDI data until the next
+               miStartInputcall.
+
+               Errors        None
+
+7   miStopOutput
+               Halts MIDI output until the next miStartOutput call.
+               Errors        None
+
+8   miFlushInput
+               Discards the contents of the current input buffer.
+
+               Errors
+
+               $2007         miNoBufErr       No buffer allocated.
+
+9   miFlushOutput
+               Discards the contents of the current output buffer. The arg parameter
+               selects the method.
+
+                    arg value        Action
+                    $0000 00XX       Wait for the current packetto finish transmission, then
+                                     turn off all notes that have not been turned off in channel
+                                     XX. If XX = $10, turn off notes in all channels.
+                    $0001 00XX       Wait for current packetto finish transmission, then turn
+                                     off all possible notes (pitch $00 through $7F) in channel XX.
+                                     If XX = $10, turn off notes in all channels. Note that this
+                                     option may take several seconds to complete.
+                    $FFFF XXXX       Discard the contents of the output buffer immediately
+                                     without turning off any notes.
+
+
+
+
+                                                             Chapter 38 MIDI Tool Set       38-39
+

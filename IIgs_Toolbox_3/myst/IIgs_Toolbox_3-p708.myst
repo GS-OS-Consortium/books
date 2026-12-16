@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 708
+folio: "49-90"
+---
+
+**infoRecPtr** Pointer to a buffer to receive a partial or complete information record, depending on the value of *parameterCount*. The information record is formatted as follows (future versions of TextEdit may add fields to the end of this record):
+
+:::{record}
+- ["$00", long, charCount, "The number of text characters in the record."]
+- ["$04", long, lineCount, "The number of lines in the record. A line is defined as all the text displayed on a single line of the screen, based on the current display options."]
+- ["$08", long, formatMemory, "The amount of memory (in bytes) required to store the style information for the record."]
+- ["$0C", long, totalMemory, "The amount of memory (in bytes) required for the record, including both text and style data."]
+- ["$10", long, styleCount, "The number of unique styles defined for the record."]
+- ["$14", long, rulerCount, "The number of rulers defined for the record."]
+:::
+
+**parameterCount** The number of information record fields to be returned by {call}`TEGetTextInfo`. Valid values lie in the range from 1 to 6. Values outside this range yield a `teInvalidPCount` error code. The returned data always begins with the *charCount* field and continues until the specified number of fields have been formatted.

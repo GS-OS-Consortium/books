@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 362
+folio: "40-20"
+---
+
+## MIDI commands
+
+MIDI commands enable an executing sequence to send data directly to MIDI devices that are connected to the {iigs}`Apple IIGS`. All the standard MIDI commands are provided.
+
+For MIDI commands to be enabled, the high bit of the *mode* parameter must be set to 1 when the {call}`SeqStartUp` call is made. To produce MIDI output, your application must also have loaded and started up the MIDI Tool Set. For further information on the MIDI Tool Set, see Chapter 38, “MIDI Tool Set,” in this book.
+
+These commands are based on version 1.0 of the MIDI specification, which is not described in this documentation. See Figure 40-5 for the format of MIDI commands.
+
+:::{figure} figures/figure-40-5.png
+:label: fig-40-5
+MIDI command format
+:::
+
+**cmd** Command number.
+
+**chord** The chord bit should be set to 1 in a MIDI command. Setting the chord bit to 0 can sometimes cause unwanted delays in playing a sequence.
+
+**vall** Contains data specific to each command.
+
+**n** Always set this bit to 0 for MIDI commands. Setting the *n* bit to 1 causes the *seqItem* to be processed as a note command instead of a MIDI command.
+
+**low** Contains data specific to each command.
+
+**high** Contains data specific to each command.

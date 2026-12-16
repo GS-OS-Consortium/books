@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 878
+folio: "E-48"
+---
+
+### rIcon $8001
+
+Figure E-20 defines the layout of resource type rIcon ($8001).
+
+:::{record} Icon, type rIcon ($8001)
+:label: fig-e-20
+- ["$00", word, iconType, "Flags defining the type of icon stored in the icon record.<br>Color indicator<br>bit 15<br>Indicates whether the icon contains a color or black-and-white image.<br>0 = Icon is black and white<br>1 = Icon is color"]
+- ["$02", word, iconSize, "The size, in bytes, of the icon image stored at iconImage."]
+- ["$04", word, iconHeight, "The height, in pixels, of the icon."]
+- ["$06", word, iconWidth, "The width, in pixels, of the icon."]
+- ["$08", word, iconImage, "iconSize bytes of icon image data."]
+- ["$xx", word, iconMask, "iconSize bytes of mask data to be applied to the image located at iconImage."]
+:::

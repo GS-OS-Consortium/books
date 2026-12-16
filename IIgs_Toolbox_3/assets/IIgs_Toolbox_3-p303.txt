@@ -1,0 +1,41 @@
+MidiStartUp $0220
+
+Starts up the MIDItools for use by an application. Applications should makethis call
+before any othercalls to the MIDI tools. Normally an application must nextcall
+MidiDevice to load a MIDI device driver, and then MIDICont rol to allocate any
+necessary input or output buffers.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             userID                  Word—Application user ID (for the Memory Manager)
+          dPageAddr                  Word—Beginning of MIDI direct-page space
+                                     <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                                <—SP
+
+
+
+Errors                $0812        noSAppInitErr            The Sound Tool Set has not been
+                                                            started up.
+C                     extern pascal void MidiStartUp(userID,               dPageAddr) ;
+
+
+                      Word          userID,   dPageAddr;
+
+dPageAddr             Mustspecify three pages of page-aligned direct-page space for the
+                      MIDItools.
+
+
+
+
+                                                                  Chapter 38   MIDI Tool Set   38-27
+

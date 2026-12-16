@@ -1,0 +1,46 @@
+/* The TextEdit button */
+resource   rControlTemplate      (ButTextEdit)        {
+       But TextEdit,                  /* control id */
+       { TopOfRow2, LeftEdge3, BottomOfRow2, RightEdge3},
+                                         /* control rect */
+       SimpleButtonControl { {           /* control type */
+              NormalButton,              /* flag */
+              fCtlProcRefNotPtr+RefIsResource,
+                                         /* more flags */
+              0,                         /* ref con */
+              But TextEdit               /* title ref */
+
+
+
+
+resource rpString      (ButTextEdit)       {
+
+
+};
+
+
+
+/* The Lists button */
+resource rControlTemplate        (ButLists)     {
+       ButLists,                         /* control id */
+       { TopOfRow3, LeftEdge2, BottomOfRow3, RightEdge2},
+                                         /* control rect */
+       SimpleButtonControl { {           /* control type */
+              NormalButton,              /* flag */
+              f£CtlProcRefNotPtr+RefIsResource,
+                                         /* more flags */
+              0,                         /* ref con */
+              ButLists                   /* title ref */
+
+
+
+
+resource rpString      (ButLists)    {
+ "Lists..."
+}3
+
+
+
+
+G-14   Apple IIGS Toolbox Reference, Volume 3
+

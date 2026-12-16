@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 302
+folio: "38-26"
+---
+
+## MIDI housekeeping calls
+
+The following MIDI calls perform common tool set functions.
+
+::::{routine} $0120 MidiBootInit
+Initializes the MIDI Tool Set; called only by the Tool Locator.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void MidiBootInit ();
+:::
+::::

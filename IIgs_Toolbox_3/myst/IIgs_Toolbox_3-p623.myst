@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 623
+folio: "49-5"
+---
+
+### *Editing*
+
+{call}`TEKey` Inserts a character into the target TextEdit record
+{call}`TECut` Cuts the current selection and places it in the Clipboard
+{call}`TECopy` Copies the current selection into the Clipboard
+{call}`TEPaste` Pastes the contents of the Clipboard into the text, replacing the current selection
+{call}`TEClear` Clears the current selection
+{call}`TEInsert` Inserts the specified text before the current selection
+{call}`TEReplace` Replaces the current selection with the specified text
+{call}`TEGetSelection` Returns the starting and ending character offsets for the current selection
+{call}`TESetSelection` Sets the current selection to the specified starting and ending character offsets
+
+### *Text display and scrolling*
+
+{call}`TEGetSelectionStyle` Returns style information for the current selection
+{call}`TEStyleChange` Changes the style of the current selection
+{call}`TEGetRuler` Returns format information for a TextEdit record
+{call}`TESetRuler` Sets format information for a TextEdit record
+{call}`TEScroll` Scrolls to a specified line, text offset, or pixel position
+{call}`TEOffsetToPoint` Converts a text offset into a point (in local coordinates)
+{call}`TEPointToOffset` Converts a point (in local coordinates) into a text offset
+{call}`TEPaintText` Paints TextEdit text into an off-screen port—used for printing
+
+### *Miscellaneous routines*
+
+{call}`TEGetDefProc` Returns a pointer to the TextEdit custom control definition procedure
+{call}`TEGetInternalProc` Returns a pointer to the TextEdit low-level routine dispatcher
+{call}`TEGetLastError` Returns the last error code generated for a TextEdit record
+{call}`TECompactRecord` Compresses the data structures associated with a TextEdit record

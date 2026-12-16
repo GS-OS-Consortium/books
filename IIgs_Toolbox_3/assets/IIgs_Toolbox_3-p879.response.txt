@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 879
+folio: "E-49"
+---
+
+## rKTransTable    $8021
+
+Figure E-21 defines the layout of resource type rKTransTable ($8021). Resources of this type define keystroke translation tables for use by the Event Manager (see Chapter 31, “Event Manager Update,” in this book for complete information on the format and content of resources of this type).
+
+:::{record} Keystroke translation table, type rKTransTable ($8021)
+:label: fig-rktrans-table
+- ["$000", word, transTable, "256 bytes—Keystroke translation array"]
+- ["$100", word, deadKeyTable, "xx bytes—Dead key validation array"]
+- ["$100+xx", word, replacementTable, "yy bytes—Dead key replacement array"]
+:::
+
+**transTable** A packed array of bytes used to map the ASCII codes produced by the keyboard into the character value to be generated. Each cell in the array corresponds directly to the ASCII code that is equivalent to the cell offset. For example, the *transTable* cell at offset $0D (13 decimal) contains the character replacement value for keyboard code $0D, which, for a straight ASCII translation table, is a carriage return (CR). Cells 128 to 255 ($80 to $FF) of the *transTable* contain values for Option-key sequences (such as Option-S).

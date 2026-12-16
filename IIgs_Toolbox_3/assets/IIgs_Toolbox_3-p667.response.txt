@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 667
+folio: "49-49"
+---
+
+:::{record}
+- ["$24", four words, rulerList, "Handle to array of TERuler structures, defining the format rulers for the record. Note that only the first ruler is currently used by TextEdit. The array is terminated with a long word set to $FFFFFFFF."]
+- ["2C", word, lineAtEndFlag, "Indicates whether the last character was a line break. If so, this field is set to $FFFF."]
+- ["2E", word, selectionStart, "Starting text offset for the current selection. Must always be less than or equal to selectionEnd."]
+- ["30", word, selectionEnd, "Ending text offset for the current selection. Must always be greater than or equal to selectionStart."]
+- ["32", word, selectionActive, "State information (active or inactive) about the current selection (defined by selectionStart and selectionEnd).<br>$0000<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Active<br>$FFFF<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inactive"]
+- ["34", word, selectionState, "State information about the current selection range.<br>$0000<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Off screen<br>$FFFF<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;On screen"]
+- ["36", word, caretTime, "Blink interval for caret, expressed in system ticks."]
+- ["38", long, nullStyleActive, "State information about the null style for the current selection.<br>$0000<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not use null style when inserting text<br>$FFFF<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use null style when inserting text"]
+- ["3C", four words, nullStyle, "TEStyle structure defining the null style. This may be the default style for newly inserted text, depending upon the value of nullStyleActive."]
+- ["4C", word, topTextOffset, "Text offset into the record corresponding to the top line displayed on the screen."]
+- ["4E", word, topTextVPos, "Difference, in pixels, between the topmost vertical scroll position (corresponding to the top of the vertical scroll bar) and the top line currently displayed on the screen."]
+- ["50", four words, vertScrollBar, "Handle to the vertical scroll bar control record."]
+:::

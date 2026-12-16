@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 839
+folio: "E-9"
+---
+
+**flag** A word used to set both `ctlHilite` and `ctlFlag` in the control record for the new control. Since this is a word, the bytes for `ctlHilite` and `ctlFlag` are reversed. The high-order byte of flag contains `ctlHilite`, and the low-order byte contains `ctlFlag`. The bits in flag are mapped as follows:
+
+:::{grid}
+Highlight | bits 15–8 | Indicates highlighting style.<br>0 = Control active, no highlighted parts<br>1–254 = Part code of highlighted part<br>255 = Control inactive
+Invisible | bit 7 | Governs visibility of control.<br>0 = Control visible<br>1 = Control invisible
+Variable | bits 6–0 | Values and meaning depend upon control type.
+:::

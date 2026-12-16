@@ -1,0 +1,41 @@
+Print Manager
+
+The following sections correct errors or omissions in Chapter 15, “Print Manager,”in
+Volume1 of the Toolbox Reference.
+
+
+
+Error corrections
+
+This section documents errors in Volume 1 of the Toolbox Reference.
+   The diagram ofthe job subrecord, Figure 15-10 on page 15-14 of Volume 1 of the
+   Toolbox Reference, showsthat the £FromUsr field is a word.Thisis incorrect. The
+   fFromUsr field is actually a byte. Note that as a result the offsets forall fields
+   following this one are incorrect. This error is also reflected in the tool set summary at
+   the end of the chapter.
+   The description of the PrJobDialogtool call includes this incorrect statement: “The
+   initial settings displayed in the dialog box are taken from the printer driver.” The
+   sentence should be “Theinitial settings displayed in the dialog box are taken from the
+    print record.”
+
+
+
+Clarifications
+The following items provide additional information about features previously described in Volume 1
+of the Toolbox Reference.
+    The existing Toolbox Reference documentation for the PrP icFile toolcall does not
+    mention that your program maypass a NIL value for statusRecPtr. Passing a NIL pointer
+    causes the system to allocate and managethestatus record internally.
+    The PrPixelMapcall (documented in Volume 1 of the Toolbox Reference) provides an
+    easy way to print a bitmap. It does much of the required processing, and an
+    application need not makethecalls normally required to start and end the print loop.
+    The srcLocPtr parameter must be a pointer to a LocInfo record (see Figure 16-3 in
+    Chapter 16, “QuickDrawII,” in Volume 2 of the Toolbox Reference for the layout of the
+    locInfo record).
+    The port driver auxiliary file type of an AppleTalk driver is $0003.Its file type remains $BB.
+
+
+
+
+ F-18    Apple IIGS Toolbox Reference, Volume 3
+

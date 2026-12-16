@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 540
+folio: "45-68"
+---
+
+::::{routine} $111E SetCurResourceFile
+Makes a specified resource file the current file. Because Resource Manager searches typically start with the current resource file, your program can control the file search sequence by specifying a particular file as the current file. For more information about Resource Manager search processing, see “Using Resources” earlier in this chapter.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fileID, "File ID of resource file to be made current file"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E07 | resFileNotFound | Specified file ID does not match an open file.
+:::
+
+:::{c}
+extern pascal void SetCurResourceFile (fileID) ;
+
+Word         fileID;
+:::
+::::

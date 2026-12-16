@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 205
+folio: "31-5"
+---
+
+## New Event Manager calls
+
+This section describes several new Event Manager calls, many concerning the new keyboard translation feature.
+
+::::{routine} $1B06 GetKeyTranslation
+Returns the identifier for the currently selected keystroke translation table. Before setting a new translation table, your application should read and save the current identifier. When your application terminates, it should restore the previous keystroke translation table. Use the {call}`SetKeyTranslation` call to modify the current identifier.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, kTransID, "Keyboard translation identifier ($0000 to $00FF)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word GetKeyTranslation ();
+:::
+::::

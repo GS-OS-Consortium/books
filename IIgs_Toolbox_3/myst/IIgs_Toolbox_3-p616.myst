@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 616
+folio: "48-40"
+---
+
+::::{routine} $1317 SFReScan
+Forces the system to rebuild and redisplay the current list of files. Your program may specify a new file type list or filter procedure.
+
+Make this call only while {call}`SFPGetFile`, {call}`SFPGetFile2`, or {call}`SFPMultiGet2` is running, and only from within a dialog hook routine (for information on dialog hook routines, see the description of {call}`SFPGetFile` in Chapter 22, “Standard File Operations Tool Set,” in Volume 2 of the *Toolbox Reference*).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, filterProcPtr, "Pointer to filter procedure; NIL for no change"]
+- [long, typeListPtr, "Pointer to type list record; NIL for no change"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1706 | badCall | SFPGetFile, SFPGetFile2, and SFPMultiGet2 are not active.
+:::
+
+:::{c}
+extern pascal void SFReScan(filterProcPtr,
+                            typeListPtr);
+
+Pointer     filterProcPtr,     typeListPtr;
+:::
+::::

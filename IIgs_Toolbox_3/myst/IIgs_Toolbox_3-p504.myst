@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 504
+folio: "45-32"
+---
+
+::::{routine} $041E ResourceVersion
+Retrieves the Resource Manager version number. The *versionInfo* result contains the information in the standard format defined in Appendix A, “Writing Your Own Tool Set,” in Volume 2 of the *Toolbox Reference*.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionInfo, "Resource Manager version number"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word ResourceVersion();
+:::
+::::

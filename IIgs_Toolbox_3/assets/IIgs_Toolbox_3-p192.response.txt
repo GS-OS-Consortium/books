@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 192
+folio: "29-4"
+---
+
+Each run item must be preceded by a header formatted as in Figure 29-1.
+
+:::{record} Run item header
+:label: fig-run-item-header
+- ["$00", long, Reserved, "Used by system as link to next run queue item"]
+- ["$04", word, period, "Word (unsigned)—Period to wait, in ticks"]
+- ["$06", word, signature, "Word—Header signature, to ensure integrity—set to $A55A"]
+- ["$08", long, Reserved, "Used by system to determine when item was last executed"]
+:::
+
+**period:** Specifies the minimum number of system ticks that are to elapse between run item executions. Each system tick represents 1/60th of a second. A value of 0 indicates that the item is to be called as often as possible. A value of $FFFF indicates that the item should never be called. Although the run queue supports call frequencies up to approximately 60 calls per second, the timing is less accurate for periods shorter than one second.
+
+:::{important}
+Run item code must reset the **period** field before returning control to the system. Failure to do so will result in a period of 0, which will cause the item to be called constantly.
+:::
+
+**signature:** Used by the system to ensure that the header is well formed. The value of this field must be $A55A.
+
+The entry point must immediately follow the header. Run items need not check the busy flag, since the system is guaranteed to be free before any run item is invoked. However, you must ensure that run items save and restore the operating environment, since they may be invoked from TaskMaster, as well as from an application. You should also be careful to either unload your run items at application termination or ensure that remaining items are not purgeable.
+
+Although the run queue and heartbeat queue (see Chapter 14, “Miscellaneous Tool Set,” in Volume 1 of the *Toolbox Reference* for information about the heartbeat queue) are quite similar, there are some significant differences. First, the run item header has an additional field (the second **Reserved** field). Second, the system does not remove items from the run queue when their period reaches 0.

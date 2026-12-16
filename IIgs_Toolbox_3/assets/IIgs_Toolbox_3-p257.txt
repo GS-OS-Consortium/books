@@ -1,0 +1,37 @@
+@ Note: When you create a pop-up control with NewCont ro12, calling setmItem,
+    SetMItem2, SetMItemName, SetMItemName2, SetMItemStyle,
+    SetMenuTitle, or SetMenuTit1le2 does not change the appearance of the pop-up
+   menu until it is redrawn. If your application changes the pop-uptitle, the system does
+   not change the control rectangle to account for a length change. Toresize the control
+   rectangle, your program mustdispose of the existing control and create a new one
+   with NewControl2.
+
+
+Table 37-1 lists the Menu Managerroutines that work with pop-up menus. Referto the call
+descriptions in either the Toolbox Referenceor in this chapterfor details on eachcall.
+
+
+= Table 37-1 Menu Managercalls that work with pop-up menus
+
+CalcMenuSize                                       SetMenuBar
+CheckMItem                                         SetMenuFlag
+CountMItems                                        SetMenuID
+DeleteMItem                                        SetMenuTitle
+DisableMItem                                       SetMenuTitle2
+
+EnableMItem                                        SetMItem
+GetMenuFlag                                        SetMItem2
+GetMenuTitle                                       SetMItemBlink
+GetMHandle                                         SetMItemFlag
+GetMItem                                           SetMItemMark
+GetMItemFlag                                       SetMItemName
+GetMItemMark                                       SetMItemName2
+GetMItemStyle                                      SetMItemStyle
+GetMTitleWidth                                     SetMTitleWidth
+InsertMIitem
+
+
+
+
+                                                          Chapter 37 Menu Manager Update    37-13
+

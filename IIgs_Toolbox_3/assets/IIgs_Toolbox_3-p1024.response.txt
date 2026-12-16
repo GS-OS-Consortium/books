@@ -1,0 +1,63 @@
+---
+title: ""
+pdf_page: 1024
+folio: "G-88"
+---
+
+```pascal
+           begin   {of DoMenu}
+
+
+                   menuNum      := HiWord     (Event.wmTaskData) ;
+                   itemNum      := LoWord     (Event.wmTaskData) ;
+
+
+                   case itemNum of
+                              AboutItem     :     DoAboutItem;
+                              CloseItem     :     DoCloseTop;
+                              QuitItem      :     DoQuitItem;
+                              UndoItem      :     ;
+                              CutItem       :     ;
+                              CopyItem      :     ;
+                              PasteItem     :     ;
+                              ClearItem     :     ;
+                       otherwise
+
+
+                       end;
+
+
+                       HiliteMenu    (false,menuNum) ;
+                                     {Remove highlighting}
+                                     {   *** MAX ***   }
+
+
+
+           end;        {of DoMenu}
+
+
+
+
+procedure     SetUpMenus;
+
+
+   {Procedure to install our menu titles and their items in the}
+   {system menu bar and to redraw it so we can see them}
+
+
+   var height      :    integer;
+
+
+   begin {of SetUpMenus}
+            SetSysBar (NewMenubar2 (RefIsResource, ref ($1000) ,NIL));
+            SetMenuBar (NIL) ;
+
+
+            FixAppleMenu        (AppleMenuID) ;        {Add DAs to Apple menu   }
+            height      := FixMenuBar;                  {Set   sizes of menus}
+            DrawMenuBar;                                {...and draw the menu bar! }
+   end;     {of SetUpMenus}
+
+
+END.
+```

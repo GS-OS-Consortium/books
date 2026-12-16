@@ -1,0 +1,56 @@
+TEFormat
+
+
+This structure stores text-formatting control information. From this structure, you can
+access the rulers andstyles defined for the text.
+ManyTextEdit tool calls use this structure to accept or return format data for a text
+record. Figure 49-2 shows the layout of the TEFormatstructure.
+
+
+ws     Figure 49-2 TEFormat layout
+
+
+
+     $00                version       —     Word
+
+     $02 -                            -
+               r    rulerListLength   —     Long
+
+
+     $06 °
+           :         theRulerList         : Array of TERuler structures
+
+     Sx LL                            =
+               rm   styleListLength   —     Long
+
+
+     Sxx !
+           :         theStyleList         : Array of TESty1le structures
+     $xx 7                            —
+               r-   mumberOfStyles    —    Long
+
+
+     XxX |                            ;
+                      theStyles       : Array of StyleItem structures
+           |                          J
+
+
+
+
+version                       Version numbercorrespondingto the layout of this TEFormat
+                              structure. The numberofthis version of the structure is $0000.
+
+rulerListLength
+                              The length of theRulerList in bytes.
+
+theRulerList                  Ruler data for the text record. The TERuler Structure is embeddedin
+                              the TEFormat structure atthis location.
+
+styleListLength
+                              The length of theStyleList in bytes.
+
+
+
+
+                                                                           Chapter 49 TextEdit Tool Set   49-31
+

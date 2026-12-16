@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 835
+folio: "E-5"
+---
+
+### rC1OutputString $8023
+
+Figure E-3 defines the layout of resource type rC1OutputString ($8023). Resources of this type contain GS/OS class 1 output strings (buffer size word and string length word followed by data).
+
+:::{record} GS/OS class 1 output string, type rC1OutputString ($8023)
+:label: fig-e-3
+- ["$00", word, bufferSize, "The number of bytes in the entire structure, including bufferSize."]
+- ["$02", word, stringLength, "The number of bytes stored at stringCharacters. This is an unsigned integer; valid values lie in the range from 1 to 65,535. If the returned string does not fit in the buffer, this field indicates the length of the string the system wants to return. Your program should add 4 to that value (to account for bufferSize and stringLength), resize the buffer, and reissue the call."]
+- ["$04", stringLength bytes, stringCharacters, "Array of stringLength characters."]
+:::

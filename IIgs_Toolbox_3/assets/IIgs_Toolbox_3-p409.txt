@@ -1,0 +1,46 @@
+ Note Synthesizer tool calls
+
+ AllNotesOff                       Turnsoff all Note Synthesizer generators
+ AllocGen                          Requests a sound generator
+ DeallocGen                        Frees a sound generator
+ NoteOff                           Lets a note die out
+ NoteOn                            Starts a note
+ NSSetUpdateRate                   Sets the update rate for the Note Synthesizer
+ NSSetUserUpdateRtn                Sets the user update routine
+
+
+
+
+Using the Note Synthesizer
+
+An application that uses the Note Synthesizer mustfirst start it up and write the wave
+information to the DOC RAM byusing the Sound ToolSet’s writ eRAMBlock call, then
+allocate DOC generatorsfor its use with AllocGen. It can play musical notes by making
+individual calls to NoteOn and Not eOf f for each note thatit plays. The Not eOncall
+Starts a generator and a process.that automatically updates envelopesas it playsits
+assigned instrument. Whenthe application calls Not eof f, the Note Synthesizer enters the
+release phase of the envelope for that generator, and the note begins to die away.
+The Note Synthesizer requires that the Sound Tool Set be loaded and started up. One
+page of bank zero memory mustbeallocated to the Sound ToolSet for use as a direct
+page. The Note Synthesizer shares this direct-page space with the Sound ToolSet.
+
+
+
+The sound envelope
+
+The envelope describes the graph of a sound’s loudness over time. The terms loudness,
+amplitude, and volume all refer to the same characteristic of a sound. In addition, the
+MIDI quantity velocity is normally mappedto a note’s loudness,so that, for instance, the
+faster a key on a keyboard is struck, the louderits corresponding note will be. A note’s
+envelope givesit its dynamic quality. A short, sharp sound hasa steep, short envelope,
+and a long, smooth sound hasa flatter, longer envelope.
+
+A synthesizer’s envelopeis traditionally described in terms of attack, decay, sustain, and
+release, or ADSR. Figure 41-1 shows an example of a simple envelope described in terms
+of ADSR.
+
+
+
+
+                                                               Chapter 41 Note Synthesizer   41-3
+

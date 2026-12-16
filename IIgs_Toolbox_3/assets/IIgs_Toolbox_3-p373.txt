@@ -1,0 +1,44 @@
+               ldy        #256               7;   noise wave
+               inx
+Noisel         phy
+               phx
+               pha                           *    space for random result
+              _Random
+               pla
+               bne        Not Zero
+               inc        A
+NotZero        plx
+               ply
+               sta        SoundBuffer,x
+               inx
+               inx
+               dey
+               bne        Noisel
+
+
+               PushLong   #SoundBuffer
+               PushWord   #$100              ;DOC start address
+               PushWord   #$800              byte count
+              _WriteRamBlock
+
+               rtl
+
+
+SetInstruments Pushlong   #InstTableHandle
+              _SetInstTable
+               ldx        #3                 ; do 4 tracks
+TrackLoop      phx
+               Pushword   #64                ; push the priority
+              phx
+              phx
+              _SetTrkInfo
+              plx
+              dex
+              bpl         TrackLoop
+               rtl
+
+
+
+
+                                             Chapter 40 Note Sequencer   40-31
+

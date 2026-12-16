@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 132
+folio: "28-72"
+---
+
+Defined bits for `moreFlags` are
+
+`fCtlTarget`                  bit 15       Must be set to 0.
+`fCtlCanBeTarget`             bit 14       Must be set to 0.
+`fCtlWantEvents`              bit 13       Must be set to 0.
+`fCtlProcRefNotPtr`           bit 12       Must be set to 1.
+`fCtlTellAboutSize`           bit 11       Must be set to 0.
+`Reserved`                    bits 10–4    Must be set to 0.
+`Color table reference`       bits 3–2     Defines type of reference in `colorTableRef`
+                                         (see “Error Corrections” at the beginning of this
+                                         chapter for the definition of the size box color
+                                         table).
+                                         00 = Color table reference is by pointer
+                                         01 = Color table reference is by handle
+                                         10 = Color table reference is by resource ID
+                                         (resource type of `rct1ColorTbl`, `$800D`)
+                                         11 = Invalid value
+`Reserved`                    bits 1–0     Must be set to 0.

@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 956
+folio: "G-20"
+---
+
+```c
+resource rControlList (ButtonWindow) {
+	{
+		ButtonTextID,
+		Butl,
+		But2,
+		But3,
+		But4,
+		Checkl,
+		Check2,
+		Check3,
+		Check4,
+		Radiol,
+		Radio2,
+		Radio3,
+		Radio4,
+		Iconl,
+		Icon2
+	};
+};
+
+/* Template for static text in main window */
+resource rControlTemplate (ButtonTextID) {
+	ButtonTextID,			/* control id */
+	{2,4,48,460},			/* control rectangle */
+	StatTextControl {{		/* control type */
+		ctlInactive,		/* flag */
+		fCtlProcRefNotPtr+RefIsResource,
+					/* more flags */
+		0,			/* ref con */
+		ButtonTextID		/* title ref */
+	}};
+};
+
+/* The static text for List window */
+resource rTextForLETextBox2 (ButtonTextID) {
+	"There are four types of buttons: simple buttons, check boxes, "
+	"radio buttons, and Icon Buttons. Each button can have its own "
+	"keyboard equivalent. All tracking and hiliting is handled by "
+	"TaskMaster."
+};
+```

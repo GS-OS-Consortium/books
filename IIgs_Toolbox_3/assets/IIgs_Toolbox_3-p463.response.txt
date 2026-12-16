@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 463
+folio: "44-7"
+---
+
+**leakTblPtr** Pointer to a structure that defines the colors to be covered. The structure contains a count word, indicating the number of color entries in the table, and a color entry for each color to be leaked. Each color entry contains the offset into the color table for that color. Valid values in 640 pure mode range from 0 through 3, inclusive; for 320 mode and 640 dithered mode valid values range from 0 through 15, inclusive.
+
+:::{record}
+- ["$00", word, count, "Count of color entries to follow"]
+- ["$02", word, colorEntries, "Offset into color table for each color"]
+:::

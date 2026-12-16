@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 529
+folio: "45-57"
+---
+
+:::{errors}
+$1E03 | resNoConverter | No converter routine found for<br>resource type.
+$1E06 | resNotFound | Specified resource not found.
+GS/OS errors | | Returned unchanged.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal Long LoadResource (resourceType,
+            resourceID);
+
+Word       resourceType;
+Long       resourceID;
+:::

@@ -1,0 +1,14 @@
+sequence   The sequence parameteris a handleto the phrase to be executed by
+           the Note Sequencer. The handle passed in sequence should be locked.
+           If the Note Sequenceris running in interrupt mode,as specified by the
+           mode parameter of the SeqSt art Upcall, then the Note Sequencer
+           will simply start interpreting seqltems. If, however, the mode
+           parameter specified that the Note Sequencerstart up in step mode,
+           then the StartSeq call must be followed bya series of calls to
+           StepSeqto play the seqltemsindividually.
+
+
+
+
+                                                    Chapter 40 Note Sequencer      40-57
+

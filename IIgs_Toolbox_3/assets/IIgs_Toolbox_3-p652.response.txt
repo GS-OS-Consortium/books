@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 652
+folio: "49-34"
+---
+
+:::{record} 
+- ["$38", long, textRef, ""]
+- ["$3C", long, textLength, ""]
+- ["$40", long, maxChars, ""]
+- ["$44", long, maxLines, ""]
+- ["$48", word, maxCharsPerLine, ""]
+- ["$4A", word, maxHeight, ""]
+- ["$4C", long, colorRef, ""]
+- ["$50", word, drawMode, ""]
+- ["$52", long, filterProcPtr, ""]
+:::
+
+**pCount** Number of parameter fields to follow. Valid values lie in the range from 7 to 23. The value of this field does not include pCount itself.
+
+**ID** Unique ID for TextEdit controls. Your application sets this field and can use it to identify a particular TextEdit record uniquely.
+
+**boundsRect** Boundary rectangle for the TextEdit record. This rectangle contains the entire record, including its scroll bars and outline. If you set the lower-right corner of this rectangle to (0,0), TextEdit uses the lower-right corner of the window that contains the record as a default. Note that this rectangle must be large enough to display completely a single character in the largest allowed font.
+
+**procRef** Type of control. Must be set to $85000000.
+
+**flags** Control flags for the TextEdit record. Defined bits for flags are as follows:
+
+**Reserved** bits 15–8 Must be set to 0.
+
+**fCtlInvis** bit 7 0 = Visible, 1 = Invisible.
+
+**Reserved** bits 6–0 Must be set to 0.

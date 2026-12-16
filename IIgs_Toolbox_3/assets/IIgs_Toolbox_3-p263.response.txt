@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 263
+folio: "37-19"
+---
+
+:::{record}
+- [word, alwaysCallmChoose, "bit 8<br>Causes the Menu Manager to call a custom menu defProc mChoose routine even when the pointer is not in the menu rectangle (supports tear-off menus).<br>0 = Do not always call mChoose routine<br>1 = Always call mChoose routine"]
+- [byte, disabled, "bit 7<br>Enables or disables the menu.<br>0 = Menu enabled<br>1 = Menu disabled"]
+- [byte, Reserved, "bit 6<br>Must be set to 0."]
+- [byte, XOR, "bit 5<br>Controls how selection highlighting is performed.<br>0 = Do not use XOR to highlight item<br>1 = Use XOR to highlight item"]
+- [byte, custom, "bit 4<br>Indicates whether the menu is custom or standard.<br>0 = Standard menu<br>1 = Custom menu"]
+- [byte, allowCache, "bit 3<br>Controls menu caching.<br>0 = Do not cache menu<br>1 = Menu caching allowed"]
+- [byte, Reserved, "bits 2–0<br>Must be set to 0."]
+- [long, menuTitleRef, "Reference to the title string of the menu. The titleRefType bits in menuFlag indicate whether menuTitleRef contains a pointer, a handle, or a resource ID. If menuTitleRef is a pointer, then the title string must be a Pascal string. Otherwise, the Menu Manager can retrieve the string length from control information in the handle."]
+- [long, itemRefArray, "Array of references to the items in the menu. The itemRefType bits in menuFlag indicate whether the entries in the array are pointers, handles, or resource IDs. Note that all array entries must contain the same reference type. The last entry in the array must be set to $00000000."]
+:::

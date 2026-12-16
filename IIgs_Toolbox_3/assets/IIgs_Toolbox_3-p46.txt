@@ -1,0 +1,25 @@
+ACE housekeeping routines
+
+These routines allow you to start and stop the ACE tools and to obtain status information
+about the toolset.
+
+
+
+ACEBootInit           $011D
+
+Performs anyinitializations of the ACE tools that are necessary at boottime.
+
+
+A Warning          Applications must not make this call. a
+
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+Errors             None
+
+C                  extern pascal void ACEBootInit ();
+
+
+
+
+ 274     Apple Ics Toolbox Reference, Volume 3
+

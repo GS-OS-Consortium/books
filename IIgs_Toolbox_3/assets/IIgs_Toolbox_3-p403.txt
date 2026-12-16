@@ -1,0 +1,23 @@
+StopInts         $141A
+
+Disables Note Synthesizer and Note Sequencerinterrupts.
+
+If the Note Sequenceris started up, andinterrupts are enabled, the Note Synthesizercalls
+the Note Sequencerinterrupt handler wheneveran interrupt occurs. When no notes are
+being played, the overhead involvedin this processing is unnecessary, so StopInts
+provides a way to cause the Note Synthesizer not to service the interrupts. To restart
+interrupt processing, use the Start Ints call.
+The startSeqcall starts interrupt processing automatically, and the seqshut Down
+automatically halts it. No other Note Sequencercalls affect interrupt processing except
+StopInts, StartInts, and SeqShutDown.
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+Errors             None
+
+C                  extern pascal void StopInts();
+
+
+
+
+                                                               Chapter 40 Note Sequencer   40-61
+

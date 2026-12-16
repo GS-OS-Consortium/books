@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 110
+folio: "28-50"
+---
+
+### Check box control template
+
+Figure 28-4 shows the template that defines a check box control.
+
+:::{record} Control template for check box controls
+:label: fig-control-template-for-check- box-controls
+- ["$00", word, pCount, "Parameter count for template: 8, 9, or 10"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "checkBoxControl = $82000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, titleRef, "Reference to title of box"]
+- ["$1E", word, initialValue, "Initial box setting: 0 for clear, 1 for checked"]
+- ["$20", long, colorTableRef, "Reference to color table for control (optional)"]
+- ["$24", three words, keyEquivalent, "Keystroke equivalent data (optional)"]
+:::
+
+Defined bits for `flag` are
+
+**Reserved** bits 15–8 Must be set to 0.
+
+**ctlInvis** bit 7 0 = Visible, 1 = Invisible.
+
+**Reserved** bits 6–0 Must be set to 0.

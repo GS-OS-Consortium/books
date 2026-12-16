@@ -1,0 +1,34 @@
+New features of the Desk Manager
+
+It is now possible for a new desk accessory (NDA) to support a modal dialog box. When
+an NDAis selected, it returns a pointerto its window. The Desk Managersavesthis pointer
+and marks the NDAas selected. The current version of the Desk Manager checks the
+retumed windowpointer.If its value is 0 Cif it is a null pointer), the Desk Manager does
+not mark the NDA as selected. Subsequentattempts to select the NDA simply select the
+open window until the NDAis deselected. A programmercan therefore write an NDAthat
+opens a modal dialog box when the NDAis selected. When the dialog boxis closed, the
+NDA can be selected again without having been explicitly deselected.
+
+
+
+Scrollable CDA menu
+
+Theclassic desk accessory (CDA) menuis nowscrollable. Previously, the menu held a
+maximum of 13 commands in fixed display. Now, up to 249 desk accessories can be
+installed and displayed.
+Scrolling takes place only on systems with 14 or more CDAs installed. When the menuis
+scrollable, the system displays a more message (@@@ more #@¢@) at eachscrollable end
+of the menu.Thatis, if there are additional commands abovethose currently visible, the
+more message appearsat the top of the menu. Similarly, if there are more commands
+below those currently visible, a more message appears at the bottom of the menu.
+Messages may beplaced at both the top and bottom of the menu, if appropriate.
+The new menu behaves somewhatdifferently from the old one. When the user returns to
+the CDA menufrom an accessory, the nameof that accessory is highlighted (previously,
+the Control Panel entry was highlighted). In addition, the user can no longer wrap from the
+bottom of the menutothe top,or vice versa.
+
+
+
+
+ 29-2    Apple IIGs Toolbox Reference, Volume 3
+

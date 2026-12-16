@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 168
+folio: "28-108"
+---
+
+Valid values for `ctlMoreFlags` are
+
+`fCtlTarget`                  bit 15        Must be set to 0.
+`fCtlCanBeTarget`           bit 14        Must be set to 0.
+`fCtlWantEvents`             bit 13        Must be set to 1 if the pop-up menu has any
+                                          keystroke equivalents defined.
+`fCtlProcRefNotPtr`           bit 12        Must be set to 1.
+`fCtlTellAboutSize`           bit 11        Must be set to 0.
+`Reserved`                    bits 10–5     Must be set to 0.
+`Color table reference`       bits 4–3      Defines type of reference in `colorTableRef`
+                                          (the color table for a menu is described in
+                                          Chapter 13, “Menu Manager,” in Volume 1 of the
+                                          *Toolbox Reference*).
+                                          00 = Color table reference is by pointer
+                                          01 = Color table reference is by handle
+                                          10 = Color table reference is by resource ID
+                                          (resource type of `rCtlColorTbl`, $800D)
+                                          11 = Invalid value
+`fMenuDefIsText`              bit 2         Defines type of data referred to by `menuRef`.
+                                          0 = `menuRef` is a reference to a menu template
+                                          (See Chapter 13, “Menu Manager,” in Volume 1
+                                          of the *Toolbox Reference* for details on format
+                                          and content of a menu template.)
+                                          1 = `menuRef` is a pointer to a text stream in
+                                          `NewMenu` format (Again, see Chapter 13, “Menu
+                                          Manager,” in Volume 1 of the *Toolbox Reference*
+                                          for details.)
+`Menu reference`              bits 1–0      Defines type of menu reference in `menuRef` (if
+                                          `fMenuDefIsText` is set to 1, then these bits
+                                          are ignored).
+                                          00 = Menu reference is by pointer
+                                          01 = Menu reference is by handle
+                                          10 = Menu reference is by resource ID (resource
+                                          type of `rMenu`, $8009)
+                                          11 = Invalid value
+
+`ctlRect`             Defines the boundary rectangle for the pop-up menu and its title,
+                    before the menu has been selected by the user. The Menu Manager
+                    calculates the lower-right coordinates of the rectangle for you if you
+                    specify those coordinates as (0,0).
+
+`ctlValue`            Contains the item number of the currently selected item.

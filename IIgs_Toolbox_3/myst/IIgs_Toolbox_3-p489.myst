@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 489
+folio: "45-17"
+---
+
+#### Resource map
+
+The resource map provides indexes to the resources stored in the resource file; Figure 45-4 shows the layout of the resource map.
+
+:::{record} Resource map (MapRec)
+:label: fig-45-4
+- ["$00", long, mapNext, "Handle to resource map of next resource file in the search chain. Set to NIL if last file in chain. This field is valid only when the map is in memory."]
+- ["$04", word, mapFlag, "Contains control flags defining the state of the resource file.<br>**Reserved** bits 15–2 Set to 0.<br>**mapChanged** bit 1 Indicates whether the resource map has been modified and must therefore be written to disk when the file is closed.<br>0 = Map not changed<br>1 = Map changed<br>**Reserved** bit 0 Set to 0."]
+- ["$06", long, mapOffset, ""]
+- ["$0A", long, mapSize, ""]
+- ["$0E", word, mapToIndex, ""]
+- ["$10", word, mapFileNum, ""]
+- ["$12", word, mapID, ""]
+- ["$14", long, mapIndexSize, ""]
+- ["$18", long, mapIndexUsed, ""]
+- ["$1C", word, mapFreeListSize, ""]
+- ["$1E", word, mapFreeListUsed, ""]
+- ["$20", four words, mapFreeList, "Array of resource free blocks"]
+- ["$xx", word, mapIndex, "Array of resource reference records"]
+:::

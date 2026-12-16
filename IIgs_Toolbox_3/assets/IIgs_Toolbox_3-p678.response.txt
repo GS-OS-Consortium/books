@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 678
+folio: "49-60"
+---
+
+#### TextBlock
+
+Contains the actual text for the record. The `TextBlock` substructure defines a linked list that stores the text. A `TextList` substructure within the `TERecord` contains access information into the chain of `TextBlock`s for the TextEdit record. The `TextBlock` chain stores the text for the TextEdit record in sequential order. That is, the first `TextBlock` contains the first block of text, the second `Text Block` contains the next block of text, and so on. The size of each of these `TextBlock` handles must be a multiple of 256 ($100), plus 16 ($10) (for example, 272 [$110], 528 [$210], and so on). Figure 49-13 shows the layout of the `TextBlock` structure.
+
+:::{figure} figures/figure-49-13.png
+:label: fig-49-13
+TextBlock layout
+:::
+
+:::{record} TextBlock layout
+:label: record-textblock-layout
+- ["$00", long, nextHandle, "Handle to the next `TextBlock` in the chain of blocks for this text record. A value of NIL indicates the end of the chain."]
+- ["$04", long, prevHandle, "Handle to the previous `TextBlock` in the chain of blocks for this text record. A value of NIL indicates the beginning of the chain."]
+- ["$08", long, textLength, "The number of text bytes stored at `theText`."]
+- ["$0C", word, flags, "Reserved."]
+- ["$0E", word, Reserved, ""]
+- ["$10", four words, theText, "Text for the record. The `textLength` field specifies the length of this array."]
+:::

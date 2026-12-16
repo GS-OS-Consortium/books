@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 378
+folio: "40-36"
+---
+
+```
+Pattern2          dc          i4'0'                         ; pattern header
+                  dc          i4'T2+Note+G4+Chord+127'      ; note on
+                  dc          i4'Note+Half'                 ; filler note
+                  dc          i4'Delay+T2+Qtr+Note+F4+127'
+                  dc          i4'Delay+T3+Qtr+Note+D4+127'
+                  dc          i4'T3+Note+G4+Chord+127'      ; note off
+                  dc          i4'2'                         ; all notes off
+                  dc          i4'$FFFFFFFF'                 ; terminator
+
+                  End
+```

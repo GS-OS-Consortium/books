@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 563
+folio: "47-9"
+---
+
+#### Generator
+
+Each generator used by the Sound Tool Set is actually a pair of DOC oscillators, usually operating in swap mode when used by the Sound Tool Set. In swap mode the two oscillators alternate playing and halting, with one oscillator playing while the other is halted. When one oscillator reaches the end of its current waveform, it stops playing and the other oscillator takes over, until it reaches the end of its waveform and the first oscillator takes over again.
+
+#### Voice
+
+A voice is a single audio signal that can be independently controlled. A synthesizer that can play eight notes at one time is normally said to have eight voices.
+
+#### Sample rate
+
+A waveform is stored in the {iigs}`Apple IIGS` computer’s memory as some number of digital samples of a sound. The number of samples that the {iigs}`Apple IIGS` computer plays each second is referred to as the **sample rate**. The sample rate of the DOC is fixed by the number of oscillators that are enabled, that is, by the value of register $E1 on the DOC. The sample rate depends only upon this value; changing other parameters does not affect sample rate. The sample rate is determined by the formula
+
+$$S = \frac{\left(\frac{C}{8}\right)}{(O + 2)}$$
+
+where
+- S is the sample rate
+- C is the input clock rate, which is always 7.159 MHz
+- O is the number of oscillators enabled (32 is standard)
+
+The default sample rate, with all 32 oscillators enabled, is about 26.31985 kHz; that is, the {iigs}`Apple IIGS` computer, operating at its default sample rate, plays about 26,320 samples per second. It is possible to generate higher sampling rates by reducing the number of enabled oscillators. However, the low-pass filter on the {iigs}`Apple IIGS` computer is a 5-pole Chebyshev active filter with a roll-off at 10 kHz. Consequently, higher sampling rates may not result in higher perceived sound quality.

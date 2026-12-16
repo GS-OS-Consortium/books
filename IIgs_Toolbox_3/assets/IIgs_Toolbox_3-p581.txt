@@ -1,0 +1,46 @@
+Custom item-drawing routines
+
+Some new StandardFile calls allow you to specify custom item-drawing routines. These
+routines give you the opportunity to create highly customized displays ofitemsinfile
+lists. The Standard File Operations Tool Set handles item dimming andselecting.
+On entry to the custom item-drawing routine, the Standard File Operations Tool Set
+formats the stack as follows:
+
+        Previous contents
+
+    —     memRectPtr -                  Long—Pointer to the memberrectangle
+
+    —      memberPtr        -           Long—Pointer to the member record
+
+    -     controlHndl       -           Long—Handle to thelist control
+
+            Reserved                    Block—Reserved data for Standard File—24 bytes
+
+   - itemDrawPtr -                      Long—Pointer to item draw record
+
+   -      returnAddr       -            Block—RTL address—3 bytes
+
+                                        <—SP
+
+itemDrawPtr            Pointer to a record formatted as follows:
+
+         0             count           | Byte—Length of nameSt ring,in bytes
+             I                         J
+         $01 .    nameString           . Array—count bytes offile name
+
+count +1 }-        fileType        — Word—File type
+count +3                           —
+             —      auxType        -—; Long—Auxiliary file type
+
+
+
+
+                       The routine must removethis pointer from the stack before returning
+                       to the Standard File Operations Tool Set. The custom item-drawing
+                       routine should not change anyof the other information on the stack.
+
+
+
+
+                                           Chapter 48 Standard File Operations Tool Set Update   48-5
+

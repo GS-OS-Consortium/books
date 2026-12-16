@@ -1,0 +1,44 @@
+;
+3; Definition of a pop-up menu control         (and its menu)
+
+
+PopUpMenu      dc.B    '$SPopUpMenu: \N6', $00
+               dc.B    '--Selection 1\N259',$00
+               dc.B    '~-~Selection 2\N260',$00
+               dc.B    '--Selection 3\N261',$00
+               dc.B    '--Selection 4\N262',$00
+               de.b
+
+
+PopUp          dc.w 9
+               dc.L 8
+               dc.w 25,140, 40, 380
+               dc.L popUpControl
+               dc.w 0
+               dc .w fCctlProcRefNotPtr+fMenuDefIsText
+              dc.L 0
+              dc.w 100
+              dc.L PopUpMenu
+              dc.w 259                    ;    initial value
+ e
+eo
+
+ e
+ce   Definition of an    icon button control
+.
+4
+
+IconButtonTitle
+              str     'Icon Button'
+
+
+Icon          dc.w 0                      7black-and-white icon
+              dc.w 200
+              dc.w 10                     zicon height in pixels
+              dc.w 40                     zicon width in pixels
+
+
+
+
+                                                Chapter 28   Control Manager Update   28-85
+

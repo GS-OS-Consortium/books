@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 167
+folio: "28-107"
+---
+
+Valid values for `ctlFlag` are
+
+:::{grid}
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+fType2PopUp | bit&nbsp;6 | Indicates type of pop-up menu.<br>0 = Draw normal pop-up menu<br>1 = Draw pop-up menu with white space (type 2)
+fDontHiliteTitle | bit&nbsp;5 | Controls highlighting of the control title.<br>0 = Highlight title<br>1 = Do not highlight title
+fDontDrawTitle | bit&nbsp;4 | Indicates whether the Control Manager is to draw the menu title.<br>0 = Draw the title<br>1 = Do not draw the title
+fDontDrawResult | bit&nbsp;3 | Indicates whether result is shown.<br>0 = Draw the result<br>1 = Do not draw the result in the result area after a selection
+fInWindowOnly | bit&nbsp;2 | Controls how much the pop-up menu can expand; this is particularly relevant to type 2 pop-up menus (see Chapter 37, “Menu Manager Update,” for details on type 2 pop-up menus).<br>0 = Allow the pop-up menu to expand to the size of the screen<br>1 = Keep the pop-up menu in the current window
+fRightJustifyTitle | bit&nbsp;1 | Controls title justification.<br>0 = Left-justify the title<br>1 = Right-justify the title; note that if the title is right justified, then the control rectangle is adjusted to eliminate unneeded pixels (see Figure 28-12) and the value for `titleWidth` is also adjusted
+fRightJustifyResult | bit&nbsp;0 | Controls result justification.<br>0 = Left-justify the selection `titleWidth` pixels from the left of the pop-up rectangle<br>1 = Right-justify the selection
+:::

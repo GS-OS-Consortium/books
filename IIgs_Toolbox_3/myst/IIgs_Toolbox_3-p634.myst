@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 634
+folio: "49-16"
+---
+
+### Generic filter procedure
+
+TextEdit provides a facility whereby your application can supply special logic to replace some of the standard TextEdit routines. The program code that uses this facility is called a *generic filter procedure*. The generic filter procedure is, in turn, made up of several routines that address particular TextEdit processing requirements. At present, generic filter routines can provide three functions:
+
+* erasing rectangles in the display port
+* erasing rectangles in the off-screen TextEdit buffer
+* updating the TextEdit record screen display
+
+The `filterProc` field of the `TERecord` contains a pointer to the generic filter procedure. If this field has a non-NIL value, TextEdit calls the filter procedure to perform the activities just mentioned. You set this pointer by specifying the appropriate value in the `filterProcPtr` field of the `TEParamBlock` passed to `{call}`TENew`` (or `{call}`NewControl2``) when you create the TextEdit record. TextEdit then loads the `filterProc` field of the `TERecord` from this value.
+
+The routines in the filter procedure must adhere to the following rules:
+
+* The routine must preserve the direct-page and data bank registers and must return in full native mode.
+* All entry and exit parameter and status fields must be passed through the appropriate `TERecord`.
+* Filter routines must not issue TextEdit tool calls, move memory, or cause memory to be moved.
+* Any application-specific routine messages must have message numbers greater than $8000—TextEdit reserves all message number values in the range from $0000 through $7FFF.
+
+TextEdit invokes the generic filter procedure in full native mode by executing a `JSL`. On entry to the filter procedure, the stack is formatted as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [long, teH, "Handle to the appropriate TERecord"]
+- [word, message, "Message number indicating action to take"]
+- [three bytes, [RTL, RTL, RTL], "Return address"]
+- sp
+:::

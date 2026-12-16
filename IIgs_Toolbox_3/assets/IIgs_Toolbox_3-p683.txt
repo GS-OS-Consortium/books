@@ -1,0 +1,36 @@
+ TEVersion           $0422
+
+Retrieves the TextEdit version number. This call returns valid information if TextEdit has
+been loaded; the tool set need not be active. The versionInfo result contains the
+information in the standard format defined in Appendix A, “Writing Your Own ToolSet,”
+in Volume2 of the Toolbox Reference.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space               Word—Spacefor result
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+
+         versionInfo             Word—TextEdit version number
+                                 <—SP
+
+
+
+Errors               None
+
+Cc                   extern pascal Word TEVersion();
+
+
+
+
+                                                             Chapter 49 TextEdit Tool Set    49-65
+

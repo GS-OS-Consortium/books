@@ -1,0 +1,38 @@
+PrGetDocName                $3613
+
+Returnsa pointer to the current documentnamestring for your document. Use the
+PrSetDocNametoolcall to set or change the documentname.
+
+Note that there is only one active document namefor the system at any given time. Your
+application must correctly manage this name in the context of the documentbeing
+printed.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -       Long—Spacefor result
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+       ~ docNamePtr -               Long—Pointer to document namestring (Pascal string)
+                                    <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Pointer PrGetDocName();
+
+
+
+
+42-4      Apple IIGs Toolbox Reference, Volume 3
+

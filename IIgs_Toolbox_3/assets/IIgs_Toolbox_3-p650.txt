@@ -1,0 +1,17 @@
+theStyleList     List of all uniquestyles for the text record. The TESt yle structures
+                 are embeddedin the TEFormat structureat this location. Each
+                 TESty1e structure must define a unique style—there must be no
+                 duplicate style entries. To apply the samestyle to multiple blocks of
+                 text, you should create additional st yleItems for each block of
+                 text and makeeachitem refer to the samestylein this array.
+numberOfStyles
+                 The numberof St yleItems contained in theStyles.
+
+theStyles        Array of StyleItems specifying which styles (stored in
+                 theStyleList) apply to which text in the TextEdit record.
+
+
+
+
+49-32   Apple IIcs Toolbox Reference, Volume 3
+

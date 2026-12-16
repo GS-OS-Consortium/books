@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 593
+folio: "48-17"
+---
+
+Prompt320
+```
+      dc.w   8                           ;item #
+      dc.w   03,05,12,255                ;drect
+      dc.w   StatText+tItemDisable       ;type
+      dc.l   0                           ;item descriptor (text passed)
+      dc.w   0                           ;size of string
+      dc.w   0                           ;bit flags
+      dc.l   0                           ;color table (0 = default)
+```

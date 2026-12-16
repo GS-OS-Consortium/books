@@ -1,0 +1,20 @@
+MidiReset                      Called only when the system is reset—must notbecalled
+                               by an application
+MidiStatus                     Returns the operational status of the MIDI ToolSet
+
+MIDItool calls
+
+MidiClock                      Controls operation of the optional time-stamp clock
+MidiControl                    Performs 18 MIDI control functions
+MidiDevice                     Selects, loads, and unloads MIDI device drivers
+MidilInfo                      Returns current operational information about the MIDI
+                               Tool Set
+MidiReadPacket                 Reads MIDI data from the tool set's internal buffers
+                               into a specified memory location
+MidiWritePacket                Queues MIDI data for output
+
+
+
+
+ 384     Apple Ics Toolbox Reference, Volume 3
+

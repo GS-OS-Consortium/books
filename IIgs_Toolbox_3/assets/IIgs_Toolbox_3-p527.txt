@@ -1,0 +1,20 @@
+Errors        $1E03      resNoConverter                  No converter routine found for
+                                                         resource type.
+              $1E06     resNotFound                      Specified resource not found.
+              GS/OSerrors                                Retumed unchanged.
+              extern pascal Long LoadAbsResource (loadAddress,
+                            maxSize,     resourceType,         resourceID);
+
+              Word          resourceType;
+              Long          loadAddress,      maxSize,        resourceID;
+
+loadAddress   Specifies the memory location at which the Resource Manageris to
+              load the resource. If your program passes a NIL value, the Resource
+              Manageruses the address stored in the resHand1e field ofthe
+              appropriate entry in the resource index.
+
+
+
+
+                                                          Chapter 45 Resource Manager     45-55
+

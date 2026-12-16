@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 66
+folio: "28-6"
+---
+
+The Control Manager handles resources differently according to the relative permanence of the data. For temporary information, the Control Manager loads the resource, uses the data, and then frees the resource (using the {call}`ReleaseResource` tool call). For permanent information, the Control Manager loads the resource each time the resource is accessed. Such resources should be unlocked and unpurgeable.
+
+The current version of the {iigs}`Apple IIGS` system software keeps the control definition procedure for icon button controls in the system resource file. In the future, the system may store other definition procedures in this resource file. Consequently, you should ensure that the Resource Manager can reach the system resource file in any resource search path you set up (see Chapter 45, “Resource Manager,” for more information on the resource file search path).
+
+### New and changed controls
+
+The Control Manager now supports more standard control types. In addition to the original standard controls (buttons, check boxes, radio buttons, size boxes, and scroll bars), the Control Manager now supports the following controls:
+
+- **Static text controls** display text messages in a rectangle that you define. The displayed text supports word wrap and character styling. This text cannot be edited by the user.
+- **Picture controls** draw a picture into a defined rectangle.
+- **Icon button controls** allow you to present an icon as part of a button control. A defined icon is displayed within the bounds of the rectangle that represents the button control on the screen. Icon buttons include support for keyboard equivalents.
+- **LineEdit controls** allow the user to enter single-line items.
+- **TextEdit controls**, supported by the new TextEdit tool set (see Chapter 49, “TextEdit Tool Set,” in this book), allow the user to edit text within a defined rectangle, which can extend beyond a single line.
+- **Pop-up menu controls** support scrolling lists of possible selection options that appear when the user selects the control.
+- **List controls** display scrollable lists of items.

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 160
+folio: "28-100"
+---
+
+#### LineEdit control record
+
+Figure 28-22 shows the format of the control record for LineEdit controls.
+
+:::{record} LineEdit control record
+:label: fig-28-22
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", long, ctlRect, "Rectangle—Control boundary rectangle"]
+- ["$10", byte, ctlFlag, "Control visibility"]
+- ["$11", byte, ctlHilite, "Highlighting"]
+- ["$12", word, ctlValue, "Not used; must be set to 0"]
+- ["$14", long, ctlProc, "editLineControl=$83000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Handle to LineEdit edit record"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Not used; must be set to 0"]
+- ["$28", three bytes, ctlReserved, "Block, $10 bytes—Not used; must be set to 0"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::
+
+Valid values for `ctlFlag` are
+
+**ctlInvis** | bit 7 | 0 = Visible, 1 = Invisible.
+**Reserved** | bits 6–0 | Must be set to 0.

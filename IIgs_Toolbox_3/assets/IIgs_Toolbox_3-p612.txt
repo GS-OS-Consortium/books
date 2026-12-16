@@ -1,0 +1,43 @@
+SFPPutFile2               $1117
+
+Displays a custom Save File dialog box and returns information aboutthefile
+specification entered by the user. This call performs the same function as SFPPutFile,
+but uses class 1 GS/OScalls, allowing the user to specify a full filename. In addition,this
+call does not support the maxLen parameter provided in SFPPutFile. This parameter
+allowed the calling program tolimit the filename length.
+
+Parameters
+
+Stack before call
+
+        Previous contents
+
+             whereX                    Word—x coordinate of upper-left corner of dialog box
+             whereY                    Word—y coordinate of upper-left corner of dialog box
+    —     itemDrawPtr -                Long—Pointer to item-drawing routine; NIL for none
+         promptRefDesc                 Word—Typeof reference in promptRef
+    -      promptRef        -          Long—Referenceto Pascal string for file prompt
+         origNameRefDesc               Word—Typeof reference in origNameRef
+    -     origNameRef -                Long—Reference to GS/OSclass 1 input string with default name
+
+    - dialogTempPtr —-                 Long—Pointer to dialog box template
+
+    — dialogHookPtr -                  Long—Pointer to routine to handle item hits
+
+    -         replyPtr      —-         Long—Pointer to new-style reply record
+                                       <—SP
+
+Stack after call
+
+         Previous contents |
+                                 |     <—SP
+
+Errors                   $1701       badPromptDesc             Invalid promptRefDesc value.
+                         $1702       badOrigNameDesc           Invalid origNameRefDescvalue.
+                         $1704       badReplyNameDesc          Invalid nameRe fDesc value in
+                                                               the reply record.
+                         $1705       badReplyPathDesc          Invalid pat hRefDesc value in
+                                                               the reply record.
+                         GS/OSerrors                           Returned unchanged.
+ 48-36     Apple Ics Toolbox Reference, Volume3
+

@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 798
+folio: "52-24"
+---
+
+Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, subType, "Type of custom substitution strings"]
+- [long, subStringsPtr, "Pointer to substitution array"]
+- [long, srcStringPtr, "Pointer to source string"]
+- [word, srcSize, "Length of source string pointed to by srcStringPtr"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, stringHandle, "Handle to result string"]
+- sp
+:::
+
+:::{errors}
+$0E04 | compileTooLarge | Compiled text is larger than 64 KB.
+:::
+
+:::{c}
+extern pascal Handle CompileText (subType,
+            subStringsPtr, srcStringPtr, srcSize);
+
+Word        subType, srcSize;
+Pointer     subStringsPtr, srcStringPtr;
+:::
+
+**subType:** Indicates the type of strings stored in the substitution array pointed to by *subType*.
+
+:::{grid}
+0 | C strings
+1 | Pascal strings
+:::
+
+Note that this field is ignored if your program uses no custom substitution strings.

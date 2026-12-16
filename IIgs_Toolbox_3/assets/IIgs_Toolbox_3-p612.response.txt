@@ -1,0 +1,42 @@
+---
+pdf_page: 612
+folio: "48-36"
+---
+
+::::{routine} $1117 SFPPutFile2
+Displays a custom Save File dialog box and returns information about the file specification entered by the user. This call performs the same function as SFPPutFile, but uses class 1 GS/OS calls, allowing the user to specify a full filename. In addition, this call does not support the maxLen parameter provided in SFPPutFile. This parameter allowed the calling program to limit the filename length.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whereX, "x coordinate of upper-left corner of dialog box"]
+- [word, whereY, "y coordinate of upper-left corner of dialog box"]
+- [long, itemDrawPtr, "Pointer to item-drawing routine; NIL for none"]
+- [word, promptRefDesc, "Type of reference in promptRef"]
+- [long, promptRef, "Reference to Pascal string for file prompt"]
+- [word, origNameRefDesc, "Type of reference in origNameRef"]
+- [long, origNameRef, "Reference to GS/OS class 1 input string with default name"]
+- [long, dialogTempPtr, "Pointer to dialog box template"]
+- [long, dialogHookPtr, "Pointer to routine to handle item hits"]
+- [long, replyPtr, "Pointer to new-style reply record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1701 | badPromptDesc | Invalid promptRefDesc value.
+$1702 | badOrigNameDesc | Invalid origNameRefDesc value.
+$1704 | badReplyNameDesc | Invalid nameRefDesc value in the reply record.
+$1705 | badReplyPathDesc | Invalid pathRefDesc value in the reply record.
+GS/OS errors | | Returned unchanged
+:::
+::::

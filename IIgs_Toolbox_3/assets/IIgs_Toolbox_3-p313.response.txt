@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 313
+folio: "38-37"
+---
+
+::::{routine} $0B03 miSetErrVec
+Sets the real-time error vector. The *arg* parameter contains the address of a service routine in the application. The MIDI Tool Set calls this routine in the event of a MIDI real-time error. A value of 0 in the parameter disables the service routine. See “MIDI Tool Set Service Routines” earlier in this chapter for more information on the real-time error routine.
+
+:::{errors}
+None
+:::
+::::
+
+::::{routine} $0C03 miSetInBuf
+Sets the MIDI input buffer. The *arg* parameter contains a pointer to a 6-byte record. The fields of this record are
+
+:::{record}
+- ["$00", word, bufSize, "Size of input buffer (in bytes)"]
+- ["$02", long, bufPtr, "Pointer to buffer"]
+:::
+
+If the *bufPtr* parameter is set to 0, the MIDI Tool Set will allocate the input buffer. If the *bufSize* parameter is set to 0, the MIDI tools will allocate a buffer 8 KB in size. Note that these parameters are independent; your program may set either one of them to 0. If the application allocates the buffer, it must be nonpurgeable, must exist in a fixed location, and must not cross bank boundaries. The size must be greater than or equal to 32 bytes and less than or equal to 32 KB.
+
+:::{errors}
+$2002 | miArrayErr | Array was an invalid size.
+Memory Manager errors | | Returned unchanged.
+:::
+::::

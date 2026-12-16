@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 1030
+folio: "G-94"
+---
+
+```pascal
+procedure DrawThisWindow;
+           begin
+                   DrawControls(GetPort);
+           END;
+```
+
+```pascal
+{ ******************************************************* }
+{                                                         }
+{ DoCloseTop                                              }
+{                                                         }
+{ This routine closes the topmost window. We do a little work to }
+{ prevent the main window from being closed.              }
+{                                                         }
+{ ******************************************************* }
+procedure DoCloseTop;
+           var
+                   k : integer;
+                   TempWin : GrafPortPtr;
+
+           begin
+                   { Get the front window into a local variable }
+                   TempWin := FrontWindow;
+
+                   { Start the count at 1 since we never close the main window }
+                   k := 1;
+
+                   { Find the window entry, close the window, and zero the }
+                   { entry repeat }
+
+                             if TempWin = WindowList[k] then
+                                      begin
+                                              CloseWindow(TempWin);
+                                              WindowList[k] := NIL;
+                                              k := NumWindows;
+                                      end
+                             else
+                                      k := k+1;
+                   until k >= NumWindows;
+           end;
+```

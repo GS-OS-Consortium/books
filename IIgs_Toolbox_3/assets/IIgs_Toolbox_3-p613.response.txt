@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 613
+folio: "48-37"
+---
+
+:::{note}
+The GS/OS `bufferTooSmall` error can occur if the output strings you supply in the reply record are too small to receive the resulting filename string. In this case, the buffer will contain as many name characters as would fit, and the length word will contain the name length that the Standard File Operations Tool Set tried to return.
+:::
+
+**C**
+
+```c
+extern pascal void SFPPutFile2 (whereX, whereY,
+               itemDrawPtr, promptRefDesc, promptRef,
+               origNameRefDesc, origNameRef,
+               dialogTempPtr, dialogHookPtr, replyPtr);
+
+Pointer     itemDrawPtr, dialogTempPtr, dialogHookPtr,
+            replyPtr;
+Word        whereX, whereY, promptRefDesc,
+            origNameRefDesc;
+Long        promptRef, origNameRef;
+```
+
+**itemDrawPtr** Pointer to a custom item-drawing routine, as described in "Custom Item-Drawing Routines" earlier in this chapter
+
+**promptRefDesc** The type of reference in *promptRef*.
+
+:::{grid}
+$0000 | Reference in *promptRef* is a pointer to a Pascal string
+$0001 | Reference in *promptRef* is a handle of a Pascal string
+$0002 | Reference in *promptRef* is the resource ID of a Pascal string
+:::
+
+**origNameRefDesc** The type of reference in *origNameRef*.
+
+:::{grid}
+$0000 | Reference in *origNameRef* is a pointer to a GS/OS class 1 input string
+$0001 | Reference in *origNameRef* is a handle to a GS/OS class 1 input string
+$0002 | Reference in *origNameRef* is the resource ID to a GS/OS class 1 input string
+:::
+
+**origNameRef** Reference to a GS/OS class 1 input string. On input to `{call}`SFPPutFile2``, this string contains the default filename for the Put operation. On output, this string contains the string confirmed by the user, which may not be the same as the default value.
+
+**dialogTempPtr, dialogHookPtr** For more information about these fields, see the discussion of the `{call}`SFPPutFile`` call in Chapter 22, "Standard File Operations Tool Set," in Volume 2 of the *Toolbox Reference*.

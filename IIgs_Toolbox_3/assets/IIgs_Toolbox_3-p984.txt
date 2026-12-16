@@ -1,0 +1,33 @@
+resource    rMenulItem   (PopUplItem3)    {
+       PopUplitem3,
+       he
+
+       0,
+
+       RefIsResource*ItemTitleRefShift+f£XOR,
+       PopUplItem3
+};
+resource rPString        (PopUplItem3,noCrossBank)      {
+       "Pop-up One:      Item 3"
+
+
+
+
+resource rControlTemplate          (PopUp2)     {
+       PopUp2,                         /* control id */
+       {80,50,0,0},                    /* control rectangle */
+       PopUpControl { {                /* control type */
+               £Type2Popup,            /* flags */
+               fctlProcRefNotPtr+RefIsResource,
+                                       /* more flags */
+               0,                      /* ref con */
+               0,                      /* title width */
+               PopUp2,                 /* menu ref */
+               PopUp2Iteml             /* initial value */
+       }}
+
+
+
+
+G-48   Apple IIGS Toolbox Reference, Volume 3
+

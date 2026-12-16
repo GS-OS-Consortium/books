@@ -1,0 +1,10 @@
+---
+title: ""
+pdf_page: 522
+folio: "45-50"
+---
+
+*fileID*       Specifies the resource file whose reference number is to be returned. This value is obtained from the {call}`OpenResourceFile` tool call. Typically, your program sets this parameter with the file ID of a particular resource file. However, this field also supports the following special values:
+
+NIL                 Returns reference number of current resource file
+$FFFF               Returns reference number of system resource file

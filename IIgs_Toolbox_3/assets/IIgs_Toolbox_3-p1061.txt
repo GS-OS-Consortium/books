@@ -1,0 +1,55 @@
+purge: To temporarily deallocate a            quoting mechanism:Special syntax
+memory block. The Memory Manager              in the commandlinethattells the shell
+purges a block bysetting its master           to interpret metacharacters literally, or
+pointer to NIL(0). All handles to the         to control the type of substitution
+pointer are still valid, so the block can     allowed in the command.
+be reconstructed quickly. Compare
+                                              RAM:See random-access memory.
+dispose.
+                                              random-access memory (RAM): The
+purgeable: A memory blockattribute,
+                                              part of the computer’s memory that
+indicating that the Memory Manager
+                                              stores information temporarily while
+may purgethe blockif it needs
+                                              you're working on it. A computerwith
+additional memory space. Purgeable
+                                              512K RAM has 512 kilobytes of memory
+blocks have different purge levels, or
+                                              available to the user. Information in
+priorities for purging; these levels are
+                                              RAM canbereferred to in an arbitrary
+set by Memory Managercalls.
+                                              or random order, hence the term
+purgeable block: A relocatable block          random-access. (As an analogy, a book
+that can be purged from the heap.             is a random-access storage device in
+                                              that it can be opened andread at any
+purge level: An attribute of a memory         point.) RAM can contain both
+block that sets its priority for purging.     application programs and your own
+A purge level of 0 meansthat the block        information. Information in RAM is
+cannot be purged.                            temporary, goneforeverif you switch
+Quagmire register: On the AppleIIcs,         the poweroff without saving it on a
+the namegiven tothe eightbits                disk or other storage medium. An
+consisting of the speed control bit and      exception is the battery RAM, which
+the shadowing bits. Although Quagmire        stores settings such as the time and
+is not a real register, the Monitor          which is powered bya battery.
+program allows you to access those           (Technically, the read-only memory
+bits as if they were in a single register.   [ROM]is also random access, and what's
+                                             called RAM should correctly be termed
+queue:A list in which entries are            read-write memory.) Compare read-
+added at one end and removedat the           only memory.
+other, causing entries to be removed
+in first-in, first-out (FIFO) order.         read-only memory (ROM): Memory
+Compare stack.                               whose contents can be read but not
+                                             changed;usedfor storing firmware.
+QuickDraw: Thepart of the toolbox            Information is placed into read-only
+that performsall graphic operations on       memory once, during manufacture.It
+the Macintosh screen.                        remains there permanently, even when
+                                             the computer’s poweris turned off.
+                                             Compare random-access memory.
+
+
+
+
+                                                                               Glossary   GL-29
+

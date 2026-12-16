@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 729
+folio: "49-111"
+---
+
+*styleDescriptor* The type of reference stored in *styleRef*.
+
+refIsPointer          $0000          *styleRef* contains a pointer to a TEFormat structure
+refIsHandle           $0001          *styleRef* contains a handle to a TEFormat structure
+refIsResource         $0002          *styleRef* contains a resource ID that can be used to
+                                     access a buffer containing the TEFormat structure
+                                     (resource type of `rStyleBlock`, $8012)
+
+*styleRef*          Reference to buffer containing style information, in TEFormat
+                  structure form. If this field is set to NIL, {call}`TEReplace` uses the first
+                  defined style in the current selection for the record and ignores
+                  *styleDescriptor*.
+
+*teH*               The TextEdit record for the operation. If your program specifies a
+                  NIL value, TextEdit works with the target TextEdit record. If there is
+                  no target record, TextEdit does nothing and returns immediately to
+                  your program.

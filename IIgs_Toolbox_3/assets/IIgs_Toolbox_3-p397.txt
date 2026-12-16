@@ -1,0 +1,38 @@
+ StartSeqRel                $151A
+
+Starts interpretation of a series of seqItems stored at the address specified by sequence.
+This call differs from Start Seq in thatit uses relative addressing from the beginning of
+the sequence. Thatis, all phrase and pattern pointers are interpreted as offsets from the
+start of the sequence, rather than as absolute addresses. As a result, coding phrases and
+patternsis easier. Following the call description you will find a code sample showing how
+to specify these relative offsets.
+
+The Note Sequenceruses the dereferenced value of sequence as the base address forall
+phrases and patterns. It does not check for overflow and does not support negative
+offsets from the specified base address.
+Parameters
+
+Stack before call
+
+
+           Previous contents
+
+       - errHndlerPtr -             Long—Pointer to error handler
+
+       — compRoutine -              Long—Pointer to completion routine
+
+       -       sequence     -       Long—Handle to sequence
+                                    <—SP
+
+Stack after call
+
+
+   |       Previous contents |
+
+                                    <—SP
+
+
+
+
+                                                               Chapter 40 Note Sequencer     40-55
+

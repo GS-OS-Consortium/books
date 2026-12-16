@@ -1,0 +1,50 @@
+StartSeq              SOFIA
+
+Starts interpretation of a series of seqItems stored at the address specified by the
+sequence parameter.
+
+Parameters
+
+Stack before call
+
+
+           Previous contents
+
+       — errHndlrRoutine -           Long—Pointerto error handler
+
+       - compkRoutine -              Long—Pointer to completion routine
+
+       -       Sequence      -       Long—Handle to sequence
+                                    <—SP
+
+Stack after call
+
+
+   |       Previous contents |
+
+                                    <—SP
+
+
+
+Errors                    $1921   nsNoneAvail              Note Synthesizer error: no
+                                                           generatoris available.
+                          $1A00   noRoomMidiErr            The Note Sequenceris tracking
+                                                           32 notes that are currently
+                                                           playing; there is no room for a
+                                                           MIDI NoteOn.
+                          $1A01   noCommandErr             The current seqItem is not valid
+                                                           in its context.
+                       $1A02      noRoomErr                The sequenceis nested more than
+                                                           twelve levels deep.
+                       $1A04      noNoteErr                Can’t find the note for a
+                                                           noteOff command.
+                       $1A05      noStartErr              The Note Sequencer was not
+                                                          started.
+                       $2004      miToolsErr              Required tools not active or
+                                                          wrong version.
+                       $2007      miNoBufErr              No MIDI output bufferis
+                                                          allocated.
+
+
+                                                               Chapter 40 Note Sequencer      40-53
+

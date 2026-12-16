@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 808
+folio: "52-34"
+---
+
+::::{routine} $5C0E ResizeWindow
+Moves, resizes, and draws the window specified by *grafPortPtr*. The *rectPtr* parameter is a pointer to the window's content region. The *hiddenFlag* parameter is a Boolean value. A TRUE value specifies that those portions of the window that are covered should not be drawn. If the value is FALSE, all parts of the window, covered or not, are drawn.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, hiddenFlag, "Boolean; whether to hide covered area"]
+- [long, rectPtr, "Pointer to new content rectangle"]
+- [long, grafPortPtr, "Pointer to window's GrafPort"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ResizeWindow(hiddenFlag, rectPtr,
+                                grafPortPtr);
+
+Word          hiddenFlag;
+Pointer       rectPtr,   grafPortPtr;
+:::
+::::

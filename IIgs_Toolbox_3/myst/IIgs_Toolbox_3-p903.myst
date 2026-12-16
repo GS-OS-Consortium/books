@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 903
+folio: "E-73"
+---
+
+**growColor** Color of size box and middle outline of alert frame.
+
+**alertMidFrame** bits 15–12 Color of middle outline of alert frame—value is an index into the active color table.
+
+**Reserved** bits 11–8 Must be set to 0.
+
+**sizeUnselected** bits 7–4 Color of unselected size box—value is an index into the active color table.
+
+**sizeSelected** bits 3–0 Color of selected size box—value is an index into the active color table.
+
+**infoColor** Color of information bar and inside outline of alert frame.
+
+**alertMidFrame** bits 15–12 Color of inside outline of alert frame—value is an index into the active color table.
+
+**Reserved** bits 11–8 Must be set to 0.
+
+**infoBar** bits 7–4 Color of information bar—value is an index into the active color table.
+
+**Reserved** bits 3–0 Must be set to 0.

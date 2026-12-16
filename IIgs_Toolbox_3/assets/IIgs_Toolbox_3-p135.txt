@@ -1,0 +1,49 @@
+TextEdit control template
+
+Figure 28-17 shows the template that defines a TextEdit control. For more information
+about TextEdit controls, see “TextEdit Control” earlier in this chapter.
+
+
+=     Figure 28-17            Control template for TextEdit controls
+
+    $00 F        pcount       — Word—Parameter countfor template: 7 to 23
+    $02 -                     =
+        —          ID         —| Long—Application-assigned control ID
+
+    $06 :         rect         - Rectangle—Boundary rectangle for control
+    SOE |-                    _
+        —       procRef       —| Long—edit Text Cont rol =$85000000
+
+    $12 L         flag        — Word—Highlight and controlflags for control
+    $14        moreF lags     —| Word—Additionalcontrolflags
+    $16 L                     _
+        —        refCon       — Long—Application-defined value
+
+    SIAL                      4
+       —       textFlags      — Long—Specific TextEdit control flags (see below)
+
+    SIE!                                        .       ;                              ,
+        :     *indentRect      : Rectangle—Text indentation from control rectangle (optional)
+    $26                       =
+      —        *vertBar       — Long—Handleto vertical scroll bar for control (optional)
+    S2A}-     *vertAmount    — Word—Verticalscroll amount, in pixels (optional)
+    $2C                      -
+        —      *horzBar      ~— Long—Reserved; mustbe set to NIL (optional)
+
+    $30       *horzAmount    — Word—Reserved; mustbe set to 0 (optional)
+    $32 L                    =
+        —      *styleRef     — Long—Referencetoinitial style information for text (optional)
+
+    $36 + *textDescriptor -~{ Word—Formatofinitial text andtextRef (optional)
+    $38 [7                =
+        —    *textRef     — Long—Referencetoinitial text for edit window (optional)
+    $3C FE                   =
+        Ts    *textLength    Long—Length ofinitial text (optional)
+
+               continued
+
+
+
+
+                                                                 Chapter 28 Control Manager Update   28-75
+

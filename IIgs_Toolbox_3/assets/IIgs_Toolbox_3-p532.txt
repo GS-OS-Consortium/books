@@ -1,0 +1,15 @@
+foundRec            Must pointto a location in memory that can accept 6 bytes of data: the
+                    type and ID ofthe resource in question. On successful return from
+                    Mat chResourceHandle, thatlocation will contain the following data:
+
+
+ SOO +     resourceType          Word—Type of resource
+ $02
+                          J tf
+       —    resourceID           Long—ID ofresource
+
+
+
+
+ 45-60     Apple IIGs Toolbox Reference, Volume 3
+

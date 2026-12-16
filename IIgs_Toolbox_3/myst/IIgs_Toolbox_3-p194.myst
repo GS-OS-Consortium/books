@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 194
+folio: "29-6"
+---
+
+### New Desk Manager calls
+
+The following new Desk Manager calls support the run queue and desk accessory removal.
+
+::::{routine} $1F05 AddToRunQ
+Adds the specified routine to the head of the run queue.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, runItemPtr, "Pointer to run item to add"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void AddToRunQ(runItemPtr);
+
+Pointer     runItemPtr;
+:::
+::::

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 975
+folio: "G-39"
+---
+
+```
+resource rControlTemplate   (LineEdit2)     {
+      0,                          /* control id */
+      {LELine1, LELeft2, LELine1+LEHeight, LELeft2+LEWidth},
+                                  /* control rectangle */
+      EditLineControl { {         /* control type */
+            0,                    /* flag */
+            fctlProcRefNotPtr+RefIsResource,
+                                  /* more flags */
+            0,                    /*   ref con    */
+            40,                   /* max length */
+            LineEdit2             /* initial value ref */
+      }};
+};
+
+resource rPString   (LineEdit2)   {
+      "Second Line Edit Item"
+};
+
+resource rControlTemplate   (LineEdit3)     {
+      0,                          /* control id */
+      {LELine2, LELeft1, LELine2+LEHeight, LELeft1+LEWidth },
+                                  /* control rectangle */
+      EditLineControl { {         /* control type */
+            0,                    /* flag */
+            fctlProcRefNotPtr+RefIsResource,
+                                  /* more flags */
+            0,                    /* ref con */
+            40,                   /* max length */
+            LineEdit3             /* initial value ref */
+      }};
+};
+
+resource rPString (LineEdit3)     {
+      "Third Line Edit Item"
+};
+```

@@ -1,0 +1,40 @@
+New features of the Menu Manager
+
+This section lists several new features of the Menu Managerandclarifies some information
+given previously.
+   Menusin windowscan now display the Apple character (ASCII $14), although notas a
+   multicolored image.
+   Thecolor of the menu outline is now also used forlines separating commands.
+   The NewMenuBar Call automatically sets bit 31 of the ct LOwner field in the menu bar
+   record to 1, if the designated menu bar is a window menubar (the value passedfor the
+   windowis not 0).
+   The default position of the first menutitle in a menu bar is 10 pixels from the left edge
+   of the screen in 640 mode; in 320 mode thetitle is indented 5 pixels.
+   The Menu Manager’s justification procedures adjust menu bars in windows. Menutitles
+   are movedtothe left if they would otherwise appearto the right of the right edge of
+   the menubar.
+   The default menu barhasthe following coordinates: top = 0; left = 0; height = 13;
+   width = the width of the screen.
+    MenuShut Down doesnotreturn an errorif the Menu Managerhasalready been
+    shut down.
+    Your application can now create empty menus. To create an empty menu,setthefirst
+    byte in the first menuline item to either NULL ($00) or Return ($0D), signifying the end
+    of the menu definition. Here’s an example:
+                    dc.b   'S$$ Empty Menu \N1',$00 ; menu title and ID
+                    dc.b   $00                               ;   first   character in          first
+                                                             ;    item to null       (or return)
+                                                             ;    indicates end of menu def
+    Or, using a menu template:
+         Empt yMenu
+                    dc.W   0                                 ; version
+                    dc.w   1                                 ; menu id
+                    dc.W   0                                 ; menu flag
+                    dc.L   Title                             ; menu title
+                    dc.L   $00000000                         ; indicates end of item list
+         Title str         ‘Empty Menu'
+
+
+
+
+ 374      Apple IIcs Toolbox Reference, Volume 3
+

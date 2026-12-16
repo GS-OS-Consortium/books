@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 586
+folio: "48-10"
+---
+
+**entryCount** The number of items in entryArray.
+
+**entryArray** Array of file type entries, each formatted as follows:
+
+:::{record}
+- ["$00", word, flags, ""]
+- ["$02", word, fileType, ""]
+- ["$04", long, auxType, ""]
+:::
+
+**flags** Defines how the system is to use `fileType` and `auxType` when selecting files to be displayed.
+
+**bit 15** Controls whether Standard File cares about auxiliary types.<br>0 = Match only the specified `auxType` value<br>1 = Match any `auxType` value
+
+**bit 14** Controls whether Standard File cares about file types.<br>0 = Match only the specified `fileType` value<br>1 = Match any `fileType` value
+
+**bit 13** Disable selection.<br>0 = Make all displayed files selectable<br>1 = Display as dimmed, and thus unselectable, any files matching criteria specified in bits 14 and 15 (Note that the files will not be passed to the filter procedure for the tool call.)
+
+**bits 12–0** Reserved; must be set to 0.
+
+:::{note} The settings of bits 14 and 15 are independent. If you set both bits to 1, the Standard File Operations Tool Set will match all files.
+:::
+
+**fileType** The GS/OS file type value to match, according to the settings of the `flags` bits.
+
+**auxType** The GS/OS auxiliary type value to match, according to the settings of the `flags` bits.

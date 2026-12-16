@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 242
+folio: "36-10"
+---
+
+::::{routine} $2F02 RealFreeMem
+Returns the number of bytes in memory that are free, plus the number that could be made free by purging. The {call}`FreeMem` routine returns only the number of bytes that are actually free, ignoring memory that is occupied by unlocked purgeable blocks. Since unlocked blocks of allocated memory can be freed by purging, {call}`FreeMem` does not provide an accurate picture of the memory that is actually available. {call}`RealFreeMem` provides a more accurate value.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, freeBytes, "Number of available bytes in memory"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Long RealFreeMem() ;
+:::
+::::

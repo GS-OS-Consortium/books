@@ -1,0 +1,41 @@
+---
+title: TaskMasterDA
+pdf_page: 822
+folio: "52-48"
+---
+
+::::{routine} $5F0E TaskMasterDA
+This call is the TaskMaster entry point for desk accessories. Your program passes event information obtained from the Desk Manager.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, eventMask, "Not used"]
+- [long, taskRecPtr, "Pointer to extended task record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, taskCode, "TaskMaster result code"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word TaskMasterDA (eventMask,
+                                 taskRecPtr);
+Pointer        taskRecPtr;
+
+Word         eventMask;
+:::
+::::

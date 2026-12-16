@@ -1,0 +1,49 @@
+resource rControlTemplate          (ListID)     {
+      ListID,                              /* control id */
+      {50,50,152,350},                     /* list rectangle */
+      ListControl { {                      /* list type */
+               0,                          /* flag */
+               fCtlProcRefNotPtr+RefIsResource,
+                                           /* more flags */
+               0,                          /* ref con */
+               16,                         /* num members in list */
+               0,                          /* list view   (let list mgr calc)      */
+               0,              )           /* list type */
+               1,                          /* list start (start at top )     */
+               10,                         /* ListMemHeight */
+               5,                          /* ListMemSize */
+               ListID                      /* ListRef (id of list record)     */
+
+
+
+
+resource rListRef       (ListID)       {
+      {    0x9001,memNormal,
+           0x9002,memSelected,
+           0x9003,memDisabled,
+           0x9004,memNormal,
+           0x9005,memNormal,
+           0x9006,memNormal,
+           0x9007,memNormal,
+           0x9008,memNormal,
+           0x9009,memNormal,
+           0x900A,memNormal,
+           0x900B,memNormal,
+           0x900C,memNormal,
+           0x900D,memNormal,
+           0x900E,memNormal,
+           0x900F,memNormal,
+           0x9010,memNormal
+      };
+};
+
+
+
+resource rpString    (0x9001)      {
+      "Ttem One"
+
+
+
+
+                                                    Appendix G Toolbox Code Example     G-59
+

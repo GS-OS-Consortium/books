@@ -1,0 +1,50 @@
+---
+title: ""
+pdf_page: 599
+folio: "48-23"
+---
+
+Now, here are the templates for 320 mode:
+
+PutDialog320
+
+```
+       dc.w       0,0,128,270                  ; drect of dialog (320 mode)
+       dc.w       -1
+       dc.w       0,0                          ; reserved word
+       dc.l       SaveButP320                  ; item 1
+       dc.l       OpenButP320                  ; item 2
+       dc.l       CloseButP320                 ; item 3
+       dc.l       NextButP320                  ; item 4
+       dc.l       CancelButP320                ; item 5
+       dc.l       ScrollP320                   ; DUMMY item
+       dc.l       PathP320                     ; item 7
+       dc.l       FilesP320                    ; contains boundary rect
+       dc.l       PromptP320                   ; item 9
+       dc.l       EditP320                     ; item 10
+       dc.l       StatTextP320                 ; item 11
+       dc.l       CreateButP320                ; item 12
+       dc.l       0
+```
+
+SaveButP320
+
+```
+       dc.w       1                            ; item #
+       dc.w       93,165,105,265               ; drect
+       dc.w       ButtonItem                   ; type of item
+       dc.l       SaveStr                      ; item descriptor
+       dc.w       0,0                          ; item value & bit flags
+       dc.l       0                            ; color table ptr (nil is default)
+```
+
+OpenButP320
+
+```
+       dc.w       2                            ; item #
+       dc.w       54,165,66,265                ; drect
+       dc.w       ButtonItem                   ; type of item
+       dc.l       OpenStr                      ; item descriptor
+       dc.w       0,0                          ; item value & bit flags
+       dc.l       0                            ; color table ptr (nil is default)
+```

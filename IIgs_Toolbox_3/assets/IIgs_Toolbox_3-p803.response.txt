@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 803
+folio: "52-29"
+---
+
+:::{errors}
+Resource Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal Word ErrorWindow(subType,
+                              subStringPtr, errNum);
+
+Word          subType, errNum;
+Pointer       subStringPtr;
+:::
+
+**subType:** The type of string pointed to by *subStringPtr*.
+
+:::{grid}
+0 | C string
+1 | Pascal string
+:::
+
+Note that this field is ignored if the specified error message contains no substitution strings.
+
+**subStringPtr:** A pointer to your custom text substitution string. Note that this field is ignored if the specified error message contains no substitution strings.

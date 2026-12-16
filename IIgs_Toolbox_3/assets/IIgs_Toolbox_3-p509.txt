@@ -1,0 +1,48 @@
+CloseResourceFile                    SOQBIE
+
+Updates a specified resourcefile, frees any memory used bythe resource mapforthefile and any
+resources currently loaded, andclosesthe file. Your program passes thefile ID of the resourcefile to be
+closed. This file ID is obtained from the OpenResourceFile toolcall.
+If the file being closed is the current resourcefile, the next file in the resourcefile list
+becomesthe current resourcefile. Your program can close the system resourcefile by
+passing the system file ID ($0001). Note, however, that sometoolcalls require system
+resources (for example, the system stores the control definition procedure for icon
+button controls in the system resourcefile). These calls will not work if you close the
+system resourcefile or if you set the search depth so shallow that the system resourcefile
+is inaccessible (see the description of the SetResourceFileDepth toolcall later in this
+chapter).
+
+@ Note: When quitting, your program need not issue CloseResourceFile calls forall
+        open resourcefiles. The ResourceShutDowncall automatically updates and closes
+        any openresourcefiles.
+
+
+Parameters
+
+Stack before call
+
+
+          Previous contents
+
+               fileID               Word—ID of open resourcefile; NIL to close all open files
+                                    <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                          |    <—SP
+
+
+Errors                  GS/OSerrors                            Returned unchanged.
+                        WriteResourceerrors                    Returned unchanged.
+
+C                       extern pascal void CloseResourceFile(fileID) ;
+
+                        Word        fileID;
+
+
+
+
+                                                                  Chapter 45 Resource Manager   45-37
+

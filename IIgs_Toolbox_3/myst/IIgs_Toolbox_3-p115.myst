@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 115
+folio: "28-55"
+---
+
+#### LineEdit control template
+
+Figure 28-6 shows the template that defines a LineEdit control. For more information
+about LineEdit controls, see “LineEdit Control” earlier in this chapter.
+
+:::{record} Control template for LineEdit controls
+:label: fig-control-template-for-lineedit-controls
+- ["$00", word, pCount, "Parameter count for template: 8"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", Rectangle, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "editLineControl = $83000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", word, maxSize, "Maximum length of input line (in bytes)"]
+- ["$1C", long, defaultRef, "Reference to default text"]
+:::
+
+Defined bits for `flag` are
+
+:::{grid}
+Reserved | bits&nbsp;15&#x2011;8 | Must be set to 0.
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Reserved | bits&nbsp;6&#x2011;0 | Must be set to 0.
+:::

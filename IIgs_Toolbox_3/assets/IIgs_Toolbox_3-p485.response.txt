@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 485
+folio: "45-13"
+---
+
+### Resource file search sequence
+
+As your program opens resource files, the Resource Manager adds those files to the head of the resource file search chain for your application. The Resource Manager uses this search chain for many of its operations, such as locating a resource. The system resource file is always the last file in the search sequence. When it runs the search chain, the Resource Manager first checks all files in the application chain, then checks in the system resource file, if one is defined.
+
+You control the application file search sequence by the order in which your program opens its resource files. For example, if your program issues the tool calls
+
+```
+{call}`OpenResourceFile`                      File A
+{call}`OpenResourceFile`                      File B
+{call}`OpenResourceFile`                      File C
+```
+
+the Resource Manager builds the search chain shown in Figure 45-1 for your application.
+
+:::{figure} figures/figure-45-1.png
+:label: fig-45-1
+A resource file search chain
+:::
+
+The most recently opened file (in this example, File C) is referred to as the current resource file (or simply the current file). It is also called the first resource file (or first file), because it is the first file accessed during a search. The least recently opened application resource file (File A) is called the last resource file (or last file), because it is the last application file to be searched.

@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 583
+folio: "48-7"
+---
+
+:::{record} 
+- ["$24", long, fileType, "The {iigs}`GS/OS` file type information."]
+- ["28", long, auxType, "The {iigs}`GS/OS` auxiliary type information."]
+- ["2C", word, nameRefDesc, "Type of reference stored in `nameRef` (your program must set this field).<br><br>$0000 Reference in `nameRef` is a pointer to a {iigs}`GS/OS` class 1 output string<br>$0001 Reference in `nameRef` is a handle to a {iigs}`GS/OS` class 1 output string<br>$0003 Reference in `nameRef` is undefined (The system will allocate a new handle, correctly sized for the resulting {iigs}`GS/OS` class 1 output string, and return that handle in `nameRef`. This is the recommended option.)"]
+- ["2E", four words, nameRef, "On input, may contain a reference to the output buffer for the filename string, depending on the contents of `nameRefDesc`. On output, contains a reference to the filename string. The reference type is defined by the contents of `nameRefDesc`. If your program set `nameRefDesc` to $0003, then your program must release the resulting handle when it is done with the returned data."]
+- ["3E", word, pathRefDesc, "Type of reference stored in `pathRef` (your program must set this field).<br><br>$0000 Reference in `pathRef` is a pointer to a {iigs}`GS/OS` class 1 output string<br>$0001 Reference in `pathRef` is a handle to a {iigs}`GS/OS` class 1 output string<br>$0003 Reference in `pathRef` is undefined (The system will allocate a new handle, correctly sized for the resulting {iigs}`GS/OS` class 1 output string, and return that handle in `pathRef`. This is the recommended option.)"]
+- ["40", four words, pathRef, "On input, may contain a reference to the output buffer for the file pathname string, depending on the contents of `pathRefDesc`. On output, contains a reference to the pathname string. The reference type is defined by the contents of `pathRefDesc`. If your program set `pathRefDesc` to $0003, then your program must release the resulting handle when it is done with the returned data."]
+:::

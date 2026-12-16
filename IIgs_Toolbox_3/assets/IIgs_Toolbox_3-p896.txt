@@ -1,0 +1,25 @@
+rText               $8016
+
+Figure E-32 defines the layout of resource type rText ($8016). Resources of this type
+contain text blocks (data arrays with no embeddedlength information; block length must
+be indicated in otherfields).
+
+
+=     Figure E-32              Text block, type rText ($8016)
+
+
+    $00:-   stringCharacters    - Bytes
+        t                       J
+
+
+
+
+stringCharacters
+                       Array of up to 65,535 characters. Any length information is contained
+                       in a separately maintainedfield.
+
+
+
+
+    E66     Apple IGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 349
+folio: "40-7"
+---
+
+### Error handlers and completion routines
+
+The Note Sequencer provides facilities allowing applications to gain control at the end of a sequence and whenever errors are encountered during sequence processing. The Note Sequencer invokes completion routines when it has finished a sequence. The completion routine can then perform any necessary application-specific processing. Similarly, when an error occurs during sequence processing, the Note Sequencer calls a specified error handler, which can process the error in a manner appropriate to the current application.
+
+When you start a sequence with the {call}`StartSeq` tool call, you may specify a completion routine, an error handler, or both for the sequence. The *compRoutine* parameter points to the completion routine; the *errHndlrRoutine* parameter specifies the error handler. Zero values for either parameter indicate to the Note Sequencer that no custom routine of the appropriate type is available.
+
+On entry to either type of routine, the Note Sequencer sets up the following conditions:
+
+- Interrupts disabled
+- Direct page set for Note Sequencer data area
+- Data bank set to its value at the time of the initial {call}`SeqStartUp` tool call for the application; Note Sequencer restores this value when the routines return
+- All registers saved
+- Very little stack available
+
+When a sequence started by {call}`StartSeq` reaches its end, control passes to the routine specified by *compRoutine*.
+
+Whenever it encounters an error during sequence processing, the Note Sequencer tries to call the error handler for the sequence. A useful function for an error handler might be to place an error flag for the completion routine and make a {call}`GetLoc` call to determine the location of the error.
+
+The Note Sequencer passes error codes to the error handler in the A register. In step mode, the Note Sequencer both reports the error condition to the error handler and posts it in the A register at the completion of the call to {call}`stepSeq`. In interrupt mode, the Note Sequencer only reports the error to the application error handler.
+
+:::{note} Note
+The Note Synthesizer's timer oscillator is not forced on when an error occurs in the {call}`StartSeq` call; neither the Note Synthesizer nor the Sound Tool Set will have been started.
+:::

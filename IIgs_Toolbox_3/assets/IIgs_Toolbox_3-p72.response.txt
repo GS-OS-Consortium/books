@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 72
+folio: "28-12"
+---
+
+In general, applications ignore clicks in static text controls. However, the Control Manager provides facilities to inform your application if the user clicks in the control. To make a static text control inactive, set the `ctlHilite` field to $FF; otherwise, the control is active and may receive user events.
+
+Note that static text controls require the LineEdit, QuickDraw II Auxiliary, and Font Manager tool sets.
+
+#### TextEdit control
+
+This control lets the user create, edit, or view multiline items in a window. You specify the boundary rectangle for the edit window, parameters governing the amount of text to be entered, and, optionally, some initial text to display. The TextEdit control does the rest. You can create TextEdit controls only with the {call}`NewControl2` tool call.
+
+The TextEdit control uses the TextEdit tool set. This new tool set is completely described in Chapter 49, “TextEdit Tool Set.” You should familiarize yourself with the material in that chapter before using this control.

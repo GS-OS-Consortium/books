@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 668
+folio: "49-50"
+---
+
+:::{grid}
+**vertScrollPos** | Current position of the vertical scroll bar, in units defined by *vertScrollAmount*.
+:::
+
+:::{note}
+Although TextEdit supports *vertScrollPos* as a long word, standard {iigs}`Apple IIGS` scroll bars support only the low-order word. This leads to unpredictable scroll bar behavior in the editing of large documents.
+:::
+
+:::{grid}
+**vertScrollMax** | Maximum allowable vertical scroll, in units defined by *vertScrollAmount*.
+**vertScrollAmount** | Number of pixels to scroll on each vertical arrow click.
+**horzScrollBar** | Currently not supported.
+**horzScrollPos** | Currently not supported.
+**horzScrollMax** | Currently not supported.
+**horzScrollAmount** | Currently not supported.
+**growBoxHandle** | Handle of size box control record.
+**maximumChars** | Maximum number of characters allowed in the text.
+**maximumLines** | Currently not supported.
+**maxCharsPerLine** | Currently not supported.
+**maximumHeight** | Currently not supported.
+**textDrawMode** | QuickDraw II drawing mode for the text. See Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for more information on QuickDraw II drawing modes.
+**wordBreakHook** | Pointer to the routine that handles word breaks. See “Word Break Hook” earlier in this chapter for information about word break routines. Your program may modify this field.
+**wordWrapHook** | Pointer to the routine that handles word wrap. See “Word Wrap Hook” earlier in this chapter for information about word wrap routines. Your program may modify this field.
+:::

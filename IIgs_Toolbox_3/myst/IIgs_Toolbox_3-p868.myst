@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 868
+folio: "E-38"
+---
+
+#### Static text control template
+
+Figure E-17 shows the template that defines a static text control. For more information about static text controls, see “Static Text Control” in Chapter 28, “Control Manager Update,” in this book.
+
+:::{record} Control template for static text controls
+:label: fig-e-17
+- ["$00", word, pCount, "Parameter count for template: 7, 8, or 9"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", four words, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "statTextControl=$81000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, textRef, "Reference to text for control"]
+- ["$1E", word, textSize, "Text size field (optional)"]
+- ["$20", word, just, "Initial justification for text (optional)"]
+:::
+
+Defined bits for flag are
+
+**Reserved** | bits 15–8 | Must be set to 0.
+---|---|---
+**ctlInvis** | bit 7 | 0 = Visible, 1 = Invisible.
+**Reserved** | bits 6–2 | Must be set to 0.
+**fSubstituteText** | bit 1 | 0 = No text substitution to perform,<br>1 = There is text substitution to perform.
+**fSubTextType** | bit 0 | 0 = C strings, 1 = Pascal strings.

@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 312
+folio: "38-36"
+---
+
+::::{routine} $0920 MidiControl
+Performs 18 different control functions required by the MIDI Tool Set.
+
+The *funcNum* parameter selects which function is to be performed, and the *arg* parameter passes any argument required by that function.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, funcNum, "Specifies MidiControl function number"]
+- [long, arg, "Argument passed to MidiControl function"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+See the MidiControl function descriptions.
+:::
+
+:::{c}
+extern pascal void MidiControl (funcNum, arg);
+
+Word          funcNum;
+Long          arg;
+:::
+
+**funcNum:** Specifies the MidiControl function to be performed.
+
+**0 miSetRTVec** Sets the real-time vector. The *arg* parameter contains the address of a service routine in the application. When the MIDI Tool Set receives MIDI real-time commands, it calls this service routine. A value of 0 in this parameter disables the service routine. See “MIDI Tool Set Service Routines” earlier in this chapter for more information on the real-time command routine.
+
+:::{errors}
+None
+:::
+::::

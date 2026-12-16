@@ -1,0 +1,42 @@
+FindTargetCtl                    $2610
+
+Searches the controllist for the active window andreturns the handle ofthe target control
+(the control that is currently the target of user keystrokes). FindTargetCt1 returns the
+handleofthe first control that has the £ct 1Targetflag set to 1 in the ct 1MoreFlags
+field of its control record. If no target control is found or an error occurs, then the call
+returns an undefined value.
+
+This call will return a handle only to an extended control.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+     -        Space          -           Long—Spaceforresult
+                                         <—SP
+
+Stack after call
+
+
+         Previous contents
+
+     -      ctlHandle        -           Long—Handle of target control; undefined if none or error
+                                         <—SP
+
+
+
+Errors                  $1004       noCtlError                   No controls in window.
+                        $1005       noExtendedCtlError           No extended controls in window.
+                        $1006       noCtlTargetError             No target extended control.
+                        $100C       noFrontWindowError           There is no front window.
+
+C                       extern pascal Handle FindTargetCtl();
+
+
+
+
+ 28-26     Apple IlGs Toolbox Reference, Volume 3
+

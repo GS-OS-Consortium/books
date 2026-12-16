@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 230
+folio: "35-10"
+---
+
+::::{routine} $141C SelectMember2
+Selects a specified member, deselects any other selected members of the list, and scrolls the list display so that the specified member is at the top of the display. This call accepts a control handle and an item number as input.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, itemNumber, "Item number of member to select"]
+- [long, ctlHandle, "Handle of the list control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SelectMember2 (itemNumber,
+                                  ctlHandle) ;
+
+Word             itemNumber;
+Handle           ctlHandle;
+:::
+::::

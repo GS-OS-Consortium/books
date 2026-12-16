@@ -1,0 +1,41 @@
+SetDOCReg $1708
+
+Sets the DOCregisters for a generator's oscillator from register contents stored in a special
+format. Your program specifies the generator, the oscillator(s), and the register
+information. The format of the input data structure corresponds to that of the output
+from the ReadDOCRegtoolcall.
+
+
+A Warning                   This is a very low-levelcall. Do not use it unless you have a thorough
+                            understanding of the DOC. This call may not be supportedin future
+                            versions of the system hardware. a
+
+
+Parameters
+
+Stack before call
+
+
+             Previous contents
+
+        —-      pBlockPtr        -        Long—Pointer to DOC register parameter block
+                                          <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                                |    <—SP
+
+
+Errors                    None
+
+C                         extern pascal void SetDOCReg (pBlockPtr) ;
+
+                          Pointer        pBlockPtr;
+
+
+
+
+                                                                 Chapter 47 Sound Tool Set Update    47-21
+

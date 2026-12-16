@@ -1,0 +1,10 @@
+textLength       The numberof bytes oftext in the record. Note that this value may
+                 exceed the numberof bytes returned at bufferRef, if the referenced
+                 buffer is too small to receive all the text. In this case, TEGet Text also
+                 retums a teBuf ferOverflow error code.
+
+
+
+
+49-88   Apple IGS Toolbox Reference, Volume3
+

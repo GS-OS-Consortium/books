@@ -1,0 +1,15 @@
+MIDI and interrupts
+
+The MIDI Tool Set automatically recovers incoming MIDI data, but to do so it requires
+that interrupts never be disabled for longer than 290 microseconds.If an application
+disables interrupts for longer than this, it should call the Midi InputPo1l1 vectoratleast
+every 270 microseconds to ensure that the data is properly received and the input bufferis
+cleared. When MIDI input is not enabled, the vectoris still serviced, but at minimal costin
+CPU cycles. Under these circumstances, the call to the vector sacrifices only two
+instructions, a JSL and an RTL.
+
+
+
+
+ 47-16   Apple IIGS Toolbox Reference, Volume 3
+

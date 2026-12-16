@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 169
+folio: "28-109"
+---
+
+**menuRef** Reference to menu definition (see Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* and Chapter 37, “Menu Manager Update,” in this book for details on menu templates). The type of reference contained in `menuRef` is defined by the menu reference bits in `ctlMoreFlags`. This field is set from the `menuRef` field of the pop-up menu control template used to create the control.
+
+**titleWidth** Contains the value set in the `titleWidth` field of the pop-up menu control template used to create the control.

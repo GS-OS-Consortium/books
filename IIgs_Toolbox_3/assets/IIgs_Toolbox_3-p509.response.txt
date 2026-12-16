@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 509
+folio: "45-37"
+---
+
+::::{routine} $0B1E CloseResourceFile
+Updates a specified resource file, frees any memory used by the resource map for the file and any resources currently loaded, and closes the file. Your program passes the file ID of the resource file to be closed. This file ID is obtained from the {call}`OpenResourceFile` tool call.
+
+If the file being closed is the current resource file, the next file in the resource file list becomes the current resource file. Your program can close the system resource file by passing the system file ID ($0001). Note, however, that some tool calls require system resources (for example, the system stores the control definition procedure for icon button controls in the system resource file). These calls will not work if you close the system resource file or if you set the search depth so shallow that the system resource file is inaccessible (see the description of the {call}`SetResourceFileDepth` tool call later in this chapter).
+
+:::{note} When quitting
+your program need not issue {call}`CloseResourceFile` calls for all open resource files. The {call}`ResourceShutDown` call automatically updates and closes any open resource files.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fileID, "Word—ID of open resource file; NIL to close all open files"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+GS/OS errors | | Returned unchanged
+WriteResource errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void CloseResourceFile(fileID);
+
+Word        fileID;
+:::
+::::

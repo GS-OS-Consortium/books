@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 136
+folio: "28-76"
+---
+
+:::{record} continued
+- ["$40", long, maxChars, "Maximum number of characters allowed (optional)"]
+- ["$44", long, maxLines, "Reserved; must be set to 0 (optional)"]
+- ["$48", word, maxCharsPerLine, "Reserved; must be set to 0 (optional)"]
+- ["$4A", word, maxHeight, "Reserved; must be set to 0 (optional)"]
+- ["$4C", long, colorRef, "Reference to TextEdit color table (optional)"]
+- ["$50", word, drawMode, "QuickDraw II text mode for edit window (optional)"]
+- ["$52", long, filterProcPtr, "Pointer to filter routine for this control (optional)"]
+:::
+
+Defined bits for `flag` are
+
+:::{grid}
+Reserved | bits&nbsp;15&#x2011;8 | Must be set to 0.
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Reserved | bits&nbsp;6&#x2011;0 | Must be set to 0.
+:::
+
+Defined bits for `moreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 1.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 1.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | If this bit is set to 1, a size box is created in the lower-right corner of the window. Whenever the control window is resized, the edit text is resized and redrawn.
+fCtlIsMultiPart | bit&nbsp;10 | Must be set to 1.
+Reserved | bits&nbsp;9&#x2011;4 | Must be set to 0.
+Color table reference | bits&nbsp;3&#x2011;2 | Defines type of reference in `colorRef`; the color table for a TextEdit control (`TEColorTable`) is described in Chapter 49, “TextEdit Tool Set,” in this book.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+:::

@@ -1,0 +1,35 @@
+NSSetUpdateRate              S$0E19
+
+Sets the Note Synthesizer’s updateRate parameter, as described under NSStartUpin
+“Note Synthesizer Housekeeping Calls” earlier in this chapter. The specified updateRate
+value becomes the new updateRate, and the old value is retumed.
+Parameters
+
+Stack before call
+
+
+      Previous contents
+             Space               Word—Space for result
+          updateRate             Word—New update rate
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+           oldRate               Word—Update rate before call
+                                 <—SP
+
+
+
+Errors               $1923    nsNotInit                  Note Synthesizer not started up.
+C                    extern pascal Word NSSetUpdateRate (updateRate) ;
+
+
+                     Word       updateRate;
+
+
+
+
+                                                            Chapter 41 Note Synthesizer     41-25
+

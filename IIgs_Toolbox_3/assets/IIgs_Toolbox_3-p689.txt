@@ -1,0 +1,12 @@
+eventRecordPtr   Pointer to the event record describing the mouseclick. The what,
+                 when, where, and modifiers fields of the event record mustbe set.
+                 TextEdit ignores the message field. For information on the format
+                 and content of event records, see Chapter 7, “Event Manager,” in
+                 Volume1 of the Toolbox Reference.
+teH              The TextEdit record for the operation.
+
+
+
+
+                                                          Chapter 49 TextEdit Tool Set   49-71
+

@@ -1,0 +1,44 @@
+Call format
+
+This book documents toolcalls for all the new tool sets and severalof the existing tool
+sets in the following format.
+Certain elements of this format may not appearin all calls. For example, stack diagrams
+are omitted from those calls that do not affect the stack.
+
+
+
+ToolCallName                Scallnumber
+
+A description ofthe call’s function.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    — longParmName -                 Long—Description of longParmName parameter
+        wordParmName                 Word—Description of wordParmName parameter
+                                     <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -        Result         -        Long—Description ofcall result value Cif any)
+                                     <—SP
+
+
+Errors                $XXXX      Error name                   Description of the error code.
+
+C                     C code. The C language function declaration for the call.
+stackParameter        Detailed description of stack input or output parameter, where
+                      appropriate.
+
+
+
+
+Xxxii      Apple IIGS Toolbox Reference, Volume 3
+

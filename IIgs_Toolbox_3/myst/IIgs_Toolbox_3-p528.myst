@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 528
+folio: "45-56"
+---
+
+::::{routine} $0E1E LoadResource
+Loads a resource into memory and returns a handle to that location. Your program specifies the type and ID of the resource to load. The returned handle provides addressability to the resource.
+
+The {call}`LoadResource` call searches both memory and disk for the specified resource. If the resource is already in memory, {call}`LoadResource` returns a handle to that memory location. If the resource has been purged from memory, {call}`LoadResource` reloads the resource and returns its handle. If the resource has not been loaded, {call}`LoadResource` allocates a handle, loads the resource, and returns the handle to your program.
+
+Your program may manipulate the resource while it is in memory and may even change the size of the resource (to any size other than 0 bytes). If you want the changes to be reflected in the resource file, use the {call}`MarkResourceChange` tool call to set the changed attribute for the file. The Resource Manager will then write the changed resource to disk the next time the resource file is updated. Your program can force the Resource Manager to write the resource to disk immediately by issuing either the {call}`WriteResource` or the {call}`UpdateResourceFile` tool call.
+
+Note that your program should not dispose of the handle; only the Resource Manager should free the memory that it allocates.
+
+### Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resourceHandle, "Handle of resource in memory"]
+- sp
+:::
+::::

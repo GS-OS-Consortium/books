@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 89
+folio: "28-29"
+---
+
+::::{routine} $2E10 GetCtlMoreFlags
+Gets the contents of the `ctlMoreFlags` field of the control record for a specified control. The `ctlMoreFlags` field contains flags governing target status, event processing, and other aspects of the control.
+
+Use the `SetCtlMoreFlags` or `NewControl2` Control Manager tool call to set the `ctlMoreFlags` field.
+
+If the specified control is not an extended control, the result is undefined, and an error is returned.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [long, [ctlHandle, ctlHandle], "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, ctlMoreFlags, "`ctlMoreFlags` for specified control"]
+- sp
+:::
+:::
+
+:::{errors}
+$1004 | noCtlError | No controls in window.
+$1007 | notExtendedCtlError | Action valid only for extended controls.
+:::
+
+:::{c}
+extern pascal Word GetCtlMoreFlags (ctlHandle) ;
+
+    Handle       ctlHandle;
+:::
+::::

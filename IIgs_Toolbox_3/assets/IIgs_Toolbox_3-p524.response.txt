@@ -1,0 +1,41 @@
+---
+title: GetResourceSize
+pdf_page: 524
+folio: "45-52"
+---
+
+::::{routine} $1D1E GetResourceSize
+Returns the size of the specified resource. Your program specifies the type and ID of the desired resource. Resource size is defined as the number of bytes the resource occupies in the resource fork on disk.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, resourceType, "Type of resource to find"]
+- [long, resourceID, "ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resourceSize, "Size of specified resource"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+:::
+
+:::{c}
+extern pascal Long GetResourceSize (resourceType,
+                                    resourceID);
+
+Word        resourceType;
+Long        resourceID;
+:::
+::::

@@ -1,0 +1,45 @@
+Clarifications
+
+This section elaborates on topics addressed in Volume 2 of the Toolbox Reference.
+   Windowtitle strings should always contain leading andtrailing space characters. This
+   spacing is especially important for windows with a lined window bar because, without
+   the spaces, the line pattern runsintothe title text. Also, because window editor desk
+   accessories may allow the userto changethetitle bar pattern without making the
+   change knownto your application, you should pad your windowtitles with spaces
+   even if you use blacktitle bars.
+   Table 25-6 on page 25-43 of the Toolbox Reference contains misleading labels. Note that
+   in this table byte 1 refers to the high-order byte of the long that defines the desktop
+   pattern, and byte 4 refers to the low-order byte.
+
+
+
+
+New features of the Window Manager
+
+This section explains new features of the Window Managerandclarifies points that were
+not madeexplicit before.
+   TaskMaster now brings application windowsto the front after dragging is complete.
+   TaskMaster previously brought windowsto the front before dragging.
+   Using the SetOriginMask call, a programmercan control the horizontal scrolling
+   characteristics of windows whosescrolling is handled by TaskMaster. A commonuse of
+   SetOriginMask is to ensure that the window origin is aligned on an even pixel so
+   that colors do not changeif the display mode is changed from 320 to 640 or vice versa.
+   Whenusingthe call, be sure that the horizontal scroll value is a whole multiple ofthe
+   mask value. Otherwise, strange behavior can occur. As an extreme example, consider
+   an origin value of 32 and scroll amountof1. In this case, using the right scroll arrow
+   causes noscrolling atall, and using theleft one causes scrolling by a value of 32. The
+   new controlvalue for the scrolling is calculated by adding or subtracting the scroll value
+   and the current value and applying the mask. In this case adding 1 and maskingresults
+   in the original value. Subtracting 1 and maskingresults in a new valuethatis 32 less than
+   the old value.
+  The titles of standard windows can now be drawnin 16 colors regardless of mode.
+  The grid parameter of the DragWindow call has been renamed dragFlag.Bits 0
+  through 7 specify the grid value. Bits 8 through 14 are reserved bits; they must besetto
+   0. Bit 15 is a selection flag; if its value is 1, then the window is broughtto the topafter
+   dragging.
+   It is no longer possible to specify grid values of 256 or 512.
+
+
+
+                                                         Chapter 52 Window Manager Update        52-3
+

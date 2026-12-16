@@ -1,0 +1,159 @@
+---
+title: ""
+pdf_page: 1075
+folio: "X-7"
+---
+
+midiChnlPress command
+     40-21
+midiCtlChange command
+     40-21
+midiNoteOff command
+       40-21
+midiNoteOn command
+       40-22
+midiPitchBend command
+       40-14, 40-22
+midiPolyKey command
+       40-22
+midiProgChange command
+       40-23
+midiSelChn1Mode command
+       40-23
+midiSetSysEx1 command
+       40-23
+midiSysCommon command
+       40-24
+midiSysExclusive command
+       40-24
+midiSysRealTime command
+       40-25
+patterns and phrases 40-26 to
+     40-27
+programChange command
+     40-15
+register commands 40-17 to 40-19
+sample program 40-28 to 40-36
+setRegister command
+      40-19
+setVibratoDepth command
+      40-16
+startup 51-3
+tempo command 40-15
+tool calls 40-3, 40-45 to 40-62
+turnNotesOff command 40-16
+using 40-4 to 40-7
+using with MIDI 40-5
+Note Synthesizer 38-7, 41-1 to 41-27
+error codes 41-27
+generators 41-10 to 41-12
+housekeeping calls 41-13 to 41-18
+housekeeping routines 41-2
+instruments 41-7 to 41-10
+introduction to 47-8
+sound envelope 41-5 to 41-6
+timer oscillator 40-7
+tool calls 41-3, 41-19 to 41-26
+
+notify multipart control definition
+     procedure routine 28-20
+NotifyCtls call 28-36, 52-5
+NSBootInit call 41-13
+NSReset call 41-17
+NSSetUpdateRate call 41-25
+NSSetUserUpdateRtn call 41-26
+NSShutDown call 41-15
+NSStartUp call 41-14
+NSStatus call 41-18
+NSVersion call 41-16
+null event GL-19
+
+## O
+
+Open Apple key GL-19
+Open button, multifile dialog boxes
+     48-3
+Open File dialog box templates 48-12
+     to 48-17
+   320 mode 48-15 to 48-17
+   640 mode 48-12 to 48-14
+OpenResourceFile call 45-12,
+     45-61 to 45-62
+Option key GL-19
+organization of this book xxx
+oscillator 47-8
+Oscillator Enable register 47-15
+Oscillator Interrupt register 47-15
+outline text style 37-5
+out-of-memory queue 36-2 to 36-8,
+     GL-19
+out-of-memory routines 36-2 to 36-8,
+     GL-19
+   code example 36-6 to 36-8
+   header 36-4
+output data routine, MIDI Tool Set
+     38-13
+override GL-19
+
+## P
+
+PackBytes call 39-2, F-16
+packet format, MIDI 38-7 to 38-8
+page GL-19
+paint bucket tool
+   implementing with SeedFill
+        44-9
+   implementing with Undo 44-10
+parameter GL-20
+parameter block GL-20
+
+parameter list GL-20
+Pascal, Apple II GL-2
+Pascal string, rPString resource
+     type E-59
+Pascal string array, rStringList
+     resource type E-61
+password fields 34-2
+pathnames, Standard File 48-2
+path separator character (:) 48-3
+pattern filling 43-4
+patterns GL-20
+   Note Sequencer 40-26 to 40-27
+pen modes 43-2, F-19
+pen state record 43-2, F-20
+phrase done flag 40-26
+phrases, Note Sequencer 40-26 to
+     40-27
+picture GL-20
+picture control record 28-104 to
+     28-105
+picture controls 28-9 to 28-10
+picture control template 28-60 to
+     28-61, E-26 to E-27
+picture data 43-3
+picture header, QuickDraw 43-3, F-20
+PinRect call 52-2, F-26
+pixel GL-20
+PMLoadDriver call 42-4
+PMStartup call 42-3
+PMUnloadDriver call 42-5
+pointer GL-20
+PointInRect call 43-4
+pop-up control record 28-106 to
+     28-109
+pop-up control template 28-62 to
+     28-66, E-28 to E-31
+pop-up menu controls 28-10 to 28-11
+pop-up menus 37-8 to 37-14, GL-21
+   how to use 37-12 to 37-14
+   Menu Manager calls for 37-13
+   scrolling options 37-10 to 37-12
+PopUpMenuSelect call 37-12,
+     37-14, 37-27 to 37-28
+port driver auxiliary file type,
+     AppleTalk 42-2, F-18
+PostScript fonts, LaserWriter support
+     for 42-3
+PrChoosePrinter call 42-3
+prefix number GL-21
+PrGetDocName call 42-6

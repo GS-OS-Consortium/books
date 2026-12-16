@@ -1,0 +1,50 @@
+ NewMenuBar2                $430F
+
+ Creates a menu bar using a menubar template as its input specification.
+
+The upper-left comerof the default menu bar matchesthe port and is as wide as the
+screen. Thebaris 13 pixels high.
+Note that passing a NIL value for the windowPtr parameter creates a menu barthat is not
+inside a window but does not automatically replace the current menubar. To create a new
+system menu bar and makeit current, you must issue the following toolcalls:
+           NewMenuBar2 ()
+           SetSysBar                        /* use menuBarHandle from NewMenuBar2 */
+           SetMenuBar (NIL)
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+    -         Space          -      Long—Spaceforresult
+              refDesc               Word—Defines type of reference in menuBarTRef
+    — menuBarTRef —-                Long—Reference to menu bar template
+
+    -      windowPtr        -       Long—Pointer to port for window; NIL for system menu bar
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    — menuBarHandle -               Long—Handle for new menu bar
+
+                                    <—SP
+
+
+
+Errors                  None
+
+C                       extern pascal Long NewMenuBar2(refDesc,            menuBarTRef,
+                                    windowPtr) ;
+
+                        Word        refDesc;
+                        Long        menuBarTRef;
+                        Pointer     windowPtr;
+
+
+                                                          Chapter 37 Menu Manager Update       37-25
+

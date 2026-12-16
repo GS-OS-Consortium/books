@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 832
+folio: "E-2"
+---
+
+### Resource type numbers
+
+This appendix presents resource descriptions in order by resource type name. Often, however, you may need to determine a resource given only its resource type number. Table E-1 lists all currently defined resources in ascending order by resource type number.
+
+:::{table} Resources listed by resource type number
+| Resource type number (hex) | Resource type name | Description
+| --- | --- | ---
+| $8001 | rIcon | Icon specification
+| $8002 | rPicture | QuickDraw II picture definition
+| $8003 | rControlList | Control Manager control list
+| $8004 | rControlTemplate | Control Manager input templates
+| $8005 | rC1InputString | GS/OS class 1 input string
+| $8006 | rPString | Pascal string
+| $8007 | rStringList | Array of Pascal strings
+| $8008 | rMenuBar | Menu bar record
+| $8009 | rMenu | Menu template
+| $800A | rMenuItem | Menu item definition
+| $800B | rTextForLETextBox2 | Data for LineEdit LETextBox2 tool call
+| $800D | rCtlColorTbl | Color table for control
+| $800E | rWindParam1 | Parameters for NewWindow2
+| $800F | rWindParam2 | Parameters for NewWindow2
+| $8010 | rWindColor | Window Manager color table
+| $8011 | rTextBlock | Text block
+| $8012 | rStyleBlock | TextEdit style information
+| $8013 | rToolStartup | Tool set startup record
+| $8014 | rResName | Resource name
+| $8015 | rAlertString | AlertWindow input data
+| $8016 | rText | Unformatted text
+| $801A | rTwoRects | Two rectangles
+| $801C | rListRef | List member
+| $801D | rCString | C string
+| $8020 | rErrorString | ErrorWindow input data
+| $8021 | rKTransTable | Keystroke translation table
+| $8023 | rC1OutputString | GS/OS class 1 output string
+| $8025 | rTERuler | TextEdit ruler information
+:::

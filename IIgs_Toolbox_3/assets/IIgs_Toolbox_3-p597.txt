@@ -1,0 +1,50 @@
+PathP640
+                   7
+      dc.w                                    zitem #
+      dc.w         0,10,12,315                ;drect
+      dc.w         UserItem                   stype
+      dc.          PathDraw                   sitem descriptor       (user app.specific)
+
+
+           bob
+      dc.          0,0                        s;item value and bit flags
+      dc.          0                          ;color table
+
+
+FilesP640
+      dc.   E      8                          zitem #
+      dc.   ££     26,10,88,170               ;boundary rect for list manager
+      dc.          UserItem+ItemDisable       ;type
+
+
+
+            Mere
+      dc.          0                          zitem descriptor
+      dc.          0,0                        zitem value and bit flags
+      dc.          0                          ;color table
+
+
+PromptP640
+      dc.w         9                          zitem #
+      dc.w         88,10,100, 200             7;drect
+      dc.w         StatText+ItemDisable       ; type
+      dc.l         0                          item descriptor
+      dc.w         0                          ;size of text     (text passed)
+      dc.w         0                          bit flags
+      de.l         0                          ;color table
+
+
+EditP640
+      dc.w         10                         s;item #
+      dc.w         100,10,118,194             ;drect
+      dc.w         EditLine+ItemDisable       ;type
+      dc.l         0                          ;item descriptor
+      dc.w         63                        ;size of text
+      dc.w         0                         bit flags
+      dc.l         0                         zcolor table
+
+
+
+
+                                  Chapter 48 Standard File Operations Tool Set Update   48-21
+

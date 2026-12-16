@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 487
+folio: "45-15"
+---
+
+:::{figure} figures/resource-file-internal-layout.png
+:label: fig-resource-file-internal-layout
+Resource file internal layout
+:::
+
+The Resource Manager controls the relative positions of all elements of the resource fork. It moves or resizes the map or resources as required. Therefore, your program should never rely on the location of any element in the fork, except for the resource file header.
+
+The following sections present the format of the resource file header, resource map, and their associated data structures in greater detail. These descriptions present version 0 layout information. Future system releases may support other versions with different layouts. Your program should check the value in the `rFileVersion` field in the resource file header before manipulating a resource file.

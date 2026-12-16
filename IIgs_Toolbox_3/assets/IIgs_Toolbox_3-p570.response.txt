@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 570
+folio: "47-16"
+---
+
+### MIDI and interrupts
+
+The MIDI Tool Set automatically recovers incoming MIDI data, but to do so it requires that interrupts never be disabled for longer than 290 microseconds. If an application disables interrupts for longer than this, it should call the `MidiInputPoll` vector at least every 270 microseconds to ensure that the data is properly received and the input buffer is cleared. When MIDI input is not enabled, the vector is still serviced, but at minimal cost in CPU cycles. Under these circumstances, the call to the vector sacrifices only two instructions, a `JSL` and an `RTL`.

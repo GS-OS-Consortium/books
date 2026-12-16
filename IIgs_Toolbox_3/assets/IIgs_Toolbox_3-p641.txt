@@ -1,0 +1,10 @@
+wrapFlag   Wrap status of the current character.
+           $0000         Not a word wrap (TextEdit leaves the word on the
+                         currentline)
+           $FFFF         Word wrap (TextEdit moves the word to the nextline)
+
+
+
+
+                                                   Chapter 49 TextEdit Tool Set   49-23
+

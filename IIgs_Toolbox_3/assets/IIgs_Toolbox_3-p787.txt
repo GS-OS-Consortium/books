@@ -1,0 +1,45 @@
+TaskMaster result codes
+
+Table 52-3 lists all the possible TaskMaster result codes.
+
+
+«   Table 52-3 TaskMaster result codes
+
+Name                   Value       Description
+
+NULL                   $0000       Successful
+
+mouseDownEvt           $0001       Event code
+mouseUpEvt             $0002       Event code
+keyDownEvt             $0003       Event code
+autoKeyEvt             $0005       Event code
+updateEvt              $0006       Event code
+activateEvt            $0008       Event code
+switchEvt              $0009       Event code
+deskAccEvt             $000A       Event code
+driverEvt              $000B       Event code
+applEvt                $000C       Event code
+app2Evt                $000D       Event code
+app3Evt                $000E       Event code
+app4Evt                $000F       Event code
+
+wNoHit                 $0000       Alias for no event
+inNull                 $0000       Alias for no event
+inkKey                 $0003       Alias for keystroke
+inButtDwn              $0001       Alias for button-down event
+inUpdate               $0006       Alias for update event
+
+wInDesk                $0010       On desktop
+wInMenuBar             $0011       On system menu bar
+wClickCalled           $0012       SystemClick called (returned only as action)
+wInContent             $0013       In content region
+wInDrag                $0014       In drag region
+wInGrow                $0015       In grow region, active window only
+wInGoAway              $0016       In go-away region, active window only
+                                                                              [continued]
+
+
+
+
+                                                        Chapter 52 Window Manager Update    52-13
+

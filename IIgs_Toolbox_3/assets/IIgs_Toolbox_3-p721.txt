@@ -1,0 +1,51 @@
+TEPaintText              $1322
+
+Prints the text from a TextEdit record. Your program specifies the destination rectangle
+and GrafPort, print control information, and the TextEdit record from which
+TEPaintTextis to print. TextEdit then draws the appropriate record text into the
+specified rectangle and GrafPort. TEPaint Text begins printing at a line number you
+specify and continues until the destination rectangle has beenfilled. The routine then
+returns the next line numberto be printed so that your program canissue the nextcall
+correctly.
+
+Your program issues this tool call within a Print Manager job, which youstart bycalling
+PrOpenDoc. The Print Manager returns the GrafPort pointer when youinitiate the job.
+Refer to Chapter 15, “Print Manager,” in Volume1 of the Toolbox Reference for complete
+information onstarting, managing, and ending a print job.
+
+Note that this call is not limited to printing; your application can usethis toolcall to paint
+into any GrafPort.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -         Space         -      Long—Spaceforresult
+
+    -        grafPort       -     Long—Pointer to destination GrafPort
+
+    -     Startingline      -     Long—Starting line numberfor print operation (0 relative)
+
+    -        rectPtr        -     Long—Pointer to the destination rectangle in GrafPort
+
+              flags               Word—Control flags for the print operation
+    -          teH          -     Long—Handle of TERecord in memory;NIL foractive record
+                                  <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -        nextLine       -     Long—Nextline numberto print ($FFFFFFFat endoffile)
+
+                                  <—SP
+
+
+
+
+                                                                Chapter 49 TextEdit Tool Set 49-103
+

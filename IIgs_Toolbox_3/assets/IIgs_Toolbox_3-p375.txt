@@ -1,0 +1,45 @@
+Sawtooth   dc   i1'127'                ‘we   envelope breakpoint      1
+
+           dc   11'0,127'                    increment value 1
+           dc   i1'120'                me    breakpoint 2
+           dc   i1‘'20,1'             me     increment 2
+           dc   11'120'               ee     sustain at 120
+           dc   i1'0,0'               ™e     zero increment is sustain
+segment
+           dc   i1'0O'                =e     release to 0 volume
+           dc   i11'60,12'            ™e     slowly
+           dc   i1'0,0,0'              =e    pad with extra breakpoint
+           dc   i1'0,0,0'                    increment pairs till the
+           dc   i1'0,0,0'              we    total is 8
+           dc   i1'0,0,0'
+           dc   i1'3'                        release segment is 3rd segment
+           dc   i1'32'                       priority increment
+           dc   i1'2,80,90,0,1,1'            pbrange, vibdep, vibf, spare,A,B
+           dc   11'127,1,2,6,0,12'           topkey, addr, size,ctrl,pitch
+           dc   i1'127,1,2,1,0,12'           halt b,   to be swapped in by a
+
+
+Square     dc   11'127'               =e     envelope breakpoint 1
+           dc   i1'0,127'                    increment value 1
+           dc   11'120'               =e     breakpoint 2
+           dc   i11'20,1'                    increment 2
+           dc   41'120'               ee     sustain at 120
+           dc   i1'0,0'               we     zero increment is sustain
+segment
+           dc   i1'0'                 me     release to O volume
+           dc   i1'60,12'             me     Slowly
+           dc   i1'0,0,0'             ~e     pad with extra breakpoint
+           dc   i1'0,0,0'             me     increment pairs till the
+           dc   i1'0,0,0'                    total is 8
+           dc   i1'0,0,0'
+           dc   i1'3'                 we     release segment is 3rd segment
+           dc   i11'32'               ™e     priority increment
+           dc   i1'2,80,90,0,1,1'            pbrange, vibdep, vibf, spare,A,B
+           dc   11'127,3,2,6,0,12'           topkey, addr, size,ctrl,pitch
+                i11'127,3,2,1,0,12'          halt b,to be    swapped in by a
+
+
+
+
+                                                Chapter 40   Note Sequencer   40-33
+

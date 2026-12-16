@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 315
+folio: "38-39"
+---
+
+::::{routine} $0005 miStartOutput
+Starts an interrupt-driven process that writes application MIDI data to the MIDI Tool Set’s output buffer. Your application uses {call}`MidiWritePacket` calls to queue data to this process. The *arg* parameter contains the address of a service routine called when the output buffer becomes completely empty. A value of 0 disables this service routine.
+
+:::{errors}
+$2007 | miNoBufErr | No buffer allocated.
+$200C | miNoDevErr | No device driver loaded.
+:::
+::::
+
+::::{routine} $0006 miStopInput
+Causes the MIDI Tool Set to ignore MIDI data until the next {call}`miStartInput` call.
+
+:::{errors}
+None
+:::
+::::
+
+::::{routine} $0007 miStopOutput
+Halts MIDI output until the next {call}`miStartOutput` call.
+
+:::{errors}
+None
+:::
+::::
+
+::::{routine} $0008 miFlushInput
+Discards the contents of the current input buffer.
+
+:::{errors}
+$2007 | miNoBufErr | No buffer allocated.
+:::
+::::
+
+::::{routine} $0009 miFlushOutput
+Discards the contents of the current output buffer. The *arg* parameter selects the method.
+
+:::{table} 
+| arg value | Action
+| $0000 00XX | Wait for the current packet to finish transmission, then turn off all notes that have not been turned off in channel XX. If XX = $10, turn off notes in all channels.
+| $0001 00XX | Wait for current packet to finish transmission, then turn off all possible notes (pitch $00 through $7F) in channel XX. If XX = $10, turn off notes in all channels. Note that this option may take several seconds to complete.
+| $FFFF XXXX | Discard the contents of the output buffer immediately without turning off any notes.
+:::
+::::

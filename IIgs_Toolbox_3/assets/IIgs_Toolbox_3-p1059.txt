@@ -1,0 +1,55 @@
+parameter: (1) A value passed to or          password:(1) A secret word that gives
+from a function or other routine. (2) An     you, but no one else, access to your
+argument that determines the outcome         data or to messages sent to you
+of a command. For example,in the             through an information service.
+command write (n,msg),nandmsg                (2) A unique wordor set of characters
+are parameters.                              that must be entered before a
+                                            registered user at a workstation can
+parameter block: (1) A data structure
+                                            access a volume ona server.
+used to transfer information between
+applications and certain Operating          passwordfield: A field that does not
+System routines. (2) A set of               echo user input, allowing protected
+contiguous memory locations, set up         data entry. Your program can specify
+by a calling program to pass parameters     the echo character; the default echo
+to and receive results from an              characteris the asterisk (*).
+Operating-system function thatit calls.
+                                            paste: To place the contents of the
+Every call to ProDOS16, to the APW
+                                            Clipboard—whateverwas last cut or
+Shell, or to SmartPort must include a
+                                            copied—at the insertion point.
+pointer to a properly constructed
+parameter block.                            pattern: An 8-by-8-bit image used to
+parameterlist: Thelist of
+                                            define a repeating design (such as
+                                            stripes) or tone (such as gray).
+characteristics whose value or
+condition determines the precise           physical end-of-file: The position of
+execution of a SCSI command.               one byte past the last allocation block
+                                           of a file; equal to one more than the
+Pascal: A high-level programming
+                                           maximum numberofbytesthefile can
+language with statements that resemble
+                                           contain. Compare logical end-of-file.
+English phrases. Pascal was designed to
+teach programming as a systematic          picture: (1) In HyperCard, any graphic
+approach to problem solving. Named         or part of a graphic created with a
+for the philosopher and mathematician      Paint tool. Also, an imported MacPaint
+Blaise Pascal.                             document or part of a MacPaint®
+                                            document. (2) A saved sequence of
+Pascal-compatible function: A
+                                           QuickDraw drawing commands (and,
+function written in Pascal that can be
+                                           optionally, picture comments) that
+declared in C using the pascal
+                                           you can play backlater with a single
+specifier.
+                                           procedurecall. Also, the image resulting
+                                           from these commands.
+
+
+
+
+                                                                               Glossary   GL-27
+

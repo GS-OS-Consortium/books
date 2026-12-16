@@ -1,0 +1,41 @@
+moreFlags           More control flags for TextEdit record. Defined bits for moreFlags
+                    are as follows:
+fCtlTarget                    bit 15       Indicates whether this TextEdit record is the
+                                           currenttarget of user actions; must beset to 0
+                                           whena TextEdit record is created.
+fCt1CanBeTarget               bit 14       Mustbeset to 1; TextEdit sets this bit to 0 if
+                                           the £DisableSelection flag in textFlags
+                                           is set to 1.
+fCtlWantEvents                bit 13       Must be set to 1; TextEdit sets this bit to 0 if
+                                           the fDisableSelection flag intextFlags
+                                           is set to 1.
+fCtlProcRefNotPtr             bit 12       Must besetto 1.
+fCtlTellAboutSize             bit 11       If set to 1, TextEdit creates a size box in the
+                                           lower-right corner of the window; wheneverthe
+                                           window is resized, the edit text is resized and
+                                           redrawn.
+fCtlIsMultiPart               bit 10       Mustbesetto 1.
+Reserved                      bits 9-4     Mustbeset to 0.
+Color table reference         bits 3-2.    Defines type of reference in colorRef.
+                                           00 = Color table reference is by pointer
+                                           01 = Color table reference is by handle
+                                           10 = Colortable reference is by resource ID
+                                           (resource type of rct lcolorTbl, $800D)
+                                           11 = Invalid value
+Style reference               bits 1-0     Defines typeofstyle reference in st yleRef.
+                                          00 = Style reference is by pointer
+                                          01 = Style reference is by handle
+                                          10 = Style reference is by resource ID (resource
+                                          type of rst yleBlock, $8012)
+                                           11 = Invalid value
+
+
+A, Important       Do not set fCt 1Tel1lAboutSize to 1 unless the TextEdit record
+                   also has a vertical scroll bar. This flag works only for TextEdit records
+                   that are controls. a
+
+
+
+
+                                                                Chapter 49 TextEdit Tool Set   49-35
+

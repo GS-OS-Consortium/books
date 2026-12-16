@@ -1,0 +1,47 @@
+                continued
+ $40
+       Plt                      ane
+                *maxChars               Long—Maximum numberofcharacters allowed (optional)
+
+ $44
+       Tl                       | j |
+                *maxLines               Long—Reserved; must be set to 0 (optional)
+
+ $48         *maxCharsPerLine           Word—Reserved; mustbe set to 0 (optional)
+ S4A            *maxHeight              Word—Reserved; must be set to 0 (optional)
+ $4C
+                *colorRef               Long—Reference to TextEditcolor table (optional)
+
+ $50            *drawMode               Word—QuickDrawII text mode for edit window (optional)
+ $52
+       rtd
+             *filterProcPtr             Long—Pointerto filter routine for this control (optional)
+
+
+
+
+Defined bits for flag are
+
+Reserved                      bits 15-8          Must be setto 0.
+ctliInvis                     bit 7              0 = Visible, 1 = Invisible.
+Reserved                      bits 6-0           Must besetto 0.
+
+Defined bits for moreFlags are
+fCtlTarget                    bit 15             Must besetto 0.
+fCtlCanBeTarget               bit 14             Mustbesetto 1.
+fCtlWantEvents                bit 13             Must besetto 1.
+fCtlProcRefNotPtr
+                              bit 12             Mustbesetto 1.
+fCt1lTellAboutSize
+                              bit 11             If this bit is set to 1, a size box is created in the
+                                                 lower-right corner of the window. Wheneverthe
+                                                 control window is resized, the edit text is resized and
+                                                 redrawn.
+fCtlIsMultiPart               bit 10             Must besetto 1.
+Reserved                      bits 9-4           Must besetto 0.
+
+
+
+
+                                                                                   Appendix E Resource Types   E41
+

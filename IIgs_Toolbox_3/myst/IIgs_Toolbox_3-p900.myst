@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 900
+folio: "E-70"
+---
+
+**toolArray** Each entry defines a tool set to be started. The `numTools` field specifies the number of entries in this array. Each entry is formatted as follows:
+
+:::{record}
+- ["$00", word, toolNumber, "Tool set identifier"]
+- ["$02", word, minVersion, "Minimum acceptable tool set version"]
+:::
+
+**toolNumber** The tool set to be loaded. Valid tool set numbers are discussed in Chapter 51, “Tool Locator Update,” in this book.
+
+**minVersion** The minimum acceptable version for the tool set. See Chapter 24, “Tool Locator,” in Volume 2 of the *Toolbox Reference* for the format of this field.

@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 793
+folio: "52-19"
+---
+
+tmScroll | bit 11 | Controls whether TaskMaster enables scrolling and<br>activates inactive windows when the user clicks on<br>the scroll bar.<br>0 = Do not enable scrolling<br>1 = Enable scrolling
+tmGrow | bit 10 | Controls whether TaskMaster calls GrowWindow<br>when the user drags the size box.<br>0 = Do not call GrowWindow<br>1 = Call GrowWindow
+tmZoom | bit 9 | Controls whether TaskMaster calls TrackZoom when<br>the user clicks in the zoom box.<br>0 = Do not call TrackZoom<br>1 = Call TrackZoom
+tmClose | bit 8 | Controls whether TaskMaster calls TrackGoAway<br>when the user clicks in the close box.<br>0 = Do not call TrackGoAway<br>1 = Call TrackGoAway
+tmContent | bit 7 | Controls whether TaskMaster activates the window<br>when the user clicks in the content region.<br>0 = Do not activate window<br>1 = Activate window
+tmDragW | bit 6 | Controls whether TaskMaster calls DragWindow<br>when the user drags in the drag region.<br>0 = Do not call DragWindow<br>1 = Call DragWindow
+tmSysClick | bit 5 | Controls whether TaskMaster calls SystemClick<br>when the user clicks in the system window.<br>0 = Do not call SystemClick<br>1 = Call SystemClick
+tmOpenNDA | bit 4 | Controls whether TaskMaster calls OpenNDA when the<br>user selects a desk accessory.<br>0 = Do not call OpenNDA<br>1 = Call OpenNDA
+tmMenuSel | bit 3 | Controls whether TaskMaster calls MenuSelect<br>when the user clicks in the menu bar.<br>0 = Do not call MenuSelect<br>1 = Call MenuSelect
+tmFindW | bit 2 | Controls whether TaskMaster calls FindWindow for<br>mouse-down events.<br>0 = Do not call FindWindow<br>1 = Call FindWindow

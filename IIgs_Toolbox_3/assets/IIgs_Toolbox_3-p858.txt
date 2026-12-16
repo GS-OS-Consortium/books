@@ -1,0 +1,35 @@
+Pop-up control template
+
+Figure E-13 shows the template that defines a pop-up control. For more information about pop-up
+controls, see “Pop-up Control” in Chapter 28, “Control Manager Update,” in this book.
+
+
+=     Figure E-13            Control template for pop-up controls
+
+
+    S00         pCount       —| Word—Parameter countfor template: 9 or 10
+
+    S02 =          ID        - Long—Application-assigned control ID
+
+    $06 ;         rect        - Rectangle—Boundary rectangle for control
+    SOE +                    =
+        —       procRef      = Long—popUpCont ro1=$87000000
+
+    S120          flag       —| Word—Highlight and controlflags for control
+    $14 -      moreF lags    — Word—Additionalcontrolflags
+
+    “16 L        refCon      - Long—Application-defined value
+
+    SIA [7     titleWidth    — Word—Width in pixels oftitle string area
+
+    16 H        menuRe f     4 Long—Reference to menu definition
+
+    520 [     initiaivalue   —| Word—Item ID ofinitialitem
+
+    22 | *colorTableRef      - Long—Referenceto colortable for control (optional)
+
+
+
+
+E-28         Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 51
+folio: "27-11"
+---
+
+::::{routine} $061D ACEStatus
+Returns a Boolean flag, which is TRUE (nonzero) if the tool set has been started up and FALSE (zero) if it has not. This call can be made before a call to {call}`ACEStartUp`.
+
+:::{note} Note
+If your program issues this call in assembly language, initialize the result space on the stack to NIL. Upon return from `ACEStatus`, your program need only check the value of the returned flag. If the ACE Tool Set is not active, the returned value will be FALSE (NIL).
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "Boolean value indicating whether tool set is active"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Boolean ACEStatus();
+:::
+::::

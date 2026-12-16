@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 513
+folio: "45-41"
+---
+
+::::{routine} $181E DetachResource
+Instructs the Resource Manager to dispose of its control blocks for a specified resource. The resource itself remains in memory; the calling program is responsible for freeing its handle. The resource to be detached must be marked as unchanged.
+
+This call can be used to copy resources between different resource files. After you issue {call}`DetachResource`, add the resource to the new resource file by calling {call}`AddResource`. After you issue the {call}`AddResource` call, the Resource Manager is again responsible for the resource handle.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resourceType, "Type of resource to be detached"]
+- [long, [resourceID, resourceID], "ID of resource to be detached"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+$1E0C | resHasChanged | Resource has been changed and has not been updated.
+:::
+
+:::{c}
+```c
+extern pascal void DetachResource (resourceType,
+              resourceID);
+
+Word          resourceType;
+Long          resourceID;
+```
+:::
+::::

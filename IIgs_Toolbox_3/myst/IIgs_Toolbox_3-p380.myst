@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 380
+folio: "40-38"
+---
+
+::::{routine} $021A SeqStartUp
+Starts up the Note Sequencer and performs all the necessary initializations for the tool set. This call also makes startup calls to the Sound Tool Set and the Note Synthesizer, so an application should not start up those tool sets before making this call.
+
+Your application must make sure that the MIDI Tool Set has been started before issuing this call.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dPageAddr, "Beginning of Note Sequencer direct page"]
+- [word, mode, "MIDI flag"]
+- [word, updateRate, "Rate of interrupt generation"]
+- [word, increment, "Number of interrupts per system tick"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1A03 | startedErr | The Note Sequencer is already started.
+$1A07 | nsWrongVer | The version of the Note Synthesizer is incompatible with the Note Sequencer.
+Sound Tool Set errors | | Returned unchanged.
+Note Synthesizer errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void SeqStartUp(dPageAddr, mode,
+                              updateRate, increment);
+
+Word         dPageAddr, mode, updateRate, increment;
+:::
+::::

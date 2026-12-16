@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 459
+folio: "44-3"
+---
+
+## New QuickDraw II Auxiliary calls
+
+Two new QuickDraw II tool calls, {call}`CalcMask` and {call}`SeedFill`, provide enhanced functionality to the application programmer who wants to create graphics-entry or editing software. A third new call, {call}`SpecialRect`, provides a high-performance rectangle frame and fill operation.
+
+### CalcMask $0E12
+
+Generates a mask from a specified source image and pattern, by filling inward from the boundary rectangle. The shape of the resulting mask consists of all areas in the source image where leaking does not occur (all enclosed areas within the rectangle). Figure 44-1 shows an example of mask generation.
+
+:::{figure} figures/figure-44-1.png
+:label: fig-44-1
+Mask generation with {call}`CalcMask`
+:::
+
+This call differs from {call}`SeedFill` only in that it works from the “outside in”; {call}`SeedFill` goes “inside out,” filling all enclosed areas starting from a specified interior point (see the description of the {call}`SeedFill` tool call later in this chapter for details).

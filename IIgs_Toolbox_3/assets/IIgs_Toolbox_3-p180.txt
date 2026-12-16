@@ -1,0 +1,50 @@
+      |          continued
+ $4c :|          lineSuper           - SuperHand1e—Cachedlink into text lines
+      t                          _]
+ $58 .*          styleSuper
+                                     !
+                                     - SuperHandle—Cachedlink intostylelist
+ $64                             =
+      —          styleList       =       Long—Handle to array of TEStyle records
+
+      —          rulerList       =       Long—Handle to array of TERuler records
+
+ S6C ban       lineAtEndFlag     =       Word—Line breakflag
+ S6E L                           4
+      pe      selectionStart     —       Long—Starting text offset for currentselection
+
+
+      —         selectionEnd     =       Long—Endingtext offset for current selection
+ $76 —        selectionActive    —       Word—Flag indicating whether current selection is active
+ $78 MH        selectionState    —       Word—State information aboutcurrent selection
+ S7A |                           —
+          L      caretTime       =       Long—Blink interval for insertion point, in system ticks
+
+ S7E mH       nullStyleActive    —       Word—Flagindicating whethernull style is active
+ $80 !
+      :          nullStyle           - TEStyle—Nullstyle definition
+ S8C                             —
+          —    topTextOffset     =       Long—Offsetto topline of displayed text
+‘S90            topTextVPos      +       Word—Position ofdisplay windowinto text, in pixels
+ $92                             —
+      —        vertScrollBar     =       Long—Handleto vertical scroll bar control record
+ $96                             4
+      —        vertScrollPos     =       Long—Currentposition of vertical scroll bar
+ S9A [7                          _
+      —        vertScrollMax     ~       Long—Maximum allowable vertical scroll
+ S9E Mm       vertScrollAmount   —       Word—Numberofpixels to scroll on each click
+ SA0 [=                          =
+      —        horzScrollBar     =       Long—Currently not supported
+          —                      -
+ $a4[C                           7
+          Z    horzScrollPos     =       Long—Currently not supported
+ SA8                             —
+          —    horzScrol1Max     _       Long—Currently not supported
+
+                  continued
+
+
+
+
+28-120        Apple IIGs Toolbox Reference, Volume 3
+

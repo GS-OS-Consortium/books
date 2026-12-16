@@ -1,0 +1,22 @@
+Clarification
+
+This section presents new information about the AsyncADBReceivecall.
+You can call AsyncADBReceiveto poll a device using register 2, andit will return certain
+useful information about the status of the keyboard. The call returns the following
+information in the specified bits of register 2:
+bit 5:   0 = Caps Lock key down
+         1 = Caps Lock key up
+bit 3:   0 = Control key down
+         1 = Control key up
+bit 2:   0 = Shift key down
+         1 = Shift key up
+bit 1:   0 = Option key down
+         1 = Option key up
+bit 0:   0 = Command key down
+         1 = Commandkey up
+
+
+
+
+                                           Chapter 26 Apple Desktop Bus ToolSet Update     26-3
+

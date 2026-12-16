@@ -1,0 +1,44 @@
+s Standard File dialog boxes support the following keystroke equivalents:
+
+Key                                Button equivalent
+
+Esc                                Close
+Command-Up Arrow                   Close
+Tab                                Volume
+Command-period                     Cancel
+Command-o                          Open
+Command-O                          Open
+Command-Down Arrow                 Open
+Command-n                          New Folder
+Command-N                          New Folder
+
+
+
+New filter procedure entry interface
+
+ManyStandard File calls allow you to specify a custom filter procedure. These custom
+routines can perform specific checking of items for file list inclusion, beyond that
+performed by the system. To learn more about Standard File filter procedures, see
+Chapter 22, “Standard File Operations ToolSet,” in Volume 2 of the Toolbox Reference.
+The new Standard File calls support a different filter procedure entry interface. Previously,
+Standard File filter procedures received a pointer to a file directory entry (defined in the
+Toolbox Reference). New Standard File calls pass a pointer toa Get DirEntry record,
+which corresponds to the formatted output of the GS/OS GetDirEnt ry call. For the
+format and content of the GetDirEntry record,refer to the GS/OS Reference.
+
+The exit interface from thesefilter procedures has not changed. Your program must
+removethe input pointer from the stack and retum a response wordindicating how the
+currentfile is to be displayedin thefile list.
+
+Value             Name                       Description
+
+0                 noDisplay                  Do notdisplayfile
+1                 noSelect                   Display thefile, but do not allow the user to
+                                             select it
+2                 displaySelect              Display the file and allow the userto selectit
+
+
+
+
+ 484     Apple IIcs Toolbox Reference, Volume 3
+

@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 532
+folio: "45-60"
+---
+
+*foundRec*          Must point to a location in memory that can accept 6 bytes of data: the type and ID of the resource in question. On successful return from {call}`MatchResourceHandle`, that location will contain the following data:
+
+:::{record} 
+- ["$00", word, resourceType, "Type of resource"]
+- ["$02", long, resourceID, "ID of resource"]
+:::

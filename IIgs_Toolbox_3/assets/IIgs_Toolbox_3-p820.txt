@@ -1,0 +1,45 @@
+TaskMasterContent                   S5DO0E
+
+Internal routine that handles events inside the content region of a window. TaskMaster
+invokes this routine if the tmcontentCont rols bit of the taskMask field of the task
+recordis set to 1. Your program should neverissue thiscall.
+Pseudocode
+If tmContentControls in wmTaskMask = 1:
+         If mousedown in content region of frontmost window:
+                  Set wmTaskData2,        wmTaskData3,      and wmTaskData4 to $00000000.
+                  Call FindControl.
+                  Put resulting partCode into low-order word of wmTaskData3.
+                  Put controlHandle into wmTaskData2.
+                  If partCode <> 0:
+                           Call GetCtlID.
+                           Put resulting control ID into wmTaskData4.
+                           Call TrackControl with actionProcPtr set to SFFFFFFFF.
+                           If result <> 0 or part        code corresponds to scroll bar:
+                                    Put resulting partCode into high-order word of
+                                             wmTaskData3.
+                                    If the control is a check box or radio button:
+                                             Set or clear the value,       as appropriate.
+                                    Endif.
+                                    Return (wInControl).
+                           Endif.
+                           Set low word of wmTaskData = wInControl.
+                           Return    (nullEvt).
+                  Endif.
+         Else:
+                  Set wmTaskData = pointer to window.
+                  Return (wInContent) .
+         Endif.
+Endif.
+
+TaskMasterContentcalls FindCont rol. If the user did not press the button in a
+control, then the routine returns a result code of wIncontent, indicating that the mouse
+is in the content region of the window.
+If the user did press the mouse buttonin a control, TaskMasterContentCalls
+TrackCont rol, directing the Control Managerto use the appropriate action procedure
+for the control.
+
+
+
+
+52-46    Apple lIGs Toolbox Reference,Volume 3
+

@@ -1,0 +1,34 @@
+rMenu              $8009
+
+Figure E-23 defines the layout of resource type rMenu ($8009). Resources of this type
+define parameters to some new Menu Managertoolcalls. See Chapter 37, “Menu Manager
+Update,” in this book for more information.
+
+
+e Figure E-23                Menutemplate, type rMenu ($8009)
+
+
+ $00 LL       version              Word—Version numberfor template; mustbe set to 0
+ $02 L         menuID         — Word—MenuID
+ $04.0        menuF lag       _| Word—Menuflag word
+ $06                          _
+   —        menuTitleRef      — Long—Reference to menutitle string
+
+ SOA!                          :                              ,
+       -    dtemRe fArray      : nlongs—References to menu items
+       L                       j
+
+
+
+
+version                 The version of the menu template. The Menu Managerusesthisfield to
+                        distinguish between different revisions of the template. Must besetto 0.
+menuID                  Unique identifier for the menu. See Chapter 13, “Menu Manager,” in
+                        Volume 1 of the Toolbox Reference for information on valid values for
+                        menulID.
+
+
+
+
+E-52       Apple IIGS Toolbox Reference, Volume 3
+

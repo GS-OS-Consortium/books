@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 429
+folio: "41-23"
+---
+
+::::{routine} $0B19 NoteOn
+Initiates the generation of a note on a specified generator. The *genNumber* parameter should be a value returned by the {call}`AllocGen` call. The *semitone* parameter is a standard MIDI value from 0 to 127, where middle C is designated by the value 60. The *volume* parameter is a value from 0 to 127 that can be treated as synonymous with MIDI velocity. The value is copied into the generator control block and is used to scale the note's amplitude. A change of 16 steps in this parameter specifies a change of 6 decibels in amplitude. The *instrumentPtr* parameter is a pointer to an instrument. See “Instruments” earlier in this chapter for more information on the instrument data structure.
+
+:::{note}
+Experiment with the *volume* parameter and envelope amplitudes; if the sum of these two values is too small, the note being played is inaudible even if everything else is working correctly. The dynamic range of the DOC is 48 decibels.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genNumber, "Generator number"]
+- [word, semitone, "Desired pitch for note"]
+- [word, volume, "Desired volume for note"]
+- [long, [—, instrumentPtr, —], "Pointer to instrument to play note"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1924 | nsGenAlreadyOn | The specified note is already being played.
+:::
+::::

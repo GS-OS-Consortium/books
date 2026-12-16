@@ -1,0 +1,34 @@
+GetCurResourceFile                   S$121E
+
+Returnsthefile ID of the current resourcefile. This call returns a NIL valueif there is no
+currentfile.
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space                 Word—Space for result
+                                   <—SP
+
+Stack after call
+
+
+      Previous contents
+
+            fileID                Word—File ID of current resourcefile; NIL if none
+                                  <—S§P
+
+
+
+Errors               $1E04     resNoCurFile                  No current resourcefile.
+
+C                    extern pascal Word GetCurResourceFile();
+
+
+
+
+                                                               Chapter 45 Resource Manager   45-43
+

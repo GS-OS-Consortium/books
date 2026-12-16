@@ -1,0 +1,48 @@
+In the case where your program mustfirst log into the Resource Manager,it must issue the
+ResourceStartuUptool call before calling any other Resource Managerfunctions.
+
+
+=e               (on entry to desk accessory task handler)
+me
+
+
+
+                pushword #0                    Prime for FALSE if Resource Manager
+                                                is not active
+                ResourceStatus                 Check   for active Resource Manager
+                pla
+                beq      NoResMgr              Exit if Resource Manager not active
+me
+
+
+                pha                            Space for result
+                GetCurResourceApp
+=e                                             Get current app user ID,        save on stack
+                pushword myUserID          °
+                                          av   Pass my user   ID to Resource Manager
+                 SetCurResourceApp
+"ee                                            Switch to my resources and files
+Ne
+
+
+
+ we
+
+
+
+                 SetCurResourceApp
+  °
+ eo                                            Restore original application user ID
+ e
+ 4                                              (saved on stack after GetCurResourceApp
+ °
+ c                                              tool call)
+NoResMgr
+ e
+ v               (return to caller)
+
+
+
+
+45-28   Apple IIGs Toolbox Reference, Volume 3
+

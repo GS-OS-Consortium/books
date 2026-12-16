@@ -1,0 +1,50 @@
+List control template
+
+Figure E-11 shows the template that defines a list control. For more information aboutlist
+controls, see “List Control” in Chapter 28, “Control Manager Update,” in this book.
+
+
+a Figure E-11                 Control template for list controls
+
+ $00 L         pCount         — Word—Parameter countfor template: 14 or 15
+ $02 L                        -
+     —           ID           — Long—Application-assigned control ID
+
+ $06 !
+                rect           - Rectangle—Boundary rectangle for control
+ SOE L                        -
+     —        procRef         —   Long—listCont ro1=$890000000
+
+ $12 F          flag          — Word—Highlight and controlflags for control
+ $14 L       moreFlags        — Word—Additional controlflags
+ $16                          -
+     —         refCon         — Long—Application-defined value
+
+ SIA |.       listSize        —| Word—Numberof membersin list
+ SIC          ListView        | Word—Numberof members in window
+ SIE L        listType        —| Word—Type oflist entries, selection options
+ $20 L       listStart        — Word—First visible list member
+ $22 L                        _
+     —        listDraw        — Long—Pointer to member-drawingroutine
+
+ $261.     listMemHeight      — Word—Heightof eachlist item in pixels
+ S28}       histmemsize      —| Word—Size oflist entry in bytes
+ S2A LL                      -
+     om       listRef        — Long—Referenceto list of memberrecords
+
+ S2E                         -
+   --      *colorTableRef    — Long—Referenceto colortable (optional)
+
+
+
+
+Defined bits for flag are
+Reserved                    bits 15-8     Must besetto 0.
+ctlinvis                    bit 7         0 = Visible, 1 = Invisible.
+Reserved                    bits 6-0      Must besetto 0.
+
+
+
+
+                                                                          Appendix E   Resource Types   __E-23
+

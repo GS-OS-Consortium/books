@@ -1,0 +1,47 @@
+TEGetSelectionStyle                    $1E22
+
+Returns all style information for the text in the current selection in a TextEdit record. Your
+program specifies the TERecordfor the record in question and the addresses of buffers
+to receive the style data. TEGet SelectionStyle then loads the main output buffer
+with TEStyle structures describingall styles affecting text in the current selection. The
+first word in the buffer contains a counter indicating the number of TESt yle structures
+returned.
+
+TEGet Select ionStyle also builds a commonstyle record containingall style elements
+that are commontoall text in the selection. A flag word directs your program to the
+relevant portions of the commonstyle record, which is also in TESt yle format.
+If there is no currentselection, TEGet Select ionStyle returnsthenull style record,
+which defines the style in which any text inserted at the current caret position will appear.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+             Space                 Word—Spacefor result
+
+    — commonStylePtr —             Long—Pointer to TESty1e buffer for commonstyle record
+
+    -     StyleHandle       -      Long—Handle to buffer for style information
+
+    -         teH           -      Long—Handle of TERecordin memory;NIL for active record
+                                   <—SP
+
+Stack after call
+
+
+        Previous contents
+
+          commonFlag               Word—Bit flag describing commonstyle record contents
+                                 " <—SP
+
+
+Errors               $2202      teNotStarted                 TextEdit has not been started.
+                     $2203      teInvalidHandle              The teH parameterdoes notrefer
+                                                             to a valid TERecord.
+
+
+
+
+49-82    Apple IIGs Toolbox Reference, Volume 3
+

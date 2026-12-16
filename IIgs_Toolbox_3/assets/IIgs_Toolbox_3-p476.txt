@@ -1,0 +1,32 @@
+Resourcefile routines
+
+CreateResourceFile               Creates andinitializes a resourcefile
+OpenResourceFile                 Opensa resourcefile for access by the Resource
+                                 Manager
+CloseResourceFile                Closes an openresourcefile
+' UpdateResourceFile             Writes all in-memory resource changesto the
+                                 appropriate resource file, making those changes
+                                 permanent
+GetCurResourceFile               Retumsthe file ID of the current resource file
+SetCurResourceFile               Sets the current resourcefile
+SetResourceFileDepth             Sets the numberof resourcefiles that the Resource
+                                 Managerwill search whenlocating a specific resource
+GetOpenFileRefNum                Returns the GS/OSfile reference numberfor an open
+                                 resourcefile
+HomeResourceFile                 Returns the file ID of the resourcefile that contains a
+                                 specified resource
+GetMapHandle                     Returnsthe handle of a resource map for an open
+                                 resourcefile
+
+Application-switching routines
+
+GetCurResourceApp                Returnsthe user ID of the application currently using the
+                                 Resource Manager
+SetCurResourceApp                Sets the user ID of the application now using the
+                                 Resource Manager
+
+
+
+
+454     Apple Ics Toolbox Reference, Volume 3
+

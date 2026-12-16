@@ -6,7 +6,10 @@ folio: "25-43"
 
 :::{table} Window Manager Desktop routine operations and parameters (continued)
 | Operation | Operation number | Description and dtParam and refParam values
-| | | After this code is executed, the routine MyDeskDraw will be called by the Window Manager whenever the desktop needs to be drawn. The preceding code passed the value of the *visRgn* field of a port to the Window Manager. The Window Manager will use that value to compute the visible desktop. Then, when an application wants to draw an object on the desktop, it can switch to MyDeskPort and draw. All drawing will be clipped to the current visible desktop.<br>:::{note} Note
+| | | After this code is executed, the routine MyDeskDraw will be called by the Window Manager whenever the desktop needs to be drawn. The preceding code passed the value of the *visRgn* field of a port to the Window Manager. The Window Manager will use that value to compute the visible desktop. Then, when an application wants to draw an object on the desktop, it can switch to MyDeskPort and draw. All drawing will be clipped to the current visible desktop.
+:::
+
+:::{note}
 The address of the routine passed to the Desktop routine for operation SetDeskPat (operation 5) is still a routine that is called with the current port being the Window Manager's with its clip region set to the visible desktop. To draw whenever you want, you'll have to use your own port and your own visible region.
 :::
 
@@ -22,7 +25,7 @@ The desktop pattern is determined by a long value, as shown in Table 25-6.
 
 :::{table} Desktop patterns
 | Byte 1 | Byte 2 | Byte 3 | Byte 4
-| $00 | Address of routine that will be called to draw desktop | |
-| $80 | Address of pattern to be used for desktop (see Chapter 16, "{iigs}`QuickDraw II`") | |
-| $40 | 00 | 00 = Solid desktop pattern<br>01 = Dithered desktop pattern<br>02 = Horizontally striped<br>desktop pattern | High nibble = Pattern's foreground color<br>Low nibble = Pattern's background color
+| `$00` | Address of routine that will be called to draw desktop | |
+| `$80` | Address of pattern to be used for desktop (see Chapter 16, "QuickDraw II") | |
+| `$40` | 00 | 00 = Solid desktop pattern<br>01 = Dithered desktop pattern<br>02 = Horizontally striped<br>desktop pattern | High nibble = Pattern's foreground color<br>Low nibble = Pattern's background color
 :::

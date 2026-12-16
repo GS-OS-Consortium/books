@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 649
+folio: "49-31"
+---
+
+#### TEFormat
+
+This structure stores text-formatting control information. From this structure, you can access the rulers and styles defined for the text.
+
+Many TextEdit tool calls use this structure to accept or return format data for a text record. Figure 49-2 shows the layout of the `TEFormat` structure.
+
+:::{record} TEFormat layout
+:label: fig-teformat-layout
+- ["$00", word, version, ""]
+- ["$02", long, rulerListLength, ""]
+- ["$06", 4, theRulerList, "Array of TERuler structures"]
+- ["$xx", long, styleListLength, ""]
+- ["$xx", 3, theStyleList, "Array of TEStyle structures"]
+- ["$xx", long, numberOfStyles, ""]
+- ["$xx", 4, theStyles, "Array of StyleItem structures"]
+:::
+
+:::{grid}
+**version** | Version number corresponding to the layout of this `TEFormat` structure. The number of this version of the structure is `$0000`.
+**rulerListLength** | The length of *theRulerList* in bytes.
+**theRulerList** | Ruler data for the text record. The `TERuler` structure is embedded in the `TEFormat` structure at this location.
+**styleListLength** | The length of *theStyleList* in bytes.
+:::

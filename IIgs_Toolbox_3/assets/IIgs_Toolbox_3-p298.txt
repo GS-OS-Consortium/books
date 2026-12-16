@@ -1,0 +1,48 @@
+MIDI application considerations
+
+This section contains advice on a numberoftopics andis intended to help you create
+more satisfying MIDI applications.
+
+MIDI and AppleTalk
+
+The MIDI Tool Set is not designed to operate with AppleTalk® enabled. The Apple IIGsis
+not fast enough to process both AppleTalk interrupts and MIDI interrupts simultaneously.
+If an application that uses the MIDI Tool Set runs with AppleTalk enabled, you should
+expect occasional MIDI input errors and output delays. For most programs, even one
+MIDIerroris difficult to handle, so you should probably recommendthat applications
+that use the MIDI Tool Set not be used with AppleTalk enabled.
+
+
+Disabling interrupts
+
+Several tool calls that disable interrupts can cause loss of MIDI data. These includecalls
+that access the disk drives, Event Managercalls, and Dialog Managercalls.
+The rate of MIDI data transfer leaveslittle margin for error in the MIDI ToolSet’s
+operation. The rate at which the tool set must retrieve MIDI data places great demands on
+the system’s computational resources. If possible, an application should avoid disabling
+interrupts while reading MIDI data. If a program must disable interrupts while reading
+MIDIdata, it should not do so for longer than 270 microseconds.
+In cases where compliance with theserestrictions is impossible, you can use the
+MidiInputPoll vector. This vector is provided for those applications that must
+disable interrupts for dangerously long periods. To call Midi InputPoll, execute a JSL
+to $E101B2. If the MIDI Tool Set has not beenstarted up,orif the MIDI input process has
+not beenstarted, the vector will return immediately. Any MIDI data that was present on
+the call to the vector will appear in the input buffer that you allocated with
+ MidiControl.
+
+
+
+ @ Note: If you need the values of the A, X, and Y registers, you must save them yourself
+    before calling the vector. The direct-page and data bankregisters are preserved.
+    MidiInputPol1 mustbe called only in full native mode.
+
+
+
+ A Warning           Do not call Midi Input Po1l1 before loading the MIDI Tool Set in a
+                     system with a Sound ToolSet version earlier than 2.3 or system
+                     software earlier than 4.0. Doing so will cause a system failure. a
+
+
+
+ 38-22   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,15 @@
+---
+title: ""
+pdf_page: 901
+folio: "E-71"
+---
+
+### rTwoRects     $801A
+
+Figure E-36 defines the layout of resource type `rTwoRects` ($801A).
+
+:::{record} Two rectangles, type rTwoRects ($801A)
+:label: fig-e-36
+- ["$00", four words, rect1, "First rectangle."]
+- ["$08", four words, rect2, "Second rectangle."]
+:::

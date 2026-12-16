@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 531
+folio: "45-59"
+---
+
+::::{routine} $1E1E MatchResourceHandle
+Returns the type and ID of a resource, given a handle to that resource. The Resource Manager searches all open resource files for a match, without regard for the search sequence in effect. As a consequence of the search algorithm used by the Resource Manager, the type and ID values returned by this call are unreliable if your program subsequently alters the resource search path (with the {call}`SetCurResourceFile` or {call}`SetResourceFileDepth` tool calls).
+
+:::{note} Note
+The Resource Manager has been optimized to access resources by type and ID, irrespective of the number of resources in the system. Although {call}`MatchResourceHandle` works well with relatively small numbers of resources (less than 100), this call can be very slow when applied to files with large numbers of resources. To avoid this overhead, consider storing the resource type and ID in the resource structure, so that your program can access this information directly.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, foundRec, "Pointer to location in which to return type and ID"]
+- [long, resourceHandle, "Handle of resource"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+:::
+
+:::{c}
+extern pascal void MatchResourceHandle (foundRec,
+      resourceHandle);
+
+Pointer       foundRec;
+Long          resourceHandle;
+:::
+::::

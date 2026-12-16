@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 292
+folio: "38-16"
+---
+
+### Reading time-stamped MIDI data
+
+This example shows a simple method of recording time-stamped MIDI data as it is received. The example records incoming data until any key is pressed or until the MIDI Tool Set's internal data buffer is full, whichever comes first. The routine's data buffer should not be confused with the MIDI Tool Set's input buffer, which you allocate for MIDI data by using the {call}`MidiControl` call.
+
+```c
+/*
+ * RecordMIDI ()
+ *
+ * Record incoming MIDI data with time-stamps into the
+ * global buffer "AppMIDIBuffer" until the buffer is
+ * full or the user presses the mouse button.
+ */
+
+#define BufSize (20 * 1024)
+char SeqBuffer[BufSize];
+int BufIndex = 0;
+
+void
+RecordMIDI ()
+{
+          int PacketSize;                                   /* size of packet read */
+
+          MidiControl(miFlushInput, OL);                    /* discard contents
+                                                               of input buffer */
+          MidiClock(miSetFreq, OL);                         /* set clock to
+                                                               default frequency */
+          MidiClock(miSetClock, OL);                        /* clear the clock */
+          MidiClock(miStartClock, OL);                      /* start the clock */
+          MidiControl(miSetInMode,
+                  (long)miPacketMode);                      /* set MIDI input mode */
+          MidiControl(miStartInput, OL);                    /* start MIDI input */
+```

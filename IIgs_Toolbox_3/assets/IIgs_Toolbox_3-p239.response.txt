@@ -1,0 +1,55 @@
+---
+title: ""
+pdf_page: 239
+folio: "36-7"
+---
+
+The following is the actual out-of-memory queue entry. It has been written for the MPW™
+{iigs}`Apple IIGS` assembler.
+
+```
+;
+; This is the OOMQueue header for our routine.
+;
+MyOOMRtn        Record
+                dc.L 0                  ; used by queue manager
+                dc.W 0                  ; OOMEntry version
+                dc.W $A55A              ; queue entry signature
+                EndR
+
+;
+; Now for my out-of-memory routine.
+;
+MyOOM           proc
+;
+; First set up the equates for the stack frame passed to us by the
+;                       memory mgr.
+;
+RTLAdr          equ 1                   ; return address we will go back to
+Stage           equ RTLAdr+3            ; indicates when called
+BytesNeeded     equ Stage+2             ; number of bytes the mem mgr needs
+Result          equ BytesNeeded+4       ; return number of bytes freed
+
+;
+; Before we start we should zero out the result.
+;
+                lda #0
+                sta Result,s            ; zero the result on the stack
+                sta Result+2,s
+
+;
+; Since this routine can be called before and after purging data
+; we want to wait till the memory manager has purged everything it can
+; before we panic. So the first thing we do is test the stage.
+;
+                lda Stage,s             ; get the passed stage
+                beq OOMEnd              ; if 0 then don't free anything
+
+;
+; Now that we know that the memory manager has tried everything else,
+;                       we test to see if we have done this before by testing
+;                       the OOMFlag.
+;
+                lda >OOMFlag            ; must use long address DB=unknown
+                bne OOMEnd              ; if nonzero then memory already free
+```

@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 441
+folio: "42-7"
+---
+
+::::{routine} $3813 PrGetPgOrientation
+Returns a value indicating the current page orientation for the specified document.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [long, prRecordHandle, "Handle to print record for document"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, orientation, "Page orientation: 0 = portrait, 1 = landscape"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+```c
+extern pascal Word
+            PrGetPgOrientation (prRecordHandle) ;
+
+Handle     prRecordHandle;
+```
+:::
+::::

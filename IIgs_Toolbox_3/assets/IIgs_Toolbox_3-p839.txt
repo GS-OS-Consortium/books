@@ -1,0 +1,20 @@
+flag   A word used to set both ct 1Hilite and ct1F1lagin the control
+       record for the new control. Since this is a word, the bytes for
+       ctlHilite and ct1Flag are reversed. The high-order byte of flag
+       contains ct 1Hilite, and the low-order byte contains ct 1F lag. The
+       bits in £1ag are mappedasfollows:
+       Highlight           bits 15-8 Indicates highlighting style.
+                                       0 = Control active, no highlighted parts
+                                       1-254 = Part code of highlighted part
+                                       255 = Control inactive
+       Invisible           bit 7       Governsvisibility of control.
+                                       0 = Controlvisible
+                                      1 = Controlinvisible
+       Variable            bits 6-0   Values and meaning depend upon
+                                      control type.
+
+
+
+
+                                                   Appendix E Resource Types      E-9
+

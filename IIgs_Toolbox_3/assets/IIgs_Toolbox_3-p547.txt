@@ -1,0 +1,44 @@
+UpdateResourceFile                    SO0QDIE
+
+Transfers modifications made to resources in memory to the appropriate resourcefile,
+thus making those changes permanent. Your program specifies the file ID of the resource
+file to be updated. The Resource Managerthen locates and updates all resources for that
+file. If necessary, UpdateResourceFile writes the resource map todisk.
+
+
+@ Note: Most applications will notissue this call because the ResourceShut Downtool
+  call automatically updatesall resources opened by a program.
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             fileID                 Word—ID of open resource file
+                                    <—SP
+
+Stack after call
+
+
+    Previous contents |
+    |                        |      <—SP
+
+
+Errors                $1E03      resNoConverter           No converter routine found for
+                                                          resource (ype.
+                      $1E07      resFileNotFound          Specified file ID does not match
+                                                          an openfile.
+                      $1E0E      resDiskFull              Volumefull.
+                      GS/OSerrors                         Returned unchanged.
+C                     extern pascal void UpdateResourceFile (fileID) ;
+
+                      Word          fileID;
+
+
+
+
+                                                            Chapter 45 Resource Manager      45-75
+

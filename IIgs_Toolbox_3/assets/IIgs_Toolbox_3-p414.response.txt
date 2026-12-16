@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 414
+folio: "41-8"
+---
+
+**releaseSegment:** Defines the segment at which release begins when a `NoteOff` call is made. Its value can be any number from 0 to 7 and identifies which segment in the sequence is the beginning of the release phase of the envelope. The release portion may thus occupy several segments, but the last breakpoint should always be 0. For example, if `releaseSegment` is set to 5 and `breakpoint7` has a value of 0, the Note Synthesizer progresses through segments 5, 6, and 7 before ending the note.
+
+**priorityIncrement:** Subtracted from the generator's priority value when the envelope reaches its sustain phase. The Note Synthesizer uses the changing priority values to reallocate generators, giving higher priority to notes that are just starting. When an envelope reaches the release portion, the priority value assigned to its generator is again reduced, this time to half its current value. Thus, the higher priorities go to notes that are just starting; notes being sustained are accorded lower priority, and notes in their release phase receive lowest priority. This is just a rule of thumb; the actual priority values depend on the priority that was specified when the generator was allocated. For more information on generator priorities, see “Generators” later in this chapter.
+
+**pitchBendRange:** Specifies the maximum pitch bend that is possible for the note. The maximum possible value for a pitch bend is 127; `pitchBendRange` specifies how many semitones the pitch is raised when the pitch bend value is 127. The legal values are 1, 2, and 4 semitones. Note that the only way to change the pitch bend value of a note that is playing is to change the `pitchBendRange` field of the appropriate Generator Control Block (GCB) (see “Generators” later in this chapter for information on the format and content of the GCB).
+
+The `pitchBendRange` field is used mainly by the Note Sequencer. It is possible to set its value directly, but it is normally used by the Note Sequencer to pass information to the Note Synthesizer about how to play notes in a sequence.

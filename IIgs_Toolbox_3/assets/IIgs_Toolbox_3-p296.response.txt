@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 296
+folio: "38-20"
+---
+
+### Fast access to MIDI Tool Set routines
+
+Because of the tight timing requirements of MIDI processing, there are many time-critical situations in which the overhead of a tool call can cause problems. When you need to save as much time as possible, you may want to call MIDI Tool Set routines directly and avoid the time needed to make a tool call. The following example demonstrates how to do this in 65816 assembly language. This example can save approximately 85 microseconds per call. This time saving can be very helpful in an application that makes numerous calls to `MidiReadPacket` and `MidiWritePacket`.
+
+```
+;
+; look up the address of MidiWritePacket (as an example)
+;
+
+                          pushlong #0                  ;   space   for result
+                          pushword #0                  ;   system tool
+                          pushword #$0E20              ;   tool and function number
+                          _GetFuncPtr
+                          pla
+                          sta MidiWriteAddr            ;   save the address
+                          pla
+                          sta MidiWriteAddr+2
+
+
+
+
+;
+; do this instead of _MidiWritePacket
+;
+
+                          jsl MidiWriteGlue
+```

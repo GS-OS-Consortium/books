@@ -1,0 +1,46 @@
+fTabSwitch                bit 24         Defines behavior of the Tab key (see
+                                         Chapter 49, “TextEdit ToolSet,” for details).
+                                         0 = Tab inserted in TextEdit document
+                                         1 = Tab to next control in the window
+fDrawBounds               bit 23         Tells TextEdit whether to draw a box around the
+                                         edit window,just inside rect; the penfor this
+                                         box is 2 pixels wide and 1 pixel high.
+                                         0 = Do notdraw rectangle
+                                         1 = Draw rectangle
+fColorHilight             bit 22         Mustbesetto 0.
+fGrowRuler                bit 21         Tells TextEdit whether to resize the ruler in
+                                         response to the user's resizing of the edit
+                                         window;if this bit is set to 1, TextEdit
+                                         automatically adjusts the right margin value for
+                                         theruler.
+                                         0 = Do notresize the ruler
+                                         1 = Resize the ruler
+fDisableSelection         bit 20         Controls whether user can select text.
+                                         0 = User can select text
+                                         1 = User cannotselect text
+fDrawInactiveSelection
+                          bit 19         Controls how inactive selected text is
+                                          displayed.
+                                          0 = TextEdit does not display inactive
+                                          selections
+                                          1 = TextEdit draws a box aroundinactive
+                                          selections
+Reserved                  bits 18-0       Must besetto 0.
+
+indentRect        Each coordinate of this rectangle specifies the amount of white space
+                  to leave between the boundary rectangle for the control and the text
+                  itself, in pixels. Default values are (2,6,2,4) in 640 mode and (2,4,2,2)
+                  in 320 mode. Each indentation coordinate may be specified
+                  individually. To assert the default for any coordinate, specify its value
+                  as $FFFF.
+vertBar           Handle ofthe vertical scroll bar to use for the TextEdit window. If you
+                  do not wanta scroll baratall, then set this field to NIL. If you want
+                  TextEdit to create a scroll bar for you, just inside the right edge of the
+                  boundary rectangle for the control, then setthis field to $FFFFFFFF.
+vertAmount        Specifies the numberof pixels to scroll wheneverthe user presses the
+                  up or down arrow onthevertical scroll bar. To use the default value (9
+                  pixels), set this field to $0000.
+
+
+28-78   Apple IIGs Toolbox Reference, Volume 3
+

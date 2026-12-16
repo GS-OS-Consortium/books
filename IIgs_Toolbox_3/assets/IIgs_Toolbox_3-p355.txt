@@ -1,0 +1,25 @@
+jump command
+
+The Note Sequencer’s equivalent of a jump or goto commandin a conventional
+programming language. Execution of seqitems continues with the item specified by val1
+and val2. The numbergivenis a simple index into the series of seqItems(it is not a byte
+index into the seqItem array). The jump command does not check the boundsofthe
+sequence, andit is therefore possible to jump to an arbitrary area in memory that does
+not contain valid seqItems. Such a jump will produce unpredictable results.
+
+cmd                3
+chord              1
+vall               vall is the high 7 bits of the destination
+n                  0
+val2               valz2 is the low 8 bits of the destination
+res                0
+trk                not used
+d                  0
+Note that this command causes a jumpin the sequence being processed. To jump to
+executable code from a sequence, use the call Rout ine command.
+
+
+
+
+                                                                Chapter 40 Note Sequencer   40-13
+

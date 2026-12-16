@@ -1,0 +1,44 @@
+fRightJustifyTitle        bit 1        Controls title justification.
+                                       0 = Left-justify the title
+                                       1 = Right-justify the title; note that if the title is
+                                       right justified, then the control rectangle is
+                                       adjusted to eliminate unneededpixels (see
+                                       Figure 28-12) and the value for tit leWidth is
+                                       also adjusted
+fRightJustifyResult bit 0              Controls result justification.
+                                       0 = Left-justify the selection tit leWidth
+                                       pixels from theleft of the pop-up rectangle
+                                       1 = Right-justify the selection
+Defined bits for moreFlags are
+
+f£CtlTarget               bit 15       Mustbeset to 0.
+fCtlCanBeTarget           bit 14       Must besetto 0.
+fCtlWantEvents            bit 13       Mustbesetto 1 if the pop-up menu has any
+                                       keystroke equivalents defined.
+fCtlProcRefNotPtr         bit 12       Mustbesetto 1.
+fCtlTellAboutSize         bit 11       Mustbesetto 0.
+Reserved                  bits 10-5    Must besetto 0.
+Color table reference     bits 4-3     Defines type ofreference in colorTableRef
+                                        (the color table for a menu is described in
+                                        Chapter 13, “Menu Manager,” in Volume1 ofthe
+                                        Toolbox Reference).
+                                        00 = Colortable reference is by pointer
+                                        01 = Color table reference is by handle
+                                        10 = Color table reference is by resource ID
+                                        (resource type of rct 1ColorTbl, $800D)
+                                        11 = Invalid value
+fMenuDefIsText             bit 2        Defines type of data referred to by menuRef.
+                                        0 =menuRef is a reference to a menu template
+                                        (See Chapter 13, “Menu Manager,” in Volume 1
+                                        of the Toolbox Reference for details on format
+                                        and content of a menu template.)
+                                        1=menuRef is a pointerto a text stream in
+                                        NewMenu format (Again, see Chapter 13, “Menu
+                                        Manager,” in Volume1 of the Toolbox Reference
+                                        for details.)
+
+
+
+
+ 28-64   Apple IIGs Toolbox Reference, Volume 3
+

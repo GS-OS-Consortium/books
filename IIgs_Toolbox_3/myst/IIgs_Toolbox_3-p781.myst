@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 781
+folio: "52-7"
+---
+
+**size** A variable-length block that specifies the size of the alert window to be displayed. Valid ASCII values for the first byte lie in the range from 0 through 9 ($30 through $39) and have the following meanings:
+
+0 ($30) | Custom size and position, specified by rectangle definition (as shown below)
+--- | ---
+1 ($31) | 30-character display window
+2 ($32) | 60-character display window
+3 ($33) | 110-character display window
+4 ($34) | 175-character display window
+5 ($35) | 110-character display window
+6 ($36) | 150-character display window
+7 ($37) | 200-character display window
+8 ($38) | 250-character display window
+9 ($39) | 300-character display window
+
+If the value of the first byte of `size` is not 0 ($30), then the block consists only of that byte. If `size` is set to 0 ($30), then you must specify the custom rectangle immediately after the `size` field.
+
+:::{record} 
+- ["$0", word, v1, "y coordinate of upper-left corner"]
+- ["2", word, h1, "x coordinate of upper-left corner"]
+- ["4", word, v2, "y coordinate of lower-right corner"]
+- ["6", word, h2, "x coordinate of lower-right corner"]
+:::
+
+Because `AlertWindow` provides a limited number of standard sizes, it is possible to create alert windows that are displayed properly whether the {iigs}`Apple IIGS` computer is in 320 or 640 mode. It is necessary, however, to design the text and buttons carefully so that the display is correct regardless of the mode.
+
+Table 52-1 shows the dimensions of the standard alert windows. This table gives only an approximate idea of the size of each window. Application code should not rely on the exact widths, heights, or position of standard windows.

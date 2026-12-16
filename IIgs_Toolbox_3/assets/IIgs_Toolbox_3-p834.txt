@@ -1,0 +1,29 @@
+rCliInputString                           $8005
+
+Figure E-2 defines the layout of resource type rCl Input St ring ($8005). Resources of
+this type contain GS/OSclass 1 input strings (length word followed by data).
+
+
+= Figure E-2 GS/OSclass 1 input string, type rc1 Input St ring ($8005)
+
+
+ S00          length         —    Word
+
+
+ $02 -    stringCharacters       : length bytes
+      l                       J
+
+
+
+
+length                 The numberofbytes stored at st ringCharacters. Thisis an
+                       unsignedinteger; valid valueslie in the range from 1 to 65,535.
+
+stringCharacters
+                       Array of length characters.
+
+
+
+
+E-4       Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,29 @@
+New Control Manager templates and records
+
+This section describes the format and contentofall Control Manager control templates
+and records. In addition, “Control Manager Code Example” shows howto usecontrol
+templates with the NewControl2 toolcall.
+
+
+
+NewControl2 input templates
+
+Each type ofcontrol has its own control template, corresponding to the control record
+definition for the control type. The item template is an extensible mechanism for defining
+new controls. Rather than placing all the control parameters on the stack at run time, the
+template holds these parameters in a standard format that can be defined at compile
+time. Furthermore, the templates can be created as a resource, simplifying program
+development and maintenance, reducing code size, and reducing fixed memory usage.
+Your program can pass more than oneinput template to NewCont ro12 at time.
+All control templates have the same seven-field header. One of the headerfields is a
+parameter count, allowing extensible support for templates of variable length. The value
+of the parameter countfield tells the Control Manager how many parameters to use,
+making optional template fields possible.
+The following sections define the item templates for each control type. Field names
+marked with an asterisk (*) represent optional fields.
+
+
+
+
+                                                         Chapter 28   Control Manager Update   28-43
+

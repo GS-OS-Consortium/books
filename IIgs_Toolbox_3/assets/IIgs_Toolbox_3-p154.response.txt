@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 154
+folio: "28-94"
+---
+
+Valid values for `ctlFlag` are
+
+`ctlInvis` | bit 7 | 0 = Visible, 1 = Invisible.
+---|---|---
+Reserved | bits 6–2 | Must be set to 0.
+Button type | bits 1–0 | Describes button type.<br>00 = Single-outlined, round-cornered button<br>01 = Bold-outlined, round-cornered button<br>10 = Single-outlined, square-cornered button<br>11 = Single-outlined, square-cornered, drop-shadowed button
+
+Valid values for `ctlMoreFlags` are
+
+`fCtlTarget` | bit 15 | Must be set to 0.
+---|---|---
+`fCtlCanBeTarget` | bit 14 | Must be set to 0.
+`fCtlWantEvents` | bit 13 | Set to 1 if button has keystroke equivalent.
+`fCtlProcRefNotPtr` | bit 12 | Must be set to 1.
+`fCtlTellAboutSize` | bit 11 | Must be set to 0.
+Reserved | bits 10–4 | Must be set to 0.
+Color table reference | bits 3–2 | Defines type of reference in `ctlColor` (if it is not NIL). See Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference* for the definition of the simple button color table.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rctColorTbl`, $800D)<br>11 = Invalid value
+Title reference | bits 1–0 | Defines type of title reference in `ctlData`.<br>00 = Title reference is by pointer<br>01 = Title reference is by handle<br>10 = Title reference is by resource ID (resource type corresponds to string type)<br>11 = Invalid value
+
+`keyEquiv` | Keystroke equivalent information stored at `keyEquiv` is formatted as shown in Figure 28-2.

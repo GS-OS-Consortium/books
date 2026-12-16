@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 694
+folio: "49-76"
+---
+
+::::{routine} $2222 TEGetDefProc
+Returns the address of the TextEdit control definition procedure. When the Control Manager starts up, the system issues this call to obtain the address of the TextEdit control definition procedure. This call is not intended for application use.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, defProcPtr, "Pointer to control definition procedure"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer TEGetDefProc();
+:::
+::::

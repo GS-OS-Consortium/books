@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 127
+folio: "28-67"
+---
+
+### Radio button control template
+
+Figure 28-13 shows the template that defines a radio button control.
+
+:::{record} Control template for radio button controls
+:label: fig-control-template-for-radio-button-controls
+- ["$00", word, pCount, "Parameter count for template: 8, 9, or 10"]
+- ["$02", long, ID, "Application-assigned control ID"]
+- ["$06", Rectangle, rect, "Boundary rectangle for control"]
+- ["$0E", long, procRef, "radioButtonControl = $84000000"]
+- ["$12", word, flag, "Highlight and control flags for control"]
+- ["$14", word, moreFlags, "Additional control flags"]
+- ["$16", long, refCon, "Application-defined value"]
+- ["$1A", long, titleRef, "Reference to title of button"]
+- ["$1E", word, initialValue, "Initial setting: 0 for clear, 1 for set"]
+- ["$20", long, colorTableRef, "Reference to color table for control (optional)"]
+- ["$24", three bytes, keyEquivalent, "Keystroke equivalent data (optional)"]
+:::
+
+Defined bits for `flag` are
+
+:::{grid}
+Reserved | bits&nbsp;15&#x2011;8 | Must be set to 0.
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Family number | bits&nbsp;6&#x2011;0 | Family numbers define associated groups of radio buttons; radio buttons in the same family are logically linked—that is, setting one radio button in a family clears all other buttons in the same family.
+:::

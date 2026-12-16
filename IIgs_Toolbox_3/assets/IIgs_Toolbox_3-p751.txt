@@ -1,0 +1,26 @@
+=   Table 49-2 TextEdit data structures [continued]
+
+Name                 Offset/Value Type            Description
+
+
+TextBlock
+
+
+nextHandle           $0000        Handle          Handle to next Text Block inlist
+prevHandle           $0004        Handle          Handle to previous Text Block inlist
+text Length          $0008        Long            Numberof bytes of text in theText
+flags                $000C        Word            Reserved
+                     $000E        Word            Reserved
+theText              $0010        Byte            text Length bytes oftext
+
+TextList
+
+cachedHandle         $0000        Handle          Handle to the current Text Block
+cachedOffset         $0004        Long            Text offset of the start of the
+                                                  current Text Block
+
+
+
+
+                                                                Chapter 49 TextEdit Tool Set 49-133
+

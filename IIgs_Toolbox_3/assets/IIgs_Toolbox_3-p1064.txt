@@ -1,0 +1,60 @@
+65C02: A CMOSversion of the 6502;              soft switch: A meansof changing
+the microprocessor used in the Apple           some feature of the computer from
+IIc and Apple Ile.                             within a program. For example, DIP
+                                               switch settings on ImageWriter printers
+65C816: The microprocessor usedin
+                                               can be overridden with soft switches.
+the Apple IIGs. The 65C816 is a CMOS
+                                               Specifically, a soft switch is a location
+device with 16-bit data registers and
+                                               in memory that produces somespecial
+24-bit address registers.
+                                               effect wheneverits contents are read
+64K Apple II: Any standard AppleII             or written. Also called a software switch.
+that has at least 64K of RAM. That
+                                               software pirate: A person who copies
+includes the Apple IIc, the Apple Ile,
+                                               applications without the permission of
+and an Apple II or Apple II Plus with
+                                               the author. To copy software without
+48K of RAM andthe language
+                                               permissionisillegal.
+card installed.
+                                               soundbuffer: A block of memory
+size box: A box in the lower-right
+                                               from which the sound generator reads
+comer of some active windows.
+                                               the information to create an audio
+Dragging the size box resizes
+                                               waveform.
+the window.
+
+slot: A narrow socket inside some              stack: In a computer,a portion of
+models of Apple computers for                  memory thatis used for temporary
+connecting circuit boards known as
+                                               storage of operating data during
+interface cards; each card handles             operation of a program. The data on
+communication between the computer             the stack are added (pushed) and
+and a peripheral device, sending and           removed(pulled or popped)inlast-in,
+receiving data through a port or               first-out (LIFO) order. The stack usually
+connector on the outside of                    refers to the particular stack pointed
+the computer.                                  to by the 65C816's stack register.
+                                               Compare queue.
+slot number: A way anapplication
+might ask you to describe the location         stack register: A hardware register in
+of a peripheral device. In some models         the 65C816 processorthat contains the
+of the AppleII, there are seven general-       address of the top of the
+purposeslots on the main circuit board         processor’s stack.
+for connecting peripheral devices to           standard Apple I: Any computerin
+the computer. They are numbered from           the Apple II family except the Apple
+ 1 to 7 with 1 on theleft as you face the      IIGS. That includes the Apple II, the
+front of the computer. If your deviceis        Apple II Plus, the Apple Ile, and the
+connected to a port instead of a slot,         Apple Ilc.
+you canstill use the application by
+typing the slot numberthat
+corresponds to the port.
+
+
+
+GL-32 Apple IIGS Toolbox Reference, Volume 3
+

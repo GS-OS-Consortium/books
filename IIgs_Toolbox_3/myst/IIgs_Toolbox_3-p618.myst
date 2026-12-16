@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 618
+folio: "48-42"
+---
+
+### Standard File error codes
+
+Table 48-1 lists all valid Standard File error codes.
+
+:::{table} Standard File error codes
+| Value | Name | Definition
+| $1701 | badPromptDesc | Invalid *promptRefDesc* value.
+| $1702 | badOrigNameDesc | Invalid *origNameRefDesc* value.
+| $1704 | badReplyNameDesc | Invalid *nameRefDesc* value in the<br>reply record.
+| $1705 | badReplyPathDesc | Invalid *pathRefDesc* value in the<br>reply record.
+| $1706 | badCall | SFPGetFile, SFPGetFile2, and<br>SFPMultiGet2 are not active.
+:::

@@ -1,0 +1,44 @@
+ShutDownTools                   $1901
+
+Shuts downthetools specified in the input Start Stop record.
+Your program must pass the Start Stoprecord reference that was retumed by
+StartUpTools.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+         startStopRefDesc               Word—Typeof reference stored in startStopRef
+    -     StartStopRef      -           Long—Reference to the start Stop record
+                                        <—SP
+
+Stack after call
+
+
+
+        Previous contents
+
+                                        <—SP
+
+Errors               None
+
+C                    extern pascal void ShutDownTools (startStopRefDesc,
+                                    startStopRef);
+
+
+                     Word           startStopRefDesc;
+                     Long           startStopRef;
+
+startStopRefDesc     Type ofreference stored in startStopRef.
+                     0      Reference is by pointer
+                     1      ‘Reference is by handle
+startStopRef         Reference to the updated st art Stop record returned by
+                     StartUpTools.
+
+
+
+
+                                                              Chapter 51 Tool Locator Update   51-17
+

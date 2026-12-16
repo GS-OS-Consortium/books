@@ -1,0 +1,44 @@
+Keystroke equivalent information
+
+Manyof these control templates allow you to specify keystroke equivalent information
+for the associated controls. Figure E-6 shows the standard format for that keystroke
+information.
+
+
+= Figure E-6 Keystroke equivalent record layout
+
+ S00          keyl             Byte
+ $01          key2             Byte
+ S02      keyModifiers     +   Word
+
+ S04      keyCareBits      +   Word
+
+
+
+
+keyl                 This is the ASCII code for the uppercase or lowercase of the key
+                     equivalent.
+key2                 This is the ASCII code for the uppercase or lowercase of the key
+                     equivalent. Taken with key1, this field completely defines the values
+                     against which key equivalents will be tested. If only a single key code
+                     is valid, then set key1 and key2 to the samevalue.
+
+keyModifiers         These are the modifiers that must be set to 1 for the equivalencetest
+                     to pass. The format of this flag word corresponds to that defined for
+                     the event record in Chapter 7, “Event Manager,” in Volume 1 of the
+                     Toolbox Reference. Note that only the modifiers in the high-order byte
+                     are used here.
+keyCareBits          These are the modifiers that must match for the equivalencetest to
+                     pass. The format of this word corresponds to that of
+                     keyModifiers. This word allows you to discriminate between
+                     double-modified keystrokes. For example, if you want Control-7 to
+                     be an equivalent, but not Option-Control-7, you set the controlKey bit
+                     in keyModifiers and boththe optionKey and the controlKeybits in
+                     keyCareBits to 1. If you want Return and Enter to have the same
+                     effect, you should set the keyPadbit to 0.
+
+
+
+
+ E-12   Apple IIGs Toolbox Reference, Volume 3
+

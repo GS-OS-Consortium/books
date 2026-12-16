@@ -1,0 +1,42 @@
+SetResourceID                       SI1AI1E
+
+Changesthe ID of a resource to a new value. Your program specifies the type and current
+ID of the resource to be changed.
+
+If your program changesthe ID value ofa resource, it should not mark the resource as
+changed. The Resource Manager automatically tracks these changes.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -        newID          -         Long—NewID ofresource
+              resourceType                Word—Type of resource to find
+        -      currentID        -         Long—Current ID of resource to find
+
+                                          <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                                     <—SP
+
+Errors                   $1E05         resDupID                    Specified resource ID is already
+                                                                   in use.
+                         $1E06         resNotFound                 Specified resource not found.
+C                        extern pascal void SetResourceID (newID,
+                                          resourceType,     currentID);
+
+                         Long            newID,   current    ID;
+                         Word            resourceType;
+
+
+
+
+                                                                     Chapter 45   Resource Manager    45.7]
+

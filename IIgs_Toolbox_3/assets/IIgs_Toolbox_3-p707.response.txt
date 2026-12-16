@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 707
+folio: "49-89"
+---
+
+::::{routine} $0D22 TEGetTextInfo
+Returns an information record, of variable size, describing a TextEdit record. Your program specifies the TERecord for the TextEdit record in question, the address of a buffer to receive the information record, and a value indicating how much data {call}`TEGetTextInfo` should return. The system returns the appropriate data at the specified location.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, infoRecPtr, "Long—Pointer to buffer for information record"]
+- [word, parameterCount, "Word—Number of fields to return"]
+- [long, teH, "Long—Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+$2206 | teInvalidPCount | Invalid parameter count value specified.
+:::
+
+:::{c}
+extern pascal void TEGetTextInfo(infoRecPtr,
+              parameterCount, teH);
+
+Pointer       infoRecPtr;
+Long          teH;
+Word          parameterCount;
+:::
+::::

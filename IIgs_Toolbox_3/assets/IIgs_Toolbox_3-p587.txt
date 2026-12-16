@@ -1,0 +1,47 @@
+Standard File dialog box templates
+
+The Standard File Operations Tool Set allows you to define custom dialog boxes for the
+OpenFile and Save File dialog boxes. To use a custom dialog box, your program must
+provide a pointer to a dialog box template to the appropriate Standard File routine
+(SFPPutFile2, SFPGetFile2, or SFPMultiFile2). The Standard File Operations
+Tool Set passes the dialog box template to the Dialog Manager (GetNewModalDialog
+call) whenit establishes the user dialog box.
+Althoughthelatest version of the Standard File Operations Tool Set uses someofthe
+template fields differently, old templates should still work. The system internally modifies
+old-style input templates to make them compatible with current usage. New usagediffers
+in the following ways:
+ws The boundary rectangle for file list is taken from the Files item in each dialog box
+    template and copied to the List Manager record. The numberoffiles to be displayed is
+    derived from the rectangle coordinates by subtracting 2 from the height of the
+   rectangle in pixels and dividing the result by 10. To avoid displaying partial filenames,
+   you should set the rectangle height using the same formula;thatis,
+  height = ((num_files * 10) + 2).
+a TheScroll item is no longer used for single-file requests. However, it has been retained
+   in the record for compatibility with old templates. For multifile Get requests, the new
+  tool calls define the Accept button in the space previously used by the Scroll item.
+a Standard File calls copy the input dialog box template header to memory and then
+  updateit. Note that, for single-file Get calls, items 5 and 7 are not copied (for multifile
+   Getcalls, item 5 is copied). Similarly, items 6 and 8 are not copied forPutcalls.
+The following code examples contain the templates for the standard Open File and Save
+File dialog boxes. All these templates depend uponthe following string definitions:
+SaveStr             str            'Save'
+OpenStr             str            ‘Open'
+CloseStr            str            ‘Close'
+DriveStr            str            "Disk'
+CancelStr           str            'Cancel'
+FolderStr           str            "New Folder'
+AcceptStr           str            ‘Accept '
+KbFreeStr           str      "*0 free of “1 k.'        ;Dialog Manager routine
+                                          ; replaces *0 & “1 with real
+                                          ¢; values from the disk.
+PPromptStr         dc.b ‘Save which file:'
+PEndBuf            dc.b 0                ,end-of-string byte
+
+GPromptStr         dc.b    'Load which file:'
+GEndBuf            dc.b 0                          ;end-of-string byte
+
+
+
+
+                                      Chapter 48    Standard File Operations Tool Set Undate    4811
+

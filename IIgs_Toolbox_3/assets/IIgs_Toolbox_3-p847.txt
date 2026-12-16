@@ -1,0 +1,42 @@
+Icon button control template
+
+Figure E-9 showsthe template that defines an icon button control. For more information
+about icon button controls, see “Icon Button Control” in Chapter 28, “Control Manager
+Update,” in this book.
+
+
+=     Figure E-9 Control template for icon button controls
+
+
+    $00         pCount       —| Word—Parameter countfor template: 7, 8, 9, 10, or 11
+    $02 L                    4
+        —         ID         —| Long—Application-assigned control ID
+
+    $06 :        rect            - Rectangle—Boundary rectangle for control
+    SOE -                    =
+        —      procRef       — Long—iconButtonCont rol =S07FF0001
+
+    $12 -        flag        — Word—Highlight andcontrolflags for control
+    $14       moreF lags     — Word—Additional controlflags
+    $16                      =
+        —       refCon       — Long—Application-defined value
+
+    S1A                      —
+        —      iconRef       — Long—Referenceto icon for control
+
+    SIE                      —
+      —       *citleRef      —| Long—Referenceto title for control (optional)
+
+    $22 L                    =
+        —   *colorTableref   -—| Long—Reference to colortable for control (optional)
+
+    $26}     *displayMode    —| Word—Bitflag controlling icon appearance(optional)
+
+    $28 :   *keyEquivalent    —: Block, 6 bytes—Key equivalent information (optional)
+        L                     j
+
+
+
+
+                                                                          Appendix E Resource Types   E-17
+

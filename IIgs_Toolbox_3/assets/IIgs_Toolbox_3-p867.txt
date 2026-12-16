@@ -1,0 +1,26 @@
+Defined bits for moreFlags are
+
+fCtlTarget              bit 15      Must besetto 0.
+fCtlCanBeTarget         bit 14      Must besetto 0.
+fCtlWantEvents          bit 13      Must besetto 0.
+FCtlProcRefNotPtr
+                        bit 12      Must besetto 1.
+fCtlTellAboutSize
+                         bit 11     Mustbesetto 0.
+Reserved                bits 10-4   Mustbesetto 0.
+Color table reference   bits 3-2    Defines type of reference in colorTableRef.(See
+                                    “Error Corrections” in Chapter 28, “Control Manager
+                                    Update,” in this book for the definition of the size
+                                    box color table.)
+                                    00 = Color table reference is by pointer
+                                    01 = Color table reference is by handle
+                                    10 = Color table reference is by resource ID (resource
+                                    type of rct 1ColorTbl, $800D)
+                                    11 = Invalid value
+Reserved                bits 1-0    Mustbesetto 0.
+
+
+
+
+                                                              Appendix E Resource Types      E-37
+

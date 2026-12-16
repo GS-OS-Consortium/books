@@ -1,0 +1,44 @@
+= Table 45-2 Resource Manager data structures
+
+Name              Offset/Value   Type            Description
+
+ResHeaderRec (resource file header record)
+rFileVersion      $0000          Long            Format version of resource fork
+rFileToMap        $0004          Long            Offset from start of fork to resource
+                                                 map record
+rFileMapSize      $0008          Long            Size, in bytes, of resource map
+rFileMemo         $000C          128 bytes       Space reserved for application use
+rFileRecSize      $008C                          Size of ResHeaderRec
+MapRec (resource map record)
+mapNext           $0000          Handle          Handle of next resource mapin
+                                                 memory
+mapFlag           $0004          Word            Bit flags
+mapOf fset        $0006          Long            Offset from start of fork to resource
+                                                 map record
+mapSize           $000A          Long            Size, in bytes, of resource map
+mapToIndex        $000E          Word            Offset from start of map to the
+                                                 mapIndex array
+mapFileNum        $0010          Word            GS/OSfile reference number for open
+                                                 resourcefile
+mapID             $0012          Word            Resource Managerfile ID assigned to
+                                                 this resource file
+mapIndexSize      $0014          Long            Total numberof resource reference
+                                                 records in mapIndex
+mapIndexUsed      $0018          Long            Numberof used resource reference
+                                                 records
+mapFreeListSize
+                  $001C          Word            Total numberof free block records in
+                                                 the mapFreeList array
+mapFreeListUsed
+                  $001E          Word            Numberof used free block records
+mapFreeList       $0020          n bytes         Array of free block records
+                                                 (FreeBlockRec)
+map Index         $0020+n        m bytes         Array of resource reference records
+                                                 (ResRefRec)
+
+
+
+
+                                                                               [continued]
+45-78   Apple IIGs Toolbox Reference, Volume 3
+

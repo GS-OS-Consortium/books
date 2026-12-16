@@ -1,0 +1,23 @@
+rControlList                         $8003
+
+Figure E-4 defines the layout of resource type rcont rolList ($8003). The Control
+Managerstoreslists of resource IDs in resources ofthis type.
+
+
+a         Figure E-4 Controllist, type rcontrolList ($8003)
+
+
+    $00    |                    1
+          0:       ctlList      - Array oflongs
+                                j
+
+
+
+ctlList                  List of resource IDs for control template definitions. The last entry
+                         must be set to NIL.
+
+
+
+
+E-6            Apple IIGs Toolbox Reference, Volume 3
+

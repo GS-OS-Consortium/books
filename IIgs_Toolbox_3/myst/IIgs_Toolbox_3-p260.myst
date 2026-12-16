@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 260
+folio: "37-16"
+---
+
+**itemID** Unique identifier for the menu item. See Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* for information on valid values for `itemID`.
+
+**itemChar, itemAltChar** These fields define the keystroke equivalents for the menu item. The user can select the menu item by pressing the Command key along with the key corresponding to one of these fields. Typically, these fields contain the uppercase and lowercase ASCII codes for a particular character. If you have only a single key equivalence, set both fields with that value.
+
+**itemCheck** Defines the character to be displayed next to the item when it is checked.
+
+**itemFlag** Bit flags controlling the display attributes of the menu item. Valid values for `itemFlag` are
+
+**titleRefType** bits 15–14 Defines the type of reference in `itemTitleRef`.<br>00 = Reference is by pointer<br>01 = Reference is by handle<br>10 = Reference is by resource ID<br>11 = Invalid value
+**Reserved** bit 13 Must be set to 0.
+**shadow** bit 12 Indicates item shadowing.<br>0 = No shadow<br>1 = Shadow
+**outline** bit 11 Indicates item outlining.<br>0 = Not outlined<br>1 = Outlined
+**Reserved** bits 10–8 Must be set to 0.
+**disabled** bit 7 Enables or disables the menu item.<br>0 = Item enabled<br>1 = Item disabled
+**divider** bit 6 Controls drawing divider below item.<br>0 = No divider bar<br>1 = Divider bar
+**XOR** bit 5 Controls how highlighting is performed.<br>0 = Do not use XOR to highlight item<br>1 = Use XOR to highlight item
+**Reserved** bits 4–3 Must be set to 0.
+**underline** bit 2 Controls item underlining.<br>0 = Do not underline item<br>1 = Underline item

@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 358
+folio: "40-16"
+---
+
+### turnNotesOff command
+
+Turns off all notes currently being played, overriding any previous note commands. If MIDI support has been enabled, the system also turns off any active MIDI notes.
+
+**cmd:** 2
+**chord:** 1
+**val1:** 0
+**n:** 0
+**val2:** 0
+**res:** 0
+**trk:** 0
+**d:** 0
+
+### setVibratoDepth command
+
+Assigns a depth value to the vibrato effect used with the specified track. The vibrato effect is a modulation in the pitch of the voice assigned to the specified track. The `val1` value can range from 0 to 127, with larger values resulting in greater vibrato depth. A value of 0 disables vibrato, which conserves CPU cycles.
+
+**cmd:** 4
+**chord:** 1
+**val1:** The new value for vibrato depth; the value may vary from 0 to 127
+**n:** 0
+**val2:** Control number if a MIDI command is generated
+**res:** Specifies MIDI usage; legal values are<br>0 Internal and MIDI vibrato<br>1 Internal only
+**trk:** Track number
+**d:** 0
+
+If MIDI support has been enabled and the `res` field indicates that a MIDI command is to be issued as well, `val2` specifies the MIDI control number, and `val1` specifies the new vibrato value for the MIDI Control Change command.

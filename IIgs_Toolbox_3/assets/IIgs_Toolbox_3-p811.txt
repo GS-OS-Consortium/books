@@ -1,0 +1,57 @@
+If wmWhat    field of TaskRec = mouseDownEvt         ($0001):
+
+{
+      If TaskMask bit tmMultiClick       (bit     19)   = 1:
+
+         {
+              If wmClickCount field of TaskRec <> 0
+                     (then not single click):
+
+
+                    Calculate time between mouse clicks.
+                    Call GetDbl1Time.
+                     If time between clicks is less than
+                          double-click speed:
+
+
+                           If mouse position of new click is
+                                   near last click:
+
+
+                                   Increment wmClickCount field of
+                                          TaskRec by one.
+                                   Set wmLastClickTick field of
+                                          TaskRec = wmWhen.
+                                   Set wmLastClickPt field of
+                                          TaskRec = wmWhere.
+
+
+
+              }
+              Set wmClickCount    field of TaskRec = l.
+              Set wmLastClickTick    field of TaskRec = wmWhen.
+              Set wmLastClickPt    field of TaskRec = wmWhere.
+
+
+
+
+     If TaskMask bit tmFindW       (bit 2)   = 0:
+      {
+              wmTaskData = message    field from GetNextEvent.
+              Returns mouseDownEvt    ($0001).
+
+
+
+
+     Calls FindWindow.
+
+
+     If FindWindow returns wiInMenuBar          ($0011):
+     {
+              If TaskMask tmMenuSel     (bit 3)     = 0:
+
+
+
+
+                                             Chapter 52 Window Manager Update   52-37
+

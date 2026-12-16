@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 421
+folio: "41-15"
+---
+
+::::{routine} $0319 NSShutDown
+Shuts down the Note Synthesizer and turns off all generators. An application should make this call before quitting.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+$1923 | nsNotInit | Note Synthesizer not started up.
+:::
+
+:::{c}
+extern pascal void NSShutDown ();
+:::
+::::

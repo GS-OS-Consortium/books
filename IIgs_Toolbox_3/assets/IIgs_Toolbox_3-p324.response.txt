@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 324
+folio: "38-48"
+---
+
+::::{routine} $07 miClockValue
+Returns the current value of the MIDI Tool Set time-stamp clock. If the
+clock is stopped, the low-order byte of the result is 0.
+
+:::{errors}
+None
+:::
+::::
+
+::::{routine} $08 miClockFreq
+Returns the current MIDI Tool Set clock frequency in ticks per second.
+The default value is 13,160 ticks per second.
+
+:::{errors}
+None
+:::
+::::

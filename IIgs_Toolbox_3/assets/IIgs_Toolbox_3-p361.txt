@@ -1,0 +1,35 @@
+incRegister command
+
+Increments the value of the specified register.
+
+cmd                  8
+chord                1
+vall                 Low 3 bits contain the register number
+n                   0
+val2                0
+res                 0
+trk                 0
+d                   0
+
+
+
+
+setRegister command
+
+Sets the specified register to the specified value.
+
+cmd                 6
+chord               1
+vall                Low 3 bits contain the register number
+                    High 4 bits contain the value
+n                   0
+val2                0
+res                 0
+trk                 0
+d                   0
+
+
+
+
+                                                              Chapter 40 Note Sequencer   40-19
+

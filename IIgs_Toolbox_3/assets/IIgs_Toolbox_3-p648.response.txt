@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 648
+folio: "49-30"
+---
+
+**growColorDescriptor** The type of reference stored in growColorRef.
+    **refIsPointer**         $0000     The growColorRef field contains a pointer to the
+                                   color table for the size box
+
+    **refIsHandle**          $0004     The growColorRef field contains a handle to the
+                                   color table for the size box
+
+    **refIsResource**        $0008     The growColorRef field contains the resource ID
+                                   of the color table for the size box (resource type of
+                                   rCt1ColorTbl, $800D)
+
+**growColorRef** Reference to the color table for the size box. The
+                 growColorDescriptor field indicates the type of reference stored
+                 here. This field must refer to a size box color table, as defined in
+                 Chapter 4, “Control Manager,” in Volume 1 of the {iigs}`Toolbox Reference`.

@@ -1,0 +1,39 @@
+RealFreeMem               $2F02
+
+Returms the numberof bytes in memory that are free, plus the numberthat could be made
+free by purging. The FreeMem routine returns only the numberof bytes that are actually
+free, ignoring memory that is occupied by unlocked purgeable blocks. Since unlocked
+blocks of allocated memory can be freed by purging, FreeMem doesnot provide an
+accurate picture of the memory thatis actually available. RealF reeMem provides a more
+accurate value.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -         Space          -     Long—Spaceforresult
+
+                                   <—SP
+
+Stack after call
+
+
+         Previous contents
+
+    -        freeBytes       —-    Long—Numberofavailable bytes in memory
+                                   <—SP
+
+
+
+Errors                   None
+
+C                        extern pascal Long RealFreeMem() ;
+
+
+
+
+ 36-10     Apple IIGs Toolbox Reference, Volume 3
+

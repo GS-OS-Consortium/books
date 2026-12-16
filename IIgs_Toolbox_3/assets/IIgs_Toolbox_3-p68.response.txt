@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 68
+folio: "28-8"
+---
+
+#### Icon button control
+
+This new type of control can display an icon as well as text in a defined window. You specify the boundary rectangle for the window and a reference to the icon when you create the control. See Chapter 17, “QuickDraw II Auxiliary,” in Volume 2 of the *Toolbox Reference* for information about icons. You can create icon button controls only with the {call}`NewControl2` tool call.
+
+Icon button controls operate much as simple button controls do. Note, however, that with icon controls, the control rectangle is inset slightly from its specified coordinates before the button is drawn. As a result, outlined round buttons stay completely within the specified control rectangle (this is not the case for an outlined round simple button control). Icon button controls support keyboard equivalents. See “Keystroke Processing in Controls” earlier in this chapter for details.
+
+The icon is drawn each time the control is drawn. The icon and text are centered in the specified control rectangle. If the control has no text, the icon is still centered. The icon is not clipped to the control rectangle. If the icon is larger than the specified control rectangle, the portion of the icon that lay outside the rectangle is not erased when you erase the control.
+
+Note that icon controls require the QuickDraw™ II Auxiliary and Resource Manager tool sets. Note as well that the control definition procedure for icon buttons is kept in the system resources file, so your application should ensure that the system disk is online before defining an icon button control. Your application can prompt the user to insert the system disk if it is not already online.
+
+#### LineEdit control
+
+This new control type lets your application manage single-line, editable items in a window. You specify the boundary rectangle for the text, the maximum number of characters allowed, and an initial value for the displayed text string when you create the control with the {call}`NewControl2` tool call. The text is updated each time the control is drawn. LineEdit controls also support password fields, which do not echo the characters entered by the user. Rather, the control echoes each typed character as an asterisk (see Chapter 34, “LineEdit Tool Set Update,” for information about the new features in the LineEdit Tool Set).
+
+LineEdit controls respond to both mouse and keyboard events. If your application uses TaskMaster, the system handles most events automatically. To take full advantage of TaskMaster, set the `tmContentControls`, `tmControlKey`, and `tmIdleEvents` flags in the `taskMask` field of the task record to 1 (see Chapter 52, “Window Manager Update,” for information about the new features of TaskMaster).

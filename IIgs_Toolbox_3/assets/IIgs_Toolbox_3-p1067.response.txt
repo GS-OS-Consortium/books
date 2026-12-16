@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 1067
+folio: "GL-35"
+---
+
+**wildcard character:** A character that may be used as shorthand to represent a sequence of characters in a pathname. A common wildcard character is the asterisk (\*). As an example, if you were to request a listing of \*.TEXT files in a particular application, you would see a list of all files ending with the suffix TEXT. In APW, the equal sign (=) and the question mark (?) can be used as wildcard characters.
+
+**window:** (1) The area that displays information on a desktop; you view a document through a window. You can open or close a window, move it around on the desktop, and sometimes change its size, scroll through it, and edit its contents. (2) The portion of a collection of information (such as a document, picture, or worksheet) that is visible in a viewport on the display screen. Each window is internally represented in a window record.
+
+**window definition function:** A function called by the Window Manager when it needs to perform certain type-dependent operations on a window (for example, drawing the window frame).
+
+**Window Manager:** The part of the toolbox that provides routines for creating and manipulating windows.
+
+**Window Manager port:** A GrafPort that has the entire screen as its PortRect and is used by the Window Manager to draw window frames.
+
+**word:** (1) The computer's native unit of data. The Macintosh II uses a 32-bit word. A NuBus™ word is 32 bits long; a half-word is 16 bits. An SE Bus or 68000 word is 16 bits long; a half-word is 8 bits. For the {iigs}`Apple IIGS`, a word is 16 bits (2 bytes) long. (2) For the shell and other programs, a string of nonblank characters bounded by the space character, the tab character, or the beginning or the end of the input line.
+
+**word wrap:** The automatic continuation of text from the end of one line to the beginning of the next. Word wrap lets you avoid pressing the Return key at the end of each line as you type.
+
+**x flag:** One of three flag bits in the 65C816 processor that programs use to control the processor's operating modes. In **native mode**, the setting of the x flag determines whether the index registers are 8 bits wide or 16 bits wide. See also **e flag**, **m flag**.
+
+**zero page:** The first page (256 bytes) of memory in a standard Apple II computer (or in the {iigs}`Apple IIGS` when running a standard Apple II program); also called *page zero*. Because the high-order byte of any address in this page is zero, only the low-order byte is needed to specify a zero-page address. This makes zero-page locations more efficient to address, in both time and space, than locations in any other page of memory. Compare **direct page**.

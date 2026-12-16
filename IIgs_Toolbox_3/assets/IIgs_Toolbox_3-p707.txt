@@ -1,0 +1,49 @@
+TEGetTextInfo                  $0D22
+
+Returms an information record, of variable size, describing a TextEdit record. Your
+program specifies the TERecordfor the TextEdit record in question, the address ofa
+buffer to receive the information record, and a value indicating how much data
+TEGet Text Info should return. The system returns the appropriate data at the specified
+location.
+Parameters
+
+Stack before call
+
+
+       Previous contents
+
+            infoRecPtr     —       Long—Pointer to buffer for information record
+       parameterCount              Word—Numberoffields to return
+
+               leH         -       Long—Handle of TERecord in memory; NIL for active record
+                                   <—SP
+
+Stack after call
+
+
+   |   Previous contents
+
+                                   <—SP
+
+
+
+Errors               $2202       teNotStarted             TextEdit has not been started.
+                     $2203       teInvalidHandle          The teH parameter does notrefer
+                                                          to a valid TERecord.
+                     $2206       teInvalidPCount          Invalid parameter count value
+                                                          specified.
+
+                     extern pascal void TEGetTextInfo(infoRecPtr,
+                                   parameterCount,     teH) ;
+
+
+                     Pointer       infoRecPtr;
+                     Long          teH;
+
+                     Word          parameterCount;
+
+
+
+
+                                                             Chapter 49 TextEdit Tool Set   49-89
+

@@ -1,0 +1,19 @@
+                One general method for choosing appropriate updateRate and
+                incrementvaluesis to decide on the shortest note you will want to
+                play. Suppose the shortest note that you wantto play is a sixteenth
+                note. Assign sixteenth notes a value of 1. Eighth notes are twice as
+                long, so assign them a value of 2. Quarter notes then receive a value of
+                4, half notes 8, and whole notes 16. Now decide how long you want a
+                whole note to be and compute the updateRate and incrementto arrive
+                at the duration you want.
+                 Once you haveset the updateRate value,it remains in effect; you can
+                 changeit only by making the Note Synthesizer NsSet UpdateRate
+                 call or by shutting down andrestarting the Note Sequencer. You can
+                 change the incrementvalue, and the Note Sequencer provides tempo
+                 calls that vary the tempo for you.
+
+
+
+
+40-40   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,50 @@
+ SetKeyTranslation                      $1C06
+
+ Sets a new keystroke translation table. Onceset, the selected keystroke translation table
+ stays in effect until this call is issued again, irrespective of application termination,
+ system resets, or system poweroff. Before setting a new value for the keystroke
+ translation table, your application should read and savethe current value, using the
+ Get KeyTranslation toolcall. Your application should thenrestore that previous value
+ whenit is finished.
+
+The system reads keystroketranslation tables from resources of type rkTransTable
+($8021) and ID $0FFF06xx, where xx derives from the low-order byte of the kTransID
+parameter.
+This call uses the current resource search path tofind the specified resource. If you want
+yourtranslation to stay in effect after your application has terminated, you must place
+the translation table resource in the system resourcefile.
+
+If the system cannotfind a resource correspondingto the value specified in kTransID, the
+keyboard defaults to the standard keystroke translation table ($00FF).
+
+Parameters
+
+Stack beforecall
+
+
+         Previous contents
+             kTransID                  Word—Keystroke translation table identifier (low-order byte)
+                                       <—SP
+Stack after call
+
+
+     |   Previous contents |
+
+                               |       <—SP
+
+
+Errors                 None
+
+Cc                     extern pascal void SetKeyTranslation(kTransID);
+
+                       Word           kTransID;
+
+kTransID               The following are standard values for kTransID:
+
+                       $0000       Use old-style Apple IIGs keyboard mapping
+                       $00FF       Use standard keyboard remapping (makes Apple IIGs key
+                                   sequences match Macintosh sequences)
+
+
+                                                            Chapter 31    Event Manager Update        31-7
+

@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 181
+folio: "28-121"
+---
+
+:::{record} continued
+- ["$AC", word, horzScrollAmount, "Currently not supported"]
+- ["$AE", long, growBoxHandle, "Handle of size box control record"]
+- ["$B2", long, maximumChars, "Maximum number of characters allowed in text"]
+- ["$B6", long, maximumLines, "Currently not supported"]
+- ["$BA", word, maxCharsPerLine, "Currently not supported"]
+- ["$BC", word, maximumHeight, "Currently not supported"]
+- ["$BE", word, textDrawMode, "QuickDraw II drawing mode for text"]
+- ["$C0", long, wordBreakHook, "Pointer to word break hook routine"]
+- ["$C4", long, wordWrapHook, "Pointer to word wrap hook routine"]
+- ["$C8", long, keyFilter, "Pointer to keystroke filter routine"]
+- ["$CC", Rectangle, theFilterRect, "Rectangle for generic filter procedure"]
+- ["$D4", word, theBufferVPos, "Vertical component of current position"]
+- ["$D6", word, theBufferHPos, "Horizontal component of current position"]
+- ["$D8", KeyRecord, theKeyRecord, "Parameters for keystroke filter routine"]
+- ["$E6", long, cachedSelOffset, "Cached selection text offset"]
+- ["$EA", word, cachedSelcVPos, "Vertical component of cached buffer position"]
+- ["$EC", word, cachedSelcHPos, "Horizontal component of cached buffer position"]
+- ["$EE", Rectangle, mouseRect, "Boundary rectangle for multiclick mouse commands"]
+- ["$F6", long, mouseTime, "Time of last mouse click"]
+- ["$FA", word, mouseKind, "Kind of mouse click last performed"]
+- ["$FC", long, lastClick, "Location of last mouse click"]
+- ["$100", word, savedHPos, "Cached horizontal character position"]
+- ["$102", long, anchorPoint, "Starting point of current selection"]
+:::

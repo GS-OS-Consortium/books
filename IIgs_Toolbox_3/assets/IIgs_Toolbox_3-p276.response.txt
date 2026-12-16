@@ -1,0 +1,33 @@
+---
+title: ""
+pdf_page: 276
+folio: "37-32"
+---
+
+::::{routine} $460F ShowMenuBar
+Reveals the system menu bar by subtracting the menu bar from the desktop region. This call also resets the *invisible* flag for the menu bar, resets scan lines 2 through 9 (to display the colors of the {iigs}`Apple` logo), and draws the menu. Use the {call}`HideMenuBar` call to make the menu bar invisible.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ShowMenuBar() ;
+:::
+::::

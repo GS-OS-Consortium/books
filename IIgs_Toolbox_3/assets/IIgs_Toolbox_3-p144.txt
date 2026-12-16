@@ -1,0 +1,53 @@
+ e
+oe
+
+
+:    Definition of another radio button control
+°
+
+Radio2Title str        'Radio2'
+Radio2          dc.wW 8
+                dc.L 5
+                dc.W 65, 40,0,0
+                dc.L radioControl
+                dc.w l
+                dc.W £CtlProcRefNotPtr
+                dce.L 0
+                dc.L Radio2Title
+                dc.W 0
+;
+; Definition of a static text control
+
+
+StatTitle       dc.B    'This is stat text'
+StatControl dc.w 8
+                dc.L 6
+                dce.W 120,10,135,210
+                dc.L statTextControl
+                dc.wW 0
+                dc.W fCtlProcRefNotPtr
+                de.L 0
+                dc.L StatTitle
+                dc.W 17
+
+
+     Definition of an edit        line control
+
+
+EditDefault str        'DefaultText'
+LEditControl
+                dc.W 8
+                dc.L 7
+                dc.W 120,240,135, 440
+                dc.L editLineControl
+                dc.W O
+                dc.W £CtlProcRefNotPtr
+                dc.L 0
+                dc.W 30
+                dc.L EditDefault
+
+
+
+
+ 28-84   Apple IIGs Toolbox Reference, Volume 3
+

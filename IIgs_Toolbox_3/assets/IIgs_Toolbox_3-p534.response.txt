@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 534
+folio: "45-62"
+---
+
+**openAccess** Contains GS/OS file access privileges for the resource file. See the *GS/OS Reference* for more information.
+
+**resourceMapPtr** To open a resource file on disk, set this field to NIL. If the map is in memory, load this field with a pointer to that map. In this case, the Resource Manager opens the file that is already in memory.

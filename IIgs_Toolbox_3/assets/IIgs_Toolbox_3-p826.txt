@@ -1,0 +1,20 @@
+TaskMasterkey first checks to see if menu keys are to be passed to the Menu Manager.
+If so, TaskMasterKey calls Menukey. If the user entered a menu keystroke, MenuKey
+handlesit, and TaskMasterKey retumscontrol to the calling application.
+If the user did not enter a menu key equivalent orif keystrokes are not to be passed to
+the Menu Manager, TaskMasterKey looksfor a controlin the active window that can
+receive the keystroke. If a control takes the event, TaskMasterKey returns nullEvt to
+the calling application. Otherwise, TaskMasterKey retums keyDownEvt, indicating
+that the keystroke is for the application.
+
+
+
+GDRPrivate              $540E
+
+This is an internal Window Managercall; your program should neverissue this call.
+
+
+
+
+52-52    Apple lIGS Toolbox Reference, Volume 3
+

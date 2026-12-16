@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 150
+folio: "28-90"
+---
+
+For controls created with NewControl2, the `fCtlProcRefNotPtr` flag in `ctlMoreFlags` allows the Control Manager to discriminate between pointers and IDs or resource IDs. Valid ID values (used with `fCtlProcRefNotPtr` set to 1) are
+
+:::{grid}
+simpleButtonControl | $80000000 | Simple button
+checkControl | $82000000 | Check box
+iconButtonControl | $07FF0001 | Icon button
+editLineControl | $83000000 | LineEdit
+listControl | $89000000 | List
+pictureControl | $8D000000 | Picture
+popUpControl | $87000000 | Pop-up menu
+radiocControl | $84000000 | Radio button
+scrollBarControl | $86000000 | Scroll bar
+growControl | $88000000 | Size box
+statTextControl | $81000000 | Static text
+editTextControl | $85000000 | TextEdit
+:::
+
+:::{note} The `ctlProc` value for `iconButtonControl` is not truly a standard value, but rather the resource ID for the standard control definition procedure for icon buttons.
+:::
+
+**ctlAction:** Pointer to the custom action procedure for the control, if there is one. The `TrackControl` routine may call the custom action procedure in response to the user’s dragging an icon inside the control. See Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference* for more information about `TrackControl`.
+
+**ctlData:** Reserved for use by the control definition procedure, typically to hold additional information for a particular control type. For example, the standard definition procedure for scroll bars uses the low-order word as the view size and the high-order word as the data size. The standard definition procedures for simple buttons, check boxes, and radio buttons store the address of the control title.
+
+**ctlRefCon:** This field is reserved for application use.

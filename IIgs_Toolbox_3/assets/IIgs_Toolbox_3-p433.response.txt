@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 433
+folio: "41-27"
+---
+
+### Note Synthesizer error codes
+
+Table 41-1 lists the error codes that may be returned by Note Synthesizer calls.
+
+:::{table} Note Synthesizer error codes
+| Value | Name | Definition
+| $1901 | nsAlreadyInit | Note Synthesizer already started up.
+| $1902 | nsSndNotInit | Sound Tool Set not started up.
+| $1921 | nsNotAvail | No generators available to allocate.
+| $1922 | nsBadGenNum | Invalid generator number.
+| $1923 | nsNotInit | Note Synthesizer not started up.
+| $1924 | nsGenAlreadyOn | The specified note is already being played.
+| $1925 | soundWrongVer | Incompatible version of Sound Tool Set.
+:::

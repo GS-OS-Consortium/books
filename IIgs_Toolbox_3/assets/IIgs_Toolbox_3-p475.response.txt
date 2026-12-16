@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 475
+folio: "45-3"
+---
+
+### Resource access routines
+
+{call}`AddResource` | Creates a new resource and adds it to a specified resource file
+{call}`RemoveResource` | Deletes a resource from a resource file
+{call}`LoadResource` | Loads a resource into memory
+{call}`LoadAbsResource` | Loads a resource into a specified memory location
+{call}`GetIndResource` | Loads a resource given an index into a specified resource type
+{call}`ReleaseResource` | Removes a loaded resource from memory
+{call}`DetachResource` | Removes a loaded resource from the control of the Resource Manager but leaves the resource in memory
+{call}`WriteResource` | Writes a changed resource to its resource file
+
+### Resource maintenance routines
+
+{call}`GetResourceAttr` | Returns the attributes of a resource
+{call}`SetResourceAttr` | Sets the attributes of a resource
+{call}`GetResourceSize` | Returns the size in bytes of a resource
+{call}`MarkResourceChange` | Sets the value of the changed attribute of a resource
+{call}`SetResourceID` | Changes the ID of a resource
+{call}`UniqueResourceID` | Obtains a unique resource ID for a resource of a specified type
+{call}`CountTypes` | Returns the number of different resource types in all open resource files for an application
+{call}`GetIndType` | Returns a resource type value associated with an index into the array of all active resource types
+{call}`CountResources` | Returns the number of resources of a specified type
+{call}`MatchResourceHandle` | Finds the ID and type of a resource, given its handle
+{call}`ResourceConverter` | Installs resource converter routines
+{call}`SetResourceLoad` | Controls whether the Resource Manager loads resources from disk

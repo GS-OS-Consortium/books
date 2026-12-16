@@ -1,0 +1,48 @@
+NewList2              $161C
+
+Resets the list control according to a specified list record. Your application passes the
+parameters controlling the creation of the list on the stack, rather than in a list record (as
+with NewList). The routine uses the /istStart, listSize, and listRefparameters to reset the
+list control.                                                        |
+
+Parameters
+
+Stack before call
+
+
+       Previous contents
+
+         drawProcPtr —                Long—Pointer to member-drawing routine; NIL for default routine
+                listStart             Word—Item numberoffirst displayed list member
+                listRef       -       Long—Referencetolist
+           listRefDesc                Word—Descriptor for listRef
+                listSize              Word—Numberof itemsin thelist
+           ctlHandle          -       Long—Handle ofthelist control returned by NewCont rol2
+                                      <—SP
+
+Stack aftercall
+
+
+       Previous contents |
+
+                                      <—SP
+
+
+
+Errors                      None
+
+                            extern pascal void NewList2(drawProcPtr,              listStart,
+                                      listRef,    listRefDesc,       listSize,
+                                      ctlHandle);
+
+
+                            Pointer   drawProcPtr;
+                            Word      listStart,    listRefDesc,         listSize;
+                            Long      listRef;
+                            Handle    ctlHandle;
+
+
+
+
+35-6      Apple IIGS Toolbox Reference, Volume 3
+

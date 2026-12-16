@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 1028
+folio: "G-92"
+---
+
+### The uWindow.p module
+
+This section contains the source code for uWindow.p. This Pascal module implements windows for the BusyBox program.
+
+```pascal
+{****************************************************************************}
+{*                                                                          }
+{* BusyBox uWindow        (interface)                                       }
+{*                                                                          }
+{* Copyright      (c)                                                       }
+{* Apple Computer, Inc.   1986-1990                                         }
+{* All Rights Reserved.                                                     }
+{*                                                                          }
+{* This file contains the interface to the code that implements             }
+{* windows in the BusyBox program.                                          }
+{*                                                                          }
+{****************************************************************************}
+
+UNIT uWindow;
+
+INTERFACE
+
+USES
+        types,
+        GSOS,
+        locator,
+        quickdraw,
+        fonts,
+        MEMORY,
+        intMath,
+        events,
+        controls,
+        windows,
+        lineedit,
+        dialogs,
+        menus,
+        DESK,
+        STDFILE,
+        resources,
+        TextEdit,
+```

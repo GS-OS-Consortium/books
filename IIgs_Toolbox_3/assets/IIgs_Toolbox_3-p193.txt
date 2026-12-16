@@ -1,0 +1,44 @@
+Run queue example
+
+The following sample run item causes the speaker to beep every 15 minutes:
+
+ ; RunQ example task that beeps every 15 minutes.
+ ;   It is provided in MPW IIgs assembler format.                   The first portion is the
+ ; task header.
+
+
+BeepHdr          Record
+                 ds.L l            ;   reserve 1 long for link to next runQ entry
+period           dc.W SD2FO        ;   number of 60th of a sec         (54000=15 minutes)
+                 dc.W SASSA        ;   Signature used to test         for queue   integrity
+                 dc.L 0            ;   used by desk mgr to keep track of the time
+                 EndR
+Ne
+
+
+
+=e   Now the actual code of the task goes here.
+~e
+
+
+BeepTask         Proc
+                 with BeepHdr
+
+
+                 _SysBeep         ; beep the speaker once
+
+                 lda #S$D2FO      ;    and now recharge the period for next call
+                 sta >period ; NOTE:Use long addressing:                DataBank unknown
+                 rtl             "ee   and to exit use an RTL
+                 EndP
+
+The following codeinstalls the preceding item into the run queue:
+                PushLong #BeepHdr
+                 ldx #$1F05
+                 jsl >$E10000
+
+
+
+
+                                                         Chapter 29   Desk Manager Update     29-5
+

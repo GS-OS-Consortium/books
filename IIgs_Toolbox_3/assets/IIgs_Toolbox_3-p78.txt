@@ -1,0 +1,38 @@
+Window size routine
+
+The Control Managercalls the control definition procedure with the
+ct 1WindChangeSize message wheneverthe user changesthe size of the control
+window.In responseto this message, your controldefinition procedure should do whatis
+necessary to maintain a consistent screen presentation. This may entail resizing multipart
+controls, moving size boxes, and so on.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -     Long—Spacefor result
+
+           ctlMessage            Word—ct 1WindChangeSize message
+    -       ctlParam        -     Long—Undefined
+
+    ~theControlHandle-            Long—Handle to control
+
+                                  <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -       retValue        -     Long—Undefined
+
+                                  <—SP
+
+
+
+
+28-18     Apple IIGs Toolbox Reference, Volume 3
+

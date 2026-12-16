@@ -1,0 +1,16 @@
+MIDItool calls
+
+All the MIDI ToolSet calls are new calls, added to the Toolbox since publication of the
+first two volumesof the Apple IiGsS Toolbox Reference.
+The routines used to work with the MIDI Tool Set are MidiClock, MidiControl,
+MidiDevice, MidiInfo, MidiReadPacket, and MidiWritePacket. Four of these
+calls are multifunction calls, which perform different actions depending on a control
+parameterpassed to them. The workhorseof the group is MidiCont rol, which performs
+18 different functions, depending on the control function parameter. The other
+multipurposecalls are MidiDevice, MidiClock, and MidilInfo.
+
+
+
+
+ 38-32   Apple IIGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 42
+folio: "27-2"
+---
+
+## Error correction
+
+An error exists in the {iigs}`Apple IIGS` Toolbox Reference Update (distributed by APDA™). The description of the `ACEExpand` tool call contains an incorrect parameter block. This book contains a corrected description.
+
+## About Audio Compression and Expansion
+
+The Audio Compression and Expansion (ACE) tools are a set of utility routines that compress and expand digital audio data. The tool set is designed to support a variety of methods of audio signal compression, but at present only one method is implemented.
+
+With the present method of compression supported by the ACE tools, you can choose either of two compression ratios. You can compress a digital audio signal to half its original size or to three-eighths its original size. The ratio used is determined by a parameter of the ACE call that does the compression or expansion.
+
+The obvious advantages of compressing an audio signal are that it takes up less space on the disk, and less time is needed to transfer the data. A digital sample that is compressed to half its original size occupies only half the space and takes only half as long to transfer. Such a sample can load from the disk twice as fast as the uncompressed version and is much more economical to upload to or download from a commercial computer network. Note, however, that data compression and expansion require significant processor resources, and therefore take some time.
+
+The following list summarizes the capabilities of the ACE Tool Set. The tool calls are grouped according to function. Later sections of this chapter discuss audio compression and expansion in greater detail and define the precise syntax of the tool calls.
+
+:::{table}
+| Routine | Description
+| *Housekeeping routines* |
+| ACEBootInit | Called only by the Tool Locator—must not be called by an application
+| ACEStartUp | Initializes the ACE Tool Set for use by an application
+| ACEShutDown | Informs the ACE Tool Set that an application is finished using its tool calls
+| ACEVersion | Returns the ACE Tool Set version number
+:::

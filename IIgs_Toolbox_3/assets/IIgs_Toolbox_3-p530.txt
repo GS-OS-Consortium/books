@@ -1,0 +1,39 @@
+MarkResourceChange                    S101E
+
+Instructs the Resource Managerto write the specified resource to disk the next time its
+resourcefile is updated. Your program specifies the type andID ofthe resource to be
+marked as changed.
+
+Use this call when you wantto make permanentthe in-memory changes you have madeto
+a resource.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+          changeFlag                 Word—Boolean; TRUE for changed, FALSE for not changed.
+          resourceType               Word—Type of resource to find
+    -      resourceID       -        Long—IDofresource tofind
+                                     <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+                                |    ce
+Errors                  $1E06.      resNotFound             Specified resource not found.
+C                       extern pascal void MarkResourceChange (changeFlag,
+                                      resourceType,    resourceID);
+
+
+                        Word          changeFlag,    resourceType;
+                        Long          resourcelID;
+
+
+
+
+ 45-58 Apple IIGs Toolbox Reference, Volume 3
+

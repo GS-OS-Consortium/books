@@ -1,0 +1,34 @@
+PrGetZoneName                   $2513
+
+Returns the namestring for the currently selected AppleTalk print zone.If the user has
+selected a nonnetworkedprinter, the call returns a NIL pointer.
+
+Parameters
+
+Stack beforecall
+
+
+        Previous contents
+
+    -        Space          -           Long—Spacefor result
+                                        <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -— zoneNamePtr -                    Long—Pointer to zone namestring (Pascalstring)
+                                        <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Pointer PrGetZoneName () ;
+
+
+
+
+42-14     Apple IIGs Toolbox Reference, Volume 3
+

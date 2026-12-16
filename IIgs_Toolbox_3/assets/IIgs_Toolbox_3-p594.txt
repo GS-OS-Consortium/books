@@ -1,0 +1,30 @@
+Save File dialog box templates
+
+The Save File dialog box must contain the following items in this exact order:
+
+Item              Item type                          Item ID
+
+Save button       buttonItem                         1
+Open button       buttonItem                         2
+Close button      buttonItem                         3
+Next button       buttonItem                         4
+Cancel button     buttonItem                         5
+Scroll bar        userItemtitemDisable               6
+Path              userItem                           7
+Files             userItemtitemDisable               8
+Prompt            userItem                           9
+Filename          editItem                           10
+Free space        statText                           11
+Create button     buttonItem                         12
+
+
+@ Note: The scroll bar item (item 6) is not used for single-file calls.
+
+   Thefiles item (item 8) contains the boundary rectangle for the List Manager and serves
+    no other purpose.
+
+
+
+
+ 48-18     Apple IIGs Toolbox Reference, Volume 3
+

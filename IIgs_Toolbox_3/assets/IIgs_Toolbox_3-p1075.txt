@@ -1,0 +1,67 @@
+    midiChnlPress command               notify multipart control definition     parameterlist GL-20
+         40-21                                 procedure routine 28-20          Pascal, Apple II GL-2
+    midiCtlChange command               NotifyCtls call 28-36, 52-5             Pascal string, rPString resource
+         40-21                          NSBoot Init call 41-13                         type E-59
+    midiNoteOff command                 NSResetCall 41-17                       Pascal string array, rStringList
+           40-21                        NSSetUpdateRate call 41-25                     resource type E-61
+   midiNoteOn command                   NSSetUserUpdateRtn call 41-26           passwordfields 34-2
+           40-22                        NSShutDown call 41-15                   pathnames, Standard File 48-2
+   midiPitchBend command                NSStartUpcall 41-14                     path separator character (:) 48-3
+           40-14, 40-22                 NSStatus call 41-18                     pattem filling 43-4
+   midiPolyKey command                  NSVersion call 41-16                    patterns GL-20
+           40-22                        null event GL-19                            Note Sequencer 40-26 to 40-27
+   midiProgChange command                                                       pen modes 43-2, F-19
+        40-23                           O                                       pen state record 43-2, F-20
+   midiSelChn1Mode command              Open Apple key GL-19                    phrase doneflag 40-26
+        40-23                           Open button, multifile dialog boxes     phrases, Note Sequencer 40-26 to
+   midiSetSysExl command                      48-3                                     40-27
+        40-23                                                                   picture GL-20
+                                        OpenFile dialog box templates 48-12
+   midiSysCommon command                      to 48-17                         picture control record 28-104 to
+        40-24                              320 mode 48-15 to 48-17                    28-105
+   midiSysExclusive command                640 mode 48-12 to 48-14             picture controls 28-9 to 28-10
+        40-24                           OpenResourceFile call 45-12,
+                                                                               picture control template 28-60 to
+   midiSysRealTime command                     45-61 to 45-62                         28-61, E-26 to E-27
+        40-25                                                                  picture data 43-3
+                                       Option key GL-19
+   patterns and phrases 40-26 to       organization of this book xxx           picture header, QuickDraw 43-3, F-20
+        40-27                          oscillator 47-8                         PinRectcall 52-2, F-26
+   programChange command               Oscillator Enable register 47-15        pixel GL-20
+        40-15                                                                  PMLoadDriver call 42-4
+                                       Oscillator Interrupt register 47-15
+   register commands 40-17 to 40-19                                            PMStartup call 42-3
+                                       outline text style 37-5
+   sample program 40-28 to 40-36       out-of-memory queue 36-2 to 36-8,       PMUnloadDriver call 42-5
+   setRegister command                                                         pointer GL-20
+                                               GL-19
+          40-19                        out-of-memory routines 36-2 to 36-8,   PointiInRectcall 434
+   setVibratoDepth command                                                    pop-up control record 28-106 to
+                                             GL-19
+          40-16                                                                     28-109
+                                          code example 36-6 to 36-8
+   Startup 51-3                                                               pop-up control template 28-62 to
+                                            header 36-4
+   tempo command 40-15                                                              28-66, E-28 to E-31
+                                       output data routine, MIDI Tool Set
+   tool calls 40-3, 40-45 to 40-62                                            pop-up menu controls 28-10 to 28-11
+                                             38-13                            pop-up menus 37-8 to 37-14, GL-21
+   turnNotesOff command 40-16          override GL-19
+   using 40-4 to 40-7                                                            how to use 37-12 to 37-14
+   using with MIDI 40-5                                                          Menu Managercalls for 37-13
+Note Synthesizer 38-7, 41-1 to 41-27                                             scrolling options 37-10 to 37-12
+                                       PackBytes Call 39-2, F-16              PopUpMenuSelectcall 37-12,
+   error codes 41-27
+   generators 41-10 to 41-12           packetformat, MIDI 38-7 to 38-8                37-14, 37-27 to 37-28
+   housekeepingcalls 41-13 to 41-18    page GL-19                             port driver auxiliary file type,
+   housekeeping routines 41-2          paint buckettool                               AppleTalk 42-2, F-18
+   instruments 41-7 to 41-10              implementing with SeedFill          PostScriptfonts, LaserWriter support
+   introduction to 47-8                         44-9                                 for 42-3
+   sound envelope 41-5 to 41-6            implementing with Undo 44-10        PrChoosePrinter call 42-3
+   timer oscillator 40-7               parameter GL-20                        prefix number GL-21
+   tool calls 41-3, 41-19 to 41-26     parameter block GL-20                  PrGetDocName call 42-6
+
+
+
+                                                                                                  Index         X-7
+

@@ -1,0 +1,71 @@
+                 continued
+SAC           horzScrollAmount    —        Word—Currently not supported
+SAE
+
+
+
+                                 Pp tits
+       Itt
+               growBoxHandle               Long—Handleofsize box control record
+
+SB2
+                                           Long—Maximum numberof characters allowed in text
+       rT I
+               maximumChars
+
+
+SBG
+       tid                       | jt
+               maximumLines                Long—Currently not supported
+
+SBA           maxCharsPerLine              Word—Currently not supported
+SBC            maximumHe ight              Word—Currently not supported
+SBE             textDrawMode               Word—QuickDraw II drawing modefor text
+Sco
+       itd                       | iJ
+               wordBreakHook               Long—Pointer to word break hookroutine
+
+$C4
+                                 |
+                wordWrapHook               Long—Pointer to word wrap hook routine
+
+Sc8
+                                 1 ji 1
+                 keyFilter                 Long—Pointerto keystrokefilter routine
+Scc!                                    : Rectangle—Rectangle for genericfilter procedure
+               theFilterRect
+
+$D4 [7         theBufferVPos               Word—Vertical componentof current position
+SD6            theBufferHPos               Word—Horizontal componentofcurrentposition
+SD8'                                    > KeyRecord—Parameters for keystrokefilter routine
+                theKeyRecord
+
+SEG
+       TT
+              cachedSelcOffset             Long—Cachedselection text offset
+SEA    |       cachedSelcVPos              Word—Vertical componentof cached buffer position
+SEC    |      cachedSelcHPos               Word—Horizontal component ofcached buffer position
+SEE !                                   : Rectangle—Boundary rectangle for multiclick mouse commands
+                 mouseRect
+
+SF6
+                                 | i)
+       TCUt
+                 mouseTime                 Long—Timeoflast mouseclick
+
+SFA    |         mouseKind                 Word—Kind of mouse click last performed
+SFC
+       Itt                                 Long—Location oflast mouse click
+                 lastClick
+
+
+$100             savedHPos                 Word—Cached horizontal character position
+$102
+      rtd                                  Long—Starting pointof current selection
+                anchorPoint
+
+
+
+
+                                                                           Chapter 28 Control Manager Update 28-121
+

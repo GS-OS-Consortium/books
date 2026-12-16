@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 1001
+folio: "G-65"
+---
+
+```c
+resource rPString (PasteID, noCrossBank) {
+      "Paste"
+      };
+resource rPString (ClearID, noCrossBank) {
+      "Clear"
+      };
+resource rPString (QuitID, noCrossBank) {
+      "Quit"
+      };
+
+
+
+
+/*-----------------------------------------------------------------*/
+/*                                                                 */
+/* Program...                                                      */
+/*                                                                 */
+/* The Program windows use IDs in the $A000 range.                 */
+/*                                                                 */
+/*-----------------------------------------------------------------*/
+
+
+#define Program1                $A001
+#define Program2                $A002
+#define Program3                $A003
+#define Program4                $A004
+#define Program5                $A005
+#define Program6                $A006
+```

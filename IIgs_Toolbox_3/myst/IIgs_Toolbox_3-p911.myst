@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 911
+folio: "F-3"
+---
+
+:::{record} ""
+- ["$0002", byte, rcRepeatDelay, "Repeat rate and delay.<br>Low nibble = repeat rate<br>High nibble = repeat delay"]
+:::
+
+### Clarification
+
+This section presents new information about the {call}`AsyncADBReceive` call.
+
+If you call {call}`AsyncADBReceive` to poll a device using register 2, it returns certain useful information about the status of the keyboard. The call returns the following information in the specified bits of register 2:
+
+Bit 5: 0 = Caps Lock key down
+1 = Caps Lock key up
+
+Bit 3: 0 = Control key down
+1 = Control key up
+
+Bit 2: 0 = Shift key down
+1 = Shift key up
+
+Bit 1: 0 = Option key down
+1 = Option key up
+
+Bit 0: 0 = Command key down
+1 = Command key up

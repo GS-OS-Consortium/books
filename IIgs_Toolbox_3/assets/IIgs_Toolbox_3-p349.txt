@@ -1,0 +1,43 @@
+Error handlers and completion routines
+
+The Note Sequencer provides facilities allowing applications to gain control at the end of
+a sequence and whenevererrors are encountered during sequence processing. The Note
+Sequencer invokes completion routines whenit has finished a sequence. The completion
+routine can then perform any necessary application-specific processing. Similarly, when an
+error occurs during sequence processing, the Note Sequencercalls a specified error
+handler, which can process the error in a manner appropriate to the current application.
+When youstart a sequence with the Start Seq toolcall, you may specify a completion
+routine, an error handler, or both for the sequence. The compRoutine parameter points to
+the completion routine; the errHndlrRoutine parameter specifies the error handler. Zero
+values for either’parameter indicate to the Note Sequencer that no custom routine of the
+appropriate type is available.
+On entry to either type of routine, the Note Sequencersets upthe following conditions:
+a Interrupts disabled
+= Direct page set for Note Sequencer data area
+= Data banksetto its value at the time ofthe initial seqStart Up toolcall for the
+   application; Note Sequencerrestores this value when the routines return
+a All registers saved
+a Very little stack available
+
+When a sequence started by start Seqreachesits end, control passes to the routine
+specified by compRoutine.
+Wheneverit encounters an error during sequence processing, the Note Sequencertries to
+call the error handler for the sequence. A useful function for an error handler mightbe to
+place an errorflag for the completion routine and make a Get Loccall to determine the
+location of the error.
+
+The Note Sequencerpasseserror codesto the error handlerin the A register. In step mode,
+the Note Sequencer both reports the error condition to the error handler and posts it in
+the A register at the completion ofthe call to st epsSeq. In interrupt mode, the Note
+Sequenceronly reports the error to the application error handler.
+
+
+@ Note: The Note Synthesizer’s timer oscillator is not forced on whenanerror occursin
+  the Start Seq call; neither the Note Synthesizer nor the Sound ToolSet will have been
+   started.
+
+
+
+
+                                                                 Chapter 40 Note Sequencer   40-7
+

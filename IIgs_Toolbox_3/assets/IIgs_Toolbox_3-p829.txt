@@ -1,0 +1,45 @@
+= Table 52-4 Error messages [continued]
+
+Error (hex)    Message                                       Icon            Button
+
+$67             Internal error.                              None           OK
+$68            Device list is full.                          None           OK
+$69             Supervisor list is full.                     None           OK
+$70            Cannot expand file,        resource already exists.
+                                                             None           OK
+$71            Cannot add resource fork to this type of file.
+                                                             None           OK
+$72            Unknown error: [errorstring].                 None           Cancel
+
+$80            Error creating the new directory: [reasonstring].
+                                                            Stop            Cancel
+$81            Error saving the file: [reason string].      Stop            Cancel
+$82            Insufficient access privileges to open that folder.
+                                                            Stop            OK
+$83            The selected folder cannot be opened: [reasonstring].
+                                                            Stop            Cancel
+$84            You cannot replace a folder with a file.
+                                                            Stop           Cancel
+985            That file already exists.                    Stop           Cancel
+                                                                           Replace
+$86            Insufficient memory to perform that operation.
+               About[number stringkk additional needed.
+                                                            Stop           Cancel
+$87            Initialization failed: Disk write protected.
+                                                            Stop           Cancel
+$88            The pathname is too long.                    Stop           OK
+$89            The disk is write protected.                 Caution        Cancel
+$8A            The disk is full.                            Stop           Cancel
+$8B            The disk directory is full.                  Stop           Cancel
+$8C            The file is copy-protected and can't be copied.
+                                                            Stop           Cancel
+$8D           Memory is full.                               Stop           OK
+
+
+
+                                                                       [continued]
+
+
+
+                                               Chapter 52   Window Manager Update     52-55
+

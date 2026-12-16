@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 185
+folio: "28-125"
+---
+
+:::{record}
+- ["$0", word, lineAtEndFlag, "Indicates whether the last character was a line break. If so, this field is set to $FFFF."]
+- ["2", long, selectionStart, "Starting text offset for the current selection. Must always be less than or equal to selectionEnd."]
+- ["6", long, selectionEnd, "Ending text offset for the current selection. Must always be greater than or equal to selectionStart."]
+- ["$A", word, selectionActive, "Indicates whether the current selection (defined by selectionStart and selectionEnd) is active.<br>$0000 Active<br>$FFFF Inactive"]
+- ["$C", word, selectionState, "Contains state information about the current selection range.<br>$0000 Off screen<br>$FFFF On screen"]
+- ["$E", word, caretTime, "Blink interval for cursor, expressed in system ticks."]
+- ["$10", word, nullStyleActive, "Indicates whether the null style is active for the current selection.<br>$0000 Do not use null style when inserting text<br>$FFFF Use null style when inserting text"]
+- ["$12", four words, nullStyle, "TEStyle structure defining the null style. This may be the default style for newly inserted text, depending on the value of nullStyleActive."]
+- ["$1A", long, topTextOffset, "Text offset into the record corresponding to the top line displayed on the screen."]
+- ["$1E", word, topTextVPos, "Difference, in pixels, between the topmost vertical scroll position (corresponding to the top of the vertical scroll bar) and the top line currently displayed on the screen."]
+- ["$20", long, vertScrollBar, "Handle to the vertical scroll bar control record."]
+:::

@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 1046
+folio: "GL-14"
+---
+
+**digit:** (1) One of the characters 0 through 9, used to express numbers in decimal form. (2) One of the characters used to express numbers in some other form, such as 0 and 1 in binary or 0 through 9 and A through F in hexadecimal.
+
+**Digital Oscillator Chip (DOC):** An integrated circuit in the {iigs}`Apple IIGS` that contains 32 digital oscillators, each of which can generate a sound from stored digital waveform data.
+
+**dimmed:** Used to describe words or icons that appear in gray. For example, menu commands appear dimmed when they are unavailable; folder icons are dimmed when they are open.
+
+**dimmed icon:** An icon that represents an opened disk or folder or a disk that has been ejected. Double-clicking a dimmed disk or folder icon causes the window for the disk or folder to become the frontmost, active window. You can select and open a dimmed icon representing an ejected disk, but you cannot open the folders or documents on it unless you insert the disk.
+
+**direct page:** A page (256 bytes) of bank $00 of {iigs}`Apple IIGS` memory, any part of which can be addressed with a short (one-byte) address because its high-order address byte is always $00 and its middle address byte is the value of the 65C816 direct register. Co-resident programs or routines can have their own direct pages at different locations. The direct page corresponds to the 6502 processor's zero page. The term *direct page* is often used informally to refer to any part of the lower portion of the **direct-page/stack space**. See also **direct register**, **zero page**.
+
+**direct-page/stack space:** A portion of bank $00 of {iigs}`Apple IIGS` memory reserved for a program's direct page and stack. Initially, the 65C816 processor's direct register contains the base address of the space, and its stack register contains the highest address. In use, the stack grows downward from the top of the direct-page/stack space, and the lower part of the space contains direct-page data. See also **direct page**, **direct register**, **stack**, **stack register**.
+
+**direct register:** A hardware register in the 65C816 processor that specifies the start of the direct page.
+
+**disabled:** Describes a menu item or menu that cannot be chosen; the menu item or menu title appears dimmed. A disabled item in a dialog or alert box has no effect when clicked.

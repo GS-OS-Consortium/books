@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 700
+folio: "49-82"
+---
+
+::::{routine} $1E22 TEGetSelectionStyle
+Returns all style information for the text in the current selection in a TextEdit record. Your program specifies the `TERecord` for the record in question and the addresses of buffers to receive the style data. `TEGetSelectionStyle` then loads the main output buffer with `TEStyle` structures describing all styles affecting text in the current selection. The first word in the buffer contains a counter indicating the number of `TEStyle` structures returned.
+
+`TEGetSelectionStyle` also builds a common style record containing all style elements that are common to all text in the selection. A flag word directs your program to the relevant portions of the common style record, which is also in `TEStyle` format.
+
+If there is no current selection, `TEGetSelectionStyle` returns the null style record, which defines the style in which any text inserted at the current caret position will appear.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [long, commonStylePtr, "Pointer to TEStyle buffer for common style record"]
+- [long, styleHandle, "Handle to buffer for style information"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, commonFlag, "Bit flag describing common style record contents"]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid `TERecord`.
+:::
+::::

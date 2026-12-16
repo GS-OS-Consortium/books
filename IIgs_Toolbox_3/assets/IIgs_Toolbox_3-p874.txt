@@ -1,0 +1,47 @@
+vertAmount         The numberofpixels to scroll wheneverthe user presses the up or
+                   down arrow onthe vertical scroll bar. To use the default value (9
+                   pixels), set this field to $0000.
+horzBar            Must beset to NIL.
+
+horzAmount         Must besetto 0.
+
+styleRef           Referenceto initial style information for the text. See the description
+                   of the TEFormat record in Chapter 49, “TextEdit Tool Set,” for
+                   information about the format and contentofa style descriptor. Bits 1
+                   and 0 of moreF lags define the type of reference (pointer, handle,
+                   resource ID). To use the default style and ruler information,set this
+                   field to NIL.
+
+textDescriptor
+                    Input text descriptor that defines the reference type fortheinitial
+                   text (which is defined in the text Ref field) and the format ofthat
+                   text. See Chapter 49, “TextEdit ToolSet,” for detailed information on
+                   text and reference formats.
+textRef            Reference to initial text for the edit window.If you are not supplying
+                   anyinitial text, then set this field to NIL.
+textLength         The length oftheinitial text. If text Ref is a pointerto theinitial
+                    text, then this field must contain the length oftheinitial text. For
+                    other reference types, TextEdit extracts the length from the reference
+                    itself.
+
+@ Note: You mustspecify or omit the text Descriptor, textRef, andtextLength
+   fields as a group.
+
+
+maxChars            Maximum numberofcharacters allowed in the text. If you do not want
+                    to define any limit to the number of characters, then setthis field to NIL.
+maxLines            Mustbesetto 0.
+
+maxCharsPerLine
+                    Mustbesetto NIL.
+maxHeight           Mustbesetto 0.
+
+colorRef            Reference to the color table for the text. This is a TextEdit color table
+                    (see Chapter 49, “TextEdit Tool Set,” for the format and content of
+                    TEColorTable), Bits 2 and 3 of moreFlags define the type of
+                    reference stored here.
+
+
+
+E-44    Apple IIGS Toolbox Reference, Volume 3
+

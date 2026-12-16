@@ -1,0 +1,46 @@
+Check box control template
+
+Figure E-8 showsthe template that defines a check box control.
+
+
+= Figure E-8 Control template for check box controls
+
+ S00             pCount        —
+                                     Word—Parametercountfor template: 8, 9, or 10
+ $02
+                              | 14
+                   ID                Long—Application-assigned control ID
+       1]
+
+ $06 |            rect           - Rectangle—Boundary rectangle for control
+ SOE
+                procRef              Long—checkBoxControl =582000000
+ $12              flag               Word—Highlight and controlflags for control
+ $14           moreF lags            Word—Additional controlflags
+ $16
+       iyi
+                 refCon              Long—Application-defined value
+ SIA
+                titleRef             Long—Referenceto title of box
+
+ SIE          initialValue           Word—lInitial box setting: 0 for clear, 1 for checked
+ $20
+       |
+             *colorTableRef          Long—Reference to color table for control (optional)
+ $24
+             *keyEquivalent          Block, 6 bytes—Keystroke equivalentdata (optional)
+
+
+
+
+Defined bits for flag are
+
+Reserved                       bits 15-8        Mustbesetto 0.
+ctlInvis                       bit 7            0 = Visible, 1 = Invisible.
+Reserved                       bits 6-0         Must beset to 0.
+
+
+
+
+                                                                                Appendix E   Resource Types   E-15
+

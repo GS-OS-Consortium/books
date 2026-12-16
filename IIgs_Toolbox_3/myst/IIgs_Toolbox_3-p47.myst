@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 47
+folio: "27-7"
+---
+
+::::{routine} $021D ACEStartUp
+Initializes the ACE tools for use by an application. The {call}`ACEStartUp` routine sets aside a region of bank `$00`, specified by *dPageAddr*, for use as the ACE tools' direct page. At present, ACE uses one 256-byte page of bank `$00` memory as its direct page. Because future versions of the ACE tools may use a different amount of memory for the direct page, applications should determine the correct size for the direct page with a call to {call}`ACEInfo`. The tool set's direct page should always begin on a page boundary.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, dPageAddr, "Beginning of direct-page space"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1D01 | aceIsActive | ACE Tool Set already started up.
+$1D02 | aceBadDP | Requested direct-page location invalid.
+:::
+
+:::{c}
+extern pascal void ACEStartUp (dPageAddr) ;
+
+Word         dPageAddr;
+:::
+::::

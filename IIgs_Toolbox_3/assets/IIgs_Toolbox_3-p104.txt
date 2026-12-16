@@ -1,0 +1,53 @@
+Control template standard header
+
+Each control template contains the standard header, which consists of seven fields.
+Following that header, some templates have additional fields that further define the
+control to be created. The format and contentof the standard template header are shown
+in Figure 28-1.
+Custom control definition procedures establish their own item template layout. The only
+restriction placed on these templates is that the standard header be present and well
+formed. Custom data for the control procedure mayfollow the standard header.
+
+
+a     Figure 28-1 Control template standard header
+
+
+    S00             pCount         +    Word
+
+    $02 +                          an
+        —             ID           — Long
+
+
+    $06 :            rect           - Rectangle
+
+    SOE +                          =
+            —       procRef        7” Long
+
+    $12              flag          4    Word
+
+    $14            moreFlags       4    Word
+
+    $16                            a
+            L       refCon         =    Long
+
+
+
+
+pCount                        Count of parameters in the item template, not including the pcount
+                              field. Minimum value is 6; maximum value varies according to the type
+                              of control template.
+ID                            Field that sets the ct 11D field of the control record for the new
+                              control. The application may use the ct 11D field to provide a
+                              straightforward mechanism for keeping track of controls. The control
+                              ID is a value assigned by yourapplication for your convenience. Your
+                              application can use the ID, which has a knownvalue,to identify a
+                              particular control.
+
+rect                          Field that sets the ct 1Rectfield of the control record for the new
+                              control. Defines the boundary rectangle for the control.
+
+
+
+
+28-44           Apple IIGs Toolbox Reference, Volume 3
+

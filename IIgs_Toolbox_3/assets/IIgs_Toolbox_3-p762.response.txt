@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 762
+folio: "51-8"
+---
+
+## Tool set dependencies
+
+Although `StartUpTools` handles the order of tool startup for you, it does not manage tool set dependencies. It is your responsibility to specify all tool sets required to ensure correct system operation. Table 51-2 documents current tool set dependencies.
+
+:::{table} Tool set dependencies
+| Tool set and number | Dependencies
+| Tool Locator (#01) | No dependencies; always started first
+| Memory Manager (#02) | Tool Locator (#01)
+| Miscellaneous Tool Set (#03) | Tool Locator (#01)<br>Memory Manager (#02)
+| QuickDraw II (#04) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)
+| Desk Manager (#05) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>Window Manager (#14)<br>Menu Manager (#15)<br>Control Manager (#16)<br>LineEdit Tool Set (#20)<br>Dialog Manager (#21)<br>Scrap Manager (#22)
+| Event Manager (#06) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)
+| Scheduler (#07) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)
+| Sound Tool Set (#08) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)
+| Apple Desktop Bus Tool Set (#09) | Tool Locator (#01)
+| SANE Tool Set (#10) | Tool Locator (#01)<br>Memory Manager (#02)
+| Integer Math Tool Set (#11) | Tool Locator (#01)
+:::

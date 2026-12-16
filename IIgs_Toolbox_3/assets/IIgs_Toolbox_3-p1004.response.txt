@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 1004
+folio: "G-68"
+---
+
+```
+resource rWindParam1 (Prog2Window) {
+      fTitle+fMove+fZoom+fClose,
+                                     /* frame bits */
+      Prog2Window,                   /* title id */
+      0,                             /* ref con */
+      {0,0,0,0},                     /* zoom rect */
+      0,                             /* color table id */
+      {0,0},                         /* origin */
+      {400,640},                     /* data size */
+      {200,640},                     /* max height-width */
+      {1,1},                         /* scroll amount, hor,ver */
+      {0,0},                         /* page amount */
+      0,                             /* winfo ref con */
+      0,                             /* winfo height */
+      {30,4,180,500},                /* window position */
+      infront,                       /* wPlane */
+      Program2,                      /* control ref */
+      refIsResource*0x0100+refIsResource
+                                     /* descriptor */
+};
+
+resource rpString (Prog2Window) {
+      "Event Unit"
+};
+
+resource rControlList (Program2) {
+      {
+      Program2,
+      };
+};
+```

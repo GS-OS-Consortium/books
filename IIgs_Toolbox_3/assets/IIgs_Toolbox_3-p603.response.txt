@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 603
+folio: "48-27"
+---
+
+## New or changed Standard File calls
+
+The following sections discuss several new or changed Standard File tool calls.
+
+::::{routine} $0D17 SFAllCaps
+This call has been disabled so that filenames will appear exactly as entered. Existing programs may still issue the call, but it will have no effect.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, allCapsFlag, "Word—Not used"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SFAllCaps (allCapsFlag) ;
+
+Boolean allCapsFlag;
+:::
+::::

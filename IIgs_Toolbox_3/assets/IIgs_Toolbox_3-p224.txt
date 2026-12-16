@@ -1,0 +1,33 @@
+New features of the List Manager
+
+The List Manager now supports a numberof new features. This section discusses these new
+features in detail.
+m Thelatest revision of the List Manager includes new versionsofthetoolcalls that
+  provide moreflexible interfaces for application programmers in two ways. First, these
+  new List Managerroutines allow your application to pass an item number, rather than a
+  list record pointer, to identify an item to process. This frees you from tracking pointer
+  values and allows you to focus on the more useful item number. Second, your
+  application need no longer maintain the list record. All new toolcalls allow you to
+   identify the list by a handle to thelist control record. The List Managerreturnsthis
+   handle when your program issues the CreateList List Managertoolcall, or
+   preferably, the NewCont ro12 Control Managertoolcall.
+a The listTypefield now supports a flag that governs wherethe scroll bar is to be
+  created. Bit 2 of List Type determines whetherthe scroll bar is created inside or
+    outside of ListRect. If the bit is set to 1, the List Manager adjusts the right side of
+    listRect to accommodate the scroll bar, creates the scroll bar inside the adjusted
+    listRect, andthensets the flag to 0. If the bit is set to 0, the scroll bar resides
+    outside 1istRect. This works the same waywith old-style control records.
+
+
+“A, Important         Whenusing resources with the List Manager, be careful to define the
+                      memory referenced by ListRef (see “NewList2 $161C”laterin this
+                      chapter) as unpurgeable if you plan to use the Sort Listcall.
+                      Otherwise, in response to a memory allocation request, the sorted list
+                      may be purged from memory. Then, when your application next issues
+                      a List Managercall, the system will reload the unsortedlist. a
+
+
+
+
+ 35-4     Apple IIGS Toolbox Reference, Volume 3
+

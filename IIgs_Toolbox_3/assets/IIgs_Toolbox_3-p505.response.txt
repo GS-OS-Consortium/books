@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 505
+folio: "45-33"
+---
+
+::::{routine} $051E ResourceReset
+Resets the Resource Manager; issued only when the system is reset.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+This call must not be made by an application.
+:::
+::::

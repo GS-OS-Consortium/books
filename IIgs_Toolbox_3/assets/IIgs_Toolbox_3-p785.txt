@@ -1,0 +1,46 @@
+»   Table 52-2 Substitution string array
+          LONG[O]            Pointer to string that will substitute for * 0
+          LONG[1]            Pointer to string that will substitute for *1
+          LONG[2]            Pointer to string that will substitute for * 2
+          LONG{3]            Pointer to string that will substitute for *3
+          LONG[4]            Pointer to string that will substitute for * 4
+          LONG[5]            Pointer to string that will substitute for *5
+          LONG[6]            Pointer to string that will substitute for * 6
+          LONG[7]            Pointer to string that will substitute for *7
+          LONG[8]            Pointer to string that will substitute for * 8
+          LONG[9]            Pointerto string that will substitute for * 9
+Substitution strings can beC strings or Pascal strings. A parameter to the AlertWindow
+tool call allows you to specify the type ofstrings in the substitution array.
+
+
+Alert window example
+
+This section includes some examples ofalert strings that can be passed to AlertWindow
+in 65816 assembly-language syntax.
+Figure 52-2 showsa simple alert string.
+
+
+m   Figure 52-2 An alert string
+
+
+    dc       c'13/Text of Message/Button 1',i1'O'
+
+    Size 50 high
+                      Icon            Message            Buttontitle          Zero terminatesalert
+    by 200 wide
+                                         a
+
+
+
+
+                                   Tent af Message
+
+
+
+                                     [Button)<
+
+
+
+
+                                                            Chapter 52 Window Manager Update         §2-11
+

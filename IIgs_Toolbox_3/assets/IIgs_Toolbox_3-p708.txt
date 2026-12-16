@@ -1,0 +1,57 @@
+infoRecPtr             Pointer to a buffer to receive a partial or complete information
+                       record, depending on the value of parameterCount. The information
+                       record is formatted as follows (future versions of TextEdit may add
+                       fields to the end ofthis record):
+
+
+ $00
+        Co      charCount    =    Long
+
+
+ S04 -                       =
+                lineCount    =    Long
+        =                    —
+
+
+
+ $08 |                       4
+        —     formatMemory   =    Long
+
+
+ SOC    —                    —_
+
+
+
+        —      totalMemory   —    Long
+
+ $10                         _
+        —      styleCount    =    Long
+
+
+
+        —      rulerCount    =    Long
+
+
+
+
+        charCount            The numberoftext characters in the record.
+        lineCount            The numberoflines in the record. A line is defined asall the text
+                             displayed on a single line of the screen, based on the current
+                             display options.
+        formatMemory         The amountof memory (in bytes) requiredto store the style
+                             information for the record.
+        totalMemory          The amount of memory (in bytes) required for the record,
+                             including both text and style data.
+        styleCount           The numberof unique styles defined for the record.
+        rulerCount           The numberof rulers defined for the record.
+parameterCount          The numberof information recordfields to be returned by
+                        TEGet Text Info.Valid valueslie in the range from 1 to 6. Values
+                        outside this range yield a teInvalidPCount error code. The
+                        retumed data always begins with the charCountfield and continues
+                        until the specified numberoffields have been formatted.
+
+
+
+
+49-90        AppleIIGs Toolbox Reference, Volume 3
+

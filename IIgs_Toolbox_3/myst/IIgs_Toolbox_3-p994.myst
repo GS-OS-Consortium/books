@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 994
+folio: "G-58"
+---
+
+```c
+/* List of all controls in main window */
+
+resource rControlList (ListWindow) {
+        {
+                 ListID,
+                 ListTextID,
+                 0
+        };
+};
+
+/* Template for static text in main window */
+resource rControlTemplate (ListTextID) {
+        ListTextID,                    /* control id */
+        {2,4,48,460},                  /* control rectangle */
+        StatTextControl{{              /* control type */
+                 ctlInactive,          /* flag */
+                 fCtlProcRefNotPtr+RefIsResource,
+                                       /* more flags */
+                 0,                    /* ref con */
+                 ListTextID,           /* title ref */
+                 0,                    /* text size (not used) */
+        }};
+};
+
+/* The static text for List window */
+resource rTextForLETextBox2 (ListTextID) {
+            "This list is defined and contained entirely in resources. "
+            "The strings in the list are also resources."
+};
+```

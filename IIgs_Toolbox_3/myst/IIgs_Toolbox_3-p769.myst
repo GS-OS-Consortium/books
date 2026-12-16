@@ -1,0 +1,18 @@
+---
+title: ""
+pdf_page: 769
+folio: "51-15"
+---
+
+**dataBlock** Application-defined data copied into a created message. Use of this field is optional.
+
+*responseRecord* The response information from the call.
+
+:::{record}
+- ["$00", word, messageID, "ID number for created message"]
+- ["$02", word, createFlag, "Boolean; indicates whether message was created"]
+:::
+
+**messageID** Message ID for new message, if `MessageByName` created one.
+
+**createFlag** Flag indicating whether `MessageByName` created a message. Note that if you set `createItFlag` to TRUE on input to `MessageByName` and a message with the specified `nameString` already exists in the message center, then this flag is FALSE. In this case, `messageID` identifies the message into which your `dataBlock` was copied.

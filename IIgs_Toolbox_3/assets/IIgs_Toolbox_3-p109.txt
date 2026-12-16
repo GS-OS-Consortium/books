@@ -1,0 +1,43 @@
+Defined bits for flag are
+
+Reserved                    bits 15-8    Mustbesetto 0.
+ctlinvis                    bit 7        0 = Visible, 1 = Invisible.
+Reserved                    bits 6-2     Mustbesetto 0.
+Button type                 bits 1-0     Describes button type.
+                                         00 = Single-outlined, round-cornered button
+                                         01 = Bold-outlined, round-cornered button
+                                         10 = Single-outlined, square-cornered button
+                                        11 = Single-outlined, square-cornered, drop-
+                                        shadowed button
+
+Defined bits for moreFlags are
+
+fCtlTarget                  bit 15      Mustbesetto 0.
+fCtlCanBeTarget             bit 14      Mustbesetto 0.
+fCtlwWantEvents             bit 13      Set to 1 if button has keystroke equivalent.
+fCtlProcRefNotPtr           bit 12      Mustbesetto 1.
+f£CtlTellAboutSize          bit 11      Mustbesetto 0.
+Reserved                    bits 10-4   Mustbesetto 0.
+Color table reference       bits 3-2    Defines type of reference in colorTableRef.
+                                        See Chapter 4, “Control Manager,” in Volume 1
+                                        of the Toolbox Referencefor the definition of
+                                        the simple button color table.
+                                        00 = Color table reference is by pointer
+                                        01 = Color table reference is by handle
+                                        10 = Color table reference is by resource ID
+                                        (resource type of rct 1ColorTbl, $800D)
+                                        11 = Invalid value
+Title reference             bits 1-0    Defines type oftitle reference in titleRef.
+                                        00 = Title reference is by pointer
+                                        01 = Title reference is by handle
+                                        10 = Title reference is by resource ID (resource
+                                        type correspondsto string type)
+                                        11 = Invalid value
+keyEquivalent Keystroke equivalent information stored at keyEquivalent is
+                   formatted as shownin Figure 28-2.
+
+
+
+
+                                                       Chapter 28      Control Manager Update   28-49
+

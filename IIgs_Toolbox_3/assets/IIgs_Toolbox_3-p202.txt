@@ -1,0 +1,48 @@
+Error correction
+
+This section documents an error in Chapter 7, “Event Manager,” in Volume 1 of the
+Toolbox Reference.
+= The description of the EMShut Downtool call incorrectly states that the call returns no
+    errors. This call can retum any valid Event Managererror code.
+
+
+
+
+New features of the Event Manager
+
+The following sections discuss new features of the Event Manager.
+
+
+
+Journaling changes
+
+Previously, journaling did not capture operations that involved the ReadMouse
+Miscellaneous ToolSetcall, because that call did not support journaling. As discussed in
+Chapter 39, “Miscellaneous Tool Set Update,” in this book, ReadMouse has been changed
+to support journaling. As a result, journaling routines must now handle a new journalcode.
+
+Whenan application calls ReadMouse while joumalingis enabled, your journaling routine
+will be called with a journal code of 6 and resultPtr will point to a 6-byte record containing
+ReadMouse data. This record (called Event JournalRec) has the format shownin
+Figure 31-1.
+
+
+
+=    Figure 31-1 Joumal record for mouse event
+
+
+    $00 |      statusMode    —| Word—Mouse status/modebytes
+    $02 |—      yLocation    — Word—Absolute y location of pointing device
+    S04         xLocation    — Word—Absolute x location of pointing device
+
+
+
+
+ statusMode            Mousestatus and modebytes, as described on pages 14-35 and 14-36
+                       of the Toolbox Reference, Volume1.
+
+
+
+
+ 31-2        Apple IIGs Toolbox Reference, Volume 3
+

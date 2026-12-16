@@ -1,0 +1,49 @@
+UniqueResourceID                  $191E
+
+Returns a unique resource ID for a specified resource type. Your program specifies the
+resource type of the ID and mayoptionally constrain the new ID to a defined range. The
+Resource Managerallocates the new ID, guaranteeing thatit is not used by any of your
+program’s currently available resources.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -       Long—Spacefor result
+            IDRange                 Word—Rangeof ID; $FFFF for any valid ID value
+          resourceType              Word—Typeof resource
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -      resourcelID      -      Long—Unique resource ID
+
+                                   <—SP
+
+
+
+Errors                $1E04.     resNoCurFile                Nocurrent resourcefile.
+                     $1E09       resNoUniqueID               No more resource IDsavailable.
+
+C                    extern pascal Long UniqueResourceID (IDRange,
+                                   resourceType) ;
+
+                     Word          IDRange,     resourceType;
+
+IDRange              Specifies a 65,535-element range within which the Resource Manageris
+                     to allocate the new resource ID. The value of JDRange becomesthe
+                     high-order word of the new ID. The Resource Managerthenallocates a
+                     unique ID from the 65,535 possible values. This facility is provided so
+                     that applications can managelogical groups of resources
+                     differentiated by ID numberranges.
+
+
+
+
+                                                                Chapter 45   Resource Manager   45-73
+

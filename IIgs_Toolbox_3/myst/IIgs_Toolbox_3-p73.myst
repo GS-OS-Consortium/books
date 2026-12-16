@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 73
+folio: "28-13"
+---
+
+## New control definition procedure messages
+
+Previously, control definition procedures had to support 13 message types (see Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference* for a discussion of the original message types). When you create custom controls with new control records (see “New Control Manager Templates and Records” later in this chapter), your control must support these additional messages.
+
+:::{grid}
+Value | Control Message | Description
+13 | ctlHandleEvent | Handle a keystroke or menu selection
+14 | ctlChangeTarget | Issued when control’s target status has changed
+15 | ctlChangeBounds | Issued when control’s boundary rectangle has changed
+16 | ctlWindChangeSize | Window size has changed
+17 | ctlHandleTab | By pressing the Tab key, the user has moved to a control that can be the target
+18 | ctlNotifyMultiPart | A multipart control (a control that owns separate visible items) must be hidden, drawn, or shown
+19 | ctlWindStateChange | Window state has changed
+:::
+
+In addition, the `initCtl`, `dragCtl`, and `recSize` messages have new control routine interfaces when used with extended controls. The following sections discuss each new or changed message in detail.
+
+If you must draw when handling control messages, your control definition procedure should save the current GrafPort and set the port correctly for your control before drawing. After your control definition procedure is finished drawing, restore the previous GrafPort. Note that saving the current GrafPort includes saving the pen state, all pattern and color information, and all regions in the port to which your program draws.
+
+To maintain compatibility with future versions of the Control Manager, control definition procedures should always return a `retValue` of 0 for unrecognized and unsupported control message types. In addition, if you use custom control messages, be careful to assign type values greater than $8000 (decimal 32,768).

@@ -1,0 +1,45 @@
+=   Table 49-1 TextEdit constants [continued]
+
+Name                             Value          Description
+
+TEParamBlock moreFlags field values
+
+fCtlTarget                       $8000          Record is target of user keystrokes
+fCtlcanBeTarget                  $4000          Record can betarget of user
+                                                keystrokes—must be set to 1
+fCtlwWantEvents                  $2000          Mustbeset to 1
+f£CtlProcRefNotPtr               $1000          Mustbeset to 1
+fCtlTellAboutSize                $0800          Record should have a size box
+£CtlisMultiPart                  $0400          Mustbeset to 1
+Color table reference            $000C          Indicates type of reference
+                                                in colorRef
+Style reference                  $0003          Indicates type of reference
+                                                in styleRef
+
+TEParamBlock textFlags field values
+
+fNotControl                      $80000000      TextEdit record is not a control
+f£SingleFormat                   $40000000      Only oneruleris allowed for record—
+                                                must be set to 1
+fSingleStyle                     $20000000      Only onestyleis allowed for record
+fNoWordwWrap                     $10000000      No word wrap is performed
+fNoScroll                        $08000000      The text cannotscroll
+fReadOnly                        $04000000      Text cannot be edited
+fSmartCutPaste                   $02000000      Record supports intelligent cut and
+                                                paste
+fTabSwitch                       $01000000      Tab key switches user to next TextEdit
+                                                record on the screen
+£FDrawBounds                     $00800000      TextEdit draws a box around text,
+                                                inside the boundary rectangle
+fColorHilight                   $00400000       Use color table for highlighting
+L£GrowRuler                     $00200000       Adjust right margin wheneverthe user
+                                                changes the windowsize
+fDisableSelection               $00100000       User cannotselect or edit text
+fDrawInactiveSelection          $00080000       TextEdit displays a box around an
+                                                inactive selection
+
+
+
+
+                                                              Chapter 49 TextEdit Tool Set 49-125
+

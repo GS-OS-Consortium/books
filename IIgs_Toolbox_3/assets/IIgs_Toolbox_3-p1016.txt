@@ -1,0 +1,64 @@
+(RF RR RRR RRR IOI I ITI IR IORI IOI IOI I III IK IK III KK KIKI KK EK KK KEK KK KK }
+
+
+
+
+pt
+          DoControls
+
+
+          This procedure is called when an inControl message is returned
+          by TaskMaster.
+
+
+tm
+          When this routine gets control, the ID of the control that was
+          selected    is   in TaskData4.    The control handle    is   in TaskData2,
+oN        and the part code is in TaskData3.
+{
+{ Hi He eH He i HHH RH KK KKK IK KKK IK IK KK KK KKK IKKE KEKE KKK KEK KKK KEKE KEKE KEKE }
+
+
+procedure DoControls;
+var
+              TheID    :   integer;
+begin
+              TheID    := Event.wmTaskData4;
+
+
+              if   (ButButtonsID <= TheID)      and   (TheID <= Prog6ID)   then
+                       OpenThisWindow (TheID) ;
+ end;
+
+
+
+
+     { KKK KKH KKK KKK KKK KKK KKK KKK KEKE KKK KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK |
+
+
+tn
+
+          CheckFrontw
+
+
+
+
+OeON
+          This routine checks the front window to see if any changes need
+          to be made to the menu items.
+ ON
+
+          We do this so that the edit items are active only when a desk
+ nN       accessory is active.
+     an
+
+
+     { KK KA KK HK a KKK IKK IKK KKK KARR KKK KKK EKER KKK KKK KK KEK KK KKK KKK KKK KKK
+
+     procedure CheckFrontw;
+
+
+
+
+     G-80     Apple IIGs Toolbox Reference,Volume 3
+

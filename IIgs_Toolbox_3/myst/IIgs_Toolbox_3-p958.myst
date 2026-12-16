@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 958
+folio: "G-22"
+---
+
+```
+resource rControlTemplate (But3) {
+       But3,                               /* control id */
+       {BLine3,LeftEdge1,0,0},             /* control rect */
+       SimpleButtonControl{ {              /* control type */
+               SquareButton,               /* flag */
+               fCtlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                           /* more flags */
+               0,                          /* ref con */
+               But3,                       /* title ref */
+               0,                          /* color table not used */
+               {"C","c",0,0}               /* key equiv */
+       }};
+};
+
+resource rpString (But3) {
+       "Square Button (C)"
+};
+
+resource rControlTemplate (But4) {
+       But4,                               /* control id */
+       {BLine4,LeftEdge1,0,0},             /* control rect */
+       SimpleButtonControl{ {              /* control type */
+               SquareShadowButton,         /* flag */
+               fCtlProcRefNotPtr+fCtlWantEvents+RefIsResource,
+                                           /* more flags */
+               0,                          /* ref con */
+               But4,                       /* title ref */
+               0,                          /* color table not used */
+               {"D","d",0,0}               /* key equiv */
+       }};
+};
+
+resource rpString (But4) {
+       "Square Shadow Button (D)"
+};
+```

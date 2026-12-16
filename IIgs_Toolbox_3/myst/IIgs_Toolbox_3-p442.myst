@@ -1,0 +1,56 @@
+---
+pdf_page: 442
+folio: "42-8"
+---
+
+::::{routine} $1813 PrGetPrinterSpecs
+Returns information about the currently selected printer.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, characteristics, "Word defining printer characteristics"]
+- [word, printerType, "Word indicating the type of printer connected"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal PrinterSpecs PrGetPrinterSpecs() ;
+:::
+::::
+
+**characteristics:** Defines the features of the particular printer.
+
+**Reserved:** bits 15–2 Must be set to 0.
+
+**color:** bits 1–0 Indicates color capability.
+00 = Can't determine
+01 = Black and white only
+10 = Color capable
+11 = Reserved
+
+**printerType:** Indicates the type of printer selected.
+
+:::{grid}
+0 | Undefined
+1 | ImageWriter I or II
+2 | ImageWriter LQ
+3 | LaserWriter family printer that supports PostScript (LaserWriter,<br>LaserWriter Plus, and LaserWriter IINT and IINTX)
+4 | Epson
+:::

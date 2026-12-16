@@ -1,0 +1,38 @@
+---
+title: ""
+pdf_page: 685
+folio: "49-67"
+---
+
+::::{routine} $0622 TEStatus
+Returns a flag indicating whether TextEdit is active. If TextEdit has not been loaded, your program receives a Tool Locator error (`toolNotFoundErr`).
+
+:::{note} If your program issues this call in assembly language, initialize the result space on the stack to NIL. Upon return from {call}`TEStatus`, your program need only check the value of the returned flag. If TextEdit is not active, the returned value will be FALSE (NIL).
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, activeFlag, "Boolean; TRUE if TextEdit is active"]
+- sp
+:::
+:::
+
+:::{errors}
+$0001 | toolNotFoundErr | TextEdit not loaded.
+:::
+
+:::{c}
+extern pascal Word TEStatus();
+:::
+::::

@@ -1,0 +1,32 @@
+resource rControlTemplate     (Programl)   {
+      TextEditl,                  /* control id */
+      {0,0,0,0},                  /* control rectangle */
+      EditTextControl { {         /* control type */
+             0x0000,              /* flag */
+     fCtlCanBeTarget+fCtlWantEventst+fctlProcRefNotPtr+fctlTellAboutSize,
+                              /* more flags */
+             0,                   /* ref con */
+             fReadOnly+fNoWordwWrap,
+                                  /* text flags */
+             {OxFFFF, OxFFFF, OxFFFF, OxFFFF},
+                                 /* indent rect */
+             OxFFFFFFFF,          /* vert bar */
+             0,                   /* vert amount */
+             0,                   /* hor bar */
+             0,                   /* hor amount */
+             0,                   /* style ref */
+             datalIlsTextBlock+RefIsResource*8,
+                                  /* text descriptor */
+             Programl,            /* text ref */
+             0                    /* text length */
+
+
+
+
+read rText   (Programl)   “busy.p";
+
+
+
+
+                                               Appendix G Toolbox Code Example   G-67
+

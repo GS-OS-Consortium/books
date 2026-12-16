@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 980
+folio: "G-44"
+---
+
+```
+data rPicture (Picl) {
+$"80 00 00 00 00 00 8F 00 38 01 11 82 01 00 OA 00"    /* A.....e.8..C.... */
+$"01 C0 01 C0 FF 3F FF 3F 51 00 05 00 OA 00 8A 00"     /* .?.?.?.Q.....a. */
+$"2E 01 53 00 OA 00 14 00 85 00 24 01 53 00 OF 00"    /* ..S.....O.$.S... */
+$"1E 00 80 00 1A 01 53 00 14 00 28 00 7B 00 10 01"     /* ..A...S..({... */
+$"53 00 19 00 32 00 76 00 06 01 53 00 1E 00 3C 00"     /* S...2.v...S...<. */
+$"71 00 FC 00 53 00 23 00 46 00 6C 00 F2 00 53 00"     /* q...S.#.F.l...S. */
+$"28 00 50 00 67 00 E8 00 53 00 2D 00 5A 00 62 00"     /* (.P.g...S.-.Z.b. */
+$"DE 00"                                               /* .. */
+};
+```
+
+```
+/*------------------------------------------------------*/
+/*                                                      */
+/* PopUps...                                            */
+/*                                                      */
+/* The List window uses IDs in the $7000 range.         */
+/*                                                      */
+/*------------------------------------------------------*/
+
+#define PopUpTextID                            $7001
+#define PopUp1                                 $7100
+#define PopUp2                                 $7200
+#define PopUp1Item1                            $7101
+#define PopUp1Item2                            $7102
+#define PopUp1Item3                            $7103
+#define PopUp2Item1                            $7201
+#define PopUp2Item2                            $7202
+#define PopUp2Item3                            $7203
+#define PopUp2Item4                            $7204
+#define PopUp2Item5                            $7205
+#define PopUp2Item6                            $7206
+#define PopUp2Item7                            $7207
+#define PopUp2Item8                            $7208
+#define PopUp2Item9                            $7209
+```

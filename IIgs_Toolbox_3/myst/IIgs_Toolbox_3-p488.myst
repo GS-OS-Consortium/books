@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 488
+folio: "45-16"
+---
+
+#### Resource file header
+
+The resource file header, shown in Figure 45-3, is the first data block in every resource fork.
+
+:::{record} Resource file header (ResHeaderRec)
+:label: fig-resheaderrec
+- ["$00", long, rFileVersion, ""]
+- ["$04", long, rFileToMap, ""]
+- ["$08", long, rFileMapSize, ""]
+- ["$0C", "128 Bytes", rFileMemo, ""]
+- "..."
+:::
+
+:::{grid}
+**rFileVersion** | Version number defining layout of resource file. Currently, only version 0 is supported. This field allows {iigs}`Apple IIGS` resource files to be distinguished from Macintosh resource files; the first long in Macintosh resource files must have a value greater than 127.
+**rFileToMap** | Offset, in bytes, to beginning of the resource map. This offset starts from the beginning of the resource file.
+**rFileMapSize** | Size, in bytes, of the resource map.
+**rFileMemo** | Reserved for application use. The Resource Manager does not provide any facility for reading or writing this field. Your program must use GS/OS file system calls to access the `rFileMemo` field.
+:::

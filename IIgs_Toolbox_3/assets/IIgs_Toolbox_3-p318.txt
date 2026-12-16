@@ -1,0 +1,34 @@
+16   miOutputStat
+                 Enables or disables transmission of standard MIDI running status. When
+                 running status is enabled, MIDIstatus bytes are sent only when they change
+                 or are otherwise absolutely necessary. This optimization speeds
+                 transmission and reduces CPU overhead but can cause malfunctions if the
+                 synthesizer and computer disagree on the current value of the status byte.
+
+                 The low word of arg contains the enable/disable flag.
+                    $0000      Disable runningstatus
+                    $0001      Enable runningstatus
+                 Whateverthe value of the parameter, the next MIDI packet afterthis call
+                 contains a status byte. For this reason, it can be useful to makethis call
+                 periodically to ensure that the Apple IIGs and the external device agree
+                 about the current value ofthe status byte.
+
+                 Errors        None
+
+17   milIgnoreSysEx
+                 Specifies whether to ignore MIDI system-exclusive data. System-exclusive
+                 packets begin with the value $FO. If the application configures the MIDI
+                 Tool Set to ignore system-exclusive packets, the system will not buffer
+                 them, and the application will not receive them. The arg parameter
+                  contains a flag indicating how to process system-exclusive data.
+
+                     $0000      Ignore system-exclusive data
+                     $0001      Accept system-exclusive data (default)
+
+                  Errors        None
+
+
+
+
+38-42   Apple IIGs Toolbox Reference, Volume 3
+

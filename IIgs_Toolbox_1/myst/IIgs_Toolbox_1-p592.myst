@@ -8,9 +8,11 @@ folio: "13-26"
 
 When the menu definition procedure receives the message `mDrawTitle`, the title of the menu must be drawn. The `menuParam` is as follows:
 
-$0000 | The title should be completely drawn; called this way from {call}`DrawMenuBar`
-$0001 | The title should be drawn as highlighted without special highlighting
-$800x | Negative value to use special highlighting
+:::{grid}
+| `$0000` | The title should be completely drawn; called this way from {call}`DrawMenuBar`
+| `$0001` | The title should be drawn as highlighted without special highlighting
+| `$800x` | Negative value to use special highlighting
+:::
 
 If the menu's `menuFlag` indicates that XOR highlighting is not to be performed, `menuParam` will never be negative. Your definition procedure must define what is special highlighting. In the standard definition procedure, the title rectangle is XORed.
 

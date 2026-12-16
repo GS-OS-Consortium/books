@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 146
+folio: "28-86"
+---
+
+```
+; Data for icon goes here (omitted)
+```
+
+IconButton
+```
+dc.w 10                         ; pCount
+dc.l 1                          ; ID
+dc.w 40,40,80,100               ; button rectangle
+dc.l iconButtonControl          ; defproc
+dc.w 0                          ; single outline,
+                                ; round-cornered
+dc.w FctlProcRefNotPtr          ; get defproc from
+                                ; resource
+dc.l 0
+dc.l Icon                       ; pointer to icon
+dc.l IconButtonTitle            ; pointer to p-string
+                                ; title
+dc.l MyColorTable               ; pointer to color table
+dc.w 0                          ; standard drawing of icon
+```
+
+To create the above new controls in a window use the `NewControl2` call:
+
+```
+pha                             ; room for result
+pha
+PushLong WindPointer            ; pointer to owner window
+PushWord #ptrToPtr              ; input verb for ptr to table
+PushLong #MyControls            ; pointer to table of templates
+_NewControl2
+pla                             ; discard these bytes, only verb
+pla                             ; for single ctl returns a value
+```

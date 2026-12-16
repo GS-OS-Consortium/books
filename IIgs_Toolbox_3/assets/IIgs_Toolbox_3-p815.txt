@@ -1,0 +1,57 @@
+}   (end FindWindow wInMenuBar)
+
+
+
+
+If FindWindow returns a negative value:
+{
+       If TaskMask bit tmSysClick             (bit 5)   = 0:
+           {
+                wmTaskData = window pointer returned from FindWindow.
+                Returns result from FindWindow.
+       }
+       Calls Desk Manager routine SystemClick with result from
+                FindWindow.
+       wmTaskData low word = wClickCalled                  ($0012).
+       Returns nullEvt      ($0000).
+
+
+
+
+If FindWindow returns wInDrag          ($0014):
+{
+       If TaskMask bit tmDragW         (bit 6)      = 0:
+       {
+                wmTaskData = window pointer returned from FindWindow.
+                Returns wiInDrag ($0014).
+       }
+       If bit    8   in the modifier field of TaskRec             (Apple key up)    and
+                the window is not      active:
+
+
+                Calls SelectWindow to make window active.
+       }
+       Calls DragWindow.
+       wmTaskData = wiInDrag     ($0014).
+       Returns nullEvt      ($0000).
+
+
+
+If FindWindow returns wInContent          ($0013):
+
+
+       Calls TaskMasterContent.
+
+
+
+
+If FindWindow returns wInGoAway ($0016):
+
+       If TaskMask bit tmClose         (bit    8)   = 0:
+       {
+
+
+
+
+                                         Chapter 52 Window Manager Update          52-41
+

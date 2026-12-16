@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 305
+folio: "38-29"
+---
+
+::::{routine} $0420 MidiVersion
+Returns the version number of the currently loaded MIDI tools. For information on the format of the returned *versionNum*, see Appendix A, “Writing Your Own Tool Set,” in Volume 2 of the *Toolbox Reference*.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, versionNum, "MIDI tools version number"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Word MidiVersion();
+:::
+::::

@@ -1,0 +1,14 @@
+---
+title: ""
+pdf_page: 480
+folio: "45-8"
+---
+
+### Using resources
+
+In most cases, applications use the Resource Manager only indirectly, that is, by using other tool sets that, in turn, use resources to store their data structures. Even if your program defines resources, either for its own data or for data to be used by the system, it will have to issue only a few Resource Manager calls to use those resources. However, programs that create and manipulate resources and resource files must make far greater use of the Resource Manager. The next several paragraphs describe the steps your program must follow to use its predefined resources.
+
+1. Unlike most other tool sets, the Resource Manager need not be started up by your program. At startup time, the system automatically loads and initializes the Resource Manager from the `RESOURCE.MGR` file in the `SYSTEM.SETUP` directory of the boot disk. The Resource Manager then opens the system resources file, `SYS.RESOURCES` in the `SYSTEM.SETUP` directory, if it is present.
+2. To use the Resource Manager, your program must log in, using the {call}`ResourceStartUp` tool call. This call informs the Resource Manager that your program is going to be using its services. As an alternative, your program may issue the Tool Locator {call}`StartUpTools` call.
+3. Issue the {call}`OpenResourceFile` tool call to open each resource file for your application. If your program issued the Tool Locator {call}`StartUpTools` call, then it need not explicitly open its resource fork before trying to use resources located there. If, however, your program used the {call}`ResourceStartUp` tool call, then it must issue an {call}`OpenResourceFile` call for its resource fork before accessing any resources stored there.
+4. As part of termination processing, call {call}`ResourceShutDown` to log out from the Resource Manager. The Resource Manager automatically closes any open resource files. Once your program issues a {call}`ResourceShutDown` call, it should not make any other Resource Manager calls, except for {call}`ResourceStartUp`.

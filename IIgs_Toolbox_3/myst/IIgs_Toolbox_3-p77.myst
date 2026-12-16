@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 77
+folio: "28-17"
+---
+
+#### Bounds routine
+
+To signal to the control that its boundary rectangle has changed, the Control Manager calls the control definition procedure with the `ctlChangeBounds` message. In response to this message, your control definition procedure should adjust its internal control record variables to account for the new rectangle. For example, any subrectangles defined for a control may need to change whenever the boundary rectangle changes.
+
+:::{note} Note
+This message is not supported by control definition procedures currently provided by Apple Computer, Inc.; however, you should handle this message in any custom controls you create.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, ctlMessage, "ctlChangeBounds message"]
+- [long, ctlParam, "Undefined"]
+- [long, theControlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, retValue, "Undefined"]
+- sp
+:::
+:::

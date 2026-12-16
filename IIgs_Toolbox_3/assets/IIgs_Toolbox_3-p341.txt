@@ -1,0 +1,41 @@
+ReadMouse2                   $3303
+
+Returns the mouseposition, status, and mode.This call does not support journaling. Refer
+to Chapter 14, “Miscellaneous ToolSet,” in Volume 1 of the Toolbox Reference for
+information about the ReadMouse toolcall.
+
+
+A Warning               Applications should never makethis call. a
+
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+              Space                  Word—Spacefor result
+              Space                  Word—Spacefor result
+              Space                  Word—Space for result
+                                     <—SP
+
+Stack after call
+
+
+      Previous contents
+            xPosition                Word—x position of mouse
+            yPosition                Word—Y position of mouse
+           statusMode                Word—Status and mode bytes
+                                     <—SP
+
+
+
+Errors                  $0309      unCnctdDevErr             Pointing device is not
+                                                             connected.
+C                       extern pascal MouseRec ReadMouse2 () ;
+
+
+
+
+                                                   Chapter 39 Miscellaneous Tool Set Update   39-11
+

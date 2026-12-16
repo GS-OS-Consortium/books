@@ -1,0 +1,51 @@
+NewControl2               $3110
+
+Creates one or more new controls. You specify the parameters governing those controls in
+control templates that are passed to NewCont rol2 (see “New Control Manager
+Templates and Records” later in this chapter). If Newcont rol2 creates a single control,it
+returns the handle to that control. If NewcControl2 creates two or more controls,it
+retums 0. For sample code showing howto use the NewContro12 toolcall, see “Control
+Manager Code Example’later in this chapter.
+All controls created by NewCont ro12 have newstyle control records and are extended
+controls.
+
+Parameters
+
+Stack before call
+
+
+
+         Previous contents
+
+    -         Space          -     Long—Spacefor result
+
+    -        ownerPtr        -     Long—Pointer to window for control(s)
+
+            inputDesc              Word—Describes contents of inputRef
+    -         inputRef       -     Long—Reference of a type defined by inputDesc
+                                   <—SP
+
+Stack after call
+
+
+         Previous contents
+
+    -       ctlHandle        -     Long—Control handle (if single control created) or 0
+                                   <—SP
+
+
+
+Errors                   None
+
+C                        extern pascal Handle NewControl2(ownerPtr,
+                                   inputDesc,       inputRef) ;
+
+                         Pointer   ownerPtr;
+                         Word      inputDesc;
+                         Long      inputRef;
+
+
+
+
+ 28-34     Apple IIGs Toolbox Reference, Volume 3
+

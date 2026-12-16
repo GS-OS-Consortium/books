@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 53
+folio: "27-13"
+---
+
+## Audio Compression and Expansion tool calls
+
+The Audio Compression and Expansion tool calls are all new calls, added to the {iigs}`Apple IIGS` Toolbox since the first two volumes of the *Toolbox Reference* were published.
+
+::::{routine} $0B1D ACECompBegin
+Prepares the ACE tools to compress a new audio sequence. After ACECompress completes the process of compression and returns, the ACE tools normally save certain relevant state information so that subsequent calls to ACECompress can be used on succeeding parts of the same audio sequence. It is often desirable to break a long audio signal into smaller parts for compression. The preservation of appropriate state variables allows a call to ACECompress to compress part of such a signal and then, for a subsequent call, to continue the compression process where the previous call left off.
+
+Just before a program calls ACECompress to process a new audio sample, it should call ACECompBegin to ensure that all saved state information is cleared and that ACECompress is starting with a "clean slate." When an application is compressing a long audio sample as a number of smaller pieces, it should call ACECompBegin *only before the first* subsequence. Thereafter, the application should not make this call until all parts of the sequence have been processed. The state information that ACE preserves between calls allows ACECompress to process subsequent blocks, using appropriate information from previous ones.
+
+Call ACECompBegin only before compressing the first sequence of a series of sub-sequences, or before compressing a single sequence that is not part of a longer sequence.
+
+:::{parameters}
+This call has no input or output parameters. The stack is unaffected.
+:::
+
+:::{errors}
+$1D03 | aceNotActive | ACE Tool Set not started up.
+:::
+
+:::{c}
+extern pascal void ACECompBegin ();
+:::
+::::

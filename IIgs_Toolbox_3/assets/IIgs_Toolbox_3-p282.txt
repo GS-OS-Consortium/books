@@ -1,0 +1,49 @@
+Before using the MIDI Tool Set, you mustinstall the tool set and its associated drivers
+using the Installer utility.
+
+To use the MIDI ToolSet, you mustfirst start it up with the MidiStartUpcall. Then you
+must load a MIDI device driver by using the MidiDevice call. The toolset loads the
+driver separately so that its operation is independent of the particular MIDI interface that
+connects the Apple IIGSs to the external MIDI instrument.
+MIDI device drivers are normally found in the */SYSTEM/DRIVERSdirectory, and their
+names end with the suffix MIDI. Apple currently supplies the APPLE.MIDI and
+CARD6850.MIDIdrivers; the first driver supports the Apple MIDIInterface, and the
+second supports plug-in 6850-based Asynchronous Communications Interface
+Adapter (ACIA) cards.
+
+After the application loads the MIDI devicedriver, it must make the MidiControl call
+to allocate input and output buffers for MidiReadPacket and MidiWritePacket
+calls. Note that if the application never calls MidiReadPacket, it need notallocate an
+inputbuffer, andif it never calls MidiWritePacket, it need notallocate an output
+buffer.
+
+The MIDI Tool Set is now ready to send or receive MIDI data. However, the application
+must explicitly start the MIDI input and output processes, using the appropriate options
+of the MidiControl toolcall.
+
+The application can start or stop MIDI data transfer at any time. Once started, the input
+and output processes continue without interruption until stopped by the application.
+They run in the backgroundso that other processes, such as interaction with the user, can
+run unimpededin the foreground.Thetoolset enables the programmerto switch the
+processes on oroff at any time because MIDI data transfer incurs considerable processor
+overhead, and a programmer might wantto disable it under some circumstances to
+improve the application’s performance on othertasks.
+
+The MIDIinput process fills the MIDI ToolSet’s input buffer with data packets as they
+arrive. The application must periodically retrieve the data from the buffer by makingcalls
+tO MidiReadPacket. Similarly, the MIDI output process transmits the data placed in
+the tool set’s output buffer by the application with calls to MidiWritePacket. The
+Apple IIcs can simultaneously send and receive MIDI data packets.
+
+ When you use the MidiClock callto start the MIDI Tool Set’s clock, the tool set begins
+ stamping each data packet with a time valueit retrieves from its clock process. This
+ clock is actually a DOC generator that the MIDI Tool Setallocates with the Note
+ Synthesizer AllocGen call. Start the MIDI clock before starting the input process,
+ because the MidiClock function disables interrupts long enoughtointerfere with
+ correct reception of MIDI data.
+
+
+
+
+ 38-6    Apple IIGs Toolbox Reference, Volume 3
+

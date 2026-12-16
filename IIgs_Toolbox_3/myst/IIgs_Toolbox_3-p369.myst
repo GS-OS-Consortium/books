@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 369
+folio: "40-27"
+---
+
+The body of a pattern consists of seqItems, such as
+```
+dc i4'$880ABC74' ; play C4, duration=10, volume=115
+dc i4'$880ABE74' ; play D4, duration=10, volume=115
+dc i4'$880AB074' ; play E4, duration=10, volume=115
+```
+Again, the pattern must end with a phrase done flag.
+```
+dc i4'$FFFFFFFF'
+```

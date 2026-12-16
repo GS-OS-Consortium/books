@@ -1,0 +1,42 @@
+---
+title: ""
+pdf_page: 1002
+folio: "G-66"
+---
+
+```
+resource rWindParam1 (Prog1Window) {
+       fTitle+fMove+fZoom+fClose,
+                                     /* frame bits */
+       Prog1Window,                  /* title id */
+       0,                            /* ref con */
+       {0,0,0,0},                    /* zoom rect */
+       0,                            /* color table id */
+       {0,0},                        /* origin */
+       {400,640},                    /* data size */
+       {200,640},                    /* max height-width */
+       {1,1},                        /* scroll amount, hor,ver */
+       {0,0},                        /* page amount */
+       0,                            /* wInfo ref con */
+       0,                            /* wInfo height */
+       {30,4,180,500},               /* window position */
+       inFront,                      /* wPlane */
+       Program1,                     /* control ref */
+       refIsResource*0x0100+refIsResource
+                                     /* descriptor */
+};
+```
+
+```
+resource rpString (Prog1Window) {
+       "Main Program"
+};
+```
+
+```
+resource rControlList (Program1) {
+        {
+                Program1,
+        };
+};
+```

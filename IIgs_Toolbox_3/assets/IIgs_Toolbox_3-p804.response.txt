@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 804
+folio: "52-30"
+---
+
+::::{routine} $580E GetWindowMgrGlobals
+Returns a pointer to the Window Manager global data area.
+
+:::{important}
+An application should never make this call.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, globalDataPtr, "Pointer to the global data area"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer GetWindowMgrGlobals();
+:::
+::::

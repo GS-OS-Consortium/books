@@ -1,0 +1,41 @@
+srcLocInfoPtr      Points to a locInfo data record containing the definition of the
+                   source rectangle for thefill operation.
+srcRect            Points to a rectangle, in local coordinates, that contains the source
+                   pixel image.
+destLocInfoPtr, destRect
+                    Refer to output LocInfo record and rectangle, respectively. These
+                    fields allow you to copy the outputto a different location in a
+                    different rectangle. If you want the output of the operation to overlay
+                    the input image, set the source and destination pointers to the same
+                   values.
+
+resMode            Indicates the resolution modeforthefill as well as initialization and
+                   drawing options.
+
+destMode                bits 15-12 Indicates initialization and drawing options.
+                                    0000 = Copy source to destination (obliterating
+                                    destination)
+                                    0001 = Leave destination alone (overlay source onto
+                                    destination)
+                                    0010 = Initialize destination to 0’s before drawing
+                                    0011 = Initialize destination to 1’s before drawing
+                                    Othervaluesare invalid.
+Reserved                bits 11-2   Must besetto 0.
+
+res                     bits 1-0    Indicates the resolution for the operation.
+                                    00 = 640 pure
+                                    01 = 640 dithered
+                                    10 = 320 mode
+                                      11 = Invalid
+
+patternPtr         Pointer to the fill pattern for the operation, or flag specifying special
+                   fill pattern.
+       NIL               Use an all 0’s pattern when writing to destination
+       $FFFFFFFF         Useanall 1’s pattern when writing to destination
+       Other             Assumedto be valid pointerto fill pattern
+
+
+
+
+44-6      Apple Ics Toolbox Reference, Volume 3
+

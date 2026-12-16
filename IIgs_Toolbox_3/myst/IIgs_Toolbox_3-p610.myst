@@ -1,0 +1,39 @@
+---
+title: ""
+pdf_page: 610
+folio: "48-34"
+---
+
+::::{routine} $1517 SFPMultiGet2
+Displays a custom Open Multifile dialog box and returns information about the file or files selected by the user. The call returns file selection information in a multifile reply record. Note that folders may be included in the list of returned files; your program should check the file type field before using any returned filenames.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whereX, "x coordinate of upper-left corner of dialog box"]
+- [word, whereY, "y coordinate of upper-left corner of dialog box"]
+- [long, itemDrawPtr, "Pointer to item-drawing routine; NIL for none"]
+- [word, promptRefDesc, "Type of reference in promptRef"]
+- [long, promptRef, "Reference to Pascal string for file prompt"]
+- [long, filterProcPtr, "Pointer to filter procedure; NIL for none"]
+- [long, typelistPtr, "Pointer to type list record; NIL for none"]
+- [long, dialogTempPtr, "Pointer to dialog box template"]
+- [long, dialogHookPtr, "Pointer to routine to handle item hits"]
+- [long, replyPtr, "Pointer to multifile reply record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1701 | badPromptDesc | Invalid promptRefDesc value.
+:::
+::::

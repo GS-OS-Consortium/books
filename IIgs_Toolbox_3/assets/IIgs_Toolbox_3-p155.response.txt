@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 155
+folio: "28-95"
+---
+
+### Extended check box control record
+
+Figure 28-20 shows the format of the extended control record for check box controls.
+
+:::{record} Extended check box control record
+:label: fig-28-20
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", eight bytes, ctlRect, "Rectangle—Check box boundary rectangle"]
+- ["$10", byte, ctlFlag, "Check box visibility"]
+- ["$11", byte, ctlHilite, "Current type of highlighting"]
+- ["$12", word, ctlValue, "0 if not checked; 1 if checked"]
+- ["$14", long, ctlProc, "checkControl=$82000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "Reference to check box title string"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Optional color table reference; NIL if none"]
+- ["$28", six bytes, keyEquiv, "Block, $06 Bytes—Key equivalent record"]
+- ["$2E", six bytes, ctlReserved, "Block, $0A bytes—Reserved"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::
+
+Valid values for `ctlFlag` are
+
+| | |
+|---|---|
+| `ctlInvis` | bit 7 | 0 = Visible, 1 = Invisible. |
+| `Reserved` | bits 6–0 | Must be set to 0. |

@@ -1,0 +1,47 @@
+Color table reference   bits 3-2     Definestype of reference in colorRef. (Thecolor
+                                     table for a TextEdit control [TEColorTable]is
+                                     described in Chapter 49, “TextEdit ToolSet,” in this
+                                     book.)
+                                     00 = Color table reference is by pointer
+                                     01 = Colortable reference is by handle
+                                     10 = Colortable reference is by resource ID (resource
+                                     type of rct 1ColorTbl, $800D)
+                                     11 = Invalid value
+Style reference         bits 10      Defines type of style reference in st yleRef; the
+                                     format for a TextEdit style descriptor is described in
+                                     Chapter 49, “TextEdit Tool Set,” in this book.
+                                     00 = Style reference is by pointer
+                                     01 = Style reference is by handle
+                                     10 = Style reference is by resource ID
+                                     11 = Invalid value
+
+
+“A, Important       Do not set fCt1Te1llAboutSize to 1 unless the TextEdit record
+                    also has a vertical scroll bar. This flag works only for TextEdit records
+                    that are controls. a
+
+Valid values for textFlags are
+
+ fNotControl            bit 31       Mustbeset to 0.
+ fSingleFormat          bit 30       Mustbesetto 1.
+ fSingleStyle           bit 29       Allows you to restrict the style options available to
+                                     the user.
+                                     0 = Do notrestrict the numberofstylesin the text
+                                     1 = Allow onlyonestyle in the text
+ fNoWordWrap             bit 28      Allows you to control TextEdit word wrap behavior.
+                                      0 = Perform word wrapto fit the ruler
+                                      1 = Do not word wrapthe text; break lines only on
+                                      return ($0D) characters
+ fNoScroll               bit 27       Controls user accesstoscrolling.
+                                      0 = Allow scrolling
+                                      1 = Do notallow either manual or automatic scrolling
+ fReadOnly               bit 26       Restricts the text in the window to read-only
+                                      operations (copying from the windowisstill
+                                      allowed).
+                                      0 = Allow editing
+                                      1 = Do notallow editing
+
+
+
+ E42      Apple IIGs Toolbox Reference, Volume 3
+

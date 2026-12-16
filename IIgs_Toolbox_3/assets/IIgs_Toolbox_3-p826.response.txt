@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 826
+folio: "52-52"
+---
+
+TaskMasterKey first checks to see if menu keys are to be passed to the Menu Manager. If so, TaskMasterKey calls MenuKey. If the user entered a menu keystroke, MenuKey handles it, and TaskMasterKey returns control to the calling application.
+
+If the user did not enter a menu key equivalent or if keystrokes are not to be passed to the Menu Manager, TaskMasterKey looks for a control in the active window that can receive the keystroke. If a control takes the event, TaskMasterKey returns nullEvt to the calling application. Otherwise, TaskMasterKey returns keyDownEvt, indicating that the keystroke is for the application.
+
+::::{routine} $540E GDRPrivate
+This is an internal Window Manager call; your program should never issue this call.
+::::

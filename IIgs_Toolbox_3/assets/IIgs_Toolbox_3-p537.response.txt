@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 537
+folio: "45-65"
+---
+
+::::{routine} $281E ResourceConverter
+Installs or removes a converter routine from either the application or system converter list. Your program specifies the address of the converter routine, the type of resource the routine acts on, and flags indicating the type of operation to perform and the list to modify. For background information on resource converter routines, see “Resource Converter Routines” earlier in this chapter.
+
+The Resource Manager maintains two classes of converter routine lists: one for your application and one for the system. Each application has its own converter routine list. All programs share access to the system list. When searching for a routine to convert a resource of a given type, the Resource Manager first searches the application list of the calling program, then the system list. As a result, your program can override converter routines in the system list by installing a routine for the same resource type in its application list. Applications must never log routines into or out of the system converter list.
+
+An application can log in up to 10,922 converter routines. Note, however, that the Resource Manager does not check for this limit. The same converter routine can be logged in for more than one resource type.
+
+The system contains a standard routine to convert code resources. Use the {call}`GetCodeResConverter` Miscellaneous Tool Set tool call to obtain the address of that routine (see Chapter 39, “Miscellaneous Tool Set Update,” in this book for details on the {call}`GetCodeResConverter` call).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, converterProc, "Pointer to converter routine"]
+- [word, resourceType, "Type of resource acted on by the routine"]
+- [word, logFlags, "Flag governing action and list to access"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+::::

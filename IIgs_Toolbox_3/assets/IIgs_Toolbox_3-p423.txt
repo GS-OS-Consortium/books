@@ -1,0 +1,18 @@
+NSReset        $0519
+
+Resets the Note Synthesizer.
+
+
+A Warning          An application must not makethis call. a
+
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+Errors             None
+
+C                  extern pascal void NSReset ();
+
+
+
+
+                                                              Chapter 41 Note Synthesizer   41-17
+

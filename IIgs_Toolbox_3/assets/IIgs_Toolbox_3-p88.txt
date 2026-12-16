@@ -1,0 +1,45 @@
+GetCtlID             $§2A10
+
+Retums the ct.11D field from the control record of a specified control. The ct 11D field is
+an application-defined tag for a control. Your application can use this field in many ways.
+For example, since the value of ct 11D is known at compile time, you can construct
+efficient routing code for handling control messages for many different controls.
+Use the Set Ct LID or NewCont ro12 Control Managertoolcall to set the ct 11D field.
+If the specified control is not an extended control, the resulting ID is undefined, and an
+error is returned.
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+     -        Space           -     Long—Spaceforresult
+
+     -      ctlHandle         -     Long—Handle to control
+                                    <—SP
+
+Stack after call
+
+
+         Previous contents
+
+     -         ctlID          -     Long—ct 11D for specified control
+                                    <—SP
+
+
+
+Errors                  $1004     noCtlError          No controls in window.
+                        $1007     notExtendedCtlError Action valid only for extended
+                                                      controls.
+
+C                       extern pascal Long GetCtlID(ctlHandle) ;
+
+                        Handle      ctlHandle;
+
+
+
+
+ 28-28     Apple IIGs Toolbox Reference, Volume 3
+

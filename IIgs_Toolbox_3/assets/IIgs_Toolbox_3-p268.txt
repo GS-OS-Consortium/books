@@ -1,0 +1,45 @@
+NewMenu2           S$3E0F
+
+Allocates space for a menulist andits items. This call accepts a menu template as its input
+specification.
+
+Parameters
+
+Stack beforecall
+
+
+        Previous contents
+
+    -        Space          -          Long—Spacefor result
+
+             refDesc                   Word—Definestype of reference in menuTRef
+    -       menuTRef        -          Long—Reference to menu template
+                                       <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -     menuHandle -                 Long—Handle for new menu
+                                       <—SP
+
+
+
+Errors                 None
+
+C                      extern pascal Long NewMenu2 (refDesc,               menuTRef) ;
+
+                       Word             refDesc;
+                       Long             menuTRef;
+
+refDesc                Indicates the type of reference stored in menuTRef. Valid values are
+                       0        Reference is by pointer
+                       1        Reference is by handle
+                       2        Referenceis by resource ID
+
+
+
+
+37-24      Apple Ilcs Toolbox Reference, Volume 3
+

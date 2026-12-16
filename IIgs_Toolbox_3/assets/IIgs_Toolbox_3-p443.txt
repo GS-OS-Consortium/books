@@ -1,0 +1,38 @@
+PrSetDocName                $3713
+
+Sets the document namefor use with AppleTalk printers. The Print Managerpasses this
+name whenconnecting to printers and spoolers, allowing the destination printer to report
+the name properly.
+Note that there is only one active document namefor the system at any given time. Your
+application must correctly manage this name in the context of the document being
+printed.
+In some status windows, the document name maybetruncated. To avoid name
+truncation, you should use namescontaining fewer than 32 characters.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -      docNamePtr -             Long—Pointer to document namestring (Pascal string)
+                                    <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+                            |
+Errors               None
+
+C                    extern pascal void PrSetDocName (docNamePtr) ;
+
+                     Pointer        docNamePtr;
+
+
+
+
+                                                         Chapter 42 Print Manager Update   42.9
+

@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 445
+folio: "42-11"
+---
+
+::::{routine} $2913 PrGetPortDvrName
+Returns the name string for the currently selected port driver.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, prtDvrNamePtr, "Pointer to port driver name string (Pascal string)"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Pointer PrGetPortDvrName () ;
+:::
+::::

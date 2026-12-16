@@ -1,0 +1,24 @@
+Valid values for ct 1MoreF lags are
+fCtlTarget                  bit 15        Must besetto 0.
+fCtlCanBeTarget             bit 14        Mustbesetto 1.
+fCtlWantEvents              bit 13        Must besetto 1.
+fCtlProcRefNotPtr           bit 12        Must besetto 1.
+fCtlTellAboutSize           bit 11        Mustbesetto 0.
+Reserved                    bits 10-2     Must besetto 0.
+Text reference              bits 1-0      Defines type of text reference in ct l1Data.
+                                          00 = Text reference is by pointer
+                                          01 = Text reference is by handle
+                                          10 = Text reference is by resource ID (resource
+                                          type of rpst ring, $8006)
+                                          11 = Invalid value
+
+ctlData            The Control Managerstores the handle to the LineEdit edit record in
+                   the ct 1Data field. If you want to issue LineEdit toolcalls directly,
+                   you canretrieve the handle from thatfield.
+Note that LineEdit controls do not support color tables.
+
+
+
+
+                                                      Chapter 28 Control Manager Update 28-101
+

@@ -1,0 +1,18 @@
+---
+title: Resource free block
+pdf_page: 491
+folio: "45-19"
+---
+
+#### Resource free block
+
+The resource free block describes a contiguous area of free space in the resource file. The resource map contains a variable-sized array of these blocks at `mapFreeList`. Note that each resource file has at least one resource free block, defining free space from the end of the resource file to $FFFFFFFF. Figure 45-5 shows the format of the resource free block.
+
+:::{record} Resource free block (FreeBlockRec)
+:label: fig-resource-free-block
+- ["$00", long, blkOffset, ""]
+- ["$04", long, blkSize, ""]
+:::
+
+**blkOffset** Offset, in bytes, to the free block from the start of the resource fork. A NIL value indicates the end of the used blocks in the array.
+**blkSize** Size, in bytes, of the free block of space.

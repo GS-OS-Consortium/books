@@ -1,0 +1,21 @@
+Note Synthesizer calls
+
+The following sections discuss the Note Synthesizer toolcalls.
+
+
+
+AllNotesoOff           S0D19
+
+Turns off all Note Synthesizer generators andsets their priorities to 0. It does not affect
+generators not used by the Note Synthesizer, such as those allocated to the Sound Tool
+Set free-form synthesizer.
+Parameters          This call has no input or output parameters. The stack is unaffected.
+Errors              None
+
+C                   extern pascal void AllNotesOff ();
+
+
+
+
+                                                               Chapter 41 Note Synthesizer    41-19
+

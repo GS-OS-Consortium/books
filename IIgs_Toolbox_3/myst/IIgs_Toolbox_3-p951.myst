@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 951
+folio: "G-15"
+---
+
+```c
+/* The Main Program button */
+resource rControlTemplate (ButProg1) {
+      ButProg1,                       /* control id */
+      {TopOfRow4, LeftEdge1, BottomOfRow4, RightEdge1},
+                                      /* control rect */
+      SimpleButtonControl { {         /* control type */
+               SquareButton,          /* flag */
+               fCtlProcRefNotPtr+RefIsResource,
+                                      /* more flags */
+               0,                     /* ref con */
+               ButProg1               /* title ref */
+      } };
+};
+
+resource rpString    (ButProg1)   {
+ "Main Program..."
+};
+
+/* The Main Program button */
+resource    rControlTemplate   (ButProg2)    {
+      ButProg2,                       /* control id */
+      {TopOfRow4, LeftEdge2, BottomOfRow4, RightEdge2},
+                                      /* control rect */
+      SimpleButtonControl { {         /* control type */
+            SquareButton,             /* flag */
+               fCtlProcRefNotPtr+RefIsResource,
+                                      /* more flags */
+               0,                     /* ref con */
+               ButProg2               /* title ref */
+      } };
+};
+
+resource rpString    (ButProg2)   {
+ "Events..."
+};
+```

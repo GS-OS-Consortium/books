@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 953
+folio: "G-17"
+---
+
+```
+/* The Main Program button */
+resource rControlTemplate (ButProg5) {
+      ButProg5,                      /* control id */
+      {TopOfRow5, LeftEdge2, BottomOfRow5, RightEdge2},
+                                     /* control rect */
+      SimpleButtonControl {{         /* control type */
+            SquareButton,            /* flag */
+            fCtlProcRefNotPtr+RefIsResource,
+                                     /* more flags */
+            0,                       /* ref con */
+            ButProg5                 /* title ref */
+      }};
+};
+
+resource rpString (ButProg5) {
+ "Utilities..."
+};
+
+/* The Main Program button */
+resource rControlTemplate (ButProg6) {
+      ButProg6,                      /* control id */
+      {TopOfRow5, LeftEdge3, BottomOfRow5, RightEdge3},
+                                     /* control rect */
+      SimpleButtonControl {{         /* control type */
+            SquareButton,            /* flag */
+            fCctlProcRefNotPtr+RefIsResource,
+                                     /* more flags */
+            0,                       /* ref con */
+            ButProg6                 /* title ref */
+      }};
+};
+
+resource rpString (ButProg6) {
+ "Globals..."
+};
+```

@@ -1,0 +1,24 @@
+wReserved          A new data field reserved by Apple Computer,Inc., for future
+                   expansion.
+wF rame             A bit flag containing flags specifying the window frame.All of thebits
+                    in this flag are described in Chapter 25, “Window Manager,” in
+                    Volume2 of the Toolbox Reference. Some ofthese bits may be used by
+                    window definition procedures. The following bits may be used by
+                    window defProcs.
+                    fTitle                bit 15
+                    fClose                bit 14
+                    fAlert                bit 13
+                    fRScroll              bit 12
+                    fBScroll              bit 11
+                    fGrow                 bit 10
+                    fFlex                 bit 9
+                    f£Zoom                bit 8
+                    fMove                 bit 7
+                    fInfo                 bit 4
+                    f Zoomed              bit 1
+
+
+
+
+52-16     Apple IIcs Toolbox Reference, Volume 3
+

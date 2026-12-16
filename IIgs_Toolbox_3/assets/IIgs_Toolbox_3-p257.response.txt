@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 257
+folio: "37-13"
+---
+
+:::{note}
+When you create a pop-up control with {call}`NewControl2`, calling {call}`SetMItem`, {call}`SetMItem2`, {call}`SetMItemName`, {call}`SetMItemName2`, {call}`SetMItemStyle`, {call}`SetMenuTitle`, or {call}`SetMenuTitle2` does not change the appearance of the pop-up menu until it is redrawn. If your application changes the pop-up title, the system does not change the control rectangle to account for a length change. To resize the control rectangle, your program must dispose of the existing control and create a new one with {call}`NewControl2`.
+:::
+
+Table 37-1 lists the Menu Manager routines that work with pop-up menus. Refer to the call descriptions in either the *Toolbox Reference* or in this chapter for details on each call.
+
+:::{table} Menu Manager calls that work with pop-up menus
+| |
+| CalcMenuSize | SetMenuBar
+| CheckMItem | SetMenuFlag
+| CountMItems | SetMenuID
+| DeleteMItem | SetMenuTitle
+| DisableMItem | SetMenuTitle2
+| EnableMItem | SetMItem
+| GetMenuFlag | SetMItem2
+| GetMenuTitle | SetMItemBlink
+| GetMHandle | SetMItemFlag
+| GetMItem | SetMItemMark
+| GetMItemFlag | SetMItemName
+| GetMItemMark | SetMItemName2
+| GetMItemStyle | SetMItemStyle
+| GetMTitleWidth | GetMTitleWidth
+| InsertMItem |
+:::

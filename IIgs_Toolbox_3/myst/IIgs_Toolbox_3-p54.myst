@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 54
+folio: "27-14"
+---
+
+::::{routine} $091D ACECompress
+Compresses a number of blocks of digital audio data and stores the compressed data at a specified location. Each input block contains 512 bytes of data to be compressed. Your program also specifies the compression method, using the *method* parameter.
+
+Before issuing the {call}`ACECompress` tool call, your program should call {call}`ACECompBegin` to prepare the ACE Tool Set for audio compression.
+
+:::{note} Note
+Because ACECompress is guaranteed to reduce the size of every byte of source data, the resulting data can be stored in the same place as the source data. That is, the source and destination locations in RAM can be the same.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, src, "Handle to the source data"]
+- [long, srcOffset, "Offset from *src* to the actual storage location"]
+- [long, dest, "Handle to storage for the resulting data"]
+- [long, destOffset, "Offset from *dest* to the actual storage location"]
+- [word, nBlks, "Number of 512-byte blocks of source data"]
+- [word, method, "Method of compression"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1D05 | aceBadMethod | Specified compression method not supported.
+$1D06 | aceBadSrc | Specified source invalid.
+$1D07 | aceBadDest | Specified destination invalid.
+$1D08 | aceDataOverlap | Specified source and destination areas overlap in memory.
+:::
+::::

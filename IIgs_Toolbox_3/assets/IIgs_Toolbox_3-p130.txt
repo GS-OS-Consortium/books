@@ -1,0 +1,25 @@
+Defined bits for moreFlags are
+
+fCtlTarget                 bit 15       Must beset to 0.
+fCtlCanBeTarget            bit 14       Mustbesetto 0.
+fctlwantEvents             bit 13       Must beset to 0.
+f£CtlProcRefNotPtr         bit 12       Mustbesetto 1.
+fFCtlTellAboutSize         bit 11       Must besetto 0.
+Reserved                   bits 10-4    Mustbesetto 0.
+Color table reference      bits 3-2     Defines type of reference in colorTableRef
+                                        (see Chapter 4, “Control Manager,” in Volume 1
+                                        of the Toolbox Reference and “Clarifications”
+                                        earlier in this chapter for the definition of the
+                                        scroll bar colortable).
+                                        00 = Color table reference is by pointer
+                                        01 = Color table reference is by handle
+                                        10 = Colortable reference is by resource ID
+                                        (resource type of rct 1ColorTbl, $800D)
+                                        11 = Invalid value
+Reserved                   bits 1-0     Mustbe setto 0.
+
+
+
+
+28-70    Apple IIGs Toolbox Reference, Volume 3
+

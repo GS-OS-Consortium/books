@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 226
+folio: "35-6"
+---
+
+::::{routine} $161C NewList2
+Resets the list control according to a specified list record. Your application passes the parameters controlling the creation of the list on the stack, rather than in a list record (as with {call}`NewList`). The routine uses the *listStart*, *listSize*, and *listRef* parameters to reset the list control.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, drawProcPtr, "Pointer to member-drawing routine; NIL for default routine"]
+- [word, listStart, "Item number of first displayed list member"]
+- [long, listRef, "Reference to list"]
+- [word, listRefDesc, "Descriptor for listRef"]
+- [word, listSize, "Number of items in the list"]
+- [long, ctlHandle, "Handle of the list control returned by NewControl2"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void NewList2(drawProcPtr, listStart,
+                            listRef, listRefDesc, listSize,
+                            ctlHandle);
+
+Pointer   drawProcPtr;
+Word      listStart, listRefDesc, listSize;
+Long      listRef;
+Handle    ctlHandle;
+:::
+::::

@@ -1,0 +1,33 @@
+ShowMenuBar                $460F
+
+Reveals the system menu barby subtracting the menu bar from the desktop region. This
+call also resets the invisible flag for the menubar, resets scan lines 2 through 9 (to
+display the colors of the Apple logo), and draws the menu. Use the HideMenuBar call to
+make the menubarinvisible.
+
+Parameters
+
+Stack before call
+
+
+    |       Previous contents |
+
+                              |       <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+        |                       |     <—SP
+
+
+Errors                   None
+
+C                        extern pascal void ShowMenuBar() ;
+
+
+
+
+ 37-32         Apple IIGs Toolbox Reference, Volume 3
+

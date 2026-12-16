@@ -1,0 +1,44 @@
+New Print Managercalls
+
+The following sections discuss new Print Managertoolcalls.
+
+
+
+PMLoadDriver                $3513
+
+Loads the current printer driver, port driver, or both, depending on the input parameter.
+The current driver is determined bythe settings saved in the PRINTER.SETUP file.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+          whichDriver                Word—Printer driver to load
+                                     <—SP
+
+Stack after call
+
+
+    |   Previous contents |
+
+                             —
+Errors               $1309         badLoadParam               The specified parameteris
+                                                              invalid.
+                     Loadererrors                             Returned unchanged
+C                    extern pascal void PMLoadDriver(whichDriver) ;
+
+                     Word            whichDriver;
+
+whichDriver          Specifies which printer driver to load. Legal values for the driver
+                     parameter include
+                     0 Load both drivers.
+                     1      Load printer driver.
+                     2      Load port driver.
+
+
+
+
+42-4      Apple IIGS Toolbox Reference, Volume 3
+

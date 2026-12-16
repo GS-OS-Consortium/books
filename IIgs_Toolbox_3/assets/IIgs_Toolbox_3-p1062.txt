@@ -1,0 +1,58 @@
+read-write memory: Memory whose                resource file: A collection of one or
+contents can be both read and changed          more resources. The Resource
+(or written to). The information               Managerprovides routines for
+contained in read-write memory is              accessing and updating resources in a
+erased when the computer's poweris             resourcefile.
+tumedoff and is permanentlylost
+                                               resource fork: The part ofa file that
+unless it has been saved on a disk or
+                                               contains data used by an application,
+other storage device. Used
+                                               such as menus, fonts, and icons.
+synonymously with random-access
+                                               Sometimescalled a resourcefile.
+memory. Compare read-only
+memory.                                        resource ID: A numberthat uniquely
+                                               identifies a resource within the
+reference type: Indicates whether a
+                                               context of its resource type. The
+storage location contains a pointer, a
+                                               Resource Manager providesfacilities
+handle, or a resource ID for an object.
+                                               to assign unique resource IDs. Compare
+release: That portion of a sound               resource name.
+envelope during which the note dies
+                                               resource map:In a resource file, data
+awayto silence. See also ADSR.
+                                               that is read into memory whenthefile
+relocatable: Characteristic of a load          is opened andthat, given a resource
+segment or other OMF program code              specification, leads to the
+that includes no references to specific        corresponding resource data.
+address and so can berelocated at load
+                                               resource name:A series of characters
+time. A relocatable segment can be
+ static, dynamic, or position                  that uniquely identify a resource
+ independent. It consists of a code            within the context ofits resource
+ image followed by a relocation                type. Note that resource namesare not
+ dictionary. Compare absolute.                 maintained by the system;it is your
+                                               program’s responsibility to assign and
+ relocatable block: A block that can be        manage them. Compare resource ID.
+ moved within the heap during
+ compaction.                                   resource type:A class of resources
+                                               that share a commondata layout.
+ resource: Collection of data managed          Individual instances of resources
+ by the Resource Managerfor other              of a given type are identified by
+ applications.                                 their unique resource ID or
+                                               resource name.
+ resource compiler: A program that
+ creates resources from a textual              ROM:See read-only memory.
+ description. The MPW Resource
+ Compileris named Rez.                         run item: An element in the run
+                                               queue. Run items specify program
+                                               code to be executed by the Desk
+                                               Managerat regular intervals.
+
+
+
+ GL-30 Apple Ics Toolbox Reference, Volume 3
+

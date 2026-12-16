@@ -1,0 +1,19 @@
+ACEReset                       Called only when the system is reset—mustnot becalled
+                               by an application
+ACEStatus                      Returns the operational status of the ACE Tool Set
+ACEInfo                        Returns information about the ACE Tool Set operating
+                               environment
+
+Audio compression and expansiontoolcalls
+
+ACECompBegin                   Prepares the ACE tools to compress an audio sequence
+ACECompress                    Compresses an audio sequence
+ACEExpand                      Expands a previously compressed audio sequence
+ACEExpBegin                    Prepares the ACEtools to expand a previously
+                               compressed audio sequence
+
+
+
+
+                                 Chapter 27   Audio Compression and Expansion Tool Set   27-3
+

@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 374
+folio: "40-32"
+---
+
+```
+PlaySequence        PushLong        #0                      ;    no error handler routine
+                    PushLong        #0                      ;    no completion routine
+                    PushLong        #Sequence
+                    _StartSeq
+
+
+                    PushWord        #0
+                    PushWord        #0
+                    _ReadChar
+                    pla
+
+
+                    Pushword        #0                      ;    no next phrase
+                    _StopSeq
+                    rtl
+
+
+CleanUp             _SeqShutdown
+                    _EMShutdown
+                    _QDShutdown
+                    PushWord        MyID
+                    _DisposeAll
+                    _Quit QuitParams
+
+                    End
+********************************************************************************
+Common              Data
+QuitParams          dc              i4'0,0,0'               ; quit back to calling program
+MyID                ds              2
+tooltable           dc              i'2,26,0,25,0'          ; two tools, numbers 26 & 25
+SoundBuffer         ds              2048                    ; 4 waves, 512 bytes each
+InstTableHandle     dc              i4'InstTable'
+InstTable           dc              i2'4'
+                    dc              i4'Sawtooth'
+                    dc              i4'Square'
+                    dc              i4'Triangle'
+                    dc              i4'Noise'
+```

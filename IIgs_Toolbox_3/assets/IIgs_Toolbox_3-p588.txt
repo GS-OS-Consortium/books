@@ -1,0 +1,46 @@
+Open File dialog box templates
+
+The OpenFile dialog box must contain the following items in‘ this exact order:
+
+Item             Item type                            Item ID
+
+Open button      buttonItem                           1
+Close button     buttonItem                           2
+Next button      buttonItem                           3
+Cancel button    buttonItem                           4
+Scroll bar       userItemtitemDisable                 5
+Path              userItem                            6
+Files             userItemtitemDisable                7
+Prompt            userItem                            8
+
+
+@ Note: Thescroll bar item (item 5) is not used for single-file calls. For multifile calls, this
+    item contains the Accept button definition.
+
+    The files item (item 7) contains the boundary rectangle for the List Manager and serves
+    no other purpose.
+
+
+First, here are the templates for 640 mode:
+GetDialog640
+
+
+         dc.w        0,0,114, 400                     ;   recommended drect of dialog
+                                                      ;    (640 mode)
+         dc.w        -1
+         dc.w        0,0                              ;   reserved words
+         dc.l        OpenBut 640                      ;   item 1
+         dc.l        CloseBut 640                     ;   item 2
+         dc.l        NextBut 640                      ;   item 3
+         dc.l        CancelBut 640                    ;   item 4
+         dc.l        Scrol1640                        ; Gummy item or ACCEPT button
+         dc.l        Path640                          ;   item 6
+         dce.l       Files640                         ; item 7
+         dc.l        Prompt 640                       ;   item 8
+         dc.l1       0
+
+
+
+
+ 48-12   Apple IIGs Toolbox Reference, Volume 3
+

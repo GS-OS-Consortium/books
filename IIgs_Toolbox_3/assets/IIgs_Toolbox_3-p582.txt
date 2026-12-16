@@ -1,0 +1,54 @@
+                       The custom item-drawing routine must draw both the filenamestring
+                       and any associated icon. The Standard File Operations ToolSet
+                       assumes that the standard system font and character size are used for
+                       all list items; changing either the font or the charactersize is not
+                       recommended. Note that any icons must also comply with these
+                       restrictions (currently icons are eight lines high).
+
+
+
+Standard File data structures
+
+The new StandardFile tool calls accept and return new-style reply records and typelists.
+The formats for these records follow.
+
+Reply record
+
+Figure 48-1 defines the layout for the new-style Standard File reply record. You pass this
+record to manyof the new toolcalls. Those calls, in turn, update the record and return it to
+your program.
+
+
+= Figure 48-1 New-style reply record
+
+
+  $00           good               Word
+
+  $02 -       fileType        +    Word
+
+  $044 +                      =
+       —       auxType        =    Long
+
+
+  $08 -      nameRe fDesc     + Word
+  SOA --                      4
+       —       nameRef        =    Long
+
+
+  SOE |      pathRefDesc       —   Word
+
+  $10                          —
+               pathRef         =   Long
+
+
+
+
+ good                    Boolean indicating the status of the request. TRUE indicates that the
+                         user openedthefile; FALSE indicates that the user canceled the
+                         request.
+
+
+
+
+ 486       Apple IIGs Toolbox Reference, Volume 3
+

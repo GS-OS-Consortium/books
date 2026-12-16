@@ -1,0 +1,32 @@
+Menu Manager
+
+The following sections correct errors or omissions in Chapter 13, “Menu Manager,” in
+Volume 1 of the Toolbox Reference.
+
+
+
+Error corrections
+
+This section documents errors in Chapter 13, “Menu Manager,” in Volume 1 of the Toolbox
+Reference.
+= Part of the description of the Set SysBar toolcall (pages 13-86 and 13-3) in Volume 1
+  of the Toolbox Referenceis incorrect. It includes the mistaken statementthat, after an
+   application issues this call, the new system menu bar becomesthe current menubar.In
+   reality, your application must issue the SetMenuBar toolcall to make the new menu
+   bar the current menubar.
+= Inthe definition of the menu bar record (pages 13-17 and 13-18), Volume1 of the
+   Toolbox Reference showsthat bits 0-5 of the ct 1F1ag field are used to indicate the
+   starting position of thefirst title in the menu bar. This is incorrect. The ct lHilite
+   field defines the starting position of the first title. Note further that the entire
+   ct1lHilite field is used in this manner. The documented purpose of the ct 1Hilite
+   field (numberof highlightedtitles) is not supported by the menubarrecord.
+a Thecall descriptions for the MenuKey and MenuSelecttoolcalls are incorrect. The
+   calls do not return selection status information in the when field of the event record.
+    Rather, these calls both return selection status information in the TaskData field of
+    the task record.
+
+
+
+
+F-14     Apple IIGS Toolbox Reference, Volume 3
+

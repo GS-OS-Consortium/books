@@ -1,0 +1,39 @@
+About the TextEdit Tool Set
+
+The TextEdit Tool Set provides basic text-editing capabilities for any application. You
+can use TextEdit to support anything from a simple text-based dialog box to a complete
+text editor. Although it has been loosely based on the Macintoshtool set of the same
+name, TextEdit for the Apple IIGs includes many enhancementsthat expand both the
+flexibility and functionality of the toolset.
+
+TextEdit for the Apple IIGs supports a number ofcapabilities and features, including
+m text insertion, deletion, selection, copying, and cutting and pasting, all with standard
+  keyboard and mouseinterfaces
+m editing very large documents, up to the limit of system memory
+m word wrap, which avoids splitting words at the right text edge
+   optional support for intelligent cut and paste, which eliminates the need for the userto
+   add or remove extra spacesafter pasting word-based selections
+   style variations in the text, affecting text font, style, size, or color
+   formatting for margins, indentation, justification, and tabs
+   left-justified tabs, either evenly spaced or at specified locations
+   vertical scrolling of text that extends beyond the current display window
+   vertical scroll bar, automatic scrolling
+TextEdit provides your program with thefacilities to create, display, and manage oneor
+moreblocksofeditable text. These blocks can be controls (such as the text in a dialog
+box or the text window for an editor) or they can be independently managed by your
+application. The Control Manager and the Window Managerhelp your program manage
+TextEdit controls; your program is solely responsible for TextEdit blocks that are not
+controls. All TextEdit blocks, whether ornot they are controls, are called records or
+TextEdit records.
+Because many TextEdit records can be displayed at the same time, TextEdit provides a
+mechanism for distinguishing between them. This works muchlike thefacility the Control
+Manageruses to move amongcontrols in a window. Thecurrent oractive TextEdit record
+is referred to as the target record. That record receives all user keystrokes and mouse
+clicks, The user can switch between TextEdit records by pressing the Tab key(if your
+program has enabledthat option) or byclicking in the appropriate record.
+
+
+
+
+49-2     Apple IIcs Toolbox Reference, Volume 3
+

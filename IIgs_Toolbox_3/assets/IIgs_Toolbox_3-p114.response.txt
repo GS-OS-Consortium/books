@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 114
+folio: "28-54"
+---
+
+Title reference            bits 1-0       Defines type of title reference in `titleRef`.<br>00 = Title reference is by pointer<br>01 = Title reference is by handle<br>10 = Title reference is by resource ID (resource type of `rPString`, `$8006`)<br>11 = Invalid value
+
+`titleRef`                 Reference to the title string, which must be a Pascal string. If you are not using a title but are specifying other optional fields, set bits 0 and 1 of `moreFlags` to 0, and set this field to 0.
+
+`displayMode`              Passed directly to the {call}`DrawIcon` routine, this field defines the display mode for the icon. The field is defined as follows (for more information on icons, see Chapter 17, “QuickDraw II Auxiliary,” in Volume 2 of the *Toolbox Reference*):
+
+Background color           bits 15-12     Defines the background color to apply to the black part of black-and-white icons.
+
+Foreground color           bits 11-8      Defines the foreground color to apply to the white part of black-and-white icons.
+
+Reserved                   bits 7-3       Must be set to 0.
+
+`offLine`                  bit 2          0 = Don’t perform the AND operation on the image.<br>1 = Perform logical AND operation with light-gray pattern and image being copied.
+
+`openIcon`                 bit 1          0 = Don’t copy light-gray pattern.<br>1 = Copy light-gray pattern instead of image.
+
+`selectedIcon`             bit 0          0 = Don’t invert image.<br>1 = Invert image before copying.
+
+Color values (both foreground and background) are indexes into the current color table. See Chapter 16, “QuickDraw II,” in Volume 2 of the *Toolbox Reference* for details about the format and content of these color tables.
+
+`keyEquivalent`            Keystroke equivalent information stored at `keyEquivalent` is formatted as shown in Figure 28-2.

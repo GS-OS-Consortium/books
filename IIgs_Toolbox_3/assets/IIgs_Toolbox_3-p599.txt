@@ -1,0 +1,44 @@
+Now,here are the templates for 320 mode:
+PutDialog320
+
+
+       dc.w       0,0,128,270                  ‘ue   drect of dialog    (320 mode)
+       dc.w       -1
+       dc.w       0,0                          ;     reserved word
+       dc.l       SaveButP320                  ;     item 1
+       dc.l       OpenButP320                  7;    item 2
+       dc.l       CloseButP320                 7;    item 3
+       dc.l       Next ButP320                 ;     item 4
+       dc.l       CancelButP320                ;     item 5
+       dc.l       Scrol11P320                  7; DUMMY item
+       dc.l       PathP320                     ;     item 7
+       dc.l       FilesP320                    7;    contains boundary rect
+       dc.l       PromptP320                   ;     item 9
+       dc.l       EditP320                     7     item 10
+       dc.l       StatTextP320                 7;    item 11
+       dc.l       CreateButP320                7     item 12
+       dc.l       0
+
+
+SaveButP320
+       dc.w       1                            zitem #
+       dc.w       93,165,105, 265              ;drect
+       dc.w       ButtonItem                   ztype of item
+       dc.l       SaveStr                      zitem descriptor
+       dc.w       0,0                          zitem value     & bit   flags
+       dc.l       0                            ;color table ptr        (nil is default)
+
+
+OpenButP320
+       dc.w       2                            zitem #
+       dc.w       54,165, 66,265               ;drect
+       dc.w       ButtonItem                   stype of item
+       dc.l       OpenStr                      zitem descriptor
+       dc.w       0,0                          z;item value & bit flags
+       dc.l       0                           ;color table ptr         (nil is default)
+
+
+
+
+                                   Chapter 48 Standard File Operations Tool Set Update   48-23
+

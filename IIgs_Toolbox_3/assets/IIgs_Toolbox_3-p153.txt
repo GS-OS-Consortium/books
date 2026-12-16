@@ -1,0 +1,51 @@
+Extended simple button control record
+
+Figure 28-19 shows the format of the extended control record for simple button controls.
+
+
+a     Figure 28-19             Extended simple button control record
+
+    $00                        7
+           =
+                   ctlNext     7        Long—Handleto next control; NIL for last control
+                               =
+
+
+    S04 -                      7
+           =      ctlOwner     7        Long—Pointer to window to which control belongs
+
+    $08            ctlRect             - Rectangle—Button boundary rectangle
+    $10            ctlFlag              Byte—Buttonstyle
+    $11           ctlHilite             Byte—Currenttype of highlighting
+    $12 =         ctlValue     -        Word—Notused; set to 0
+    $14                        7
+          —       ctlProc      ™        Long—simpleButtonCont ro1=S80000000
+
+    $18                        7
+                                        Long—Pointerto custom procedure;NIL if none
+          a      ctlAction     _
+
+    $1C                        7
+          =       ctlData      =        Long—Referenceto buttontide string
+
+    $20 -                      7 Long—Reservedfor application use
+          —      ctlRefCon     ™
+
+
+    $24                        7
+          ae      ctlColor     7        Long—Optionalcolortable reference; NIL if none
+
+    $28           keyEquiv         ;    Block, $06 Bytes—Key equivalent record
+                               7
+    S2E         ctlReserved        : Block, SOA bytes—Reserved
+    $38                        7 Long—Application-assigned ID
+          poe      ctlID       7
+
+    $3C Le      ctlMoreFlags   =        Word—Additional controlflags
+    S3E =       ctlVersion              Word—Setto 0
+
+
+
+
+                                                                       Chapter 28      Control Manager Update   28-93
+

@@ -1,0 +1,41 @@
+NSStatus           $0619
+
+Retums a Boolean value indicating whether the Note Synthesizer is active. If the Note
+Synthesizer is active, NSStatus retums TRUE. Otherwise,the call returns FALSE.
+
+
+@ Note: If your program issues this call in assembly language,initialize the result space on
+     the stack to NIL. Upon return from NSStatus, your program need only check the
+     value of the returnedflag. If the Note Synthesizeris not active, the returned value will
+     be FALSE (NIL).
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+             Space                  Word—Spacefor result
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+           startStatus              Word—Boolean; TRUEif the Note Synthesizeris started
+                                    <—SP
+
+
+
+Errors               None
+
+Cc                   extern pascal Boolean NSStatus();
+
+
+
+
+41-18     Apple [Ics Toolbox Reference, Volume 3
+

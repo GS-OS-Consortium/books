@@ -1,0 +1,38 @@
+Resource access routines
+
+AddResource                     Creates a new resource and adds it to a specified
+                                resource file
+RemoveResource                  Deletes a resource from a resourcefile
+LoadResource                    Loads a resource into memory
+LoadAbsResource                 Loads a resource into a specified memory location
+Get IndResource                 Loads a resource given an indexinto a specified
+                                resource type
+ReleaseResource                 Removes a loaded resource from memory
+DetachResource                  Removesa loaded resource from the controlof the
+                                Resource Managerbutleaves the resource in memory
+WriteResource                   Writes a changed resourceto its resourcefile
+
+Resource maintenance routines
+
+GetResourceAttr                 Returns the attributes of a resource
+SetResourceAttr                 Sets the attributes of a resource
+GetResourceSize                 Returns the size in bytes of a resource
+MarkResourceChange              Sets the value of the changedattribute of a resource
+SetResourceID                   Changesthe ID of a resource
+UniqueResourceID                Obtains a unique resource ID for a resource of a
+                                specified type
+CountTypes                      Returns the numberofdifferent resource typesin all
+                                open resourcefiles for an application
+Get IndType                     Retums a resource type value associated with an index
+                                into the array of all active resource types
+CountResources                  Returns the numberof resources of a specified type
+MatchResourceHandle             Finds the ID andtypeof a resource, given its handle
+ResourceConverter               Installs resource converter routines
+SetResourceLoad                 Controls whether the Resource Managerloads resources
+                                from disk
+
+
+
+
+                                                           Chapter 45 Resource Manager   453
+

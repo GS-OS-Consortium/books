@@ -1,0 +1,48 @@
+PathP320
+                        7
+      dc.                                           z;item #
+
+
+
+
+           rPZRrzeeEe
+      dc.               00,10,12,265                7;drect
+      dc.               UserItem                   ; type
+      dc.               PathDraw                   ;item descriptor
+      dc.               0,0                        ;item value and bit flags
+      dc.               0                          ;color table
+
+
+FilesP320
+      dc.w              8                          sitem #
+      dc.w              26,10,88,145               ;boundary rect for list manager
+      dc.w              UseriItem+ItemDisable      type
+      de.l              0                          z;item descriptor
+      dc.w              0,0                        z;item value and bit flags
+      dce.l             0                          7color table
+
+
+PromptP320
+      dc.w              9                          ;item #
+      dc.w              88,10,100,170              ;drect
+      dc.w              StatText+ItemDisable       ;type
+      dc.l              0                          item descriptor        (text passed)
+      dc.w              0
+      dc.w              0                          bit flags
+      dc.l              0                          ;color table
+
+
+EditP320
+      dc.w              10                         ;item #
+      dc.w              100,10,118,157             7;drect
+      dc.w              EditLine+ItemDisable       ;type
+      dc.l              0                          item descriptor
+      dc.w              32                         Size of text
+      dc.w              0                          bit flags
+      dc.l              0                          ;color table
+
+
+
+
+                                       Chapter 48 Standard File Operations Tool Set Update   48-25
+

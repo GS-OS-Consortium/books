@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 493
+folio: "45-21"
+---
+
+### Resource converter routines
+
+The Resource Manager supports the concept of resource converter routines. Converter routines format resources for access by your program, allowing the memory format of a resource to differ from its disk representation. These routines can be used, for example, to store resources in a compressed form on disk, to reformat common resources for different programs or operating environments, or to perform code relocation.
+
+When loading or unloading a resource, the Resource Manager determines whether to invoke a converter routine by examining the `resConverter` flag in the attributes word for the resource. If that flag is set to 1, indicating that the resource must be converted before being read or written, the Resource Manager invokes the appropriate converter routine for the resource type. The converter routine may then reformat the resource in any way it chooses.
+
+Your program uses the {call}`ResourceConverter` tool call to register a converter routine. At that time, your program must specify the resource type to be handled by the converter routine. One converter routine may handle more than one resource type; your program must issue separate {call}`ResourceConverter` tool calls for each type to be converted.
+
+The Resource Manager tracks resource converters in two types of lists. Each application has a private application routine list, which can contain up to 10,922 entries. In addition, the Resource Manager maintains a system routine list, which is available to all applications. When searching for a converter routine for a specific resource type, the Resource Manager first checks the application list, then the system list. As a result, your program can override a standard converter routine by registering a routine for the same resource type in its application converter routine list. Applications should never log routines into or out of the system list.
+
+When the Resource Manager invokes a converter routine, it loads the stack with values specifying the operation to be performed and any needed parameters. Before returning control to the Resource Manager, the converter routine should set a condition code in the A register (any nonzero value indicates an error) and return the appropriate result value on the stack. The following sections provide detailed descriptions of the entry and exit conditions for each converter routine operation.
+
+:::{note} Note: Not all resource converters support conversion when resources are written back to disk. The supplied code resource converter functions only on resource read operations, for example. Consequently, if you are unsure about the behavior of a given resource converter, you should not mark converted resources as changed, since the converter may write them back to disk in an unexpected format.
+:::

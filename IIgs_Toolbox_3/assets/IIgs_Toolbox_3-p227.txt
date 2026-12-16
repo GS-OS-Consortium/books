@@ -1,0 +1,29 @@
+ drawProcPtr         Pointer to custom list member-drawing routine. NIL value causes the
+                     List Managerto use its standard routine.
+
+listStart            Item numberofthefirst list item to display. A value of $FFFFtells the
+                     List Managerto usethe value currently stored in the list control record.
+                     Neverset this parameterto 0.
+listRef              Reference (pointer, handle, or resource ID)to the list. The value of
+                     listRefDesc governs how the List Managerinterprets this field. A value
+                     of $FFFFFFFF tells the List Managerto use the value currently stored in
+                     the list control record.
+listRefDesc          Defines the type of reference stored in /istRef.
+
+                     0          listRefreference is a pointer
+                     1          listRefreference is a handle
+                     2          listRefreference is a resource ID
+                     $FFFF      nochange
+
+@ Note: If you set either listRefor listRefDesc to -1, then you must setthe otherfield to
+    the samevalue.
+
+
+listSize             Numberofentries in thelist. A value of $FFFF tells the List Managerto
+                     use the value currently stored in thelist control record.
+
+
+
+
+                                                                Chapter 35   List Manager Update   35-7
+

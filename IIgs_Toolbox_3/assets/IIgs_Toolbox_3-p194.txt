@@ -1,0 +1,37 @@
+New Desk Managercalls
+
+The following new Desk Managercalls support the run queue and desk accessory removal.
+
+
+
+AddToRung               $1F05
+
+Adds the specified routine to the head of the run queue.
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -     runitemPtr        -    Long—Pointer to run item to add
+                                     <—SP
+
+Stack after call
+
+
+    |       Previous contents
+
+                                    —
+Errors                   None
+
+C                        extern pascal void AddToRunQ(runItemPtr) ;
+
+                         Pointer     runitemPtr;
+
+
+
+
+ 29-6         Apple IIGs Toolbox Reference, Volume 3
+

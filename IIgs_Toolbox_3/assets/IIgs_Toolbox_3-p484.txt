@@ -1,0 +1,41 @@
+Resource file format
+
+A resourcefile is not a file in the strictest sense; actually, it is one of two parts, or forks, of
+a GS/OSfile. Every file has a resource fork and a data fork, either of which may be empty.
+The data fork contains information for the application as well as the application code
+itself, and is formatted according to the needs of the application. Programs manipulate
+data in the data fork with GS/OSfile system calls.
+
+The Resource Manager defines the format of the resource fork. Programs read and
+manipulate resources with Resource Managertoolcalls. As a result, applications do not
+need to know the format of the resource fork to use the resources stored there. You can
+create resources and load them into a resourcefile with the aid of a resource editor, or
+with whatevertools are available in your development environment.
+
+A resource file consists primarily of resource data and a resource map. The resources
+themselves constitute the resource data. The resource mapis a directory to those
+resources, containing information on both location and size. Each entry in the map on
+disk contains the offset of the resource into the file; in memory, the entry contains a
+handle to the resource if it is loaded. The Resource Managerreads the resource mapinto
+memory at resourcefile open time and maintains it in memory until thefile is closed.
+
+
+
+Resourcefile IDs
+
+When an application opensa resourcefile, the Resource Managerassigns that openfile a
+file ID, which identifies the file to the Resource Manager. Every open resource file has a
+file ID that is unique in the entire system. Many Resource Managertoolcalls require thefile
+ID to identify the resource file to be accessed. Thefile ID for the system resourcefile is
+always $0001 (sysFileID).
+
+The OpenResourceFile toolcall returns the file ID for a resourcefile. Note thatthefile
+ID does not correspond to the GS/OSfile reference number. Use the
+Get OpenFileRefNum Resource Managertoolcall to obtain the GS/OSfile number ofa
+resourcefile.
+
+
+
+
+45-12    Apple IIGs Toolbox Reference, Volume 3
+

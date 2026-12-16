@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 691
+folio: "49-73"
+---
+
+::::{routine} $1722 TECopy
+Copies the current selection from the active TextEdit record to the Clipboard, destroying the previous Clipboard contents. This call copies both the text and style information to the Clipboard. Note, however, that if there is no current selection, this call does nothing and does not affect the Clipboard.
+
+This call does not automatically cause scrolling to the current selection.
+
+Your application needs to issue this call only if it is managing its own TextEdit records. If your program uses TextEdit controls, it should not issue this call; TaskMaster manages the control automatically.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void TECopy (teH) ;
+
+Long          teH;
+:::
+
+**teH** The TextEdit record for the operation. If your program specifies a NIL value, TextEdit works with the target TextEdit record. If there is no target record, then TextEdit does nothing and returns immediately to your program.
+::::

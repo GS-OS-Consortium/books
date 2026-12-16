@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 969
+folio: "G-33"
+---
+
+```
+resource rControlList (StatTextWindow) {
+      {
+              StatTextTextID,
+              0
+      };
+};
+
+/* Template for static text in main window */
+resource rControlTemplate (StatTextTextID) {
+      StatTextTextID,            /* control id */
+      {2,4,200,560},             /* control rectangle */
+      StatTextControl{{          /* control type */
+             ctlInactive+fSubstituteText,
+                                 /* flag */
+              fctlProcRefNotPtr+RefIsResource,
+                                 /* more flags */
+              0,                 /* ref con */
+             StatTextTextID      /* title ref */
+      }};
+};
+```

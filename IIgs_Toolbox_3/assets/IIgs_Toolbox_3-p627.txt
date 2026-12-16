@@ -1,0 +1,46 @@
+Finally, you may chooseto create TextEdit records that are not controls. In this case, your
+program must not only provide complete functional support for the record, as shown in
+the non-TaskMaster pseudocode, but must also manage the TextEdit windowitself. You
+must use the TENew call to create TextEdit records that are not controls. Because these
+TextEdit records are not inserted into the controllist, your program may notissue Control
+Managercalls to manipulate or control them. Similarly, your program may not use Window
+Managercalls on them. The following pseudocode presents sample logic for this approach:
+Initialize all the tools including TextEdit.
+Create a new window.
+Call TENew to allocate a new TextEdit record that is not a control.
+while( quitFlag       != TRUE )
+{
+        Call TEIdle. This causes the cursor to blink and performs
+              background tasks.
+        Call GetNextEvent.
+        switch theEvent.what
+        {
+        case updateEvent:
+                Call TEUpdate.       This draws the TextEdit record.
+        case mouseDownEvent :
+                Call FindWindow. This determines where in the desktop the
+                        mouse was Clicked.
+                if( FindWindow returned inMenu )
+                {
+                        call MenuSelect.        This tracks the menu and returns
+                                 which item the user clicked in.
+                        switch theMenuItem
+                        {
+                        case CutItem:
+                                 Call TECut. This tells TextEdit to cut the
+                                         current selection into the Clipboard.
+                        case CopyItem:
+                                 Call TECopy. This tells TextEdit to copy the
+                                         current selection into the Clipboard.
+                        case PasteItem:
+                              Call TEPaste. This tells TextEdit to replace
+                                    the current selection with the Clipboard.
+                        case ClearItem:
+                                Call TEClear.    This tells TextEdit to clear the
+                                         current selection.
+
+
+
+
+                                                             Chapter 49 TextEdit Tool Set     49.9
+

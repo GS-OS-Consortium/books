@@ -1,0 +1,41 @@
+resource rWindParaml        (PopUpWindow)       {
+      fTitle+fMove+fZoom+f£Grow+f£BScroll+fRScroll+fClose,
+                                     /* frame bits */
+      PopUpWindow,                   /* title id */
+      0,                             /* ref con */
+      {0,0,0,0},                     /* zoom rect */
+      0,                             /* color table id */
+      {0,0},                         /* origin */
+      {400,640},                     /*       data size      */
+      {200,640},                     /* max height-width */
+      {1,1},                         /* scroll amount,             hor,ver */
+      {0,0},                         /* page amount */
+      0,                             /* wInfo ref con */
+      0,                             /* wInfo height */
+      {50,50,120,260},               /* window position */
+      infront,                       /* wPlane */
+      PopUpWindow,                   /* control ref */
+      refIsResource*0x0100+resourceToResource
+                                     /* descriptor */
+
+
+
+
+resource rpString        (PopUpWindow)    {
+      "PopUps Window"
+
+
+
+
+resource rControlList        (PopUpWindow)          {
+      {
+               PopUpTextID,
+               PopUp1,
+               PopUp2
+      }3
+
+
+
+
+                                                        Appendix G Toolbox Code Example   G-45
+

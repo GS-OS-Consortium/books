@@ -1,0 +1,52 @@
+procedure DrawThisWindow;
+           begin
+                   DrawControls (GetPort) ;
+           END;
+
+(Rie ie ee tee ee oe tee te ee ek kk I ta IKI RK KK KKK aR IK KR KK RK KK IK KR KICK |
+
+
+{
+{   DoCloseTop
+{
+{   This    routine closes the topmost window.               We do a little work to
+{ prevent the main window from being closed.
+{
+{ RRR KK KKK KKK KK KKK IKK KK KKK ERK KKK KKK KKK KKK KEKE RRR KEKE EEK KKKKKKKKKKKKKKEKE |}
+
+
+procedure DoCloseTop;
+           var
+                   k   :   integer;
+                   TempWin     : GrafPortPtr;
+
+
+           begin
+                   {Get the front window into a local variable               }
+                   TempWin     := FrontWindow;
+
+
+                   {Start the count at            1   since we never close the main window    }
+                   k   := 1;
+
+
+                   {Find the window entry,             close the window,   and zero the   }
+                   {entry repeat}
+
+
+                             if TempWin = WindowList(k]         then
+                                      begin
+                                              CloseWindow (TempWin) ;
+                                              WindowList[k]     := NIL;
+                                              k   := NumWindows;
+                                      end
+                             else
+                                      k   := k+1;
+                   until k >= NumWindows;
+           end;
+
+
+
+
+G-94       Apple IIGS Toolbox Reference, Volume3
+

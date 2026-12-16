@@ -1,0 +1,11 @@
+itemRefArray     Array of referencesto the items in the menu. The itemRefType bits
+                 in menuF lagindicate whetherthe entries in the array are pointers,
+                 handles, or resource IDs. Note that all array entries must be ofthe
+                 same reference type. Thelast entry in the array mustbeset to
+                 $00000000.
+
+
+
+
+E-54   Apple IIcs Toolbox Reference, Volume 3
+

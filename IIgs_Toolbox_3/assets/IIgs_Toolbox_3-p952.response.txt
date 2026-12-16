@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 952
+folio: "G-16"
+---
+
+```c
+/* The Main Program button */
+resource rControlTemplate (ButProg3) {
+       ButProg3,                         /* control id */
+       {TopOfRow4, LeftEdge3, BottomOfRow4, RightEdge3},
+                                         /* control rect */
+       SimpleButtonControl { {           /* control type */
+              SquareButton,              /* flag */
+              fCtlProcRefNotPtr+RefIsResource,
+                                         /* more flags */
+              0,                         /* ref con */
+              ButProg3                   /* title ref */
+       });
+};
+
+resource rpString (ButProg3) {
+ "Menus..."
+};
+
+/* The Main Program button */
+resource rControlTemplate (ButProg4) {
+       ButProg4,                         /* control id */
+       { TopOfRow5, LeftEdge1, BottomOfRow5, RightEdge1},
+                                         /* control rect */
+       SimpleButtonControl {             /* control type */
+              SquareButton,              /* flag */
+              fCtlProcRefNotPtr+RefIsResource,
+                                         /* more flags */
+              0,                         /* ref con */
+              ButProg4                   /* title ref */
+       });
+};
+
+resource rpString (ButProg4) {
+ "Windows..."
+};
+```

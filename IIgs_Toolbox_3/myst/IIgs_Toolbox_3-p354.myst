@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 354
+folio: "40-12"
+---
+
+### callRoutine command
+
+Allows you to invoke program code from within a sequence being played by the Note Sequencer. This program code is then free to perform custom processing. The command specifies the low-order word of the routine address; the bank portion of the address matches the value of the data bank register at the time the Note Sequencer was started by your application.
+
+:::{grid}
+cmd | 30
+chord | 1
+vall | 0
+n | 0
+bits 16–23 | Low-order byte of routine address
+bits 24–31 | High-order byte of routine address
+:::
+
+On entry, interrupts are disabled, and very little stack space remains. The Note Sequencer saves its registers before issuing the call. However, because the direct-page and data bank registers are set for the Note Sequencer, your routine code must change these to access application data. The routine should return with an `RTL` instruction.
+
+If your application uses MIDI, this routine must be careful to poll MIDI every 270 microseconds to avoid losing MIDI data. See Chapter 38, “MIDI Tool Set,” in this book for more information.

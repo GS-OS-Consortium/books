@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 855
+folio: "E-25"
+---
+
+`listType` Valid values for `listType` are as follows:
+
+**Reserved** bits 15–3 Must be set to 0.
+
+**fListScrollBar** bit 2 Allows you to control where the scroll bar for the list is drawn.<br>0 = Scroll bar drawn on outside of boundary rectangle<br>1 = Scroll bar drawn on inside of boundary rectangle; the List Manager calculates space needed, adjusts dimensions of boundary rectangle, and resets this flag
+
+**fListSelect** bit 1 Controls type of selection options available to the user.<br>0 = Arbitrary and range selection allowed<br>1 = Only single selection allowed
+
+**fListString** bit 0 Defines the type of strings used to define list items.<br>0 = Pascal strings<br>1 = C strings ($00-terminated)
+
+For details on the remaining custom fields in this template, see the discussion of “List Controls and List Records” in Chapter 11, “List Manager,” of Volume 1 of the *Toolbox Reference*.

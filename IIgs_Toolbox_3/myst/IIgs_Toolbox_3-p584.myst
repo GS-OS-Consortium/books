@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 584
+folio: "48-8"
+---
+
+#### Multifile reply record
+
+Figure 48-2 defines the format of the Standard File multifile reply record. The system returns this record format in response to multifile Get requests.
+
+:::{record} Figure 48-2 Multifile reply record
+:label: fig-48-2
+- ["$00", word, good, "Either the number of files selected, or FALSE if the user canceled the request."]
+- ["$02", long, namesHandle, "Handle to the returned data record. Your program must dispose of this handle when it is done with the returned data. The returned data record is formatted as follows:"]
+:::
+
+:::{record} 
+- ["$00", word, bufferLength, "The total length, in bytes, of the returned data record, including the length of bufferLength."]
+- ["$02", array, fileEntryArray, ""]
+:::

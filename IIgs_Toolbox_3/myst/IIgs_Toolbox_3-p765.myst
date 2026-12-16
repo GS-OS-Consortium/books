@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 765
+folio: "51-11"
+---
+
+:::{table} Tool set dependencies (continued)
+| Tool set and number | Dependencies
+| --- | ---
+| Scrap Manager (#22) | Tool Locator (#01)<br>Memory Manager (#02)
+| Standard File Operations Tool Set (#23) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03)<br>QuickDraw II (#04)<br>Event Manager (#06)<br>Window Manager (#14)<br>Menu Manager (#15)<br>Control Manager (#16)<br>LineEdit Tool Set (#20)<br>Dialog Manager (#21)
+| Note Synthesizer (#25) | Tool Locator (#01)<br>Memory Manager (#02)<br>Sound Tool Set (#08)
+| Note Sequencer (#26) | Tool Locator (#01)<br>Memory Manager (#02)<br>Sound Tool Set (#08)<br>Note Synthesizer (#25)
+| Font Manager (#27) | Tool Locator (#01)<br>Memory Manager (#02)<br>Miscellaneous Tool Set (#03) (for ChooseFont only)<br>QuickDraw II (#04)<br>Integer Math Tool Set (#11) (for ChooseFont only)<br>Window Manager (#14) (for ChooseFont only)<br>Menu Manager (#15) (for FixFontMenu only)<br>Control Manager (#16) (for ChooseFont only)<br>List Manager (#28) (for FixFontMenu and<br>ChooseFont only)<br>LineEdit Tool Set (#20) (for ChooseFont only)<br>Dialog Manager (#21) (for ChooseFont only)
+:::
+
+:::{note}
+The LineEdit Tool Set and the Dialog Manager require the Font Manager and QuickDraw II Auxiliary if you use LETextBox2 or LongStatText2, which sometimes require font styling (for example, outline, boldface, and so on).
+:::
+
+:::{note}
+The Note Sequencer automatically handles the startup and shutdown of the Sound Tool Set (#08) and the Note Synthesizer (#25).
+:::

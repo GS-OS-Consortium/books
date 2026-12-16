@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 93
+folio: "28-33"
+---
+
+::::{routine} $2810 MakeThisCtlTarget
+Makes the specified control the target. You specify the control that is to become the target control by passing its handle to this routine. This call will work for both active and inactive windows.
+
+Both affected controls (the old and new targets) receive ctlChangeTarget messages from the Control Manager.
+
+This call is valid only for extended controls.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlToBeTarget, "Handle to control to be made the target"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1007 | notExtendedCtlError | Action valid only for extended controls.
+$1008 | canNotBeTargetError | Specified control cannot be made the target.
+:::
+
+:::{c}
+extern pascal void MakeThisCtlTarget (ctlToBeTarget);
+
+Handle ctlToBeTarget;
+:::
+::::

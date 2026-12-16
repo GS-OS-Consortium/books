@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 825
+folio: "52-51"
+---
+
+Elseif low word of wmTaskData = 250, 251, 252, 253, or 254:
+         Call SystemEdit.
+         If SystemEdit returns FALSE:
+                  Set low word of wmTaskData = ID of selected menu
+                           item.
+                  Set high word of wmTaskData = ID of menu from
+                           which item was selected.
+                  Return (wInSpecial).
+         Endif.
+         Dim menu title for menu item that was selected.
+         Set low word of wmTaskData = wCalledSysEdit.
+         Return (nullEvt).
+Elseif low word of wmTaskData = 255:
+         Call CloseNDAbyWinPtr for top window.
+         Dim menu title for menu item that was just selected.
+         Set low word of wmTaskData = wClosedNDA.
+         Return (nullEvt).
+     Endif.
+   Endif.
+Endif.
+
+CheckControls:
+
+If tmControlKey in wmTaskMask = 1:
+         Set wmTaskData2, wmTaskData3, and wmTaskData4 = 0.
+         If there is a front window:
+                  Call SendEventToCtl with targetOnlyFlag = FALSE.
+                  If result <> 0:
+                           Set wmTaskData2 = handle of control that took the
+                                    keystroke.
+                           Set wmTaskData3 = result from defProc.
+                           Set wmTaskData4 = ID of control that took the
+                                    keystroke.
+                           Set wmTaskData = window containing control.
+                           If control is a check box or radio button:
+                                    Set the ctlValue for the control.
+                           Endif.
+                           Return (wInControl).
+                  Endif.
+         Endif.
+         Return (keyDownEvt or autoKeyEvt).
+Endif.

@@ -1,0 +1,16 @@
+ACEShutDown           $031D
+
+Performs any housekeepingthat is required to shut down the ACE ToolSet. Applications
+that use the ACEtools should always makethis call before quitting. The application, not
+the ACE ToolSet, must allocate and deallocate direct-page space in bank zero.
+
+Parameters         This call has no input or output parameters. The stack is unaffected.
+Errors             $1D03      aceNotActive                 ACE ToolSet not started up.
+
+C                  extern pascal void ACEShutDown();
+
+
+
+
+ 27-8    Apple IIGs Toolbox Reference, Volume 3
+

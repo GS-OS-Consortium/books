@@ -1,0 +1,50 @@
+Scroll bar control template
+
+Figure 28-14 shows the template that defines a scroll bar control.
+
+
+= Figure 28-14                 Control template for scroll bar controls
+
+  500            pCount        _       Word—Parametercountfor template: 9 or 10
+  $02                          =
+          a         ID         a]      Long—Application-assigned control ID
+
+  $06 :           rect               : Rectangle—Boundary rectangle for control
+
+  SOE |-                       =
+        —       procRef        7       Long—scrol1Cont rol =$86000000
+
+  $12 L           flag         — Word—Highlight and controlflags for control
+  $14          moreF lags      =      Word—Additional conwolflags
+  $16                          -
+        om       refCon        ~”     Long—Application-defined value
+
+  S1A =         maxSize        =      Word—lInitial size of displayed item
+  $1C =         viewSize       ”      Word—Amountofitem initially visible
+  S1E _       initialValue     _      Word—Initialsetting
+  $20 -
+        —     *colorTableRef   —~—    Long—Referenceto colortable for control (optional)
+
+
+
+
+Definedbits for flag are
+
+Reserved                              bits 15-8       Must besetto 0.
+ctliInvis                            bit 7            0 = Visible, 1 = Invisible.
+Reserved                             bits 6-5         Mustbesetto 0.
+horScroll                            bit 4            0 = Vertical scroll bar, 1 = Horizontal scroll bar.
+rightFlag                            bit 3            0 = Barhas norightarrow, 1 = Bar has right
+                                                      arrow.
+leftFlag                             bit 2            0 = Bar has noleft arrow,1 = Barhas left arrow.
+downFlag                             bit 1            0 = Bar has no downarrow, 1 = Bar has down
+                                                      arrow.
+upFlag                               bit 0            0 = Bar has no uparrow,1 = Barhas up arrow.
+Note that extraneousflag bits are ignored, depending onthe state of horScrol1 flag.
+For example,for vertical scroll bars, right Flag and leftFlagareignored.
+
+
+
+
+                                                                       Chapter 28    Control Manager Update   28-469
+

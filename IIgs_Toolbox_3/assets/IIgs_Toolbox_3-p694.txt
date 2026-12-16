@@ -1,0 +1,35 @@
+TEGetDefProc                $2222
+
+Returns the address of the TextEdit control definition procedure. When the Control
+Managerstarts up, the system issues this call to obtain the address of the TextEdit control
+definition procedure. This call is not intended for application use.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -       Long—Spaceforresult
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -       defProcPtr      -       Long—Pointer to control definition procedure
+                                    <—SP
+
+
+
+Errors               None
+
+C                    extern pascal Pointer TEGetDefProc();
+
+
+
+
+49-76     Apple IIGs Toolbox Reference, Volume 3
+

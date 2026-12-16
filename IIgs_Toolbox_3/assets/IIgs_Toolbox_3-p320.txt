@@ -1,0 +1,49 @@
+1    miLoadDrvr
+                         Loads the specified device driver into memory,after shutting down and
+                         unloading any previously loaded device drivers. It then initializes the
+                         newly loaded driver. The driverInfo parameter points to a device driver
+                         record, which specifies a device driver to be loaded.
+
+                         Errors
+
+                         $2008                 miDriverErr          Specified device driver invalid.
+                         $2080                 miDevNotAvail MIDI interface not available.
+                         $2081                 miDevSlotBusy Specified slot not selected in Control
+                                                                    Panel.
+                         $2082                 miDevBusy            MIDIinterface already in use.
+                         $2084                 miDevNoConnect No connection to MIDI interface.
+                         $2086                 miDevVersion         ROMversion or machine type
+                                                                    incompatible with device driver.
+                         $2087                 miDevIntHndlr        Conflicting interrupt handler installed.
+driverInfo               The record pointed to by the driverInfo parameter contains device
+                         driver information.
+
+
+    $00 —        slotNumber             Word
+
+    $02           slotFlag      —       Word
+
+
+    S04          driverPath         : Pascalstring
+          l                         J
+
+
+
+
+              slotNumber          Specifies the system slot containing the MIDI interface to be
+                                  supported by the driver being loaded. Valid values range from
+                                  $0000 through $0007.
+              slotFlag            Indicates the type ofslot specified in sLot Number.
+                                  $0000              Internalslot
+                                  $0001              Externalslot
+              driverPath          Pascal string containing the GS/OS™pathnametothefile
+                                  containing the device driver to be loaded. Pascal strings consist
+                                  of data preceded by a length byte. The pathname cannot exceed
+                                  64 characters in length.
+                             Errors             None
+
+
+
+
+    38-44       Apple IIGs Toolbox Reference, Volume 3
+

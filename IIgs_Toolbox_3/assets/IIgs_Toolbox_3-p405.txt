@@ -1,0 +1,29 @@
+Note Sequencer error codes
+
+Table 40-1 lists the error codes that may be returned by Note Sequencercalls.
+
+
+u Table 40-1 Note Sequencer error codes
+
+Value           Name                      Definition
+
+
+$1A00            noRoomMidiErr            The Note Sequenceris tracking 32 notes that are
+                                          currently playing; there is no room for a MIDI
+                                          NoteOn.
+$1A01           noCommandErr              The currentseqltem is not valid in its context.
+$1A02           noRoomErr                 The sequenceis nested more than twelvelevels
+                                          deep.
+$1A03            startedErr               The Note Sequenceris already started.
+$1A04           noNoteErr                 Can’t find the note fora noteOff command.
+$1A05           noStartErr                The Note Sequencer was notstarted.
+$1A06           instBndsErr              The specified instrument numberis out of the
+                                         bounds of the instrumenttable.
+$1A07           nsWrongvVer              The version of the Note Synthesizeris
+                                          incompatible with the Note Sequencer.
+
+
+
+
+                                                               Chapter 40 Note Sequencer    40-63
+

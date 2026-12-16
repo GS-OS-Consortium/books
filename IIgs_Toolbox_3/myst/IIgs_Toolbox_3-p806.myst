@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 806
+folio: "52-32"
+---
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, grafPortPtr, "Pointer to window GrafPort; NIL if unsuccessful"]
+- sp
+:::
+
+:::{errors}
+Resource Manager errors | | Returned unchanged.
+Memory Manager errors | | Returned unchanged.
+Window Manager errors | | Returned unchanged from NewWindow.
+Control Manager errors | | Returned unchanged from NewControl2.
+:::
+
+:::{c}
+extern pascal Pointer NewWindow2(titlePtr, refCon,
+                               contentDrawPtr, defProcPtr,
+                               paramTableDesc, paramTableRef,
+                               resourceType);
+
+Word          paramTableDesc, resourceType;
+Pointer       titlePtr, contentDrawPtr, defProcPtr;
+Long          refCon, paramTableRef;
+:::
+
+**titlePtr, refCon, contentDrawPtr, defProcPtr:** The {call}`NewWindow2` call replaces the values supplied in the template referred to by *paramTableRef* with the contents from these fields, allowing you to use a standard template and tailor it to create different windows. To prevent {call}`NewWindow2` from replacing the template values, supply NIL pointers in *titlePtr*, *contentDrawPtr*, and *defProcPtr*.
+
+**paramTableDesc:** The type of reference stored in *paramTableRef*.
+
+:::{grid}
+$0000 | *paramTableRef* contains a pointer to a window template
+$0001 | *paramTableRef* contains a handle to a window template
+$0002 | *paramTableRef* contains the resource ID of a window template
+:::

@@ -1,0 +1,23 @@
+ResourceShutDown                  $031E
+
+Notifies the Resource Managerthat an application is finished using its own resourcefiles.
+The Resource Managerupdates, closes, and frees memory for any open resourcefiles.
+Unlike after other tool set shutdowncalls, after this call the Resource Managerisstill
+active. However,after calling ResourceShut Down, yourapplication can access only the
+system resourcefile.
+
+If your application called ResourceStartUp, thenit must issue a ResourceShutDown
+call before quitting.
+
+Parameters          The stack is not affected by this call. There are no input or output
+                    parameters.
+
+Errors              None
+
+C                   extern pascal void ResourceShutDown() ;
+
+
+
+
+                                                              Chapter 45 Resource Manager   45-31
+

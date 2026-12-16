@@ -1,0 +1,40 @@
+Alert windows
+
+The new AlertWindow Call (described in “New Window ManagerCalls” later in this
+chapter) can be usedto create alert windowsthat display important messages for the
+user. An alert windowis similar to a modal dialog box.It requires the userto click a button
+in the window before doing anything else, and so provides a useful way to communicate
+vital messages such as warnings or error reports. The call does all the work of creating and
+displaying the window and contents ofthe alert window,andit returns the ID of the
+button that the userclicks.
+The AlertWindowcall accepts a reference to an ASCIIstring that contains its message,
+andit also accepts a reference to an array of substitution strings. The substitution strings
+can be any of seven standard strings (such as “OK,” “Continue,” and so on) or can be
+specified by the application and stored in the buffer to which the substitution-string
+pointerrefers. The format of the Alert Window input string is shownin Figure 52-1.
+
+
+
+a     Figure 52-1 AlertWindowinputstring layout
+
+          1                    1
+    $00 :         size         : Block
+          {                    J
+       i                       |
+    Sx:          iconSpec      . Block
+
+    Sxx         separator          Byte
+    Sx.
+          .    messageText     - Characterarray
+
+    Sxx            sep             Byte
+    SXX.             |
+          .   buttonStrings    - Character array
+                               j
+    Sxx |       terminator    _| Byte
+
+
+
+
+ 526          Apple IIGs Toolbox Reference,Volume 3
+

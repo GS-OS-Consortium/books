@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 819
+folio: "52-45"
+---
+
+If window's wContDefProc field = 0:
+{
+      wmTaskData = pointer to window to be updated.
+      Returns updateEvt ($0006).
+}
+Calls {call}`BeginUpdate` routine.
+
+The window's draw routine in window's wContDefProc field is called
+(routine in application).
+
+Calls {call}`EndUpdate` routine.
+
+wmTaskData low word = updateEvt ($0006).
+Returns nullEvt ($0000).
+
+}

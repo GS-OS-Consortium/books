@@ -1,0 +1,47 @@
+List control record
+
+Figure 28-23 shows the formatof the control record forlist controls.
+
+
+w     Figure 28-23                List control record
+
+    $00                           7
+                     ctlNext      =    Long—Handleto next control; NIL for last control
+    $04 [F                        _
+          —          ctlOwner     =    Long—Pointer to window to which control belongs
+    $08
+          :           ctlRect         - Rectangle—Control boundary rectangle
+    $10               ctlFlag          Byte—Style of scroll bar forlist window
+    $11              ctlHilite         Byte—Not used; mustbe set to 0
+    $12              ctlValue     aa   Word—Reserved
+    $14                           =
+          —           ctlProc     =    Long—1istCont rol =$89000000
+
+    $18                           —
+              —      ctlAction    =    Long—Pointer to custom procedure; NILif none
+
+    $1CL                          _
+              —       ctlData     =    Long—High-word is list Size ; low-word is viewSize
+    $20                           =
+              —      ctlRefCon    =    Long—Reserved forapplication use
+    $24 L                         a
+              —      ctliColor    4    Long—Referenceto the colortable for the control
+    $28 F                         a
+              —     ctlMemDraw    =    Long—Pointerto list member drawing routine
+    $2C |_         ctlMemHeight   =    Word—List memberheightin pixels
+    $2E             ctlMemSize    =    Word—List memberrecord size in bytes
+    $30 [—                        a
+          _         ctlListRef    ~    Long—Referenceto list member records
+    $34                           _
+              —     ctlListBar    =    Long—Handleof control's scroll bar control
+    $38 [—                        _
+          =            ctlID      = Long—Application-assigned ID
+
+    $3C —          ctlMoreFlags   =    Word—aAdditional controlflags
+    $3E —           ctlVersion    —    Word—Setto 0
+
+
+
+
+28-102            AppleIIcs Toolbox Reference, Volume 3
+

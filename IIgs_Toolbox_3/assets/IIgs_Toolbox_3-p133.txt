@@ -1,0 +1,44 @@
+Static text control template
+
+Figure 28-16 showsthe template that defines a static text control. For more information
+about static text controls, see “Static Text Control” earlier in this chapter.
+
+
+= Figure 28-16           Control template for static text controls
+
+ $00 -       pCount      — Word—Parameter count for template:7, 8, or 9
+ $02 -                   -
+                              Long—Application-assigned control ID
+
+ $06 !:       rect          : Rectangle—Boundary rectangle for control
+ SOE -                   -
+      —     procRef      —+ Long—statTextCont rol =$81000000
+
+ $12 -        flag       + Word—Highlight and controlflags for control
+ $14 —     moreFlags     — Word—Additional controlflags
+ $16
+      —     refCon      = Long—Application-defined value
+
+ SIAL                   _
+      —     textRef     —| Long—Referenceto text for control
+
+ $1E -     *textSize    — Word—Text size field (optional)
+ $20 —       *jJust     —| Word—Initialjustification for text (optional)
+
+
+
+
+Defined bits for flag are
+
+Reserved                     bits 15-8       Must besetto 0.
+ctlInvis                     bit 7           0 = Visible, 1 = Invisible.
+Reserved                     bits 6-2        Must besetto 0.
+fFSubstituteText             bit 1           0 = No text substitution to perform,
+                                             1 = Thereis text substitution to perform.
+fSubTextType                 bit 0           0 = C strings, 1 = Pascalstrings.
+
+
+
+
+                                                             Chapter 28 Control Manager Update   28-73
+

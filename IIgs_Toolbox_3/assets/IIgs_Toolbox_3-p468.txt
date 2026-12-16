@@ -1,0 +1,44 @@
+Parameters
+
+Stack before call
+
+
+           Previous contents
+
+       ~ srclocInfoPtr -                Long—Pointer to source locInfo data record
+
+       _       srcRect         -        Long—Pointer to source rectangle data record
+
+    — destlocInfoPtr -                   Long—Pointer to destination LocInfo data record
+
+       -        destRect       -         Long—Pointer to destination rectangle data record
+
+                seedH                   Word—Horizontal offset (pixel) to starting fill point
+                seedV                   Word—Vertical offset (pixel) to starting fill point
+               resMode                  Word—Resolution mode
+       —       patternPtr      -         Long—Pointerto fill pattern
+
+       -       leakTblPtr      -         Long—Pointer to leak-through color table
+                                         <—SP
+Stack aftercall
+
+
+   | Previous contents |
+   |                               |     <—SP
+
+
+
+Errors                      $0201      memErr                    NewHand1eerror occurred.
+                            $1211      badRectSize               Height or width is negative,
+                                                                 destRectis not the samesize as
+                                                                 srcRect, or the source or
+                                                                 destination rectangle is not
+                                                                 within its boundary rectangle.
+                            $1212      destModeError             destModeportion of resModeis
+                                                                 invalid.
+
+
+
+
+4412         AppleIIGs Toolbox Reference, Volume 3
+

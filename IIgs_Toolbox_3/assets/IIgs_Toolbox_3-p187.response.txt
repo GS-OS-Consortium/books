@@ -1,0 +1,51 @@
+---
+title: ""
+pdf_page: 187
+folio: "28-127"
+---
+
+keyFilter       Pointer to the keystroke filter routine. See Chapter 49,
+                “TextEdit Tool Set,” for information about keystroke filter routines.
+                Your program may modify this field.
+
+theFilterRect   Defines a rectangle used by the generic filter procedure for some of its
+                routines. See Chapter 49, “TextEdit Tool Set,” for information about
+                generic filter procedures and their routines. Your program may modify
+                this field.
+
+theBufferVPos   Vertical component of the current position of the buffer within the
+                port for the TextEdit record, expressed in the local coordinates
+                appropriate for that port. This value is used by some generic filter
+                procedure routines. See Chapter 49, “TextEdit Tool Set,” for
+                information about generic filter procedures and their routines. Your
+                program may modify this field.
+
+theBufferHPos   Horizontal component of the current position of the buffer within the
+                port for the TextEdit record, expressed in the local coordinates
+                appropriate for that port. This value is used by some generic filter
+                procedure routines. See Chapter 49, “TextEdit Tool Set,” for
+                information about generic filter procedures and their routines. Your
+                program may modify this field.
+
+theKeyRecord    Parameter block, in KeyRecord format, for the keystroke filter
+                routine. Your program may modify this field.
+
+cachedSelcOffset
+                Cached selection text offset. If this field is set to $FFFFFFFF, then the
+                cache is invalid and will be recalculated when appropriate.
+
+cachedSelcVPos
+                Vertical component of the cached buffer position, expressed in local
+                coordinates for the output port.
+
+cachedSelcHPos
+                Horizontal component of the cached buffer position, expressed in
+                local coordinates for the output port.
+
+mouseRect       Boundary rectangle for multiclick mouse commands. If the user clicks
+                more than once in the region defined by this rectangle during the time
+                period defined for multiclicks, then TextEdit interprets those clicks
+                as multiclick sequences (double or triple clicks). The user sets the time
+                period with the Control Panel.
+
+mouseTime       System tickcount when the user last released the mouse button.

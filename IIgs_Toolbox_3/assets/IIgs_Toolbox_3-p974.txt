@@ -1,0 +1,36 @@
+/* The static text for List window */
+resource rText      (LineEditTextID)      {
+       "The following six line edit fields are all defined in "
+       “resources.    "
+       "All the typing,      mouse tracking,       and tabbing are handled by the "
+       "Toolbox.    The application does not have to do anything until it "
+       "wants to read what is in the fields. Note that the fifth item "
+       "is set up to work as a password item. The characters you type "
+       "are not echoed, but they are collected correctly. "
+
+
+
+
+resource rControlTemplate        (LineEditl)   {
+       0,                            /* control id */
+       {LELinel, LELeftl1, LELinel+LEHeight, LELeft1+LEWidth},
+                                     /* control rectangle */
+       EditLineControl { {           /* control type */
+              0,                     /* flag */
+              fctlProcRefNotPtr+RefIsResource,
+                                     /* more flags */
+              0,                     /* ref con */
+              40,                    /* max length */
+              LineEditl              /* initial value ref */
+
+
+
+
+resource rPString      (LineEditl)    {
+       "First Line Edit Item"
+
+
+
+
+G-38   Apple IIcs Toolbox Reference, Volume3
+

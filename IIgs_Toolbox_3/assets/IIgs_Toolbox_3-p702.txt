@@ -1,0 +1,33 @@
+commonFlag        Flag indicating which portions of the commonstyle record pointed to
+                  by commonsStylePtrare relevant.
+Reserved              bits 15-6   Will be set to 0.
+fUseFont              bit 5       Indicates whether the font family defined by the
+                                  font ID field of the commonstylerecordis valid.
+                                  0 = Font family not valid
+                                  1 = Font family valid
+fUseSize              bit 4       Indicates whether the font size defined by the
+                                  font ID field of the commonstyle recordis valid.
+                                  0 = Font size notvalid
+                                  1 = Fontsize valid
+fUseForeColor         bit 3       Indicates whether the foreColor field of the
+                                  commonstyle record is valid.
+                                  0 = Foregroundcolornotvalid
+                                  1 = Foregroundcolorvalid
+fUseBackColor         bit 2       Indicates whether the backColor field of the
+                                  commonstyle record is valid.
+                                  0 = Backgroundcolor not valid
+                                  1 = Background colorvalid
+fUseUserData          bit 1       Indicates whether the userData field of the
+                                  commonstyle recordis valid.
+                                  0 = User data notvalid
+                                  1 = Userdata valid
+fUseAttributes        bit 0       Indicates whetherthe attributes defined by the
+                                  font ID field of the commonstyle record arevalid.
+                                  0 = Fontattributes not valid
+                                  1 = Fontattributes valid
+
+
+
+
+49-84   Apple IIcs Toolbox Reference, Volume 3
+

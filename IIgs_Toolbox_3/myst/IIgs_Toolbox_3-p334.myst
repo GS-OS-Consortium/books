@@ -1,0 +1,24 @@
+---
+title: ""
+pdf_page: 334
+folio: "39-4"
+---
+
+:::{record} Queue header layout
+:label: fig-39-1
+- ["$00", long, Reserved, "Link to next item in queue—set by queue handler"]
+- ["$04", word, Reserved, "Reserved for system use"]
+- ["$06", word, signature, "Validates header—must be set to $A55A"]
+:::
+
+Application data immediately follows the header.
+
+See “New Miscellaneous Tool Set Calls” later in this chapter for details on {call}`AddToQueue` and {call}`DeleteFromQueue`.
+
+## Interrupt state information
+
+The Miscellaneous Tool Set now provides a set of calls ({call}`GetInterruptState` and {call}`SetInterruptState`) that allow you to obtain interrupt-time system state information. These calls should be particularly useful to developers of debuggers or interrupt handlers. With these new calls, your program can get or set system interrupt state information.
+
+All these new calls use a standard interrupt state record. Note that the tool calls have been designed to support an extensible state record. In the future, the record may grow in size, but existing program code should still work.
+
+Figure 39-2 shows the format of the interrupt state record. For more information about any of these registers, see the *{iigs}`Apple IIGS` Firmware Reference*.

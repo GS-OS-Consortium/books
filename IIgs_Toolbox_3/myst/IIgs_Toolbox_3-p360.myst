@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 360
+folio: "40-18"
+---
+
+### decRegister command
+
+Decrements the value of the specified register. If the value is 0 when the command is executed, the register's value will wrap to $FF.
+
+:::{grid}
+chord | 1
+val1 | Low bits contain the register number
+n | 0
+val2 | 0
+res | 0
+trk | 0
+d | 0
+:::
+
+### ifGo command
+
+Tests the specified register for the specified value. If the register contains the supplied value, then execution continues with the seqItem at the offset specified in `val2`, calculated from the current seqItem. If the values do not match, execution continues with the next seqItem in the sequence. The `ifGo` command does not check the bounds of the offset provided. For this reason, the value must be valid, or the effects will be unpredictable.
+
+:::{grid}
+cmd | 7
+chord | 1
+val1 | Low 3 bits contain the register number<br>High 4 bits contain the value
+n | 0
+val2 | Offset: -128 to +127 seqItems
+res | 0
+trk | 0
+d | 0
+:::

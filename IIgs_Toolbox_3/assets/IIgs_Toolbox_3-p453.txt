@@ -1,0 +1,25 @@
+Clarification
+
+QuickDraw pictures are described by a series of QuickDraw operation codes that record
+the commands by which the picture was created. When these pictures are stored as data
+structures, the actual picture data (the operation codes) is preceded by control
+information, some of which maybeofinterest to Apple IIGS developers. Figure 43-2
+shows someofthis control information. Note that the layout of this control information
+is subject to change.
+
+
+
+=     Figure 43-2 QuickDraw picture header
+
+
+    $00        picSCB     — Word—Picture’s scanline control byte (high byteis 0)
+
+    $02 :     picFrame     : Rectangle—Picture's boundary rectangle
+
+    SOA |_   picVersion   — Word—Version numberforpicture
+
+
+
+
+                                                              Chapter 43 QuickDraw II Update   433
+

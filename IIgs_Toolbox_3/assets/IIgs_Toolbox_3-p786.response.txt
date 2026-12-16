@@ -1,0 +1,30 @@
+---
+title: ""
+pdf_page: 786
+folio: "52-12"
+---
+
+Figure 52-3 shows a more complex alert string that defines a custom rectangle.
+
+```
+         dc     c'0',i2'35,100,81,500'
+         dc     c'1/This is the *0 of *3 alert *2*1 and standard'
+         dc     c'text called "#4."'
+         dc     c'^#0,Really/*4/Yo!',i1'0'
+```
+
+:::{figure} figures/figure-52-3.png
+:label: fig-52-3
+An alert string defining a custom rectangle
+:::
+
+This is the substitution array in this case:
+
+```
+                  dc      i4'sub0,sub1,sub2,sub3,sub4'
+         sub0     dc      c'message text',i1'0'
+         sub1     dc      c'dow',i1'0'
+         sub2     dc      c'win',i1'13'
+         sub3     dc      c'an',i1'0'
+         sub4     dc      c'Door #2',i1'0'
+```

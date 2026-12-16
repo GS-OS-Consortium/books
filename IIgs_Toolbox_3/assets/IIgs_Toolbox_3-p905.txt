@@ -1,0 +1,58 @@
+  Figure E-38                  Window template, type rWindParam1 ($800E)
+$00              plLength      =     Word
+$02       —      plFrame       =     Word—See NewWindow wFrameBits parameter
+S04 +                          4
+          —      plTitle       =     Long
+
+S08 +                          4
+          —      plRefCon      _     Long—See NewWindow wRe/Con parameter
+
+SOC |                               : Rectangle—SeeNewWindow wZoom parameter
+      .        plZoomRect
+
+
+$14 L                          4
+          —   plColorTable     =     Long
+
+$18             plyOrigin      =     Word—See NewWindow wYOrigin parameter
+SIA             plxOrigin            Word—SeeNewWindow wXOrigin parameter
+Sic L         plDataHeight     =     Word—See NewWindow wDataH parameter
+SIEL           pipatawiath     4 Word—SeeNewWindow wDataW parameter
+$20 -          plMaxHeight     = Word—SeeNewWindow wMaxH parameter
+
+$22            plMaxWidth      = Word—See NewWindow wMaxW parameter
+$24       L    plVerScroll     = Word—See NewWindow wScrollVer parameter
+$26       —    plHorScroll     =     Word—See NewWindow wScrollHor parameter
+$28             plVerPage      =     Word—See NewWindow wPageVer parameter
+$2A om          plHorPage      _     Word—See NewWindow wPageHor parameter
+
+          —    pliInfoText     =     Long—See NewWindow winfoRe/Con parameter
+
+$30 _—        plInfoHeight     =     Word—See NewWindow win/oHeight parameter
+$32                            4
+          —     plDefProc      =     Long—See NewWindow wFrameDefProc parameter
+
+$36                            a
+          —    pilinfoDraw     _     Long—See NewWindow winfoDefProc parameter
+
+S3AL                           4
+      —       pl1ContentDraw   =     Long—See NewWindow wContDefProc parameter
+
+S3E°                            - Rectangle—See NewWindow wPosition parameter
+      :        plPosition
+
+$46
+      —          plPlane       ~_    Long—See NewWindow wPlane parameter
+      —                        =
+
+
+S4A                            _
+      —       picControlList   =     Long
+
+$4E _—          plinDesc             Word
+
+
+
+
+                                                                       Appendix E   Resource Types   —_E-75
+

@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 785
+folio: "52-11"
+---
+
+:::{table} Substitution string array
+| | 
+| LONG[0] | Pointer to string that will substitute for *0 |
+| LONG[1] | Pointer to string that will substitute for *1 |
+| LONG[2] | Pointer to string that will substitute for *2 |
+| LONG[3] | Pointer to string that will substitute for *3 |
+| LONG[4] | Pointer to string that will substitute for *4 |
+| LONG[5] | Pointer to string that will substitute for *5 |
+| LONG[6] | Pointer to string that will substitute for *6 |
+| LONG[7] | Pointer to string that will substitute for *7 |
+| LONG[8] | Pointer to string that will substitute for *8 |
+| LONG[9] | Pointer to string that will substitute for *9 |
+:::
+
+Substitution strings can be C strings or Pascal strings. A parameter to the {call}`AlertWindow` tool call allows you to specify the type of strings in the substitution array.
+
+### Alert window example
+
+This section includes some examples of alert strings that can be passed to {call}`AlertWindow` in 65816 assembly-language syntax.
+
+Figure 52-2 shows a simple alert string.
+
+:::{figure} figures/figure-52-2.png
+:label: fig-52-2
+An alert string
+:::

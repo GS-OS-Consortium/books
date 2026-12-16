@@ -1,0 +1,46 @@
+How to use TextEdit
+
+You may choose between several techniques for creating and controlling TextEdit
+records.
+m Create a TextEdit control with the NewContro12 Control Managertoolcall, or use
+     TENew and allow TaskMaster to managethe control for you.
+m Create a TextEdit control with the NewCont rol2 or TENew tool call and managethe
+  control yourself.
+w Create a TextEdit record that is not a control with the TENew TextEdit tool call and
+     manage it yourself.
+The remainder of this section discusses each of these techniques in more detail. Note that
+the pseudocodepresentedin this discussion addresses only those issues of program logic
+that relate directly to TextEdit; much more logic is required to interact correctly with
+other tool sets or perform meaningful application-related work.
+The simplest techniqueis to create a TextEdit control, using either the TENew TextEdit
+tool call or the NewCont ro12 Control Managercall, and use TaskMaster to manage the
+record (see Chapter 25, “Window Manager,” in the Toolbox Reference for more information
+on TaskMaster). TaskMaster handles all TextEdit events and user interaction for single-
+style records. The following pseudocode describes the basic program logic forthis
+technique.
+
+Initialize all the tools including TextEdit.
+Create a new window.
+Call NewControl2 or TENew to allocate a new TextEdit control.
+while( quitFlag            != TRUE )
+ {
+          Call TaskMaster. This handles all the events;                  it inserts all the
+                   keys that the user types, handles all the mouse activity,
+                   and causes the cursor to blink. It even calls TECut,
+                   TECopy,     TEPaste,   and TEClear for the TextEdit record.
+           if( the user selects the save item )
+           {
+                   Call TEGetText.        This extracts the text        and style     information
+                            that the user has typed.
+
+
+ }
+ Dispose of the window. This deallocates the TextEdit                      record and all
+       other controls in the window.
+ Shut down all the tools and exit.
+
+
+
+
+ 494       Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 997
+folio: "G-61"
+---
+
+```c
+resource rpString (0x9010) {
+       "Item Sixteen"
+};
+
+/************************************************************/
+/*
+/* Menus
+/*
+/************************************************************/
+
+#define AppleMenuID                        $1100
+#define FileMenuID                         $1200
+#define EditMenuID                         $1300
+
+
+#define AboutID                            $1101
+
+
+#define CloseID                              255
+#define QuitID                             $1202
+
+
+
+#define UndoID                              250
+#define CutID                               251
+#define CopyID                              252
+#define PasteID                             253
+#define ClearID                             254
+
+
+
+
+resource rMenuBar ($1000) {
+       {
+               AppleMenuID,
+               FileMenuID,
+               EditMenuID,
+       };
+};
+```

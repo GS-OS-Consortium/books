@@ -1,0 +1,44 @@
+GetLoc SOCIA
+
+Retumscertain information about the sequence that is playing. This call provides an index
+to the seqItem that is executing, the current pattern, and the nesting level. The nesting
+level indicates how deeply control has passedinto a structure with phrases nested within
+phrases. A nesting level value of 0 indicates that the Note Sequencer is playing the
+top-level phrase.
+For example,if the Note Sequenceris playing the third seqltem in pattern 1, which occurs
+in phrase 1, then Get Loc returnsthis information:
+    curPattItem = 3
+    curPhraseltem = 1
+    curLevel =1
+
+Parameters
+
+Stack before call
+
+
+       Previous contents
+              Space               Word—Spacefor result
+              Space               Word—Spacefor result
+              Space               Word—Spacefor result
+                                  <—SP
+
+Stack after call
+
+
+         Previous contents
+          curPhraseltem           Word—Currentpattern in phrase specified by curLevel
+           curPattltem            Word—Current seqltem in pattern specified by curPhraseltem
+             curLevel             Word—Nesting level for current phrase
+                                  <—SP
+
+
+
+Errors                  None
+
+C                       extern LocRec GetLoc();
+
+
+
+
+ 40-46     Apple IIGs Toolbox Reference, Volume 3
+

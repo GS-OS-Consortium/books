@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 726
+folio: "49-108"
+---
+
+:::{c}
+extern pascal Long TEPointToOffset(vertPos, horzPos,
+                                 teH);
+
+                 Long            vertPos, horzPos, teH;
+:::
+
+*teH*            The TextEdit record for the operation. If your program specifies a
+                 NIL value, TextEdit works with the target TextEdit record. If there is
+                 no target record, TextEdit does nothing and returns immediately to
+                 your program.

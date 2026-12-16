@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 717
+folio: "49-99"
+---
+
+::::{routine} $0922 TENew
+Allocates a new TextEdit record in the current port and returns the TERecord defining that record. Your program specifies the parameters for that record in a TEParamBlock structure (see “TextEdit Data Structures” earlier in this chapter for information on the format and content of the TEParamBlock). TextEdit then allocates and formats the TERecord for the record.
+
+The boundary rectangle specified in the TEParamBlock must be large enough to completely enclose a single character in the largest allowable font for the record.
+
+Your program should issue this call only if it is not using TextEdit controls. To create a TextEdit control, use the NewControl2 Control Manager tool call (see Chapter 28, “Control Manager Update,” in this book). Note that NewControl2 may be used to create several controls at once.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [long, parameterBlock, "Pointer to formatted TEParamBlock"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, teH, "Handle to new TERecord"]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2204 | teInvalidDescriptor | Invalid descriptor value specified.
+$2205 | teInvalidFlag | Specified flag word is invalid.
+$2206 | teInvalidPCount | Invalid parameter count value specified.
+Memory Manager errors | | Returned unchanged.
+:::
+::::

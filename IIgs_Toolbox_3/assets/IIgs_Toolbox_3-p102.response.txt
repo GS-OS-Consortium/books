@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 102
+folio: "28-42"
+---
+
+### Control Manager error codes
+
+Table 28-1 lists the error codes that may be returned by Control Manager calls.
+
+:::{table} Control Manager error codes
+| Value | Name | Definition
+| $1001 | wmNotStartedUp | Window Manager not initialized
+| $1002 | cmNotInitialized | Control Manager not initialized
+| $1003 | noCtlInList | Control not in window list
+| $1004 | noCtlError | No controls in window
+| $1005 | noExtendedCtlError | No extended controls in window
+| $1006 | noCtlTargetError | No target extended control
+| $1007 | notExtendedCtlError | Action valid only for extended controls
+| $1008 | canNotBeTargetError | Specified control cannot be made the target
+| $1009 | noSuchIDError | The specified ID cannot be found
+| $100A | tooFewParmsError | Too few parameters specified
+| $100B | noCtlToBeTargetError | No control could be made the target
+| $100C | noFrontWindowError | There is no front window
+:::

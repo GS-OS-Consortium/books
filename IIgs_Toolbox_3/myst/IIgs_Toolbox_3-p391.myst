@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 391
+folio: "40-49"
+---
+
+::::{routine} $091A SetIncr
+Sets the Note Sequencer's increment value. An application can use this facility to control the tempo of a sequence. If the *increment* parameter is set to 0, the sequence will halt.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, increment, "Desired increment value"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal SetIncr (increment) ;
+
+Word        increment;
+:::
+::::

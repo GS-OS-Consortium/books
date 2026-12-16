@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 776
+folio: "52-2"
+---
+
+## Error corrections
+
+This section corrects some errors in the documentation of the Window Manager in Volume 2 of the *Toolbox Reference*.
+
+- The description of {call}`SetZoomRect` is incorrect. The correct description is as follows:
+  Sets the *fZoomed* bit of the window's *wFrame* record to 0. The rectangle passed to {call}`SetZoomRect` then becomes the window's zoom rectangle. The window's size and position when {call}`SetZoomRect` is called become the window's unzoomed size and position, regardless of what the unzoomed characteristics were before {call}`SetZoomRect` was called.
+- "If wmTaskMask bit tmInfo (bit 15) = 1," on page 25-126, should read, "If wmTaskMask bit tmInfo (bit 15) = 0."
+- When used with a window that does not have scroll bars, the {call}`WindNewRes` call invokes the window's defProc to recompute window regions. A call to {call}`SizeWindow` is not necessary under these circumstances.
+- The input region for the {call}`InvalRgn` tool call is defined in local coordinates; however, the call returns the region expressed in global coordinates.
+- There are two errors in the series of equations given with the {call}`PinRect` tool call. In the last two equations the greater-than sign (>) should be replaced with a greater-than-or-equal sign (>=).
+- Note that the {call}`CloseWindow` tool call does *not* change the GrafPort setting. Your application should ensure that a valid GrafPort is set before performing any other actions.

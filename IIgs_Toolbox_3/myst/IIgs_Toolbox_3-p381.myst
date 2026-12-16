@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 381
+folio: "40-39"
+---
+
+**dPageAddr:** Specifies the location for the Note Sequencer’s direct page. This direct page must actually be three pages of bank zero memory, starting at the specified address. The first page is used by the Note Synthesizer and Sound Tool Set, and the other two by the Note Sequencer. All three pages must be locked and page-aligned.
+
+**mode:** Determines whether the Note Sequencer will operate in interrupt mode, in which updates are performed automatically as interrupts occur, or in step mode, in which updates occur only when explicit step commands are issued. If the low bit of *mode* is set to 0, then interrupts are used; if it is set to 1, then step mode is used.
+
+The high bit of the *mode* parameter determines whether MIDI processing is enabled. If an application uses MIDI commands or wants to support automatic generation of appropriate MIDI commands, then the high bit must be set to 1.
+
+**updateRate:** Specifies how often the Note Sequencer will update its actions, using interrupts. For example, an *updateRate* value of 500 specifies that the Note Sequencer will receive interrupts at 200 Hz, or every 5 milliseconds. A value of 250 means that interrupts will run at 100 Hz, or every 10 milliseconds (500 is the default value). The same rate is used by the Note Synthesizer to update its instruments’ envelopes.
+
+**increment:** Specifies how many interrupts constitute one tick of the Note Sequencer counter. If *updateRate* is 500 and *increment* is 20, then one tick will take 100 milliseconds. The Note Sequencer gets interrupts every 5 milliseconds, and the counter is incremented every 20 interrupts. If a quarter note equals 5 ticks, then it lasts half a second, which corresponds to a tempo of 120 beats per minute. In general, you can compute the number of beats per minute by using the following formula:
+
+B = (24 * *updateRate*) / (*increment* * T)
+
+where B is beats per minute and T is the number of ticks in a beat.
+
+Typical *updateRate* values might be
+
+60 Hz &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 60/0.4 = 150; *updateRate* = 150
+100 Hz &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 100/0.4 = 250; *updateRate* = 250
+200 Hz &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 200/0.4 = 500; *updateRate* = 500
+
+Larger values for *updateRate* result in greater control of the tempo of a sequence and smoother envelopes. However, a higher *updateRate* also requires more processor time.

@@ -1,0 +1,50 @@
+ New Menu Manager data structures
+
+ The new Menu Managercalls allow you to define menus using templates, analogousto the
+ templates used by the NewCont rol2 Control Managertoolcall. These templates can be
+stored in fixed memory,in allocated memory referenced by handle, or in resources. When
+using any of these new calls, your program mustspecify the input data with the
+appropriate templates. The type of reference you use when you specify data for the Menu
+Manager governs howthatdata is later accessed. For example,if you originally specify the
+title for a menu with a handle, then anytime the system returns a reference to that menu
+title, the reference is a handle; similarly, your application must alwaysrefer to thattitle
+with a handle.
+
+
+@ Note: Any strings referenced in these data structure descriptions are Pascal strings.
+       Note as well thatall flag bit definitions are backward compatible. That is, no existing
+       bits have been redefined. In addition, the menuF lag field is now defined as a word
+       rather than a byte. The byte following the old menuF1ag byte, menuRes, was never
+      used and has been collapsed into menuF lag.
+
+
+
+Menu item template
+
+Figure 37-7 showsthe template that defines the characteristics of a menu item. Use it with
+new Menu Managercalls that require menu item templates.
+
+
+e     Figure 37-7 MenuItemTemplate layout
+
+
+    $00         version     | Word—Version numberfor template; must be set to 0
+    S02          itemID     | Word—Menuitem ID
+    S04         itemChar       Byte—Primary keystroke equivalent character
+    S05       itemAltChar      Byte—Alternate keystroke equivalent character
+    S06        itemCheck    _| Word—Character code for checked items
+    $08        itemFlag     _| Word—Menuitemflag word
+    SOA [-                  =                    seo   pt      ;
+        —    itemTitleRef       Long—Referenceto item title string
+
+
+
+
+version               Identifies the version of the menu item template. The Menu Manager
+                      uses this field to distinguish between different revisions of the menu
+                      item template. Must be set to 0.
+
+
+
+                                                                     Chapter 37   Menu Manager Update   37-15
+

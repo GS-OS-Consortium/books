@@ -1,0 +1,22 @@
+                   extern pascal long StartUpTools(userID,
+                                  StartStopRefDesc,        startStopRef) ;
+
+                   Word           userID,    startStopRefDesc;
+                   Long           SstartStopRef;
+
+startStopRefDesc   Defines the type of reference stored in startStopRef.
+                   0      Reference is by pointer
+                   1      Referenceis by handle
+                   2      Reference is by resource ID
+startStopRef       Reference to the input Start Stop record.
+startStopRefRet    Reference to the updated Start Stop record. Your application must
+                   pass this record to the Shut DownTools toolcall. If the input record
+                   reference to StartUpTools was a pointer, then this referenceis also
+                   a pointer. If the input reference was either a handle or a resource ID,
+                   StartUpTools retums a handle.
+
+
+
+
+                                                          Chapter 51       Tool Locator Update   51-19
+

@@ -1,0 +1,41 @@
+PopUpMenuSelect               S$3COF
+
+Drawshighlighted titles and handlesuser interaction when the userclicks on a pop-up menu.
+You specify the pop-up menu with the handle returned by NewMenu or NewMenu2.
+
+
+@ Note: The system draws the pop-up menuinto the port that is active at the time you
+  issue the PopUpMenuSelect call. The menuis constrained by the intersection of the
+  port rectangle, the visible region, and theclip region. By altering any of these, you can
+    change the constraints on the menu.
+
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+             Space               Word—Spacefor result (item ID)
+           selection             Word—Item ID of current menuselection
+          currentLeft            Word—Global coordinate value ofleft edge of pop-up menu
+          currentTop             Word—Global coordinate value of top of current selection
+             flag                Word—Flag wordforcall
+        menuHandle               Long—Menuhandle
+
+                                 <—SP
+
+Stack after call
+
+
+      Previous contents
+
+            itemID               Word—Item ID of new selection (0 if none)
+                                 <—SP
+
+
+
+
+                                                         Chapter 37 Menu Manager Update       37-27
+

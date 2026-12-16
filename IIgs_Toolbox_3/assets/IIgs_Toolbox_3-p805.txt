@@ -1,0 +1,44 @@
+NewWindow2              S$610E
+
+Performs the same function as NewWindowbutallows you to specify the input window
+template as a resource (type rWindParam1, $800E, or rWindParam2, $800F). See
+Appendix E, “Resource Types,” later in this book for complete descriptions ofall resource
+types.
+
+
+@ Note: If you have specified the window template as a resource, then the references
+  within that templatetotitle, color table, and controllist must also be resources (or NIL).
+
+
+If you use NewWindow2 specifying the window template as a resource,to create an
+information bar you must specify a NIL infoDraw procedurein the input template and
+create an invisible window.After issuing the NewWindowz2call, set the infoDrawroutine
+by calling Set InfoDraw, then use the ShowWindowtoolcall to make the window
+visible.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -    Long—Spaceforresult
+
+    -       titlePtr        -    Long—Pointer to replacementtitle
+
+    -        refCon         -    Long—RefConto replace value in template
+
+    — contentDrawPtr -           Long—Pointer to replacement content-draw routine
+
+    -      defProcPtr       -    Long—Pointer to replacement window definition procedure
+
+        paramTableDesc           Word—Type ofreference in paramTableRef
+    — paramTableRef -            Long—Reference to window template
+          resourceType           Word—Resource type of template referred to by paramTableRef
+                                 <—SP
+
+
+
+
+                                                      Chapter 52 Window Manager Update         52-31
+

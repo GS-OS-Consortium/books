@@ -1,0 +1,34 @@
+Using resources
+
+In most cases, applications use the Resource Manageronlyindirectly, that is, by using
+othertool sets that, in turn, use resourcesto store their data structures. Even if your
+program defines resources,either for its own data or for data to be used by the system,it
+will have to issue only a few Resource Managercalls to use those resources. However,
+programsthat create and manipulate resources and resourcefiles must make far greater
+use of the Resource Manager. The next several paragraphs describe the steps your program
+must follow to use its predefined resources.
+1. Unlike mostothertoolsets, the Resource Manager need notbe started up by your
+   program. At startup time, the system automatically loads and initializes the Resource
+   Manager from the RESOURCE.MGRfile in the SYSTEM.SETUPdirectory of the boot
+   disk. The Resource Manager then opensthe system resourcesfile, SYS.RESOURCESin
+   the SYSTEM.SETUP directory, if it is present.
+   To use the Resource Manager, your program mustlogin, using the ResourceStartUp
+   toolcall. This call informs the Resource Managerthat your program is going to be using
+   its services. As an alternative, your program mayissue the Tool Locator
+   StartUpTools call.
+   Issue the OpenResourceF ile toolcall to open each resourcefile for your
+   application. If your program issued the Tool Locator start UpTools call, thenit
+   neednotexplicitly open its resource fork before trying to use resourceslocated there.
+   If, however, your program used the ResourceStartUp toolcall, then it must issue an
+   OpenResourceFile call forits resource fork before accessing any resourcesstored
+   there.
+4. As part of termination processing, call ResourceShut Downto log out from the
+   Resource Manager. The Resource Managerautomatically closes any open resourcefiles.
+   Once your program issues a ResourceShut Downcall,it should not make any other
+   Resource Managercalls, except for ResourceStartUp.
+
+
+
+
+45-8    Apple IIGS Toolbox Reference, Volume 3
+

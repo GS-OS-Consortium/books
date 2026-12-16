@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 899
+folio: "E-69"
+---
+
+## rToolStartup $8013
+
+Figure E-35 defines the layout of resource type rToolStartup ($8013). Resources of this type define tool set startup records for use with the Tool Locator {call}`StartUpTools` and {call}`ShutDownTools` tool calls (see Chapter 51, “Tool Locator Update,” in this book for more information).
+
+:::{record} Tool set start-stop record, type rToolStartup ($8013)
+:label: fig-e-35
+- ["$00", word, flags, "Flag word—must be set to 0"]
+- ["$02", word, videoMode, "Video mode for QuickDraw II"]
+- ["$04", word, resFileID, "Set by StartUpTools"]
+- ["$06", long, dPageHandle, "Set by StartUpTools"]
+- ["$0A", word, numTools, "Number of entries in toolArray"]
+- ["$0C", word, toolArray, "numTools ToolSpec records"]
+:::
+
+**videoMode:** Defines the *masterSCB* for QuickDraw II. See Chapter 43, “QuickDraw II Update,” in this book for valid values.
+
+**resFileID:** The {call}`StartUpTools` call sets this field, which {call}`ShutDownTools` requires as input.
+
+**dPageHandle:** The {call}`StartUpTools` call sets this field, which {call}`ShutDownTools` requires as input.

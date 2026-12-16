@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 227
+folio: "35-7"
+---
+
+*drawProcPtr* Pointer to custom list member-drawing routine. NIL value causes the List Manager to use its standard routine.
+
+*listStart* Item number of the first list item to display. A value of $FFFF tells the List Manager to use the value currently stored in the list control record. Never set this parameter to 0.
+
+*listRef* Reference (pointer, handle, or resource ID) to the list. The value of *listRefDesc* governs how the List Manager interprets this field. A value of $FFFFFFFF tells the List Manager to use the value currently stored in the list control record.
+
+*listRefDesc* Defines the type of reference stored in *listRef*.
+
+:::{grid}
+0 | *listRef* reference is a pointer
+1 | *listRef* reference is a handle
+2 | *listRef* reference is a resource ID
+$FFFF | no change
+:::
+
+:::{note}
+If you set either *listRef* or *listRefDesc* to -1, then you must set the other field to the same value.
+:::
+
+*listSize* Number of entries in the list. A value of $FFFF tells the List Manager to use the value currently stored in the list control record.

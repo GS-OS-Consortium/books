@@ -1,0 +1,28 @@
+---
+title: ""
+pdf_page: 791
+folio: "52-17"
+---
+
+#### Task record
+
+Figure 52-5 defines the new format for the task record. This new record layout includes several new fields, each of which is set by TaskMaster every time your program calls TaskMaster. For information on the old fields, see Chapter 25, “Window Manager,” in Volume 2 of the *Toolbox Reference*.
+
+TaskMaster still accepts task records in the old format; however, if your program uses any of the new TaskMaster features (see description of `wmTaskMask` on next page), it must use the new record layout.
+
+:::{record} Task record definition
+:label: fig-task-record-definition
+- ["$00", word, wmWhat, "Same as before"]
+- ["$02", long, wmMessage, "Same as before"]
+- ["$06", long, wmWhen, "Same as before"]
+- ["$0A", long, wmWhere, "Same as before"]
+- ["$0E", word, wmModifiers, "Same as before"]
+- ["$10", long, wmTaskData, "Same as before"]
+- ["$14", long, wmTaskMask, "Flags controlling TaskMaster function"]
+- ["$18", long, wmLastClickTick, "System tick value at last mouse click"]
+- ["$1C", word, wmClickCount, "Type of last click (single, double, triple)"]
+- ["$1E", long, wmTaskData2, "Additional TaskMaster return data"]
+- ["$22", long, wmTaskData3, "Additional TaskMaster return data"]
+- ["$26", long, wmTaskData4, "Additional TaskMaster return data"]
+- ["$2A", four words, wmLastClickPt, "Location of last mouse click"]
+:::

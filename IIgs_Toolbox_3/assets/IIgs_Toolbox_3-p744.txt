@@ -1,0 +1,46 @@
+a   Table 49-2 TextEdit data structures
+
+Name                Offset/Value Type             Description
+
+TEColorTable
+
+contentColor        $0000        Word             Color used for inside of boundary
+                                                  rectangle
+outlineColor        $0002        Word             Color used for outline drawn around
+                                                  text
+vertColorDescriptor
+                    $0008        Word             Type of reference in vertColorRef
+vertColorRef        $000A        Long             Reference to color table for vertical
+                                                  scroll bar
+horzColorDescriptor
+                    $000E        Word             Type of reference in horzColorRef
+horzColorRef        $0010        Long             Referenceto color table for horizontal
+                                                  scroll bar
+growColorDescriptor
+                    $0014        Word             Type of reference in growColorRef
+growColorRef        $0016        Long             Reference to color table for size box
+
+@ Note: All of the bits in each TEColorTab1e color word are significant. TextEdit
+    forms color patterns by replicating the appropriate color word the appropriate
+    numberof times to form a QuickDraw II pattern.
+
+
+TEFormat (format structure)
+
+version              $0000       Word             Version numberof format structure—
+                                                  value must be $0000
+rulerListLength
+                     $0002       Long             Size in bytes of theRulerList array
+theRulerList         $0006        TERuler         Array of TERuler structures
+styleListLength                  Long             Size in bytes of theStyleList array
+theStyleList                     TEStyle          Array of TESty1e structures
+numberOfStyles                   Long             Numberof entries in theStyles array
+theStyles                        StyleItem        Array of St yleItemstructures
+
+
+
+
+                                                                                 (continued)
+
+49-126 Apple Ics Toolbox Reference, Volume 3
+

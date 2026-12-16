@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 70
+folio: "28-10"
+---
+
+Note that when the picture is drawn, the boundary rectangle for the control is used as the picture destination rectangle (see Chapter 17, “QuickDraw II Auxiliary,” in Volume 2 of the *Toolbox Reference* for details about picture drawing). As a consequence, the picture may be scaled at draw time if the dimensions of the original picture frame are not the same as those of the control rectangle. To force the picture to be displayed at its original size, and thus avoid scaling, set the lower-right corner of the control rectangle to (0,0). The Control Manager recognizes this value at control initialization time and sets the control rectangle to be the same size as the picture frame.
+
+In general, a click in a picture control is ignored. However, the Control Manager provides facilities to inform your application if the user clicks in the control. To make a picture control inactive, set the `ctlHilite` field to $FF; otherwise, the control is active and may receive user events.
+
+Note that picture controls require the QuickDraw II Auxiliary tool set.
+
+### Pop-up control
+
+This new control type allows you to define and support pop-up menus inside a window. You specify the boundary rectangle for the control, along with a reference to the menu definition when you create the control with the {call}`NewControl2` tool call. The menu title becomes the title of the control, and the current selection for the control is defined by the initial value.
+
+Pop-up controls respond to both mouse and keyboard events. If your application uses {call}`TaskMaster`, the system will handle most events automatically. To take full advantage of {call}`TaskMaster`, set the `tmContentControls` and `tmControlKey` flags in the `taskMask` field of the task record to 1 (see Chapter 52, “Window Manager Update,” for information about the new features of {call}`TaskMaster`).
+
+If your application does not use {call}`TaskMaster`, your application must call {call}`TrackControl` to track the mouse and present the pop-up menu to the user when the user presses the mouse button inside a pop-up control. {call}`TaskMaster` does this for you if you have set the `tmContentControls` flag to 1 in the `taskMask` field.
+
+Without {call}`TaskMaster`, your program sends keyboard events to pop-up menu controls using the {call}`SendEventToCtl` tool call (see “New Control Manager Calls” later in this chapter). First, check for menu key equivalents. If none are found, then issue the {call}`SendEventToCtl` call, setting `targetOnlyFlag` to FALSE (all controls that want events are searched), `windowPtr` to NIL (find the top window), and `extendedTaskRecPtr` to refer to the task record containing the keystroke information. {call}`TaskMaster` does all this for you if you have set the `tmControlKey` flag to 1 in the `taskMask` field.

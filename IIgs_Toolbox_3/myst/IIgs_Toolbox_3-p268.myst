@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 268
+folio: "37-24"
+---
+
+::::{routine} $3E0F NewMenu2
+Allocates space for a menu list and its items. This call accepts a menu template as its input specification.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, refDesc, "Defines type of reference in menuTRef"]
+- [long, menuTRef, "Reference to menu template"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, menuHandle, "Handle for new menu"]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal Long NewMenu2 (refDesc, menuTRef);
+
+Word          refDesc;
+Long          menuTRef;
+:::
+
+**refDesc:** Indicates the type of reference stored in *refDesc*. Valid values are
+:::{grid}
+0 | Reference is by pointer
+1 | Reference is by handle
+2 | Reference is by resource ID
+:::
+::::

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 92
+folio: "28-32"
+---
+
+::::{routine} $2710 MakeNextCtlTarget
+Makes the next eligible control the target control. This routine searches the control list of the active window for the first target control (`fct1Target` bit set to 1 in the `ctlMoreFlags` field of the control record). It then clears the target flag for this control, searches the control list for the next control that can be the target (`fct1CanBeTarget` bit set to 1 in `ctlMoreFlags`), and makes that control the target. The call returns the handle of the new target control. If no new target control is found, the Control Manager returns the handle of the current target control.
+
+Both affected controls (the old and new target) receive `ctlChangeTarget` messages from the Control Manager.
+
+If an error occurs, the returned handle is undefined.
+
+This call is valid only for extended controls.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result (handle)"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, ctlHandle, "Handle of new target control; undefined if error"]
+- sp
+:::
+:::
+
+:::{errors}
+$1004 | noCtlError | No controls in window.
+$1005 | noExtendedCtlError | No extended controls in window.
+$100B | noCtlToBeTargetError | No control could be made the target.
+:::
+
+:::{c}
+extern pascal Handle MakeNextCtlTarget ();
+:::
+::::

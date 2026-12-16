@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 671
+folio: "49-53"
+---
+
+#### KeyRecord
+
+Defines the entry and exit parameter blocks for the keystroke filter procedure for a TextEdit record. On entry to the filter procedure, TextEdit sets up this structure with the information necessary to process the keystroke. On exit, the filter procedure returns the processed keystroke and any other status information in this same structure. For complete information about the TextEdit keystroke filter procedure and the use of these fields, see “Keystroke Filter Procedure” earlier in this chapter.
+
+The `KeyRecord` for a TextEdit record resides in the appropriate `TERecord`. Figure 49-7 shows the layout of the `KeyRecord` structure.
+
+:::{record} KeyRecord layout
+:label: fig-keyrecord-layout
+- ["$00", word, theChar, ""]
+- ["$02", word, theModifiers, ""]
+- ["$04", long, theInputHandle, ""]
+- ["$08", long, cursorOffset, ""]
+- ["$0C", word, theOpCode, ""]
+:::
+
+:::{grid}
+**theChar** | Character code of the character to translate. The low-order byte of *theChar* contains the key code for the character; the high-order byte is ignored.
+**theModifiers** | On input, contains the state of the modifier keys when the character in *theChar* was generated. This is an Event Manager modifier word, as described in Chapter 7, “Event Manager,” in Volume 1 of the *Toolbox Reference*. On output, the keystroke filter procedure may change the setting of these flags.
+**theInputHandle** | On input, contains a handle to a copy of the keystroke in *theChar*.<br>On output, the keystroke filter procedure may modify the size and content of the data referred to by this handle.
+**cursorOffset** | For some operations, the keystroke filter routine sets this field with a new cursor text offset.
+:::

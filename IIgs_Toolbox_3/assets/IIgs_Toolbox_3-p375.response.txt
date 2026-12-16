@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 375
+folio: "40-33"
+---
+
+```
+Sawtooth       dc   i1'127'             ; envelope breakpoint 1
+               dc   i1'0,127'           ; increment value 1
+               dc   i1'120'             ; breakpoint 2
+               dc   i1'20,1'            ; increment 2
+               dc   i1'120'             ; sustain at 120
+               dc   i1'0,0'             ; zero increment is sustain
+segment
+               dc   i1'0'               ; release to 0 volume
+               dc   i1'60,12'           ; slowly
+               dc   i1'0,0,0'           ; pad with extra breakpoint
+               dc   i1'0,0,0'           ; increment pairs till the
+               dc   i1'0,0,0'           ; total is 8
+               dc   i1'0,0,0'
+               dc   i1'3'               ; release segment is 3rd segment
+               dc   i1'32'              ; priority increment
+               dc   i1'2,80,90,0,1,1'   ; pbrange,vibdep,vibf,spare,A,B
+               dc   i1'127,1,2,6,0,12'  ; topkey,addr,size,ctrl,pitch
+               dc   i1'127,1,2,1,0,12'  ; halt b, to be swapped in by a
+
+Square         dc   i1'127'             ; envelope breakpoint 1
+               dc   i1'0,127'           ; increment value 1
+               dc   i1'120'             ; breakpoint 2
+               dc   i1'20,1'            ; increment 2
+               dc   i1'120'             ; sustain at 120
+               dc   i1'0,0'             ; zero increment is sustain
+segment
+               dc   i1'0'               ; release to 0 volume
+               dc   i1'60,12'           ; slowly
+               dc   i1'0,0,0'           ; pad with extra breakpoint
+               dc   i1'0,0,0'           ; increment pairs till the
+               dc   i1'0,0,0'           ; total is 8
+               dc   i1'0,0,0'
+               dc   i1'3'               ; release segment is 3rd segment
+               dc   i1'32'              ; priority increment
+               dc   i1'2,80,90,0,1,1'   ; pbrange,vibdep,vibf,spare,A,B
+               dc   i1'127,3,2,6,0,12'  ; topkey,addr,size,ctrl,pitch
+               dc   i1'127,3,2,1,0,12'  ; halt b,to be swapped in by a
+```

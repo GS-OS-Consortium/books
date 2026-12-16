@@ -1,0 +1,47 @@
+---
+title: ""
+pdf_page: 600
+folio: "48-24"
+---
+
+```
+CloseButP320
+            dc.w       3                              ;item #
+            dc.w       72,165,84,265                  ;drect
+            dc.w       ButtonItem                     ;type of item
+            dc.l       CloseStr                       ;item descriptor
+            dc.w       0,0                            ;item value & bit flags
+            dc.l       0                              ;color table ptr (nil is default)
+
+
+NextButP320
+            dc.w       4                              ;item #
+            dc.w       15,165,27,265                  ;drect
+            dc.w       ButtonItem                     ;type of item
+            dc.l       DriveStr                       ;item descriptor
+            dc.w       0,0                            ;item value & bit flags
+            dc.l       0                              ;color table ptr (nil is default)
+
+
+CancelButP320
+            dc.w       5                              ;item #
+            dc.w       111,165,123,265                ;drect
+            dc.w       ButtonItem                     ;type of item
+            dc.l       CancelStr                      ;item descriptor
+            dc.w       0,0                            ;item value & bit flags
+            dc.l       0                              ;color table ptr (nil is default)
+
+
+ScrollP320
+;
+; Special Note: Unlike Scroll item in Get, Scroll is never used
+;   in Put, since there is not a multifile Put call.
+;
+
+            dc.w       6                              ;item # (dummy item)
+            dc.w       00,00,00,00                    ;drect
+            dc.w       UserItem                       ;type
+            dc.l       0                              ;item descriptor
+            dc.w       0,0                            ;item value and bit flags
+            dc.l       0                              ;color table
+```

@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 88
+folio: "28-28"
+---
+
+::::{routine} $2A10 GetCtlID
+Returns the `ctlID` field from the control record of a specified control. The `ctlID` field is an application-defined tag for a control. Your application can use this field in many ways. For example, since the value of `ctlID` is known at compile time, you can construct efficient routing code for handling control messages for many different controls.
+
+Use the {call}`SetCtlID` or {call}`NewControl2` Control Manager tool call to set the `ctlID` field.
+
+If the specified control is not an extended control, the resulting ID is undefined, and an error is returned.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [long, ctlHandle, "Handle to control"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, ctlID, "ctlID for specified control"]
+- sp
+:::
+:::
+
+:::{errors}
+$1004 | noCtlError | No controls in window.
+$1007 | notExtendedCtlError | Action valid only for extended controls.
+:::
+
+:::{c}
+extern pascal Long GetCtlID(ctlHandle);
+
+Handle      ctlHandle;
+:::
+::::

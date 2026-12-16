@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 342
+folio: "39-12"
+---
+
+::::{routine} $3603 ReleaseROMResource
+This call is for use only by system firmware.
+::::
+
+::::{routine} $3003 SetInterruptState
+Copies the specified number of bytes from the input interrupt state record into the system interrupt variables. The copy always starts from the beginning of the interrupt state record. Use the {call}`GetInterruptState` call to read the system interrupt state record.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, intStateRcdPtr, "Pointer to interrupt state record"]
+- [word, bytesDesired, "Number of bytes to copy from record to system"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void SetInterruptState(intStateRcdPtr,
+                                    bytesDesired);
+
+Pointer        intStateRcdPtr;
+Word           bytesDesired;
+:::
+::::

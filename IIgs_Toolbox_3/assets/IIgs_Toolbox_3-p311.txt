@@ -1,0 +1,20 @@
+3   miSetFreq Sets the frequency for the MIDI time-stamp clock. The arg parameter
+              contains the numberof clock ticks to be processed per second. Valid
+                values lie in the range from 1 to 65,535; a 0 value specifies the default
+                setting (13,160 ticks per second).
+                The clock frequency affects the rate of playback. Unless you intend to
+                vary the tempo during playback, be carefulto set the clock frequency to
+                the same value that was used when the sequence was recorded.
+                See the MidilInfo call for information about how to read the current
+                clock frequency and value.
+                Errors
+
+                $2009      miBadFreqErr Unableto set MIDI clock to the specified
+                                                frequency (use the MidiInfo toolcall to
+                                                get the currentvalue).
+
+
+
+
+                                                              Chapter 38 MIDI ToolSet       38-35
+

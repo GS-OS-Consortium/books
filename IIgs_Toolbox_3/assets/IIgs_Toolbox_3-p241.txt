@@ -1,0 +1,42 @@
+New Memory Managercalls
+
+The new Memory Managercall RealFreeMemis designed to provide accurate
+information about available memory. Other new Memory Managercalls support the out-
+of-memory queue.
+
+
+
+AddToOOMQueue                           $0C02
+
+Adds the specified out-of-memory routine to the head of the out-of-memory queue. The
+input routine pointer should contain the address of the routine headerblock.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -       headerPtr       -           Long—Pointer to out-of-memory routine
+                                            <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |       <—SP
+
+
+Errors                   $0381            invalidTag              Correct signature value not found
+                                                                  in header.
+
+C                       extern pascal void AddToOOMQueue (headerPtr) ;
+
+                        Pointer             headerPtr;
+
+
+
+
+                                                              Chapter 36 Memory Manager Update        369
+

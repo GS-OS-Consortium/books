@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 703
+folio: "49-85"
+---
+
+::::{routine} $0C22 TEGetText
+Returns the text from a TextEdit record, including the style information associated with that text. Your program specifies the TERecord for the record in question, the format of the returned text, and buffers to receive the text and style data. `TEGetText` places the text in the return buffer in the format requested by your program; style information is returned in a `TEFormat` structure.
+
+In addition, `TEGetText` returns a value indicating the total length of the text in the TextEdit record. This value represents the number of bytes of text in the record, not the number of bytes loaded into the return buffer. If the return buffer is too small to receive all the record text, `TEGetText` returns a `teBufferOverflow` error. This error is also returned if the text is too large to be returned in the specified format (for example, the record contains 300 text characters and your program requested an output Pascal string).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, bufferDescriptor, "Format of text returned at bufferRef"]
+- [long, bufferRef, "Reference to the output text buffer"]
+- [long, bufferLength, "Length of the buffer referred to by bufferRef"]
+- [word, styleDescriptor, "Type of reference stored in styleRef"]
+- [long, styleRef, "Reference to buffer for TEFormat structure defining style"]
+- [long, teH, "Handle of TERecord in memory; NIL for active record"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, textLength, "Total length of all text in record"]
+- sp
+:::
+:::
+::::

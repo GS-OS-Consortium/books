@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 702
+folio: "49-84"
+---
+
+:::{record} commonStyle
+- ["$0", word, commonFlag, "Flag indicating which portions of the common style record pointed to<br>by commonStylePtr are relevant."]
+- ["2", word, Reserved, "bits 15–6 Will be set to 0."]
+- ["4", word, fUseFont, "bit 5 Indicates whether the font family defined by the<br>font ID field of the common style record is valid.<br>0 = Font family not valid<br>1 = Font family valid"]
+- ["$6", word, fUseSize, "bit 4 Indicates whether the font size defined by the<br>font ID field of the common style record is valid.<br>0 = Font size not valid<br>1 = Font size valid"]
+- ["8", word, fUseForeColor, "bit 3 Indicates whether the foreColor field of the<br>common style record is valid.<br>0 = Foreground color not valid<br>1 = Foreground color valid"]
+- ["10", word, fUseBackColor, "bit 2 Indicates whether the backColor field of the<br>common style record is valid.<br>0 = Background color not valid<br>1 = Background color valid"]
+- ["12", word, fUseUserData, "bit 1 Indicates whether the userData field of the<br>common style record is valid.<br>0 = User data not valid<br>1 = User data valid"]
+- ["14", word, fUseAttributes, "bit 0 Indicates whether the attributes defined by the<br>font ID field of the common style record are valid.<br>0 = Font attributes not valid<br>1 = Font attributes valid"]
+:::

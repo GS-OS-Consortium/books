@@ -1,0 +1,17 @@
+---
+title: ""
+pdf_page: 466
+folio: "44-10"
+---
+
+To add an undo capability to the paint bucket, specify a different destination, as in Figure 44-5.
+
+:::{figure} figures/paint-bucket-tool-with-undo.png
+:label: fig-paint-bucket-tool-with-undo
+Paint bucket tool with undo
+:::
+
+For this operation, use the following call parameter values:
+
+**destMode** portion of **resMode** | %0000 (copy source to destination)
+**patternPtr** | Pointer to fill color or pattern

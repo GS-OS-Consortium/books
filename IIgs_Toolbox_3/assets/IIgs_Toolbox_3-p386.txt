@@ -1,0 +1,41 @@
+SeqStatus           $061A
+
+Returns a Boolean flag indicating whether or not the Note Sequenceris active. If the tool
+set is active, the flag is TRUE (nonzero); otherwise, it is FALSE (zero).
+
+
+@ Note: If your program issuesthis call in assembly language,initialize the result space on
+     the stack to NIL. Upon return from SeqSt atus, your program need only check the
+     value of the returned flag. If the Note Sequenceris not active, the returned value will
+     be FALSE (NIL).
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+              Space                 Word—Spacefor result
+                                    <—SP
+
+Stack after call
+
+
+        Previous contents
+
+            activeFlag               Word—Boolean; TRUE if Note Sequenceris active
+                                     <—SP
+
+
+
+ Errors                  None
+
+ C                       extern pascal Boolean SeqStatus();
+
+
+
+
+  4044     Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 327
+folio: "38-51"
+---
+
+::::{routine} $0E20 MidiWritePacket
+Queues the specified MIDI packet into the MIDI Tool Set's output buffer. If the packet is successfully written to the output buffer, this call returns the number of bytes written. If the buffer is too full to accommodate the packet, {call}`MidiWritePacket` returns 0. For more information on MIDI packets, see "MIDI Packet Format" earlier in this chapter.
+
+The {call}`MidiWritePacket` call returns within one-fiftieth of a second, but the output process waits until the MIDI clock value is equal to or greater than the output packet's time-stamp before sending it. Your program should issue this call before starting the MIDI output process (with the `miStartOutput` function of the {call}`MidiControl` tool call).
+
+In packet mode, {call}`MidiWritePacket` assumes that only complete MIDI commands are passed to it and that the first byte of each packet is a MIDI status byte. The MIDI Tool Set uses these assumptions to track NoteOn and NoteOff commands. In raw mode the MIDI Tool Set makes no attempt to track NoteOn and NoteOff commands. For this reason, the intelligent NoteOff function provided in {call}`MidiControl` will not work, and packets may contain complete, partial, or multiple MIDI commands. In either mode the MIDI Tool Set omits the MIDI status byte unless its value has changed since the last one was transmitted. You can, however, disable running status transmission entirely by using the {call}`MidiControl` call.
+
+If the MIDI clock is stopped, then all packets with a time-stamp less than or equal to the value of the clock are immediately transmitted, and all packets with a value greater than the clock remain in the buffer unless the clock is restarted and its value becomes greater than that of the time-stamps.
+
+Two special time-stamp values override normal output buffer processing, irrespective of MIDI clock state. Any packet with a time-stamp of 0 is written immediately upon reaching the head of the output buffer. Any packet with a negative time-stamp value is considered to be a real-time command, and the packet is inserted at the head of the output queue for immediate transmission. Note that MIDI real-time messages may be transmitted in the middle of non-real-time MIDI messages.
+
+The MIDI Tool Set routines do not sort the packets in the output buffer; therefore, a packet at the head of the output queue can delay transmission of any packets behind it that have earlier time-stamp values.
+::::

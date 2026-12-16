@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 219
+folio: "34-3"
+---
+
+:::{record} LineEdit edit record (new layout)
+:label: fig-lineedit-edit-record-new-layout
+- ["$00", long, leLineHandle, "Handle to text"]
+- ["$04", word, leLength, "Integer; current text length"]
+- ["$06", word, leMaxLength, "Integer; maximum text length"]
+- ["$08", four words, leDestRect, "Rectangle—Destination rectangle"]
+- ["$10", four words, leViewRect, "Rectangle—View rectangle"]
+- ["$18", long, lePort, "Pointer to GrafPort"]
+- ["$1C", word, leLineHite, "Integer; used for highlighting"]
+- ["$1E", word, leBaseHite, "Integer; used for drawing text"]
+- ["$20", word, leSelStart, "Integer; used for start of selection range"]
+- ["$22", word, leSelEnd, "Integer, used for end of selection range"]
+- ["$24", word, leActFlg, "Reserved for internal use"]
+- ["$26", word, leCarAct, "Reserved for internal use"]
+- ["$28", word, leCarOn, "Reserved for internal use"]
+- ["$2A", long, leCarTime, "Reserved for internal use"]
+- ["$2E", long, leHiliteHook, "Pointer to highlight routine"]
+- ["$32", long, leCaretHook, "Pointer to caret routine"]
+- ["$36", word, leJust, "Justification control word"]
+- ["$38", word, lePWChar, "Password field screen echo character"]
+:::
+
+**leMaxLength** Indicates the maximum text length allowed in the LineEdit field. Valid values range from 1 to 255. The high-order bit governs whether the field is a password field. If the bit is set to 1, then the field is a password field, and user input is echoed with character values specified by the contents of the `lePWChar` field.
+
+**lePWChar** Defines the character to be echoed in password fields. This field contains the ASCII code for the echo character in its low-order byte. The default system value is the asterisk (\*).

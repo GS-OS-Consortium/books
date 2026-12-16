@@ -1,0 +1,38 @@
+1     miStartClock
+                     Allocates a DOC generator, writes consecutive values from $01 through
+                     $FF into thefirst page of the DOC RAM,andstarts the clock. By default,
+                     the clock starts counting at 0. If the application stops the clock and
+                     restarts it, the clock starts with the same value it had whenit stopped,
+                     unless the value is changed with an miSetClock call. Note that only the
+                     high-order 3 bytes are preserved; the low-order byte always starts at $01.
+                     You should call mistartClock before miStart Inputif you are using
+                     time-stamps.
+
+                     Start the MIDI clock before starting to receive or transmit MIDI data.
+                     The process ofstarting the clock is time-consuming and disables
+                     interrupts, and MIDI data could belostif the clock is started while the
+                     application is receiving a MIDI transmission. The Sound Tool Set and the
+                     Note Synthesizer must be loaded andstarted up before this call is issued.
+
+                     Errors
+
+                     $0810          noDOCFndErr No DOC or DOC RAM was found.
+                     $1921          nsNotAvail No DOC generator wasavailable.
+                     $1923          nsNotInit   The Note Synthesizer was notstarted.
+
+2       miStopClock
+                     Stops the MIDI time-stamp clock and releases the DOC generatorandits
+                      associated RAM for use by the Note Synthesizer. The MIDItools
+                      time-stamp MIDI data received while the clock is stopped with the value
+                      of the stopped clock in the high-order 3 bytes, and the low-order byte
+                      set to $00. The MIDItools will not send any output packets with
+                      time-stamps greater than the value of the stopped clock until the clock is
+                      restarted or reset.
+
+                      Errors        None
+
+
+
+
+    38-34   Apple IIGs Toolbox Reference, Volume 3
+

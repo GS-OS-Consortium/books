@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 238
+folio: "36-6"
+---
+
+### Out-of-memory routine example
+
+The following code example has two parts: the first shows how your application can install a routine in the out-of-memory queue; the second is a sample out-of-memory routine.
+
+```
+                pha                             ; room for result
+                pha
+                PushLong #$4000                 ; size of handle
+                PushWord MyID                   ; my application's ID
+                PushWord #0                     ; no bits set, unlocked and movable
+                PushLong #0                     ; address (not used)
+                _NewHandle
+                PullLong ResvHand               ; and pull off the reserve handle
+
+                PushLong #MyOOMRtn              ; address of the OOM header
+                _AddToOOMQueue
+
+                stz OOMFlag                     ; zero our low-memory indicator
+```
+
+Note that this application maintains the `OOMFlag` field in its global storage area.

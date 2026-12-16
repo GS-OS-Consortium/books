@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 533
+folio: "45-61"
+---
+
+::::{routine} $0A1E OpenResourceFile
+Opens a specified resource file, making it the current file, and returns a unique file ID to the calling program. Your program specifies the class 1 GS/OS pathname to the desired resource file. The Resource Manager loads the resource map into memory, along with any resources marked to be preloaded (resPreLoad flag is set to 1 in the attributes word for the resource).
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, Space, "Space for result"]
+- [word, openAccess, "File access"]
+- [long, resourceMapPtr, "Pointer to resource map in memory"]
+- [long, fileName, "Pointer to GS/OS class 1 pathname of resource file"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, fileID, "ID of open resource file"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E06 | resNotFound | Specified resource not found.
+$1E09 | resNoUniqueID | No more resource IDs available.
+$1E0B | resSysIsOpen | System resource file is already open.
+GS/OS errors | | Returned unchanged (EOF if empty fork).
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal Word OpenResourceFile (openAccess,
+            resourceMapPtr, fileName);
+
+Word        openAccess;
+Pointer     resourceMapPtr, fileName;
+:::
+::::

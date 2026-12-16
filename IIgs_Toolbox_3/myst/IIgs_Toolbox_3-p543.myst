@@ -1,0 +1,42 @@
+---
+title: SetResourceID
+pdf_page: 543
+folio: "45-71"
+---
+
+::::{routine} $1A1E SetResourceID
+Changes the ID of a resource to a new value. Your program specifies the type and current ID of the resource to be changed.
+
+If your program changes the ID value of a resource, it should not mark the resource as changed. The Resource Manager automatically tracks these changes.
+
+Parameters
+
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, newID, "New ID of resource"]
+- [word, resourceType, "Type of resource to find"]
+- [long, currentID, "Current ID of resource to find"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+
+:::{errors}
+$1E05 | resDupID | Specified resource ID is already in use.
+$1E06 | resNotFound | Specified resource not found.
+:::
+
+:::{c}
+extern pascal void SetResourceID (newID, resourceType, currentID);
+
+Long            newID, currentID;
+Word            resourceType;
+:::
+::::

@@ -1,0 +1,33 @@
+Figure 44-6 shows a more complex example,illustrating the “from-the-inside” lasso tool.
+
+
+a     Figure 44-6 Implementing a “from-the-inside” lasso tool with SeedFill
+
+
+
+
+         SPR SELO
+    Source image   Computed          Write pattern          Destination image            Destination is now
+                   SeedFill shape    was-l; this            containing anything          a 1’s active mask
+                                     indicates all 1’s_     it will be preinitialized)
+
+
+
+
+For this operation, use the following call parameter values:
+destModeportion of resMode          %0010 (clear destination to 0’s before drawing)
+patternPtr                          $FFFFFFFF(useall 1’s pattern when drawing to
+                                    destination)
+This call does not perform automatic scaling; therefore, the source and destination
+rectangles must be of equal size. In addition, note thatthefill is not clipped to the current
+port and that the resulting image cannot be stored into a QuickDrawII picture.
+
+
+ZA Important          Your application must word-align both the source and destination
+                      rectangles to ensure an accuratefill. a
+
+
+
+
+                                                          Chapter 44 QuickDraw II Auxiliary Update 44.11
+

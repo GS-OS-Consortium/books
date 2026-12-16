@@ -1,0 +1,35 @@
+---
+title: ""
+pdf_page: 361
+folio: "40-19"
+---
+
+### incRegister command
+
+Increments the value of the specified register.
+
+:::{grid}
+cmd | 8
+chord | 1
+val1 | Low 3 bits contain the register number
+n | 0
+val2 | 0
+res | 0
+trk | 0
+d | 0
+:::
+
+### setRegister command
+
+Sets the specified register to the specified value.
+
+:::{grid}
+cmd | 6
+chord | 1
+val1 | Low 3 bits contain the register number<br>High 4 bits contain the value
+n | 0
+val2 | 0
+res | 0
+trk | 0
+d | 0
+:::

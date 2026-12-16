@@ -1,0 +1,12 @@
+openAccess       Contains GS/OSfile access privileges for the resource file. See the
+                 GS/OS Reference for more information.
+
+resourceMapPtr   To open resourcefile on disk, set this field to NIL. If the mapis in
+                 memory, loadthis field with a pointer to that map. In this case, the
+                 Resource Manager opensthefile that is already in memory.
+
+
+
+
+ 4562   Apple Ilcs Toolbox Reference, Volume 3
+

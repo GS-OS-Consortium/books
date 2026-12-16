@@ -1,0 +1,13 @@
+tmUpdate              bit 1       Controls whether TaskMaster handles update events.
+                                  0 = Do not handle update events
+                                  1 = Handle update events
+tmMenukey             bit 0       Controls whether TaskMaster calls MenuKey to
+                                  handle key equivalents for menu commands.
+                                  0 = Do not call Menukey
+                                  1 = Call Menukey
+
+
+
+
+52-20   Apple IIGs Toolbox Reference, Volume 3
+

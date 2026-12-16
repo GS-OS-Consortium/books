@@ -1,0 +1,46 @@
+3         miSetOutBuf
+                             Sets the MIDI output buffer. The avg parameter contains a pointer to a
+                            6-byte record. The fields of this record are
+
+    S00            bufSize        l      Word—Sizeof output buffer (in bytes)
+    S02
+                                  | iJ
+          1 |      bufPtr                Long—Pointerto buffer
+
+
+
+
+                            If the bufPtr parameteris set to 0, the MIDI Tool Set will allocate the
+                            output buffer. If the bufSize parameteris set to 0, the MIDI Tool Set
+                            will allocate a buffer 8 KB in size. Note that these parameters are
+                            independent; your program mayseteither one of them to 0.If the
+                            application allocates the buffer, it must be nonpurgeable, must be in a
+                            fixed location, and must not cross bank boundaries. The size must be
+                             greater than or equalto 32 bytes and less than or equal to 32 KB.
+
+                             Errors
+
+                             $2002       miArrayErr                Array was an invalid size.
+                             Memory Managererrors                  Returned unchanged.
+
+4         miStartInput
+                             Starts an interrupt-driven process that reads MIDI data into the MIDI
+                             Tool Set’s input buffer. Data being received whenthis call is madeis
+                             discarded until the first MIDI status byte is received. An application can
+                             retrieve this data with a MidiReadPacket call. The arg parameter
+                             contains the address of a service routine to be called whenthefirst
+                             packetis available in a previously empty input buffer. The system will call
+                             the service routine immediately if a complete MIDI packetis available in
+                             the input buffer whenthis functionis called. A value of 0 disables this
+                             service routine.
+
+                             Errors
+
+                             $2007             miNoBufErr          No buffer allocated.
+                             $200C             miNoDevErr          Nodevice driver loaded.
+
+
+
+
+    38-38       Apple IIGs Toolbox Reference, Volume 3
+

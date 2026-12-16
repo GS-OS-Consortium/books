@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 538
+folio: "45-66"
+---
+
+:::{errors}
+$1E0D | resDiffConverter | Another converter already logged<br>in for this resource type.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void ResourceConverter(converterProc,
+                resourceType, logFlags);
+
+Pointer         converterProc;
+Word            resourceType, logFlags;
+:::
+
+**logFlags:** Specifies whether to log the converter routine into or out of its list,<br>and specifies which list (application or system) to access.
+**Reserved** bits 15–2 Must be set to 0.
+**list** bit 1 Indicates which routine list to access.<br>0 = Application converter list<br>1 = System converter list
+**action** bit 0 Specifies action to take.<br>0 = Log routine out of list<br>1 = Log routine into list

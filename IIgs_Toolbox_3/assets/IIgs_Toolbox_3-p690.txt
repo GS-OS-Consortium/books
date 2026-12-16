@@ -1,0 +1,43 @@
+TECompactRecord                         $2822
+
+Compressesall the TextEdit data structures in a specified TextEdit record.
+TECompact Recordreclaims space used for deleted lines andstyle items andforstyles
+that are no longer referenced from thetext. Althoughthis call may be issued by any
+application that uses TextEdit, it is intended to be used from within an out-of-memory
+routine (see Chapter 36, “Memory Manager Update,” in this book for information about
+out-of-memory routines and the out-of-memory queue).
+Note that your program may not pass a NIL TextEdit record handle to this tool call.
+
+Parameters
+
+Stack beforecall
+
+
+            Previous contents
+
+        -         teH           -         Long—Handle of TERecord to compact
+                                          <—SP
+
+Stack after call
+
+
+    | Previous contents |
+    |                               |     <—SP
+
+
+Errors                   $2202          teNot Started             TextEdit has not beenstarted.
+                         $2203          teInvalidHandle           The teH parameter does notrefer
+                                                                  to a valid TERecora.
+                         Memory Managererrors                     Returned unchanged.
+
+C                        extern pascal void TECompactRecord (teH) ;
+
+                         Long             teH;
+
+teH                      The TextEdit record for the operation.
+
+
+
+
+49-72         Apple Ics Toolbox Reference, Volume 3
+

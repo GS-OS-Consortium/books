@@ -1,0 +1,35 @@
+StyleiItem
+
+The TEFormatstructure contains an array of StyleItem substructures, which define the
+text characters that use a particular style. Each elementof this array refers to the style
+information for a series of characters. Taken consecutively, the array of StyleItem
+structures completely defines the styles for the entire record. Figure 49-8 shows thelayout
+of the st yleItem structure.
+
+
+ws Figure 49-8 styleiItem layout
+
+
+ $00 +                      4
+       —     length         =   Long
+
+
+ $04   —                    —
+
+       —     offset             Long
+
+
+
+
+length                The total numberof text characters that use this style. These
+                      characters begin where the previous St yleItenmleft off. A value of
+                      $FFFFFFFF indicates an unusedentry.
+offset                Offset, in bytes, into theStyleList array to the TEStyle record
+                      defining the characteristics of the style in question. The styleList
+                      array is stored in the TEFormat record.
+
+
+
+
+                                                                Chapter 49 TextEdit Tool Set   49-55
+

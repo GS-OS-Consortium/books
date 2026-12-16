@@ -1,0 +1,43 @@
+a   Table 51-2 Tool set dependencies[continued]
+
+Tool set and number              Dependencies
+
+List Manager (#28)               Tool Locator (#01)
+                                  Memory Manager(#02)
+                                  Miscellaneous ToolSet (#03)
+                                  QuickDraw II (#04)
+                                  Event Manager (#06)
+                                  Window Manager(#14)
+                                  Menu Manager(#15)
+                                  Control Manager (#16)
+Audio Compression and Expansion (ACE) (#29)
+                              Tool Locator (#01)
+                              Memory Manager(#02)
+Resource Manager(#30)         Tool Locator (#01)
+MIDI Tool Set (#32)              Tool Locator (#01)
+                                  Memory Manager(#02)
+                                  Miscellaneous ToolSet (#03)
+                                  Sound Tool Set (#08)
+                                  Note Synthesizer (#25)        (For time-stamping only)
+
+
+@ Note: The MIDI Tool Set requires the Note Synthesizer to support the MIDI clock
+  feature. If you are not using the MIDI clock, the Note Synthesizer is not required.
+
+TextEdit Tool Set (#34)           Tool Locator (#01)            Version $0300
+                                  Miscellaneous Tool Set (#03) Version $0300
+                                  QuickDraw II (#04)            Version $0300
+                                  Event Manager (#06)           Version $0300
+                                  Window Manager (#14)          Version $0300
+                                  Menu Manager(#15)             Version $0300
+                                  Control Manager (#16)        Version $0300
+                                  QuickDraw II Auxiliary (#18) Version $0206
+                                  Scrap Manager (#22)          Version $0104
+                                  Font Manager(#27)            Version $0204
+                                  Resource Manager (#30)        Version $0100
+
+
+
+
+51-12     Apple IIGS Toolbox Reference, Volume 3
+

@@ -1,0 +1,14 @@
+StartInts           $131A
+
+Enables interrupts. Use this call to restore normal functioningafter a call to StopInts.
+
+Parameters          This call has no input or output parameters. The stack is unaffected.
+Errors               None
+
+C                    extern pascal StartInts();
+
+
+
+
+    40-52   Apple IIGs Toolbox Reference, Volume 3
+

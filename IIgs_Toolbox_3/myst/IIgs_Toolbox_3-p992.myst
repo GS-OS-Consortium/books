@@ -1,0 +1,36 @@
+---
+title: ""
+pdf_page: 992
+folio: "G-56"
+---
+
+```
+resource rControlTemplate (TextEdit2) {
+       TextEditl,                      /* control id */
+       {110,4,150,460},                /* control rectangle */
+       EditTextControl { {             /* control type */
+              0x0000,                  /*   flag */
+              fCtlCanBeTarget+fCtlWantEvents+fCtlProcRefNotPtr,
+                                       /* more flags */
+              0,                       /* ref con */
+              fSmartCutPaste+fTabSwitch+fDrawBounds,
+                                       /* text flags */
+              {OxFFFF, OxFFFF, OxFFFF, OxFFFF},
+                                       /* indent rect */
+              OxFFFFFFFF,              /* vert bar */
+              0,                       /* vert amount */
+              0,                       /* hor bar */
+              0,                       /* hor amount */
+              0,                       /* style ref */
+              dataIsTextBlock+RefIsResource*8,
+                                       /* text descriptor */
+              TextEdit2,               /* text ref */
+              0                        /* text length */
+       }};
+};
+
+/* The static text for List window */
+resource rText (TextEdit2) {
+       "More text. Will it tab?"
+};
+```

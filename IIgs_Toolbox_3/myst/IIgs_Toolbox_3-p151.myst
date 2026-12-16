@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 151
+folio: "28-91"
+---
+
+:::{grid}
+**ctlColor** | This field contains a reference to the color table to use when the control is drawn. If the field is set to NIL, the Control Manager uses a default color table defined by the control’s definition procedure. Otherwise, `ctlColor` references which color table to use by a pointer, handle, or resource ID. Bits 2 and 3 of `ctlMoreFlags` usually allow the Control Manager to discriminate between these different data types.
+**ctlReserved** | This space is reserved for use by the control definition procedure. In some cases, the use is prescribed by the system. For example, keyboard equivalent information is stored here for controls that support keyboard equivalents.
+**ctlID** | This field may be used by the application to provide a straightforward mechanism for keeping track of controls. The control ID is a value assigned by your application with the `ID` field of the control template used to create the control. Your application can use the ID, which has a known value, to identify a particular control.
+**ctlMoreFlags** | This field contains bit flags that provide additional control information needed for new-style controls (those created with {call}`NewControl2`). You can use the {call}`GetCtlMoreFlags` Control Manager call to read the value of this field from a specified control record. Use the {call}`SetCtlMoreFlags` call to change the value.
+:::
+
+The Control Manager uses the high-order byte to store its own control information. The control definition procedure uses the low-order byte to define reference types.
+
+The defined Control Manager flags are
+
+:::{grid}
+fCtlTarget | $8000 | If this flag is set to 1, this control is currently the target of any typing or editing commands.
+fCtlCanBeTarget | $4000 | If this flag is set to 1, this control can be made the target control.
+fCtlWantEvents | $2000 | If this flag is set to 1, then this control can be called when events are passed via the {call}`SendEventToCtl` Control Manager call. Note that if the `fCtlCanBeTarget` flag is set to 1, this control receives events sent to it regardless of the setting of this flag.
+:::

@@ -1,0 +1,42 @@
+TaskMasterDA                 S5FOE
+
+This call is the TaskMaster entry point for desk accessories. Your program passes event
+information obtained from the Desk Manager.
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+              Space                  Word—Spacefor result
+            eventMask                Word—Not used
+
+    —-       taskRecPtr      -       Long—Pointer to extended task record
+                                     <—SP
+
+Stack after call
+
+
+         Previous contents
+
+             taskCode                Word—TaskMaster result code
+                                     <—S§P
+
+
+
+
+Errors                  None
+
+C                       extern pascal Word TaskMasterDA (eventMask,
+                                     taskRecPtr);
+                                     Pointer        taskRecPtr;
+
+
+                        Word         eventMask;
+
+
+
+
+5248       Apple Ics Toolbox Reference,Volume 3
+

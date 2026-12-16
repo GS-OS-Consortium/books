@@ -1,0 +1,38 @@
+1         miSetErrvVvec
+                           Sets the real-time error vector. The avg parametercontains the address of
+                          a service routine in the application. The MIDI ToolSetcalls this routine
+                          in the event of a MIDI real-time error. A value of 0 in the parameter
+                          disables the service routine. See “MIDI Tool Set Service Routines” earlier
+                          in this chapter for more information on the real-time error routine.
+                          Errors         None
+
+2     miSetInBuf
+                          Sets the MIDI input buffer. The arg parameter contains a pointer to a
+                          6-byte record. The fields of this record are
+
+
+    $00         bufSize         — Word—Sizeofinput buffer (in bytes)
+    $02
+                 bufPtr         —| Long—Pointer to buffer
+
+
+
+
+                          If the bufPtx parameter is set to 0, the MIDI ToolSet will allocate the
+                          input buffer. If the bufSize parameteris set to 0, the MIDItools will
+                          allocate a buffer 8 KB in size. Note that these parameters are
+                          independent; your program mayseteither one of them to 0.If the
+                          application allocates the buffer, it must be nonpurgeable, must exist in a
+                          fixed location, and must not cross bank boundaries. The size must be
+                      greater than or equal to 32 bytes and less than or equal to 32 KB.
+
+                      Errors
+
+                      $2002       miArrayErr                Array was aninvalid size.
+                      Memory Managererrors                  Returned unchanged.
+
+
+
+
+                                                                          Chapter 38 MIDI Tool Set     38-37
+

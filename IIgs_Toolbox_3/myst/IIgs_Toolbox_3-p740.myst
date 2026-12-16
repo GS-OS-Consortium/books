@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 740
+folio: "49-122"
+---
+
+*fSwitchAttributes*
+                      bit 0        Controls attribute switching.
+                                   0 = Perform no attribute switching
+                                   1 = If the entire selection contains the font attributes
+                                   specified by the `TEStyle` structure `fontID` field,
+                                   these attributes are removed from the selection;
+                                   otherwise, the specified attributes are added to
+                                   those already defined for the selection (note that the
+                                   attributes are considered together, not individually)
+
+:::{note}
+The `fReplaceAttributes` and `fSwitchAttributes` flags are mutually exclusive. If both flags are set to 1, `TEStyleChange` returns a `teInvalidFlag` error code.
+:::
+
+*stylePtr*          Pointer to a formatted `TEStyle` structure containing the style
+                  elements that are to be applied to the current selection. The *flags*
+                  parameter indicates which portions of this `TEStyle` structure
+                  contain valid data.
+
+*teH*               The TextEdit record for the operation. If your program specifies a
+                  `NIL` value, TextEdit works with the target TextEdit record. If there is
+                  no target record, TextEdit does nothing and returns immediately to
+                  your program.

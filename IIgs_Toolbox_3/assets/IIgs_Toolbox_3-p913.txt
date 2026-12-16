@@ -1,0 +1,37 @@
+Control Manager
+
+The following sections correct errors or omissions in Chapter 4, “Control Manager,” in
+Volume1 of the Toolbox Reference.
+
+
+
+Error corrections
+
+This section documents errors in Chapter4, “Control Manager,” in Volume 1 of the Toolbox
+Reference.
+ws The color table for the size box control in the Toolbox Reference is incorrect. The
+   correct table follows, with new information in boldface.
+     growOutline                   word             Outline color
+                                                    Bits 15-8        = zero
+                                                    Bits 7-4         = outline color
+                                                    Bits 3-0         = Zero
+     growNorBack                   word             Color ofinterior when not highlighted
+                                                    Bits 15-8        = Zero
+                                                    Bits 7-4         = background color
+                                                    Bits 3-0        = icon color
+     growSelBack                  word              Color of interior when highlighted
+                                                    Bits 15-8       = zero
+                                                    Bits 7-4         = background color
+                                                    Bits 3-0         = icon color
+a This description on page 4-76 of the Toolbox Reference, in the section about the
+  SetCt1Paramscall, is misleading: “Sets new parameters to the control’s definition
+  procedure.”In fact, the call does not set the parameters directly. Rather, it sends the
+   new parametersto the control’s definition procedure. In this way, SetCt1Params is
+   unlike SetCt1Value, whichactually sets the appropriate value in the control record
+   and then passesthe value to the definition procedure.
+
+
+
+
+                                                                    Appendix F DeltaGuide   F-5
+

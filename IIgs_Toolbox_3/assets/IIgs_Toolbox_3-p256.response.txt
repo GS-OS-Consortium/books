@@ -1,0 +1,20 @@
+---
+title: ""
+pdf_page: 256
+folio: "37-12"
+---
+
+:::{figure} figures/type-2-pop-up-menu.png
+:label: fig-37-6
+Type 2 pop-up menu
+:::
+
+By dragging over the scroll indicator, the user can eventually scroll into view all menu items that will fit on the screen, regardless of the menu's proximity to the top or bottom of screen.
+
+#### How to use pop-up menus
+
+Your application can define pop-up menus in two ways, as controls or menus.
+
+If your application defines its pop-up menus as controls, using the {call}`NewControl2` Control Manager tool call, then drawing, updating, resizing, and tracking are all handled by {call}`TaskMaster` and {call}`TrackControl` automatically. {call}`TaskMaster` also deals with any keystroke equivalents you have defined. See Chapter 28, "Control Manager Update," for details on how to create a pop-up control template and invoke {call}`NewControl2`.
+
+By contrast, if your application defines its pop-up menus as menus, it gains flexibility but has more responsibility. Your application must draw the pop-up box and title, highlight the title, recognize mouse-down events in the pop-up box or title, and change the current entry in response to user choices. Your application must also deal with keystroke equivalents. Once your program detects a mouse-down event inside the pop-up box or title, it must call {call}`PopUpMenuSelect` to display the menu and track the mouse. This call returns the item ID of the selected item (0 if none is selected). Your program can use this item ID to determine which item was selected. Your program must pass this item ID to {call}`PopUpMenuSelect` the next time the user clicks in the pop-up menu.

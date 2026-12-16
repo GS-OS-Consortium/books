@@ -1,0 +1,34 @@
+rCString                 $801D
+
+Figure E-19 defines the layout of resource type rcst ring ($801D). Resourcesofthis
+type contain C strings (null-terminated character arrays).
+
+
+= Figure E-19                 C string, type rcSt ring ($801D)
+
+
+ $00 °-    stringCharacters     -: Bytes
+      Ll                      __J
+
+
+
+
+stringCharacters
+                      Array of characters; last character must be a null terminator ($00). The
+                      string may contain up to 65,535 characters, including the null
+                      terminator.
+
+
+
+
+rCtlColorTbl                           S800D
+
+Resources of this type store color tables for various tool sets. These resources do not have
+a consistent internal layout; you must construct these resources according to the needs of
+the tool set that is to use the colortable.
+
+
+
+
+E46        Apple IIGs Toolbox Reference, Volume 3
+

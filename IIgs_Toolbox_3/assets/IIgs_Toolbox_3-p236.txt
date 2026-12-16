@@ -1,0 +1,41 @@
+An out-of-memory routine must be preceded by a header formatted as shownin
+Figure 36-1.
+
+
+a Figure 36-1 Out-of-memory routine header
+
+ S00                             4
+   —             Reserved        —| Long—Usedbysystem aslink to next queue item
+
+ $04            version          — Word—Mustbe set to 0
+
+ $06            signature        — Word—Headersignature,to ensure integrity—set to SA55A
+
+
+
+
+version                     Allows the system to discriminate between current and future types of
+                            out-of-memory routines. Must beset to 0.
+signature                   Used bythe system to ensurethat the headeris well formed. The value
+                            of this field must be $A55A.
+
+The out-of-memory routine code must immediately follow the signature word.If the
+Memory Managerfinds an invalid header for any out-of-memory routine,it terminates
+with a system death error code of $0209.
+Whenthe out-of-memory routine gets control, the Memory Managerwill have formatted
+the input stack as follows:
+
+
+           Previous contents
+
+       -        Space                     Long—Spaceforresult
+       —     bytesNeeded                  Long—Numberof bytes the Memory Manager needs
+                 stage                    Word—Flag word indicating stage of low-memory condition
+       -       RTLAddr                    3 bytes—Return address
+                                          <—SP
+
+
+
+
+36-4         Apple IIGs Toolbox Reference, Volume 3
+

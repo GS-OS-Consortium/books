@@ -1,0 +1,47 @@
+TextEdit tool calls
+
+The following sections describe the TextEdit tool calls in order by call name.
+
+
+
+TEActivate                 S0QF22
+
+Makes the specified TextEdit record active—that is, makes that record the target of user
+keystrokes. TextEdit highlights the current selection or displays the caret, as appropriate.
+User editing activity now applies to this TextEdit record.
+Your application needissue this call onlyif it is managing its own TextEdit records. If your
+program uses TextEdit controls with TaskMaster, it should notissue this call; TaskMaster
+manages the control automatically.
+
+Parameters
+
+Stack before call
+
+
+             Previous contents
+
+         -         teH           -      Long—Handle of TERecord in memory
+                                        <—SP
+
+Stack after call
+
+
+     | Previous contents |
+     |                                  <—SP
+
+
+Errors                    $2202      teNotStarted                TextEdit has not beenstarted.
+                          $2203      teInvalidHandle             The teH parameter does notrefer
+                                                                 to a valid TERecord.
+
+Cc                        extern pascal void TEActivate (teH) ;
+
+                          Long          teH;
+
+|                         The TextEdit record for the operation. If your program specifies a
+                          NIL value, TextEdit works with the target TextEdit record.If there is
+                          no target record, then TextEdit does nothing and returns immediately
+                          to your program.
+
+49-68 Apple IIcs Toolbox Reference, Volume 3
+

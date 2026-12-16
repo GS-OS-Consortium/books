@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 650
+folio: "49-32"
+---
+
+**theStyleList** List of all unique styles for the text record. The TEStyle structures are embedded in the TEFormat structure at this location. Each TEStyle structure must define a unique style—there must be no duplicate style entries. To apply the same style to multiple blocks of text, you should create additional StyleItems for each block of text and make each item refer to the same style in this array.
+
+**numberOfStyles** The number of StyleItems contained in theStyles.
+
+**theStyles** Array of StyleItems specifying which styles (stored in theStyleList) apply to which text in the TextEdit record.

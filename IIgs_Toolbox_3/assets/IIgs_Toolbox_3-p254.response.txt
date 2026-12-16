@@ -1,0 +1,16 @@
+---
+title: ""
+pdf_page: 254
+folio: "37-10"
+---
+
+:::{figure} figures/figure-37-4.png
+:label: fig-37-4
+Dragging through a pop-up menu
+:::
+
+### Pop-up menu scrolling options
+
+There are two types of pop-up menus, which are distinguished by their support for scrolling: **type 1 pop-up menus** and **type 2 pop-up menus**.
+
+The Menu Manager determines the size of the rectangle in which to draw a type 1 pop-up menu according to the relative position of the current item in the menu and the window constraints of the pop-up menu (see Figure 37-5). The Menu Manager draws the pop-up menu with the current item highlighted and positioned adjacent to the menu title. The menu extends up and down only as far as is necessary to display the remaining items in each direction, and indicators as appropriate, within the boundary rectangle for the window. Therefore, with type 1 pop-up menus, it is possible to obtain a display such as that shown in Figure 37-5, in which the user can display only a single item.

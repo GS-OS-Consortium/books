@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 85
+folio: "28-25"
+---
+
+::::{routine} $3310 CMReleaseResource
+This is an entry point to the internal Control Manager routine that releases resources. You specify the resource type and ID of the resource to be released. The resource is released by marking it purgeable. See Chapter 45, “Resource Manager,” for more information on resources.
+
+Any errors result in system death.
+
+:::{important}
+Applications must never issue this call.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resourceType, "Type of resource to release"]
+- [long, resourceID, "ID of resource to release"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void CMReleaseResource (resourceType,
+                                    resourceID);
+
+Word            resourceType;
+Long            resourceID;
+:::
+<span></span>
+::::

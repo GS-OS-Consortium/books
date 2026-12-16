@@ -1,0 +1,42 @@
+NSSetUserUpdateRtn                  SOF19
+
+Sets the user update routine described under NSStart Up in “Note Synthesizer
+Housekeeping Calls” earlier in this chapter. The update routine pointer is set to the value
+passed in the updateRtn parameter, and the address of the old update routine is returned.
+If there is no user update routine whenthis call is made, it returns a NIL pointer. A NIL
+updateRtn value disables the current update routine.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -     Long—Spaceforresult
+
+    —      updateRtn        -     Long—Pointer to new update routine
+
+                                  <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    -        oldRtn         -     Long—Pointer to old update routine
+                                  <—SP
+
+
+
+Errors                 $1923     nsNotInit                  Note Synthesizer not started up.
+C                      extern pascal VoidProcPtr
+                                   NSSetUserUpdateRtn (updateRtn) ;
+
+                       Pointer     updateRtn;
+
+
+
+
+41-26     Apple IIGs Toolbox Reference, Volume 3
+

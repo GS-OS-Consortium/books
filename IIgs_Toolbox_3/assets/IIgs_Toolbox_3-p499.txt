@@ -1,0 +1,43 @@
+ Application switchers and desk accessories
+ Desk accessories and application-switching programs mustbe careful to preserve the
+ state of the Resource Managerbefore using its facilities. The Resource Managerprovides
+ tool calls that allow such programsto switch the currently active Resource Manager
+ application. The Get CurResourceApptoolcall returns the user ID of the application
+ that is currently using the Resource Manager. This call returns a special value if the Resource
+ Manageris not in use. The SetCurResourceApptool call changes the current
+application, by loading a new userID value.It is the responsibility of the application-
+switching program to use these calls.
+ In the following example, the Resource Manageris already active, and the application switcher has
+previously used the ResourceStartUptoolcall to register itself with the Resource Manager. The
+switching program mustsavethe user ID of the program that is currently using the Resource Manager
+before it issues any other Resource Managertoolcalls.
+
+
+ =e
+
+
+
+                  pha                        ;   Space for result from GetCurResourceApp
+                  GetCurResourceApp
+ re                                              Get   current   app user      ID,   save on       stack
+                  pushword myUserID          ;   Pass my user      ID to Resource Manager
+                  SetCurResourceApp
+ve                                               Switch to my resources and files
+we
+
+
+
+we
+
+
+                  SetCurResourceApp
+we                                               Restore original application user ID
+=e                                                (saved on stack after GetCurResourceApp
+-e                                                tool call)
+-—e               (return to caller)
+
+
+
+
+                                                                 Chapter 45   Resource Manager       45-27
+

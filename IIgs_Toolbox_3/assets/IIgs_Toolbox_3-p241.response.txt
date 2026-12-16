@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 241
+folio: "36-9"
+---
+
+## New Memory Manager calls
+
+The new Memory Manager call {call}`RealFreeMem` is designed to provide accurate information about available memory. Other new Memory Manager calls support the out-of-memory queue.
+
+::::{routine} $0C02 AddToOOMQueue
+Adds the specified out-of-memory routine to the head of the out-of-memory queue. The input routine pointer should contain the address of the routine header block.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, headerPtr, "Pointer to out-of-memory routine"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0381 | invalidTag | Correct signature value not found in header.
+:::
+
+:::{c}
+extern pascal void AddToOOMQueue (headerPtr) ;
+
+Pointer             headerPtr;
+:::
+::::

@@ -1,0 +1,44 @@
+Moving a sound from the Macintosh computer to the Apple Ics computer
+
+To move a digitized sound from the Macintosh computer to the Apple IIGS computer and
+play the sound, you perform the following steps:
+1. Save the sound as a pure datafile on the Macintosh computer.
+2. Transfer thefile to the Apple IIGS computer (using Apple File Exchange, for example).
+3. Filter all the 0 sample bytes outofthe file by replacing them with bytes set to $01. This
+   is very important, because the Apple IIGs computerinterprets 0 bytes as the end of a
+   sample.
+4. Load the sound into memory with GS/OScalls.
+5. Issue the FFStart Sound toolcall to play the sound. Set the freqoOffset parameter
+   to $01B7 to match the tempo at which the sound is played on the Macintosh
+   computer, assuming that you recorded the original sound at the standard Macintosh
+   sampling rate of 22 kHz.
+
+
+Sample code
+
+This assembly-language code sample demonstrates the use of the FFStart Sound toolcall.
+
+                  PushWord         chanGenType             Set generator for FFSynth
+                  PushLong         #STParamBlk             Address of param block
+                  _FFStartSound                             Start free-form synth
+
+
+ChanGenType DC.W $0201                                      Generator 2,      FFSynth
+
+
+STParamBlk        DS.L 1                                    Store the address of the
+                                                             sound in system memory here
+                  Entry            WaveSize
+WaveSize          DS.W 1                                    Store the number of pages to
+                                                             play here
+Freq              DC.W $200                                 A9 set for each sample once
+Start             DC.W $8000                                Start at beginning
+Size              DC.W $6                                   16k buffers
+Nxtwave           DC.L $0                                   No new param block
+Vol               DC.W SFF                                 Maximum volume
+
+
+
+
+F-24     Apple IIGs Toolbox Reference, Volume 3
+

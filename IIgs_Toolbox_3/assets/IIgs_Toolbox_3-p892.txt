@@ -1,0 +1,55 @@
+rStyleBlock                             $8012
+
+Figure E-30 defines the layout of resource type rSt yleBlock ($8012). Resources ofthis
+type contain TextEdit TEFormat structures, which store TextEdit style information.
+
+
+=    Figure E-30                  TextEdit style information, type rSt yleBlock ($8012)
+
+
+
+    $00            version        4    Word
+
+    $02 /                         _
+        —       rulerListLength   -; Long
+
+    $06!
+        .        theRulerList      - Array of TERuler structures
+
+    Sxx LL                      4
+        —       styleListLength -—j Long
+
+    Sxx !                          :
+        :        theStyleList      : Array of TESty1le structures
+    $xx [7
+            —   numberOfStyles    —| Long
+
+    Sxx !
+                   theStyles          : Array of StyleItem structures
+            —                         j
+
+
+
+
+version                      Version number correspondingto the layout of this TEFormat
+                             structure. The numberofthis version of the structure is $0000.
+rulerListLength
+                             The length, in bytes, of theRulerList.
+
+theRulerList                 Ruler data for the text record. The TERuler structure is embeddedin
+                             the TEFormatStructure at this location.
+
+styleListLength
+                             The length, in bytes, of thestyleList.
+
+theStyleList                 List ofall unique styles for the text record. The TESty1e structures
+                             are embedded in the TEFormatstructure at this location. Each
+                             TESty le structure must define a unique style—there must be no
+                             duplicate style entries. To apply the same style to multiple blocks of
+                             text, you should create additional st yleItems for each block of
+                             text and make eachitem referto the samestylein this array.
+
+
+
+E-62            Apple IIGs Toolbox Reference, Volume3
+

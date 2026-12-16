@@ -1,0 +1,39 @@
+Tool set startup and shutdown
+
+The Tool Locator now provides calls that automatically start and stop specified tool sets
+in the correct order. These calls, start UpTools and ShutDownTool1s, are documented
+in “New ToolLocatorCalls” later in this chapter.
+The StartUpTools call performs the following steps during startup processing:
+1. It starts the Resource Manager.
+2. It opens the resource fork for the current application in read-only mode.
+3. It obtains memory for the application’s direct page.
+4 . It starts the tools specified in the input st art Stop record; then it updates the
+   StartStop record as appropriate.
+5. It returns the Start Stop record reference tothe calling program.
+Your application mustpass this returned Start Stop record reference to
+ShutDownTool1s at tool shutdowntime.
+The StartUpTool1s call sets some tool set default values for you. If these values are not
+appropriate for your application, you should change them byissuing the appropriate tool
+calls after Start UpTools hasreturned:
+QuickDrawII                       Started with the video mode from the input
+                                  StartStop record—the QopDStartUp maxWidth
+                                  parameteris set to 160 bytes.
+QuickDraw II Auxiliary            System calls WaitCursor; your application must
+                                  change the cursor to an arrow before accepting user
+                                  input.
+Event Manager                     Queuesize set to 20, maximum mouseclampsetto
+                                  either 320 or 640, depending on the video mode
+                                  specified in the Start Stop record.
+Note Sequencer                    Update rate set to 0 (use default Note Synthesizerrate),
+                                  incrementset to 20, and interrupts have been disabled
+                                  (the system calls stopInts). Your program must use
+                                  StartInts to enable interrupts. The Note Sequencer
+                                  automatically starts the Sound Tool Set and the Note
+                                  Synthesizer if you have not included them in your
+                                  StartStop record.
+
+
+
+
+                                                            Chapter 51 Tool Locator Update   51-3
+

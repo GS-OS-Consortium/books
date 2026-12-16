@@ -1,0 +1,23 @@
+---
+title: ""
+pdf_page: 345
+folio: "40-3"
+---
+
+### Note Sequencer tool calls
+
+:::{grid}
+{call}`ClearIncr` | Sets the increment value to 0, halting the current sequence
+{call}`GetLoc` | Returns operational information about the current sequence
+{call}`GetTimer` | Returns the value of the Note Sequencer tick counter
+{call}`SeqAllNotesOff` | Switches off all notes currently playing, but does not halt the sequence
+{call}`SetIncr` | Sets the increment value
+{call}`SetInstTable` | Sets the current instrument table
+{call}`SetTrkInfo` | Assigns instruments to tracks
+{call}`StartInts` | Enables Note Synthesizer and Note Sequencer interrupts
+{call}`StartSeq` | Instructs the Note Sequencer to start playing a sequence that contains absolute addresses
+{call}`StartSeqRel` | Instructs the Note Sequencer to start playing a sequence that contains relative addresses
+{call}`StepSeq` | Increments the Note Sequencer tick counter
+{call}`StopInts` | Disables Note Synthesizer and Note Sequencer interrupts
+{call}`StopSeq` | Stops the current sequence
+:::

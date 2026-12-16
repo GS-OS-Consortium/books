@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 910
+folio: "F-2"
+---
+
+# Apple Desktop Bus
+
+The following sections correct errors or omissions in Chapter 3, “Apple Desktop Bus Tool Set,” in Volume 1 of the *Toolbox Reference*.
+
+## Error corrections
+
+The parameter table for the ReadKeyMicroData tool call ($0A09) in Volume 1 of the *Toolbox Reference* incorrectly describes the format of the `readConfig` command ($0B). The description should be as follows:
+
+:::{grid}
+| Command | dataLength | Name | Action
+| $0B | 3 | `readConfig` | Read configuration; *dataPtr* refers to a 3-byte data structure.<br>Byte | ADB keyboard and mouse addresses.<br>Low nibble = keyboard<br>High nibble = mouse<br>Byte | Keyboard layout and display language.<br>Low nibble = keyboard layout<br>High nibble = display language<br>Byte | Repeat rate and delay.<br>Low nibble = repeat rate<br>High nibble = repeat delay
+:::
+
+The description of this configuration record is also wrong in the tool set summary. The following list correctly describes `ReadConfigRec`, the configuration record for the ReadKeyMicroData tool call.
+
+:::{record} ReadConfigRec
+- ["$0000", byte, rcADBAddr, "ADB keyboard and mouse addresses.<br>Low nibble = keyboard<br>High nibble = mouse"]
+- ["$0001", byte, rcLayoutOrLang, "Keyboard layout and display language.<br>Low nibble = keyboard layout<br>High nibble = display language"]
+:::

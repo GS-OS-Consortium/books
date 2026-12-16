@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 607
+folio: "48-31"
+---
+
+*promptRefDesc* The type of reference in *promptRef*.
+                $0000       Reference in *promptRef* is a pointer to a Pascal string
+                $0001       Reference in *promptRef* is a handle of a Pascal string
+                $0002       Reference in *promptRef* is the resource ID of a Pascal string
+*filterProcPtr* Pointer to a new-style filter procedure, as described in “New Filter Procedure Entry Interface” earlier in this chapter.

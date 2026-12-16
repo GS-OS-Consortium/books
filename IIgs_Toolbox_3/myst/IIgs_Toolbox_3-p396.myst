@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 396
+folio: "40-54"
+---
+
+:::{c}
+extern pascal void StartSeq(errHndlrRoutine,
+               compRoutine,      sequence) ;
+
+                Pointer       errHndlrRoutine,        compRoutine;
+                Handle        sequence;
+:::
+
+*errHndlrRoutine* The *errHndlrRoutine* parameter is a pointer to an error-handling routine supplied by the application programmer. If *errHndlrRoutine* is set to NIL, then the Note Sequencer will not invoke a routine. For information about error-handling routines for the Note Sequencer, see "Error Handlers and Completion Routines" earlier in this chapter.
+
+*compRoutine* The *compRoutine* parameter points to a routine to be called when {call}`StartSeq` reaches the end of a sequence. If *compRoutine* is set to NIL, then the Note Sequencer will not invoke a routine. For information about completion routines for the Note Sequencer, see "Error Handlers and Completion Routines" earlier in this chapter.
+
+*sequence* The *sequence* parameter is a handle to the phrase to be executed by the Note Sequencer. The handle passed in *sequence* should be locked. If the Note Sequencer is running in interrupt mode, as specified by the *mode* parameter of the {call}`SeqStartUp` call, then the Note Sequencer simply starts interpreting seqItems. If, however, the mode parameter specified that the Note Sequencer start up in step mode, then the {call}`StartSeq` call must be followed by a series of calls to {call}`StepSeq` to play the seqItems individually.

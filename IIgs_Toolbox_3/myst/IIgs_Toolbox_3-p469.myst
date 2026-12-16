@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 469
+folio: "44-13"
+---
+
+:::{c}
+extern pascal void SeedFill(srcLocInfoPtr, srcRect,
+                            destLocInfoPtr, destRect, seedH, seedV,
+                            resMode, patternPtr, leakTblPtr);
+
+Pointer           srcLocInfoPtr, srcRect, destLocInfoPtr,
+                  destRect, patternPtr, leakTblPtr;
+Word              seedH, seedV, resMode;
+:::
+
+:::{grid}
+*srcLocInfoPtr* | Points to a locInfo data record containing the definition of the source rectangle for the fill operation.
+*srcRect* | Points to a rectangle, in local coordinates, that contains the source pixel image.
+*destLocInfoPtr*, *destRect* | Refer to output locInfo record and rectangle, respectively. These fields allow you to copy the output to a different location in a different rectangle. If you want the output of the operation to overlay the input image, set the source and destination pointers to the same values.
+*seedH*, *seedV* | Specify the horizontal and vertical offsets into the source pixel image of the point at which to start the fill operation.
+*resMode* | Indicates the resolution mode for the fill as well as initialization and drawing options.
+:::
+
+:::{grid}
+destMode | bits&nbsp;15&#x2011;12 | Indicates initialization and drawing options.<br>0000 = Copy source to destination (obliterating destination)<br>0001 = Leave destination alone (overlay source onto destination)<br>0010 = Initialize destination to 0’s before drawing<br>0011 = Initialize destination to 1’s before drawing<br>Other values are invalid.
+Reserved | bits&nbsp;11&#x2011;2 | Must be set to 0.
+res | bits&nbsp;1&#x2011;0 | Indicates the resolution for the operation.<br>00 = 640 pure<br>01 = 640 dithered<br>10 = 320 mode<br>11 = Invalid
+:::

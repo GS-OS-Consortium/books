@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 428
+folio: "41-22"
+---
+
+::::{routine} $0C19 NoteOff
+Switches the specified generator to release mode, causing the note being generated to die out. When the note’s volume is 0, the generator’s priority is set to 0, and it is considered to be off. The *genNumber* and *semitone* parameters should be set to the same values specified in the corresponding {call}`NoteOn` call.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, genNumber, "Generator number"]
+- [word, semitone, "Note being played"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void NoteOff(genNumber, semitone);
+
+Word    genNumber, semitone;
+:::
+::::

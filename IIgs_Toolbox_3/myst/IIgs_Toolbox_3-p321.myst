@@ -1,0 +1,11 @@
+---
+title: ""
+pdf_page: 321
+folio: "38-45"
+---
+
+::::{routine} $02 miUnloadDrvr
+Shuts down and unloads the currently loaded device driver. Terminates
+MIDI transmission and reception if they are currently active. Releases
+memory occupied by the device driver.
+::::

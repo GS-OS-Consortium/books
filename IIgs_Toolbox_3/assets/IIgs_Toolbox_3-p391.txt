@@ -1,0 +1,33 @@
+SetIncr            $091A
+
+Sets the Note Sequencer's increment value. An application can usethis facility to control
+the tempoof a sequence.If the increment parameteris set to 0, the sequencewill halt.
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+           increment             Word—Desired increment value
+                                 <—SP
+
+Stack after call
+
+
+    | Previous contents |
+
+    |                       |    <—SP
+
+
+Errors               None
+
+C                    extern pascal SetIncr (increment) ;
+
+                     Word        increment;
+
+
+
+
+                                                              Chapter 40   Note Sequencer   40-49
+

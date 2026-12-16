@@ -1,0 +1,26 @@
+rTextBlock                        $8011
+
+Figure E-33 defines the layout of resource type rfext Block ($8011). Resources ofthis
+type contain text blocks (data arrays with no embedded length information; block length
+must be indicated in otherfields).
+
+
+= Figure E-33                Text block, type rText Block ($8011)
+
+
+ S00 f                        |
+     -    stringCharacters    : Bytes
+     L_                       J
+
+
+
+
+stringCharacters
+                     Array of up to 65,535 characters. Any length information is contained
+                     in a separately maintainedfield.
+
+
+
+
+                                                               Appendix E Resource Types     E-67
+

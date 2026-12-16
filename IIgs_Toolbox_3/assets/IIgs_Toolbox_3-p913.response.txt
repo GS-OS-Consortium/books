@@ -1,0 +1,21 @@
+---
+title: Control Manager
+pdf_page: 913
+folio: "F-5"
+---
+
+The following sections correct errors or omissions in Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference*.
+
+## Error corrections
+
+This section documents errors in Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference*.
+
+- The color table for the size box control in the *Toolbox Reference* is incorrect. The correct table follows, with new information in boldface.
+
+:::{record}
+- ["$0", word, growOutline, "Outline color<br>Bits 15–8 = zero<br>Bits 7–4 = outline color<br>Bits 3–0 = zero"]
+- ["2", word, growNorBack, "Color of interior when not highlighted<br>Bits 15–8 = zero<br>Bits 7–4 = background color<br>Bits 3–0 = icon color"]
+- ["4", word, growSelBack, "**Color of interior when highlighted**<br>Bits 15–8 **= zero**<br>Bits 7–4 **= background color**<br>Bits 3–0 **= icon color**"]
+:::
+
+- This description on page 4-76 of the *Toolbox Reference*, in the section about the {call}`SetCtlParams` call, is misleading: “Sets new parameters to the control’s definition procedure.” In fact, the call does not set the parameters directly. Rather, it *sends* the new parameters to the control’s definition procedure. In this way, {call}`SetCtlParams` is unlike {call}`SetCtlValue`, which actually sets the appropriate value in the control record and then passes the value to the definition procedure.

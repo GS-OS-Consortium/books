@@ -1,0 +1,43 @@
+TEGetRuler                   $2322
+
+Returns the ruler definition for a TextEdit record. Your program specifies the destination
+for the ruler information and the TERecord corresponding to the appropriate record. The
+TEGet Ruler call retums the TERuler record defining the ruler for the record in
+question.
+
+Parameters
+
+Stack before call
+
+
+             Previous contents
+              rulerDescriptor              Word—Typeofreference in rulerRef
+         -       rulerRef        -         Long—Referenceto buffer to receive TERuler record
+
+         -         teH           ~         Long—Handle of TERecord in memory;NIL for active record
+                                           <—SP
+
+Stack after call
+
+
+     |       Previous contents |
+
+     |                               |     <—SP
+
+
+Errors                      $2202        teNotStarted            TextEdit has not been started.
+                            $2203        teInvalidHandle         The teH parameter does notrefer
+                                                                 to a valid TERecord.
+                            Resource Managererrors               Returned unchanged.
+Cc                          extern pascal void TEGetRuler(rulerDescriptor,
+                                          rulerRef,    teH);
+
+
+                            Word          rulerDescriptor;
+                            Long          rulerRef,    teH;
+
+
+
+
+                                                                   Chapter 49 TextEdit Tool Set    49-79
+

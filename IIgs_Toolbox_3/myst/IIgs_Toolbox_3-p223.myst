@@ -1,0 +1,19 @@
+---
+title: ""
+pdf_page: 223
+folio: "35-3"
+---
+
+### List Manager definitions
+
+The following terms define the valid states of a list item:
+
+**inactive**            Inactive items appear dimmed and cannot be highlighted or selected. Bit 5 of the list item’s `memFlag` field is set to 1.
+
+**disabled**            Disabled items appear dimmed and cannot be highlighted. Bit 6 of the list item’s `memFlag` field is set to 1.
+
+**enabled**             Enabled items are not dimmed and can be highlighted. Bit 6 of the list item’s `memFlag` field is set to 0.
+
+**selected**            This bit is set when a user clicks the list item or when the item is within a range of selected items. A selected item appears highlighted only if it is also enabled. Bit 7 of the list item’s `memFlag` field is set to 1.
+
+**highlighted**         An item in a list appears highlighted only when it is both selected and enabled. A highlighted item is drawn in the highlight colors. Bit 7 of the `memFlag` field is set to 1 and bit 6 is set to 0.

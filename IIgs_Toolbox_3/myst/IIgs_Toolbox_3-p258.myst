@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 258
+folio: "37-14"
+---
+
+Each of the routines listed in Table 37-1 operates on the current menu bar. If your application defines its pop-up menus using {call}`NewControl2`, then it must make the pop-up menu the current menu by issuing the {call}`SetMenuBar` call and specifying the control handle for the pop-up menu as input.
+
+If your application uses {call}`PopUpMenuSelect` rather than {call}`NewControl2`, then it must insert the pop-up menu into the current menu bar by calling {call}`InsertMenu`, issue the desired *Menu Manager* tool calls, then remove the pop-up menu from the menu bar by calling {call}`DeleteMenu`. Your program passes the handle to the pop-up menu to each of these routines.

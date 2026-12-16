@@ -1,0 +1,48 @@
+TEKey            $1422
+
+Processes a keystroke for a TextEdit record. Your program specifies the TERecord for
+the record and the event record for the keystroke; TEKey then processes the key. If the
+keystroke is a control key (one that requires special processing, as outlined in “Standard
+TextEdit Key Sequences” earlier in this chapter), TEKey performs the appropriate
+TextEdit action. If the keystroke is not a control key, TEKey inserts the corresponding
+characterinto the text of the target TextEdit record at the currentselection.
+Your application need issue this call only if it is managing its own TextEdit records. If your
+program uses TextEdit controls, it should not issue this call; TaskMaster manages the
+control automatically.
+
+Your program should issuethis call in response to KeyDown or AutoKeyevents.
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        — eventRecordPtr -           Long—Pointer to event record for the key
+
+        -         teH           -    Long—Handle of TERecordin memory
+                                      <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                                 <—SP
+
+
+Errors                   $2202      teNotStarted             TextEdit has not been started.
+                         $2203      teInvalidHandle          The teH parameter does notrefer
+                                                             to a valid TERecord.
+                         Memory Managererrors                Returned unchanged.
+
+C                        extern pascal void TEKey(eventRecordPtr, teH);
+
+                         Pointer     eventRecordPtr;
+                         Long        teH;
+
+
+
+
+49-96         Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,43 @@
+Triangle           dc     11'127'                me   envelope breakpoint 1
+                          11'0,127'              we   increment value 1
+                          11'120'                we   breakpoint 2
+                          i1'20,1'               we   increment 2
+                          11'120'                     Sustain at 120
+                          11'0,0'                     zero increment is sustain
+segment
+                          11'O'                       release to 0 volume
+                          11'60,12'                   Slowly
+                          i1'0,0,0'                   pad with extra breakpoint
+                          i11'0,0,0'                  increment pairs till the
+                          i1'0,0,0'                   total is 8
+                          i1'0,0,0'
+                          11'3'                       release segment is 3rd segment
+                          11'32'                      priority increment
+                          i11'2,80,90,0,1,1'          pbrange, vibdep, vibf, spare,A,B
+                          411'127,5,2,6,0,12'         topkey, addr, size,ctrl, pitch
+                          11'127,5,2,1,0,12'          halt b,to be swapped in by a
+
+Noise               dc    11'127'                ™e   envelope breakpoint 1
+                    dc    11'0,127'                   increment value 1
+                    dc    11'120'                     breakpoint 2
+                    dc    i11'20,1'              ™e   increment 2
+                    dc    11'120'                =e   sustain at 120
+                    dc    i1'0,0'                     zero increment is sustain
+segment
+                    dc    i1'0O'!                we   release to 0 volume
+                    dc    i1'60,12'                   Slowly
+                    dc    i11'0,0,0'             ~e   pad with extra breakpoint
+                    dc    i1'0,0,0'                   increment pairs till the
+                    dc    i11'0,0,0'             ™e   total is 8
+                    dc    i1'0,0,0'
+                    dc    i1'3'                       release segment is 3rd segment
+                    dc    11'32'                      priority increment
+                    dc    i11'2,80,90,0,1,1'          pbrange, vibdep, vibf, spare,A,B
+                    dc    11'127,7,2,6,0,12'          topkey, addr, size, ctrl, pitch
+                    dc    11'127,7,2,1,0,12'          halt b,   to be swapped in by a
+
+
+
+
+40-34   Apple IIcs Toolbox Reference, Volume 3
+

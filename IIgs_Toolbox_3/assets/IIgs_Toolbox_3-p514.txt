@@ -1,0 +1,36 @@
+GetCurResourceApp                S$141E
+
+Returnsthe user ID for the application that is currently using the Resource Manager.If the
+Resource Manageris not in use,this call returns the Resource Manager's user ID ($401E).
+This call is used by desk accessories and application switchers (see “Application Switchers
+and Desk Accessories” earlier in this chapter for more information).
+
+Parameters
+
+Stack before call
+
+
+      Previous contents
+
+            Space                Word—Spacefor result
+                                  <—SP
+
+Stack after call
+
+
+      Previous contents
+
+             userID               Word—wserID of current application; $401E if none
+                                  <—S$P
+
+
+
+Errors                None
+
+C                     extern pascal Word GetCurResourceApp() ;
+
+
+
+
+ 45-42    Apple IIGs Toolbox Reference, Volume 3
+

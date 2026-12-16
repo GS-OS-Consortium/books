@@ -1,0 +1,37 @@
+GetWindowMgrGlobals                    $580E
+
+Retumsa pointer to the Window Managerglobal data area.
+
+
+A Warning             An application should never makethis call. a
+
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -         Space          -     Long—Spacefor result
+                                    <—SP
+
+Stack after call
+
+
+         Previous contents
+
+    - globalDataPtr -               Long—Pointer to the global data area
+                                    <—SP
+
+
+
+Errors                None
+
+C                     extern pascal Pointer GetWindowMgrGlobals();
+
+
+
+
+ 52-30     Apple IIGs Toolbox Reference,Volume 3
+

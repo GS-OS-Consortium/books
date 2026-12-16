@@ -1,0 +1,45 @@
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -        Space          -        Long—Spaceforresult
+            subType                  Word—Type of custom substitution strings
+    — subStringsPtr -                Long—Pointer to substitution array
+
+    —     SrcStringPtr      —-       Long—Pointer to source string
+             srcSize                 Word—Length of source string pointed to by srcStringPtr
+                                     <—SP
+
+Stack after call
+
+
+        Previous contents
+
+    - SstringHandle         -        Long—Handleto result string
+                                     <—SP
+
+
+
+Errors                 $0E04      compileTooLarge              Compiled text is larger than 64 KB.
+
+C                      extern pascal Handle CompileText (subType,
+                                     subStringsPtr,        srcStringPtr,       srcSize);
+
+                       Word          subType,     srcSize;
+                       Pointer       subStringsPtr,        srcStringPtr;
+
+subType                Indicates the type of strings stored in the substitution array pointed
+                       to by subStringsPtr.
+                       0             C strings
+                       1             Pascal strings
+                       Notethatthis field is ignored if your program uses no custom
+                       substitution strings.
+
+
+
+
+ 52-24     Apple IIcs Toolbox Reference,Volume 3
+

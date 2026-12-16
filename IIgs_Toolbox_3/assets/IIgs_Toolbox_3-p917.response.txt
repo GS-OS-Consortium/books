@@ -1,0 +1,15 @@
+---
+title: Font Manager
+pdf_page: 917
+folio: "F-9"
+---
+
+#### Font Manager
+
+The following section corrects an error in Chapter 8, “Font Manager,” in Volume 1 of the *Toolbox Reference*.
+
+## Error corrections
+
+- On page 8-4 of Volume 1 of the *Toolbox Reference*, the font family number for the Shaston font is given as 65,524. This is incorrect. The correct decimal value is 65,534 ($FFFE).
+- Page 8-24, Volume 1 of the *Toolbox Reference* incorrectly describes the `newSpecs` parameter, indicating that it contains a word of `FontSpecBits`. Actually, this parameter contains `FontStatBits` for the new font.
+- Contrary to the call description in the *Toolbox Reference*, the {call}`FMSetSysFont` tool call does not load or install the indicated font.

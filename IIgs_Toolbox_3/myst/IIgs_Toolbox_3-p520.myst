@@ -1,0 +1,12 @@
+---
+title: ""
+pdf_page: 520
+folio: "45-48"
+---
+
+*fileID*       Specifies the resource file whose map is to be returned. This value is obtained from the {call}`OpenResourceFile` tool call. Typically, your program sets this parameter with the file ID of a particular resource file. However, this field also supports the following special values:
+
+:::{grid}
+NIL | Returns handle to map of current resource file
+$FFFF | Returns handle to map of system resource file
+:::

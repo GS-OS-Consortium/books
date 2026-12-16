@@ -1,0 +1,37 @@
+/*
+
+/* Buttons...
+/*
+
+/* The List window uses IDs in the $3000 range.
+/*
+
+
+
+
+#define ButtonTextID                            $3001
+#define Butl                                    $3101
+#define But2                                    $3102
+#define But3                                    $3103
+#define But 4                                   $3104
+#define Checkl                                  $3105
+#define Check2                                  $3106
+#define Check3                                  $3107
+#define Check4                                  $3108
+#define Radiol                                  $3109
+#define Radio2                                  $310A
+#define Radio3                                  $310B
+#define Radio4                                  $310C
+#define Iconl                                   $310D
+#define Icon2                                   $310E
+
+#define BLinel                        50
+#define BLine2                        BLine1l+18
+#define BLine3                        BLine2+18
+#define BLine4                        BLine3+18
+
+
+
+
+G-18   Apple IIGS Toolbox Reference, Volume 3
+

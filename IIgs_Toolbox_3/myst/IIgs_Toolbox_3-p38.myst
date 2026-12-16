@@ -1,0 +1,26 @@
+---
+title: ""
+pdf_page: 38
+folio: "26-2"
+---
+
+## Error corrections
+
+The parameter table for the {call}`ReadKeyMicroData` tool call (`$0A09`) in Volume 1 of the *Toolbox Reference* incorrectly describes the format for the `readConfig` command (`$0B`). The description should be as follows:
+
+:::{grid}
+Command | *dataLength* | Name | Action
+`$0B` | 3 | `readConfig` | Read configuration; *dataPtr* refers to a 3-byte data structure.
+ | | | Byte ADB keyboard and mouse addresses.<br>Low nibble = keyboard<br>High nibble = mouse
+ | | | Byte Keyboard layout and display language.<br>Low nibble = keyboard layout<br>High nibble = display language
+ | | | Byte Repeat rate and delay.<br>Low nibble = repeat rate<br>High nibble = repeat delay
+:::
+
+The description of this configuration record is also wrong in the tool set summary. The following list correctly describes `ReadConfigRec`, the configuration record for the {call}`ReadKeyMicroData` tool call.
+
+:::{grid}
+Name | Offset | Type | Definition
+`rcADBAddr` | `$0000` | Byte | ADB keyboard and mouse addresses.<br>Low nibble = keyboard<br>High nibble = mouse
+`rcLayoutOrLang` | `$0001` | Byte | Keyboard layout and display language.<br>Low nibble = keyboard layout<br>High nibble = display language
+`rcRepeatDelay` | `$0002` | Byte | Repeat rate and delay.<br>Low nibble = repeat rate<br>High nibble = repeat delay
+:::

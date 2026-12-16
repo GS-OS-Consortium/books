@@ -1,0 +1,21 @@
+---
+title: ""
+pdf_page: 246
+folio: "37-2"
+---
+
+## Error corrections
+
+This section documents errors in Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference*.
+
+- Part of the description of the `SetSysBar` tool call (pages 13-3 and 13-86) in Volume 1 of the *Toolbox Reference* is incorrect. It includes the mistaken statement that, after an application issues this call, the new system menu bar becomes the current menu bar. In reality, your application must issue the `SetMenuBar` tool call to make the new menu bar the current menu bar.
+- In the definition of the menu bar record (pages 13-17 and 13-18), Volume 1 of the *Toolbox Reference* shows that bits 0–5 of the `ctlFlag` field are used to indicate the starting position of the first title in the menu bar. This is incorrect. The `ctlHilite` field defines the starting position of the first title. Note further that the entire `ctlHilite` field is used in this manner. The documented purpose of the `ctlHilite` field (number of highlighted titles) is not supported by the menu bar record.
+- The descriptions for the `MenuKey` and `MenuSelect` tool calls are incorrect. The calls do not return selection status information in the `when` field of the event record. Rather, these calls both return selection status information in the `TaskData` field of the task record.
+
+## Clarifications
+
+The following items provide additional information about features previously described in Volume 1 of the *Toolbox Reference*.
+
+- The `SetBarColors` tool call changes the color table for all menu bars in a window. If you want to use separate color tables for different menu bars, your application must build a menu bar color table and modify the `ctlColor` field of the appropriate control record to point to this custom color table. See “SetBarColor” in Chapter 13, “Menu Manager,” in Volume 1 of the *Toolbox Reference* for the format and contents of a menu bar color table.
+- The description of the `InsertMenu` tool call should also note that your application must call `FixMenuBar` before calling `DrawMenuBar` to display the modified menu bar.
+- The description of the `InitPalette` tool call in the *Toolbox Reference* should also note that the call changes color tables 1 through 6 to correspond to the colors needed for drawing the Apple logo in its standard colors.

@@ -1,0 +1,48 @@
+/* The static text for List window */
+resource   rTextFOrLETextBox2       (StatTextTextID)   {
+
+        "Static text is a simple but powerful control that lets you put "
+        "predefined text in a window. The text is drawn with LETextBox2 "
+        "so you can format the text any way you want: using special "
+              TBStyleOutline
+              "styles"
+              TBStylePlain
+               ve        i|
+                    av
+
+              TBFont
+              TBVenice
+               "\SOO\SOE"
+               "fonts"
+               TBFont
+               TBShaston
+               "\SOO\S08"
+               ee
+                     7
+
+               TBForeColor
+               TBColor5
+               "colors"
+               TBForeColor
+               TBColor0
+               nom
+                TBEndOfLine
+                TBRightJust
+                "indenting or justification."
+                TBEndOfLine
+                TBLeftJust
+                TBEndOfLine
+        "An additional feature of static text is substitutions. You may "
+        "substitute up to ten strings into your ""static"" text, making "
+        "it not so static. The ## and ** symbols are used to indicate "
+        "substitutions."
+        "You use ##n to indicate a built-in string. You use **n to "
+        "indicate a particular string of your own. The SetCtlParamPtr "
+        "call lets you set up the substitution array that should be "
+        "used."
+
+
+
+
+ G-34   Apple IIGs Toolbox Reference, Volume 3
+

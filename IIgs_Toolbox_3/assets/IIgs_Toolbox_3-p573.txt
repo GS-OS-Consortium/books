@@ -1,0 +1,43 @@
+ReadDOCReg                  $1808
+
+Reads the DOCregisters for a generator’s oscillator and stores the register contents in a
+special format in the target memory location. Your program specifies the generator and
+the oscillator, as well as the destination for the register information. The format of the
+resultant data structure correspondsto the input to the Set DOCReg toolcall.
+
+
+A Warning                  This is a very low-level call. Do not use it unless you have a thorough
+                           understanding of the DOC.This call may not be supportedin future
+                           versions of the system hardware. a
+
+
+Parameters
+
+Stack before call
+
+
+            Previous contents
+
+        -      pBlockPtr        -        Long—Pointer to DOC register parameter block
+                                         <—SP
+
+Stack after call
+
+
+    |       Previous contents |
+
+    |                               |    <—SP
+
+
+
+Errors                   None
+
+C                        extern pascal void ReadDOCReg(pBlockPtr) ;
+
+                         Pointer         pBlockPtr;
+
+
+
+
+                                                                 Chapter 47 Sound Tool Set Update    47.19
+

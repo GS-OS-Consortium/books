@@ -1,0 +1,18 @@
+MidiShutDown           $0320
+
+Shuts down the MIDI Tool Set. An application that uses the MIDI tools should makethis call before
+it quits. MidiShutDowndeallocates the input and output buffers, stops the MIDI clock and
+deallocatesits generator, and shuts down the hardwareinterface. These actions take place
+immediately, so the application should take any necessary steps to see that all MIDI output has
+been sentbefore shutting downthetools (see the MidiCont rol call).
+Parameters         This call has no input or output parameters. The stack is unaffected.
+
+Errors             None
+
+C                  extern pascal void MidiShutDown() ;
+
+
+
+
+ 38-28   Apple IIGs Toolbox Reference, Volume 3
+

@@ -1,0 +1,40 @@
+---
+title: ""
+pdf_page: 573
+folio: "47-19"
+---
+
+::::{routine} $1808 ReadDOCReg
+Reads the DOC registers for a generator's oscillator and stores the register contents in a special format in the target memory location. Your program specifies the generator and the oscillator, as well as the destination for the register information. The format of the resultant data structure corresponds to the input to the {call}`SetDOCReg` tool call.
+
+:::{important}
+This is a very low-level call. Do not use it unless you have a thorough understanding of the DOC. This call may not be supported in future versions of the system hardware.
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, pBlockPtr, "Pointer to DOC register parameter block"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+extern pascal void ReadDOCReg(pBlockPtr);
+
+Pointer pBlockPtr;
+:::
+::::

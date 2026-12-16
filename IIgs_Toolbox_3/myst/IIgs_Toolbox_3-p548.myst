@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 548
+folio: "45-76"
+---
+
+::::{routine} $1E16 WriteResource
+Directs the Resource Manager to write a modified resource to its resource file. Your program specifies the type and ID of the resource. If that resource has been modified (`resChanged` flag set to 1 in the attributes word), the Resource Manager writes the resource to its resource file on disk. The {call}`AddResource`, {call}`MarkResourceChange`, or {call}`SetResourceAttr` (with `resChanged` set to 1) tool calls cause a resource to be marked as changed.
+
+:::{note}
+Most applications will not issue this call because the {call}`ResourceShutDown`, {call}`CloseResourceFile`, and {call}`UpdateResourceFile` tool calls automatically write all changed resources to the appropriate resource file (unless the resource is write-protected).
+:::
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, resourceType, "Type of resource to write"]
+- [long, resourceID, "ID of resource to write"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1E03 | resNoConverter | No converter routine found for resource type.
+$1E06 | resNotFound | Specified resource not found.
+$1E0E | resDiskFull | Volume full.
+GS/OS errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void WriteResource (resourceType,
+                                  resourceID);
+
+               Word               resourceType;
+               Long               resourceID;
+:::
+::::

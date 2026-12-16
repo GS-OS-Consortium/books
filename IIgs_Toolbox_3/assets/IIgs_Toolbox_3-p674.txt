@@ -1,0 +1,51 @@
+SuperBlock
+
+SuperBlock structures define linked lists of TextEdit control information items. These
+control information items mayrelate to styles or to line-start locations, and they are
+defined by the SuperItem substructure. A SuperHandle substructure provides address
+information into a chain of SuperBlock structures. The TERecord contains a number
+of SuperHand1es. Figure 49-9 showsthe layout of the SuperBlockstructure.
+
+
+=»    Figure 49-9 SuperBlock layout
+
+
+
+
+     $00
+         —     nextHandle         =   Long
+
+
+     $04 -                        “
+         —     prevHandle         — Long
+
+     $08 -                        =
+         —     textLength         =   Long
+
+
+     SOC                          -
+       —
+       a
+                 Reserved         —|
+                                  —
+                                     Long
+
+     $10 .      theItems           - Array of SuperItems structures
+         1                         J
+
+
+
+
+ nextHandle                 Handle to the next SuperBlock in this chain of blocks. A value of
+                            NIL indicates the end of the chain.
+prevHandle                  Handle to the previous SuperBlockin this chain of blocks. A value
+                            of NIL indicates the beginning of the chain.
+text Length                 The numberof characters of text referred to by theItems.
+theItems                Array of SuperItems for this SuperBlock. The text Length field
+                            contains the total length of the characters defined by these items.
+
+
+
+
+ 49-56       Apple lIGs Toolbox Reference, Volume 3
+

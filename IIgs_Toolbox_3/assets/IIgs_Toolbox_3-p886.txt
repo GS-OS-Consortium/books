@@ -1,0 +1,42 @@
+rMenulitem                S800A
+
+Figure E-25 defines the layout of resource type rMenuItem ($800A). Resourcesofthis
+type define menuitems to some new Menu Managertoolcalls. See Chapter 37, “Menu
+Manager Update,” in this book for more information.
+
+
+= Figure E-25             Menuitem template, type rMenuItem ($800A)
+
+
+ S00 L       version      | Word—Version numberfor template; must be set to 0
+ $02           itemID     | Word—Menuitem ID
+ $04          itemChar       Byte—Primary keystroke equivalent character
+ $05        itemAltChar      Byte—Altemate keystroke equivalent character
+ $06         itemCheck    | Word—Character code for checked items
+ $08          itemFlag    —| Word—Menuitem flag word
+  SOA -                   -
+      —    itemTitleRef   —7 Long—Referencetoitem title string
+
+
+
+
+version             The version of the menu item template. The Menu Managerusesthis
+                    field to distinguish between different revisions of the menu item
+                    template. Must be set to 0.
+itemID              Unique identifier for the menu item. See Chapter 13, “Menu Manager,”
+                    in Volume1 of the Toolbox Reference for information on valid values
+                    for itemID.
+itemChar, itemAltChar
+                    Fields defining the keystroke equivalents for the menu item. The user
+                    can select the menu item by pressing the Commandkeyalong with the
+                    key corresponding to oneofthesefields. Typically, these fields
+                    contain the uppercase and lowercase ASCII codes for a particular
+                    character. If you have only a single key equivalence, set both fields to
+                    that value.
+itemCheck           The character to be displayed next to the item whenit is checked.
+
+
+
+
+E-56      Apple IIGS Toolbox Reference, Volume 3
+

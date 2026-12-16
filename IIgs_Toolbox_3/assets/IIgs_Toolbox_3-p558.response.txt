@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 558
+folio: "47-4"
+---
+
+**waveSize** The size in pages of the wave to be played. A value of 1 indicates that the wave is one page (256 bytes) in size, a value of 2 indicates that it is two pages (512 bytes) in size, and so on, as you might expect. The only anomaly is that a value of 0 specifies that the wave is 65,536 pages in size.
+
+**freqOffset** This parameter is copied directly into the Frequency High and Frequency Low registers of the DOC. See the discussion of those registers in “New Information” later in this chapter for more complete information.
+
+**docBuffer** Contains the address in Sound RAM where buffers are to be allocated. This value is written to the DOC Waveform Table Pointer register. The low-order byte is not used and should always be set to 0.
+
+**bufferSize** The lowest 3 bits set the values for the table-size and resolution portions of the DOC Bank-Select/Table-Size/Resolution register.
+
+**nextWavePtr** This is the address of the next waveform to be played. If the field’s value is 0, then the current waveform is the last waveform to be played.
+
+**volSetting** The low byte of the volSetting field is copied directly into the Volume register of the DOC. All possible byte values are valid.
+
+:::{errors}
+$0817 | IRQNotAssignedErr | No master IRQ was assigned.
+:::
+
+## Moving a sound from the Macintosh computer to the {iigs}`Apple IIGS` computer
+
+To move a digitized sound from the Macintosh computer to the {iigs}`Apple IIGS` computer and play the sound, you perform the following steps:
+
+1. Save the sound as a pure data file on the Macintosh computer.
+2. Transfer the file to the {iigs}`Apple IIGS` computer (using Apple File Exchange, for example).
+3. Filter all the 0 sample bytes out of the file by replacing them with bytes set to $01. This is very important, because the {iigs}`Apple IIGS` computer interprets 0 bytes as the end of a sample.
+4. Load the sound into memory with GS/OS calls.
+5. Issue the {call}`FFStartSound` tool call to play the sound. Set the freqOffset parameter to $01B7 to match the tempo at which the sound is played on the Macintosh computer, assuming that you recorded the original sound at the standard Macintosh sampling rate of 22 kHz.

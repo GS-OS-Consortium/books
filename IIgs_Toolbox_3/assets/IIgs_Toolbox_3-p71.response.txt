@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 71
+folio: "28-11"
+---
+
+Note that the Control Manager places the current user selection value into `ctlValue`. If you need to retrieve the user selection number, you may do so from this field.
+
+#### Radio button control
+
+Radio button controls created with the {call}`NewControl2` tool call can support keystroke equivalents, which allow the user to select a button by pressing an assigned key on the keyboard. See “Keystroke Processing in Controls” earlier in this chapter for details.
+
+#### Scroll bar control
+
+Scroll bar controls provide no new features.
+
+#### Size box control
+
+You can now set up size box controls that automatically invoke {call}`GrowWindow` and {call}`SizeWindow` if you create the control with the {call}`NewControl2` tool call. When the user drags the size box, the Control Manager calls {call}`GrowWindow` and {call}`SizeWindow` to track the control and resize the window rectangle if the `fCallWindowMgr` bit in the `flag` field of the size box control template is set to 1 (see the description of the size box control template in “New Control Manager Templates and Records” later in this chapter). If this flag is set to 0, then the control is merely highlighted.
+
+#### Static text control
+
+This new control type displays uneditable (hence, “static”) text in a specified window. Static text controls accept initial text in the same format as the {call}`LETextBox2` LineEdit tool call does. Consequently, you can place font, style, size, and color changes into the displayed text, affording you great freedom to create a distinctive text display (see “LETextBox2” in Chapter 11, “List Manager,” in Volume 1 of the *Toolbox Reference* for information on the embedded change codes accepted by {call}`LETextBox2`). In addition, static text controls can accommodate text substitution. With this feature, you can customize the displayed text to fit run-time circumstances. You can create static text controls only with the {call}`NewControl2` tool call.
+
+If you are going to use text substitution in your static text, your application must set up the control template correctly (set `fSubstituteText` in `flag` to 1) and tell the system where the substitution array is kept (issue the {call}`SetCtlParamPtr` Control Manager tool call). The text substitution array has the same format as that used by the {call}`AlertWindow` call (see Chapter 52, “Window Manager Update,” for information about {call}`AlertWindow` and for substitution array format and content).

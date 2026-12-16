@@ -1,0 +1,21 @@
+procedure InitGlobals;                {Setup variables}
+
+
+IMPLEMENTATION
+
+
+procedure InitGlobals;
+       begin         {of InitGlobals}
+               MyMemoryID   := MMStartup;
+               StaggerCount   := 0;
+       end;          {of InitGlobals}
+
+
+
+END.
+
+
+
+
+                                             Appendix G Toolbox Code Example   G-85
+

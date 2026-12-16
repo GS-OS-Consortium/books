@@ -1,0 +1,11 @@
+Clarification
+
+Note that the ClrHeartBeat toolcall removesall tasks from the heartbeat interrupt
+task queue, including those installed by system software. Consequently, only system
+software should issue the ClrHeartBeattoolcall.
+
+
+
+
+                                                                Appendix F   DeltaGuide   F-17
+

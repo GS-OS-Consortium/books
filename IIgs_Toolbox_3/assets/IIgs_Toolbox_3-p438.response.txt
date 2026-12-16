@@ -1,0 +1,46 @@
+---
+title: ""
+pdf_page: 438
+folio: "42-4"
+---
+
+## New Print Manager calls
+
+The following sections discuss new Print Manager tool calls.
+
+::::{routine} $3513 PMLoadDriver
+Loads the current printer driver, port driver, or both, depending on the input parameter. The current driver is determined by the settings saved in the PRINTER.SETUP file.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [word, whichDriver, "Printer driver to load"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$1309 | badLoadParam | The specified parameter is invalid.
+Loader errors | | Returned unchanged
+:::
+
+:::{c}
+extern pascal void PMLoadDriver(whichDriver) ;
+
+Word            whichDriver;
+:::
+
+*whichDriver*   Specifies which printer driver to load. Legal values for the driver parameter include
+0   Load both drivers.
+1   Load printer driver.
+2   Load port driver.
+::::

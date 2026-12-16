@@ -1,0 +1,33 @@
+Defined bits for moreFlags are
+
+fCtlTarget              bit 15      Mustbesetto 0.
+fCtlCanBeTarget         bit 14      Mustbesetto 0.
+fCtlWantEvents          bit 13      Set to 1 if button has keystroke equivalent.
+F£CtlProcRefNotPtr
+                        bit 12      Must beset to 1.
+fCtlTellAboutSize
+                         bit 11     Must besetto 0.
+Reserved                bits 10-4   Mustbesetto 0.
+Color table reference   bits 3-2    Defines type of reference in colorTableRef. (See
+                                    Chapter 4, “Control Manager,” in Volume1 of the
+                                    Toolbox Reference for the definition of the radio
+                                    button colortable.)
+                                    00 = Color table reference is by pointer
+                                    01 = Colortable reference is by handle
+                                    10 = Colortable reference is by resource ID (resource
+                                    type of rct 1ColorTb1l, $800D)
+                                    11 = Invalid value
+Title reference         bits 1-0    Defines typeoftitle reference in titleRef.
+                                    00 = Title reference is by pointer
+                                    01 = Title reference is by handle
+                                    10 = Title reference is by resource ID (resource type
+                                    correspondsto string type)
+                                    11 = Invalid value
+keyEquivalent Keystroke equivalent information stored at keyEquivalent is
+                   formatted as shownin Figure E-6.
+
+
+
+
+                                                               Appendix E      Resource Types   E-33
+

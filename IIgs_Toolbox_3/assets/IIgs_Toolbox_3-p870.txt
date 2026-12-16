@@ -1,0 +1,53 @@
+TextEdit control template
+
+Figure E-18 showsthe template that defines a TextEdit control. For more information
+about TextEdit controls, see “TextEdit Control” in Chapter 28, “Control Manager Update,”
+in this book.
+
+
+=    Figure E-18                  Control template for TextEdit controls
+
+    $00 -           pCount             Word—Parameter countfor template: 7 to 23
+    $02                           =
+        —              ID         — Long—Application-assigned control ID
+
+    $06 :             rect         : Rectangle—Boundary rectangle for control
+    SOE
+            —       procRef       =    Long—editTextCont ro1=$85000000
+
+
+    $12 -             flag        —| Word—Highlight and controlflags for control
+    $14            moreFlags      — Word—Additionalcontrolflags
+    $16 -
+            —        refCon       — Long—Application-defined value
+
+    SIAL                          —
+       —           textFlags      — Long—Specific TextEdit controlflags (see below)
+
+     SIE!                                              ,       .                         ,
+                  *indentRect         - Rectangle—Text indentation from control rect (optional)
+     $26 |-                       4
+         —          *vertBar      — Long—Handleto vertical scroll bar for control (optional)
+
+     S2A;-         *vertAmount    — Word—Vertical scroll amount,in pixels (optional)
+     $2C                          _
+         —          *horzBar      — Long—Reserved; must be set to NIL (optional)
+
+     $30}-          *horzAmount    — Word—Reserved; must be setto 0 (optional)
+     $32 -                         -
+            La      "styleRef      — Long—Referencetoinitial style informationfor text (optional)
+
+     $36 | *textDescriptor —| Word—Fommatofinitial text and text Ref (optional)
+     $38 |-                        _
+         —          *textRef       —| Long—Referenceto initial text for edit window (optional)
+
+     $3C                           a
+       -           sttextLength    | Long—Length ofinitial text (optional)
+
+                    continued
+
+
+
+
+    E40          Apple IIGs Toolbox Reference, Volume 3
+

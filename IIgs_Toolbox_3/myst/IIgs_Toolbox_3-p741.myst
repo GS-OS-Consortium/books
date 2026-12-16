@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 741
+folio: "49-123"
+---
+
+::::{routine} $1222 TEUpdate
+Redraws the screen for a TextEdit record. Your program specifies the TERecord for the record. {call}`TEUpdate` then redraws the text for the record. Only that portion of the screen that must be redrawn is affected.
+
+Your program should issue this call after the Window Manager {call}`BeginUpdate` call and before an {call}`EndUpdate` call. Issue this call separately for each TextEdit record in the window. TextEdit returns very quickly if no redraw is required.
+
+If your program uses TextEdit controls, use the Control Manager {call}`DrawControls` tool call rather than {call}`TEUpdate`.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, teH, "Handle of TERecord in memory"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+:::
+
+:::{c}
+extern pascal void TEUpdate (teH) ;
+
+Long            teH;
+:::
+
+*teH*                           The TextEdit record for the operation.
+::::

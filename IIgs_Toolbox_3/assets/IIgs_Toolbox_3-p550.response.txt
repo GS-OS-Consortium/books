@@ -1,0 +1,31 @@
+---
+title: ""
+pdf_page: 550
+folio: "45-78"
+---
+
+:::{table} Resource Manager data structures
+| Name | Offset/Value | Type | Description
+| ResHeaderRec (resource file header record) | | |
+| rFileVersion | $0000 | Long | Format version of resource fork
+| rFileToMap | $0004 | Long | Offset from start of fork to resource<br>map record
+| rFileMapSize | $0008 | Long | Size, in bytes, of resource map
+| rFileMemo | $000C | 128 bytes | Space reserved for application use
+| rFileRecSize | $008C | | Size of ResHeaderRec
+| MapRec (resource map record) | | |
+| mapNext | $0000 | Handle | Handle of next resource map in<br>memory
+| mapFlag | $0004 | Word | Bit flags
+| mapOffset | $0006 | Long | Offset from start of fork to resource<br>map record
+| mapSize | $000A | Long | Size, in bytes, of resource map
+| mapToIndex | $000E | Word | Offset from start of map to the<br>mapIndex array
+| mapFileNum | $0010 | Word | GS/OS file reference number for open<br>resource file
+| mapID | $0012 | Word | Resource Manager file ID assigned to<br>this resource file
+| mapIndexSize | $0014 | Long | Total number of resource reference<br>records in mapIndex
+| mapIndexUsed | $0018 | Long | Number of used resource reference<br>records
+| mapFreeListSize | $001C | Word | Total number of free block records in<br>the mapFreeList array
+| mapFreeListUsed | $001E | Word | Number of used free block records
+| mapFreeList | $0020 | $n$ bytes | Array of free block records<br>(FreeBlockRec)
+| mapIndex | $0020+n$ | $m$ bytes | Array of resource reference records<br>(ResRefRec)
+:::
+
+[continued]

@@ -1,0 +1,25 @@
+---
+title: ""
+pdf_page: 299
+folio: "38-23"
+---
+
+If you use the `MidiInputPoll` vector, you must ensure that it is called at least every 270 microseconds, or MIDI data may be lost. A call to the vector when no data is present returns in from 8 to 30 microseconds, and when data is present the vector can take up to 450 microseconds, at 150 microseconds per character read.
+
+You can call `MidiReadPacket` and `MidiWritePacket` inside interrupt-service routines, because they perform polling automatically. Other tool sets do not perform MIDI polling, so MIDI applications should not make calls to other tool sets in interrupt-service routines.
+
+:::{important}
+Do not make MIDI Tool Set calls other than `MidiReadPacket` and `MidiWritePacket` from interrupt-service routines. Doing so can cause unpredictable system failure.
+:::
+
+Whenever possible, you should use MIDI interface cards that support MIDI data buffering. By storing some received data, these cards relieve the time constraints on your application.
+
+### MIDI and other sound-related tool sets
+
+If you use the recommended versions of the Note Synthesizer, Note Sequencer, and Sound Tool Set (see Chapter 51, “Tool Locator Update,” for details), these tool sets are fully compatible with the MIDI Tool Set and do not cause MIDI data losses. It is possible to write programs that use the Note Sequencer to play notes on the internal voices of the {iigs}`Apple IIGS` and on an external MIDI synthesizer while simultaneously accepting MIDI input from an external keyboard and translating it to Note Synthesizer commands to play the notes.
+
+### The MIDI clock
+
+This section discusses the technique currently used to generate MIDI time-stamps. Note that this technique may not be used on future {iigs}`Apple IIGS` machines. Any application that employs a similar technique to implement timing may be incompatible with future systems.
+
+Properly time-stamping MIDI input data requires a clock with resolution better than one millisecond. When a long stream of MIDI data is received in a short time period (such as when the user plays a complex chord on a MIDI keyboard), each note must be accurately time-stamped. However, the {iigs}`Apple IIGS` cannot process interrupts quickly enough to satisfy this requirement.

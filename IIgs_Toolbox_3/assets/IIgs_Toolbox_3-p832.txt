@@ -1,0 +1,41 @@
+Resource type numbers
+This appendix presents resource descriptions in order by resource type name. Often,
+however, you may need to determine a resource given only its resource type number. Table
+E-1 lists all currently defined resources in ascending order by resource type number.
+
+=   Table E-1    Resourceslisted by resource type number
+Resource type
+number (hex)  Resource type name           Description
+
+$8001           rIcon                      Icon specification
+$8002           rPicture                   QuickDraw II picture definition
+$8003           rControlList               Control Managercontrollist
+$8004           rControlTemplate           Control Manager input templates
+$8005           rClInput String            GS/OSclass 1 inputstring
+$8006           rPString                   Pascalstring
+$8007           rStringList                Array ofPascal strings
+$8008           rMenuBar                   Menubarrecord
+$8009           rMenu                      Menutemplate
+$800A           rMenuItem                  Menuitem definition
+$800B           rTextForLETextBox2         Data for LineEdit LEText Box2 toolcall
+$800D           rCt1lColorTbl              Color table for control
+$800E           rWindParaml                Parameters for NewWindow2
+$800F           rWindParam2                Parameters for NewWindow2
+$8010           rWindColor                 Window Managercolortable
+$8011           rTextBlock                 Text block
+$8012           rStyleBlock                TextEdit style information
+$8013           rToolStartup               Tool set startup record
+$8014           rResName                   Resource name
+$8015           rAlertString               AlertWindow input data
+$8016           rText                      Unformatted text
+$801A           rTwoRects                  Two rectangles
+$801C           rListRef                   List member
+$801D           rcString                   C string
+$8020           rErrorString               ExrorWindow input data
+$8021           rKTransTable               Keystroke translation table
+$8023           rCloutputString            GS/OSclass 1 output string
+$8025           rTERuler                   TextEdit ruler information
+
+
+E-2      Apple IIGs Toolbox Reference, Volume 3
+

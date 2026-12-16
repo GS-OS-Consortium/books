@@ -1,0 +1,41 @@
+---
+title: ""
+pdf_page: 337
+folio: "39-7"
+---
+
+::::{routine} $2F03 DeleteFromQueue
+Deletes a specified element from a queue.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, entryPtr, "Pointer to element to delete from queue"]
+- [long, headerPtr, "Pointer to first queue element"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$0380 | notInList | Specified element not found in queue.
+$0381 | invalidTag | Signature value invalid in element header.
+:::
+
+:::{c}
+```c
+extern pascal void DeleteFromQueue(entryPtr,
+                                   headerPtr);
+
+Pointer   entryPtr, headerPtr;
+```
+:::
+::::

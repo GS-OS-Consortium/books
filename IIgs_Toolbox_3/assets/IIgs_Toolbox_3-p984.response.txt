@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 984
+folio: "G-48"
+---
+
+```
+resource rMenuItem (PopUp1Item3) {
+	PopUp1Item3,
+	"",""
+	0,
+	RefIsResource*ItemTitleRefShift+fXOR,
+	PopUp1Item3
+};
+resource rPString (PopUp1Item3,noCrossBank) {
+	"Pop-up One: Item 3"
+};
+```
+
+```
+resource rControlTemplate (PopUp2) {
+	PopUp2,                         /* control id */
+	{80,50,0,0},                    /* control rectangle */
+	PopUpControl{{                  /* control type */
+		fType2Popup,            /* flags */
+		fctlProcRefNotPtr+RefIsResource,
+		                        /* more flags */
+		0,                      /* ref con */
+		0,                      /* title width */
+		PopUp2,                 /* menu ref */
+		PopUp2Item1             /* initial value */
+	}}
+};
+```

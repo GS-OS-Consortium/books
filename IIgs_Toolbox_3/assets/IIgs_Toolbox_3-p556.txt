@@ -1,0 +1,28 @@
+Error corrections
+
+This section contains corrections to the documentation of the Sound Tool Set in
+Volume2 of the Toolbox Reference.
+a The documentation of the FFSoundDoneStatus call contains an error. Youwill note
+   that the paragraph that describes the call does not agree with the diagram describing
+   the stack after the call. The text states that the call returns TRUEif the specified sound
+   is still playing, whereas the diagram statesthatit returns FALSEifstill playing. The
+   diagram, not the text, is correct.
+= There is an undocumenteddistinction between a generator that is playing a sound and
+  one thatis active. A generatorthat is playing a sound returns FALSE in responseto an
+  FFSoundDoneStatus Call. One that is active may or may not be playing a sound;the
+   value ofthe flag returned by FFSoundStatus is TRUE.Active generators are those
+   that are allocated to a voice. At any given momentthe generator maybeplaying a
+   sound, and so the FFSoundDoneStatus retums FALSE—orit may besilent between
+   notes, in which case FFSoundDoneStatus returns TRUE.
+= The description of the Get SoundVolumetoolcall is misleading with respect to the
+  numberofsignificant bits in the returned volumesetting. The text accompanying the
+  stack diagram is correct—only the high nibble of the low-order byte contains valid
+   volume data.
+a The FFGeneratorStatus tool call can return error code $0813, indicating that the
+   genNumber parameter contains an invalid generator number.
+
+
+
+
+47-2     Apple IlGs Toolbox Reference, Volume3
+

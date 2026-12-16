@@ -1,0 +1,48 @@
+---
+title: ""
+pdf_page: 940
+folio: "G-4"
+---
+
+### The busybox.r module
+
+This section contains the MPW source statements for the {iigs}`Apple IIGS` resource editor that create the resource file for the BusyBox program.
+
+```
+/*----------------------------------------------------------------------------*/
+
+/* For APW, the following should read '#include "types.rez"'.  */
+#include "typesiigs.r"
+
+/*------------------------ Values used throughout ----------------------------*/
+
+#define MainWindow                                 $2000
+#define ButtonWindow                               $2001
+#define StatTextWindow                             $2002
+#define LineEditWindow                             $2003
+#define PictureWindow                              $2004
+#define PopUpWindow                                $2005
+#define TextEditWindow                             $2006
+#define ListWindow                                 $2007
+#define Prog1Window                                $2008
+#define Prog2Window                                $2009
+#define Prog3Window                                $200A
+#define Prog4Window                                $200B
+#define Prog5Window                                $200C
+#define Prog6Window                                $200D
+
+#define ButButtons                                 $0001
+#define ButStatText                                $0002
+#define ButLineEdit                                $0003
+#define ButPictures                                $0004
+#define ButPopUps                                  $0005
+#define ButTextEdit                                $0006
+#define ButLists                                   $0007
+#define ButProg1                                   $0008
+#define ButProg2                                   $0009
+#define ButProg3                                   $000A
+#define ButProg4                                   $000B
+#define ButProg5                                   $000C
+#define ButProg6                                   $000D
+#define MainText                                   $000E
+```

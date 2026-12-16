@@ -1,0 +1,46 @@
+BufIndex = 0;
+
+
+while   ( Button(0)   == 0 )                /* until presses mouse */
+
+{
+        PacketSize = MidiReadPacket (SeqBuffer+BufIndex,
+                               BufSize-BufIndex) ;
+
+        if   (_toolErr)
+
+        {
+               if (_toolErr == miArrayErr)
+                {
+                      break;                /* our buffer is full */
+
+
+
+
+                      printf ("MIDI error $%4.4X\n",_toolErr);
+
+
+
+
+               BufIndex += PacketSize;
+
+
+
+
+/* stop recording */
+MidiControl(miStopInput, OL);               /* stop MIDI input */
+MidiClock (miStopClock, OL);                /* stop the clock */
+
+
+/* show user recording statistics */
+
+printf("Bytes recorded:        %d\n",BufIndex) ;
+printf ("Maximum bytes buffered: %1ld\n",
+        MidilInfo (miMaxInChars) );
+/* end of RecordMIDI()     */
+
+
+
+
+                                                   Chapter 38 MIDI Tool Set   38-17
+

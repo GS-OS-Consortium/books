@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 105
+folio: "28-45"
+---
+
+**procRef:** Sets the `ctlProc` field of the control record for the new control. This field contains a reference to the control definition procedure for the control. The value of this field is either a pointer to (or a resource ID for) a control definition procedure or the ID of a standard routine. If the `fCtlProcRefNotPtr` flag in the `moreFlags` field is set to 0, then `procRef` must contain a pointer. If the flag is set to 1, then the Control Manager checks the low-order three bytes of `procRef`. If these bytes are all zero, then `procRef` must contain the ID for a standard routine; if these bytes are nonzero, `procRef` contains the resource ID for a control routine.
+
+The standard values are
+
+:::{grid}
+simpleButtonControl | $80000000 | Simple button
+checkControl | $82000000 | Check box
+iconButtonControl | $07FF0001 | Icon button
+editLineControl | $83000000 | LineEdit
+listControl | $89000000 | List
+pictureControl | $8D000000 | Picture
+popUpControl | $87000000 | Pop-up menu
+radioControl | $84000000 | Radio button
+scrollBarControl | $86000000 | Scroll bar
+growControl | $88000000 | Size box
+statTextControl | $81000000 | Static text
+editTextControl | $85000000 | TextEdit
+:::
+
+:::{note} The procRef value for iconButtonControl is not truly a standard value
+Rather, it is the resource ID for the standard control definition procedure for icon buttons.
+:::
+
+**flag:** A word used to set both `ctlHilite` and `ctlFlag` in the control record for the new control. Since this is a word, the bytes for `ctlHilite` and `ctlFlag` are reversed. The high-order byte of `flag` contains `ctlHilite`, and the low-order byte contains `ctlFlag`. The bits in `flag` are mapped as follows:
+
+:::{grid}
+Highlight | bits15–8 | Indicates highlighting style
+| | 0 = Control active, no highlighted parts
+| | 1–254 = Part code of highlighted part
+| | 255 = Control inactive
+:::

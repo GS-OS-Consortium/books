@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 501
+folio: "45-29"
+---
+
+## Resource Manager housekeeping routines
+
+This section discusses the standard housekeeping routines, in order by call number.
+
+::::{routine} $011E ResourceBootInit
+Initializes the Resource Manager.
+
+:::{important}
+An application must never make this call.
+:::
+
+:::{parameters}
+The stack is not affected by this call. There are no input or output parameters.
+:::
+
+:::{errors}
+None
+:::
+
+:::{c}
+This call must not be made by an application.
+:::
+::::

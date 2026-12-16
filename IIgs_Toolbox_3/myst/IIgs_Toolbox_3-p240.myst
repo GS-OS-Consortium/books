@@ -1,0 +1,45 @@
+---
+title: ""
+pdf_page: 240
+folio: "36-8"
+---
+
+```
+;
+; Since we know that we have not freed the reserve memory yet,
+;                     we will do so now and set the flag.
+;
+
+                    PushLong >ResvHand           ; handle to our reserve space
+                    _DisposeHandle               ; and dispose of it
+
+                    lda #$FFFF                   ; now set our flag to true
+                    sta >OOMFlag                 ; so that the event loop knows low mem
+
+                    lda #$4000                   ; and signal the memory manager how
+                    sta Result,s                 ; much mem we freed
+
+;
+; Now return to the memory manager first adjusting the stack to remove
+;                     passed params.
+;
+
+OOMEnd
+
+                    LongA Off                    ; turn on 8-bit accumulator
+                    SEP #$20
+
+                    pla                          ; load the return address for safe
+                    ply                          ; keeping for a sec
+
+                    plx                          ; now pull off 6 bytes of parameters
+                    plx
+                    plx
+
+                    phy                          ; put the return addr back
+                    pha
+                    LongA On                     ; turn on 16-bit accumulator
+                    REP #$20
+
+                    RTL                          ; and return
+```

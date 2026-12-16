@@ -1,0 +1,44 @@
+GetCtlParamPtr                   $3510
+
+Retrieves the pointer to the current text substitution array for the Control Manager. This
+array contains the information used for text substitution in static text controls (see
+“Static Text Control” earlier in this chapter for details).
+Set the contents ofthis field with the SetcCt1ParamPtr or NewControl2 Control
+Managertoolcall.
+
+
+@    Note: This pointer is global to the Control Manager,it is not associated with a
+    specific control. For this reason, when usingthis feature with desk accessories be sure
+    to save and restore the previous contents ofthefield.
+
+
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+     -        Space          -       Long—Space for result
+                                     <—SP
+
+Stack after call
+
+
+         Previous contents
+
+     -     subArrayPtr       -       Long—Pointer to text substitution array
+
+                                     <—SP
+
+
+
+Errors                None
+
+C                     extern pascal Pointer GetCtlParamPtr();
+
+
+
+
+28-30      Apple IIGS Toolbox Reference, Volume 3
+

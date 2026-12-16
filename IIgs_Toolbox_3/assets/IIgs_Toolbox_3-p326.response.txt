@@ -1,0 +1,13 @@
+---
+title: ""
+pdf_page: 326
+folio: "38-50"
+---
+
+:::{c}
+extern pascal Word MidiReadPacket(arrayAddr,
+                              arraySize);
+
+Pointer      arrayAddr;
+Word         arraySize;
+:::

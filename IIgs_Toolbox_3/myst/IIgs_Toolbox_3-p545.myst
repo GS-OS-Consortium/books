@@ -1,0 +1,43 @@
+---
+title: ""
+pdf_page: 545
+folio: "45-73"
+---
+
+::::{routine} $191E UniqueResourceID
+Returns a unique resource ID for a specified resource type. Your program specifies the resource type of the ID and may optionally constrain the new ID to a defined range. The Resource Manager allocates the new ID, guaranteeing that it is not used by any of your program’s currently available resources.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, Space, "Space for result"]
+- [word, IDRange, "Range of ID; $FFFF for any valid ID value"]
+- [word, resourceType, "Type of resource"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, resourceID, "Unique resource ID"]
+- sp
+:::
+:::
+
+:::{errors}
+$1E04 | resNoCurFile | No current resource file.
+$1E09 | resNoUniqueID | No more resource IDs available.
+:::
+
+:::{c}
+extern pascal Long UniqueResourceID (IDRange,
+resourceType) ;
+
+Word IDRange, resourceType;
+:::
+
+**IDRange:** Specifies a 65,535-element range within which the Resource Manager is to allocate the new resource ID. The value of *IDRange* becomes the high-order word of the new ID. The Resource Manager then allocates a unique ID from the 65,535 possible values. This facility is provided so that applications can manage logical groups of resources differentiated by ID number ranges.
+::::

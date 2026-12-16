@@ -1,0 +1,52 @@
+KeyRecord
+
+Defines the entry and exit parameter blocks for the keystrokefilter procedure for a
+TextEdit record. On entry to the filter procedure, TextEdit sets up this structure with the
+information necessary to process the keystroke. On exit, the filter procedure returns the
+processed keystroke and any otherstatus information in this same structure. For
+complete information about the TextEdit keystrokefilter procedure and the use ofthese
+fields, see “Keystroke Filter Procedure” earlier in this chapter.
+The KeyRecordfor a TextEdit record resides in the appropriate TERecord.Figure 49-7
+showsthe layout of the KeyRecordstructure.
+
+
+w    Figure 49-7 KeyRecordlayout
+
+
+
+    $00 +     theChar      + Word
+    $02     theModifiers   —   Word
+
+    $04 L                  _
+        theInputHandle     — Long
+
+    $08 -                  =
+       —    cursorOffset   =   Long
+
+
+    SOC      theOpCode         Word
+
+
+
+
+theChar              Character code of the character to translate. The low-order byte of
+                     theChar contains the key code for the character; the high-order byte
+                     is ignored.
+theModifiers         Oninput, contains the state of the modifier keys when the character
+                     in theChar was generated. This is an Event Manager modifier word,
+                     as described in Chapter 7, “Event Manager,” in Volume1 of the Toolbox
+                     Reference. On output, the keystrokefilter procedure may change the
+                     setting of these flags.
+
+theInputHandle
+                     Oninput, contains a handleto a copy ofthe keystroke in theChar.
+                     On output, the keystrokefilter procedure may modify the size and
+                     content of the data referred to by this handle.
+cursorOffset         For some operations, the keystrokefilter routine sets this field with a
+                     new cursortext offset.
+
+
+
+
+                                                                Chapter 49 TextEdit Tool Set   49-53
+

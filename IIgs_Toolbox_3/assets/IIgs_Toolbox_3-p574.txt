@@ -1,0 +1,45 @@
+pBlockPtr            Refers to a location in memory to be loaded with the contents of the
+                     DOC registers for the specified generator.
+
+
+ $00        oscGenType           Word—(see below)
+
+ $02         f       1           Byte—Frequency Lowregisterforfirst oscillator
+ $03        f         1          Byte—Frequency High registerforfirst oscillator
+ S04            voll             Byte—Volumeregisterforfirst oscillator
+ $05         tablePtrl           Byte—Waveform TablePointerregisterforfirst oscillator
+ $06          controll           Byte—Controlregisterforfirst oscillator
+ $07        tableSizel           Byte—Table-size registerforfirst oscillator
+ S08          f                  Byte—Frequency Lowregister for secondoscillator
+ $09         f                   Byte—Frequency High register for second oscillator
+ SOA            vol2             Byte—Volumeregister for secondoscillator
+ SOB                  2          Byte—Waveform Table Pointerregister for secondoscillator
+ SOC          control2           Byte—Controlregister for secondoscillator
+ SOD        tableSize2           Byte—Table-size register for secondoscillator
+
+
+
+
+       oscGenType          Bits 8 through 11 specify the generator number ($0 through $F)
+                           whoseregisters are to be retrieved.
+
+                     bit 15            Determines whether to get DOCregisters for thefirst
+                                       oscillator.
+                                       0 = Do not gettheregisters
+                                       1 = Getthe registers
+                     bit 14            Determines whether to get DOCregisters for the second
+                                       oscillator.
+                                       0 = Do notgetthe registers
+                                       1 = Get the registers
+                      bits 13-12       Reserved; mustbeset to 0.
+                      bits 11-8        Specify the generator numberfor the operation. Valid
+                                       values lie in the range from $0 through $F.
+                      bits 7-4         Reserved; must besetto 0.
+                      bits 3-0         Specify whois using the generator (this value is
+                                       returned).
+
+
+
+
+ 47-20   Apple IIGs Toolbox Reference, Volume 3
+

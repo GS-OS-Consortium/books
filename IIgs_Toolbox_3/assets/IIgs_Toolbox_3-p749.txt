@@ -1,0 +1,48 @@
+a   Table 49-2 TextEdit data structures [continued]
+
+Name                 Offset/Value Type            Description
+
+
+TERuler (ruler structure)
+
+leftMargin           $0000        Word            Left indent pixel countforall lines
+                                                  except those that start paragraphs
+leftIndent           $0002        Word            Left indent pixel countfor lines that
+                                                  start paragraphs
+rightMargin          $0004        Word            Right text boundary, measured from
+                                                  left edge of text rectangle
+just                 $0006        Word            Text justification flag
+extraLS              $0008        Word            Spacing betweenlines (in pixels)
+flags                $000A        Word            Controlflags for the ruler
+userData             $000C        Long            Reserved for application use
+tabType              $0010        Word            Type of tabs used
+theTabs              $0012        TabItem         Array of TabItems, onefor each
+                                                  absolute tab stop
+tabTerminator        $xxxx        Word            Either the spacing for standard tabs or
+                                                  a flag terminating theTabs array
+
+TEStyle (style description structure)
+
+fontID               $0000        Long            Font ID for text using this style
+foreColor            $0004        Word            Foregroundcolorfor thestyle
+backColor            $0006        Word            Background color for thestyle
+userData             $0008        Long            Reserved for application use
+
+KeyRecord
+
+theChar              $0000        Word            Character value to translate
+theModifiers         $0002        Word            Modifier key state bit flag (see
+                                                  Chapter 7, “Event Manager,”in
+                                                  Volume1 of the Toolbox Reference for
+                                                  information on key modifiers)
+theInputHandle $0004              Handle          Handle to characterto insert
+cursorOffset         $0008        Long            New cursorlocation
+theOpCode            $000C        Word            Operation code for keyfilter routine
+
+
+
+
+                                                                                 {continued]
+
+                                                                Chapter 49 TextEdit Tool Set 49-131
+

@@ -1,0 +1,10 @@
+---
+title: ""
+pdf_page: 794
+folio: "52-20"
+---
+
+:::{record}
+- ["17", bit 1, tmUpdate, "Controls whether TaskMaster handles update events.<br>0 = Do not handle update events<br>1 = Handle update events"]
+- ["17", bit 0, tmMenukey, "Controls whether TaskMaster calls MenuKey to<br>handle key equivalents for menu commands.<br>0 = Do not call Menukey<br>1 = Call Menukey"]
+:::

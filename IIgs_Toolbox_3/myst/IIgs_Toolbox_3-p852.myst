@@ -1,0 +1,22 @@
+---
+title: ""
+pdf_page: 852
+folio: "E-22"
+---
+
+Defined bits for `moreFlags` are
+
+`fCtlTarget` | bit 15 | Must be set to 0.
+---|---|---
+`fCtlCanBeTarget` | bit 14 | Must be set to 1.
+`fCtlWantEvents` | bit 13 | Must be set to 1.
+`fCtlProcRefNotPtr` | bit 12 | Must be set to 1.
+`fCtlTellAboutSize` | bit 11 | Must be set to 0.
+`Reserved` | bits 10–2 | Must be set to 0.
+`Text reference` | bits 1–0 | Defines type of text reference in `defaultRef`.<br>00 = Text reference is by pointer<br>01 = Text reference is by handle<br>10 = Text reference is by resource ID (resource<br>type of `rPString`, $8006)<br>11 = Invalid value
+
+`maxSize` The maximum number of characters allowed in the LineEdit field. Valid values lie in the range from 1 to 255.
+
+The high-order bit indicates whether the LineEdit field is a password field. Password fields protect user input by echoing asterisks rather than the actual user input. If this bit is set to 1, then the LineEdit field is a password field.
+
+Note that LineEdit controls do not support color tables.

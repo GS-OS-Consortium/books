@@ -1,0 +1,13 @@
+drawMode          This is the text mode used by QuickDraw II for drawingtext. See
+                  Chapter 16, “QuickDrawII,” in Volume 2 of the Toolbox Referencefor
+                  details on valid text modes.
+filterProcPtr Pointer to a filter routine for the control. See Chapter 49,
+                  “TextEdit Tool Set,” for details on TextEdit generic filter routines.
+                  If you do not wantto use filter routine for the control, set this field
+                  to NIL.
+
+
+
+
+28-80   Apple IIGS Toolbox Reference, Volume 3
+

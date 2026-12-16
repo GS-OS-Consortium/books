@@ -1,0 +1,52 @@
+                continued
+ $D6          theBufferHPos      =       Word
+ sos!          theKeyRecord            - KeyRecord
+
+ SE6
+                                {ji
+             cachedSelcOffset            Long
+
+ SEA    _—   cachedSelcVPos      —       Word
+ SEC         cachedSelcHPos      —       Word
+ SEE!           mouseRect              : Rectangle
+ SF6
+                                | jt
+                mouseTime               Long
+        Te
+ SFA            mouseKind       =       Word
+ SFC
+                lastClick               Long
+
+ $100           savedHPos       —_      Word
+ $102
+               anchorPoint      =       Long
+
+
+
+
+ctrlNext               Handle of next control in the system-maintained controllist.
+inPort                 Pointer to the GrafPort for this TextEdit record.
+
+boundsRect             Boundary rectangle for the record, which surrounds the text window as
+                       well as its scroll bars and outline.
+
+ctrlFlag               Control flags for the TextEdit record. TextEdit obtains this field from
+                       the low-order byte of the flags field in the TEParamBlock passed
+                       to TENew.The following flags are defined:
+
+fCtliInvis                    bit 7             0 = Visible, 1 = Invisible.
+fRecordDirty                  bit 6             Indicates whether text or style information for the
+                                                record has changed (TextEdit sets this bit but never
+                                                clears it—your application mustset the bit to 0
+                                                wheneverit saves the record).
+                                                0 = Notext orstyle information has changed
+                                                1 = Text or style information has changed
+Reserved                      bits 5-0 Must be setto 0.
+
+ctrlHilite             Reserved
+
+
+
+
+                                                                            Chapter 49 TextEdit Tool Set   49-45
+

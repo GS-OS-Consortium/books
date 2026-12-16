@@ -1,0 +1,44 @@
+rMenuBar                   $8008
+
+Figure E-24 defines the layout of resource type rMenuBar ($8008). Resources of this type
+define the characteristics of a menu bar for new Menu Managertoolcalls. For more
+information, see Chapter 37, “Menu Manager Update,” in this book.
+
+
+= Figure E-24               Menubarrecord, type rMenuBar ($8008)
+
+
+ $00         version        —| Word—Version numberfor template; must be set to 0
+ S02 -~    menuBarFlag      —{ Word—Menubarflag word
+ $04 !
+       :   menuRe fArray      - nlongs—References to menus
+                             |
+
+
+
+
+version              The version of the menu bar template. The Menu Managerusesthis
+                     field to distinguish between different revisions of the template. Must
+                     be set to 0.
+
+menuBarFlag          Bit flags controlling the display and processing attributes of the menu
+                     bar. Valid values for menuBarFlag are
+menuRefType                bits 15-14 Defines the type of reference in each entry of
+                                      menuRefArray (all array entries must be of the same
+                                      type).
+                                      00 = Reference is by pointer
+                                      01 = Reference is by handle
+                                      10 = Reference is by resource ID
+                                      11 = Invalid value
+Reserved                   bits 13-0 Mustbesetto 0.
+menuRefArray        Array of references to the menusin the menu bar. The menuRefType
+                    bits in menuBarF lag indicate whetherthe entries in the array are
+                    pointers, handles, or resource IDs. Note thatall array entries must be
+                    of the samereference type. Thelast entry in the array must be set to
+                    $00000000.
+
+
+
+
+                                                                    Appendix E Resource Types   _—_E-55
+

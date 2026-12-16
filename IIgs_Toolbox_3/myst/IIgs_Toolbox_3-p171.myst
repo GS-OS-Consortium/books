@@ -1,0 +1,27 @@
+---
+title: ""
+pdf_page: 171
+folio: "28-111"
+---
+
+Valid values for `ctlFlag` are
+
+:::{grid}
+ctlInvis | bit&nbsp;7 | 0 = Visible, 1 = Invisible.
+Family number | bits&nbsp;6&#x2011;0 | Family numbers define associated groups of radio buttons. Radio buttons in the same family are logically linked. That is, setting one radio button in a family clears all other buttons in the same family.
+:::
+
+Valid values for `ctlMoreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 0.
+fCtlWantEvents | bit&nbsp;13 | Set to 1 if button has keystroke equivalent.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | Must be set to 0.
+Reserved | bits&nbsp;10&#x2011;4 | Must be set to 0.
+Color table reference | bits&nbsp;3&#x2011;2 | Defines type of reference in `ctlColor` (if it is not NIL). See Chapter 4, “Control Manager,” in Volume 1 of the *Toolbox Reference* for the definition of the radio button color table.<br>00 = Color table reference is by pointer<br>01 = Color table reference is by handle<br>10 = Color table reference is by resource ID (resource type of `rCtlColorTbl`, `$800D`)<br>11 = Invalid value
+Title reference | bits&nbsp;1&#x2011;0 | Defines type of title reference in `ctlData`.<br>00 = Title reference is by pointer<br>01 = Title reference is by handle<br>10 = Title reference is by resource ID (resource type corresponds to string type)<br>11 = Invalid value
+:::
+
+**keyEquiv** Keystroke equivalent information stored at `keyEquiv` is formatted as shown in Figure 28-2.

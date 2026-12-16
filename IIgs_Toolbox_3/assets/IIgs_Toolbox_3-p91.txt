@@ -1,0 +1,33 @@
+Invalctls            $3710
+
+Invalidates all rectangles for all controls in a specified window.
+Parameters
+
+Stack before call
+
+
+         Previous contents
+
+        — ctlWindowPtr -           Long—Pointer to window for operation
+
+                                   <—SP
+
+Stack after call
+
+
+    |    Previous contents |
+
+    |                        |     <—SP
+
+
+Errors                None
+
+C                     extern pascal void InvalCtls(ctlWindowPtr) ;
+
+                      Pointer      ctlWindowPtr;
+
+
+
+
+                                                         Chapter 28 Control Manager Update   28-31
+

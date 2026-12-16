@@ -1,0 +1,9 @@
+---
+title: ""
+pdf_page: 925
+folio: "F-17"
+---
+
+### Clarification
+
+Note that the {call}`ClrHeartBeat` tool call removes all tasks from the heartbeat interrupt task queue, including those installed by system software. Consequently, only system software should issue the {call}`ClrHeartBeat` tool call.

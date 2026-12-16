@@ -1,0 +1,10 @@
+---
+title: ""
+pdf_page: 641
+folio: "49-23"
+---
+
+*wrapFlag*   Wrap status of the current character.
+           $0000         Not a word wrap (TextEdit leaves the word on the
+                         current line)
+           $FFFF         Word wrap (TextEdit moves the word to the next line)

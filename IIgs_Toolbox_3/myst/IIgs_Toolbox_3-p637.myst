@@ -1,0 +1,34 @@
+---
+title: ""
+pdf_page: 637
+folio: "49-19"
+---
+
+## Keystroke filter procedure
+
+TextEdit also provides a mechanism for applications to supply custom keystroke processing for a TextEdit record. TextEdit’s internal keystroke routine supports the standard keyboard interface described in “Standard TextEdit Key Sequences” in this chapter. Custom *keystroke filter procedures* may support different keyboard mappings or macro facilities.
+
+The `keyFilter` field of the `TERecord` can contain a pointer to a keystroke filter procedure. If `keyFilter` is `NIL`, TextEdit uses its standard keystroke routine. If `keyFilter` is non-`NIL`, TextEdit calls the routine pointed to by `keyFilter` to process all user keyboard input.
+
+Keystroke filter procedures must follow many of the same rules established for generic filter procedures.
+
+- The procedure must preserve the direct-page and data bank registers, and must return in full native mode.
+- Keystroke filter procedures must not issue TextEdit tool calls.
+- Keystroke filter procedures may move memory.
+
+TextEdit invokes the keystroke filter procedure in full native mode by executing a `JSL`. Fields in the `KeyRecord` substructure in the `TERecord` contain information defining the data to be processed.
+
+TextEdit loads additional control information onto the stack. On entry to the filter procedure, the stack is formatted as follows:
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, teH, "Handle to the appropriate TERecord"]
+- [word, type, "Type of data to be processed"]
+- [three bytes, RTL, "Return address"]
+- sp
+:::
+
+*type* | The type of data to be processed.
+--- | ---
+$0001 | The character to be processed is stored in the `theChar` field of the `KeyRecord`
+$0002 | Reserved

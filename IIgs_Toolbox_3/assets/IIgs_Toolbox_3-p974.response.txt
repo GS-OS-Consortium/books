@@ -1,0 +1,37 @@
+---
+title: ""
+pdf_page: 974
+folio: "G-38"
+---
+
+```c
+/* The static text for List window */
+resource rText (LineEditTextID) {
+       "The following six line edit fields are all defined in "
+       "resources. "
+       "All the typing, mouse tracking, and tabbing are handled by the "
+       "Toolbox. The application does not have to do anything until it "
+       "wants to read what is in the fields. Note that the fifth item "
+       "is set up to work as a password item. The characters you type "
+       "are not echoed, but they are collected correctly. "
+
+
+
+resource rControlTemplate (LineEdit1) {
+       0,                            /* control id */
+       {LELine1, LELeft1, LELine1+LEHeight, LELeft1+LEWidth},
+                                     /* control rectangle */
+       EditLineControl{{             /* control type */
+              0,                     /* flag */
+              fctlProcRefNotPtr+RefIsResource,
+                                     /* more flags */
+              0,                     /* ref con */
+              40,                    /* max length */
+              LineEdit1              /* initial value ref */
+       }};
+};
+
+resource rPString (LineEdit1) {
+       "First Line Edit Item"
+};
+```

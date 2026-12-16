@@ -1,0 +1,29 @@
+---
+title: ""
+pdf_page: 183
+folio: "28-123"
+---
+
+:::{grid}
+fDrawBounds | bit&nbsp;23 | Indicates whether TextEdit will draw a box around the edit window, just inside `ctlRect` (the pen for this rectangle is 2 pixels wide and 1 pixel high).<br>0 = Do not draw rectangle<br>1 = Draw rectangle
+fColorHilight | bit&nbsp;22 | Must be set to 0.
+fGrowRuler | bit&nbsp;21 | Indicates whether TextEdit will resize the ruler in response to the user’s resizing of the edit window. If this bit is set to 1, TextEdit automatically adjusts the right margin value for the ruler.<br>0 = Do not resize the ruler<br>1 = Resize the ruler
+fDisableSelection | bit&nbsp;20 | Controls whether user can select text.<br>0 = User can select text<br>1 = User cannot select text
+fDrawInactiveSelection | bit&nbsp;19 | Controls how inactive selected text is displayed.<br>0 = TextEdit does nothing special when displaying inactive selections<br>1 = TextEdit draws a box around inactive selections
+Reserved | bits&nbsp;18&#x2011;0 | Must be set to 0.
+:::
+
+**textLength** Number of bytes of text in the record. Your program must not modify this field.
+
+**blockList** Cached link into the linked list of `TextBlock` structures, which contain the actual text for the record. The actual `TextList` structure resides here. Your program must not modify this field.
+
+Valid values for `ctlMoreFlags` are
+
+:::{grid}
+fCtlTarget | bit&nbsp;15 | Must be set to 0.
+fCtlCanBeTarget | bit&nbsp;14 | Must be set to 1.
+fCtlWantEvents | bit&nbsp;13 | Must be set to 1.
+fCtlProcRefNotPtr | bit&nbsp;12 | Must be set to 1.
+fCtlTellAboutSize | bit&nbsp;11 | If this bit is set to 1, a size box is created in the lower-right corner of the window. Whenever the control window is resized, the edit text is resized and redrawn.
+fCtlIsMultiPart | bit&nbsp;10 | Must be set to 1.
+:::

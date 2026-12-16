@@ -1,0 +1,32 @@
+---
+title: ""
+pdf_page: 162
+folio: "28-102"
+---
+
+#### List control record
+
+Figure 28-23 shows the format of the control record for list controls.
+
+:::{record} List control record
+:label: fig-28-23
+- ["$00", long, ctlNext, "Handle to next control; NIL for last control"]
+- ["$04", long, ctlOwner, "Pointer to window to which control belongs"]
+- ["$08", four words, ctlRect, "Control boundary rectangle"]
+- ["$10", byte, ctlFlag, "Style of scroll bar for list window"]
+- ["$11", byte, ctlHilite, "Not used; must be set to 0"]
+- ["$12", word, ctlValue, "Reserved"]
+- ["$14", long, ctlProc, "listControl = $89000000"]
+- ["$18", long, ctlAction, "Pointer to custom procedure; NIL if none"]
+- ["$1C", long, ctlData, "High-word is listSize; low-word is viewSize"]
+- ["$20", long, ctlRefCon, "Reserved for application use"]
+- ["$24", long, ctlColor, "Reference to the color table for the control"]
+- ["$28", long, ctlMemDraw, "Pointer to list member drawing routine"]
+- ["$2C", word, ctlMemHeight, "List member height in pixels"]
+- ["$2E", word, ctlMemSize, "List member record size in bytes"]
+- ["$30", long, ctlListRef, "Reference to list member records"]
+- ["$34", long, ctlListBar, "Handle of control's scroll bar control"]
+- ["$38", long, ctlID, "Application-assigned ID"]
+- ["$3C", word, ctlMoreFlags, "Additional control flags"]
+- ["$3E", word, ctlVersion, "Set to 0"]
+:::

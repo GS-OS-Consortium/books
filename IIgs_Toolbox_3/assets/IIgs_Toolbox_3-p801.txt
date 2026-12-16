@@ -1,0 +1,14 @@
+EndFrameDrawing            S$5BO0E
+
+Restores Window Managervariables after a call to start FrameDrawing.
+
+Parameters       This call has no input or output parameters. The stack is unaffected.
+Errors           None
+
+C                extern pascal void EndFrameDrawing();
+
+
+
+
+                                                   Chapter 52 Window Manager Update      52-27
+

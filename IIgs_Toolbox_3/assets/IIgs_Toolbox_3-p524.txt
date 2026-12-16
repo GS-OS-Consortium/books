@@ -1,0 +1,44 @@
+GetResourceSize                   SIDIE
+
+
+Retums the size of the specified resource. Your program specifies the type and ID ofthe
+desired resource. Resource size is defined as the numberof bytes the resource occupies in
+the resource fork on disk.
+
+Parameters
+
+Stack before call
+
+
+        Previous contents
+
+    -         Space         -       Long—Spacefor result
+
+           resourceType             Word—Type ofresource to find
+    —       resourceID       -      Long—ID ofresourceto find
+                                    <—SP
+
+Stack after call
+
+
+         Previous contents
+
+    -      resourceSize      -      Long—Size of specified resource
+                                    <—SP
+
+
+
+Errors                   $1E06.    resNotFound             Specified resource not found.
+
+C                        extern pascal Long GetResourceSize (resourceType,
+                                     resourcelID);
+
+
+                         Word        resourceType;
+                         Long        resourcelID;
+
+
+
+
+ 45-52     Apple IIGs Toolbox Reference, Volume 3
+

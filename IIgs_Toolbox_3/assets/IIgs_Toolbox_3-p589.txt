@@ -1,0 +1,40 @@
+OpenBut 640
+      dc.w      1                            zitem #
+      dc.w      61,265, 73,375               ;drect
+      dc.w      ButtoniItem                  stype of item
+      dc.l      OpenSstr                     zitem descriptor
+      dc.w      0,0                          s;item value & bit flags
+      dce.l     0                            ;color table ptr      (nil is default)
+
+
+CloseBut 640
+      dc.w      2                            ;item #
+      dc.w      79,265,91,375                7,drect
+      dc.w      Buttonitem                   stype of item
+      dc.l      CloseStr                     jitem descriptor
+      dc.w      0,0                          jitem value & bit flags
+      de.l      0                            ;color table ptr      (nil is default)
+
+
+NextBut 640
+      dc.w      3                            z;item #
+      dc.w      25,265,37,375                ;drect
+      dc.w      ButtonItem                  stype of item
+      dc.l      DriveStr                    ;item descriptor
+      dc.w      0,0                         jitem value & bit flags
+      dc.l      0                           ;color table ptr       (nil is default)
+
+
+CancelBut 640
+      dc.w      4                           ;item #
+      dc.w      97,265,109,375              7;drect
+      dc.w      ButtonItem                  stype of item
+      dc.l      CancelStr                   zitem descriptor
+      dc.w      0,0                         j;item value & bit flags
+      de.l      0                           ;color table ptr       (nil is default)
+
+
+
+
+                                 Chapter 48 Standard File Operations Tool Set Update   48-13
+

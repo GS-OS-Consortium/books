@@ -1,0 +1,28 @@
+rTwoRects                  S801A
+
+Figure E-36 defines the layout of resource type rTwoRects ($801A).
+
+
+
+= Figure E-36              Tworectangles, type rTwoRect s ($801A)
+
+
+ $00 !                       |
+             rectl               Rectangle
+     |                       ]
+     |                       1
+ $08 :       rect2           :   Rectangle
+     l                       J
+
+
+
+
+rectl                First rectangle.
+
+rect2                Secondrectangle.
+
+
+
+
+                                                           Appendix E   Resource Types   _E-71
+

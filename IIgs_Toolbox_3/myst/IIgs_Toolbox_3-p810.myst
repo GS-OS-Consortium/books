@@ -1,0 +1,49 @@
+---
+title: ""
+pdf_page: 810
+folio: "52-36"
+---
+
+## TaskMaster $1D0E
+
+This section presents revised pseudocode for TaskMaster.
+
+### Pseudocode
+
+Call {call}`SystemTask`.
+
+Call {call}`GetNextEvent` using TaskMask user passed.
+
+The `wmMessage` field of TaskRec is duplicated into the `wmTaskData` field of TaskRec.
+
+If any of the reserved bits in the TaskMask field are not 0:
+{
+        Low word of `wmTaskData` = 0.
+        Returns `nullEvt` (`$0000`).
+        Error returned: `wmTaskMaskErr` (`$0E03`).
+}
+
+If `wmWhat` of TaskRec = `nullEvt` (`$0000`):
+{
+        If TaskMask bit `tmIdleEvents` (bit 20) = 1:
+        {
+                If there is a front window:
+                {
+                        Calls the {call}`BeginUpdate` routine.
+                        Send idle event by calling {call}`SendEventToCtl` with
+                                `targetOnlyFlag` = True.
+                        If result from {call}`SendEventToCtl` = True
+                                (i.e., a control accepted the idle event):
+                        {
+                                `wmTaskData2` contains handle to control that took
+                                        event.
+                                `wmTaskData3` contains the result returned from
+                                        defproc.
+                                `wmTaskData4` contains the control's ID.
+                        }
+                        Calls the {call}`EndUpdate` routine.
+                }
+        }
+        Low word of `wmTaskData` = 0.
+        Returns `nullEvt` (`$0000`).
+}

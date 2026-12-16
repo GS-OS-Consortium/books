@@ -1,0 +1,44 @@
+---
+title: ""
+pdf_page: 690
+folio: "49-72"
+---
+
+::::{routine} $2822 TECompactRecord
+Compresses all the TextEdit data structures in a specified TextEdit record.
+
+{call}`TECompactRecord` reclaims space used for deleted lines and style items and for styles that are no longer referenced from the text. Although this call may be issued by any application that uses TextEdit, it is intended to be used from within an out-of-memory routine (see Chapter 36, “Memory Manager Update,” in this book for information about out-of-memory routines and the out-of-memory queue).
+
+Note that your program may not pass a NIL TextEdit record handle to this tool call.
+
+:::{parameters}
+Stack before call
+
+:::{stack}
+- [word, "previous contents", ""]
+- [long, teH, "Handle of TERecord to compact"]
+- sp
+:::
+
+Stack after call
+
+:::{stack}
+- [word, "previous contents", ""]
+- sp
+:::
+:::
+
+:::{errors}
+$2202 | teNotStarted | TextEdit has not been started.
+$2203 | teInvalidHandle | The *teH* parameter does not refer to a valid TERecord.
+Memory Manager errors | | Returned unchanged.
+:::
+
+:::{c}
+extern pascal void TECompactRecord (teH) ;
+
+Long             teH;
+:::
+
+**teH:** The TextEdit record for the operation.
+::::

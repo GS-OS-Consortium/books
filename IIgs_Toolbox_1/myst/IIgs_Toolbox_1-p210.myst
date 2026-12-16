@@ -25,7 +25,7 @@ folio: "6-2"
 | {call}`RemoveDitem` | Removes a specified item from a specified dialog and erases it from the screen
 | Dialog event-handling routines |
 | {call}`ModalDialog` | If the frontmost window is a modal dialog box, ModalDialog repeatedly gets and handles events in the dialog's window
-| {call}`ModalDialog2` | If the frontmost window is a modal dialog, ModalDialog2 repeatedly gets and handles events in the dialog's window; after handling an event involving an enabled dialog item, it returns with the part code and the item ID in {var}`itemHitInfo`
+| {call}`ModalDialog2` | If the frontmost window is a modal dialog, ModalDialog2 repeatedly gets and handles events in the dialog's window; after handling an event involving an enabled dialog item, it returns with the part code and the item ID in *itemHitInfo*
 | {call}`IsDialogEvent` | Determines whether a specified event needs to be handled as part of a modeless dialog
 | {call}`DialogSelect` | Handles an event as part of a specified modeless dialog
 | {call}`DlgCut` | Checks whether a specified dialog has any editLine items and, if so, applies the LineEdit procedure LECut to the currently selected editLine item
